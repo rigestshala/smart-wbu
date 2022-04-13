@@ -21,7 +21,7 @@ class CreateStudentsTable extends Migration
             $table->string('gender');
             $table->string('birthdate');
             $table->string('birth_place');
-            $table->string('birth_country');
+            $table->bigInteger('country_id')->unsigned()->nullable();
             $table->string('document_type');
             $table->string('personal_number');
             $table->string('status');
@@ -31,6 +31,7 @@ class CreateStudentsTable extends Migration
             $table->string('email');
             $table->string('phone');
             $table->timestamps();
+            $table->foreign('country_id')->references('id')->on('countries')->onDelete('SET NULL');
         });
     }
 

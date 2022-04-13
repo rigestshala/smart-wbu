@@ -246,10 +246,11 @@
                                 <div class="flex-1 flex flex-col md:flex-row">
                                     <div class="flex-1 mx-2">
                                         <div class="p-1 bg-white flex md:w-1/2">
-                                            <select id="birth_country" name="birth_country" class="bg-gray-50 focus:ring-indigo-500 focus:border-indigo-500 flex-1 block rounded-none rounded-md sm:text-sm border-gray-300">
+                                            <select id="country_id" name="country_id" class="bg-gray-50 focus:ring-indigo-500 focus:border-indigo-500 flex-1 block rounded-none rounded-md sm:text-sm border-gray-300">
                                                 <option disabled selected value>Select birth country</option>
-                                                <option>Albania</option>
-                                                <option>Italia</option>
+                                                @foreach ($countries as $country )
+                                                    <option value="{{ $country->id }}">{{ $country->name }}</option>
+                                                @endforeach
                                             </select>
                                         </div> 
                                         @if($errors->has('birth_country'))
@@ -311,7 +312,7 @@
                                                 <option>AB Rh+</option>
                                                 <option>AB Rh-</option>
                                                 <option>0 Rh+</option>
-                                                <option>0 Rh-'</option>
+                                                <option>0 Rh-</option>
                                             </select>
                                         </div> 
                                         @if($errors->has('blood'))
@@ -329,8 +330,15 @@
                                         <div class="p-1 flex bg-white md:w-1/2">
                                             <select id="citizenship" name="citizenship" class="bg-gray-50 focus:ring-indigo-500 focus:border-indigo-500 flex-1 block rounded-none rounded-md sm:text-sm border-gray-300">
                                                 <option disabled selected value>Select citizenship</option>
-                                                <option>Albanian</option>
-                                                <option>Italian</option>
+                                                @foreach ($countries as $country )
+                                                    <option value="{{ $country->id }}">
+                                                        @if ($country->nationality == NULL)
+                                                            {{ $country->name }} 
+                                                        @else
+                                                            {{ $country->nationality }}
+                                                        @endif
+                                                    </option>
+                                                @endforeach
                                             </select>
                                         </div>    
                                         @if($errors->has('citizenship'))
@@ -348,8 +356,15 @@
                                         <div class="p-1 bg-white flex md:w-1/2">
                                             <select id="second_citizenship" name="second_citizenship" class="bg-gray-50 focus:ring-indigo-500 focus:border-indigo-500 flex-1 block rounded-none rounded-md sm:text-sm border-gray-300">
                                                 <option disabled selected value>Select second citizenship</option>
-                                                <option>Albanian</option>
-                                                <option>Italian</option>
+                                                @foreach ($countries as $country )
+                                                    <option value="{{ $country->id }}">
+                                                        @if ($country->nationality == NULL)
+                                                            {{ $country->name }} 
+                                                        @else
+                                                            {{ $country->nationality }}
+                                                        @endif
+                                                    </option>
+                                                @endforeach
                                             </select>
                                         </div>  
                                         @if($errors->has('second_citizenship'))

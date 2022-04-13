@@ -4,9 +4,17 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Student;
+use App\Country;
 
 class StudentController extends Controller
 {
+    public function index(){
+        
+        $countries = Country::all();
+
+        return view('welcome', compact('countries'));
+    }
+
     public function create_student(Request $request)
     {
         // dd(1);
@@ -18,7 +26,7 @@ class StudentController extends Controller
             'gender'            => 'required',
             'birthdate'         => 'required',
             'birth_place'       => 'required|min:1|max:255',
-            'birth_country'     => 'required|min:1|max:255',
+            'country_id'        => 'required|min:1|max:255',
             'document_type'     => 'required',
             'personal_number'   => 'required|min:1|max:255',
             'status'            => 'required',
@@ -36,7 +44,7 @@ class StudentController extends Controller
         $student->gender = $request->gender;
         $student->birthdate = $request->birthdate;
         $student->birth_place = $request->birth_place;
-        $student->birth_country = $request->birth_country;
+        $student->country_id = $request->country_id;
         $student->document_type = $request->document_type;
         $student->personal_number = $request->personal_number;
         $student->status = $request->status;
