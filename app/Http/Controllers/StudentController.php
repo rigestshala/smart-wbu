@@ -12,7 +12,7 @@ class StudentController extends Controller
         
         $countries = Country::all();
 
-        return view('welcome', compact('countries'));
+        return view('create-student', compact('countries'));
     }
 
     public function create_student(Request $request)
