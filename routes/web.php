@@ -20,3 +20,4 @@ Route::get('/', 'DisplayController@index')->name('index');
 Route::get('/create-student', 'StudentController@index')->name('student.create');
 Route::post('/create-student', 'StudentController@create_student')->name('student.create');
 Route::get('/student-details/{id}', 'StudentController@details')->name('student.details');
+Route::post('/edit-student/{id}', 'StudentController@update')->name('student.update');

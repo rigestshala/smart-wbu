@@ -10,7 +10,7 @@
             <div class="container mx-auto">
                 <div class="p-5">
                     <div class="mt-2 px-5 bg-white rounded-lg py-10 shadow-lg bg-white">
-                        <form action="#" method="POST">
+                        <form action="{{ route('student.update', $student->id) }}" method="POST">
                             {{ csrf_field() }}
                             <div class="flex flex-col md:flex-row border-b border-gray-200 pb-1 mb-1">
                                 <div class="w-64 font-bold h-6 mx-2 mt-3 text-gray-800">Name</div>
@@ -223,7 +223,7 @@
                                             <select id="second_citizenship" name="second_citizenship" class="bg-gray-50 focus:ring-indigo-500 focus:border-indigo-500 flex-1 block rounded-none rounded-md sm:text-sm border-gray-300">
                                                 <option disabled selected value>Select second citizenship</option>
                                                 @foreach ($countries as $country )
-                                                    <option value="{{ $country->id }}" @if ($student->secondary_citizenship == $country->id) selected="selected" @endif>
+                                                    <option value="{{ $country->id }}" @if ($student->second_citizenship == $country->id) selected="selected" @endif>
                                                         @if ($country->nationality == NULL)
                                                             {{ $country->name }} 
                                                         @else
@@ -246,7 +246,7 @@
                                 <div class="flex-1 flex flex-col md:flex-row">
                                     <div class="flex-1 mx-2">
                                         <div class="p-1 bg-white md:w-1/2">
-                                            <input type="email" name="email" id="email" class="focus:ring-indigo-500 focus:border-indigo-500 flex-1 block w-full rounded-none rounded-md sm:text-sm border-gray-300" placeholder="Email" value="{{ $student->email }}">
+                                            <input type="email" disabled name="email" id="email" class="focus:ring-indigo-500 focus:border-indigo-500 flex-1 block w-full rounded-none rounded-md sm:text-sm border-gray-300" placeholder="Email" value="{{ $student->email }}">
                                             @if($errors->has('email'))
                                                 <small class="font-bold text-red-500">
                                                     {{$errors->first('email')}}
