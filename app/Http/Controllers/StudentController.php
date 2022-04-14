@@ -61,4 +61,21 @@ class StudentController extends Controller
         return redirect('/')->with('status', 'Student created successfully!');
     }
 
+    public function details($id){
+
+        $student = Student::findOrFail($id);
+
+        $countries = Country::all();
+
+        $gender = array('Male', 'Female');
+
+        $status = array('Single', 'Married');
+
+        $document = array('Passport', 'ID Card');
+
+        $blood = array('A Rh-', 'B Rh+', 'B Rh-', 'AB Rh+', 'AB Rh-', '0 Rh+', '0 Rh-');
+    
+        return view('student-details', compact('student', 'countries', 'gender', 'status', 'document', 'blood'));
+    }
+
 }
