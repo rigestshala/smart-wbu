@@ -197,7 +197,7 @@
                                             <select id="citizenship" name="citizenship" class="bg-gray-50 focus:ring-indigo-500 focus:border-indigo-500 flex-1 block rounded-none rounded-md sm:text-sm border-gray-300">
                                                 <option disabled selected value>Select citizenship</option>
                                                 @foreach ($countries as $country )
-                                                    <option value="{{ $country->id }}" @if ($student->country->nationality == $country->nationality) selected="selected" @elseif ($student->country->name == $country->name) selected="selected" @endif>
+                                                    <option value="{{ $country->id }}" @if ($student->citizenship == $country->id) selected="selected" @endif>
                                                         @if ($country->nationality == NULL)
                                                             {{ $country->name }} 
                                                         @else
@@ -223,7 +223,7 @@
                                             <select id="second_citizenship" name="second_citizenship" class="bg-gray-50 focus:ring-indigo-500 focus:border-indigo-500 flex-1 block rounded-none rounded-md sm:text-sm border-gray-300">
                                                 <option disabled selected value>Select second citizenship</option>
                                                 @foreach ($countries as $country )
-                                                    <option value="{{ $country->id }}" @if ($student->country->nationality == $country->nationality) selected="selected" @elseif ($student->country->name == $country->name) selected="selected" @endif>
+                                                    <option value="{{ $country->id }}" @if ($student->secondary_citizenship == $country->id) selected="selected" @endif>
                                                         @if ($country->nationality == NULL)
                                                             {{ $country->name }} 
                                                         @else
