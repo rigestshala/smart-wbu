@@ -95,7 +95,7 @@ class StudentController extends Controller
             'status'            => 'required',
             'blood'             => 'required',
             'citizenship'       => 'required',
-            // 'email'             => ['required', 'string', 'email', 'max:255', Rule::unique('students')->ignore($id),],
+            'email'             => ['required', 'string', 'email', 'max:255', Rule::unique('students')->ignore($id),],
             'phone'             => 'required',
             
         ]);

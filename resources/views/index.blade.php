@@ -66,12 +66,14 @@
                         {{ $student->phone }}
                     </td>
                     <td class="px-6 py-4 text-right">
-                        <a href="{{ route('student.details', $student->id) }}" type="button" class="bg-yellow-500 hover:bg-yellow-600 text-white font-bold py-2 px-4 rounded">
-                            Details
-                        </a>
-                        <a href="#" type="button" class="bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-4 rounded">
-                            Delete
-                        </a>
+                        <div class="flex">
+                            <a href="{{ route('student.details', $student->id) }}" type="button" class="bg-yellow-500 hover:bg-yellow-600 text-white font-bold py-2 px-4 rounded">
+                                Details
+                            </a>
+                            <a href="#" type="button" class="ml-2 bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-4 rounded">
+                                Delete
+                            </a>
+                        </div>
                     </td>
                 </tr>
             @endforeach
