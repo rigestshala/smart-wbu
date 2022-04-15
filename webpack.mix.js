@@ -1,4 +1,7 @@
-let mix = require('laravel-mix');
+const mix = require('laravel-mix');
+var path = require('path');
+
+require ('laravel-mix-tailwind');
 
 /*
  |--------------------------------------------------------------------------
@@ -11,5 +14,27 @@ let mix = require('laravel-mix');
  |
  */
 
-mix.js('resources/assets/js/app.js', 'public/js')
-   .sass('resources/assets/sass/app.scss', 'public/css');
+const oneIconsRegex = /resources\/icons\/(.*)\.svg$/;
+
+// NOTE: This solution is used to override the default Laravel Mix configuration
+//       Keep checking in the future for features that will allow simpler overrides
+
+Mix.listen('configReady', function(config) {
+    const rules = config.module.rules;
+    const targetRe = /(\.(png|jpe?g|gif|webp)$|^((?!font).)*\.svg$)/;
+
+    for (let rule of rules) {
+        if (rule.test.toString() == targetRe.toString()) {
+            rule.exclude = oneIconsRegex;
+            break;
+        }
+    }
+});
+
+mix.ts("resources/assets/js/app.js", "public/js")
+    .css("resources/assets/css/app.css", "public/css")
+    .tailwind()
+    .version()
+    .sourceMaps(
+        ! mix.inProduction ()
+    );

@@ -1,0 +1,37 @@
+const defaultTheme = require('tailwindcss/defaultTheme')
+const colors = require('tailwindcss/colors')
+
+module.exports = {
+  mode: 'jit',
+  purge: [
+    './resources/**/*.blade.php',
+    './resources/**/*.js',
+  ],
+  darkMode: false, // or 'media' or 'class'
+  theme: {
+    fontFamily: {
+      'sans': ['"Source Sans Pro"', ...defaultTheme.fontFamily.sans]
+    },
+    extend: {
+      colors: {
+        gray: colors.warmGray
+      },
+      inset: {
+        '1/6': '16.666667%'
+      },
+      screens: {
+        'print': {'raw': 'print'},
+      }
+    },
+  },
+  variants: {
+    extend: {
+      // borderWidth: ['hover'],
+      display: ['group-hover'],
+      translate: ['group-hover'],
+      scale: ['group-hover'],
+      backgroundColor: ['even'],
+    },
+  },
+  plugins: [],
+}
