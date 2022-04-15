@@ -1,31 +1,38 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="{{ app()->getLocale() }}">
-    <head>
-        <meta charset="utf-8">
-        <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ config('app.name') }}</title>
+    
+    <link rel="shortcut icon" href="/favicon.png" type="image/x-icon">
+    <link href="{{ asset('css/app.css') }}" rel="stylesheet"> 
 
-        <title>Laravel</title>
+    {{-- TODO: Replace the plugins from the cdn. They override the warmGray/stone gray from the tailwind config.    --}}
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography,aspect-ratio,line-clamp"></script>
+    <script src="https://unpkg.com/flowbite@1.4.1/dist/datepicker.js"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
 
-        <!-- Fonts -->
-        <link href="https://fonts.googleapis.com/css?family=Raleway:100,600" rel="stylesheet" type="text/css">
-        <script src="https://cdn.tailwindcss.com"></script>
-        <script src="https://cdn.tailwindcss.com?plugins=forms,typography,aspect-ratio,line-clamp"></script>
-        <script src="https://unpkg.com/flowbite@1.4.1/dist/datepicker.js"></script>
-        <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</head>
+<body>
+    @if( true || Auth::user() )
+    <div class="flex mb-12 relative">
+        @include('components.menu')
+        <div class="flex flex-col flex-grow w-5/6">
+            <!-- Top Menu -->
+            @include('components.top')
+            <!-- Content -->
+            <div class="flex flex-col px-8 mt-12">
+                @if(isset($title))
+                    <h2 class="text-2xl font-medium mb-10">{{ $title }}</h2>
+                @endif
 
-        <style>
-            [x-cloak] { display: none; }
-        </style>
-
-    </head>
-<body class="bg-gray-100">
-    <div class="min-h-full">
-
-        @include('components.navbar')
-
-        @yield('content')
-
+                @yield('content')
+            </div>
+        </div>
     </div>
+    @else
+        @yield('login')
+    @endif
 </body>
 </html>

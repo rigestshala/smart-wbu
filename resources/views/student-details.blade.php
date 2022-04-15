@@ -246,7 +246,7 @@
                                 <div class="flex-1 flex flex-col md:flex-row">
                                     <div class="flex-1 mx-2">
                                         <div class="p-1 bg-white md:w-1/2">
-                                            <input type="email" disabled name="email" id="email" class="focus:ring-indigo-500 focus:border-indigo-500 flex-1 block w-full rounded-none rounded-md sm:text-sm border-gray-300" placeholder="Email" value="{{ $student->email }}">
+                                            <input type="email" name="email" id="email" class="focus:ring-indigo-500 focus:border-indigo-500 flex-1 block w-full rounded-none rounded-md sm:text-sm border-gray-300" placeholder="Email" value="{{ $student->email }}">
                                             @if($errors->has('email'))
                                                 <small class="font-bold text-red-500">
                                                     {{$errors->first('email')}}
