@@ -97,8 +97,9 @@ class StudentController extends Controller
             'citizenship'       => 'required',
             'email'             => ['required', 'string', 'email', 'max:255', Rule::unique('students')->ignore($id),],
             'phone'             => 'required',
-            
         ]);
+
+       
         
         $student = Student::findOrFail($id);
         $student->name = $request->name;
@@ -121,7 +122,7 @@ class StudentController extends Controller
 
         $student->save();
 
-        return redirect()->route('student.details')->with('status', 'Student updated successfully!');
+        return redirect()->route('student.details', $student->id)->with('status', 'Student updated successfully!');
     }
 
 }
