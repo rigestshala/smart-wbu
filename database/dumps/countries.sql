@@ -5,31 +5,32 @@
 --
 -- Database: uys
 -- Generation Time: 2022-04-12 12:15:07.7570
--- Comment: Modified manually to be used on MySQL
 -- -------------------------------------------------------------
 
 
-DROP TABLE IF EXISTS `countries`;
--- -- This script only contains the table creation statements and does not fully represent the table in the database. It's still missing: indices, triggers. Do not use it as a backup.
+DROP TABLE IF EXISTS "public"."countries";
+-- This script only contains the table creation statements and does not fully represent the table in the database. It's still missing: indices, triggers. Do not use it as a backup.
 
--- -- Sequence and defined type
--- -- CREATE SEQUENCE IF NOT EXISTS countries_country_id_seq;
+-- Sequence and defined type
+DROP SEQUENCE IF EXISTS countries_country_id_seq;
+CREATE SEQUENCE countries_country_id_seq;
 
--- -- Table Definition
-CREATE TABLE countries (
-    country_id int UNSIGNED NOT NULL AUTO_INCREMENT,
-    country_name varchar(150),
-    country_name_sh varchar(150),
-    nationality varchar(150),
-    nationality_male_sh varchar(150),
-    nationality_female_sh varchar(150),
-    nationality_sh varchar(150),
-    PRIMARY KEY (country_id)
+-- Table Definition
+CREATE TABLE "public"."countries" (
+    "country_id" int4 NOT NULL DEFAULT nextval('countries_country_id_seq'::regclass),
+    "country_name" varchar(150),
+    "country_name_sh" varchar(150),
+    "nationality" varchar(150),
+    "nationality_male_sh" varchar(150),
+    "nationality_female_sh" varchar(150),
+    "nationality_sh" varchar(150),
+    PRIMARY KEY ("country_id")
 );
 
 -- Table Comment
+COMMENT ON TABLE "public"."countries" IS 'Ülkeler';
 
-INSERT INTO countries (country_id, country_name, country_name_sh, nationality, nationality_male_sh, nationality_female_sh, nationality_sh) VALUES
+INSERT INTO "public"."countries" ("country_id", "country_name", "country_name_sh", "nationality", "nationality_male_sh", "nationality_female_sh", "nationality_sh") VALUES
 (1, 'Afghanistan', 'Afganistan', 'Afghan', 'Afgan', 'Afgane', 'Afgane'),
 (2, 'Akrotiri', NULL, NULL, NULL, NULL, NULL),
 (3, 'Albania', 'Shqipëri', 'Albanian', 'Shqiptar', 'Shqiptare', 'Shqiptare'),
