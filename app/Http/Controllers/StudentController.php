@@ -13,10 +13,10 @@ class StudentController extends Controller
         
         $countries = Country::all();
 
-        return view('create-student', compact('countries'));
+        return view('students.create', compact('countries'));
     }
 
-    public function create_student(Request $request)
+    public function create(Request $request)
     {
         // dd(1);
 
@@ -76,7 +76,7 @@ class StudentController extends Controller
 
         $blood = array('A Rh-', 'B Rh+', 'B Rh-', 'AB Rh+', 'AB Rh-', '0 Rh+', '0 Rh-');
     
-        return view('student-details', compact('student', 'countries', 'gender', 'status', 'document', 'blood'));
+        return view('students.show', compact('student', 'countries', 'gender', 'status', 'document', 'blood'));
     }
 
     public function update(Request $request, $id)
@@ -122,7 +122,7 @@ class StudentController extends Controller
 
         $student->save();
 
-        return redirect()->route('student.details', $student->id)->with('status', 'Student updated successfully!');
+        return redirect()->route('students.show', $student->id)->with('status', 'Student updated successfully!');
     }
 
 }

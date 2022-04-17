@@ -13,6 +13,6 @@ class DisplayController extends Controller
         
         $students = DB::table('students')->paginate(8);
 
-        return view('index', compact('students'));
+        return view('students.index', compact('students'));
     }
 }

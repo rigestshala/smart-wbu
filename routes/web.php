@@ -18,7 +18,9 @@ use App\Http\Controllers\StudentController;
 
 Route::get('/', [DisplayController::class, 'index'])->name('index');
 
-Route::get('create-student', [StudentController::class, 'index'])->name('student.create');
-Route::post('create-student', [StudentController::class, 'create_student'])->name('student.create');
-Route::get('student-details/{id}', [StudentController::class, 'details'])->name('student.details');
-Route::post('edit-student/{id}', [StudentController::class, 'update'])->name('student.update');
+Route::prefix('student')->group(function(){
+  Route::get('create', [StudentController::class, 'index'])->name('student.create');
+  Route::post('create', [StudentController::class, 'create'])->name('student.create');
+  Route::get('{id}', [StudentController::class, 'details'])->name('student.details');
+  Route::post('{id}', [StudentController::class, 'update'])->name('student.update');
+});
