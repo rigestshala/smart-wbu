@@ -18,7 +18,7 @@
     @if( true || Auth::user() )
     <div class="flex mb-12 relative">
         @include('components.menu')
-        <div class="flex flex-col flex-grow w-5/6">
+        <div class="flex flex-col flex-grow w-full xs:w-7/12 md:w-9/12">
             <!-- Top Menu -->
             @include('components.top')
             <!-- Content -->

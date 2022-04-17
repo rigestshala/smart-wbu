@@ -10,6 +10,7 @@
     "production": "mix --production"
   },
   "dependencies": {
+    "alpinejs": "^3.9.6",
     "axios": "^0.26.1",
     "cross-env": "^7.0.3",
     "flatpickr": "^4.6.13",

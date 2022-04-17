@@ -1,9 +1,22 @@
-<ul class="min-h-screen -mb-12 w-1/6 bg-gray-100 list-none text-sm text-gray-500 uppercase select-none font-medium z-20 relative">
-  <li>
-    <div class="w-full p-6">
+<ul class="flex flex-col md:min-h-screen overflow-hidden -mb-12 w-full absolute md:relative xs:w-auto bg-gray-100 list-none text-sm text-gray-500 uppercase select-none font-medium z-20"
+  x-data="{open: false}" :class="{'min-h-screen': open}">
+  <li class="border-b border-gray-200 md:border-none bg-gray-50 md:bg-transparent">
+    <div class="w-full p-3 md:p-6 flex justify-between">
       <a href="/" class="text-red-900">
-        @svg('icons/logo-h', '')
+        @svg('icons/logo-h', 'w-52 md:w-full')
       </a>
+      <div @click="()=>open = !open" class="md:hidden flex items-center">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"
+          class="icon icon-tabler icon-tabler-menu-2 h-10 w-10">
+          <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+          <line x1="4" y1="6" x2="20" y2="6" class="transition transform origin-top"
+            :class="{'rotate-45 translate-y-2 translate-x-1': open}"/>
+          <line x1="4" y1="12" x2="20" y2="12" class="transition transform origin-center"
+            :class="{'scale-x-0': open}"/>
+          <line x1="4" y1="18" x2="20" y2="18" class="transition transform origin-bottom"
+            :class="{'-rotate-45 -translate-y-2 translate-x-1': open}"/>
+        </svg>        
+      </div>
     </div>
   </li>
 
@@ -31,7 +44,7 @@
 
   @foreach($menuItems as $itemName=>$item)
     @if(!isset($item['show']) || $item['show'])
-      <li class="hover:bg-gray-200 cursor-pointer border-l-4 border-transparent
+      <li :class="{'hidden': !open}" class="md:block hover:bg-gray-200 cursor-pointer border-l-4 border-transparent
         {{ '/'.Route::current()->uri === $item["link"]?'text-red-900 border-red-900 bg-gray-200':'' }}">
         <a href="{{ $item['link'] }}" class="flex p-5 items-center space-x-2">
           @svg($item['icon'], 'h-6 w-6') 
@@ -40,6 +53,15 @@
       </li>
     @endif
   @endforeach
+  <li class="md:hidden flex-grow"></li>
+  <li class="md:hidden p-5" :class="{'hidden': !open}">
+      <!-- Logout -->
+    <a class="border-2 border-red-900 my-3 rounded-lg px-5 py-3 flex justify-center items-center font-medium space-x-2 text-sm transition-colors text-red-900 hover:bg-red-100 cursor-pointer group"
+      href="/logout">
+      @svg('icons/unlock', 'transition-transform transform group-hover:scale-125 text-red-900')
+      <span>Log out</span>
+    </a>
+  </li>
 </ul>
 
 {{-- <ul class="min-h-screen -mb-12 w-1/6 left-1/6 bg-gray-200 list-none text-sm text-center text-gray-500 select-none z-10 shadow-md absolute">

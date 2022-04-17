@@ -1,4 +1,4 @@
-<div class="flex justify-end px-5 h-16">
+<div class="hidden md:flex justify-end md:px-5 h-16">
 
   <!-- Gift -->
   {{-- <div class="flex items-center space-x-3 hover:bg-gray-100 px-10 cursor-pointer group text-red-900">
@@ -37,6 +37,6 @@
   <a class="ml-5 border-2 border-red-900 my-3 rounded-lg px-5 py-3 flex items-center font-medium space-x-2 text-sm transition-colors text-red-900 hover:bg-red-100 cursor-pointer group"
     href="/logout">
     @svg('icons/unlock', 'transition-transform transform group-hover:scale-125 text-red-900')
-    <span>Log out</span>
+    <span class="hidden lg:block">Log out</span>
   </a>
 </div>
