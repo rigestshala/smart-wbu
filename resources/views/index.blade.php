@@ -1,15 +1,5 @@
 @extends('components.master', ['title' => 'Students'])
 @section('content')
-<header class="bg-white shadow">
-    <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
-        <div class="flex justify-between">
-            <h1 class="text-3xl font-bold text-gray-900">Students Table</h1>
-            <a href="{{ route('student.create') }}" type="button" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
-                Create Student
-            </a>
-        </div>
-    </div>
-</header>
 
 <div class="relative overflow-x-auto shadow-md sm:rounded-lg md:m-10">
     <table class="w-full text-sm text-left text-gray-500 dark:text-gray-400">

@@ -1,4 +1,4 @@
-<ul class="flex flex-col md:min-h-screen overflow-hidden -mb-12 w-full absolute md:relative xs:w-auto bg-gray-100 list-none text-sm text-gray-500 uppercase select-none font-medium z-20"
+<ul class="flex flex-col md:min-h-screen overflow-hidden -mb-12 w-full md:w-auto absolute md:relative  bg-gray-100 list-none text-sm text-gray-500 uppercase select-none font-medium z-20"
   x-data="{open: false}" :class="{'min-h-screen': open}">
   <li class="border-b border-gray-200 md:border-none bg-gray-50 md:bg-transparent">
     <div class="w-full p-3 md:p-6 flex justify-between">
@@ -45,7 +45,7 @@
   @foreach($menuItems as $itemName=>$item)
     @if(!isset($item['show']) || $item['show'])
       <li :class="{'hidden': !open}" class="md:block hover:bg-gray-200 cursor-pointer border-l-4 border-transparent
-        {{ '/'.Route::current()->uri === $item["link"]?'text-red-900 border-red-900 bg-gray-200':'' }}">
+        {{ '/'.Route::current()->uri === $item["link"]?'text-red-900 border-red-900 bg-gray-200':'' }}" x-cloak>
         <a href="{{ $item['link'] }}" class="flex p-5 items-center space-x-2">
           @svg($item['icon'], 'h-6 w-6') 
           <span>{{ $itemName }}</span>
@@ -54,7 +54,7 @@
     @endif
   @endforeach
   <li class="md:hidden flex-grow"></li>
-  <li class="md:hidden p-5" :class="{'hidden': !open}">
+  <li class="md:hidden p-5" :class="{'hidden': !open}" x-cloak>
       <!-- Logout -->
     <a class="border-2 border-red-900 my-3 rounded-lg px-5 py-3 flex justify-center items-center font-medium space-x-2 text-sm transition-colors text-red-900 hover:bg-red-100 cursor-pointer group"
       href="/logout">
@@ -63,7 +63,6 @@
     </a>
   </li>
 </ul>
-
 {{-- <ul class="min-h-screen -mb-12 w-1/6 left-1/6 bg-gray-200 list-none text-sm text-center text-gray-500 select-none z-10 shadow-md absolute">
   @foreach(['COM 101 - 1', 'CMP 131 -2'] as $course)
     <li class="flex p-5 items-center space-x-2 hover:bg-gray-300 cursor-pointer font-medium">
