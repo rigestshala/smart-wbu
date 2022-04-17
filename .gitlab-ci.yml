@@ -1,4 +1,4 @@
-image: registry.gitlab.com/rshala/test:latest
+image: registry.gitlab.com/elsidmiraka/microbis:latest
 
 stages:
   - deploy

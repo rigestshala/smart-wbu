@@ -3,7 +3,7 @@
 @setup
     $ssh_server = 'deployer@hosting.beder.edu.al';
     $ssh_port = '22000';
-    $repository = 'git@gitlab.com:rshala/test.git';
+    $repository = 'git@gitlab.com:elsidmiraka/microbis.git';
     $app_dir = '/srv/microbis.beder.edu.al';
     $release = date('YmdHis');
     $releases_dir = '/srv/microbis.beder.edu.al/releases';
