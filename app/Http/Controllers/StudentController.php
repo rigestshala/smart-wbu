@@ -4,8 +4,8 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
-use App\Student;
-use App\Country;
+use App\Models\Student;
+use App\Models\Country;
 
 class StudentController extends Controller
 {

@@ -1,5 +1,7 @@
 <?php
 
+use Illuminate\Support\Facades\Route;
+
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -11,13 +13,12 @@
 |
 */
 
-// Route::get('/', function () {
-//     return view('welcome');
-// });
+use App\Http\Controllers\DisplayController;
+use App\Http\Controllers\StudentController;
 
-Route::get('/', 'DisplayController@index')->name('index');
+Route::get('/', [DisplayController::class, 'index'])->name('index');
 
-Route::get('/create-student', 'StudentController@index')->name('student.create');
-Route::post('/create-student', 'StudentController@create_student')->name('student.create');
-Route::get('/student-details/{id}', 'StudentController@details')->name('student.details');
-Route::post('/edit-student/{id}', 'StudentController@update')->name('student.update');
+Route::get('create-student', [StudentController::class, 'index'])->name('student.create');
+Route::post('create-student', [StudentController::class, 'create_student'])->name('student.create');
+Route::get('student-details/{id}', [StudentController::class, 'details'])->name('student.details');
+Route::post('edit-student/{id}', [StudentController::class, 'update'])->name('student.update');

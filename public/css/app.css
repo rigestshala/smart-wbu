@@ -1284,6 +1284,12 @@ Ensure the default browser behavior of the `hidden` attribute.
 .left-0{
   left: 0px;
 }
+.top-0{
+  top: 0px;
+}
+.bottom-0{
+  bottom: 0px;
+}
 .right-0{
   right: 0px;
 }
@@ -1301,6 +1307,12 @@ Ensure the default browser behavior of the `hidden` attribute.
 }
 .z-0{
   z-index: 0;
+}
+.col-span-6{
+  grid-column: span 6 / span 6;
+}
+.col-span-5{
+  grid-column: span 5 / span 5;
 }
 .float-right{
   float: right;
@@ -1336,6 +1348,9 @@ Ensure the default browser behavior of the `hidden` attribute.
 .mr-2{
   margin-right: 0.5rem;
 }
+.ml-2{
+  margin-left: 0.5rem;
+}
 .mb-12{
   margin-bottom: 3rem;
 }
@@ -1345,26 +1360,14 @@ Ensure the default browser behavior of the `hidden` attribute.
 .mb-10{
   margin-bottom: 2.5rem;
 }
-.ml-10{
-  margin-left: 2.5rem;
-}
-.ml-4{
-  margin-left: 1rem;
-}
-.ml-3{
-  margin-left: 0.75rem;
-}
-.-mr-2{
-  margin-right: -0.5rem;
-}
-.ml-auto{
-  margin-left: auto;
-}
 .-mb-12{
   margin-bottom: -3rem;
 }
 .ml-5{
   margin-left: 1.25rem;
+}
+.ml-3{
+  margin-left: 0.75rem;
 }
 .-ml-px{
   margin-left: -1px;
@@ -1381,6 +1384,9 @@ Ensure the default browser behavior of the `hidden` attribute.
 .table{
   display: table;
 }
+.grid{
+  display: grid;
+}
 .hidden{
   display: none;
 }
@@ -1392,15 +1398,6 @@ Ensure the default browser behavior of the `hidden` attribute.
 }
 .h-16{
   height: 4rem;
-}
-.h-8{
-  height: 2rem;
-}
-.h-10{
-  height: 2.5rem;
-}
-.min-h-full{
-  min-height: 100%;
 }
 .min-h-screen{
   min-height: 100vh;
@@ -1417,17 +1414,8 @@ Ensure the default browser behavior of the `hidden` attribute.
 .w-5\/6{
   width: 83.333333%;
 }
-.w-8{
-  width: 2rem;
-}
 .w-6{
   width: 1.5rem;
-}
-.w-48{
-  width: 12rem;
-}
-.w-10{
-  width: 2.5rem;
 }
 .w-1\/6{
   width: 16.666667%;
@@ -1435,20 +1423,11 @@ Ensure the default browser behavior of the `hidden` attribute.
 .max-w-7xl{
   max-width: 80rem;
 }
-.max-w-xs{
-  max-width: 20rem;
-}
 .flex-1{
   flex: 1 1 0%;
 }
-.flex-shrink-0{
-  flex-shrink: 0;
-}
 .flex-grow{
   flex-grow: 1;
-}
-.origin-top-right{
-  transform-origin: top right;
 }
 .transform{
   transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
@@ -1468,33 +1447,23 @@ Ensure the default browser behavior of the `hidden` attribute.
 .list-none{
   list-style-type: none;
 }
+.grid-cols-6{
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
 .flex-col{
   flex-direction: column;
 }
 .items-center{
   align-items: center;
 }
-.items-baseline{
-  align-items: baseline;
-}
 .justify-end{
   justify-content: flex-end;
-}
-.justify-center{
-  justify-content: center;
 }
 .justify-between{
   justify-content: space-between;
 }
-.space-x-4 > :not([hidden]) ~ :not([hidden]){
-  --tw-space-x-reverse: 0;
-  margin-right: calc(1rem * var(--tw-space-x-reverse));
-  margin-left: calc(1rem * calc(1 - var(--tw-space-x-reverse)));
-}
-.space-y-1 > :not([hidden]) ~ :not([hidden]){
-  --tw-space-y-reverse: 0;
-  margin-top: calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));
-  margin-bottom: calc(0.25rem * var(--tw-space-y-reverse));
+.gap-4{
+  gap: 1rem;
 }
 .space-x-2 > :not([hidden]) ~ :not([hidden]){
   --tw-space-x-reverse: 0;
@@ -1511,6 +1480,9 @@ Ensure the default browser behavior of the `hidden` attribute.
   border-top-width: calc(1px * calc(1 - var(--tw-divide-y-reverse)));
   border-bottom-width: calc(1px * var(--tw-divide-y-reverse));
 }
+.overflow-hidden{
+  overflow: hidden;
+}
 .overflow-x-auto{
   overflow-x: auto;
 }
@@ -1526,9 +1498,6 @@ Ensure the default browser behavior of the `hidden` attribute.
 .rounded{
   border-radius: 0.25rem;
 }
-.rounded-full{
-  border-radius: 9999px;
-}
 .rounded-l-md{
   border-top-left-radius: 0.375rem;
   border-bottom-left-radius: 0.375rem;
@@ -1537,17 +1506,14 @@ Ensure the default browser behavior of the `hidden` attribute.
   border-top-right-radius: 0.375rem;
   border-bottom-right-radius: 0.375rem;
 }
-.border-2{
-  border-width: 2px;
-}
 .border{
   border-width: 1px;
 }
+.border-2{
+  border-width: 2px;
+}
 .border-b{
   border-bottom-width: 1px;
-}
-.border-t{
-  border-top-width: 1px;
 }
 .border-l-4{
   border-left-width: 4px;
@@ -1560,9 +1526,9 @@ Ensure the default browser behavior of the `hidden` attribute.
   --tw-border-opacity: 1;
   border-color: rgb(214 211 209 / var(--tw-border-opacity));
 }
-.border-gray-700{
+.border-green-400{
   --tw-border-opacity: 1;
-  border-color: rgb(68 64 60 / var(--tw-border-opacity));
+  border-color: rgb(74 222 128 / var(--tw-border-opacity));
 }
 .border-transparent{
   border-color: transparent;
@@ -1595,17 +1561,17 @@ Ensure the default browser behavior of the `hidden` attribute.
   --tw-bg-opacity: 1;
   background-color: rgb(239 68 68 / var(--tw-bg-opacity));
 }
+.bg-yellow-300{
+  --tw-bg-opacity: 1;
+  background-color: rgb(253 224 71 / var(--tw-bg-opacity));
+}
+.bg-green-100{
+  --tw-bg-opacity: 1;
+  background-color: rgb(220 252 231 / var(--tw-bg-opacity));
+}
 .bg-gray-100{
   --tw-bg-opacity: 1;
   background-color: rgb(245 245 244 / var(--tw-bg-opacity));
-}
-.bg-gray-800{
-  --tw-bg-opacity: 1;
-  background-color: rgb(41 37 36 / var(--tw-bg-opacity));
-}
-.bg-gray-900{
-  --tw-bg-opacity: 1;
-  background-color: rgb(28 25 23 / var(--tw-bg-opacity));
 }
 .bg-gray-200{
   --tw-bg-opacity: 1;
@@ -1669,17 +1635,13 @@ Ensure the default browser behavior of the `hidden` attribute.
   padding-left: 2rem;
   padding-right: 2rem;
 }
-.py-1{
-  padding-top: 0.25rem;
-  padding-bottom: 0.25rem;
+.px-10{
+  padding-left: 2.5rem;
+  padding-right: 2.5rem;
 }
 .px-2{
   padding-left: 0.5rem;
   padding-right: 0.5rem;
-}
-.px-10{
-  padding-left: 2.5rem;
-  padding-right: 2.5rem;
 }
 .pb-1{
   padding-bottom: 0.25rem;
@@ -1693,14 +1655,11 @@ Ensure the default browser behavior of the `hidden` attribute.
 .pl-10{
   padding-left: 2.5rem;
 }
-.pt-2{
-  padding-top: 0.5rem;
+.pl-2{
+  padding-left: 0.5rem;
 }
-.pb-3{
-  padding-bottom: 0.75rem;
-}
-.pt-4{
-  padding-top: 1rem;
+.pr-3{
+  padding-right: 0.75rem;
 }
 .text-left{
   text-align: left;
@@ -1727,10 +1686,6 @@ Ensure the default browser behavior of the `hidden` attribute.
   font-size: 1.5rem;
   line-height: 2rem;
 }
-.text-base{
-  font-size: 1rem;
-  line-height: 1.5rem;
-}
 .font-bold{
   font-weight: 700;
 }
@@ -1742,9 +1697,6 @@ Ensure the default browser behavior of the `hidden` attribute.
 }
 .uppercase{
   text-transform: uppercase;
-}
-.leading-none{
-  line-height: 1;
 }
 .leading-5{
   line-height: 1.25rem;
@@ -1773,13 +1725,13 @@ Ensure the default browser behavior of the `hidden` attribute.
   --tw-text-opacity: 1;
   color: rgb(68 64 60 / var(--tw-text-opacity));
 }
-.text-gray-300{
+.text-green-700{
   --tw-text-opacity: 1;
-  color: rgb(214 211 209 / var(--tw-text-opacity));
+  color: rgb(21 128 61 / var(--tw-text-opacity));
 }
-.text-gray-400{
+.text-green-500{
   --tw-text-opacity: 1;
-  color: rgb(168 162 158 / var(--tw-text-opacity));
+  color: rgb(34 197 94 / var(--tw-text-opacity));
 }
 .text-red-900{
   --tw-text-opacity: 1;
@@ -1788,6 +1740,10 @@ Ensure the default browser behavior of the `hidden` attribute.
 .text-red-800{
   --tw-text-opacity: 1;
   color: rgb(153 27 27 / var(--tw-text-opacity));
+}
+.text-gray-400{
+  --tw-text-opacity: 1;
+  color: rgb(168 162 158 / var(--tw-text-opacity));
 }
 .shadow{
   --tw-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
@@ -1809,21 +1765,9 @@ Ensure the default browser behavior of the `hidden` attribute.
   --tw-shadow-colored: 0 1px 2px 0 var(--tw-shadow-color);
   box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
 }
-.ring-1{
-  --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
-  --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color);
-  box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000);
-}
-.ring-black{
-  --tw-ring-opacity: 1;
-  --tw-ring-color: rgb(0 0 0 / var(--tw-ring-opacity));
-}
 .ring-gray-300{
   --tw-ring-opacity: 1;
   --tw-ring-color: rgb(214 211 209 / var(--tw-ring-opacity));
-}
-.ring-opacity-5{
-  --tw-ring-opacity: 0.05;
 }
 .transition-colors{
   transition-property: color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;
@@ -1850,176 +1794,126 @@ Ensure the default browser behavior of the `hidden` attribute.
 .ease-in-out{
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
 }
-
 .odd\:bg-white:nth-child(odd){
   --tw-bg-opacity: 1;
   background-color: rgb(255 255 255 / var(--tw-bg-opacity));
 }
-
 .even\:bg-gray-50:nth-child(even){
   --tw-bg-opacity: 1;
   background-color: rgb(250 250 249 / var(--tw-bg-opacity));
 }
-
 .hover\:bg-green-600:hover{
   --tw-bg-opacity: 1;
   background-color: rgb(22 163 74 / var(--tw-bg-opacity));
 }
-
 .hover\:bg-blue-700:hover{
   --tw-bg-opacity: 1;
   background-color: rgb(29 78 216 / var(--tw-bg-opacity));
 }
-
 .hover\:bg-yellow-600:hover{
   --tw-bg-opacity: 1;
   background-color: rgb(202 138 4 / var(--tw-bg-opacity));
 }
-
 .hover\:bg-red-600:hover{
   --tw-bg-opacity: 1;
   background-color: rgb(220 38 38 / var(--tw-bg-opacity));
 }
-
-.hover\:bg-gray-700:hover{
+.hover\:bg-yellow-300:hover{
   --tw-bg-opacity: 1;
-  background-color: rgb(68 64 60 / var(--tw-bg-opacity));
+  background-color: rgb(253 224 71 / var(--tw-bg-opacity));
 }
-
 .hover\:bg-gray-200:hover{
   --tw-bg-opacity: 1;
   background-color: rgb(231 229 228 / var(--tw-bg-opacity));
 }
-
 .hover\:bg-gray-300:hover{
   --tw-bg-opacity: 1;
   background-color: rgb(214 211 209 / var(--tw-bg-opacity));
 }
-
 .hover\:bg-gray-100:hover{
   --tw-bg-opacity: 1;
   background-color: rgb(245 245 244 / var(--tw-bg-opacity));
 }
-
 .hover\:bg-red-100:hover{
   --tw-bg-opacity: 1;
   background-color: rgb(254 226 226 / var(--tw-bg-opacity));
 }
-
-.hover\:text-white:hover{
+.hover\:text-red-500:hover{
   --tw-text-opacity: 1;
-  color: rgb(255 255 255 / var(--tw-text-opacity));
+  color: rgb(239 68 68 / var(--tw-text-opacity));
 }
-
 .hover\:text-red-900:hover{
   --tw-text-opacity: 1;
   color: rgb(127 29 29 / var(--tw-text-opacity));
 }
-
 .hover\:text-gray-500:hover{
   --tw-text-opacity: 1;
   color: rgb(120 113 108 / var(--tw-text-opacity));
 }
-
 .hover\:text-gray-400:hover{
   --tw-text-opacity: 1;
   color: rgb(168 162 158 / var(--tw-text-opacity));
 }
-
 .focus\:z-10:focus{
   z-index: 10;
 }
-
 .focus\:border-indigo-500:focus{
   --tw-border-opacity: 1;
   border-color: rgb(99 102 241 / var(--tw-border-opacity));
 }
-
 .focus\:border-blue-300:focus{
   --tw-border-opacity: 1;
   border-color: rgb(147 197 253 / var(--tw-border-opacity));
 }
-
 .focus\:outline-none:focus{
   outline: 2px solid transparent;
   outline-offset: 2px;
 }
-
-.focus\:ring-2:focus{
-  --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
-  --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);
-  box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000);
-}
-
 .focus\:ring:focus{
   --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
   --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color);
   box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000);
 }
-
 .focus\:ring-indigo-500:focus{
   --tw-ring-opacity: 1;
   --tw-ring-color: rgb(99 102 241 / var(--tw-ring-opacity));
 }
-
-.focus\:ring-white:focus{
-  --tw-ring-opacity: 1;
-  --tw-ring-color: rgb(255 255 255 / var(--tw-ring-opacity));
-}
-
-.focus\:ring-offset-2:focus{
-  --tw-ring-offset-width: 2px;
-}
-
-.focus\:ring-offset-gray-800:focus{
-  --tw-ring-offset-color: #292524;
-}
-
 .active\:bg-gray-100:active{
   --tw-bg-opacity: 1;
   background-color: rgb(245 245 244 / var(--tw-bg-opacity));
 }
-
 .active\:text-gray-700:active{
   --tw-text-opacity: 1;
   color: rgb(68 64 60 / var(--tw-text-opacity));
 }
-
 .active\:text-gray-500:active{
   --tw-text-opacity: 1;
   color: rgb(120 113 108 / var(--tw-text-opacity));
 }
-
 .group:hover .group-hover\:block{
   display: block;
 }
-
 .group:hover .group-hover\:-translate-y-1{
   --tw-translate-y: -0.25rem;
   transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
 }
-
 .group:hover .group-hover\:scale-125{
   --tw-scale-x: 1.25;
   --tw-scale-y: 1.25;
   transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
 }
-
 .group:hover .group-hover\:text-red-700{
   --tw-text-opacity: 1;
   color: rgb(185 28 28 / var(--tw-text-opacity));
 }
-
 .group:hover .group-hover\:text-gray-600{
   --tw-text-opacity: 1;
   color: rgb(87 83 78 / var(--tw-text-opacity));
 }
-
 .group:hover .group-hover\:text-red-900{
   --tw-text-opacity: 1;
   color: rgb(127 29 29 / var(--tw-text-opacity));
 }
-
 @media (prefers-color-scheme: dark){
 
   .dark\:border-gray-700{
@@ -2057,7 +1951,6 @@ Ensure the default browser behavior of the `hidden` attribute.
     background-color: rgb(68 64 60 / var(--tw-bg-opacity));
   }
 }
-
 @media (min-width: 640px){
 
   .sm\:flex{
@@ -2089,33 +1982,15 @@ Ensure the default browser behavior of the `hidden` attribute.
     padding-right: 1.5rem;
   }
 
-  .sm\:px-3{
-    padding-left: 0.75rem;
-    padding-right: 0.75rem;
-  }
-
   .sm\:text-sm{
     font-size: 0.875rem;
     line-height: 1.25rem;
   }
 }
-
 @media (min-width: 768px){
 
   .md\:m-10{
     margin: 2.5rem;
-  }
-
-  .md\:ml-6{
-    margin-left: 1.5rem;
-  }
-
-  .md\:block{
-    display: block;
-  }
-
-  .md\:hidden{
-    display: none;
   }
 
   .md\:w-1\/2{
@@ -2126,7 +2001,6 @@ Ensure the default browser behavior of the `hidden` attribute.
     flex-direction: row;
   }
 }
-
 @media (min-width: 1024px){
 
   .lg\:px-8{

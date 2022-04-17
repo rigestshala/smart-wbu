@@ -1,0 +1,36 @@
+image: registry.gitlab.com/rshala/test:latest
+
+stages:
+  - deploy
+
+deploy_production:
+  stage: deploy
+  script:
+    - 'which ssh-agent || ( apt-get update -y && apt-get install openssh-client -y )'
+    - eval $(ssh-agent -s)
+    - ssh-add <(echo "$SSH_PRIVATE_KEY")
+    - mkdir -p ~/.ssh
+    - '[[ -f /.dockerenv ]] && echo -e "Host *\n\tStrictHostKeyChecking no\n\n" > ~/.ssh/config'
+
+    - ~/.composer/vendor/bin/envoy run deploy --branch=production --message="$(git log -1 --pretty=%B)" --commit="$CI_COMMIT_SHA"
+  environment:
+    name: production
+    url: https://microbis.beder.edu.al
+  only:
+    - production
+
+# deploy_staging:
+#   stage: deploy
+#   script:
+#     - 'which ssh-agent || ( apt-get update -y && apt-get install openssh-client -y )'
+#     - eval $(ssh-agent -s)
+#     - ssh-add <(echo "$SSH_PRIVATE_KEY")
+#     - mkdir -p ~/.ssh
+#     - '[[ -f /.dockerenv ]] && echo -e "Host *\n\tStrictHostKeyChecking no\n\n" > ~/.ssh/config'
+
+#     - ~/.composer/vendor/bin/envoy run deploy --branch=staging --message="$(git log -1 --pretty=%B)" --commit="$CI_COMMIT_SHA"
+#   environment:
+#     name: staging
+#     url: https://microbis.beder.edu.al
+#   only:
+#     - staging
