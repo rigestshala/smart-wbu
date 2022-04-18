@@ -4,7 +4,7 @@
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
             <div class="container mx-auto">
                 <div class="mt-2 px-5 border rounded-lg py-10 shadow-lg bg-white">
-                    <form action="{{ route('student.create') }}" method="POST">
+                    <form action="{{ route('student.store') }}" method="POST">
                         {{ csrf_field() }}
                         <div class="flex flex-col md:flex-row border-b border-gray-200 pb-1 mb-1">
                             <div class="w-64 font-bold h-6 mx-2 mt-3 text-gray-800">Name</div>

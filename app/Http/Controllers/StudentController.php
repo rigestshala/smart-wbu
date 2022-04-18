@@ -122,7 +122,7 @@ class StudentController extends Controller
 
         $student->save();
 
-        return redirect()->route('students.show', $student->id)->with('status', 'Student updated successfully!');
+        return redirect()->route('student.show', $student->id)->with('status', 'Student updated successfully!');
     }
 
 }
