@@ -13,7 +13,15 @@ class StudentController extends Controller
         
         $countries = Country::all();
 
-        return view('students.create', compact('countries'));
+        $gender = array('Male', 'Female');
+
+        $status = array('Single', 'Married');
+
+        $document = array('Passport', 'ID Card');
+
+        $blood = array('A Rh-', 'B Rh+', 'B Rh-', 'AB Rh+', 'AB Rh-', '0 Rh+', '0 Rh-');
+
+        return view('students.create', compact('countries', 'countries', 'gender', 'status', 'document', 'blood'));
     }
 
     public function create(Request $request)
