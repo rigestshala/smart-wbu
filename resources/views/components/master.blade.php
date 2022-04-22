@@ -7,12 +7,9 @@
     
     <link rel="shortcut icon" href="/favicon.png" type="image/x-icon">
     <link href="{{ asset('css/app.css') }}" rel="stylesheet"> 
+    <script src="{{ asset('js/app.js') }}"></script>
 
-    {{-- TODO: Replace the plugins from the cdn. They override the warmGray/stone gray from the tailwind config.    --}}
-    {{-- <script src="https://cdn.tailwindcss.com?plugins=forms,typography,aspect-ratio,line-clamp"></script> --}}
     <script src="https://unpkg.com/flowbite@1.4.1/dist/datepicker.js"></script>
-    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
-
 </head>
 <body>
     @if( true || Auth::user() )
