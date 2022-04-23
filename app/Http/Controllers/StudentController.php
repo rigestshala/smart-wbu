@@ -9,128 +9,59 @@ use App\Models\Country;
 
 class StudentController extends Controller
 {
-    public function index(){
-        
-        $countries = Country::all();
-
-        $gender = array('Male', 'Female');
-
-        $status = array('Single', 'Married');
-
-        $document = array('Passport', 'ID Card');
-
-        $blood = array('A Rh-', 'B Rh+', 'B Rh-', 'AB Rh+', 'AB Rh-', '0 Rh+', '0 Rh-');
-
-        return view('students.create', compact('countries', 'countries', 'gender', 'status', 'document', 'blood'));
-    }
-
-    public function create(Request $request)
+    public function create()
     {
-        // dd(1);
-
-        $this->validate(request(), [
-            'name'              => 'required|min:1|max:255',
-            'surname'           => 'required|min:1|max:255',
-            'father_name'       => 'required|min:1|max:255',
-            'gender'            => 'required',
-            'birthdate'         => 'required',
-            'birth_place'       => 'required|min:1|max:255',
-            'country_id'        => 'required|min:1|max:255',
-            'document_type'     => 'required',
-            'personal_number'   => 'required|min:1|max:255',
-            'status'            => 'required',
-            'blood'             => 'required',
-            'citizenship'       => 'required',
-            'email'             => 'required|unique:students|max:255',
-            'phone'             => 'required',
-            
+        return view('students.create', [
+            'countries' => Country::all(),
         ]);
-        
-        $student = new Student();
-        $student->name = $request->name;
-        $student->surname = $request->surname;
-        $student->father_name = $request->father_name;
-        $student->gender = $request->gender;
-        $student->birthdate = $request->birthdate;
-        $student->birth_place = $request->birth_place;
-        $student->country_id = $request->country_id;
-        $student->document_type = $request->document_type;
-        $student->personal_number = $request->personal_number;
-        $student->status = $request->status;
-        $student->blood = $request->blood;
-        $student->citizenship = $request->citizenship;
-        $student->second_citizenship = $request->second_citizenship;
-        $student->email = $request->email;
-        $student->phone = $request->phone;
-        
-        // dd($student);
-
-        $student->save();
-
-        return redirect('/')->with('status', 'Student created successfully!');
     }
 
-    public function details($id){
+    public function store(Request $request)
+    {
 
-        $student = Student::findOrFail($id);
+        $this->validateStudent();
+        $student = Student::create( $request->input() );
 
-        $countries = Country::all();
+        return redirect('/')
+            ->with('status', 'Student created successfully!');
+    }
 
-        $gender = array('Male', 'Female');
-
-        $status = array('Single', 'Married');
-
-        $document = array('Passport', 'ID Card');
-
-        $blood = array('A Rh-', 'B Rh+', 'B Rh-', 'AB Rh+', 'AB Rh-', '0 Rh+', '0 Rh-');
-    
-        return view('students.show', compact('student', 'countries', 'gender', 'status', 'document', 'blood'));
+    public function show($id)
+    {
+        return view('students.show', [
+            'student' => Student::findOrFail($id),
+            'countries' => Country::all(),
+        ]);
     }
 
     public function update(Request $request, $id)
     {
+        $this->validateStudent( $id );
+        
+        $student = Student::findOrFail($id);
+        $student->update( $request->input() );
 
+        return redirect()->route('student.show', $id)
+            ->with('status', 'Student updated successfully!');
+    }
+
+    private function validateStudent( $id = null )
+    {
         $this->validate(request(), [
             'name'              => 'required|min:1|max:255',
             'surname'           => 'required|min:1|max:255',
             'father_name'       => 'required|min:1|max:255',
-            'gender'            => 'required',
-            'birthdate'         => 'required',
+            'gender'            => ['required', Rule::in( Student::$gender ) ],
+            'birthdate'         => 'required|date',
             'birth_place'       => 'required|min:1|max:255',
-            'country_id'        => 'required|min:1|max:255',
-            'document_type'     => 'required',
+            'country_id'        => 'required|min:1|max:255|exists:countries,country_id',
+            'document_type'     => ['required', Rule::in( Student::$document )],
             'personal_number'   => 'required|min:1|max:255',
-            'status'            => 'required',
-            'blood'             => 'required',
+            'status'            => ['required', Rule::in( Student::$status )],
+            'blood'             => ['required', Rule::in( Student::$blood )],
             'citizenship'       => 'required',
-            'email'             => ['required', 'string', 'email', 'max:255', Rule::unique('students')->ignore($id),],
+            'email'             => ['required', 'string', 'email', 'max:255', Rule::unique('students')->ignore( $id ),],
             'phone'             => 'required',
         ]);
-
-       
-        
-        $student = Student::findOrFail($id);
-        $student->name = $request->name;
-        $student->surname = $request->surname;
-        $student->father_name = $request->father_name;
-        $student->gender = $request->gender;
-        $student->birthdate = $request->birthdate;
-        $student->birth_place = $request->birth_place;
-        $student->country_id = $request->country_id;
-        $student->document_type = $request->document_type;
-        $student->personal_number = $request->personal_number;
-        $student->status = $request->status;
-        $student->blood = $request->blood;
-        $student->citizenship = $request->citizenship;
-        $student->second_citizenship = $request->second_citizenship;
-        $student->email = $request->email;
-        $student->phone = $request->phone;
-        
-        // dd($student);
-
-        $student->save();
-
-        return redirect()->route('student.show', $student->id)->with('status', 'Student updated successfully!');
     }
-
 }

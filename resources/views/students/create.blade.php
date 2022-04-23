@@ -47,7 +47,10 @@
                             <div class="flex-1 flex flex-col md:flex-row">
                                 <div class="flex-1 mx-2">
                                     <div class="p-1 bg-white w-full">
-                                        <input type="text" name="name" id="" class="focus:ring-indigo-500 focus:border-indigo-500 flex-1 block w-full rounded-md sm:text-sm border-gray-300" placeholder="Name">
+                                        <input type="text" name="name" id="" class="focus:ring-indigo-500 focus:border-indigo-500 flex-1 block w-full rounded-md sm:text-sm border-gray-300" placeholder="Name" value=" {{ old('name') }}">
+                                        @method('PUT')
+                                        @csrf                                    
+
                                         @if($errors->has('name'))
                                             <small class="font-bold text-red-500">
                                                 {{$errors->first('name')}}
@@ -93,7 +96,7 @@
                                 <div class="flex-1 mx-2">
                                     <div class="p-1 bg-white flex w-full">
                                         <select id="gender" name="gender" class="bg-gray-50 focus:ring-indigo-500 focus:border-indigo-500 flex-1 block rounded-md sm:text-sm border-gray-300">
-                                            @foreach ( $gender as $g )
+                                            @foreach ( App\Models\Student::$gender as $g )
                                                 <option>{{ $g }}</option>
                                             @endforeach
                                         </select>
@@ -165,7 +168,7 @@
                                 <div class="flex-1 mx-2">
                                     <div class="p-1 bg-white flex w-full">
                                         <select id="document_type" name="document_type" class="bg-gray-50 mr-2 focus:ring-indigo-500 focus:border-indigo-500 flex-1 block rounded-md sm:text-sm border-gray-300">
-                                            @foreach ( $document as $d )
+                                            @foreach ( App\Models\Student::$document as $d )
                                                 <option>{{ $d }}</option>
                                             @endforeach
                                         </select>
@@ -186,7 +189,7 @@
                                     <div class="p-1 flex bg-white w-full">
                                         <select id="status" name="status" class="bg-gray-50 focus:ring-indigo-500 focus:border-indigo-500 flex-1 block rounded-md sm:text-sm border-gray-300">
                                             <option disabled selected value>Select marital status</option>
-                                            @foreach ( $status as $s )
+                                            @foreach ( App\Models\Student::$status as $s )
                                                 <option>{{ $s }}</option>
                                             @endforeach
                                         </select>
@@ -206,7 +209,7 @@
                                     <div class="p-1 flex bg-white w-full">
                                         <select id="blood" name="blood" class="bg-gray-50 focus:ring-indigo-500 focus:border-indigo-500 flex-1 block rounded-md sm:text-sm border-gray-300">
                                             <option disabled selected value>Select blood group</option>
-                                            @foreach ( $blood as $b )
+                                            @foreach ( App\Models\Student::$blood as $b )
                                                 <option>{{ $b }}</option>
                                             @endforeach
                                         </select>
