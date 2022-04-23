@@ -36,7 +36,9 @@
     </div>
         <div class="table-container w-full lg:w-4/5">
             <form action="{{ route('student.store') }}" method="POST">
-                {{ csrf_field() }}
+                @csrf    
+                @method('PATCH')
+
                 <div class="mx-auto">
                     <div class="mt-2 px-5 rounded-lg overflow-hidden border pb-10 shadow-lg bg-white">
                         <div class="table-title border-b border-gray-400">
@@ -47,10 +49,7 @@
                             <div class="flex-1 flex flex-col md:flex-row">
                                 <div class="flex-1 mx-2">
                                     <div class="p-1 bg-white w-full">
-                                        <input type="text" name="name" id="" class="focus:ring-indigo-500 focus:border-indigo-500 flex-1 block w-full rounded-md sm:text-sm border-gray-300" placeholder="Name" value=" {{ old('name') }}">
-                                        @method('PUT')
-                                        @csrf                                    
-
+                                        <input type="text" name="name" id="" class="focus:ring-indigo-500 focus:border-indigo-500 flex-1 block w-full rounded-md sm:text-sm border-gray-300" placeholder="Name">                                
                                         @if($errors->has('name'))
                                             <small class="font-bold text-red-500">
                                                 {{$errors->first('name')}}

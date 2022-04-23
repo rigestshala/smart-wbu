@@ -1,69 +1,43 @@
 @extends('components.master', ['title' => 'Students'])
 @section('content')
 
-<div class="relative overflow-x-auto shadow-md sm:rounded-lg md:m-10">
-    <table class="w-full text-sm text-left text-gray-500 dark:text-gray-400">
-        <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
+<div class="relative overflow-x-auto shadow-md rounded-lg">
+    <table class="w-full text-sm text-left text-gray-50">
+        <thead class="text-xs text-gray-100 uppercase bg-gray-500">
             <tr>
-                <th scope="col" class="px-6 py-3">
-                    ID
-                </th>
-                <th scope="col" class="px-6 py-3">
-                    Name/Father/Surname
-                </th>
-                <th scope="col" class="px-6 py-3">
-                    Gender
-                </th>
-                <th scope="col" class="px-6 py-3">
-                    Birthdate
-                </th>
-                <th scope="col" class="px-6 py-3">
-                    Birthplace
-                </th>
-                <th scope="col" class="px-6 py-3">
-                    Email
-                </th>
-                <th scope="col" class="px-6 py-3">
-                    Phone
-                </th>
-                <th scope="col" class="px-6 py-3">
-                    <span class="sr-only">Action</span>
-                </th>
+                <th scope="col" class="px-6 py-3">ID</th>
+                <th scope="col" class="px-6 py-3">Name/Father/Surname</th>
+                <th scope="col" class="px-6 py-3">Gender</th>
+                <th scope="col" class="px-6 py-3">Birthdate</th>
+                <th scope="col" class="px-6 py-3">Birthplace</th>
+                <th scope="col" class="px-6 py-3">Email</th>
+                <th scope="col" class="px-6 py-3">Phone</th>
             </tr>
         </thead>
-        <tbody>
+        <tbody x-data="{}">
             @foreach($students as $student)
-                <tr class="border-b dark:bg-gray-800 dark:border-gray-700 odd:bg-white even:bg-gray-50 odd:dark:bg-gray-800 even:dark:bg-gray-700">
-                    <td class="px-6 py-4">
+                <tr class="border-b text-neutral-500 even:bg-neutral-50 odd:bg-neutral-200 hover:bg-gray-700 hover:text-gray-100 transition-colors cursor-pointer"
+                    @click="() => window.location = '{{ route('student.show', $student->id) }}'">
+                    <td class="px-6 py-1">
                         {{ $student->id }}
                      </td>
-                    <td scope="row" class="px-6 py-4 font-medium text-gray-900 dark:text-white">
+                    <td scope="row" class="px-6 py-1 font-medium">
                        {{ $student->name }} {{ $student->father_name }} {{ $student->surname }}
                     </td>
-                    <td class="px-6 py-4">
+                    <td class="px-6 py-1">
                        {{ $student->gender }}
                     </td>
-                    <td class="px-6 py-4">
+                    <td class="px-6 py-1">
                         {{ $student->birthdate }}
                     </td>
-                    <td class="px-6 py-4">
+                    <td class="px-6 py-1">
                         {{ $student->birth_place }}
                     </td>
-                    <td class="px-6 py-4">
+                    <td class="px-6 py-1">
                         {{ $student->email }}
                     </td>
-                    <td class="px-6 py-4">
+                    <td class="px-6 py-1">
                         {{ $student->phone }}
-                    </td>
-                    <td class="px-6 py-4 text-right">
-                        <div class="flex">
-                            <a href="{{ route('student.show', $student->id) }}" type="button" class="bg-yellow-500 hover:bg-yellow-600 text-white font-bold py-2 px-4 rounded">
-                                Details
-                            </a>
-                            <a href="#" type="button" class="ml-2 bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-4 rounded">
-                                Delete
-                            </a>
-                        </div>
                     </td>
                 </tr>
             @endforeach
