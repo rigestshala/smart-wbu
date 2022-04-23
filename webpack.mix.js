@@ -32,7 +32,7 @@ Mix.listen('configReady', function(config) {
 });
 
 mix.ts("resources/assets/js/app.js", "public/js")
-    .css("resources/assets/css/app.css", "public/css")
+    .postCss("resources/assets/css/app.css", "public/css")
     .tailwind()
     .version()
     .sourceMaps(

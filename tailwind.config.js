@@ -6,6 +6,9 @@ module.exports = {
   purge: [
     './resources/**/*.blade.php',
     './resources/**/*.js',
+    "./node_modules/@themesberg/**/*.js",
+  ],
+  content: [
   ],
   darkMode: false, // or 'media' or 'class'
   theme: {

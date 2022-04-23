@@ -7,9 +7,6 @@
     
     <link rel="shortcut icon" href="/favicon.png" type="image/x-icon">
     <link href="{{ asset('css/app.css') }}" rel="stylesheet"> 
-    <script src="{{ asset('js/app.js') }}"></script>
-
-    <script src="https://unpkg.com/flowbite@1.4.1/dist/datepicker.js"></script>
 </head>
 <body>
     @if( true || Auth::user() )
@@ -40,5 +37,7 @@
     @else
         @yield('login')
     @endif
+
+    <script src="{{ asset('js/app.js') }}"></script>
 </body>
 </html>

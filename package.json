@@ -10,6 +10,7 @@
     "production": "mix --production"
   },
   "dependencies": {
+    "@themesberg/tailwind-datepicker": "^1.1.0",
     "alpinejs": "^3.9.6",
     "axios": "^0.26.1",
     "cross-env": "^7.0.3",
