@@ -39,7 +39,7 @@
                     @endphp
 
                     @foreach( $tabs as $key => $label )
-                        <div class="border-b border-gray-200 p-2 rounded-lg"
+                        <div class="border-b border-gray-200 p-2 rounded-lg cursor-pointer"
                             :class="{ 'bg-yellow-300 text-red-500': tab === '{{ $key }}' }"
                             @click.prevent="tab = '{{ $key }}'; window.location.hash = '{{ $key }}'">{{ $label }}</div>
                     @endforeach

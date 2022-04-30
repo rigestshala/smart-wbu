@@ -23,7 +23,7 @@ class Student extends Model
         'gender',
         'birthdate',
         'birth_place',
-        'country_id',
+        'birth_country',
         'document_type',
         'personal_number',
         'status',
