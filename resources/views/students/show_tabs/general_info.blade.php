@@ -112,9 +112,9 @@
                           @endforeach
                       </select>
                   </div> 
-                  @if($errors->has('birth_country'))
+                  @if($errors->has('country_id'))
                       <small class="font-bold text-red-500">
-                          {{$errors->first('birth_country')}}
+                          {{$errors->first('country_id')}}
                       </small>
                   @endif   
               </div>

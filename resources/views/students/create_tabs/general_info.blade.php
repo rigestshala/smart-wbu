@@ -104,16 +104,16 @@
         <div class="flex-1 flex flex-col md:flex-row">
             <div class="flex-1 mx-2">
                 <div class="p-1 bg-white flex w-full">
-                    <select id="birth_country" name="birth_country" class="bg-gray-50 focus:ring-indigo-500 focus:border-indigo-500 flex-1 block rounded-md sm:text-sm border-gray-300">
+                    <select id="country_id" name="country_id" class="bg-gray-50 focus:ring-indigo-500 focus:border-indigo-500 flex-1 block rounded-md sm:text-sm border-gray-300">
                         <option disabled selected value>Select birth country</option>
                         @foreach ($countries as $country )
                             <option value="{{ $country->id }}">{{ $country->name }}</option>
                         @endforeach
                     </select>
                 </div>   
-                @if($errors->has('birth_country'))
+                @if($errors->has('country_id'))
                     <small class="font-bold text-red-500">
-                        {{$errors->first('birth_country')}}
+                        {{$errors->first('country_id')}}
                     </small>
                 @endif 
             </div>
