@@ -16,15 +16,16 @@
             <!-- Top Menu -->
             @include('components.top')
             <!-- Content -->
-            <div class="flex flex-col px-8 xs:mt-12 mt-24 [83px]">
+            <div class="flex flex-col px-8 xs:mt-12 mt-[83px]">
                 @if(isset($title))
                     <h2 class="text-2xl font-medium mb-10">{{ $title }}</h2>
                 @endif
 
                 @if (session('status'))
-                    <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded relative" role="alert">
+                    <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded relative mb-4" role="alert" 
+                        x-data="{open: true}" x-init="setTimeout( ()=> open = false, 3000)" x-show="open">
                         <strong class="font-bold">{{ session('status') }}</strong>
-                        <span class="absolute top-0 bottom-0 right-0 px-4 py-3">
+                        <span class="absolute top-0 bottom-0 right-0 px-4 py-3 cursor-pointer" @click="() => open = false">
                             @svg('icons/cross', 'h-6 w-6 text-green-500')
                         </span>
                     </div>
