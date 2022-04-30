@@ -8,7 +8,7 @@
           <div class="flex-1 flex flex-col md:flex-row">
               <div class="flex-1 mx-2">
                   <div class="p-1 bg-white">
-                      <textarea type="text" name="student_address" id="student_address" rows="4" cols="50" class="focus:ring-indigo-500 focus:border-indigo-500 flex-1 block w-full rounded-md sm:text-sm border-gray-300" value="{{ $student->name }}"> </textarea>
+                      <textarea type="text" name="student_address" id="student_address" rows="4" cols="50" class="focus:ring-indigo-500 focus:border-indigo-500 flex-1 block w-full rounded-md sm:text-sm border-gray-300" value="{{ old('name') ?: $student->name }}"> </textarea>
                       @if($errors->has('student_address'))
                           <small class="font-bold text-red-500">
                               {{$errors->first('student_address')}}
@@ -23,7 +23,7 @@
           <div class="flex-1 flex flex-col md:flex-row">
               <div class="flex-1 mx-2">
                   <div class="p-1 bg-white">
-                      <input type="text" name="student_district" id="student_district" class="focus:ring-indigo-500 focus:border-indigo-500 flex-1 block w-full rounded-md sm:text-sm border-gray-300" placeholder="District" value="{{ $student->surname }}">
+                      <input type="text" name="student_district" id="student_district" class="focus:ring-indigo-500 focus:border-indigo-500 flex-1 block w-full rounded-md sm:text-sm border-gray-300" placeholder="District" value="{{ old('surname') ?: $student->surname }}">
                       @if($errors->has('student_district'))
                           <small class="font-bold text-red-500">
                               {{$errors->first('student_district')}}
@@ -38,7 +38,7 @@
           <div class="flex-1 flex flex-col md:flex-row">
               <div class="flex-1 mx-2">
                   <div class="p-1 bg-white">
-                      <input type="text" name="student_municipality" id="student_municipality" class="focus:ring-indigo-500 focus:border-indigo-500 flex-1 block w-full rounded-md sm:text-sm border-gray-300" placeholder="Municipality" value="{{ $student->father_name }}">
+                      <input type="text" name="student_municipality" id="student_municipality" class="focus:ring-indigo-500 focus:border-indigo-500 flex-1 block w-full rounded-md sm:text-sm border-gray-300" placeholder="Municipality" value="{{ old('father_name') ?: $student->father_name }}">
                       @if($errors->has('student_municipality'))
                           <small class="font-bold text-red-500">
                               {{$errors->first('student_municipality')}}
@@ -53,7 +53,7 @@
           <div class="flex-1 flex flex-col md:flex-row">
               <div class="flex-1 mx-2">
                   <div class="p-1 bg-white">
-                      <input type="text" name="student_city" id="student_city" class="focus:ring-indigo-500 focus:border-indigo-500 flex-1 block w-full rounded-md sm:text-sm border-gray-300" placeholder="City" value="{{ $student->name }}">
+                      <input type="text" name="student_city" id="student_city" class="focus:ring-indigo-500 focus:border-indigo-500 flex-1 block w-full rounded-md sm:text-sm border-gray-300" placeholder="City" value="{{ old('name') ?: $student->name }}">
                       @if($errors->has('student_city'))
                           <small class="font-bold text-red-500">
                               {{$errors->first('student_city')}}
@@ -82,9 +82,6 @@
                   @endif   
               </div>
           </div>
-      </div>
-      <div class="float-right py-4 pr-3">
-          <button type="submit" class="bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 rounded">Save Changes</button>
       </div>
   </div>
 </div>

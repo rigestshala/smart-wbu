@@ -8,9 +8,15 @@
                 @csrf    
                 @foreach(['general_info', 'family', 'family_address', 'student_address'] as $key)
                     <div class="mx-auto" x-show="tab == '{{ $key }}'">
-                        @include("students.create_tabs.{$key}")
+                        @php
+                            $student = new App\Models\Student
+                        @endphp
+                        @include("students.tabs.{$key}")
                     </div>
                 @endforeach
+                <div class="float-right py-4 pr-3">
+                    <button type="submit" class="bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 rounded">Register</button>
+                </div>
             </form>
         </div>
         <div class="sidebar w-full lg:w-1/5 mb-4">

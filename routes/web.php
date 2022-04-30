@@ -20,10 +20,3 @@ Route::get('/', [DisplayController::class, 'index'])->name('index');
 
 Route::resource('student', StudentController::class)
   ->only(['show', 'update', 'create', 'store']);
-
-// Route::prefix('student')->group(function(){
-//   Route::get('create', [StudentController::class, 'index'])->name('student.create');
-//   Route::post('create', [StudentController::class, 'create'])->name('student.store');
-//   Route::get('{id}', [StudentController::class, 'details'])->name('student.show');
-//   Route::post('{id}', [StudentController::class, 'update'])->name('student.update');
-// });

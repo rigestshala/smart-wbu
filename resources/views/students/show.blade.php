@@ -9,14 +9,17 @@
         <div class="table-container w-full lg:w-4/5">
             <form action="{{ route('student.update', $student->id) }}" method="POST">
                 @csrf
-                @method('PUT')
+                @method('PATCH')
 
-                <input type="hidden" name="_method" value="PATCH">
                 @foreach(['general_info', 'family', 'family_address', 'student_address'] as $key)
                     <div class="mx-auto" x-show="tab == '{{ $key }}'">
-                        @include("students.show_tabs.{$key}")
+                        @include("students.tabs.{$key}")
                     </div>
                 @endforeach
+
+                <div class="float-right py-4 pr-3">
+                    <button type="submit" class="bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 rounded">Save Changes</button>
+                </div>
             </form>
         </div>
 
@@ -45,7 +48,7 @@
                     @endforeach
 
                 </div>
-            </div>  
+            </div>
         </div>
     </div>
 </div>    

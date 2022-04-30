@@ -8,7 +8,7 @@
           <div class="flex-1 flex flex-col md:flex-row">
               <div class="flex-1 mx-2">
                   <div class="p-1 bg-white">
-                      <input type="text" name="name" id="" class="focus:ring-indigo-500 focus:border-indigo-500 flex-1 block w-full rounded-md sm:text-sm border-gray-300" placeholder="Name" value="{{ $student->name }}">
+                      <input type="text" name="name" id="" class="focus:ring-indigo-500 focus:border-indigo-500 flex-1 block w-full rounded-md sm:text-sm border-gray-300" placeholder="Name" value="{{ old('name') ?: $student->name }}">
                       @if($errors->has('name'))
                           <small class="font-bold text-red-500">
                               {{$errors->first('name')}}
@@ -23,7 +23,7 @@
           <div class="flex-1 flex flex-col md:flex-row">
               <div class="flex-1 mx-2">
                   <div class="p-1 bg-white">
-                      <input type="text" name="surname" id="" class="focus:ring-indigo-500 focus:border-indigo-500 flex-1 block w-full rounded-md sm:text-sm border-gray-300" placeholder="Surname" value="{{ $student->surname }}">
+                      <input type="text" name="surname" id="" class="focus:ring-indigo-500 focus:border-indigo-500 flex-1 block w-full rounded-md sm:text-sm border-gray-300" placeholder="Surname" value="{{ old('surname') ?: $student->surname }}">
                       @if($errors->has('surname'))
                           <small class="font-bold text-red-500">
                               {{$errors->first('surname')}}
@@ -38,7 +38,7 @@
           <div class="flex-1 flex flex-col md:flex-row">
               <div class="flex-1 mx-2">
                   <div class="p-1 bg-white">
-                      <input type="text" name="father_name" id="" class="focus:ring-indigo-500 focus:border-indigo-500 flex-1 block w-full rounded-md sm:text-sm border-gray-300" placeholder="Father's Name" value="{{ $student->father_name }}">
+                      <input type="text" name="father_name" id="" class="focus:ring-indigo-500 focus:border-indigo-500 flex-1 block w-full rounded-md sm:text-sm border-gray-300" placeholder="Father's Name" value="{{ old('father_name') ?: $student->father_name }}">
                       @if($errors->has('father_name'))
                           <small class="font-bold text-red-500">
                               {{$errors->first('father_name')}}
@@ -75,7 +75,7 @@
                       <div class="flex absolute inset-y-0 left-0 items-center pl-3 pointer-events-none">
                           <svg class="w-5 h-5 text-gray-500 dark:text-gray-400" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"></path></svg>
                       </div>
-                      <input datepicker type="text" name="birthdate" class="w-full bg-gray-50 focus:ring-indigo-500 pl-10 focus:border-indigo-500 flex-1 block rounded-md sm:text-sm border-gray-300" placeholder="Select date" value="{{ $student->birthdate }}">
+                      <input datepicker type="text" name="birthdate" class="w-full bg-gray-50 focus:ring-indigo-500 pl-10 focus:border-indigo-500 flex-1 block rounded-md sm:text-sm border-gray-300" placeholder="Select date" value="{{ old('birthdate') ?: $student->birthdate }}">
                     </div>
                      @if($errors->has('birthdate'))
                         <small class="font-bold text-red-500">
@@ -90,7 +90,7 @@
           <div class="flex-1 flex flex-col md:flex-row">
               <div class="flex-1 mx-2">
                   <div class="p-1 bg-white">
-                      <input type="text" name="birth_place" id="birth_place" class="focus:ring-indigo-500 focus:border-indigo-500 flex-1 block w-full rounded-md sm:text-sm border-gray-300" placeholder="Birth Place" value="{{ $student->birth_place }}">
+                      <input type="text" name="birth_place" id="birth_place" class="focus:ring-indigo-500 focus:border-indigo-500 flex-1 block w-full rounded-md sm:text-sm border-gray-300" placeholder="Birth Place" value="{{ old('birth_place') ?: $student->birth_place }}">
                       @if($errors->has('birth_place'))
                           <small class="font-bold text-red-500">
                               {{$errors->first('birth_place')}}
@@ -130,7 +130,7 @@
                               <option @if ($student->document_type == $d) selected="selected" @endif>{{ $d }}</option>
                           @endforeach
                       </select>
-                      <input type="text" name="personal_number" id="personal_number" class="focus:ring-indigo-500 focus:border-indigo-500 flex-1 block w-full rounded-md sm:text-sm border-gray-300" placeholder="Number" value="{{ $student->personal_number }}">
+                      <input type="text" name="personal_number" id="personal_number" class="focus:ring-indigo-500 focus:border-indigo-500 flex-1 block w-full rounded-md sm:text-sm border-gray-300" placeholder="Number" value="{{ old('personal_number') ?: $student->personal_number }}">
                   </div>
                   @if($errors->has('personal_number'))
                       <small class="font-bold text-red-500">
@@ -237,7 +237,7 @@
           <div class="flex-1 flex flex-col md:flex-row">
               <div class="flex-1 mx-2">
                   <div class="p-1 bg-white">
-                      <input type="email" name="email" id="email" class="focus:ring-indigo-500 focus:border-indigo-500 flex-1 block w-full rounded-md sm:text-sm border-gray-300" placeholder="Email" value="{{ $student->email }}">
+                      <input type="email" name="email" id="email" class="focus:ring-indigo-500 focus:border-indigo-500 flex-1 block w-full rounded-md sm:text-sm border-gray-300" placeholder="Email" value="{{ old('email') ?: $student->email }}">
                       @if($errors->has('email'))
                           <small class="font-bold text-red-500">
                               {{$errors->first('email')}}
@@ -252,7 +252,7 @@
           <div class="flex-1 flex flex-col md:flex-row">
               <div class="flex-1 mx-2">
                   <div class="p-1 bg-white">
-                      <input type="tel" name="phone" id="phone" class="focus:ring-indigo-500 focus:border-indigo-500 flex-1 block w-full rounded-md sm:text-sm border-gray-300" placeholder="Phone Number" value="{{ $student->phone }}">
+                      <input type="tel" name="phone" id="phone" class="focus:ring-indigo-500 focus:border-indigo-500 flex-1 block w-full rounded-md sm:text-sm border-gray-300" placeholder="Phone Number" value="{{ old('phone') ?: $student->phone }}">
                       @if($errors->has('phone'))
                           <small class="font-bold text-red-500">
                               {{$errors->first('phone')}}
@@ -261,9 +261,6 @@
                   </div>    
               </div>
           </div>
-      </div>
-      <div class="float-right py-4 pr-3">
-          <button type="submit" class="bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 rounded">Save Changes</button>
       </div>
   </div>
 </div>
