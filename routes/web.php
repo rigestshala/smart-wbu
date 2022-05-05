@@ -20,3 +20,5 @@ Route::get('/', [DisplayController::class, 'index'])->name('index');
 
 Route::resource('student', StudentController::class)
   ->only(['show', 'update', 'create', 'store']);
+
+Route::get('/personnel/index', [DisplayController::class, 'personnel'])->name('personnel');

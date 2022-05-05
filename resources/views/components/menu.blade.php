@@ -27,6 +27,7 @@
       'Dashboard' => [ 'link' => '/dashboard', 'icon' => 'icons/dashboard' ],
       'Students' => [ 'link' => route('index'), 'icon' => 'icons/academic' ],
       'Registrations' => [ 'link' => route('student.create'), 'icon' => 'icons/user-plus' ],
+      'Personel' => [ 'link' => route('personnel'), 'icon' => 'icons/user-plus' ],
       // 'Courses' => [ 'link' => '/courses', 'icon' => 'icons/course', 'show' => $ongoing ],
       // 'Timetable' => [ 'link' => '/timetable', 'icon' => 'icons/calendar-week', 'show' => $ongoing ],
       // 'Course Selection' => [ 'link' => '/course-selection', 'icon' => 'icons/course-selection' ],
