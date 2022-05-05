@@ -61,14 +61,14 @@
     </div>
 
     <!-- Modal -->
-    <div class="absolute top-0 left-0 justify-center p-10 overflow-y-auto overflow-x-hidden"
+    <div class="absolute top-14 md:top-0 left-0 justify-center p-4 md:p-10 overflow-y-auto overflow-x-hidden"
          x-show="isModalOpen">
         <div class="relative p-4 z-10 w-full" role="dialog" tabindex="-1"
             x-on:click.away="isModalOpen = false"
             x-cloak
             x-transition>
             <div class="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity"></div>
-            <div class="relative bg-white rounded-lg shadow dark:bg-gray-700"  x-on:click.away="isModalOpen = false">
+            <div class="relative bg-white rounded-lg shadow _dark:bg-gray-700 p-2 md:p-0"  x-on:click.away="isModalOpen = false">
                 <!-- Modal header -->
                 <div class="flex justify-between items-center p-5 rounded-t border-b dark:border-gray-800">
                     <h3 class="text-xl font-bold text-red-900 dark:text-white">
@@ -79,7 +79,7 @@
                     </button>
                 </div>
                 <!-- Modal body -->
-                <div class="w-full bg-gray-400">
+                <div class="w-full bg-gray-400 p-2 md:p-0">
                     <div class="flex flex-col md:flex-row items-center">
                         <button type="button" class="ml-2 mt-2 mr-2 p-2 bg-white rounded-t border-t-2 border-x-2 border-white font-bold w-full md:w-auto">General Info</button>
                         <button type="button" class="md:mr-2 mt-2 p-2 bg-gray-200 rounded-t border-t-2 border-x-2 border-white font-semibold text-gray-500 hover:bg-white hover:text-black w-full md:w-auto">Academic Info</button>
@@ -159,9 +159,9 @@
                             </div>
                             <div class="flex flex-col md:flex-row items-center pb-1">
                                 <div class="md:w-56 font-bold h-6 md:ml-4 text-gray-800">Birth Place <span class="text-red-600">*</span>:</div>
-                                <div class="p-1 bg-white flex w-full md:w-2/3 flex">
-                                    <div class="w-1/3 mr-2">
-                                        <input type="text" name="birth_place" id="birth_place" class="mr-2 focus:ring-indigo-500 focus:border-indigo-500 flex-1 block sm:text-sm border-gray-300" placeholder="type birthplace">
+                                <div class="p-1 bg-white flex w-full md:w-2/3 flex flex-col md:flex-row gap-2">
+                                    <div class="w-full md:w-1/3">
+                                        <input type="text" name="birth_place" id="birth_place" class="focus:ring-indigo-500 focus:border-indigo-500 flex-1 block sm:text-sm border-gray-300 w-full" placeholder="type birthplace">
                                     </div>
                                     <select id="country_id" name="country_id" class="bg-gray-50 focus:ring-indigo-500 focus:border-indigo-500 flex-1 block sm:text-sm border-gray-300">
                                         <option disabled selected value>Select birth country</option>
@@ -193,14 +193,14 @@
                             </div>
                             <div class="flex flex-col md:flex-row items-center pb-1">
                                 <div class="md:w-56 font-bold h-6 md:ml-4 text-gray-800">ID Document Type/ID No</div>
-                                <div class="p-1 bg-white flex w-full md:w-2/3 flex">
+                                <div class="p-1 bg-white flex w-full md:w-2/3 flex flex-col md:flex-row gap-2">
                                     <select id="document_type" name="document_type" class="bg-gray-50 focus:ring-indigo-500 focus:border-indigo-500 flex-1 block sm:text-sm border-gray-300">
                                         <option disabled selected value>Select id document type</option>
                                         {{-- @foreach ($countries as $country )
                                             <option value="{{ $country->id }}" @if ($student->country_id == $country->id) selected="selected" @endif >{{ $country->name }}</option>
                                         @endforeach --}}
                                     </select>
-                                    <input type="text" name="id_number" id="id_number" class="ml-2 focus:ring-indigo-500 focus:border-indigo-500 flex-1 block sm:text-sm border-gray-300" placeholder="type id number">
+                                    <input type="text" name="id_number" id="id_number" class="focus:ring-indigo-500 focus:border-indigo-500 flex-1 block sm:text-sm border-gray-300" placeholder="type id number">
                                     @if($errors->has('id_number'))
                                         <small class="font-bold text-red-500">
                                             {{$errors->first('id_number')}}
