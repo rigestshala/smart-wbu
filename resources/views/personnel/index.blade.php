@@ -3,7 +3,7 @@
 
 <div  x-data="{'isModalOpen': false}" x-on:keydown.escape="isModalOpen=false">
     <div class="py-4 pr-3">
-        <button type="button" class="bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 rounded" x-on:click="isModalOpen = true">+ Add New Personnel</button>
+        <button type="button" class="bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 rounded" @click="() => isModalOpen = true">+ Add New Personnel</button>
     </div>
 
     <div class="relative z-0 overflow-x-hidden shadow-md rounded-lg">
@@ -213,9 +213,7 @@
                         <button data-modal-toggle="large-modal" type="button" class="text-white bg-blue-700 hover:bg-blue-800 py-1 px-3 rounded font-medium md:text-lg w-full md:w-auto">Save All</button>
                     </div>
                 </div>
-            </div>
         </div>
     </div>
-</div>
-  
+
 @endsection
