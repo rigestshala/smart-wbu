@@ -4,16 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ config('app.name') }}</title>
-    
+
     <link rel="shortcut icon" href="/favicon.png" type="image/x-icon">
     <link href="{{ asset('css/app.css') }}" rel="stylesheet">
-    
+
 </head>
 <body>
     @if( true || Auth::user() )
     <div class="flex mb-12 relative">
         @include('components.menu')
-        <div class="flex flex-col flex-grow w-full md:w-9/12 lg:w-9/12">
+        <div class="relative flex flex-col flex-grow w-full md:w-9/12 lg:w-9/12">
             <!-- Top Menu -->
             @include('components.top')
             <!-- Content -->
@@ -23,7 +23,7 @@
                 @endif
 
                 @if (session('status'))
-                    <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded relative mb-4" role="alert" 
+                    <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded relative mb-4" role="alert"
                         x-data="{open: true}" x-init="setTimeout( ()=> open = false, 3000)" x-show="open">
                         <strong class="font-bold">{{ session('status') }}</strong>
                         <span class="absolute top-0 bottom-0 right-0 px-4 py-3 cursor-pointer" @click="() => open = false">
