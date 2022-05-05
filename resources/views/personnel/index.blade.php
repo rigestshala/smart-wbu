@@ -145,11 +145,11 @@
                             </div>
                             <div class="flex flex-col md:flex-row items-center pb-1">
                                 <div class="md:w-56 font-bold h-6 md:ml-4 text-gray-800">Birthdate <span class="text-red-600">*</span>:</div>
-                                <div class="relative w-full">
+                                <div class="relative md:ml-1">
                                     <div class="flex absolute inset-y-0 left-0 items-center pl-3 pointer-events-none">
                                         <svg class="w-5 h-5 text-gray-500 dark:text-gray-400" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"></path></svg>
                                     </div>
-                                    <input datepicker type="text" name="birthdate" class="bg-gray-50 focus:ring-indigo-500 pl-10 focus:border-indigo-500 flex-1 sm:text-sm border-gray-300" placeholder="Select date">
+                                    <input datepicker type="text" name="birthdate" class="w-full bg-gray-50 focus:ring-indigo-500 pl-10 focus:border-indigo-500 flex-1 sm:text-sm border-gray-300" placeholder="Select date">
                                 </div>
                                 @if($errors->has('birthdate'))
                                     <small class="font-bold text-red-500">
@@ -159,9 +159,10 @@
                             </div>
                             <div class="flex flex-col md:flex-row items-center pb-1">
                                 <div class="md:w-56 font-bold h-6 md:ml-4 text-gray-800">Birth Place <span class="text-red-600">*</span>:</div>
-                                <div class="p-1 bg-white flex w-full md:w-1/2 flex">
-                                    <input type="text" name="birth_place" id="birth_place" class="mr-2 focus:ring-indigo-500 focus:border-indigo-500 flex-1 block sm:text-sm border-gray-300" placeholder="type birthplace">
-                                                                        
+                                <div class="p-1 bg-white flex w-full md:w-2/3 flex">
+                                    <div class="w-1/3 mr-2">
+                                        <input type="text" name="birth_place" id="birth_place" class="mr-2 focus:ring-indigo-500 focus:border-indigo-500 flex-1 block sm:text-sm border-gray-300" placeholder="type birthplace">
+                                    </div>                                    
                                     <select id="country_id" name="country_id" class="bg-gray-50 focus:ring-indigo-500 focus:border-indigo-500 flex-1 block sm:text-sm border-gray-300">
                                         <option disabled selected value>Select birth country</option>
                                         {{-- @foreach ($countries as $country )
@@ -176,9 +177,9 @@
                                 </div>
                             </div>
                             <div class="flex flex-col md:flex-row items-center pb-1">
-                                <div class="md:w-56 font-bold h-6 md:ml-4 text-gray-800">Gender</div>
+                                <div class="md:w-56 font-bold h-6 md:ml-4 text-gray-800">Gender <span class="text-red-600">*</span>:</div>
                                 <div class="p-1 bg-white flex w-full md:w-1/2 flex w-1/2">
-                                    <select id="gender" name="gender" class="bg-gray-50 focus:ring-indigo-500 focus:border-indigo-500 flex-1 block rounded-md sm:text-sm border-gray-300">
+                                    <select id="gender" name="gender" class="bg-gray-50 focus:ring-indigo-500 focus:border-indigo-500 flex-1 block sm:text-sm border-gray-300">
                                         {{-- @foreach ( App\Models\Student::$gender as $g )
                                             <option @if ($student->gender == $g) selected="selected" @endif>{{ $g }}</option>
                                         @endforeach --}}
@@ -186,6 +187,34 @@
                                     @if($errors->has('gender'))
                                         <small class="font-bold text-red-500">
                                             {{$errors->first('gender')}}
+                                        </small>
+                                    @endif
+                                </div>  
+                            </div>
+                            <div class="flex flex-col md:flex-row items-center pb-1">
+                                <div class="md:w-56 font-bold h-6 md:ml-4 text-gray-800">ID Document Type/ID No</div>
+                                <div class="p-1 bg-white flex w-full md:w-2/3 flex">
+                                    <select id="document_type" name="document_type" class="bg-gray-50 focus:ring-indigo-500 focus:border-indigo-500 flex-1 block sm:text-sm border-gray-300">
+                                        <option disabled selected value>Select id document type</option>
+                                        {{-- @foreach ($countries as $country )
+                                            <option value="{{ $country->id }}" @if ($student->country_id == $country->id) selected="selected" @endif >{{ $country->name }}</option>
+                                        @endforeach --}}
+                                    </select>
+                                    <input type="text" name="id_number" id="id_number" class="ml-2 focus:ring-indigo-500 focus:border-indigo-500 flex-1 block sm:text-sm border-gray-300" placeholder="type id number">                               
+                                    @if($errors->has('id_number'))
+                                        <small class="font-bold text-red-500">
+                                            {{$errors->first('id_number')}}
+                                        </small>
+                                    @endif    
+                                </div>
+                            </div>
+                            <div class="flex flex-col md:flex-row items-center pb-1">
+                                <div class="md:w-56 font-bold h-6 md:ml-4 text-gray-800">Social Security No: </div>
+                                <div class="p-1 bg-white flex w-full md:w-1/2">
+                                    <input type="text" name="security_number" id="" class="focus:ring-indigo-500 focus:border-indigo-500 flex-1 block w-2/3 sm:text-sm border-gray-300" placeholder="type social security">
+                                    @if($errors->has('security_number')) 
+                                        <small class="font-bold text-red-500">
+                                            {{$errors->first('security_number')}}
                                         </small>
                                     @endif
                                 </div>  
