@@ -79,151 +79,34 @@
                     </button>
                 </div>
                 <!-- Modal body -->
-                <div class="w-full bg-gray-400 p-2 md:p-0">
-                    <div class="flex flex-col md:flex-row items-center">
-                        <button type="button" class="ml-2 mt-2 mr-2 p-2 bg-white rounded-t border-t-2 border-x-2 border-white font-bold w-full md:w-auto">General Info</button>
-                        <button type="button" class="md:mr-2 mt-2 p-2 bg-gray-200 rounded-t border-t-2 border-x-2 border-white font-semibold text-gray-500 hover:bg-white hover:text-black w-full md:w-auto">Academic Info</button>
-                        <button type="button" class="md:mr-2 mt-2 p-2 bg-gray-200 rounded-t border-t-2 border-x-2 border-white font-semibold text-gray-500 hover:bg-white hover:text-black w-full md:w-auto">Appointments</button>
-                        <button type="button" class="md:mr-2 mt-2 p-2 bg-gray-200 rounded-t border-t-2 border-x-2 border-white font-semibold text-gray-500 hover:bg-white hover:text-black w-full md:w-auto">Publications & Activities</button>
-                        <button type="button" class="md:mr-2 mt-2 p-2 bg-gray-200 rounded-t border-t-2 border-x-2 border-white font-semibold text-gray-500 hover:bg-white hover:text-black w-full md:w-auto">Contact Info</button>
-                        <button type="button" class="md:mr-2 mt-2 p-2 bg-gray-200 rounded-t border-t-2 border-x-2 border-white font-semibold text-gray-500 hover:bg-white hover:text-black w-full md:w-auto">Documents</button>
+                <div x-data="{ tab: window.location.hash ? window.location.hash.substring(1) : 'general_info' }">
+                    <div class="w-full bg-gray-400 p-2 md:p-0">
+                        <div class="flex flex-col md:flex-row items-center">
+                            @php
+                                $tabs = [
+                                    'general_info' => 'General Info',
+                                    'academic_info' => 'Academic Info',
+                                    'appointments' => 'Appointments',
+                                    'publications_activities' => 'Publications & Activities',
+                                    'contact_info' => 'Contact Info',
+                                    'documents' => 'Documents',
+                                ]
+                            @endphp
+                            @foreach( $tabs as $key => $label )
+                                <button type="button" class="md:mx-1 mt-2 p-2 bg-gray-200 rounded-t border-t-2 border-x-2 border-white font-semibold text-gray-500 hover:bg-white hover:text-black w-full md:w-auto"
+                                    :class="{ 'bg-white font-bold': tab === '{{ $key }}' }"
+                                    @click.prevent="tab = '{{ $key }}'; window.location.hash = '{{ $key }}'">{{ $label }}</button>
+                            @endforeach
+                        </div>
                     </div>
-                </div>
-                <div class="grid grid-cols-3 gap-4 my-6">
-                    <div class="col-span-3 md:col-span-2">
-                        <form action="#" method="POST">
-                            @csrf
-                            <div class="flex flex-col md:flex-row items-center pb-1">
-                                <div class="md:w-56 font-bold h-6 md:ml-4 text-gray-800">Title <span class="text-red-600">*</span>:</div>
-                                <div class="p-1 bg-white flex w-full md:w-1/2">
-                                    <select id="title" name="title" class="bg-gray-50 focus:ring-indigo-500 focus:border-indigo-500 flex-1 sm:text-sm border-gray-300">
-                                        <option disabled selected value>Select personnel</option>
-                                        <option value="#">option</option>
-                                        <option value="#">option</option>
-                                        <option value="#">option</option>
-                                        <option value="#">option</option>
-                                    </select>
-                                    @if($errors->has('title'))
-                                        <small class="font-bold text-red-500">
-                                            {{$errors->first('title')}}
-                                        </small>
-                                    @endif
-                                </div>
+                    <form action="#" method="POST">
+                        @csrf
+                        @foreach(['general_info', 'academic_info', 'appointments', 'publications_activities', 'contact_info', 'documents'] as $key)
+                            <div class="mx-auto" x-show="tab == '{{ $key }}'">
+                                @include("personnel.tabs.{$key}")
                             </div>
-                            <div class="flex flex-col md:flex-row items-center pb-1">
-                                <div class="md:w-56 font-bold h-6 md:ml-4 text-gray-800">Name <span class="text-red-600">*</span>:</div>
-                                <div class="p-1 bg-white flex w-full md:w-1/2">
-                                    <input type="text" name="name" id="" class="focus:ring-indigo-500 focus:border-indigo-500 flex-1 w-full sm:text-sm border-gray-300" placeholder="type personnel name">
-                                    @if($errors->has('name'))
-                                        <small class="font-bold text-red-500">
-                                            {{$errors->first('name')}}
-                                        </small>
-                                    @endif
-                                </div>
-                            </div>
-                            <div class="flex flex-col md:flex-row items-center pb-1">
-                                <div class="md:w-56 font-bold h-6 md:ml-4 text-gray-800">Surname <span class="text-red-600">*</span>:</div>
-                                <div class="p-1 bg-white flex w-full md:w-1/2">
-                                    <input type="text" name="surname" id="" class="focus:ring-indigo-500 focus:border-indigo-500 flex-1 block w-2/3 sm:text-sm border-gray-300" placeholder="type personnel surname">
-                                    @if($errors->has('surname'))
-                                        <small class="font-bold text-red-500">
-                                            {{$errors->first('surname')}}
-                                        </small>
-                                    @endif
-                                </div>
-                            </div>
-                            <div class="flex flex-col md:flex-row items-center pb-1">
-                                <div class="md:w-56 font-bold h-6 md:ml-4 text-gray-800">Father's name <span class="text-red-600">*</span>:</div>
-                                <div class="p-1 bg-white flex w-full md:w-1/2">
-                                    <input type="text" name="father_name" id="" class="focus:ring-indigo-500 focus:border-indigo-500 flex-1 block w-2/3 sm:text-sm border-gray-300" placeholder="type personnel father's name">
-                                    @if($errors->has('father_name'))
-                                        <small class="font-bold text-red-500">
-                                            {{$errors->first('father_name')}}
-                                        </small>
-                                    @endif
-                                </div>
-                            </div>
-                            <div class="flex flex-col md:flex-row items-center pb-1">
-                                <div class="md:w-56 font-bold h-6 md:ml-4 text-gray-800">Birthdate <span class="text-red-600">*</span>:</div>
-                                <div class="relative md:ml-1">
-                                    <div class="flex absolute inset-y-0 left-0 items-center pl-3 pointer-events-none">
-                                        <svg class="w-5 h-5 text-gray-500 dark:text-gray-400" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"></path></svg>
-                                    </div>
-                                    <input datepicker type="text" name="birthdate" class="w-full bg-gray-50 focus:ring-indigo-500 pl-10 focus:border-indigo-500 flex-1 sm:text-sm border-gray-300" placeholder="Select date">
-                                </div>
-                                @if($errors->has('birthdate'))
-                                    <small class="font-bold text-red-500">
-                                        {{$errors->first('birthdate')}}
-                                    </small>
-                                @endif
-                            </div>
-                            <div class="flex flex-col md:flex-row items-center pb-1">
-                                <div class="md:w-56 font-bold h-6 md:ml-4 text-gray-800">Birth Place <span class="text-red-600">*</span>:</div>
-                                <div class="p-1 bg-white flex w-full md:w-2/3 flex flex-col md:flex-row gap-2">
-                                    <div class="w-full md:w-1/3">
-                                        <input type="text" name="birth_place" id="birth_place" class="focus:ring-indigo-500 focus:border-indigo-500 flex-1 block sm:text-sm border-gray-300 w-full" placeholder="type birthplace">
-                                    </div>
-                                    <select id="country_id" name="country_id" class="bg-gray-50 focus:ring-indigo-500 focus:border-indigo-500 flex-1 block sm:text-sm border-gray-300">
-                                        <option disabled selected value>Select birth country</option>
-                                        {{-- @foreach ($countries as $country )
-                                            <option value="{{ $country->id }}" @if ($student->country_id == $country->id) selected="selected" @endif >{{ $country->name }}</option>
-                                        @endforeach --}}
-                                    </select>
-                                    @if($errors->has('birth_place'))
-                                        <small class="font-bold text-red-500">
-                                            {{$errors->first('birth_place')}}
-                                        </small>
-                                    @endif
-                                </div>
-                            </div>
-                            <div class="flex flex-col md:flex-row items-center pb-1">
-                                <div class="md:w-56 font-bold h-6 md:ml-4 text-gray-800">Gender <span class="text-red-600">*</span>:</div>
-                                <div class="p-1 bg-white flex w-full md:w-1/2 flex w-1/2">
-                                    <select id="gender" name="gender" class="bg-gray-50 focus:ring-indigo-500 focus:border-indigo-500 flex-1 block sm:text-sm border-gray-300">
-                                        {{-- @foreach ( App\Models\Student::$gender as $g )
-                                            <option @if ($student->gender == $g) selected="selected" @endif>{{ $g }}</option>
-                                        @endforeach --}}
-                                    </select>
-                                    @if($errors->has('gender'))
-                                        <small class="font-bold text-red-500">
-                                            {{$errors->first('gender')}}
-                                        </small>
-                                    @endif
-                                </div>
-                            </div>
-                            <div class="flex flex-col md:flex-row items-center pb-1">
-                                <div class="md:w-56 font-bold h-6 md:ml-4 text-gray-800">ID Document Type/ID No</div>
-                                <div class="p-1 bg-white flex w-full md:w-2/3 flex flex-col md:flex-row gap-2">
-                                    <select id="document_type" name="document_type" class="bg-gray-50 focus:ring-indigo-500 focus:border-indigo-500 flex-1 block sm:text-sm border-gray-300">
-                                        <option disabled selected value>Select id document type</option>
-                                        {{-- @foreach ($countries as $country )
-                                            <option value="{{ $country->id }}" @if ($student->country_id == $country->id) selected="selected" @endif >{{ $country->name }}</option>
-                                        @endforeach --}}
-                                    </select>
-                                    <input type="text" name="id_number" id="id_number" class="focus:ring-indigo-500 focus:border-indigo-500 flex-1 block sm:text-sm border-gray-300" placeholder="type id number">
-                                    @if($errors->has('id_number'))
-                                        <small class="font-bold text-red-500">
-                                            {{$errors->first('id_number')}}
-                                        </small>
-                                    @endif
-                                </div>
-                            </div>
-                            <div class="flex flex-col md:flex-row items-center pb-1">
-                                <div class="md:w-56 font-bold h-6 md:ml-4 text-gray-800">Social Security No: </div>
-                                <div class="p-1 bg-white flex w-full md:w-1/2">
-                                    <input type="text" name="security_number" id="" class="focus:ring-indigo-500 focus:border-indigo-500 flex-1 block w-2/3 sm:text-sm border-gray-300" placeholder="type social security">
-                                    @if($errors->has('security_number'))
-                                        <small class="font-bold text-red-500">
-                                            {{$errors->first('security_number')}}
-                                        </small>
-                                    @endif
-                                </div>
-                            </div>
-                        </form>
-                    </div>
-                    <div class="border-2 border-gray-500">
-                        Heyy
-                    </div>
+                        @endforeach
+                    </form>
                 </div>
 
 

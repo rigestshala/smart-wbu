@@ -1481,6 +1481,9 @@ select{
 .top-16{
   top: 4rem;
 }
+.top-14{
+  top: 3.5rem;
+}
 .z-20{
   z-index: 20;
 }
@@ -1781,6 +1784,9 @@ select{
 }
 .gap-5{
   gap: 1.25rem;
+}
+.gap-2{
+  gap: 0.5rem;
 }
 .space-x-2 > :not([hidden]) ~ :not([hidden]){
   --tw-space-x-reverse: 0;
@@ -2523,6 +2529,10 @@ select{
     position: relative;
   }
 
+  .md\:top-0{
+    top: 0px;
+  }
+
   .md\:col-span-2{
     grid-column: span 2 / span 2;
   }
@@ -2535,6 +2545,11 @@ select{
   .md\:my-0{
     margin-top: 0px;
     margin-bottom: 0px;
+  }
+
+  .md\:mx-1{
+    margin-left: 0.25rem;
+    margin-right: 0.25rem;
   }
 
   .md\:mr-2{
@@ -2611,6 +2626,14 @@ select{
 
   .md\:p-6{
     padding: 1.5rem;
+  }
+
+  .md\:p-10{
+    padding: 2.5rem;
+  }
+
+  .md\:p-0{
+    padding: 0px;
   }
 
   .md\:px-5{
