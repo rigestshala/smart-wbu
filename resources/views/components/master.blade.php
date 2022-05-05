@@ -6,8 +6,7 @@
     <title>{{ config('app.name') }}</title>
     
     <link rel="shortcut icon" href="/favicon.png" type="image/x-icon">
-    <link href="{{ asset('css/app.css') }}" rel="stylesheet"> 
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="{{ asset('css/app.css') }}" rel="stylesheet">
     
 </head>
 <body>
