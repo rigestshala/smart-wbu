@@ -125,6 +125,7 @@
                         <button data-modal-toggle="large-modal" type="button" class="text-white bg-blue-700 hover:bg-blue-800 py-1 px-3 rounded font-medium md:text-lg w-full md:w-auto">Save All</button>
                     </div>
                 </div>
+            </div>
         </div>
     </div>
 
