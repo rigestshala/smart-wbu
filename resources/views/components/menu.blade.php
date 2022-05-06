@@ -15,7 +15,7 @@
             :class="{'scale-x-0': open}"/>
           <line x1="4" y1="18" x2="20" y2="18" class="transition transform origin-bottom"
             :class="{'-rotate-45 -translate-y-2 translate-x-1': open}"/>
-        </svg>        
+        </svg>
       </div>
     </div>
   </li>
@@ -27,7 +27,7 @@
       'Dashboard' => [ 'link' => '/dashboard', 'icon' => 'icons/dashboard' ],
       'Students' => [ 'link' => route('index'), 'icon' => 'icons/academic' ],
       'Registrations' => [ 'link' => route('student.create'), 'icon' => 'icons/user-plus' ],
-      'Personel' => [ 'link' => route('personnel'), 'icon' => 'icons/user-plus' ],
+      'Personnel' => [ 'link' => route('personnel'), 'icon' => 'icons/user-plus' ],
       // 'Courses' => [ 'link' => '/courses', 'icon' => 'icons/course', 'show' => $ongoing ],
       // 'Timetable' => [ 'link' => '/timetable', 'icon' => 'icons/calendar-week', 'show' => $ongoing ],
       // 'Course Selection' => [ 'link' => '/course-selection', 'icon' => 'icons/course-selection' ],
@@ -48,7 +48,7 @@
       <li :class="{'hidden': !open}" class="md:block hover:bg-gray-200 cursor-pointer border-l-4 border-transparent
         {{ '/'.Route::current()->uri === $item["link"]?'text-red-900 border-red-900 bg-gray-200':'' }}" x-cloak>
         <a href="{{ $item['link'] }}" class="flex p-5 items-center space-x-2">
-          @svg($item['icon'], 'h-6 w-6') 
+          @svg($item['icon'], 'h-6 w-6')
           <span>{{ $itemName }}</span>
         </a>
       </li>

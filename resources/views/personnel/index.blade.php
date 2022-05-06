@@ -61,9 +61,9 @@
     </div>
 
     <!-- Modal -->
-    <div class="absolute top-14 md:top-0 left-0 justify-center p-4 md:p-10 overflow-y-auto overflow-x-hidden"
+    <div class="absolute top-14 md:top-0 left-0 justify-center p-4 md:p-10 overflow-y-auto overflow-x-hidden flex justify-center w-full"
          x-show="isModalOpen">
-        <div class="relative p-4 z-10 w-full" role="dialog" tabindex="-1"
+        <div class="relative p-4 z-10 w-full md:w-3/4" role="dialog" tabindex="-1"
             x-on:click.away="isModalOpen = false"
             x-cloak
             x-transition>
@@ -102,7 +102,7 @@
                     <form action="#" method="POST">
                         @csrf
                         @foreach(['general_info', 'academic_info', 'appointments', 'publications_activities', 'contact_info', 'documents'] as $key)
-                            <div class="mx-auto" x-show="tab == '{{ $key }}'">
+                            <div class="mx-auto py-8 px-4" x-show="tab == '{{ $key }}'">
                                 @include("personnel.tabs.{$key}")
                             </div>
                         @endforeach
