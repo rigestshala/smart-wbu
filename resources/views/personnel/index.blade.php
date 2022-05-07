@@ -64,11 +64,10 @@
     <div class="absolute top-14 md:top-0 left-0 justify-center p-4 md:p-10 overflow-y-auto overflow-x-hidden flex justify-center w-full"
          x-show="isModalOpen">
         <div class="relative p-4 z-10 w-full md:w-3/4" role="dialog" tabindex="-1"
-            x-on:click.away="isModalOpen = false"
             x-cloak
             x-transition>
-            <div class="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity"></div>
-            <div class="relative bg-white rounded-lg shadow _dark:bg-gray-700 p-2 md:p-0"  x-on:click.away="isModalOpen = false">
+            <div class="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity" x-on:click="isModalOpen = false"></div>
+            <div class="relative bg-white rounded-lg shadow _dark:bg-gray-700 p-2 md:p-0">
                 <form action="#" method="POST">
                     @csrf
                     <!-- Modal header -->
