@@ -15,9 +15,4 @@ class DisplayController extends Controller
 
         return view('students.index', compact('students'));
     }
-
-    public function personnel(){
-
-        return view('personnel.index');
-    }
 }

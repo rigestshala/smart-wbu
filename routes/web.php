@@ -14,6 +14,7 @@ use Illuminate\Support\Facades\Route;
 */
 
 use App\Http\Controllers\DisplayController;
+use App\Http\Controllers\PersonnelController;
 use App\Http\Controllers\StudentController;
 
 Route::get('/', [DisplayController::class, 'index'])->name('index');
@@ -21,4 +22,7 @@ Route::get('/', [DisplayController::class, 'index'])->name('index');
 Route::resource('student', StudentController::class)
   ->only(['show', 'update', 'create', 'store']);
 
-Route::get('/personnel/index', [DisplayController::class, 'personnel'])->name('personnel');
+Route::get('/personnel/index', [PersonnelController::class, 'index'])->name('personnel');
+
+Route::resource('personnel', PersonnelController::class)
+  ->only(['store']);

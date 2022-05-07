@@ -9,6 +9,32 @@ class Personnel extends Model
 {
     use HasFactory;
 
+    public static $gender = ['Male', 'Female'];
+
+    public static $status = ['Single', 'Married'];
+
+    public static $document = ['Passport', 'ID Card'];
+
+    protected $fillable = [
+        'title',
+        'name',
+        'surname',
+        'father_name',
+        'birthdate',
+        'birth_place',
+        'birthplace_country_id',
+        'gender',
+        'document_type',
+        'id_number',
+        'security_number',
+        'employment_type',
+        'internal_phone',
+        'email',
+        'office_number',
+        'citizenship',
+        'second_citizenship',
+    ];
+
     public function country(): \Illuminate\Database\Eloquent\Relations\BelongsTo
     {
         return $this->belongsTo(Country::class);
