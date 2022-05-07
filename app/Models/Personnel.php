@@ -28,4 +28,9 @@ class Personnel extends Model
     {
         return $this->hasMany(PersonnelLanguageInfo::class);
     }
+
+    public function appointment(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(PersonnelAppointment::class);
+    }
 }
