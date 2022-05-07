@@ -18,4 +18,14 @@ class Personnel extends Model
     {
         return $this->hasMany(PersonnelEducationInfo::class);
     }
+
+    public function training_info(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(PersonnelTrainingInfo::class);
+    }
+
+    public function language_info(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(PersonnelLanguageInfo::class);
+    }
 }
