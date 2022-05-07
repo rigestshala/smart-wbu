@@ -43,7 +43,6 @@
                                 <label for="is_ongoing" class="ml-2 font-medium text-gray-900">This education is not completed yet</label>
                             </div>
                             <div>
-
                                 @if($errors->has('is_ongoing'))
                                     <small class="font-bold text-red-500">
                                         {{$errors->first('is_ongoing')}}
@@ -139,7 +138,7 @@
                         @endif
                     </div>
                 </div>
-                
+
             </div>
                 <!-- Modal footer -->
                 <div class="rounded-b border-t-2 border-gray-300 _dark:border-gray-600 p-4">

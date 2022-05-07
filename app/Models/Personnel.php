@@ -9,6 +9,8 @@ class Personnel extends Model
 {
     use HasFactory;
 
+    protected $table = 'personnel';
+
     public function country(): \Illuminate\Database\Eloquent\Relations\BelongsTo
     {
         return $this->belongsTo(Country::class);
