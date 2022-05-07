@@ -4,8 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration
-{
+return new class extends Migration {
     /**
      * Run the migrations.
      *
@@ -19,20 +18,28 @@ return new class extends Migration
             $table->string('name');
             $table->string('surname');
             $table->string('father_name');
+            $table->string('photo');
             $table->string('birthdate');
             $table->string('birth_place');
-            $table->integer('country_id')->unsigned()->nullable();
-            $table->string('gender');
-            $table->string('document_type')->nullable();
+            $table->integer('birthplace_country_id')->unsigned();
+            $table->boolean('gender');
+            $table->string('document_type');
             $table->string('id_number')->nullable();
             $table->string('security_number')->nullable();
-            $table->string('employment_type');
+            $table->boolean('employment_type');
             $table->string('internal_phone')->nullable();
             $table->string('email');
             $table->string('office_number');
-            $table->string('citizenship');
-            $table->string('second_citizenship');
-            $table->foreign('country_id')->references('country_id')->on('countries')->onDelete('SET NULL');
+            $table->integer('citizenship')->unsigned();
+            $table->integer('second_citizenship')->unsigned()->nullable();
+
+            $table->foreign('birthplace_country_id')
+                ->references('country_id')->on('countries')->restrictOnDelete();
+            $table->foreign('citizenship')
+                ->references('country_id')->on('countries')->restrictOnDelete();
+            $table->foreign('second_citizenship')
+                ->references('country_id')->on('countries')->onDelete('SET NULL');
+
             $table->timestamps();
         });
     }

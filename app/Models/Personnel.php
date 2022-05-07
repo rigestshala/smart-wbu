@@ -4,20 +4,18 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use App\Models\Country;
-use App\Models\Personnel_education_info;
 
 class Personnel extends Model
 {
     use HasFactory;
 
-    public function country()
+    public function country(): \Illuminate\Database\Eloquent\Relations\BelongsTo
     {
         return $this->belongsTo(Country::class);
     }
 
-    public function personnel_education_info()
+    public function education_info(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
-        return $this->hasMany(Personnel_education_info::class);
+        return $this->hasMany(PersonnelEducationInfo::class);
     }
 }

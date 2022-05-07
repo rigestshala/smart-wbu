@@ -4,13 +4,12 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use App\Models\Personnel;
 
-class Personnel_education_info extends Model
+class PersonnelEducationInfo extends Model
 {
     use HasFactory;
 
-    public function personnel()
+    public function personnel(): \Illuminate\Database\Eloquent\Relations\BelongsTo
     {
         return $this->belongsTo(Personnel::class);
     }

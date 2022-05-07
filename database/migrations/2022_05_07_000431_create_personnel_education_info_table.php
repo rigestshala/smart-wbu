@@ -15,16 +15,18 @@ return new class extends Migration
     {
         Schema::create('personnel_education_info', function (Blueprint $table) {
             $table->id();
-            $table->integer('personnel_id')->unsigned()->nullable();
+            $table->integer('personnel_id')->unsigned();
             $table->string('degree');
-            $table->string('is_ongoing');
-            $table->string('year_completed');
+            $table->boolean('is_ongoing');
+            $table->string('year_completed', 4);
             $table->string('university');
             $table->string('faculty');
             $table->string('department');
             $table->string('program');
-            $table->string('country');
-            $table->foreign('personnel_id')->references('id')->on('personnel')->onDelete('SET NULL');
+            $table->integer('country_id')->unsigned();
+
+            $table->foreign('personnel_id')->references('id')->on('personnel')->restrictOnDelete();
+            $table->foreign('country_id')->references('country_id')->on('countries')->restrictOnDelete();
             $table->timestamps();
         });
     }
