@@ -3,18 +3,12 @@
         <div class="flex flex-col md:flex-row items-center pb-1">
             <div class="md:w-56 font-bold h-6 text-gray-800">Title <span class="text-red-600">*</span>:</div>
             <div class="p-1 bg-white flex w-full md:w-1/2">
-                <select id="title" name="title" class="bg-gray-50 focus:ring-indigo-500 focus:border-indigo-500 flex-1 sm:text-sm border-gray-300">
-                    <option disabled selected value>Select personnel</option>
-                    <option value="option1">option1</option>
-                    <option value="option2">option2</option>
-                    <option value="option3">option3</option>
-                    <option value="option4">option4</option>
-                </select>
-                @error('title')
-                    <small class="font-bold text-red-500">
-                        {{ $message }}
-                    </small>
-                @enderror
+
+                <x-select class="w-full" key="title" placeholder="Select personnel" :options="[
+                    ['key' => 0, 'label' => 'option1'],
+                    ['key' => 1, 'label' => 'option2'],
+                    ['key' => 2, 'label' => 'option3'],
+                    ]" :value="null"></x-select>
             </div>
         </div>
         <div class="flex flex-col md:flex-row items-center pb-1">

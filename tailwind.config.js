@@ -17,7 +17,7 @@ module.exports = {
     },
     extend: {
       colors: {
-        gray: colors.warmGray
+        gray: colors.neutral
       },
       inset: {
         '1/6': '16.666667%'

@@ -57,6 +57,19 @@ import Alpine from 'alpinejs'
 
 window.Alpine = Alpine
 
+// start modal store
+document.addEventListener('alpine:init', () => {
+    Alpine.store('modal', {
+        isOpen: false,
+        close() {
+            this.isOpen = false
+        },
+        open() {
+            this.isOpen = true
+        }
+    })
+})
+
 Alpine.start()
 
 require('./datepicker-init');

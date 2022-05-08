@@ -25,5 +25,11 @@ class AppServiceProvider extends ServiceProvider
     public function boot()
     {
         SvgDirective::add();
+        $this->registerCustomComponentNamespaces();
+    }
+
+    private function registerCustomComponentNamespaces()
+    {
+        \Blade::anonymousComponentNamespace('students.inputs', 'students-inputs');
     }
 }

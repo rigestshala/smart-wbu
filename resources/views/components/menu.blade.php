@@ -1,6 +1,6 @@
-<ul class="flex flex-col md:min-h-screen overflow-hidden -mb-12 w-full md:w-auto absolute md:relative  bg-gray-100 list-none text-sm text-gray-500 uppercase select-none font-medium z-20"
+<ul class="flex flex-col md:min-h-screen overflow-hidden -mb-12 w-full md:w-auto absolute md:relative  bg-gray-200 list-none text-sm text-gray-500 uppercase select-none font-medium z-20"
   x-data="{open: false}" :class="{'min-h-screen': open}">
-  <li class="border-b border-gray-200 md:border-none bg-gray-50 md:bg-transparent">
+  <li class="border-b border-gray-300 md:border-none bg-gray-200 md:bg-transparent">
     <div class="w-full p-3 md:p-6 flex justify-between">
       <a href="/" class="text-red-900">
         @svg('icons/logo-h', 'w-52 md:w-full')
@@ -45,8 +45,8 @@
 
   @foreach($menuItems as $itemName=>$item)
     @if(!isset($item['show']) || $item['show'])
-      <li :class="{'hidden': !open}" class="md:block hover:bg-gray-200 cursor-pointer border-l-4 border-transparent
-        {{ '/'.Route::current()->uri === $item["link"]?'text-red-900 border-red-900 bg-gray-200':'' }}" x-cloak>
+      <li :class="{'hidden': !open}" class="md:block hover:bg-white cursor-pointer border-l-4 border-transparent
+        {{ '/'.Route::current()->uri === $item["link"]?'text-red-900 border-red-900 bg-white':'' }}" x-cloak>
         <a href="{{ $item['link'] }}" class="flex p-5 items-center space-x-2">
           @svg($item['icon'], 'h-6 w-6')
           <span>{{ $itemName }}</span>
