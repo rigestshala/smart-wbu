@@ -51,7 +51,7 @@ class StudentController extends Controller
             'name'              => 'required|min:1|max:255',
             'surname'           => 'required|min:1|max:255',
             'father_name'       => 'required|min:1|max:255',
-            'gender'            => ['required', Rule::in( Student::$gender ) ],
+            'gender'            => ['required', Rule::in( array_keys( Student::$gender ) ) ],
             'birthdate'         => 'required|date',
             'birth_place'       => 'required|min:1|max:255',
             'country_id'        => 'required|min:1|max:255|exists:countries,country_id',

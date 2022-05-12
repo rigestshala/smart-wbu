@@ -50,7 +50,6 @@
         }
     </script>
     <div x-data="personnelIndexInit()" x-on:keydown.escape="isModalOpen=false">
-
         <div class="relative z-0 overflow-x-hidden shadow-md rounded-lg">
             <table class="w-full text-sm text-left text-gray-50">
                 <thead class="text-xs text-gray-100 uppercase bg-gray-500">

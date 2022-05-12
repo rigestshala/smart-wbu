@@ -1,10 +1,13 @@
 <x-card title="General Info">
     <x-students-inputs::text-input label="Name" key="name"
-                                   :value="$student->name"></x-students-inputs::text-input>
+                                   value="{{ $student->name ??  old('name') }}">
+    </x-students-inputs::text-input>
     <x-students-inputs::text-input label="Surname" key="surname"
-                                   :value="$student->surname"></x-students-inputs::text-input>
+                                    value="{{ $student->surname ??  old('surname') }}">
+    </x-students-inputs::text-input>
     <x-students-inputs::text-input label="Father's Name" key="father_name"
-                                   :value="$student->father_name"></x-students-inputs::text-input>
+                                value="{{ $student->father_name ?? old('father_name')}}">
+    </x-students-inputs::text-input>
 
     @php
         $genderOptions = collect(App\Models\Student::$gender)->map( fn($o, $k) => ['key' =>$k, 'label' => $o])
@@ -43,12 +46,13 @@
     </div>
 
     <x-students-inputs::text-input label="Birth Place" key="birth_place"
-                                   :value="$student->birth_place"></x-students-inputs::text-input>
+                                   value="{{ $student->birth_place ?? old('birth_place') }}">
+    </x-students-inputs::text-input>
 
     @php
         $countryOptions = $countries->map( fn($c) => ['key' => $c->id, 'label' => $c->country_name ]);
     @endphp
-    <x-students-inputs::select-input label="Birth Place Country" key="gender"
+    <x-students-inputs::select-input label="Birth Place Country" key="country_id"
                                      :value="$student->country_id"
                                      :options="$countryOptions"
                                      placeholder="Select birth country"></x-students-inputs::select-input>
@@ -177,9 +181,11 @@
 
     <x-students-inputs::text-input type="email" label="Personal E-mail" key="email"
                                    placeholder="Email"
-                                   :value="$student->email"></x-students-inputs::text-input>
+                                   value="{{ $student->email ?? old('email') }}">
+    </x-students-inputs::text-input>
 
     <x-students-inputs::text-input type="tel" label="Phone Number" key="phone"
-                                   :value="$student->phone"></x-students-inputs::text-input>
+                                   value="{{ $student->phone ?? old('phone') }}">
+    </x-students-inputs::text-input>
 
 </x-card>

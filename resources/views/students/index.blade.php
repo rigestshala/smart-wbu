@@ -25,7 +25,7 @@
                        {{ $student->name }} {{ $student->father_name }} {{ $student->surname }}
                     </td>
                     <td class="px-6 py-1">
-                       {{ $student->gender }}
+                       @if ( $student->gender == true) Female @else Male @endif
                     </td>
                     <td class="px-6 py-1">
                         {{ $student->birthdate }}
