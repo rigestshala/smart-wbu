@@ -1,4 +1,4 @@
-<nav class="bg-gray-200 px-5 py-3 w-full">
+<nav class="bg-white px-5 py-3 w-full">
     <ol class="list-reset flex items-center">
         <li>
             <a href="#" class="text-gray-700 hover:text-gray-900">

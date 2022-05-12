@@ -15,6 +15,7 @@ class DatabaseSeeder extends Seeder
     public function run()
     {
          \App\Models\Personnel::factory(10)->create();
+         \App\Models\Student::factory(20)->create();
         // \App\Models\User::factory(10)->create();
     }
 }

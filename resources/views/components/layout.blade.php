@@ -9,24 +9,27 @@
     <link href="{{ asset('css/app.css') }}" rel="stylesheet">
 
 </head>
-<body class="bg-gray-100">
+<body class="bg-gray-100 bg-zinc-100">
     @if( true || Auth::user() )
-    <div class="flex mb-12 relative">
+    <div class="flex relative md:max-h-screen md:overflow-hidden">
         <x-menu></x-menu>
         <div class="relative flex flex-col flex-grow w-full md:w-9/12 lg:w-9/12">
-            <!-- Top Menu -->
-            <x-top></x-top>
 
-            <!-- Breadcrumbs -->
-            <x-breadcrumbs :title="$title"></x-breadcrumbs>
+            <div class="md:shadow-md md:divide-y md:z-20">
+                <!-- Top Menu -->
+                <x-top></x-top>
+
+                <!-- Breadcrumbs -->
+                <x-breadcrumbs :title="$title"></x-breadcrumbs>
+            </div>
             <!-- Content -->
-            <div class="flex flex-col px-8 mt-16 md:mt-8">
+            <div class="flex flex-col px-8 md:pt-8 py-16 md:overflow-y-scroll">
                 <div class="flex justify-between items-center mb-10">
                     @if(isset($title))
                         <h2 class="text-2xl font-medium">{{ $title }}</h2>
                     @endif
 
-                    @if(isset($title))
+                    @if(isset($action))
                         {{ $action }}
                     @endif
                 </div>

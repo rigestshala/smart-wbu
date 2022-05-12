@@ -9,6 +9,8 @@ class Personnel extends Model
 {
     use HasFactory;
 
+    public static $titles = ['Mr', 'Mrs', 'PhD', 'Msc', 'MA', 'BA'];
+
     public static $gender = ['Male', 'Female'];
 
     public static $status = ['Single', 'Married'];
@@ -25,7 +27,7 @@ class Personnel extends Model
         'birthplace_country_id',
         'gender',
         'document_type',
-        'id_number',
+        'id_personal_number',
         'security_number',
         'employment_type',
         'internal_phone',

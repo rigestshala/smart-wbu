@@ -20,18 +20,20 @@ class CreateStudentsTable extends Migration
             $table->string('father_name');
             $table->string('gender');
             $table->string('birthdate');
-            $table->string('birth_place');
-            $table->integer('country_id')->unsigned()->nullable();
-            $table->string('document_type');
-            $table->string('personal_number');
-            $table->string('status');
+            $table->string('birthplace_district');
+            $table->string('birthplace_municipality');
+            $table->string('birthplace_city');
+            $table->integer('birthplace_country_id')->unsigned()->nullable();
+            $table->string('id_document_type');
+            $table->string('id_personal_number');
+            $table->string('marital_status');
             $table->string('blood')->nullable();
             $table->string('citizenship');
             $table->string('second_citizenship')->nullable();
             $table->string('email');
             $table->string('phone');
             $table->timestamps();
-            $table->foreign('country_id')->references('country_id')->on('countries')->onDelete('SET NULL');
+            $table->foreign('birthplace_country_id')->references('country_id')->on('countries')->onDelete('SET NULL');
         });
     }
 
