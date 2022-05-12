@@ -14,8 +14,9 @@
         <div class="flex flex-col md:flex-row items-center pb-1">
             <div class="md:w-56 font-bold h-6 text-gray-800">Name <span class="text-red-600">*</span>:</div>
             <div class="p-1 bg-white flex w-full md:w-1/2">
-                <input type="text" name="name" id="name" class="focus:ring-indigo-500 focus:border-indigo-500 flex-1 w-full sm:text-sm border-gray-300" placeholder="type personnel name">
-                @error('name')
+                <input type="text" name="name" id="" class="focus:ring-indigo-500 focus:border-indigo-500 flex-1 w-full sm:text-sm border-gray-300" placeholder="type personnel name"
+                    :value="personnelShowing.name">
+                @if($errors->has('name'))
                     <small class="font-bold text-red-500">
                         {{ $message }}
                     </small>
@@ -25,8 +26,9 @@
         <div class="flex flex-col md:flex-row items-center pb-1">
             <div class="md:w-56 font-bold h-6 text-gray-800">Surname <span class="text-red-600">*</span>:</div>
             <div class="p-1 bg-white flex w-full md:w-1/2">
-                <input type="text" name="surname" id="surname" class="focus:ring-indigo-500 focus:border-indigo-500 flex-1 block w-2/3 sm:text-sm border-gray-300" placeholder="type personnel surname">
-                @error('surname')
+                <input type="text" name="surname" id="" class="focus:ring-indigo-500 focus:border-indigo-500 flex-1 block w-2/3 sm:text-sm border-gray-300" placeholder="type personnel surname"
+                    :value="personnelShowing.surname">
+                @if($errors->has('surname'))
                     <small class="font-bold text-red-500">
                         {{ $message }}
                     </small>
@@ -36,8 +38,9 @@
         <div class="flex flex-col md:flex-row items-center pb-1">
             <div class="md:w-56 font-bold h-6 text-gray-800">Father's name <span class="text-red-600">*</span>:</div>
             <div class="p-1 bg-white flex w-full md:w-1/2">
-                <input type="text" name="father_name" id="father_name" class="focus:ring-indigo-500 focus:border-indigo-500 flex-1 block w-2/3 sm:text-sm border-gray-300" placeholder="type personnel father's name">
-                @error('father_name')
+                <input type="text" name="father_name" id="" class="focus:ring-indigo-500 focus:border-indigo-500 flex-1 block w-2/3 sm:text-sm border-gray-300" placeholder="type personnel father's name"
+                    :value="personnelShowing.father_name">
+                @if($errors->has('father_name'))
                     <small class="font-bold text-red-500">
                         {{ $message }}
                     </small>
@@ -62,7 +65,8 @@
             <div class="md:w-56 font-bold h-6 text-gray-800">Birth Place <span class="text-red-600">*</span>:</div>
             <div class="p-1 bg-white flex w-full md:w-2/3 flex flex-col md:flex-row gap-2">
                 <div class="w-full md:w-1/3">
-                    <input type="text" name="birth_place" id="birth_place" class="focus:ring-indigo-500 focus:border-indigo-500 flex-1 block sm:text-sm border-gray-300 w-full" placeholder="type birthplace">
+                    <input type="text" name="birth_place" id="birth_place" class="focus:ring-indigo-500 focus:border-indigo-500 flex-1 block sm:text-sm border-gray-300 w-full" placeholder="type birthplace"
+                        :value="personnelShowing.birth_place">
                 </div>
                 <select id="birthplace_country_id" name="birthplace_country_id" class="bg-gray-50 focus:ring-indigo-500 focus:border-indigo-500 flex-1 block sm:text-sm border-gray-300">
                     <option disabled selected value>Select birth country</option>
@@ -101,8 +105,9 @@
                         <option value="0">{{ $d }}</option>
                     @endforeach
                 </select>
-                <input type="text" name="id_number" id="id_number" class="focus:ring-indigo-500 focus:border-indigo-500 flex-1 block sm:text-sm border-gray-300" placeholder="type id number">
-                @error('document_type')
+                <input type="text" name="id_number" id="id_number" class="focus:ring-indigo-500 focus:border-indigo-500 flex-1 block sm:text-sm border-gray-300" placeholder="type id number"
+                    :value="personnelShowing.id_number">
+                @if($errors->has('id_number'))
                     <small class="font-bold text-red-500">
                         {{ $message }}
                     </small>
@@ -112,8 +117,9 @@
         <div class="flex flex-col md:flex-row items-center pb-1">
             <div class="md:w-56 font-bold h-6 text-gray-800">Social Security No: </div>
             <div class="p-1 bg-white flex w-full md:w-1/2">
-                <input type="text" name="security_number" id="security_number" class="focus:ring-indigo-500 focus:border-indigo-500 flex-1 block w-2/3 sm:text-sm border-gray-300" placeholder="type social security">
-                @error('security_number')
+                <input type="text" name="security_number" id="" class="focus:ring-indigo-500 focus:border-indigo-500 flex-1 block w-2/3 sm:text-sm border-gray-300" placeholder="type social security"
+                    :value="personnelShowing.security_number">
+                @if($errors->has('security_number'))
                     <small class="font-bold text-red-500">
                         {{ $message }}
                     </small>

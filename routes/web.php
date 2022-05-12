@@ -25,4 +25,4 @@ Route::resource('student', StudentController::class)
 Route::get('/personnel/index', [PersonnelController::class, 'index'])->name('personnel');
 
 Route::resource('personnel', PersonnelController::class)
-  ->only(['store']);
+  ->only(['store', 'index', 'update', 'show']);

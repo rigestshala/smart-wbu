@@ -9,7 +9,7 @@
         <option selected disabled value>{{ $placeholder }}</option>
     @endif
     @foreach($options as $option)
-        <option @if ($value === $option['key']) selected="selected" @endif value="{{ $option['key'] }}">
+        <option @if ($value !== null && $value == $option['key']) selected="selected" @endif value="{{ $option['key'] }}">
             {{ $option['label'] }}
         </option>
     @endforeach

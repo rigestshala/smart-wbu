@@ -12,6 +12,7 @@ class PersonnelController extends Controller
     public function index(){
 
         return view('personnel.index',[
+            'personnel' => Personnel::all(),
             'countries' => Country::all(),
         ]);
     }
@@ -24,5 +25,16 @@ class PersonnelController extends Controller
 
         return redirect()->route('personnel.index')
             ->with('status', 'Personnel created successfully!');
+
+    }
+
+    public function show(Personnel $personnel)
+    {
+        return $personnel->toJson();
+    }
+
+    public function update(Request $request)
+    {
+        //
     }
 }

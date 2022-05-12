@@ -20,29 +20,7 @@
             </form>
         </div>
         <div class="sidebar w-full lg:w-1/5 mb-4">
-            <div class="rounded-lg overflow-hidden shadow">
-                <div class="">
-                        @php
-                            $tabs = [
-                                'general_info' => 'General Info',
-                                'family' => 'Family',
-                                'family_address' => 'Family Address',
-                                'student_address' => 'Student Address',
-                                'language_info' => 'Language Info',
-                                'high_school' => 'High School',
-                                'previous_university' => 'Previous University',
-                                'documents' => 'Documents',
-                                'registration_info' => 'Registration Info',
-                            ]
-                        @endphp
-    
-                        @foreach( $tabs as $key => $label )
-                            <div class="border-b border-gray-200 p-2 rounded-lg cursor-pointer"
-                                :class="{ 'bg-yellow-300 text-red-500': tab === '{{ $key }}' }"
-                                @click.prevent="tab = '{{ $key }}'; window.location.hash = '{{ $key }}'">{{ $label }}</div>
-                        @endforeach
-                </div>
-            </div>  
+            @include('students.components.right-sidebar')
         </div>
     </div>
 </div>

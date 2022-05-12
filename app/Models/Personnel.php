@@ -34,6 +34,7 @@ class Personnel extends Model
         'citizenship',
         'second_citizenship',
     ];
+    protected $table = 'personnel';
 
     public function country(): \Illuminate\Database\Eloquent\Relations\BelongsTo
     {

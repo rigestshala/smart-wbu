@@ -8,8 +8,48 @@
             </button>
         </div>
     </x-slot:action>
+    <script>
+        function personnelIndexInit() {
+            return {
+                personnelShowing: {
+                    'id' : null,
+                    'title' : null,
+                    'name' : null,
+                    'surname' : null,
+                    'father_name' : null,
+                    'photo' : null,
+                    'birthdate' : null,
+                    'birth_place' : null,
+                    'birthplace_country_id' : null,
+                    'gender' : null,
+                    'id_document_type' : null,
+                    'id_number' : null,
+                    'security_number' : null,
+                    'employment_type' : null,
+                    'internal_phone' : null,
+                    'email' : null,
+                    'office_number' : null,
+                    'citizenship' : null,
+                    'second_citizenship' : null,
+                },
+                personnelCreating: {
 
-    <div x-data x-on:keydown.escape="$store.modal.close()">
+                },
+                fetchPersonnel(id) {
+                    axios.get( `/personnel/${id}` )
+                        .then((res) => {
+                            this.personnelShowing = res.data;
+                            this.$store.modal.open();
+                        })
+                        .catch((err, status) => {
+                                console.log(err.response.status == 404 ? 'Not found' : '')
+                            }
+                        )
+                }
+            };
+        }
+    </script>
+    <div x-data="personnelIndexInit()" x-on:keydown.escape="isModalOpen=false">
 
         <div class="relative z-0 overflow-x-hidden shadow-md rounded-lg">
             <table class="w-full text-sm text-left text-gray-50">
@@ -25,42 +65,18 @@
                 </tr>
                 </thead>
                 <tbody>
-                <tr class="border-b text-neutral-500 even:bg-neutral-50 odd:bg-neutral-200 hover:bg-gray-700 hover:text-gray-100 transition-colors cursor-pointer">
-                    <td class="px-6 py-1">title</td>
-                    <td class="px-6 py-1">Elsid</td>
-                    <td class="px-6 py-1">email@gmail.com</td>
-                    <td class="px-6 py-1">Full time</td>
-                    <td class="px-6 py-1">Male</td>
-                    <td class="px-6 py-1">10</td>
-                    <td class="px-6 py-1">3-rd floor</td>
-                </tr>
-                <tr class="border-b text-neutral-500 even:bg-neutral-50 odd:bg-neutral-200 hover:bg-gray-700 hover:text-gray-100 transition-colors cursor-pointer">
-                    <td class="px-6 py-1">title</td>
-                    <td class="px-6 py-1">Elsid</td>
-                    <td class="px-6 py-1">email@gmail.com</td>
-                    <td class="px-6 py-1">Full time</td>
-                    <td class="px-6 py-1">Male</td>
-                    <td class="px-6 py-1">10</td>
-                    <td class="px-6 py-1">3-rd floor</td>
-                </tr>
-                <tr class="border-b text-neutral-500 even:bg-neutral-50 odd:bg-neutral-200 hover:bg-gray-700 hover:text-gray-100 transition-colors cursor-pointer">
-                    <td class="px-6 py-1">title</td>
-                    <td class="px-6 py-1">Elsid</td>
-                    <td class="px-6 py-1">email@gmail.com</td>
-                    <td class="px-6 py-1">Full time</td>
-                    <td class="px-6 py-1">Male</td>
-                    <td class="px-6 py-1">10</td>
-                    <td class="px-6 py-1">3-rd floor</td>
-                </tr>
-                <tr class="border-b text-neutral-500 even:bg-neutral-50 odd:bg-neutral-200 hover:bg-gray-700 hover:text-gray-100 transition-colors cursor-pointer">
-                    <td class="px-6 py-1">title</td>
-                    <td class="px-6 py-1">Elsid</td>
-                    <td class="px-6 py-1">email@gmail.com</td>
-                    <td class="px-6 py-1">Full time</td>
-                    <td class="px-6 py-1">Male</td>
-                    <td class="px-6 py-1">10</td>
-                    <td class="px-6 py-1">3-rd floor</td>
-                </tr>
+                @foreach($personnel as $p)
+                    <tr class="border-b text-neutral-500 even:bg-neutral-50 odd:bg-neutral-200 hover:bg-gray-700 hover:text-gray-100 transition-colors cursor-pointer"
+                        @click="fetchPersonnel( {{ $p->id }} )">
+                        <td class="px-6 py-1">{{ $p->title }}</td>
+                        <td class="px-6 py-1">{{ $p->name }} {{ $p->surname }}</td>
+                        <td class="px-6 py-1">{{ $p->email }}</td>
+                        <td class="px-6 py-1">{{ $p->employment_type ? 'Full Time' : 'Part Time'}}</td>
+                        <td class="px-6 py-1">{{ $p->gender ? 'Male' : 'Female' }}</td>
+                        <td class="px-6 py-1">{{ $p->internal_phone }}</td>
+                        <td class="px-6 py-1">{{ $p->office_number }}</td>
+                    </tr>
+                @endforeach
                 </tbody>
             </table>
         </div>
@@ -122,7 +138,6 @@
                                 </div>
                             @endforeach
                         </div>
-
 
                         <!-- Modal footer -->
                         <div
