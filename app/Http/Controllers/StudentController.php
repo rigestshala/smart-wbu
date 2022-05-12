@@ -70,7 +70,7 @@ class StudentController extends Controller
             'mother_phone' => 'required|string|min:1|max:30',
             'mother_profession' => 'required|string|min:1|max:100',
             'mother_current_occupation' => 'required|string|min:1|max:100',
-            'home_phone' => 'required',
+            'home_phone' => 'required|string|min:1|max:30',
 
             'address' => 'required|string|min:1|max:100',
             'address_city' => 'required|string|min:1|max:100',

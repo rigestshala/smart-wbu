@@ -42,6 +42,7 @@ class Student extends Model
         'mother_phone',
         'mother_profession',
         'mother_current_occupation',
+        'home_phone',
 
         'address',
         'address_city',

@@ -9,7 +9,7 @@
                     @csrf
                     @method('PATCH')
 
-                    @foreach(['general_info', 'family', 'family_address', 'student_address'] as $key)
+                    @foreach(['general_info', 'family', 'family_address', 'student_address', 'language_info', 'high_school', 'previous_university', 'documents', 'registration_info'] as $key)
                         <div class="mx-auto" x-show="tab == '{{ $key }}'">
                             @include("students.tabs.{$key}")
                         </div>

@@ -5,7 +5,7 @@
             <div class="table-container w-full lg:w-4/5">
                 <form action="{{ route('student.store') }}" method="POST">
                     @csrf
-                    @foreach(['general_info', 'family', 'family_address', 'student_address'] as $key)
+                    @foreach(['general_info', 'family', 'family_address', 'student_address', 'language_info', 'high_school', 'previous_university', 'documents', 'registration_info'] as $key)
                         <div class="mx-auto" x-show="tab == '{{ $key }}'">
                             @php
                                 $student = new App\Models\Student
