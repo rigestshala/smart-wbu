@@ -20,8 +20,8 @@ class PersonnelFactory extends Factory
     {
         return [
             'title' => $this->faker->randomElement( Personnel::$titles ),
-            'name' => $this->faker->firstName(),
-            'surname' => $this->faker->lastName(),
+            'first_name' => $this->faker->firstName(),
+            'last_name' => $this->faker->lastName(),
             'father_name' => $this->faker->firstName(),
             'photo' => $this->faker->sha256,
             'birthdate' => $this->faker->dateTimeThisCentury(),

@@ -19,8 +19,8 @@ class StudentFactory extends Factory
     public function definition()
     {
         return [
-            'name' => $this->faker->firstName(),
-            'surname' => $this->faker->lastName(),
+            'first_name' => $this->faker->firstName(),
+            'last_name' => $this->faker->lastName(),
             'father_name' => $this->faker->firstName(),
             'gender' => $this->faker->boolean,
             'birthdate' => $this->faker->dateTimeThisCentury(),
@@ -34,8 +34,27 @@ class StudentFactory extends Factory
             'blood' => $this->faker->randomElement( Student::$blood ),
             'citizenship' => Country::inRandomOrder()->first()->id,
             'second_citizenship' => $this->faker->boolean ? \App\Models\Country::inRandomOrder()->first()->id : null,
-            'email' => $this->faker->unique()->safeEmail(),
+            'personal_email' => $this->faker->unique()->safeEmail(),
             'phone' => $this->faker->phoneNumber,
+
+            'father_phone' => $this->faker->phoneNumber,
+            'father_profession' => $this->faker->jobTitle,
+            'father_current_occupation' => $this->faker->jobTitle,
+            'mother_phone' => $this->faker->phoneNumber,
+            'mother_profession' => $this->faker->jobTitle,
+            'mother_current_occupation' => $this->faker->jobTitle,
+            'home_phone' => $this->faker->phoneNumber,
+
+            'address' => $this->faker->address,
+            'address_city' => $this->faker->city,
+            'address_district' => $this->faker->city,
+            'address_municipality' => $this->faker->city,
+            'address_country_id' => Country::inRandomOrder()->first()->id,
+            'family_address' => $this->faker->address,
+            'family_address_city' => $this->faker->city,
+            'family_address_district' => $this->faker->city,
+            'family_address_municipality' => $this->faker->city,
+            'family_address_country_id' => Country::inRandomOrder()->first()->id,
         ];
     }
 }

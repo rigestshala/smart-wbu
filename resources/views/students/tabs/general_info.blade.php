@@ -1,10 +1,8 @@
 <x-card title="General Info">
-    <x-students-inputs::text-input label="Name" key="name"
-                                   value="{{ $student->name ??  old('name') }}">
-    </x-students-inputs::text-input>
-    <x-students-inputs::text-input label="Surname" key="surname"
-                                    value="{{ $student->surname ??  old('surname') }}">
-    </x-students-inputs::text-input>
+    <x-students-inputs::text-input label="Name" key="first_name"
+                                   :value="$student->first_name"></x-students-inputs::text-input>
+    <x-students-inputs::text-input label="Surname" key="last_name"
+                                   :value="$student->last_name"></x-students-inputs::text-input>
     <x-students-inputs::text-input label="Father's Name" key="father_name"
                                 value="{{ $student->father_name ?? old('father_name')}}">
     </x-students-inputs::text-input>
@@ -59,10 +57,6 @@
         </div>
     </div>
 
-    <x-students-inputs::text-input label="Birth Place" key="birth_place"
-                                   value="{{ $student->birth_place ?? old('birth_place') }}">
-    </x-students-inputs::text-input>
-
     @php
         $countryOptions = $countries->map( fn($c) => ['key' => $c->id, 'label' => $c->country_name ]);
     @endphp
@@ -80,8 +74,8 @@
                 <div class="p-1 bg-white flex">
                     <select id="id_document_type" name="id_document_type"
                             class="bg-gray-50 mr-2 focus:ring-indigo-500 focus:border-indigo-500 flex-1 block rounded-md sm:text-sm border-gray-300">
-                        @foreach ( App\Models\Student::$document as $d )
-                            <option @if ($student->id_document_type == $d) selected="selected" @endif>{{ $d }}</option>
+                        @foreach ( App\Models\Student::$document as $key => $d )
+                            <option @if ($student->id_document_type == $key) selected="selected" @endif value="{{ $key }}">{{ $d }}</option>
                         @endforeach
                     </select>
                     <input type="text" name="id_personal_number" id="id_personal_number"
@@ -101,17 +95,17 @@
         <div class="flex-1 flex flex-col md:flex-row">
             <div class="flex-1 mx-2">
                 <div class="p-1 flex bg-white">
-                    <select id="status" name="status"
+                    <select id="marital_status" name="marital_status"
                             class="bg-gray-50 focus:ring-indigo-500 focus:border-indigo-500 flex-1 block rounded-md sm:text-sm border-gray-300">
                         <option disabled selected value>Select marital status</option>
-                        @foreach ( App\Models\Student::$status as $s )
-                            <option @if ($student->status == $s) selected="selected" @endif>{{ $s }}</option>
+                        @foreach ( App\Models\Student::$marital_status as $key => $s )
+                            <option @if ($student->marital_status == $key) selected="selected" @endif value="{{ $key }}">{{ $s }}</option>
                         @endforeach
                     </select>
                 </div>
-                @if($errors->has('status'))
+                @if($errors->has('marital_status'))
                     <small class="font-bold text-red-500">
-                        {{$errors->first('status')}}
+                        {{$errors->first('marital_status')}}
                     </small>
                 @endif
             </div>
@@ -195,10 +189,9 @@
         </div>
     </div>
 
-    <x-students-inputs::text-input type="email" label="Personal E-mail" key="email"
+    <x-students-inputs::text-input type="email" label="Personal E-mail" key="personal_email"
                                    placeholder="Email"
-                                   value="{{ $student->email ?? old('email') }}">
-    </x-students-inputs::text-input>
+                                   :value="$student->personal_email"></x-students-inputs::text-input>
 
     <x-students-inputs::text-input type="tel" label="Phone Number" key="phone"
                                    value="{{ $student->phone ?? old('phone') }}">

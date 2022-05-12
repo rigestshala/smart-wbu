@@ -1,89 +1,35 @@
 <x-card title="Family Address">
-    <div class="flex flex-col md:flex-row border-b border-gray-200 py-1 my-1">
-        <div class="w-64 font-bold h-6 mx-2 mt-3 text-gray-800">Address</div>
-        <div class="flex-1 flex flex-col md:flex-row">
-            <div class="flex-1 mx-2">
-                <div class="p-1 bg-white">
-                    <textarea type="text" name="address" id="address" rows="4" cols="50"
-                              class="focus:ring-indigo-500 focus:border-indigo-500 flex-1 block w-full rounded-md sm:text-sm border-gray-300"
-                              value="{{ old('name') ?: $student->name }}"> </textarea>
-                    @if($errors->has('address'))
-                        <small class="font-bold text-red-500">
-                            {{$errors->first('address')}}
-                        </small>
-                    @endif
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="flex flex-col md:flex-row border-b border-gray-200 pb-1 mb-1">
-        <div class="w-64 font-bold h-6 mx-2 mt-3 text-gray-800">District</div>
-        <div class="flex-1 flex flex-col md:flex-row">
-            <div class="flex-1 mx-2">
-                <div class="p-1 bg-white">
-                    <input type="text" name="district" id="district"
-                           class="focus:ring-indigo-500 focus:border-indigo-500 flex-1 block w-full rounded-md sm:text-sm border-gray-300"
-                           placeholder="District" value="{{ old('surname') ?: $student->surname }}">
-                    @if($errors->has('district'))
-                        <small class="font-bold text-red-500">
-                            {{$errors->first('district')}}
-                        </small>
-                    @endif
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="flex flex-col md:flex-row border-b border-gray-200 pb-1 mb-1">
-        <div class="w-64 font-bold h-6 mx-2 mt-3 text-gray-800">Municipality</div>
-        <div class="flex-1 flex flex-col md:flex-row">
-            <div class="flex-1 mx-2">
-                <div class="p-1 bg-white">
-                    <input type="text" name="municipality" id="municipality"
-                           class="focus:ring-indigo-500 focus:border-indigo-500 flex-1 block w-full rounded-md sm:text-sm border-gray-300"
-                           placeholder="Municipality" value="{{ old('father_name') ?: $student->father_name }}">
-                    @if($errors->has('municipality'))
-                        <small class="font-bold text-red-500">
-                            {{$errors->first('municipality')}}
-                        </small>
-                    @endif
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="flex flex-col md:flex-row border-b border-gray-200 pb-1 mb-1">
-        <div class="w-64 font-bold h-6 mx-2 mt-3 text-gray-800">City</div>
-        <div class="flex-1 flex flex-col md:flex-row">
-            <div class="flex-1 mx-2">
-                <div class="p-1 bg-white">
-                    <input type="text" name="city" id="city"
-                           class="focus:ring-indigo-500 focus:border-indigo-500 flex-1 block w-full rounded-md sm:text-sm border-gray-300"
-                           placeholder="City" value="{{ old('name') ?: $student->name }}">
-                    @if($errors->has('city'))
-                        <small class="font-bold text-red-500">
-                            {{$errors->first('city')}}
-                        </small>
-                    @endif
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="flex flex-col md:flex-row border-b border-gray-200 pb-1 mb-1">
-        <div class="w-64 font-bold h-6 mx-2 mt-3 text-gray-800">Birth Place Country</div>
+    <x-students-inputs::textarea-input key="family_address"
+                                label="Address"
+                                :value="$student->family_address"></x-students-inputs::textarea-input>
+
+    <x-students-inputs::text-input key="family_address_district"
+                                   label="District"
+                                   :value="$student->family_address_district"></x-students-inputs::text-input>
+    <x-students-inputs::text-input key="family_address_municipality"
+                                   label="Municipality"
+                                   :value="$student->family_address_municipality"></x-students-inputs::text-input>
+    <x-students-inputs::text-input key="family_address_city"
+                                   label="City"
+                                   :value="$student->family_address_city"></x-students-inputs::text-input>
+
+    <div class="flex flex-col md:flex-row border-b border-gray-200 py-1 my-1 px-2">
+        <div class="w-64 font-bold h-6 mx-2 mt-3 text-gray-800">Country</div>
         <div class="flex-1 flex flex-col md:flex-row">
             <div class="flex-1 mx-2">
                 <div class="p-1 bg-white flex">
-                    <select id="country" name="country"
+                    <select id="family_address_country_id" name="family_address_country_id"
                             class="bg-gray-50 focus:ring-indigo-500 focus:border-indigo-500 flex-1 block rounded-md sm:text-sm border-gray-300">
-                        <option disabled selected value>Select birth country</option>
+                        <option disabled selected value>Select country</option>
                         @foreach ($countries as $country )
                             <option value="{{ $country->id }}"
-                                    @if ($student->country_id == $country->id) selected="selected" @endif >{{ $country->name }}</option>
+                                    @if ($student->family_address_country_id == $country->id) selected="selected" @endif >{{ $country->name }}</option>
                         @endforeach
                     </select>
                 </div>
-                @if($errors->has('country'))
+                @if($errors->has('family_address_country_id'))
                     <small class="font-bold text-red-500">
-                        {{$errors->first('country')}}
+                        {{$errors->first('family_address_country_id')}}
                     </small>
                 @endif
             </div>

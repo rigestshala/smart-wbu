@@ -14,8 +14,8 @@
                 personnelShowing: {
                     'id' : null,
                     'title' : null,
-                    'name' : null,
-                    'surname' : null,
+                    'first_name' : null,
+                    'last_name' : null,
                     'father_name' : null,
                     'photo' : null,
                     'birthdate' : null,
@@ -68,7 +68,7 @@
                     <tr class="border-b text-neutral-500 even:bg-neutral-50 odd:bg-neutral-200 hover:bg-gray-700 hover:text-gray-100 transition-colors cursor-pointer"
                         @click="fetchPersonnel( {{ $p->id }} )">
                         <td class="px-6 py-1">{{ $p->title }}</td>
-                        <td class="px-6 py-1">{{ $p->name }} {{ $p->surname }}</td>
+                        <td class="px-6 py-1">{{ $p->first_name }} {{ $p->last_name }}</td>
                         <td class="px-6 py-1">{{ $p->email }}</td>
                         <td class="px-6 py-1">{{ $p->employment_type ? 'Full Time' : 'Part Time'}}</td>
                         <td class="px-6 py-1">{{ $p->gender ? 'Male' : 'Female' }}</td>

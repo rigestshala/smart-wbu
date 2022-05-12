@@ -14,8 +14,8 @@
         <div class="flex flex-col md:flex-row items-center pb-1">
             <div class="md:w-56 font-bold h-6 text-gray-800">Name <span class="text-red-600">*</span>:</div>
             <div class="p-1 bg-white flex w-full md:w-1/2">
-                <input type="text" name="name" id="" class="focus:ring-indigo-500 focus:border-indigo-500 flex-1 w-full sm:text-sm border-gray-300" placeholder="type personnel name"
-                    :value="personnelShowing.name">
+                <input type="text" name="first_name" id="" class="focus:ring-indigo-500 focus:border-indigo-500 flex-1 w-full sm:text-sm border-gray-300" placeholder="type personnel first name"
+                    :value="personnelShowing.first_name">
                 @if($errors->has('name'))
                     <small class="font-bold text-red-500">
                         {{ $message }}
@@ -26,9 +26,9 @@
         <div class="flex flex-col md:flex-row items-center pb-1">
             <div class="md:w-56 font-bold h-6 text-gray-800">Surname <span class="text-red-600">*</span>:</div>
             <div class="p-1 bg-white flex w-full md:w-1/2">
-                <input type="text" name="surname" id="" class="focus:ring-indigo-500 focus:border-indigo-500 flex-1 block w-2/3 sm:text-sm border-gray-300" placeholder="type personnel surname"
-                    :value="personnelShowing.surname">
-                @if($errors->has('surname'))
+                <input type="text" name="last_name" id="" class="focus:ring-indigo-500 focus:border-indigo-500 flex-1 block w-2/3 sm:text-sm border-gray-300" placeholder="type personnel last name"
+                    :value="personnelShowing.last_name">
+                @if($errors->has('last_name'))
                     <small class="font-bold text-red-500">
                         {{ $message }}
                     </small>

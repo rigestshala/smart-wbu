@@ -11,15 +11,15 @@ class Student extends Model
 
     public static $gender = ['Male', 'Female'];
 
-    public static $status = ['Single', 'Married'];
+    public static $marital_status = ['Single', 'Married'];
 
     public static $document = [ 'passport' => 'Passport', 'id_card' => 'ID Card'];
 
     public static $blood = ['A Rh-', 'B Rh+', 'B Rh-', 'AB Rh+', 'AB Rh-', '0 Rh+', '0 Rh-'];
 
     protected $fillable = [
-        'name',
-        'surname',
+        'first_name',
+        'last_name',
         'father_name',
         'gender',
         'birthdate',
@@ -33,8 +33,27 @@ class Student extends Model
         'blood',
         'citizenship',
         'second_citizenship',
-        'email',
+        'personal_email',
         'phone',
+
+        'father_phone',
+        'father_profession',
+        'father_current_occupation',
+        'mother_phone',
+        'mother_profession',
+        'mother_current_occupation',
+
+        'address',
+        'address_city',
+        'address_district',
+        'address_municipality',
+        'address_country_id',
+
+        'family_address',
+        'family_address_city',
+        'family_address_district',
+        'family_address_municipality',
+        'family_address_country_id',
     ];
 
     public function country()

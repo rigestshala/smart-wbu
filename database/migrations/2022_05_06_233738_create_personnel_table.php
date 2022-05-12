@@ -15,8 +15,8 @@ return new class extends Migration {
         Schema::create('personnel', function (Blueprint $table) {
             $table->id();
             $table->string('title');
-            $table->string('name');
-            $table->string('surname');
+            $table->string('first_name');
+            $table->string('last_name');
             $table->string('father_name');
             $table->string('photo');
             $table->string('birthdate');

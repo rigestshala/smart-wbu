@@ -13,14 +13,14 @@ class Personnel extends Model
 
     public static $gender = ['Male', 'Female'];
 
-    public static $status = ['Single', 'Married'];
+    public static $marital_status = ['Single', 'Married'];
 
     public static $document = ['Passport', 'ID Card'];
 
     protected $fillable = [
         'title',
-        'name',
-        'surname',
+        'first_name',
+        'last_name',
         'father_name',
         'birthdate',
         'birth_place',

@@ -20,7 +20,7 @@
                         {{ $student->id }}
                     </td>
                     <td scope="row" class="px-6 py-1 font-medium">
-                        {{ $student->name }} {{ $student->father_name }} {{ $student->surname }}
+                        {{ $student->first_name }} {{ $student->father_name }} {{ $student->last_name }}
                     </td>
                     <td class="px-6 py-1">
                        @if ( $student->gender == true) Female @else Male @endif
@@ -32,7 +32,7 @@
                         {{ $student->birthplace_city }}
                     </td>
                     <td class="px-6 py-1">
-                        {{ $student->email }}
+                        {{ $student->personal_email }}
                     </td>
                     <td class="px-6 py-1">
                         {{ $student->phone }}
