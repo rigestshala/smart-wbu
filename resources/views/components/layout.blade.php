@@ -24,7 +24,7 @@
             </div>
             <!-- Content -->
             <div class="flex flex-col px-8 md:pt-8 py-16 md:overflow-y-scroll">
-                <div class="flex justify-between items-center mb-10">
+                <div class="flex justify-between items-center">
                     @if(isset($title))
                         <h2 class="text-2xl font-medium">{{ $title }}</h2>
                     @endif
