@@ -29,7 +29,7 @@ $elements = [
         'icon' => 'academic-cap',
     ],
     'documents' =>[
-        'label' => 'Confidential Documents',
+        'label' => 'Documents',
         'icon' => 'document-duplicate',
     ],
     'registration_info' =>[
@@ -39,4 +39,6 @@ $elements = [
 ];
 @endphp
 
-<x-right-sidebar :elements="$elements"></x-right-sidebar>
+<div class="_rounded-lg overflow-hidden _shadow">
+    <x-right-sidebar :elements="$elements"></x-right-sidebar>
+</div>

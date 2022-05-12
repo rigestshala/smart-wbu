@@ -2,16 +2,18 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Student extends Model
 {
+    use HasFactory;
 
     public static $gender = ['Male', 'Female'];
 
     public static $status = ['Single', 'Married'];
 
-    public static $document = ['Passport', 'ID Card'];
+    public static $document = [ 'passport' => 'Passport', 'id_card' => 'ID Card'];
 
     public static $blood = ['A Rh-', 'B Rh+', 'B Rh-', 'AB Rh+', 'AB Rh-', '0 Rh+', '0 Rh-'];
 
@@ -21,11 +23,13 @@ class Student extends Model
         'father_name',
         'gender',
         'birthdate',
-        'birth_place',
-        'country_id',
-        'document_type',
-        'personal_number',
-        'status',
+        'birthplace_district',
+        'birthplace_municipality',
+        'birthplace_city',
+        'birthplace_country_id',
+        'id_document_type',
+        'id_personal_number',
+        'marital_status',
         'blood',
         'citizenship',
         'second_citizenship',

@@ -9,14 +9,12 @@
     @php
         $genderOptions = collect(App\Models\Student::$gender)->map( fn($o, $k) => ['key' =>$k, 'label' => $o])
     @endphp
-
     <x-students-inputs::select-input label="Gender" key="gender"
                                      :value="$student->gender"
                                      :options="$genderOptions"
                                      placeholder="Select gender"></x-students-inputs::select-input>
 
-
-    <div class="flex flex-col md:flex-row border-b border-gray-200 pb-2 mb-2">
+    <div class="flex flex-col md:flex-row border-b border-gray-200 py-1 my-1 px-2">
         <div class="w-64 font-bold h-6 mx-2 mt-3 text-gray-800">Birthdate</div>
         <div class="flex-1 flex flex-col md:flex-row">
             <div class="w-full flex-1 mx-3">
@@ -42,41 +40,59 @@
         </div>
     </div>
 
+    <div class="flex flex-col md:flex-row border-b border-gray-200 py-1 my-1 px-2">
+        <div class="w-64 font-bold h-6 mx-2 mt-3 text-gray-800">Birthplace</div>
+        <div class="flex-1 flex flex-col md:flex-row">
+            <div class="flex-1 mx-2">
+                <div class="p-1 bg-white flex flex-col md:flex-row gap-4">
+                    <x-input type="text" name="birthplace_district" placeholder="District"  id="birthplace_district"
+                             :value="$student->birthplace_district"></x-input>
+                    <x-input type="text" name="birthplace_municipality" placeholder="Municipality"  id="birthplace_municipality"
+                             :value="$student->birthplace_municipality"></x-input>
+                    <x-input type="text" name="birthplace_city" placeholder="City"  id="birthplace_city"
+                             :value="$student->birthplace_city"></x-input>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <x-students-inputs::text-input label="Birth Place" key="birth_place"
                                    :value="$student->birth_place"></x-students-inputs::text-input>
 
     @php
         $countryOptions = $countries->map( fn($c) => ['key' => $c->id, 'label' => $c->country_name ]);
     @endphp
-    <x-students-inputs::select-input label="Birth Place Country" key="gender"
-                                     :value="$student->country_id"
+    <x-students-inputs::select-input label="Birth Place Country" key="birthplace_country_id"
+                                     :value="$student->birthplace_country_id"
                                      :options="$countryOptions"
                                      placeholder="Select birth country"></x-students-inputs::select-input>
 
-    <div class="flex flex-col md:flex-row border-b border-gray-200 pb-1 mb-1">
+    {{-- TODO: Convert as many fields as possible into `x-students-inputs` components   --}}
+
+    <div class="flex flex-col md:flex-row border-b border-gray-200 py-1 my-1 px-2">
         <div class="w-64 font-bold h-6 mx-2 mt-3 text-gray-800">ID document type/Number</div>
         <div class="flex-1 flex flex-col md:flex-row">
             <div class="flex-1 mx-2">
                 <div class="p-1 bg-white flex">
-                    <select id="document_type" name="document_type"
+                    <select id="id_document_type" name="id_document_type"
                             class="bg-gray-50 mr-2 focus:ring-indigo-500 focus:border-indigo-500 flex-1 block rounded-md sm:text-sm border-gray-300">
                         @foreach ( App\Models\Student::$document as $d )
-                            <option @if ($student->document_type == $d) selected="selected" @endif>{{ $d }}</option>
+                            <option @if ($student->id_document_type == $d) selected="selected" @endif>{{ $d }}</option>
                         @endforeach
                     </select>
-                    <input type="text" name="personal_number" id="personal_number"
+                    <input type="text" name="id_personal_number" id="id_personal_number"
                            class="focus:ring-indigo-500 focus:border-indigo-500 flex-1 block w-full rounded-md sm:text-sm border-gray-300"
-                           placeholder="Number" value="{{ old('personal_number') ?: $student->personal_number }}">
+                           placeholder="Number" value="{{ old('id_personal_number') ?: $student->id_personal_number }}">
                 </div>
-                @if($errors->has('personal_number'))
+                @if($errors->has('id_personal_number'))
                     <small class="font-bold text-red-500">
-                        {{$errors->first('personal_number')}}
+                        {{$errors->first('id_personal_number')}}
                     </small>
                 @endif
             </div>
         </div>
     </div>
-    <div class="flex flex-col md:flex-row border-b border-gray-200 pb-1 mb-1">
+    <div class="flex flex-col md:flex-row border-b border-gray-200 py-1 my-1 px-2">
         <div class="w-64 font-bold h-6 mx-2 mt-3 text-gray-800">Marital Status</div>
         <div class="flex-1 flex flex-col md:flex-row">
             <div class="flex-1 mx-2">
@@ -97,7 +113,7 @@
             </div>
         </div>
     </div>
-    <div class="flex flex-col md:flex-row border-b border-gray-200 pb-1 mb-1">
+    <div class="flex flex-col md:flex-row border-b border-gray-200 py-1 my-1 px-2">
         <div class="w-64 font-bold h-6 mx-2 mt-3 text-gray-800">Blood Type</div>
         <div class="flex-1 flex flex-col md:flex-row">
             <div class="flex-1 mx-2">
@@ -118,7 +134,7 @@
             </div>
         </div>
     </div>
-    <div class="flex flex-col md:flex-row border-b border-gray-200 pb-1 mb-1">
+    <div class="flex flex-col md:flex-row border-b border-gray-200 py-1 my-1 px-2">
         <div class="w-64 font-bold h-6 mx-2 mt-3 text-gray-800">Citizenship</div>
         <div class="flex-1 flex flex-col md:flex-row">
             <div class="flex-1 mx-2">
@@ -146,7 +162,7 @@
             </div>
         </div>
     </div>
-    <div class="flex flex-col md:flex-row border-b border-gray-200 pb-1 mb-1">
+    <div class="flex flex-col md:flex-row border-b border-gray-200 py-1 my-1 px-2">
         <div class="w-64 font-bold h-6 mx-2 mt-3 text-gray-800">Secondary Citizenship</div>
         <div class="flex-1 flex flex-col md:flex-row">
             <div class="flex-1 mx-2">

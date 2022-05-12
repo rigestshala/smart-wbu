@@ -1,4 +1,4 @@
-<ul class="flex flex-col md:min-h-screen overflow-hidden -mb-12 w-full md:w-auto absolute md:relative  bg-gray-200 list-none text-sm text-gray-500 uppercase select-none font-medium z-20"
+<ul class="flex flex-col md:min-h-screen overflow-hidden w-full md:w-auto fixed md:relative bg-gray-200 list-none text-sm text-gray-500 uppercase select-none font-medium shadow-md md:shadow-none z-20"
   x-data="{open: false}" :class="{'min-h-screen': open}">
   <li class="border-b border-gray-300 md:border-none bg-gray-200 md:bg-transparent">
     <div class="w-full p-3 md:p-6 flex justify-between">
