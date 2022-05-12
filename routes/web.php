@@ -26,3 +26,6 @@ Route::get('/personnel/index', [PersonnelController::class, 'index'])->name('per
 
 Route::resource('personnel', PersonnelController::class)
   ->only(['store', 'create', 'index', 'update', 'show']);
+
+Route::get('/photo/create', [PersonnelController::class, 'create_photo'])->name('photo.create');
+Route::post('/photo/store', [PersonnelController::class, 'store_photo'])->name('photo.store');

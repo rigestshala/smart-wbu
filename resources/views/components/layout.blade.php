@@ -15,28 +15,32 @@
         <x-menu></x-menu>
         <div class="relative flex flex-col flex-grow w-full md:w-9/12 lg:w-9/12">
 
-            <div class="md:shadow-md md:divide-y md:z-20">
+            <div class="md:shadow-md md:z-20">
                 <!-- Top Menu -->
                 <x-top></x-top>
-
-                <!-- Breadcrumbs -->
-                <x-breadcrumbs :title="$title"></x-breadcrumbs>
             </div>
+
             <!-- Content -->
-            <div class="flex flex-col px-8 md:pt-8 py-16 md:overflow-y-scroll">
-                <div class="flex justify-between items-center">
-                    @if(isset($title))
-                        <h2 class="text-2xl font-medium">{{ $title }}</h2>
-                    @endif
+            <div class="flex flex-col md:overflow-y-scroll">
 
-                    @if(isset($action))
-                        {{ $action }}
-                    @endif
+                 <!-- Breadcrumbs -->
+                <x-breadcrumbs :title="$title"></x-breadcrumbs>
+
+                <div class="px-8 md:pt-8 py-16">
+                    <div class="flex justify-between items-center mb-8">
+                        @if(isset($title))
+                            <h2 class="text-2xl font-medium">{{ $title }}</h2>
+                        @endif
+
+                        @if(isset($action))
+                            {{ $action }}
+                        @endif
+                    </div>
+
+                    <x-status></x-status>
+
+                    {{ $slot }}
                 </div>
-
-                <x-status></x-status>
-
-                {{ $slot }}
             </div>
         </div>
     </div>

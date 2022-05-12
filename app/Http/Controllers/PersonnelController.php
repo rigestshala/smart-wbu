@@ -6,6 +6,7 @@ use App\Models\Personnel;
 use App\Models\Country;
 use Illuminate\Validation\Rule;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class PersonnelController extends Controller
 {
@@ -57,6 +58,44 @@ class PersonnelController extends Controller
 
         return redirect()->route('personnel.show', $id)
             ->with('status', 'Personnel updated successfully!');
+    }
+
+    public function create_photo(){
+
+        return view('photo.create');
+    }
+
+    public function store_photo(Request $request)
+    {
+        $this->validate(request(), [
+            // 'todo' => 'required|min:1|max:255',
+        ]);
+       
+        $photo = $request->file('photo');
+
+        $name = $photo->hashName();
+
+        $extension = $photo->extension();
+
+        dd( $photo);
+
+        Storage::putFile('orig', $photo);
+        Storage::putFile('big', $photo);
+        Storage::putFile('mid', $photo);
+        Storage::putFile('detail', $photo);
+        Storage::putFile('thumb', $photo);
+
+
+        // $photo_size = array(
+        //             'big'=>array('dim'=>'640x800', 'type'=>'jpg'),
+        //             'mid'=>array('dim'=>'240x300', 'type'=>'jpg'),
+        //             'detail'=>array('dim'=>'320x400', 'type'=>'jpg'),
+        //             'thumb'=>array('dim'=>'100x125', 'type'=>'jpg')
+        //             );
+
+
+        return redirect()->route('photo.create')
+        ->with('status', 'Photo uploaded successfully!');
     }
 
 
