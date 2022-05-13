@@ -54,11 +54,30 @@ class Student extends Model
         'family_address_city',
         'family_address_district',
         'family_address_municipality',
-        'family_address_country_id',
+        'family_address_country_id'
     ];
 
     public function country()
     {
         return $this->belongsTo(Country::class);
     }
+
+    public function highSchool()
+    {
+        $highSchoolKey = array_search( 'high school', StudentPreviousEducation::$education_types);
+
+        return $this->hasOne(StudentPreviousEducation::class)
+            ->where('education_type', $highSchoolKey);
+    }
+
+    public function previousUniversity()
+    {
+        $highSchoolKey = array_search( 'high school', StudentPreviousEducation::$education_types);
+
+        return $this->hasOne(StudentPreviousEducation::class)
+            ->whereNot('education_type', $highSchoolKey);
+    }
+    // TODO: Add student languages
+
+    // TODO: Add student documents
 }
