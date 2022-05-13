@@ -70,7 +70,7 @@ class PersonnelController extends Controller
         $this->validate(request(), [
             // 'todo' => 'required|min:1|max:255',
         ]);
-       
+
         $photo = $request->file('photo');
 
         $name = $photo->hashName();
@@ -102,7 +102,7 @@ class PersonnelController extends Controller
     private function validatePersonnel($id = null)
     {
         $this->validate(request(), [
-            'title' => ['required|min:1|max:255', Rule::in( array_keys( Personnel::$titles) )],
+            'title' => ['required|min:1|max:255', Rule::in( array_keys( Personnel::$title) )],
             'first_name' => 'required|min:1|max:255',
             'last_name' => 'required|min:1|max:255',
             'father_name' => 'required|min:1|max:255',

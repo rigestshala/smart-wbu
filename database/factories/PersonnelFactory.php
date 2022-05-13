@@ -19,13 +19,13 @@ class PersonnelFactory extends Factory
     public function definition()
     {
         return [
-            'title' => $this->faker->randomElement( Personnel::$titles ),
+            'title' => $this->faker->randomElement( Personnel::$title ),
             'first_name' => $this->faker->firstName(),
             'last_name' => $this->faker->lastName(),
             'father_name' => $this->faker->firstName(),
             'photo' => $this->faker->sha256,
             'birthdate' => $this->faker->dateTimeThisCentury(),
-            'birth_place' => $this->faker->city(),
+            'birthplace_city' => $this->faker->city(),
             'birthplace_country_id' => Country::inRandomOrder()->first()->id,
             'gender' => $this->faker->boolean,
             'id_document_type' => $this->faker->randomElement( Personnel::$document ),

@@ -1,218 +1,163 @@
 <x-card title="General Info">
-    <div class="flex flex-col md:flex-row items-center pb-1">
-        <div class="md:w-56 font-bold h-6 text-gray-800">Title <span class="text-red-600">*</span>:</div>
-        <div class="p-1 bg-white flex w-full md:w-1/2">
+    @php $titleOptions = collect(\App\Models\Personnel::$title)
+        ->map(fn( $t, $k ) => ['key' => $k, 'label' => $t])
+    @endphp
+    <x-personnel-inputs::select-input
+        label="Title"
+        key="title"
+        placeholder="Select title"
+        :options="$titleOptions"
+        :value="$personnel->title">
+    </x-personnel-inputs::select-input>
 
-            <x-select class="w-full" key="title" placeholder="Select personnel" :options="[
-                ['key' => 0, 'label' => 'option1'],
-                ['key' => 1, 'label' => 'option2'],
-                ['key' => 2, 'label' => 'option3'],
-                ]" :value="null"></x-select>
-        </div>
-    </div>
-    <div class="flex flex-col md:flex-row items-center pb-1">
-        <div class="md:w-56 font-bold h-6 text-gray-800">Name <span class="text-red-600">*</span>:</div>
-        <div class="p-1 bg-white flex w-full md:w-1/2">
-            <input type="text" name="first_name" id="" class="focus:ring-indigo-500 focus:border-indigo-500 flex-1 w-full sm:text-sm border-gray-300" placeholder="type personnel first name"
-                :value="personnelShowing.first_name">
-            @if($errors->has('name'))
-                <small class="font-bold text-red-500">
-                    {{ $message }}
-                </small>
-            @enderror
-        </div>
-    </div>
-    <div class="flex flex-col md:flex-row items-center pb-1">
-        <div class="md:w-56 font-bold h-6 text-gray-800">Surname <span class="text-red-600">*</span>:</div>
-        <div class="p-1 bg-white flex w-full md:w-1/2">
-            <input type="text" name="last_name" id="" class="focus:ring-indigo-500 focus:border-indigo-500 flex-1 block w-2/3 sm:text-sm border-gray-300" placeholder="type personnel last name"
-                :value="personnelShowing.last_name">
-            @if($errors->has('last_name'))
-                <small class="font-bold text-red-500">
-                    {{ $message }}
-                </small>
-            @enderror
-        </div>
-    </div>
-    <div class="flex flex-col md:flex-row items-center pb-1">
-        <div class="md:w-56 font-bold h-6 text-gray-800">Father's name <span class="text-red-600">*</span>:</div>
-        <div class="p-1 bg-white flex w-full md:w-1/2">
-            <input type="text" name="father_name" id="" class="focus:ring-indigo-500 focus:border-indigo-500 flex-1 block w-2/3 sm:text-sm border-gray-300" placeholder="type personnel father's name"
-                :value="personnelShowing.father_name">
-            @if($errors->has('father_name'))
-                <small class="font-bold text-red-500">
-                    {{ $message }}
-                </small>
-            @enderror
-        </div>
-    </div>
-    <div class="flex flex-col md:flex-row items-center pb-1">
-        <div class="md:w-56 font-bold h-6 text-gray-800">Birthdate <span class="text-red-600">*</span>:</div>
-        <div class="relative md:ml-1">
-            <div class="flex absolute inset-y-0 left-0 items-center pl-3 pointer-events-none">
-                <svg class="w-5 h-5 text-gray-500 dark:text-gray-400" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"></path></svg>
-            </div>
-            <input datepicker type="text" name="birthdate" class="w-full bg-gray-50 focus:ring-indigo-500 pl-10 focus:border-indigo-500 flex-1 sm:text-sm border-gray-300" placeholder="Select date">
-        </div>
-        @error('birthdate')
-            <small class="font-bold text-red-500">
-                {{ $message }}
-            </small>
-        @enderror
-    </div>
-    <div class="flex flex-col md:flex-row items-center pb-1">
-        <div class="md:w-56 font-bold h-6 text-gray-800">Birth Place <span class="text-red-600">*</span>:</div>
-        <div class="p-1 bg-white flex w-full md:w-2/3 flex flex-col md:flex-row gap-2">
-            <div class="w-full md:w-1/3">
-                <input type="text" name="birth_place" id="birth_place" class="focus:ring-indigo-500 focus:border-indigo-500 flex-1 block sm:text-sm border-gray-300 w-full" placeholder="type birthplace"
-                    :value="personnelShowing.birth_place">
-            </div>
-            <select id="birthplace_country_id" name="birthplace_country_id" class="bg-gray-50 focus:ring-indigo-500 focus:border-indigo-500 flex-1 block sm:text-sm border-gray-300">
-                <option disabled selected value>Select birth country</option>
-                @foreach ($countries as $country )
-                    <option value="{{ $country->id }}">{{ $country->name }}</option>
-                @endforeach
-            </select>
-            @error('birthplace_country_id')
-                <small class="font-bold text-red-500">
-                    {{ $message }}
-                </small>
-            @enderror
-        </div>
-    </div>
-    <div class="flex flex-col md:flex-row items-center pb-1">
-        <div class="md:w-56 font-bold h-6 text-gray-800">Gender <span class="text-red-600">*</span>:</div>
-        <div class="p-1 bg-white flex w-full md:w-1/2 flex w-1/2">
-            <select id="gender" name="gender" class="bg-gray-50 focus:ring-indigo-500 focus:border-indigo-500 flex-1 block sm:text-sm border-gray-300">
-                @foreach ( App\Models\Personnel::$gender as $g )
-                    <option value="0">{{ $g }}</option>
-                @endforeach
-            </select>
-            @error('gender')
-                <small class="font-bold text-red-500">
-                    {{ $message }}
-                </small>
-            @enderror
-        </div>
-    </div>
-    <div class="flex flex-col md:flex-row items-center pb-1">
-        <div class="md:w-56 font-bold h-6 text-gray-800">ID Document Type/ID No</div>
-        <div class="p-1 bg-white flex w-full md:w-2/3 flex flex-col md:flex-row gap-2">
-            <select id="document_type" name="document_type" class="bg-gray-50 focus:ring-indigo-500 focus:border-indigo-500 flex-1 block sm:text-sm border-gray-300">
-                <option disabled selected value>Select id document type</option>
-                @foreach ( App\Models\Personnel::$document as $d )
-                    <option value="0">{{ $d }}</option>
-                @endforeach
-            </select>
-            <input type="text" name="id_number" id="id_number" class="focus:ring-indigo-500 focus:border-indigo-500 flex-1 block sm:text-sm border-gray-300" placeholder="type id number"
-                :value="personnelShowing.id_number">
-            @if($errors->has('id_number'))
-                <small class="font-bold text-red-500">
-                    {{ $message }}
-                </small>
-            @enderror
-        </div>
-    </div>
-    <div class="flex flex-col md:flex-row items-center pb-1">
-        <div class="md:w-56 font-bold h-6 text-gray-800">Social Security No: </div>
-        <div class="p-1 bg-white flex w-full md:w-1/2">
-            <input type="text" name="security_number" id="" class="focus:ring-indigo-500 focus:border-indigo-500 flex-1 block w-2/3 sm:text-sm border-gray-300" placeholder="type social security"
-                :value="personnelShowing.security_number">
-            @if($errors->has('security_number'))
-                <small class="font-bold text-red-500">
-                    {{ $message }}
-                </small>
-            @enderror
-        </div>
-    </div>
-    <div class="flex flex-col md:flex-row items-center pb-1">
-        <div class="md:w-56 font-bold h-6 text-gray-800">Employment type <span class="text-red-600">*</span>:</div>
-        <div class="p-1 bg-white flex w-full md:w-1/2">
-            <select id="employment_type" name="employment_type" class="bg-gray-50 focus:ring-indigo-500 focus:border-indigo-500 flex-1 sm:text-sm border-gray-300">
-                <option disabled selected value>Select employment type</option>
-                <option value="#">option</option>
-                <option value="#">option</option>
-                <option value="#">option</option>
-                <option value="#">option</option>
-            </select>
-            @error('employment_type')
-                <small class="font-bold text-red-500">
-                    {{ $message }}
-                </small>
-            @enderror
-        </div>
-    </div>
-    <div class="flex flex-col md:flex-row items-center pb-1">
-        <div class="md:w-56 font-bold h-6 text-gray-800">Internal phone: </div>
-        <div class="p-1 bg-white flex w-full md:w-1/2">
-            <input type="tel" name="internal_phone" id="internal_phone" class="focus:ring-indigo-500 focus:border-indigo-500 flex-1 block w-2/3 sm:text-sm border-gray-300" placeholder="type internal phone">
-            @error('internal_phone')
-                <small class="font-bold text-red-500">
-                    {{ $message }}
-                </small>
-            @enderror
-        </div>
-    </div>
-    <div class="flex flex-col md:flex-row items-center pb-1">
-        <div class="md:w-56 font-bold h-6 text-gray-800">Email <span class="text-red-600">*</span>:</div>
-        <div class="p-1 bg-white flex w-full md:w-1/2">
-            <input type="email" name="email" id="email" class="focus:ring-indigo-500 focus:border-indigo-500 flex-1 block w-2/3 sm:text-sm border-gray-300" placeholder="type email">
-            @error('email')
-                <small class="font-bold text-red-500">
-                    {{ $message }}
-                </small>
-            @enderror
-        </div>
-    </div>
-    <div class="flex flex-col md:flex-row items-center pb-1">
-        <div class="md:w-56 font-bold h-6 text-gray-800">Office No:</div>
-        <div class="p-1 bg-white flex w-full md:w-1/2">
-            <select id="office_number" name="office_number" class="bg-gray-50 focus:ring-indigo-500 focus:border-indigo-500 flex-1 sm:text-sm border-gray-300">
-                <option disabled selected value>Select office number</option>
-                <option value="#">option</option>
-                <option value="#">option</option>
-                <option value="#">option</option>
-                <option value="#">option</option>
-            </select>
-            @error('office_number')
-                <small class="font-bold text-red-500">
-                    {{ $message }}
-                </small>
-            @enderror
-        </div>
-    </div>
-    <div class="flex flex-col md:flex-row items-center pb-1">
-        <div class="md:w-56 font-bold h-6 text-gray-800">Citizenship <span class="text-red-600">*</span>:</div>
-        <div class="p-1 bg-white flex w-full md:w-1/2">
-            <select id="citizenship" name="citizenship" class="bg-gray-50 focus:ring-indigo-500 focus:border-indigo-500 flex-1 sm:text-sm border-gray-300">
-                <option disabled selected value>Select citizenship</option>
-                <option value="#">option</option>
-                <option value="#">option</option>
-                <option value="#">option</option>
-                <option value="#">option</option>
-            </select>
-            @error('citizenship')
-                <small class="font-bold text-red-500">
-                    {{ $message }}
-                </small>
-            @enderror
-        </div>
-    </div>
-    <div class="flex flex-col md:flex-row items-center pb-1">
-            <div class="md:w-56 font-bold h-6 text-gray-800">Secondary citizenship <span class="text-red-600">*</span>:</div>
-            <div class="p-1 bg-white flex w-full md:w-1/2">
-                <select id="second_citizenship" name="second_citizenship" class="bg-gray-50 focus:ring-indigo-500 focus:border-indigo-500 flex-1 sm:text-sm border-gray-300">
-                    <option disabled selected value>Select secondary citizenship</option>
-                    <option value="#">option</option>
-                    <option value="#">option</option>
-                    <option value="#">option</option>
-                    <option value="#">option</option>
-                </select>
-                @error('second_citizenship')
+    <x-personnel-inputs::text-input
+        label="First Name"
+        key="first_name"
+        :value="$personnel->first_name">
+    </x-personnel-inputs::text-input>
+
+    <x-personnel-inputs::text-input
+        label="Last Name"
+        key="last_name"
+        :value="$personnel->last_name">
+    </x-personnel-inputs::text-input>
+
+    <x-personnel-inputs::text-input
+        label="Father's Name"
+        key="father_name"
+        :value="$personnel->father_name">
+    </x-personnel-inputs::text-input>
+
+    <div class="flex flex-col md:flex-row border-b border-gray-200 py-1 my-1 px-2">
+        <div class="w-64 font-bold h-6 mx-2 mt-3 text-gray-800">Birthdate</div>
+        <div class="flex-1 flex flex-col md:flex-row">
+            <div class="w-full flex-1 mx-3">
+                <div class="relative">
+                    <div class="flex absolute inset-y-0 left-0 items-center pl-3 pointer-events-none">
+                        <svg class="w-5 h-5 text-gray-500 dark:text-gray-400" fill="currentColor"
+                             viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd"
+                                  d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z"
+                                  clip-rule="evenodd"></path>
+                        </svg>
+                    </div>
+                    <input datepicker type="text" name="birthdate"
+                           class="w-full bg-gray-50 focus:ring-indigo-500 pl-10 focus:border-indigo-500 flex-1 block rounded-md sm:text-sm border-gray-300"
+                           placeholder="Select date" value="{{ old('birthdate') ?: $personnel->birthdate }}">
+                </div>
+                @if($errors->has('birthdate'))
                     <small class="font-bold text-red-500">
-                        {{ $message }}
+                        {{$errors->first('birthdate')}}
                     </small>
-                @enderror
+                @endif
             </div>
         </div>
+    </div>
+
+    <x-personnel-inputs::text-input
+        label="Birthplace City"
+        key="birthplace_city"
+        :value="$personnel->birthplace_city">
+    </x-personnel-inputs::text-input>
+
+    @php $countryOptions = $countries
+        ->map(fn( $c ) => ['key' => $c->country_id, 'label' => $c->country_name])
+    @endphp
+    <x-personnel-inputs::select-input
+        label="Birthplace Country"
+        key="birthplace_country_id"
+        placeholder="Select country"
+        :options="$countryOptions"
+        :value="$personnel->birthplace_country_id">
+    </x-personnel-inputs::select-input>
+
+    @php $genderOptions = collect(\App\Models\Personnel::$gender)
+        ->map(fn( $g, $k ) => ['key' => $k, 'label' => $g]);
+    @endphp
+    <x-personnel-inputs::select-input
+        label="Gender"
+        key="gender"
+        placeholder="Select gender"
+        :options="$genderOptions"
+        :value="$personnel->gender">
+    </x-personnel-inputs::select-input>
+
+    <div class="flex flex-col md:flex-row border-b border-gray-200 py-1 my-1 px-2">
+        <div class="w-64 font-bold h-6 mx-2 mt-3 text-gray-800">ID document type/ID Number</div>
+        <div class="flex-1 flex flex-col md:flex-row">
+            <div class="flex-1 mx-2">
+                <div class="p-1 bg-white flex">
+                    <select id="id_document_type" name="id_document_type"
+                            class="md:w-1/3 bg-gray-50 mr-2 focus:ring-indigo-500 focus:border-indigo-500 block rounded-md sm:text-sm border-gray-300">
+                        @foreach ( App\Models\Personnel::$document as $key => $d )
+                            <option @if ($personnel->id_document_type == $key) selected="selected"
+                                    @endif value="{{ $key }}">{{ $d }}</option>
+                        @endforeach
+                    </select>
+                    <input type="text" name="id_personal_number" id="id_personal_number"
+                           class="md:w-2/3 focus:ring-indigo-500 focus:border-indigo-500 flex-1 block w-full rounded-md sm:text-sm border-gray-300"
+                           placeholder="ID Number"
+                           value="{{ old('id_personal_number') ?: $personnel->id_personal_number }}">
+                </div>
+                @if($errors->has('id_personal_number'))
+                    <small class="font-bold text-red-500">
+                        {{$errors->first('id_personal_number')}}
+                    </small>
+                @endif
+            </div>
+        </div>
+    </div>
+
+    <x-personnel-inputs::text-input
+        label="Social Security Number"
+        key="security_number"
+        :value="$personnel->security_number">
+    </x-personnel-inputs::text-input>
+
+    @php $employmentTypeOptions = collect(\App\Models\Personnel::$employment_type)
+        ->map(fn( $t, $k ) => ['key' => $k, 'label' => $t])
+    @endphp
+    <x-personnel-inputs::select-input
+        label="Employment Type"
+        key="employment_type"
+        placeholder="Select employment type"
+        :options="$employmentTypeOptions"
+        :value="$personnel->employment_type">
+    </x-personnel-inputs::select-input>
+
+    <x-personnel-inputs::text-input
+        type="tel"
+        label="Internal Phone"
+        key="internal_phone"
+        :value="$personnel->internal_phone">
+    </x-personnel-inputs::text-input>
+
+    <x-personnel-inputs::text-input
+        type="email"
+        label="Email"
+        key="email"
+        :value="$personnel->email">
+    </x-personnel-inputs::text-input>
+
+    <x-personnel-inputs::text-input
+        label="Office Number"
+        key="office_number"
+        :value="$personnel->office_number">
+    </x-personnel-inputs::text-input>
+
+    <x-personnel-inputs::select-input
+        label="Citizenship"
+        key="citizenship"
+        placeholder="Select country"
+        :options="$countryOptions"
+        :value="$personnel->citizenship">
+    </x-personnel-inputs::select-input>
+
+    <x-personnel-inputs::select-input
+        label="Second Citizenship"
+        key="second_citizenship"
+        placeholder="Select country"
+        :options="$countryOptions"
+        :value="$personnel->second_citizenship">
+    </x-personnel-inputs::select-input>
 </x-card>

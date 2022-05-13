@@ -9,11 +9,13 @@ class Personnel extends Model
 {
     use HasFactory;
 
-    public static $titles = ['Mr', 'Mrs', 'PhD', 'Msc', 'MA', 'BA'];
+    public static $title = ['Mr', 'Mrs', 'PhD', 'Msc', 'MA', 'BA'];
 
     public static $gender = ['Male', 'Female'];
 
-    public static $document = ['Passport', 'ID Card'];
+    public static $document = [1 => 'ID Card', 2 => 'Passport'];
+
+    public static $employment_type = [1 => 'Full-Time', 2 => 'Part-Time'];
 
     protected $fillable = [
         'title',
@@ -21,10 +23,10 @@ class Personnel extends Model
         'last_name',
         'father_name',
         'birthdate',
-        'birth_place',
+        'birthplace_city',
         'birthplace_country_id',
         'gender',
-        'document_type',
+        'id_document_type',
         'id_personal_number',
         'security_number',
         'employment_type',
