@@ -1,0 +1,44 @@
+@php
+    // 'general_info', 'academic_info', 'appointments', 'publications_and_activities', 'contact_info', 'documents'])--}}
+    $elements = [
+        'general' =>[
+            'label' => 'General Info',
+            'icon' => 'badge',
+        ],
+        'education' =>[
+            'label' => 'Education',
+            'icon' => 'academic-cap',
+        ],
+        'training' =>[
+            'label' => 'Trainings',
+            'icon' => 'file-certificate',
+        ],
+        'language' =>[
+            'label' => 'Languages',
+            'icon' => 'translate-2',
+        ],
+        'appointments' =>[
+            'label' => 'Appointments',
+            'icon' => 'evaluate',
+        ],
+        'publications' =>[
+            'label' => 'Publications',
+            'icon' => 'newspaper',
+        ],
+        'contact' =>[
+            'label' => 'Contact',
+            'icon' => 'mail',
+        ],
+        'documents' =>[
+            'label' => 'Documents',
+            'icon' => 'document-duplicate',
+        ],
+        'photo' =>[
+            'label' => 'Photo',
+            'icon' => 'camera',
+        ],
+    ];
+@endphp
+<div class="_rounded-lg overflow-hidden _shadow">
+    <x-right-sidebar :elements="$elements"></x-right-sidebar>
+</div>

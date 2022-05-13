@@ -19,7 +19,7 @@ return new class extends Migration {
             $table->string('last_name');
             $table->string('father_name');
             $table->string('photo');
-            $table->string('birthdate');
+            $table->date('birthdate');
             $table->string('birth_place');
             $table->integer('birthplace_country_id')->unsigned();
             $table->boolean('gender');

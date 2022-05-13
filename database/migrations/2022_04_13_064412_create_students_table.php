@@ -19,7 +19,7 @@ class CreateStudentsTable extends Migration
             $table->string('last_name');
             $table->string('father_name');
             $table->string('gender');
-            $table->string('birthdate');
+            $table->date('birthdate');
             $table->string('birthplace_district');
             $table->string('birthplace_municipality');
             $table->string('birthplace_city');
