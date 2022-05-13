@@ -1,4 +1,5 @@
 <x-card title="General Info">
+
     <x-students-inputs::text-input label="Name" key="first_name"
                                    :value="$student->first_name"></x-students-inputs::text-input>
     <x-students-inputs::text-input label="Surname" key="last_name"

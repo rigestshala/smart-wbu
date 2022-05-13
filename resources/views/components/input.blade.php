@@ -1,13 +1,21 @@
-<div class="flex flex-col flex-grow">
-    <input
-        {{ $attributes->merge([
-           'class' => "focus:ring-indigo-500 focus:border-indigo-500 flex-1 block w-full rounded-md sm:text-sm border-gray-300",
-           'value' => old($attributes->get('name')) ?: ($value ?? null),
-        ]) }}>
+@php
+    $attributeName = str_replace('[', '.', $attributes->get('name')); // Replace [ with .
+    $attributeName = str_replace(']', '', $attributeName); // Remove ]
+@endphp
 
-    @if($errors->has($attributes->get('name')))
+<div class="flex flex-col flex-grow">
+
+    <input
+        {{ $attributes
+            ->filter(fn ($val, $key) => $key !== 'value')
+            ->merge([
+               'class' => "focus:ring-indigo-500 focus:border-indigo-500 flex-1 block w-full rounded-md sm:text-sm border-gray-300",
+               'value' => old( $attributeName ) ?: ($value ?? null),
+            ]) }}>
+
+    @if($errors->has( $attributeName ))
         <small class="font-bold text-red-500">
-            {{$errors->first( $attributes->get('name') )}}
+            {{$errors->first(  $attributeName  )}}
         </small>
     @endif
 </div>
