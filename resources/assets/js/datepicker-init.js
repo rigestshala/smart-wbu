@@ -8,6 +8,7 @@ const getDatepickerOptions = (datepickerEl) => {
     const format = datepickerEl.hasAttribute('datepicker-format');
     const orientation = datepickerEl.hasAttribute('datepicker-orientation');
     const title = datepickerEl.hasAttribute('datepicker-title');
+    const pickLevel = datepickerEl.hasAttribute('datepicker-pick-level');
 
     let options = {};
     if (buttons) {
@@ -25,6 +26,9 @@ const getDatepickerOptions = (datepickerEl) => {
     }
     if (title) {
         options.title = datepickerEl.getAttribute('datepicker-title');
+    }
+    if (pickLevel) {
+        options.pickLevel = datepickerEl.getAttribute('datepicker-pick-level');
     }
 
     return options;

@@ -43,7 +43,7 @@ class Personnel extends Model
         return $this->belongsTo(Country::class);
     }
 
-    public function education_info(): \Illuminate\Database\Eloquent\Relations\HasMany
+    public function education(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
         return $this->hasMany(PersonnelEducationInfo::class);
     }

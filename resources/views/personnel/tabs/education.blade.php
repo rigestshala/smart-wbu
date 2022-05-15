@@ -1,9 +1,23 @@
 <x-card title="Education">
     <div class="p-4 flex flex-col gap-4" x-data="{
-        education: [
-        ],
+        education: {{ Js::from( $personnel->education ) }},
         addEducation(){
-            this.education.push({});
+            this.education.push(
+                {
+                    id: null,
+                    degree: '',
+                    is_ongoing: false,
+                    year_completed: '',
+                    university: '',
+                    faculty: '',
+                    department: '',
+                    program: '',
+                    country_id: null,
+                }
+            );
+        },
+        removeEducation(){
+
         }
     }">
 

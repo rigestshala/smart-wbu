@@ -1,4 +1,4 @@
-@props(['options', 'value', 'placeholder'])
+@props(['options', 'placeholder', 'value' => null])
 
 @php
     $attributeName = str_replace('[', '.', $attributes->get('name')); // Replace [ with .
@@ -18,12 +18,20 @@
         $value = old($attributeName) !== null ? old($attributeName) : $value
     @endphp
 
-    @foreach($options as $option)
-        <option @if ($value !== null && $value == $option['key']) selected="selected"
-                @endif value="{{ $option['key'] }}">
-            {{ $option['label'] }}
-        </option>
-    @endforeach
+    @if($attributes->has('x-model'))
+        @foreach($options as $option)
+            <option value="{{ $option['key'] }}">
+                {{ $option['label'] }}
+            </option>
+        @endforeach
+    @else
+        @foreach($options as $option)
+            <option @if ($value !== null && $value == $option['key']) selected="selected"
+                    @endif value="{{ $option['key'] }}">
+                {{ $option['label'] }}
+            </option>
+        @endforeach
+    @endif
 </select>
 
 @if($errors->has( $attributeName ))
