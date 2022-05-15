@@ -9,6 +9,8 @@ class PersonnelEducationInfo extends Model
 {
     use HasFactory;
 
+    public static $degree = ['BA - Bachelor','MA - Master','PhD - Doctorate'];
+
     public function personnel(): \Illuminate\Database\Eloquent\Relations\BelongsTo
     {
         return $this->belongsTo(Personnel::class);

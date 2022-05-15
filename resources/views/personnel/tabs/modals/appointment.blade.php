@@ -1,4 +1,4 @@
-<div class="absolute top-14 md:top-0 left-0 justify-center md:p-10 overflow-y-auto overflow-x-hidden flex w-full"
+<div x-data="{isAppointmentModalOpen: false}" class="absolute top-14 md:top-0 left-0 justify-center md:p-10 overflow-y-auto overflow-x-hidden flex w-full"
     x-show="isAppointmentModalOpen">
     <div class="relative w-full md:w-3/4" role="dialog" tabindex="-1"
         x-on:click.away="isAppointmentModalOpen = false"

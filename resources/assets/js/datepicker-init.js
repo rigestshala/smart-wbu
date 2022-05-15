@@ -30,7 +30,7 @@ const getDatepickerOptions = (datepickerEl) => {
     return options;
 }
 
-document.addEventListener('DOMContentLoaded', () => {
+window.initDatepicker = () => {
     ['datepicker', 'inline-datepicker', 'date-rangepicker'].forEach( (type) => {
         document.querySelectorAll(`[${type}]`).forEach(function (datepickerEl) {
             const has_autocomplete = datepickerEl.hasAttribute('has-autocomplete');
@@ -41,4 +41,7 @@ document.addEventListener('DOMContentLoaded', () => {
             new Datepicker(datepickerEl, getDatepickerOptions(datepickerEl));
         });
     });
+}
+document.addEventListener('DOMContentLoaded', () => {
+    window.initDatepicker();
 });

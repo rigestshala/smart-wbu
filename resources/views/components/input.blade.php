@@ -1,3 +1,4 @@
+@props(['name','value'])
 @php
     $attributeName = str_replace('[', '.', $attributes->get('name')); // Replace [ with .
     $attributeName = str_replace(']', '', $attributeName); // Remove ]

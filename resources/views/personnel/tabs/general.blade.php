@@ -1,6 +1,6 @@
 <x-card title="General Info">
     @php $titleOptions = collect(\App\Models\Personnel::$title)
-        ->map(fn( $t, $k ) => ['key' => $k, 'label' => $t])
+        ->map(fn( $t ) => ['key' => $t, 'label' => $t])
     @endphp
     <x-personnel-inputs::select-input
         label="Title"
