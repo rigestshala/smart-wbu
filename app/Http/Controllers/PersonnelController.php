@@ -7,6 +7,7 @@ use App\Models\Country;
 use Illuminate\Validation\Rule;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Intervention\Image\Facades\Image;
 
 class PersonnelController extends Controller
 {
@@ -68,31 +69,27 @@ class PersonnelController extends Controller
     public function store_photo(Request $request)
     {
         $this->validate(request(), [
-            // 'todo' => 'required|min:1|max:255',
+            // 'photo' => 'required|mimes:jpg',
         ]);
-
+        
         $photo = $request->file('photo');
+        
+        $photo_size = array(
+            'big'=>array('height'=>'640', 'width'=>'800', 'type'=>'jpg'),
+            'mid'=>array('height'=>'240', 'width'=>'300', 'type'=>'jpg'),
+            'detail'=>array('height'=>'320', 'width'=>'400', 'type'=>'jpg'),
+            'thumb'=>array('height'=>'100', 'width'=>'125', 'type'=>'jpg')
+        );
+            
 
-        $name = $photo->hashName();
+        foreach( $photo_size as $key => $item){
+           
+            $img = Image::make($photo)->resize($item['width'], $item['height'])->encode($item['type'], 75);
 
-        $extension = $photo->extension();
+            Storage::makeDirectory('photos/personnel/'.$key.'/');
 
-        dd( $photo);
-
-        Storage::putFile('orig', $photo);
-        Storage::putFile('big', $photo);
-        Storage::putFile('mid', $photo);
-        Storage::putFile('detail', $photo);
-        Storage::putFile('thumb', $photo);
-
-
-        // $photo_size = array(
-        //             'big'=>array('dim'=>'640x800', 'type'=>'jpg'),
-        //             'mid'=>array('dim'=>'240x300', 'type'=>'jpg'),
-        //             'detail'=>array('dim'=>'320x400', 'type'=>'jpg'),
-        //             'thumb'=>array('dim'=>'100x125', 'type'=>'jpg')
-        //             );
-
+            $img->save(storage_path('app/photos/personnel/'.$key.'/').$photo->hashName());
+        }
 
         return redirect()->route('photo.create')
         ->with('status', 'Photo uploaded successfully!');
