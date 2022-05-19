@@ -7,7 +7,7 @@
 
 <select
     {{ $attributes->merge([
-       'class' => "bg-gray-50 focus:ring-indigo-500 focus:border-indigo-500 flex-1 block rounded-md sm:text-sm border-gray-300",
+       'class' => "bg-gray-50 w-full focus:ring-indigo-500 focus:border-indigo-500 flex-1 block rounded-md sm:text-sm border-gray-300",
     ]) }}>
 
     @if( isset($placeholder) )

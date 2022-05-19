@@ -2709,6 +2709,10 @@ select{
     width: 11rem;
   }
 
+  .md\:w-52{
+    width: 13rem;
+  }
+
   .md\:max-w-full{
     max-width: 100%;
   }
@@ -2761,6 +2765,10 @@ select{
   .md\:text-lg{
     font-size: 1.125rem;
     line-height: 1.75rem;
+  }
+
+  .md\:font-bold{
+    font-weight: 700;
   }
 
   .md\:shadow-md{

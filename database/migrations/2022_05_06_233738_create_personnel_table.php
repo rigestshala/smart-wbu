@@ -18,7 +18,7 @@ return new class extends Migration {
             $table->string('first_name');
             $table->string('last_name');
             $table->string('father_name');
-            $table->string('photo');
+            $table->string('photo')->nullable(); // photo nullable temporary
             $table->date('birthdate');
             $table->string('birthplace_city');
             $table->integer('birthplace_country_id')->unsigned();

@@ -45,7 +45,7 @@ class StudentController extends Controller
         $this->validateStudent($id);
         $student = Student::findOrFail($id);
 
-        $studentData = $request->except(['high_school', 'university']);
+        $studentData    = $request->except(['high_school', 'university']);
         $highSchoolData = $request->input('high_school');
         $universityData = $request->input('university');
 

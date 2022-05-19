@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Personnel;
+use App\Models\PersonnelEducationInfo;
 use App\Models\Country;
 use Illuminate\Validation\Rule;
 use Illuminate\Http\Request;
@@ -29,14 +30,25 @@ class PersonnelController extends Controller
     public function store(Request $request)
     {
 
+        // dd($request->input('education'));
+
         $this->validatePersonnel();
+       
+        
         $personnel = Personnel::create( $request->input() );
+
+        $education = $request->input('education');
+
+        dd($education);
+
+        $personnel->education()->save($education); 
 
         return redirect()->route('personnel.index')
             ->with('status', 'Personnel created successfully!');
 
     }
 
+    
     // public function show(Personnel $personnel)
     // {
     //     return $personnel->toJson();
@@ -103,9 +115,9 @@ class PersonnelController extends Controller
             'first_name' => 'required|min:1|max:255',
             'last_name' => 'required|min:1|max:255',
             'father_name' => 'required|min:1|max:255',
-            'photo' => 'required',
+            // 'photo' => 'required',
             'birthdate' => 'required|date',
-            'birth_place' => 'required|min:1|max:255',
+            'birthplace_city' => 'required|min:1|max:255',
             'birthplace_country_id' => 'required|min:1|max:255|exists:countries,country_id',
             'gender' => ['required', Rule::in( array_keys( Personnel::$gender ) )],
             'id_document_type' => ['required', Rule::in( array_keys( Personnel::$document) )],
@@ -117,6 +129,15 @@ class PersonnelController extends Controller
             'office_number' => 'required',
             'citizenship' => 'required|exists:countries,country_id',
             'second_citizenship' => 'exists:countries,country_id',
+
+            // 'degree' => ['required', 'min:1', 'max:255', Rule::in( array_keys( PersonnelEducationInfo::$degree) )],
+            // 'is_ongoing' => ['required', Rule::in(array_keys(PersonnelEducationInfo::$is_ongoing))],
+            // 'year_completed' => 'required',
+            // 'university' => 'required|string|min:1|max:100',
+            // 'faculty' => 'required|string|min:1|max:100',
+            // 'department' => 'required|string|min:1|max:100',
+            // 'program' => 'required|string|min:1|max:100',
+            // 'country_id' => 'required|min:1|max:255|exists:countries,country_id',
         ]);
     }
 }

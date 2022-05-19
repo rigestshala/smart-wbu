@@ -13,6 +13,8 @@ class PersonnelEducationInfo extends Model
 
     public static $degree = ['BA - Bachelor','MA - Master','PhD - Doctorate'];
 
+    public static $is_ongoing = [0 => 'No', 1 => 'Yes'];
+
     public $fillable = [
         'degree',
         'is_ongoing',
