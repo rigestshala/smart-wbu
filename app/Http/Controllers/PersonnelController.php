@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Personnel;
-use App\Models\PersonnelEducationInfo;
+use Illuminate\Support\Facades\DB;
 use App\Models\Country;
 use Illuminate\Validation\Rule;
 use Illuminate\Http\Request;
@@ -30,18 +30,26 @@ class PersonnelController extends Controller
     public function store(Request $request)
     {
 
-        // dd($request->input('education'));
+        // dd($request->input());
 
-        $this->validatePersonnel();
-       
-        
+
+        // $this->validatePersonnel();
+
+        $education = [];
+
+        foreach($request->input('education')['id'] as $key => $mosepërdor)
+        {
+            $edu = [];
+            foreach($request->input('education') as $e => $val){
+                $edu[$e] = isset($val[$key]) ? $val[$key] : false;
+
+             }
+            $education[] = $edu;
+        }
+
         $personnel = Personnel::create( $request->input() );
 
-        $education = $request->input('education');
-
-        dd($education);
-
-        $personnel->education()->save($education); 
+        $personnel->education()->createMany($education);
 
         return redirect()->route('personnel.index')
             ->with('status', 'Personnel created successfully!');
@@ -64,11 +72,37 @@ class PersonnelController extends Controller
 
     public function update(Request $request, $id)
     {
-//        $this->validatePersonnel($id);
-        dd($request->input());
-        $personnel = Personnel::findOrFail($id);
-        $personnel->update($request->input());
 
+        //$this->validatePersonnel($id);
+
+        $personnel = Personnel::findOrFail($id);
+        
+        foreach($request->input('education')['id'] as $key => $mosepërdor)
+        {
+            $edu = [];
+            foreach($request->input('education') as $e => $val){
+
+                $edu[$e] = isset($val[$key]) ? $val[$key] : false;
+
+            }
+            $education[] = $edu;
+        }
+
+        foreach($education as $edu){
+
+            if($edu['id'] == null){
+
+                $personnel->education()->create($edu);
+
+            }else{
+
+                DB::table('personnel_education_info')->where('id', $edu['id'])->update($edu);
+                
+            }
+        }
+
+        $personnel->update($request->input());
+            
         return redirect()->route('personnel.show', $id)
             ->with('status', 'Personnel updated successfully!');
     }

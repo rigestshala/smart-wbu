@@ -13,9 +13,9 @@ class Personnel extends Model
 
     public static $gender = ['Male', 'Female'];
 
-    public static $document = [1 => 'ID Card', 2 => 'Passport'];
+    public static $document = [0 => 'ID Card', 1 => 'Passport'];
 
-    public static $employment_type = [1 => 'Full-Time', 2 => 'Part-Time'];
+    public static $employment_type = [0 => 'Full-Time', 1 => 'Part-Time'];
 
     protected $fillable = [
         'title',
