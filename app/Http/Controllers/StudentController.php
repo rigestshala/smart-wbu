@@ -22,9 +22,21 @@ class StudentController extends Controller
     public function store(Request $request)
     {
 
-        $this->validateStudent();
-        $student = Student::create($request->input());
+        // $this->validateStudent();
+        // dd($request->input());
+        // $student = Student::create($request->input());
+        $student = Student::find(1);
 
+        $highSchoolData = $request->input('high_school');
+        $universityData = $request->input('university');
+        $highSchoolData['education_type'] = 1;
+        $student->highSchool()->create($highSchoolData);
+        if( 
+            count(array_filter( $universityData, function($element){ $element !== null;} )) !== 0
+        ){
+            $universityData['education_type'] = 2;
+            $student->previousUniversity()->create($universityData);
+        }
         // TODO: create relationships (highSchool, previousUniversity, ect.)
 
         return redirect('/')
@@ -117,18 +129,17 @@ class StudentController extends Controller
             'high_school.diploma_no' => 'required|string|min:1|max:100',
             'high_school.matriculation_no' => 'string|min:1|max:20',
 
-// TODO: use the validation below once the view is updated
-//            'university.school_name' => 'string|min:1|max:100',
-//            'university.school_city' => 'string|min:1|max:100',
-//            'university.school_country_id' => 'exists:countries,country_id',
-//            'university.graduation_date' => 'required|date',
-//            'university.average' => 'numeric|min:0',
-//            'university.study_language_id' => 'exists:student_langs,slang_id',
-//            'university.diploma_no' => 'string|min:1|max:100',
-//            'university.faculty' => 'string|min:1|max:100',
-//            'university.department' => 'string|min:1|max:100',
-//            'university.program' => 'string|min:1|max:100',
-//            'university.matriculation_no' => 'string|min:1|max:20',
+            'university.school_name' => 'string|min:1|max:100',
+            'university.school_city' => 'string|min:1|max:100',
+            'university.school_country_id' => 'exists:countries,country_id',
+            'university.graduation_date' => 'required|date',
+            'university.average' => 'numeric|min:0',
+            'university.study_language_id' => 'exists:student_langs,slang_id',
+            'university.diploma_no' => 'string|min:1|max:100',
+            'university.faculty' => 'string|min:1|max:100',
+            'university.department' => 'string|min:1|max:100',
+            'university.program' => 'string|min:1|max:100',
+            'university.matriculation_no' => 'string|min:1|max:20',
         ]);
     }
 }

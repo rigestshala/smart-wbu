@@ -9,6 +9,7 @@ class Personnel extends Model
 {
     use HasFactory;
 
+    protected static $unguarded =true;
     public static $title = [0 => 'Mr', 1 => 'Mrs', 2 => 'PhD', 3 => 'Msc', 4 => 'MA', 5 => 'BA'];
 
     public static $gender = ['Male', 'Female'];
@@ -36,11 +37,12 @@ class Personnel extends Model
         'citizenship',
         'second_citizenship',
     ];
+
     protected $table = 'personnel';
 
     public function country(): \Illuminate\Database\Eloquent\Relations\BelongsTo
     {
-        return $this->belongsTo(Country::class);
+        return $this->belongsTo(Country::class, 'birthplace_country_id');
     }
 
     public function education(): \Illuminate\Database\Eloquent\Relations\HasMany

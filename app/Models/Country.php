@@ -7,6 +7,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class Country extends Model
 {
+    public $primaryKey = 'country_id';
+
     use HasLongAttributes;
 
     public function student(): \Illuminate\Database\Eloquent\Relations\HasMany

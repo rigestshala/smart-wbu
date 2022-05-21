@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Personnel;
 use Illuminate\Support\Facades\DB;
 use App\Models\Country;
+use App\Models\PersonnelEducationInfo;
 use Illuminate\Validation\Rule;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -72,10 +73,12 @@ class PersonnelController extends Controller
 
     public function update(Request $request, $id)
     {
-
+        dd($request->input());
         //$this->validatePersonnel($id);
 
         $personnel = Personnel::findOrFail($id);
+
+        $education = [];
         
         foreach($request->input('education')['id'] as $key => $mosepërdor)
         {
@@ -90,13 +93,13 @@ class PersonnelController extends Controller
 
         foreach($education as $edu){
 
-            if($edu['id'] == null){
+            if($edu['id'] === null){
 
                 $personnel->education()->create($edu);
 
             }else{
-
-                DB::table('personnel_education_info')->where('id', $edu['id'])->update($edu);
+                PersonnelEducationInfo::findOrFail($edu['id'])->update( $edu );
+                // DB::table('personnel_education_info')->where('id', $edu['id'])->update($edu);
                 
             }
         }

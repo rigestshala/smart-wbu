@@ -17,7 +17,7 @@ return new class extends Migration {
             $table->integer('student_id')->unsigned();
             $table->tinyInteger('education_type');
             $table->string('school_name', 100)->nullable();
-            $table->string('school_type', 30);
+            $table->string('school_type', 30)->nullable();
             $table->string('school_city', 100)->nullable();
             $table->integer('school_country_id')->unsigned();
             $table->date('graduation_date')->nullable();
