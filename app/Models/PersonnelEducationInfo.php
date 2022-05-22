@@ -11,7 +11,7 @@ class PersonnelEducationInfo extends Model
 
     protected $table = 'personnel_education_info';
 
-    public static $degree = ['BA - Bachelor','MA - Master','PhD - Doctorate'];
+    public static $degree = ['BA - Bachelor', 'MA - Master', 'PhD - Doctorate'];
 
     public static $is_ongoing = [0 => 'No', 1 => 'Yes'];
 

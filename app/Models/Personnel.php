@@ -9,7 +9,6 @@ class Personnel extends Model
 {
     use HasFactory;
 
-    protected static $unguarded =true;
     public static $title = [0 => 'Mr', 1 => 'Mrs', 2 => 'PhD', 3 => 'Msc', 4 => 'MA', 5 => 'BA'];
 
     public static $gender = ['Male', 'Female'];

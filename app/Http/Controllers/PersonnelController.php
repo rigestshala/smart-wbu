@@ -31,10 +31,13 @@ class PersonnelController extends Controller
     public function store(Request $request)
     {
 
+        $this->validatePersonnel();
+
+        // dd(array_keys( PersonnelEducationInfo::$degree));
         // dd($request->input());
-
-
-        // $this->validatePersonnel();
+        $personnel = Personnel::create( $request->input() );
+        
+        
 
         $education = [];
 
@@ -47,8 +50,10 @@ class PersonnelController extends Controller
              }
             $education[] = $edu;
         }
+       
 
-        $personnel = Personnel::create( $request->input() );
+       
+        
 
         $personnel->education()->createMany($education);
 
@@ -73,8 +78,7 @@ class PersonnelController extends Controller
 
     public function update(Request $request, $id)
     {
-        dd($request->input());
-        //$this->validatePersonnel($id);
+        $this->validatePersonnel($id);
 
         $personnel = Personnel::findOrFail($id);
 
@@ -167,14 +171,14 @@ class PersonnelController extends Controller
             'citizenship' => 'required|exists:countries,country_id',
             'second_citizenship' => 'exists:countries,country_id',
 
-            // 'degree' => ['required', 'min:1', 'max:255', Rule::in( array_keys( PersonnelEducationInfo::$degree) )],
-            // 'is_ongoing' => ['required', Rule::in(array_keys(PersonnelEducationInfo::$is_ongoing))],
-            // 'year_completed' => 'required',
-            // 'university' => 'required|string|min:1|max:100',
-            // 'faculty' => 'required|string|min:1|max:100',
-            // 'department' => 'required|string|min:1|max:100',
-            // 'program' => 'required|string|min:1|max:100',
-            // 'country_id' => 'required|min:1|max:255|exists:countries,country_id',
+            'education.degree.*' => ['required', 'min:1', 'max:255', Rule::in( array_keys( PersonnelEducationInfo::$degree) )],
+            'education.is_ongoing.*' => ['required', Rule::in(array_keys(PersonnelEducationInfo::$is_ongoing))],
+            'education.year_completed.*' => 'required',
+            'education.university.*' => 'required|string|min:1|max:100',
+            'education.faculty.*' => 'required|string|min:1|max:100',
+            'education.department.*' => 'required|string|min:1|max:100',
+            'education.program.*' => 'required|string|min:1|max:100',
+            'education.country_id.*' => 'required|min:1|max:255|exists:countries,country_id',
         ]);
     }
 }

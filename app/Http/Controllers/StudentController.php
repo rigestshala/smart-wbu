@@ -3,9 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Models\StudentPreviousEducation;
+use Illuminate\Support\Arr;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use App\Models\Student;
+use App\Models\StudentLanguageInfo;
 use App\Models\Country;
 use DB;
 
@@ -23,18 +25,24 @@ class StudentController extends Controller
     {
 
         // $this->validateStudent();
-        // dd($request->input());
-        // $student = Student::create($request->input());
-        $student = Student::find(1);
+
+        // dd($levelOptions = collect(\App\Models\StudentLanguageInfo::$level));
+        // ->map(fn( $t, $k ) => ['key' => $k, 'label' => $t]);
+        // dd($levelOptions);
+
+        dd($request->input());
+
+        $student = Student::create($request->input());
 
         $highSchoolData = $request->input('high_school');
         $universityData = $request->input('university');
-        $highSchoolData['education_type'] = 1;
+
+        $highSchoolData['education_type'] = array_search( 'high school', StudentPreviousEducation::$education_types);
         $student->highSchool()->create($highSchoolData);
         if( 
-            count(array_filter( $universityData, function($element){ $element !== null;} )) !== 0
+            count(array_filter( $universityData, function($element){ return $element !== null;} )) !== 0
         ){
-            $universityData['education_type'] = 2;
+            $universityData['education_type'] = array_search( 'bachelor', StudentPreviousEducation::$education_types);
             $student->previousUniversity()->create($universityData);
         }
         // TODO: create relationships (highSchool, previousUniversity, ect.)
@@ -66,13 +74,12 @@ class StudentController extends Controller
         $student->update($studentData);
         $student->highSchool->update( $highSchoolData );
 
-        /*
         if($student->previousUniversity)
         {
             $student->previousUniversity->update( $universityData );
         } else {
             $student->previousUniversity()->create( $universityData );
-        }*/
+        }
 
         return redirect()->route('student.show', $id)
             ->with('status', 'Student updated successfully!');
@@ -111,6 +118,12 @@ class StudentController extends Controller
             'address_district' => 'required|string|min:1|max:100',
             'address_municipality' => 'required|string|min:1|max:100',
             'address_country_id' => 'required|exists:countries,country_id',
+
+            'is_main' => 'required|string|min:1|max:100',
+            'level' => ['required', Rule::in(array_keys(StudentLanguageInfo::$level))],
+            'training_type' => 'required|string|min:1|max:100',
+            'exam_type' => 'required|string|min:1|max:100',
+            'score' => 'required|number',
 
             'family_address' => 'required|string|min:1|max:100',
             'family_address_city' => 'required|string|min:1|max:100',

@@ -5,15 +5,10 @@
         <div class="w-full">
         @php
             $degreeOptions = collect(\App\Models\PersonnelEducationInfo::$degree)
-                ->map( fn($d) => ['key'=>$d, 'label' => $d] );
+                ->map( fn($t) => ['key'=>$t, 'label' => $t] );
         @endphp
         
             <x-select name="education[degree][]" :options="$degreeOptions" placeholder="Select degree" x-model="edu.degree"></x-select>
-            @error('degree')
-                <small class="font-bold text-red-500">
-                    {{ $message }}
-                </small>
-            @enderror
         </div>
     </div>
     
@@ -22,16 +17,9 @@
         <div class="md:w-44 font-bold h-6 text-gray-800">Is Ongoing?</div>
         <div class="flex flex-col flex-grow">
             <div class="flex items-center">
-                <input type="checkbox" id="is_ongoing" name="education[is_ongoing][]"
+                <input type="checkbox" id="is_ongoing" name="education[is_ongoing]"
                        class="focus:ring-red-800 h-4 w-4 text-red-900 border-gray-300 rounded" x-model="edu.is_ongoing">
                 <label for="is_ongoing" class="ml-2 font-medium text-gray-600">This education is not completed yet</label>
-            </div>
-            <div>
-                @error('is_ongoing')
-                    <small class="font-bold text-red-500">
-                        {{ $message }}
-                    </small>
-                @enderror
             </div>
         </div>
     </div>
@@ -49,11 +37,11 @@
                               clip-rule="evenodd"></path>
                     </svg>
                 </div>
-                <input datepicker datepicker-autohide datepicker-pick-level="2" datepicker-format="yyyy" type="text" name="education[year_completed][]"
+                <input datepicker datepicker-autohide datepicker-pick-level="2" datepicker-format="yyyy" type="text" name="education[year_completed]"
                        class="w-full bg-gray-50 focus:ring-indigo-500 pl-10 focus:border-indigo-500 flex-1 block rounded-md sm:text-sm border-gray-300"
                        placeholder="Select year completed" x-model="edu.year_completed">
             </div>
-            @error('year_completed')
+            @error('education.year_completed')
                 <small class="font-bold text-red-500">
                     {{ $message }}
                 </small>
@@ -64,12 +52,7 @@
     <div class="flex flex-col md:flex-row md:items-center pb-1">
         <div class="md:w-52 font-bold h-6 text-gray-800">University</div>
         <div class="w-full">
-            <x-input type="text" placeholder="type university name" x-model="edu.university" name="education[university][]"></x-input>
-            @error('university')
-                <small class="font-bold text-red-500">
-                    {{ $message }}
-                </small>
-            @enderror
+            <x-input type="text" placeholder="type university name" x-model="edu.university" name="education[university]"></x-input>
         </div>
     </div>
    
@@ -77,36 +60,21 @@
     <div class="flex flex-col md:flex-row md:items-center pb-1">
         <div class="md:w-52 font-bold h-6 text-gray-800">Faculty</div>
         <div class="w-full">
-            <x-input type="text" placeholder="type faculty name" x-model="edu.faculty" name="education[faculty][]"></x-input>
-            @error('faculty')
-                <small class="font-bold text-red-500">
-                    {{ $message }}
-                </small>
-            @enderror
+            <x-input type="text" placeholder="type faculty name" x-model="edu.faculty" name="education[faculty]"></x-input>
         </div>
     </div>
 
     <div class="flex flex-col md:flex-row md:items-center pb-1">
         <div class="md:w-52 font-bold h-6 text-gray-800">Department</div>
         <div class="w-full">
-            <x-input type="text" placeholder="type department name" x-model="edu.department" name="education[department][]"></x-input>
-            @error('department')
-                <small class="font-bold text-red-500">
-                    {{ $message }}
-                </small>
-            @enderror
+            <x-input type="text" placeholder="type department name" x-model="edu.department" name="education[department]"></x-input>
         </div>
     </div>
 
     <div class="flex flex-col md:flex-row md:items-center pb-1">
         <div class="md:w-52 font-bold h-6 text-gray-800">Program</div>
         <div class="w-full">
-            <x-input type="text" placeholder="type program name" x-model="edu.program" name="education[program][]"></x-input>
-            @error('program')
-                <small class="font-bold text-red-500">
-                    {{ $message }}
-                </small>
-            @enderror
+            <x-input type="text" placeholder="type program name" x-model="edu.program" name="education[program]"></x-input>
         </div>
     </div>
 
@@ -117,12 +85,7 @@
                 ->map( fn($c) => ['key'=>$c->country_id, 'label' => $c->country_name] );
         @endphp
         <div class="w-full">
-            <x-select :options="$countryOptions" placeholder="select country" x-model="edu.country_id" name="education[country_id][]"></x-select>
-            @error('country_id')
-                <small class="font-bold text-red-500">
-                    {{ $message }}
-                </small>
-            @enderror
+            <x-select :options="$countryOptions" placeholder="select country" x-model="edu.country_id" name="education[country_id]"></x-select>
         </div>
     </div>
 
