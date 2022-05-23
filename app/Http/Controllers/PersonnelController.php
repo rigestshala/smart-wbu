@@ -82,6 +82,8 @@ class PersonnelController extends Controller
 
         $personnel = Personnel::findOrFail($id);
 
+        dd($request->input('education'));
+
         $education = [];
         
         foreach($request->input('education')['id'] as $key => $mosepërdor)

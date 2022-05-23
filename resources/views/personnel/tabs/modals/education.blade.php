@@ -17,7 +17,7 @@
         <div class="md:w-44 font-bold h-6 text-gray-800">Is Ongoing?</div>
         <div class="flex flex-col flex-grow">
             <div class="flex items-center">
-                <input type="checkbox" id="is_ongoing" name="education[is_ongoing]"
+                <input type="checkbox" id="is_ongoing" name="education[is_ongoing][]"
                        class="focus:ring-red-800 h-4 w-4 text-red-900 border-gray-300 rounded" x-model="edu.is_ongoing">
                 <label for="is_ongoing" class="ml-2 font-medium text-gray-600">This education is not completed yet</label>
             </div>
@@ -90,8 +90,8 @@
     </div>
 
     <div class="flex flex-col md:flex-row justify-end md:items-center pb-1">
-        <x-secondary-button class="flex gap-2 items-center" type="button" @click="removeEducation(edu)">
+        <x-danger-button class="flex gap-2 items-center" type="button" @click="removeEducation(edu)">
             @svg('icons/trash', 'h-6 w-6') Remove
-        </x-secondary-button>
+        </x-danger-button>
     </div>
 </div>
