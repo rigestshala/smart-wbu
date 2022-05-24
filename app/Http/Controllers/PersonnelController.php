@@ -64,31 +64,31 @@ class PersonnelController extends Controller
 
         $personnel = Personnel::findOrFail($id);
 
-        dd($request->input('education'));
-
-        $education = [];
-        
-        foreach($request->input('education')['id'] as $key => $mosepërdor)
-        {
-            $edu = [];
-            foreach($request->input('education') as $e => $val){
-
-                $edu[$e] = isset($val[$key]) ? $val[$key] : false;
-
-            }
-            $education[] = $edu;
+        $education = $request->input('education'); 
+        //  dd($education); 
+        $existingID = DB::table('personnel_education_info')->where('personnel_id', $id)->get()->toArray();
+        // dd($existingID);
+        $id_array = [];
+        foreach($existingID as $key => $id) {
+            $id_array[$key] = $id['id'];   
         }
 
-        foreach($education as $edu){
+        // dd($id_array);
 
+
+        // dd($delete);
+
+        
+        foreach($education as $edu){
+             
             if($edu['id'] === null){
 
                 $personnel->education()->create($edu);
 
             }else{
+
                 PersonnelEducationInfo::findOrFail($edu['id'])->update( $edu );
-                // DB::table('personnel_education_info')->where('id', $edu['id'])->update($edu);
-                
+
             }
         }
 
