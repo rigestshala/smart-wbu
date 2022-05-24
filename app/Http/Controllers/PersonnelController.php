@@ -65,19 +65,28 @@ class PersonnelController extends Controller
         $personnel = Personnel::findOrFail($id);
 
         $education = $request->input('education'); 
-        //  dd($education); 
-        $existingID = DB::table('personnel_education_info')->where('personnel_id', $id)->get()->toArray();
-        // dd($existingID);
-        $id_array = [];
-        foreach($existingID as $key => $id) {
-            $id_array[$key] = $id['id'];   
+
+        $total_edu = DB::table('personnel_education_info')->where('personnel_id', $id)->get()->toArray();
+        
+        $total_edu_id = [];
+        foreach($total_edu as $key => $el) {
+            $total_edu_id[$key] = strval($el->id);   
         }
 
-        // dd($id_array);
+        $updated_edu_id = [];
+        foreach($education as $key => $e) {
+            $updated_edu_id[$key] = $e['id'];   
+        }
 
+        $delete_items = array_diff( $total_edu_id, $updated_edu_id );
 
-        // dd($delete);
+        if(!empty($delete_items)){
+            foreach ($delete_items as $key => $value) {
 
+                DB::table('personnel_education_info')->where('id', $value)->delete();
+                
+            }
+        }
         
         foreach($education as $edu){
              
