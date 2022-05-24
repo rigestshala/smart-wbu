@@ -33,27 +33,9 @@ class PersonnelController extends Controller
 
         $this->validatePersonnel();
 
-        // dd(array_keys( PersonnelEducationInfo::$degree));
-        // dd($request->input());
         $personnel = Personnel::create( $request->input() );
         
-        
-
-        $education = [];
-
-        foreach($request->input('education')['id'] as $key => $mosepërdor)
-        {
-            $edu = [];
-            foreach($request->input('education') as $e => $val){
-                $edu[$e] = isset($val[$key]) ? $val[$key] : false;
-
-             }
-            $education[] = $edu;
-        }
-       
-
-       
-        
+        $education = $request->input('education');        
 
         $personnel->education()->createMany($education);
 
@@ -154,24 +136,24 @@ class PersonnelController extends Controller
     private function validatePersonnel($id = null)
     {
         $this->validate(request(), [
-            'title' => ['required', 'min:1', 'max:255', Rule::in( array_keys( Personnel::$title) )],
-            'first_name' => 'required|min:1|max:255',
-            'last_name' => 'required|min:1|max:255',
-            'father_name' => 'required|min:1|max:255',
-            // 'photo' => 'required',
-            'birthdate' => 'required|date',
-            'birthplace_city' => 'required|min:1|max:255',
-            'birthplace_country_id' => 'required|min:1|max:255|exists:countries,country_id',
-            'gender' => ['required', Rule::in( array_keys( Personnel::$gender ) )],
-            'id_document_type' => ['required', Rule::in( array_keys( Personnel::$document) )],
-            'id_personal_number' => 'min:1|max:255',
-            'security_number' => 'min:1|max:255',
-            'employment_type' => 'required',
-            'internal_phone' => 'min:1|max:255',
-            'email' => ['required', 'string', 'email', 'max:255', Rule::unique('personnel')->ignore($id),],
-            'office_number' => 'required',
-            'citizenship' => 'required|exists:countries,country_id',
-            'second_citizenship' => 'exists:countries,country_id',
+            // 'title' => ['required', 'min:1', 'max:255', Rule::in( array_keys( Personnel::$title) )],
+            // 'first_name' => 'required|min:1|max:255',
+            // 'last_name' => 'required|min:1|max:255',
+            // 'father_name' => 'required|min:1|max:255',
+            // // 'photo' => 'required',
+            // 'birthdate' => 'required|date',
+            // 'birthplace_city' => 'required|min:1|max:255',
+            // 'birthplace_country_id' => 'required|min:1|max:255|exists:countries,country_id',
+            // 'gender' => ['required', Rule::in( array_keys( Personnel::$gender ) )],
+            // 'id_document_type' => ['required', Rule::in( array_keys( Personnel::$document) )],
+            // 'id_personal_number' => 'min:1|max:255',
+            // 'security_number' => 'min:1|max:255',
+            // 'employment_type' => 'required',
+            // 'internal_phone' => 'min:1|max:255',
+            // 'email' => ['required', 'string', 'email', 'max:255', Rule::unique('personnel')->ignore($id),],
+            // 'office_number' => 'required',
+            // 'citizenship' => 'required|exists:countries,country_id',
+            // 'second_citizenship' => 'exists:countries,country_id',
 
             'education.degree.*' => ['required', 'min:1', 'max:255', Rule::in( array_keys( PersonnelEducationInfo::$degree) )],
             'education.is_ongoing.*' => ['required', Rule::in(array_keys(PersonnelEducationInfo::$is_ongoing))],

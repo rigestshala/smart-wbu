@@ -1,5 +1,5 @@
 <div class="col-span-3 md:col-span-2 p-4 space-y-3">
-    <input type="hidden" name="education[id][]" x-model="edu.id">
+    <input type="hidden" x-bind:name="'education['+index+'][id]'" x-model="edu.id">
     <div class="flex flex-col md:flex-row md:items-center pb-1">
         <div class="md:w-52 font-bold h-6 text-gray-800">Degree</div>
         <div class="w-full">
@@ -8,16 +8,15 @@
                 ->map( fn($t) => ['key'=>$t, 'label' => $t] );
         @endphp
         
-            <x-select name="education[degree][]" :options="$degreeOptions" placeholder="Select degree" x-model="edu.degree"></x-select>
+            <x-select x-bind:name="'education['+index+'][degree]'" :options="$degreeOptions" placeholder="Select degree" x-model="edu.degree"></x-select>
         </div>
     </div>
-    
 
     <div class="flex flex-col md:flex-row md:items-center pb-1">
         <div class="md:w-44 font-bold h-6 text-gray-800">Is Ongoing?</div>
         <div class="flex flex-col flex-grow">
             <div class="flex items-center">
-                <input type="checkbox" id="is_ongoing" name="education[is_ongoing][]"
+                <input type="checkbox" id="is_ongoing"  x-bind:name="'education['+index+'][is_ongoing]'"
                        class="focus:ring-red-800 h-4 w-4 text-red-900 border-gray-300 rounded" x-model="edu.is_ongoing">
                 <label for="is_ongoing" class="ml-2 font-medium text-gray-600">This education is not completed yet</label>
             </div>
@@ -37,7 +36,7 @@
                               clip-rule="evenodd"></path>
                     </svg>
                 </div>
-                <input datepicker datepicker-autohide datepicker-pick-level="2" datepicker-format="yyyy" type="text" name="education[year_completed]"
+                <input datepicker datepicker-autohide datepicker-pick-level="2" datepicker-format="yyyy" type="text" x-bind:name="'education['+index+'][year_completed]'"
                        class="w-full bg-gray-50 focus:ring-indigo-500 pl-10 focus:border-indigo-500 flex-1 block rounded-md sm:text-sm border-gray-300"
                        placeholder="Select year completed" x-model="edu.year_completed">
             </div>
@@ -52,7 +51,7 @@
     <div class="flex flex-col md:flex-row md:items-center pb-1">
         <div class="md:w-52 font-bold h-6 text-gray-800">University</div>
         <div class="w-full">
-            <x-input type="text" placeholder="type university name" x-model="edu.university" name="education[university]"></x-input>
+            <x-input type="text" placeholder="type university name" x-model="edu.university" x-bind:name="'education['+index+'][university]'"></x-input>
         </div>
     </div>
    
@@ -60,21 +59,21 @@
     <div class="flex flex-col md:flex-row md:items-center pb-1">
         <div class="md:w-52 font-bold h-6 text-gray-800">Faculty</div>
         <div class="w-full">
-            <x-input type="text" placeholder="type faculty name" x-model="edu.faculty" name="education[faculty]"></x-input>
+            <x-input type="text" placeholder="type faculty name" x-model="edu.faculty" x-bind:name="'education['+index+'][faculty]'"></x-input>
         </div>
     </div>
 
     <div class="flex flex-col md:flex-row md:items-center pb-1">
         <div class="md:w-52 font-bold h-6 text-gray-800">Department</div>
         <div class="w-full">
-            <x-input type="text" placeholder="type department name" x-model="edu.department" name="education[department]"></x-input>
+            <x-input type="text" placeholder="type department name" x-model="edu.department" x-bind:name="'education['+index+'][department]'"></x-input>
         </div>
     </div>
 
     <div class="flex flex-col md:flex-row md:items-center pb-1">
         <div class="md:w-52 font-bold h-6 text-gray-800">Program</div>
         <div class="w-full">
-            <x-input type="text" placeholder="type program name" x-model="edu.program" name="education[program]"></x-input>
+            <x-input type="text" placeholder="type program name" x-model="edu.program" x-bind:name="'education['+index+'][program]'"></x-input>
         </div>
     </div>
 
@@ -85,7 +84,7 @@
                 ->map( fn($c) => ['key'=>$c->country_id, 'label' => $c->country_name] );
         @endphp
         <div class="w-full">
-            <x-select :options="$countryOptions" placeholder="select country" x-model="edu.country_id" name="education[country_id]"></x-select>
+            <x-select :options="$countryOptions" placeholder="select country" x-model="edu.country_id" x-bind:name="'education['+index+'][country_id]'"></x-select>
         </div>
     </div>
 
