@@ -44,12 +44,6 @@ class PersonnelController extends Controller
 
     }
 
-    
-    // public function show(Personnel $personnel)
-    // {
-    //     return $personnel->toJson();
-    // }
-
     public function show($id)
     {
         return view('personnel.show', [

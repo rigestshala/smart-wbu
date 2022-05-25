@@ -77,6 +77,11 @@ class Student extends Model
         return $this->hasOne(StudentPreviousEducation::class)
             ->whereNot('education_type', $highSchoolKey);
     }
+
+    public function languageInfo():\Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(StudentLanguageInfo::class);
+    }
     // TODO: Add student languages
 
     // TODO: Add student documents

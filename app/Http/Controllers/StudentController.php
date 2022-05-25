@@ -26,16 +26,15 @@ class StudentController extends Controller
 
         // $this->validateStudent();
 
-        // dd($levelOptions = collect(\App\Models\StudentLanguageInfo::$level));
-        // ->map(fn( $t, $k ) => ['key' => $k, 'label' => $t]);
-        // dd($levelOptions);
-
-        dd($request->input());
+        // dd($request->input());
 
         $student = Student::create($request->input());
 
         $highSchoolData = $request->input('high_school');
         $universityData = $request->input('university');
+        $languageData = $request->input('language_info');
+
+        dd($languageData);
 
         $highSchoolData['education_type'] = array_search( 'high school', StudentPreviousEducation::$education_types);
         $student->highSchool()->create($highSchoolData);
@@ -119,7 +118,8 @@ class StudentController extends Controller
             'address_municipality' => 'required|string|min:1|max:100',
             'address_country_id' => 'required|exists:countries,country_id',
 
-            'is_main' => 'required|string|min:1|max:100',
+            'language' => 'required|string|min:1|max:100',
+            'is_native' => 'required|string|min:1|max:100',
             'level' => ['required', Rule::in(array_keys(StudentLanguageInfo::$level))],
             'training_type' => 'required|string|min:1|max:100',
             'exam_type' => 'required|string|min:1|max:100',
