@@ -8,7 +8,7 @@
                             class="bg-gray-50 focus:ring-indigo-500 focus:border-indigo-500 flex-1 block rounded-md sm:text-sm border-gray-300">
                         <option disabled selected value>Select Language</option>
                         @foreach ($studentLanguages as $language )
-                            <option value="{{ $language->slang_id }}">
+                            <option value="{{ $language->slang_name }}">
                                     {{ $language->slang_name }}
                             </option>
                         @endforeach
@@ -48,14 +48,15 @@
         label="Level"
         key="language[level]"
         placeholder="Select level"
-        :options="$levelOptions">
+        :options="$levelOptions"
+        :value="optional($student->languageInfo)->level">
     </x-studens-inputs::select-input>
 
     <x-students-inputs::text-input
         label="Exam Type"
         key="language[exam_type]"
-        placeholder="Select training type"
-        :value="null">
+        placeholder="Exam type"
+        :value="optional($student->languageInfo)->exam_type">
     </x-studens-inputs::text-input>
 
     <div class="flex flex-col md:flex-row border-b border-gray-200 py-1 my-1 px-2">
@@ -73,7 +74,7 @@
                     </div>
                     <input datepicker type="text" id="language[exam_date]" name="language[exam_date]"
                            class="w-full bg-gray-50 focus:ring-indigo-500 pl-10 focus:border-indigo-500 flex-1 block rounded-md sm:text-sm border-gray-300"
-                           placeholder="Select date" value="{{ old('language.exam_date') ?: null }}">
+                           placeholder="Select date" value="{{ old('language.exam_date') }}">
                 </div>
                 @error('language.exam_date')
                     <small class="font-bold text-red-500">
@@ -89,7 +90,8 @@
             <div class="flex-1 mx-2">
                 <div class="p-1 bg-white">
                     <input type="number" id="language[score]" name="language[score]" placeholder="Type exam score"
-                       class="focus:ring-indigo-500 focus:border-indigo-500 flex-1 block w-full rounded-md sm:text-sm border-gray-300">
+                       class="focus:ring-indigo-500 focus:border-indigo-500 flex-1 block w-full rounded-md sm:text-sm border-gray-300"
+                       value="{{ old('language.score') }}">
                 </div>
                 <div>
                     @error('language.score')

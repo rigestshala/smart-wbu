@@ -7,19 +7,18 @@ use Illuminate\Database\Eloquent\Model;
 
 class StudentLanguageInfo extends Model
 {
-    use HasFactory;
+    use HasFactory; 
 
-    public static $level = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+    protected $table = 'student_language_info';
 
-    public static $training_type = ['private', 'public'];
-
-    public static $exam_type = ['TOEFL', 'TOEIC', 'IELTS', 'SAT', 'ACT', 'LSAT', 'GRE', 'GMAT'];
+    public static $level = ['A1'=>'A1','A2'=>'A2', 'B1'=>'B1', 'B2'=>'B2', 'C1'=>'C1', 'C2'=>'C2'];
 
     protected $fillable = [
-        'is_main',
+        'name',
+        'is_native',
         'level',
-        'training_type',
         'exam_type',
+        'exam_date',
         'score',
     ];
 

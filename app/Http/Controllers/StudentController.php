@@ -24,17 +24,17 @@ class StudentController extends Controller
     public function store(Request $request)
     {
 
-        // $this->validateStudent();
+        $this->validateStudent();
 
-        // dd($request->input());
+        // dd($request->input('language'));
 
         $student = Student::create($request->input());
 
         $highSchoolData = $request->input('high_school');
         $universityData = $request->input('university');
-        $languageData = $request->input('language_info');
+        $languageData = $request->input('language');
 
-        dd($languageData);
+        
 
         $highSchoolData['education_type'] = array_search( 'high school', StudentPreviousEducation::$education_types);
         $student->highSchool()->create($highSchoolData);
@@ -43,7 +43,9 @@ class StudentController extends Controller
         ){
             $universityData['education_type'] = array_search( 'bachelor', StudentPreviousEducation::$education_types);
             $student->previousUniversity()->create($universityData);
-        }
+        } 
+    
+        $student->languageInfo()->create($languageData);
         // TODO: create relationships (highSchool, previousUniversity, ect.)
 
         return redirect('/')
@@ -67,18 +69,20 @@ class StudentController extends Controller
         $studentData    = $request->except(['high_school', 'university']);
         $highSchoolData = $request->input('high_school');
         $universityData = $request->input('university');
-
+        $languageData = $request->input('language');
         // TODO: update relationships (highSchool, previousUniversity, ect.)
 
         $student->update($studentData);
         $student->highSchool->update( $highSchoolData );
-
+        
         if($student->previousUniversity)
         {
             $student->previousUniversity->update( $universityData );
         } else {
             $student->previousUniversity()->create( $universityData );
         }
+
+        $student->languageInfo->update( $languageData );
 
         return redirect()->route('student.show', $id)
             ->with('status', 'Student updated successfully!');
@@ -118,12 +122,12 @@ class StudentController extends Controller
             'address_municipality' => 'required|string|min:1|max:100',
             'address_country_id' => 'required|exists:countries,country_id',
 
-            'language' => 'required|string|min:1|max:100',
-            'is_native' => 'required|string|min:1|max:100',
-            'level' => ['required', Rule::in(array_keys(StudentLanguageInfo::$level))],
-            'training_type' => 'required|string|min:1|max:100',
-            'exam_type' => 'required|string|min:1|max:100',
-            'score' => 'required|number',
+            'language.name' => 'required|string|min:1|max:100',
+            'language.is_native' => 'required|string|min:1|max:100',
+            'language.level' => ['required', Rule::in(array_keys(StudentLanguageInfo::$level))],
+            'language.exam_type' => 'required|string|min:1|max:100',
+            'language.exam_date' => 'required|date',
+            'language.score' => 'required',
 
             'family_address' => 'required|string|min:1|max:100',
             'family_address_city' => 'required|string|min:1|max:100',
