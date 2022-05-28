@@ -3,7 +3,7 @@
         <div x-data="{ tab: window.location.hash ? window.location.hash.substring(1) : 'general' }"
              class="flex flex-col-reverse lg:flex-row w-full gap-5">
             <div class="table-container w-full lg:w-4/5">
-                <form action="{{ route('personnel.store') }}" method="POST">
+                <form action="{{ route('personnel.store') }}" method="POST" enctype="multipart/form-data">
                     @csrf
                     @php
                         $personnel = new App\Models\Personnel

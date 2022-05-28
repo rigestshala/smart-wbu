@@ -9,6 +9,8 @@ class PersonnelLanguageInfo extends Model
 {
     use HasFactory;
 
+    public static $level = ['A1','A2', 'B1', 'B2', 'C1', 'C2'];
+
     public function personnel(): \Illuminate\Database\Eloquent\Relations\BelongsTo
     {
         return $this->belongsTo(Personnel::class);

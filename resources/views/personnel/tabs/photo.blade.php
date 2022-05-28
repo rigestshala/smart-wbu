@@ -12,7 +12,12 @@
                     <label for="file-upload"
                            class="relative cursor-pointer bg-white rounded-md font-medium text-red-700 hover:text-red-600 focus-within:outline-none focus-within:underline focus-within:underline-offset-2">
                         <span>Upload a file</span>
-                        <input id="file-upload" name="file-upload" type="file" class="sr-only">
+                        <input id="file-upload" name="photo" type="file" class="sr-only">
+                        @error('photo')
+                        <small class="font-bold text-red-500">
+                            {{ $message }}
+                            </small>
+                        @enderror
                     </label>
                     <p class="pl-1">or drag and drop</p>
                 </div>

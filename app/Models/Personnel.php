@@ -17,6 +17,8 @@ class Personnel extends Model
 
     public static $employment_type = [0 => 'Full-Time', 1 => 'Part-Time'];
 
+    protected $table = 'personnel';
+
     protected $fillable = [
         'title',
         'first_name',
@@ -36,8 +38,6 @@ class Personnel extends Model
         'citizenship',
         'second_citizenship',
     ];
-
-    protected $table = 'personnel';
 
     public function country(): \Illuminate\Database\Eloquent\Relations\BelongsTo
     {

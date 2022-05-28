@@ -1,58 +1,40 @@
 <x-card title="Training Information">
-    <div x-data="{'isTrainingModalOpen': false}" x-on:keydown.escape="isTrainingModalOpen=false">
-        <div class="mb-8">
-            <div class="flex md:flex-row items-center mb-2">
-                <div class="md:mr-12">
-                    <h1 class="text-xl font-bold">Training Info</h1>
-                </div>
-                <div>
-                    <button type="button" class="bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 rounded"
-                            @click="() => isTrainingModalOpen = true">+ Add New Training Info
-                    </button>
+    <div class="p-4 flex flex-col gap-4" 
+        x-data="{
+            training: {{ Js::from($personnel->training_info) }},
+            addTraining(){
+                this.training.push(
+                    {
+                        id: null,
+                        training_type: '',
+                        topic: '',
+                        year_completed: '',
+                        institution: '',
+                        country_id: null,
+                    }
+                );
+            },
+            removeTraining(t){
+
+                let position = this.training.indexOf(t);
+                this.training.splice(position, 1);
+            }
+        }"
+    >
+        <template x-for="(t, index) in training">
+            <div class="mt-1 justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-md bg-gray-50">
+                @include('personnel.tabs.modals.training')
+            </div>
+        </template>
+
+        <div class="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 hover:border-gray-400 border-gray-300 cursor-pointer border-dashed rounded-md bg-gray-50"
+             @click="addTraining()">
+            <div class="space-y-1 text-center">
+                @svg('icons/course-selection', 'mx-auto h-12 w-12 text-gray-400')
+                <div class="flex text-sm text-gray-600">
+                   Add Training
                 </div>
             </div>
-            <table class="w-full text-sm text-left text-gray-500 _dark:text-gray-400 border border-2 border-gray-00">
-                <thead class="text-xs text-gray-700 text-base bg-gray-100 text-gray-400">
-                <tr>
-                    <th scope="col" class="pl-3 pr-8 py-2 border border-2 border-gray-00">
-                        Type
-                    </th>
-                    <th scope="col" class="pl-3 pr-8 py-2 border border-2 border-gray-00">
-                        Topic
-                    </th>
-                    <th scope="col" class="pl-3 pr-8 py-2 border border-2 border-gray-00">
-                        Year Completed
-                    </th>
-                    <th scope="col" class="pl-3 pr-8 py-2 border border-2 border-gray-00">
-                        Institution
-                    </th>
-                    <th scope="col" class="pl-3 pr-8 py-2 border border-2 border-gray-00">
-                        Country
-                    </th>
-                </tr>
-                </thead>
-                <tbody class="h-28">
-                <tr class="bg-white border-b _dark:bg-gray-800 _dark:border-gray-700">
-                    <td class="pl-3 pr-8 py-4">
-                        Sliver
-                    </td>
-                    <td class="pl-3 pr-8 py-4">
-                        Sliver
-                    </td>
-                    <td class="pl-3 pr-8 py-4">
-                        Laptop
-                    </td>
-                    <td class="pl-3 pr-8 py-4">
-                        $2999
-                    </td>
-                    <td class="pl-3 pr-8 py-4">
-                        Sliver
-                    </td>
-                </tr>
-                </tbody>
-            </table>
-
-            @include('personnel.tabs.modals.training')
         </div>
     </div>
 </x-card>

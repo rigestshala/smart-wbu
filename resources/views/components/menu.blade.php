@@ -28,7 +28,6 @@
       'Students' => [ 'link' => route('index'), 'icon' => 'icons/academic' ],
       'Registrations' => [ 'link' => route('student.create'), 'icon' => 'icons/user-plus' ],
       'Personnel' => [ 'link' => route('personnel.index'), 'icon' => 'icons/user-plus' ],
-      'Photo' => [ 'link' => route('photo.create'), 'icon' => 'icons/course', 'show' => $ongoing ],
       // 'Timetable' => [ 'link' => '/timetable', 'icon' => 'icons/calendar-week', 'show' => $ongoing ],
       // 'Course Selection' => [ 'link' => '/course-selection', 'icon' => 'icons/course-selection' ],
       // 'Course Evaluation' => [ 'link' => '/course-evaluation', 'icon' => 'icons/evaluate' ],
