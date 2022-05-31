@@ -16,7 +16,7 @@ return new class extends Migration
         Schema::create('personnel_training_info', function (Blueprint $table) {
             $table->id();
             $table->integer('personnel_id')->unsigned();
-            $table->string('training_type');
+            $table->string('type');
             $table->string('topic');
             $table->string('year_completed', 4);
             $table->string('institution');

@@ -6,6 +6,7 @@ use App\Models\Personnel;
 use Illuminate\Support\Facades\DB;
 use App\Models\Country;
 use App\Models\PersonnelEducationInfo;
+use App\Models\PersonnelLanguageInfo;
 use Illuminate\Validation\Rule;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -37,12 +38,16 @@ class PersonnelController extends Controller
         $personnel = Personnel::create( $request->input() );
         
         $education = $request->input('education');
-
+        $training = $request->input('training');
+        $language = $request->input('language');
+        dd($request->input());
         $personnel->education()->createMany($education);
+        $personnel->training_info()->createMany($training);
+        $personnel->language_info()->createMany($language);
 
+       
 
-
-        $photo = $request->file('photo');
+        $photo = $request->file('photo'); 
         
         $photo_size = array(
             'big'=>array('height'=>'640', 'width'=>'800', 'type'=>'jpg'),
@@ -132,7 +137,7 @@ class PersonnelController extends Controller
             'first_name' => 'required|min:1|max:255',
             'last_name' => 'required|min:1|max:255',
             'father_name' => 'required|min:1|max:255',
-            'photo' => 'required|mimes:jpg',
+            'photo' => 'required|mimes:jpg,png,jpeg',
             'birthdate' => 'required|date',
             'birthplace_city' => 'required|min:1|max:255',
             'birthplace_country_id' => 'required|min:1|max:255|exists:countries,country_id',

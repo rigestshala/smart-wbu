@@ -1,4 +1,4 @@
-<div x-data="{isAppointmentModalOpen: false}" class="absolute top-14 md:top-0 left-0 justify-center md:p-10 overflow-y-auto overflow-x-hidden flex w-full"
+{{-- <div x-data="{isAppointmentModalOpen: false}" class="absolute top-14 md:top-0 left-0 justify-center md:p-10 overflow-y-auto overflow-x-hidden flex w-full"
     x-show="isAppointmentModalOpen">
     <div class="relative w-full md:w-3/4" role="dialog" tabindex="-1"
         x-on:click.away="isAppointmentModalOpen = false"
@@ -90,7 +90,7 @@
                             <div class="flex items-center">
                                 <input type="checkbox" id="is_main" name="is_main" class="cursor-pointer">
                                 {{-- TODO: fix modal hide onclick bug --}}
-                                <label for="is_main" class="mx-2 font-medium text-gray-900">This is main appointment</label>
+                                {{-- <label for="is_main" class="mx-2 font-medium text-gray-900">This is main appointment</label>
                             </div>
                             <div>
                                 @if($errors->has('is_main'))
@@ -140,4 +140,126 @@
             </div>
         </div>
     </div>
+</div> --}}
+
+
+
+
+
+<div class="col-span-3 md:col-span-2 p-4 space-y-3">
+    <input type="hidden" x-bind:name="'appointment['+index+'][id]'" x-model="app.id">
+
+    <div class="flex flex-col md:flex-row md:items-center pb-1">
+        <div class="md:w-52 font-bold h-6 text-gray-800">Role type</div>
+        @php
+             $roleTypeOptions = collect(\App\Models\PersonnelAppointment::$role_type)
+                ->map( fn($t) => ['key'=>$t, 'label' => $t] );
+        @endphp
+        <div class="w-full">
+            <x-select :options="$roleTypeOptions" placeholder="select role type" x-model="app.role_type" x-bind:name="'appointment['+index+'][role_type]'"></x-select>
+        </div>
+    </div>
+
+    <div class="flex flex-col md:flex-row md:items-center pb-1">
+        <div class="md:w-52 font-bold h-6 text-gray-800">Position</div>
+        <div class="w-full">
+            <x-input type="text" placeholder="position" x-model="app.position" x-bind:name="'appointment['+index+'][position]'"></x-input>
+        </div>
+    </div>
+    
+    <div class="flex flex-col md:flex-row md:items-center pb-1">
+        <div class="md:w-52 font-bold h-6 text-gray-800">Unit</div>
+        @php
+             $unitOptions = collect(\App\Models\PersonnelAppointment::$unit)
+                ->map( fn($t) => ['key'=>$t, 'label' => $t] );
+        @endphp
+        <div class="w-full">
+            <x-select :options="$unitOptions" placeholder="select unit" x-model="app.unit" x-bind:name="'appointment['+index+'][unit]'"></x-select>
+        </div>
+    </div>
+
+    <div class="flex flex-col md:flex-row md:items-center pb-1">
+        <div class="md:w-52 font-bold h-6 text-gray-800">Appointment type</div>
+        @php
+             $appTypeOptions = collect(\App\Models\PersonnelAppointment::$appointment_type)
+                ->map( fn($t) => ['key'=>$t, 'label' => $t] );
+        @endphp
+        <div class="w-full">
+            <x-select :options="$appTypeOptions" placeholder="select appointment type" x-model="app.appointment_type" x-bind:name="'appointment['+index+'][appointment_type]'"></x-select>
+        </div>
+    </div>
+
+    <div class="flex flex-col md:flex-row md:items-center pb-1">
+        <div class="md:w-44 font-bold h-6 text-gray-800">Is main?</div>
+        <div class="flex flex-col flex-grow">
+            <div class="flex items-center" x-data="{ checked : false}">
+                <input type="checkbox" id="is_main" x-bind:value="'!checked'"  x-bind:name="'appointment['+index+'][is_main]'"
+                    class="focus:ring-red-800 h-4 w-4 text-red-900 border-gray-300 rounded" x-model="app.is_main">
+                <label for="is_main" class="ml-2 font-medium text-gray-600">This appointment is main</label>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="flex flex-col md:flex-row md:items-center pb-1">
+        <div class="md:w-44 font-bold text-gray-800">Start date:<span class="text-red-500"> *</span></div>
+
+        <div class="flex flex-col flex-grow">
+            <div class="relative">
+                <div class="flex absolute inset-y-0 left-0 items-center pl-3 pointer-events-none">
+                    <svg class="w-5 h-5 text-gray-500 dark:text-gray-400" fill="currentColor"
+                         viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd"
+                              d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z"
+                              clip-rule="evenodd"></path>
+                    </svg>
+                </div>
+                <input datepicker type="text" name="birthdate"
+                class="w-full bg-gray-50 focus:ring-indigo-500 pl-10 focus:border-indigo-500 flex-1 block rounded-md sm:text-sm border-gray-300"
+                placeholder="Select date">
+            </div>
+            @error('education.year_completed')
+                <small class="font-bold text-red-500">
+                    {{ $message }}
+                </small>
+            @enderror
+        </div>
+    </div>
+
+    <div class="flex flex-col md:flex-row md:items-center pb-1">
+        <div class="md:w-44 font-bold text-gray-800">End date:<span class="text-red-500"> *</span></div>
+
+        <div class="flex flex-col flex-grow">
+            <div class="relative">
+                <div class="flex absolute inset-y-0 left-0 items-center pl-3 pointer-events-none">
+                    <svg class="w-5 h-5 text-gray-500 dark:text-gray-400" fill="currentColor"
+                         viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd"
+                              d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z"
+                              clip-rule="evenodd"></path>
+                    </svg>
+                </div>
+                <input datepicker type="text" name="birthdate"
+                class="w-full bg-gray-50 focus:ring-indigo-500 pl-10 focus:border-indigo-500 flex-1 block rounded-md sm:text-sm border-gray-300"
+                placeholder="Select date">
+            </div>
+            @error('education.year_completed')
+                <small class="font-bold text-red-500">
+                    {{ $message }}
+                </small>
+            @enderror
+        </div>
+    </div>
+    
+
+    
+
+    <div class="flex flex-col md:flex-row justify-end md:items-center pb-1">
+        <x-danger-button class="flex gap-2 items-center" type="button" @click="removeAppointment(app)">
+            @svg('icons/trash', 'h-6 w-6') Remove
+        </x-danger-button>
+    </div>
 </div>
+
+
+

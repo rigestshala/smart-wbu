@@ -1,7 +1,7 @@
 <div class="col-span-3 md:col-span-2 p-4 space-y-3">
     <input type="hidden" x-bind:name="'education['+index+'][id]'" x-model="edu.id">
     <div class="flex flex-col md:flex-row md:items-center pb-1">
-        <div class="md:w-52 font-bold h-6 text-gray-800">Degree</div>
+        <div class="md:w-52 font-bold h-6 text-gray-800">Degree:<span class="text-red-500"> *</span></div>
         <div class="w-full">
         @php
             $degreeOptions = collect(\App\Models\PersonnelEducationInfo::$degree)
@@ -13,7 +13,7 @@
     </div>
 
     <div class="flex flex-col md:flex-row md:items-center pb-1">
-        <div class="md:w-44 font-bold h-6 text-gray-800">Is Ongoing?</div>
+        <div class="md:w-44 font-bold h-6 text-gray-800">Is Ongoing?</span></div>
         <div class="flex flex-col flex-grow">
             <div class="flex items-center">
                 <input type="checkbox" id="is_ongoing"  x-bind:name="'education['+index+'][is_ongoing]'"
@@ -24,7 +24,7 @@
     </div>
 
     <div class="flex flex-col md:flex-row md:items-center pb-1">
-        <div class="md:w-44 font-bold text-gray-800">Year Completed</div>
+        <div class="md:w-44 font-bold text-gray-800">Year Completed:<span class="text-red-500"> *</span></div>
 
         <div class="flex flex-col flex-grow" x-data x-init="() => { if (typeof initDatepicker == 'function'){ initDatepicker() } }">
             <div class="relative">
@@ -49,7 +49,7 @@
     </div>
 
     <div class="flex flex-col md:flex-row md:items-center pb-1">
-        <div class="md:w-52 font-bold h-6 text-gray-800">University</div>
+        <div class="md:w-52 font-bold h-6 text-gray-800">University:<span class="text-red-500"> *</span></div>
         <div class="w-full">
             <x-input type="text" placeholder="type university name" x-model="edu.university" x-bind:name="'education['+index+'][university]'"></x-input>
         </div>
@@ -57,28 +57,28 @@
    
 
     <div class="flex flex-col md:flex-row md:items-center pb-1">
-        <div class="md:w-52 font-bold h-6 text-gray-800">Faculty</div>
+        <div class="md:w-52 font-bold h-6 text-gray-800">Faculty:<span class="text-red-500"> *</span></div>
         <div class="w-full">
             <x-input type="text" placeholder="type faculty name" x-model="edu.faculty" x-bind:name="'education['+index+'][faculty]'"></x-input>
         </div>
     </div>
 
     <div class="flex flex-col md:flex-row md:items-center pb-1">
-        <div class="md:w-52 font-bold h-6 text-gray-800">Department</div>
+        <div class="md:w-52 font-bold h-6 text-gray-800">Department:<span class="text-red-500"> *</span></div>
         <div class="w-full">
             <x-input type="text" placeholder="type department name" x-model="edu.department" x-bind:name="'education['+index+'][department]'"></x-input>
         </div>
     </div>
 
     <div class="flex flex-col md:flex-row md:items-center pb-1">
-        <div class="md:w-52 font-bold h-6 text-gray-800">Program</div>
+        <div class="md:w-52 font-bold h-6 text-gray-800">Program:<span class="text-red-500"> *</span></div>
         <div class="w-full">
             <x-input type="text" placeholder="type program name" x-model="edu.program" x-bind:name="'education['+index+'][program]'"></x-input>
         </div>
     </div>
 
     <div class="flex flex-col md:flex-row md:items-center pb-1">
-        <div class="md:w-52 font-bold h-6 text-gray-800">Country</div>
+        <div class="md:w-52 font-bold h-6 text-gray-800">Country:<span class="text-red-500"> *</span></div>
         @php
             $countryOptions = \App\Models\Country::all()
                 ->map( fn($c) => ['key'=>$c->country_id, 'label' => $c->country_name] );

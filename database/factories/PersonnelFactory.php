@@ -23,7 +23,6 @@ class PersonnelFactory extends Factory
             'first_name' => $this->faker->firstName(),
             'last_name' => $this->faker->lastName(),
             'father_name' => $this->faker->firstName(),
-            'photo' => $this->faker->sha256,
             'birthdate' => $this->faker->dateTimeThisCentury(),
             'birthplace_city' => $this->faker->city(),
             'birthplace_country_id' => Country::inRandomOrder()->first()->id,
