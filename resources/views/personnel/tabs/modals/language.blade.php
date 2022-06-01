@@ -17,11 +17,11 @@
     <div class="flex flex-col md:flex-row md:items-center pb-1">
         <div class="md:w-44 font-bold h-6 text-gray-800">Is main?</div>
         <div class="flex flex-col flex-grow">
-            <div class="flex items-center" x-data="{ checked : false}">
-                {{-- <input type="checkbox" class="focus:ring-red-800 h-4 w-4 text-red-900 border-gray-300 rounded" x-model="lang.is_main"> --}}
-                <input type="checkbox" id="is_main" x-bind:value="'!checked'"  x-bind:name="'language['+index+'][is_main]'"
-                    class="focus:ring-red-800 h-4 w-4 text-red-900 border-gray-300 rounded" x-model="lang.is_main">
-                <label for="is_main" class="ml-2 font-medium text-gray-600">This language is main</label>
+            <div class="flex items-center">
+                <input checked type="radio" value="true" id="is_main" x-bind:name="'language['+index+'][is_main]'" class="w-4 h-4 text-red-900 bg-gray-100 border-gray-300 focus:ring-red-900 dark:focus:ring-red-900 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600">
+                <label for="is_main" class="ml-2 text-sm font-medium text-gray-900 dark:text-gray-300">Yes</label>
+                <input type="radio" value="false" id="is_main" x-bind:name="'language['+index+'][is_main]'" class="w-4 h-4 text-red-900 bg-gray-100 border-gray-300 focus:ring-red-900 dark:focus:ring-red-900 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600 ml-4">
+                <label for="is_main" class="ml-2 text-sm font-medium text-gray-900 dark:text-gray-300">No</label>
             </div>
         </div>
     </div>

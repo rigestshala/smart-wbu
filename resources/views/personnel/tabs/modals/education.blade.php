@@ -16,9 +16,10 @@
         <div class="md:w-44 font-bold h-6 text-gray-800">Is Ongoing?</span></div>
         <div class="flex flex-col flex-grow">
             <div class="flex items-center">
-                <input type="checkbox" id="is_ongoing"  x-bind:name="'education['+index+'][is_ongoing]'"
-                       class="focus:ring-red-800 h-4 w-4 text-red-900 border-gray-300 rounded" x-model="edu.is_ongoing">
-                <label for="is_ongoing" class="ml-2 font-medium text-gray-600">This education is not completed yet</label>
+                <input checked type="radio" value="true" id="is_ongoing"  x-bind:name="'education['+index+'][is_ongoing]'" class="w-4 h-4 text-red-900 bg-gray-100 border-gray-300 focus:ring-red-900 dark:focus:ring-red-900 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600">
+                <label for="is_ongoing" class="ml-2 text-sm font-medium text-gray-900 dark:text-gray-300">Yes</label>
+                <input type="radio" value="false" id="is_ongoing"  x-bind:name="'education['+index+'][is_ongoing]'" class="w-4 h-4 text-red-900 bg-gray-100 border-gray-300 focus:ring-red-900 dark:focus:ring-red-900 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600 ml-4">
+                <label for="is_ongoing" class="ml-2 text-sm font-medium text-gray-900 dark:text-gray-300">No</label>
             </div>
         </div>
     </div>

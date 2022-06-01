@@ -6,6 +6,7 @@ use App\Models\Personnel;
 use Illuminate\Support\Facades\DB;
 use App\Models\Country;
 use App\Models\PersonnelEducationInfo;
+use App\Models\PersonnelTrainingInfo;
 use App\Models\PersonnelLanguageInfo;
 use Illuminate\Validation\Rule;
 use Illuminate\Http\Request;
@@ -17,7 +18,7 @@ class PersonnelController extends Controller
     public function index(){
 
         return view('personnel.index',[
-            'personnel' => Personnel::all(),
+            'personnel' => Personnel::paginate(20),
             'countries' => Country::all(),
         ]);
     }
@@ -40,12 +41,10 @@ class PersonnelController extends Controller
         $education = $request->input('education');
         $training = $request->input('training');
         $language = $request->input('language');
-        dd($request->input());
+        // dd($request->input());
         $personnel->education()->createMany($education);
         $personnel->training_info()->createMany($training);
         $personnel->language_info()->createMany($language);
-
-       
 
         $photo = $request->file('photo'); 
         
@@ -56,7 +55,6 @@ class PersonnelController extends Controller
             'thumb'=>array('height'=>'100', 'width'=>'125', 'type'=>'jpg')
         );
             
-
         foreach( $photo_size as $key => $item){
            
             $img = Image::make($photo)->resize($item['width'], $item['height'])->encode($item['type'], 75);
@@ -85,7 +83,8 @@ class PersonnelController extends Controller
         $this->validatePersonnel($id);
 
         $personnel = Personnel::findOrFail($id);
-
+        
+        //education tab update
         $education = $request->input('education'); 
 
         $total_edu = DB::table('personnel_education_info')->where('personnel_id', $id)->get()->toArray();
@@ -104,24 +103,81 @@ class PersonnelController extends Controller
 
         if(!empty($delete_items)){
             foreach ($delete_items as $key => $value) {
-
                 DB::table('personnel_education_info')->where('id', $value)->delete();
-                
             }
         }
         
         foreach($education as $edu){
-             
             if($edu['id'] === null){
-
                 $personnel->education()->create($edu);
-
             }else{
-
                 PersonnelEducationInfo::findOrFail($edu['id'])->update( $edu );
-
             }
         }
+
+        //trainings tab update
+        $training = $request->input('training');
+
+        $total_trainings = DB::table('personnel_training_info')->where('personnel_id', $id)->get()->toArray();
+        
+        $total_training_id = [];
+        foreach($total_trainings as $key => $el) {
+            $total_training_id[$key] = strval($el->id);   
+        }
+
+        $updated_training_id = [];
+        foreach($training as $key => $e) {
+            $updated_training_id[$key] = $e['id'];   
+        }
+
+        $delete_items = array_diff( $total_training_id, $updated_training_id );
+
+        if(!empty($delete_items)){
+            foreach ($delete_items as $key => $value) {
+                DB::table('personnel_training_info')->where('id', $value)->delete();
+            }
+        }
+        
+        foreach($training as $t){
+            if($t['id'] === null){
+                $personnel->training_info()->create($t);
+            }else{
+                PersonnelTrainingInfo::findOrFail($t['id'])->update( $t );
+            }
+        }
+
+
+        //language tab update
+        $language = $request->input('language'); 
+
+        $total_lang = DB::table('personnel_language_info')->where('personnel_id', $id)->get()->toArray();
+        
+        $total_lang_id = [];
+        foreach($total_lang as $key => $el) {
+            $total_lang_id[$key] = strval($el->id);   
+        }
+
+        $updated_lang_id = [];
+        foreach($language as $key => $e) {
+            $updated_lang_id[$key] = $e['id'];   
+        }
+
+        $delete_items = array_diff( $total_lang_id, $updated_lang_id );
+
+        if(!empty($delete_items)){
+            foreach ($delete_items as $key => $value) {
+                DB::table('personnel_language_info')->where('id', $value)->delete();
+            }
+        }
+        
+        foreach($language as $lang){
+            if($lang['id'] === null){
+                $personnel->language_info()->create($lang);
+            }else{
+                PersonnelLanguageInfo::findOrFail($lang['id'])->update( $lang );
+            }
+        }
+
 
         $personnel->update($request->input());
             
@@ -137,7 +193,7 @@ class PersonnelController extends Controller
             'first_name' => 'required|min:1|max:255',
             'last_name' => 'required|min:1|max:255',
             'father_name' => 'required|min:1|max:255',
-            'photo' => 'required|mimes:jpg,png,jpeg',
+            'photo' => 'required',
             'birthdate' => 'required|date',
             'birthplace_city' => 'required|min:1|max:255',
             'birthplace_country_id' => 'required|min:1|max:255|exists:countries,country_id',
@@ -152,14 +208,14 @@ class PersonnelController extends Controller
             'citizenship' => 'required|exists:countries,country_id',
             'second_citizenship' => 'exists:countries,country_id',
 
-            'education.degree.*' => ['required', 'min:1', 'max:255', Rule::in( array_keys( PersonnelEducationInfo::$degree) )],
-            'education.is_ongoing.*' => ['required', Rule::in(array_keys(PersonnelEducationInfo::$is_ongoing))],
-            'education.year_completed.*' => 'required',
-            'education.university.*' => 'required|string|min:1|max:100',
-            'education.faculty.*' => 'required|string|min:1|max:100',
-            'education.department.*' => 'required|string|min:1|max:100',
-            'education.program.*' => 'required|string|min:1|max:100',
-            'education.country_id.*' => 'required|min:1|max:255|exists:countries,country_id',
+            // 'education.degree.*' => ['required', 'min:1', 'max:255', Rule::in( array_keys( PersonnelEducationInfo::$degree) )],
+            // 'education.is_ongoing.*' => ['required', Rule::in(array_keys(PersonnelEducationInfo::$is_ongoing))],
+            // 'education.year_completed.*' => 'required',
+            // 'education.university.*' => 'required|string|min:1|max:100',
+            // 'education.faculty.*' => 'required|string|min:1|max:100',
+            // 'education.department.*' => 'required|string|min:1|max:100',
+            // 'education.program.*' => 'required|string|min:1|max:100',
+            // 'education.country_id.*' => 'required|min:1|max:255|exists:countries,country_id',
         ]);
     }
 }

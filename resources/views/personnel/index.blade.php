@@ -35,7 +35,9 @@
                 @endforeach
                 </tbody>
             </table>
+
+            <div class="p-5">
+                {{ $personnel->links() }}
+            </div>
         </div>
-
-
 </x-layout>

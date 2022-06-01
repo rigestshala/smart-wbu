@@ -17,7 +17,7 @@ use App\Http\Controllers\DisplayController;
 use App\Http\Controllers\PersonnelController;
 use App\Http\Controllers\StudentController;
 
-Route::get('/', [DisplayController::class, 'index'])->name('index');
+Route::get('/students', [DisplayController::class, 'index'])->name('index');
 
 Route::resource('student', StudentController::class)
   ->only(['show', 'update', 'create', 'store']);
