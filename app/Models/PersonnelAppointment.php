@@ -17,6 +17,16 @@ class PersonnelAppointment extends Model
 
     public static $appointment_type = ['Appointed','Acting', 'Ex Officio'];
 
+    public $fillable = [
+        'role_type',
+        'position',
+        'unit',
+        'appointment_type',
+        'is_main',
+        'start_date',
+        'end_date',
+    ];
+
     public function personnel(): \Illuminate\Database\Eloquent\Relations\BelongsTo
     {
         return $this->belongsTo(Personnel::class);

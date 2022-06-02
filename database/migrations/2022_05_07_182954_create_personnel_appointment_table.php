@@ -21,8 +21,8 @@ return new class extends Migration
             $table->string('unit');
             $table->string('appointment_type');
             $table->boolean('is_main');
-            $table->string('start_date');
-            $table->string('end_date');
+            $table->date('start_date');
+            $table->date('end_date');
 
             $table->foreign('personnel_id')->references('id')->on('personnel')->restrictOnDelete();
             $table->timestamps();

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Personnel;
 use Illuminate\Support\Facades\DB;
 use App\Models\Country;
+use App\Models\PersonnelAppointment;
 use App\Models\PersonnelEducationInfo;
 use App\Models\PersonnelTrainingInfo;
 use App\Models\PersonnelLanguageInfo;
@@ -27,7 +28,7 @@ class PersonnelController extends Controller
     {
         return view('personnel.create', [
             'countries' => Country::all(),
-            'languages' =>  DB::table('student_langs')->select('slang_id', 'slang_name')->get(),
+            'languages' =>  DB::table('personnel_langs')->select('plang_id', 'plang_name')->get(),
         ]);
     }
 
@@ -41,10 +42,12 @@ class PersonnelController extends Controller
         $education = $request->input('education');
         $training = $request->input('training');
         $language = $request->input('language');
+        $appointment = $request->input('appointment');
         // dd($request->input());
         $personnel->education()->createMany($education);
         $personnel->training_info()->createMany($training);
         $personnel->language_info()->createMany($language);
+        $personnel->appointment()->createMany($appointment);
 
         $photo = $request->file('photo'); 
         
@@ -177,6 +180,39 @@ class PersonnelController extends Controller
                 PersonnelLanguageInfo::findOrFail($lang['id'])->update( $lang );
             }
         }
+
+
+        //appointment tab update
+        $appointment = $request->input('appointment'); 
+
+        $total_app = DB::table('personnel_appointment')->where('personnel_id', $id)->get()->toArray();
+        
+        $total_app_id = [];
+        foreach($total_app as $key => $el) {
+            $total_app_id[$key] = strval($el->id);   
+        }
+
+        $updated_app_id = [];
+        foreach($appointment as $key => $e) {
+            $updated_app_id[$key] = $e['id'];   
+        }
+
+        $delete_items = array_diff( $total_app_id, $updated_app_id );
+
+        if(!empty($delete_items)){
+            foreach ($delete_items as $key => $value) {
+                DB::table('personnel_appointment')->where('id', $value)->delete();
+            }
+        }
+        
+        foreach($appointment as $app){
+            if($app['id'] === null){
+                $personnel->appointment()->create($app);
+            }else{
+                PersonnelAppointment::findOrFail($app['id'])->update( $app );
+            }
+        }
+
 
 
         $personnel->update($request->input());

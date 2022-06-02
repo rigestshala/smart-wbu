@@ -6,11 +6,11 @@
     <div class="flex flex-col md:flex-row md:items-center pb-1">
         <div class="md:w-52 font-bold h-6 text-gray-800">Language</div>
         @php
-            $languageOptions =DB::table('student_langs')->select('slang_id', 'slang_name')->get()
-                ->map( fn($l) => ['key'=>$l->slang_id, 'label' => $l->slang_name] );
+            $languageOptions =DB::table('personnel_langs')->select('plang_id', 'plang_name')->get()
+                ->map( fn($l) => ['key'=>$l->plang_id, 'label' => $l->plang_name] );
         @endphp
         <div class="w-full">
-            <x-select :options="$languageOptions" placeholder="select language" x-model="lang.slang_name" x-bind:name="'language['+index+'][language_id]'"></x-select>
+            <x-select :options="$languageOptions" placeholder="select language" x-model="lang.plang_name" x-bind:name="'language['+index+'][language_id]'"></x-select>
         </div>
     </div>
 
