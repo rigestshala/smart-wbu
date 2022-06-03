@@ -74,7 +74,7 @@ class PersonnelController extends Controller
     }
 
     public function show($id)
-    {
+    {  
         return view('personnel.show', [
             'personnel' => Personnel::findOrFail($id),
             'countries' => Country::all(),

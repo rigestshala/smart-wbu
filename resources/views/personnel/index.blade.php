@@ -23,7 +23,7 @@
                 <tbody>
                 @foreach($personnel as $p)
                     <tr class="border-b text-neutral-500 even:bg-neutral-50 odd:bg-neutral-200 hover:bg-gray-700 hover:text-gray-100 transition-colors cursor-pointer"
-                        @click="window.location = '{{ route('personnel.show', ['personnel' => $p->id]) }}'">
+                        @click="window.location = {{ route('personnel.show', $p->id) }}">
                         <td class="px-6 py-1">{{ $p->title }}</td>
                         <td class="px-6 py-1">{{ $p->first_name }} {{ $p->last_name }}</td>
                         <td class="px-6 py-1">{{ $p->email }}</td>

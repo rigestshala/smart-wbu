@@ -1,8 +1,8 @@
 <ul class="flex flex-col md:min-h-screen overflow-hidden w-full md:w-auto fixed md:relative bg-slate-900 list-none text-sm text-gray-500 uppercase select-none font-medium shadow-md md:shadow-none z-20"
   x-data="{open: false}" :class="{'min-h-screen': open}">
-  <li class="border-b border-gray-300 md:border-none bg-gray-200 md:bg-transparent">
-    <div class="w-full p-3 md:p-4 flex justify-between">
-      <a href="/" class="text-gray-50">
+  <li class="border-b border-gray-300 md:border-none bg-gray-50 md:bg-transparent">
+    <div class="w-full p-3 md:p-4 flex justify-between text-slate-900">
+      <a href="/" class="text-red-900 md:text-gray-50">
         @svg('icons/logo-h', 'w-52 md:w-1.2')
       </a>
       <div @click="()=>open = !open" class="md:hidden flex items-center">
@@ -21,49 +21,49 @@
   </li>
 
 
-  <div class="md:flex flex-col md:flex-row w-full">
-  <div @click.away="open = false" class="flex flex-col w-full md:w-64 text-gray-700 dark-mode:text-gray-200 dark-mode:bg-gray-800 flex-shrink-0" x-data="{ open: false }">
-    <nav :class="{'block': open, 'hidden': !open}" class="flex-grow md:block p-2">
-      <div @click.away="open = false" class="relative" x-data="{ open: false }">
-        <button @click="open = !open" class="flex flex-row items-center w-full md:block px-4 py-3 mt-2 text-sm font-semibold text-left text-gray-200 bg-slate-800 hover:bg-slate-800 rounded-lg">
-          <span>Dropdown</span>
-          <span class="float-right">
-              <svg fill="currentColor" viewBox="0 0 20 20" :class="{'rotate-180': open, 'rotate-0': !open}" class="inline w-5 h-5 mt-1 ml-1 transition-transform rounded p-0.5 duration-200 transform md:-mt-1"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
-          </span>
-        </button>
-        <div x-show="open" x-transition:enter="transition ease-out duration-100" x-transition:enter-start="transform opacity-0 scale-95" x-transition:enter-end="transform opacity-100 scale-100" x-transition:leave="transition ease-in duration-75" x-transition:leave-start="transform opacity-100 scale-100" x-transition:leave-end="transform opacity-0 scale-95" class="right-0 w-full mt-2 origin-top-right rounded-md" style="display: none;">
-          <div>
-            <a class="block px-4 py-3 mt-2 text-sm text-gray-200 font-semibold bg-transparent rounded-lg md:mt-0 border border-transparent hover:bg-slate-800 hover:border-red-800 rounded-lg" href="#">Subject #1</a>
-            <a class="block px-4 py-3 mt-2 text-sm text-gray-200 font-semibold bg-transparent rounded-lg md:mt-0 border border-transparent hover:bg-slate-800 hover:border-red-800 rounded-lg" href="#">Subject #2</a>
-            <a class="block px-4 py-3 mt-2 text-sm text-gray-200 font-semibold bg-transparent rounded-lg md:mt-0 border border-transparent hover:bg-slate-800 hover:border-red-800 rounded-lg" href="#">Subject #3</a>
+  <div class="md:flex flex-col md:flex-row w-full" x-data="{show: false}">
+    <div @click.away="open = false" class="flex flex-col w-full md:w-64 text-gray-700 dark-mode:text-gray-200 dark-mode:bg-gray-800 flex-shrink-0" x-data="{ open: false }">
+      <nav :class="{'block': open, 'hidden': !open}" class="flex-grow md:block p-2">
+        <div @click.away="open = false" class="relative" x-data="{ open: false }" @mouseover.away = "show = false">
+          <button @click="open = !open" @mouseover="show = true" class="flex flex-row items-center w-full md:block px-4 py-3 mt-2 text-sm font-semibold text-left text-gray-200 bg-slate-800 hover:bg-slate-800 rounded-lg">
+            <span>Dropdown</span>
+            <span class="float-right bg-slate-700 rounded" x-show="show" @mouseout="show = false">
+                <svg fill="currentColor" viewBox="0 0 20 20" :class="{'rotate-180': open, 'rotate-0': !open}" class="inline w-5 h-5 transition-transform rounded p-0.5 duration-200 transform md:-mt-1"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
+            </span>
+          </button>
+          <div x-show="open" x-transition:enter="transition ease-out duration-100" x-transition:enter-start="transform opacity-0 scale-95" x-transition:enter-end="transform opacity-100 scale-100" x-transition:leave="transition ease-in duration-75" x-transition:leave-start="transform opacity-100 scale-100" x-transition:leave-end="transform opacity-0 scale-95" class="right-0 w-full mt-2 origin-top-right rounded-md" style="display: none;">
+            <div>
+              <a class="block px-4 py-3 mt-2 text-sm text-gray-200 font-semibold bg-transparent rounded-lg md:mt-0 border border-transparent hover:bg-slate-800 hover:border-red-800 rounded-lg" href="#">Subject #1</a>
+              <a class="block px-4 py-3 mt-2 text-sm text-gray-200 font-semibold bg-transparent rounded-lg md:mt-0 border border-transparent hover:bg-slate-800 hover:border-red-800 rounded-lg" href="#">Subject #2</a>
+              <a class="block px-4 py-3 mt-2 text-sm text-gray-200 font-semibold bg-transparent rounded-lg md:mt-0 border border-transparent hover:bg-slate-800 hover:border-red-800 rounded-lg" href="#">Subject #3</a>
+            </div>
           </div>
         </div>
-      </div>
-    </nav>
+      </nav>
+    </div>
   </div>
-</div>
 
-<div class="md:flex flex-col md:flex-row w-full">
-  <div @click.away="open = false" class="flex flex-col w-full md:w-64 text-gray-700 dark-mode:text-gray-200 dark-mode:bg-gray-800 flex-shrink-0" x-data="{ open: false }">
-    <nav :class="{'block': open, 'hidden': !open}" class="flex-grow md:block p-2">
-      <div @click.away="open = false" class="relative" x-data="{ open: false }">
-        <button @click="open = !open" class="flex flex-row items-center w-full md:block px-4 py-3 text-sm font-semibold text-left text-gray-200 bg-slate-800 hover:bg-slate-800 rounded-lg">
-          <span>Dropdown</span>
-          <span class="float-right">
-              <svg fill="currentColor" viewBox="0 0 20 20" :class="{'rotate-180': open, 'rotate-0': !open}" class="inline w-5 h-5 mt-1 ml-1 transition-transform rounded p-0.5 duration-200 transform md:-mt-1"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
-          </span>
-        </button>
-        <div x-show="open" x-transition:enter="transition ease-out duration-100" x-transition:enter-start="transform opacity-0 scale-95" x-transition:enter-end="transform opacity-100 scale-100" x-transition:leave="transition ease-in duration-75" x-transition:leave-start="transform opacity-100 scale-100" x-transition:leave-end="transform opacity-0 scale-95" class="right-0 w-full mt-2 origin-top-right rounded-md" style="display: none;">
-          <div>
-            <a class="block px-4 py-3 mt-2 text-sm text-gray-200 font-semibold bg-transparent rounded-lg md:mt-0 border border-transparent hover:bg-slate-800 hover:border-red-800 transition delay-100 duration-300" href="#">Subject #1</a>
-            <a class="block px-4 py-3 mt-2 text-sm text-gray-200 font-semibold bg-transparent rounded-lg md:mt-0 border border-transparent hover:bg-slate-800 hover:border-red-800 transition delay-100 duration-300" href="#">Subject #2</a>
-            <a class="block px-4 py-3 mt-2 text-sm text-gray-200 font-semibold bg-transparent rounded-lg md:mt-0 border border-transparent hover:bg-slate-800 hover:border-red-800 transition delay-100 duration-300" href="#">Subject #3</a>
+  <div class="md:flex flex-col md:flex-row w-full" x-data="{show: false}">
+    <div @click.away="open = false" class="flex flex-col w-full md:w-64 text-gray-700 dark-mode:text-gray-200 dark-mode:bg-gray-800 flex-shrink-0" x-data="{ open: false }">
+      <nav :class="{'block': open, 'hidden': !open}" class="flex-grow md:block px-2 mb-2">
+        <div @click.away="open = false" class="relative" x-data="{ open: false }" @mouseover.away = "show = false">
+          <button @click="open = !open" @mouseover="show = true" class="flex flex-row items-center w-full md:block px-4 py-3 text-sm font-semibold text-left text-gray-200 bg-slate-800 hover:bg-slate-800 rounded-lg">
+            <span>Dropdown</span>
+            <span class="float-right bg-slate-700 rounded" x-show="show" @mouseout="show = false">
+                <svg fill="currentColor" viewBox="0 0 20 20" :class="{'rotate-180': open, 'rotate-0': !open}" class="inline w-5 h-5 transition-transform rounded p-0.5 duration-200 transform md:-mt-1"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
+            </span>
+          </button>
+          <div x-show="open" x-transition:enter="transition ease-out duration-100" x-transition:enter-start="transform opacity-0 scale-95" x-transition:enter-end="transform opacity-100 scale-100" x-transition:leave="transition ease-in duration-75" x-transition:leave-start="transform opacity-100 scale-100" x-transition:leave-end="transform opacity-0 scale-95" class="right-0 w-full mt-2 origin-top-right rounded-md" style="display: none;">
+            <div>
+              <a class="block px-4 py-3 mt-2 text-sm text-gray-200 font-semibold bg-transparent rounded-lg md:mt-0 border border-transparent hover:bg-slate-800 hover:border-red-800 rounded-lg" href="#">Subject #1</a>
+              <a class="block px-4 py-3 mt-2 text-sm text-gray-200 font-semibold bg-transparent rounded-lg md:mt-0 border border-transparent hover:bg-slate-800 hover:border-red-800 rounded-lg" href="#">Subject #2</a>
+              <a class="block px-4 py-3 mt-2 text-sm text-gray-200 font-semibold bg-transparent rounded-lg md:mt-0 border border-transparent hover:bg-slate-800 hover:border-red-800 rounded-lg" href="#">Subject #3</a>
+            </div>
           </div>
         </div>
-      </div>
-    </nav>
+      </nav>
+    </div>
   </div>
-</div>
 
   @php
     // TODO: refactor in the student class

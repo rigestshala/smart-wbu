@@ -38,7 +38,7 @@
         <div class="md:w-52 font-bold h-6 text-gray-800">Appointment type</div>
         @php
              $appTypeOptions = collect(\App\Models\PersonnelAppointment::$appointment_type)
-                ->map( fn($t) => ['key'=>$t, 'label' => $t] );
+                ->map( fn($t) => ['key'=>$t, 'label' => $t] ); 
         @endphp
         <div class="w-full">
             <x-select :options="$appTypeOptions" placeholder="select appointment type" x-model="app.appointment_type" x-bind:name="'appointment['+index+'][appointment_type]'"></x-select>
@@ -47,11 +47,14 @@
 
     <div class="flex flex-col md:flex-row md:items-center pb-1">
         <div class="md:w-44 font-bold h-6 text-gray-800">Is main?</div>
+        @php
+             $personnelApp = \App\Models\PersonnelAppointment::where('personnel_id', $personnel->id)->get();
+        @endphp
         <div class="flex flex-col flex-grow">
             <div class="flex items-center">
-                <input checked type="radio" value="true" id="is_main" x-bind:name="'appointment['+index+'][is_main]'" class="w-4 h-4 text-red-900 bg-gray-100 border-gray-300 focus:ring-red-900 dark:focus:ring-red-900 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600">
+                <input type="radio" value="true" id="is_main" x-model="app.is_main" x-bind:name="'appointment['+index+'][is_main]'" class="w-4 h-4 text-red-900 bg-gray-100 border-gray-300 focus:ring-red-900 dark:focus:ring-red-900 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600">
                 <label for="is_main" class="ml-2 text-sm font-medium text-gray-900 dark:text-gray-300">Yes</label>
-                <input type="radio" value="false" id="is_main" x-bind:name="'appointment['+index+'][is_main]'" class="w-4 h-4 text-red-900 bg-gray-100 border-gray-300 focus:ring-red-900 dark:focus:ring-red-900 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600 ml-4">
+                <input type="radio" value="false" id="is_main" x-model="app.is_main" x-bind:name="'appointment['+index+'][is_main]'" class="w-4 h-4 text-red-900 bg-gray-100 border-gray-300 focus:ring-red-900 dark:focus:ring-red-900 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600 ml-4">
                 <label for="is_main" class="ml-2 text-sm font-medium text-gray-900 dark:text-gray-300">No</label>
             </div>
         </div>
@@ -96,7 +99,7 @@
                               clip-rule="evenodd"></path>
                     </svg>
                 </div>
-                <input datepicker type="text" x-model="app.end_date" x-bind:name="'appointment['+index+'][end_date]'" value
+                <input datepicker type="text" x-model="app.end_date" x-bind:name="'appointment['+index+'][end_date]'" value="elsid"
                 class="w-full bg-gray-50 focus:ring-indigo-500 pl-10 focus:border-indigo-500 flex-1 block rounded-md sm:text-sm border-gray-300"
                 placeholder="Select end date">
             </div>
