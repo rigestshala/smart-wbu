@@ -1,7 +1,6 @@
 <?php
 
 use Illuminate\Database\Migrations\Migration;
-use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
@@ -13,9 +12,9 @@ return new class extends Migration
      */
     public function up()
     {
-        Schema::create('p_roles', function (Blueprint $table) {
+//        Schema::create('p_roles', function (Blueprint $table) {
             \DB::unprepared( file_get_contents( database_path('dumps/personnel_roles.sql') ));
-        });
+//        });
     }
 
     /**
@@ -25,6 +24,6 @@ return new class extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('p_roles');
+        Schema::dropIfExists('personnel_roles');
     }
 };
