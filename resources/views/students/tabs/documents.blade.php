@@ -1,7 +1,7 @@
 <x-card title="Documents">
     <div class="relative overflow-x-auto sm:rounded-lg">
-        <table class="w-full text-sm text-left text-gray-500 dark:text-gray-400">
-            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
+        <table class="w-full text-sm text-left text-gray-500 _dark:text-gray-400">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-50 _dark:bg-gray-700 _dark:text-gray-400">
                 <tr>
                     <th scope="col" class="px-6 py-3">
                         Document name
@@ -22,8 +22,8 @@
             </thead>
             <tbody>
                 @foreach (App\Models\StudentDocuments::$documents as $document)
-                <tr class="bg-white border-b dark:bg-gray-800 dark:border-gray-700">
-                    <th scope="row" class="px-6 py-2 font-medium text-gray-900 dark:text-white whitespace-nowrap">
+                <tr class="bg-white border-b _dark:bg-gray-800 _dark:border-gray-700">
+                    <th scope="row" class="px-6 py-2 font-medium text-gray-900 _dark:text-white whitespace-nowrap">
                        {{ $document }}
                     </th>
                     <td class="px-6 py-2">
@@ -37,7 +37,7 @@
                         </div>
                     </td>
                     <td class="px-6 py-2">
-                       
+
                     </td>
                 </tr>
                 @endforeach

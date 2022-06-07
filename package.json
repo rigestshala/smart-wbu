@@ -7,7 +7,9 @@
     "watch-poll": "mix watch -- --watch-options-poll=1000",
     "hot": "mix watch --hot",
     "prod": "npm run production",
-    "production": "mix --production"
+    "production": "mix --production",
+    "test": "php artisan test",
+    "test:watch": "watch 'npm run test --silent' --ignoreDotFiles"
   },
   "dependencies": {
     "@themesberg/tailwind-datepicker": "^1.1.0",
@@ -21,6 +23,7 @@
     "moment": "^2.29.2",
     "postcss": "^8.4.12",
     "tailwindcss": "^3.0.24",
+    "watch": "^1.0.2",
     "webpack": "^5.72.0"
   },
   "devDependencies": {

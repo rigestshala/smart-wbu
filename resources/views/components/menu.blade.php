@@ -22,7 +22,7 @@
 
 
   <div class="md:flex flex-col md:flex-row w-full" x-data="{show: false}">
-    <div @click.away="open = false" class="flex flex-col w-full md:w-64 text-gray-700 dark-mode:text-gray-200 dark-mode:bg-gray-800 flex-shrink-0" x-data="{ open: false }">
+    <div @click.away="open = false" class="flex flex-col w-full md:w-64 text-gray-700 _dark-mode:text-gray-200 _dark-mode:bg-gray-800 flex-shrink-0" x-data="{ open: false }">
       <nav :class="{'block': open, 'hidden': !open}" class="flex-grow md:block p-2">
         <div @click.away="open = false" class="relative" x-data="{ open: false }" @mouseover.away = "show = false">
           <button @click="open = !open" @mouseover="show = true" class="flex flex-row items-center w-full md:block px-4 py-3 mt-2 text-sm font-semibold text-left text-gray-200 bg-slate-800 hover:bg-slate-800 rounded-lg">
@@ -44,7 +44,7 @@
   </div>
 
   <div class="md:flex flex-col md:flex-row w-full" x-data="{show: false}">
-    <div @click.away="open = false" class="flex flex-col w-full md:w-64 text-gray-700 dark-mode:text-gray-200 dark-mode:bg-gray-800 flex-shrink-0" x-data="{ open: false }">
+    <div @click.away="open = false" class="flex flex-col w-full md:w-64 text-gray-700 _dark-mode:text-gray-200 _dark-mode:bg-gray-800 flex-shrink-0" x-data="{ open: false }">
       <nav :class="{'block': open, 'hidden': !open}" class="flex-grow md:block px-2 mb-2">
         <div @click.away="open = false" class="relative" x-data="{ open: false }" @mouseover.away = "show = false">
           <button @click="open = !open" @mouseover="show = true" class="flex flex-row items-center w-full md:block px-4 py-3 text-sm font-semibold text-left text-gray-200 bg-slate-800 hover:bg-slate-800 rounded-lg">

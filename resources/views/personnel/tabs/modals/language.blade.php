@@ -18,10 +18,10 @@
         <div class="md:w-44 font-bold h-6 text-gray-800">Is main?</div>
         <div class="flex flex-col flex-grow">
             <div class="flex items-center">
-                <input checked type="radio" value="true" id="is_main" x-bind:name="'language['+index+'][is_main]'" class="w-4 h-4 text-red-900 bg-gray-100 border-gray-300 focus:ring-red-900 dark:focus:ring-red-900 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600">
-                <label for="is_main" class="ml-2 text-sm font-medium text-gray-900 dark:text-gray-300">Yes</label>
-                <input type="radio" value="false" id="is_main" x-bind:name="'language['+index+'][is_main]'" class="w-4 h-4 text-red-900 bg-gray-100 border-gray-300 focus:ring-red-900 dark:focus:ring-red-900 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600 ml-4">
-                <label for="is_main" class="ml-2 text-sm font-medium text-gray-900 dark:text-gray-300">No</label>
+                <input checked type="radio" value="true" id="is_main" x-bind:name="'language['+index+'][is_main]'" class="w-4 h-4 text-red-900 bg-gray-100 border-gray-300 focus:ring-red-900 _dark:focus:ring-red-900 _dark:ring-offset-gray-800 focus:ring-2 _dark:bg-gray-700 _dark:border-gray-600">
+                <label for="is_main" class="ml-2 text-sm font-medium text-gray-900 _dark:text-gray-300">Yes</label>
+                <input type="radio" value="false" id="is_main" x-bind:name="'language['+index+'][is_main]'" class="w-4 h-4 text-red-900 bg-gray-100 border-gray-300 focus:ring-red-900 _dark:focus:ring-red-900 _dark:ring-offset-gray-800 focus:ring-2 _dark:bg-gray-700 _dark:border-gray-600 ml-4">
+                <label for="is_main" class="ml-2 text-sm font-medium text-gray-900 _dark:text-gray-300">No</label>
             </div>
         </div>
     </div>
@@ -36,7 +36,7 @@
             <x-select x-bind:name="'language['+index+'][level]'" :options="$levelOptions" placeholder="Select level" x-model="lang.level"></x-select>
         </div>
     </div>
-   
+
 
     <div class="flex flex-col md:flex-row md:items-center pb-1">
         <div class="md:w-52 font-bold h-6 text-gray-800">Training type</div>

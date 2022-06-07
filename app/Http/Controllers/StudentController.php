@@ -34,19 +34,44 @@ class StudentController extends Controller
         $universityData = $request->input('university');
         $languageData = $request->input('language');
 
-        
+
 
         $highSchoolData['education_type'] = array_search( 'high school', StudentPreviousEducation::$education_types);
         $student->highSchool()->create($highSchoolData);
-        if( 
+        if(
             count(array_filter( $universityData, function($element){ return $element !== null;} )) !== 0
         ){
             $universityData['education_type'] = array_search( 'bachelor', StudentPreviousEducation::$education_types);
             $student->previousUniversity()->create($universityData);
-        } 
-    
+        }
+
         $student->languageInfo()->create($languageData);
-        // TODO: create relationships (highSchool, previousUniversity, ect.)
+        // TODO: create re        $this->validateStudent();
+        //
+        //        // dd($request->input('language'));
+        //
+        //        $student = Student::create($request->input());
+        //
+        //        $highSchoolData = $request->input('high_school');
+        //        $universityData = $request->input('university');
+        //        $languageData = $request->input('language');
+        //
+        //
+        //
+        //        $highSchoolData['education_type'] = array_search( 'high school', StudentPreviousEducation::$education_types);
+        //        $student->highSchool()->create($highSchoolData);
+        //        if(
+        //            count(array_filter( $universityData, function($element){ return $element !== null;} )) !== 0
+        //        ){
+        //            $universityData['education_type'] = array_search( 'bachelor', StudentPreviousEducation::$education_types);
+        //            $student->previousUniversity()->create($universityData);
+        //        }
+        //
+        //        $student->languageInfo()->create($languageData);
+        //        // TODO: create relationships (highSchool, previousUniversity, ect.)
+        //
+        //        return redirect('/')
+        //            ->with('status', 'Student created successfully!');lationships (highSchool, previousUniversity, ect.)
 
         return redirect('/')
             ->with('status', 'Student created successfully!');
@@ -74,7 +99,7 @@ class StudentController extends Controller
 
         $student->update($studentData);
         $student->highSchool->update( $highSchoolData );
-        
+
         if($student->previousUniversity)
         {
             $student->previousUniversity->update( $universityData );
