@@ -6,11 +6,6 @@ use App\Models\Personnel;
 use App\Services\PhotoSaverService;
 use Illuminate\Support\Facades\DB;
 use App\Models\Country;
-use Illuminate\Support\Str;
-use App\Models\PersonnelAppointment;
-use App\Models\PersonnelEducationInfo;
-use App\Models\PersonnelTrainingInfo;
-use App\Models\PersonnelLanguageInfo;
 use Illuminate\Validation\Rule;
 use Illuminate\Http\Request;
 
@@ -80,7 +75,7 @@ class PersonnelController extends Controller
 
         $personnel = Personnel::findOrFail($id);
 
-        if ( $photo !== null) {
+        if ($photo !== null) {
             $photoSaverService
                 ->setAccountType('personnel')
                 ->setPhoto($photo)
@@ -89,138 +84,42 @@ class PersonnelController extends Controller
             $personnelData['photo'] = $photoSaverService->getPhotoName();
         }
 
-        $personnel->update( $personnelData );
+        $personnel->update($personnelData);
 
         //education tab update
-        $education = $request->input('education') ?? [];
-
-        $total_edu = DB::table('personnel_education_info')->where('personnel_id', $id)->get()->toArray();
-
-        $total_edu_id = [];
-        foreach ($total_edu as $key => $el) {
-            $total_edu_id[$key] = strval($el->id);
-        }
-
-        $updated_edu_id = [];
-        foreach ($education as $key => $e) {
-            $updated_edu_id[$key] = $e['id'];
-        }
-
-        $delete_items = array_diff($total_edu_id, $updated_edu_id);
-
-        if (!empty($delete_items)) {
-            foreach ($delete_items as $key => $value) {
-                DB::table('personnel_education_info')->where('id', $value)->delete();
-            }
-        }
-
-        foreach ($education as $edu) {
-            if ($edu['id'] === null) {
-                $personnel->education()->create($edu);
-            } else {
-                PersonnelEducationInfo::findOrFail($edu['id'])->update($edu);
-            }
-        }
+        $data = $request->input('education');
+        $this->updateRelationship($personnel, $data, 'education');
 
         //trainings tab update
-        $training = $request->input('training') ?? [];
-
-        $total_trainings = DB::table('personnel_training_info')->where('personnel_id', $id)->get()->toArray();
-
-        $total_training_id = [];
-        foreach ($total_trainings as $key => $el) {
-            $total_training_id[$key] = strval($el->id);
-        }
-
-        $updated_training_id = [];
-        foreach ($training as $key => $e) {
-            $updated_training_id[$key] = $e['id'];
-        }
-
-        $delete_items = array_diff($total_training_id, $updated_training_id);
-
-        if (!empty($delete_items)) {
-            foreach ($delete_items as $key => $value) {
-                DB::table('personnel_training_info')->where('id', $value)->delete();
-            }
-        }
-
-        foreach ($training as $t) {
-            if ($t['id'] === null) {
-                $personnel->training_info()->create($t);
-            } else {
-                PersonnelTrainingInfo::findOrFail($t['id'])->update($t);
-            }
-        }
-
+        $data = $request->input('training');
+        $this->updateRelationship($personnel, $data, 'training_info');
 
         //language tab update
-        $language = $request->input('language') ?? [];
-
-        $total_lang = DB::table('personnel_language_info')->where('personnel_id', $id)->get()->toArray();
-
-        $total_lang_id = [];
-        foreach ($total_lang as $key => $el) {
-            $total_lang_id[$key] = strval($el->id);
-        }
-
-        $updated_lang_id = [];
-        foreach ($language as $key => $e) {
-            $updated_lang_id[$key] = $e['id'];
-        }
-
-        $delete_items = array_diff($total_lang_id, $updated_lang_id);
-
-        if (!empty($delete_items)) {
-            foreach ($delete_items as $key => $value) {
-                DB::table('personnel_language_info')->where('id', $value)->delete();
-            }
-        }
-
-        foreach ($language as $lang) {
-            if ($lang['id'] === null) {
-                $personnel->language_info()->create($lang);
-            } else {
-                PersonnelLanguageInfo::findOrFail($lang['id'])->update($lang);
-            }
-        }
-
+        $data = $request->input('language');
+        $this->updateRelationship($personnel, $data, 'language_info');
 
         //appointment tab update
-        $appointment = $request->input('appointment') ?? [];
-
-        $total_app = DB::table('personnel_appointment')->where('personnel_id', $id)->get()->toArray();
-
-        $total_app_id = [];
-        foreach ($total_app as $key => $el) {
-            $total_app_id[$key] = strval($el->id);
-        }
-
-        $updated_app_id = [];
-        foreach ($appointment as $key => $e) {
-            $updated_app_id[$key] = $e['id'];
-        }
-
-        $delete_items = array_diff($total_app_id, $updated_app_id);
-
-        if (!empty($delete_items)) {
-            foreach ($delete_items as $key => $value) {
-                DB::table('personnel_appointment')->where('id', $value)->delete();
-            }
-        }
-
-        foreach ($appointment as $app) {
-            if ($app['id'] === null) {
-                $personnel->appointment()->create($app);
-            } else {
-                PersonnelAppointment::findOrFail($app['id'])->update($app);
-            }
-        }
+        $data = $request->input('appointment');
+        $this->updateRelationship($personnel, $data, 'appointment');
 
         return redirect()->route('personnel.show', $id)
             ->with('status', 'Personnel updated successfully!');
     }
 
+    private function updateRelationship(Personnel $personnel, $data, string $relationshipName)
+    {
+        $relationshipData = $data ?? [];
+
+        $itemsInDb = $personnel->{$relationshipName}->pluck('id');
+        $itemsToUpdate = collect($relationshipData)->pluck('id');
+        $itemsToDelete = $itemsInDb->diff($itemsToUpdate);
+
+        $personnel->{$relationshipName}->whereIn('id', $itemsToDelete)->delete();
+
+        foreach ($relationshipData as $rel) {
+            $personnel->{$relationshipName}()->updateOrCreate($rel);
+        }
+    }
 
     private function validatePersonnel($id = null)
     {

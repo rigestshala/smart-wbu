@@ -19,7 +19,7 @@ class PersonnelTrainingInfo extends Model
         'country_id',
     ];
 
-    
+
     public function personnel(): \Illuminate\Database\Eloquent\Relations\BelongsTo
     {
         return $this->belongsTo(Personnel::class);
