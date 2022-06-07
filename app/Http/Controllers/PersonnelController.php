@@ -37,18 +37,6 @@ class PersonnelController extends Controller
 
         $this->validatePersonnel();
 
-        $personnel = Personnel::create( $request->input() );
-        
-        $education = $request->input('education');
-        $training = $request->input('training');
-        $language = $request->input('language');
-        $appointment = $request->input('appointment');
-        // dd($request->input());
-        $personnel->education()->createMany($education);
-        $personnel->training_info()->createMany($training);
-        $personnel->language_info()->createMany($language);
-        $personnel->appointment()->createMany($appointment);
-
         $photo = $request->file('photo'); 
         
         $photo_size = array(
@@ -64,8 +52,58 @@ class PersonnelController extends Controller
 
             Storage::makeDirectory('photos/personnel/'.$key.'/');
 
-            $img->save(storage_path('app/photos/personnel/'.$key.'/').$photo->hashName());
+            $imgPath = storage_path('app/photos/personnel/'.$key.'/').$photo->hashName();
+            $img->save( $imgPath );
+
+            // $personnel->photo = $imgPath;
+
+            // dd($personnel->photo);
+            // $personnel->save();
         }
+
+
+        $array1 = $request->input();
+        $array2 = array('photo' =>  $imgPath);
+        
+        $new = array_merge($array1, $array2);
+
+        $personnel = Personnel::create($new);
+
+        
+        
+        $education = $request->input('education');
+        $training = $request->input('training');
+        $language = $request->input('language');
+        $appointment = $request->input('appointment');
+        // dd($request->input());
+        $personnel->education()->createMany($education);
+        $personnel->training_info()->createMany($training);
+        $personnel->language_info()->createMany($language);
+        $personnel->appointment()->createMany($appointment);
+
+        // $photo = $request->file('photo'); 
+        
+        // $photo_size = array(
+        //     'big'=>array('height'=>'640', 'width'=>'800', 'type'=>'jpg'),
+        //     'mid'=>array('height'=>'240', 'width'=>'300', 'type'=>'jpg'),
+        //     'detail'=>array('height'=>'320', 'width'=>'400', 'type'=>'jpg'),
+        //     'thumb'=>array('height'=>'100', 'width'=>'125', 'type'=>'jpg')
+        // );
+            
+        // foreach( $photo_size as $key => $item){
+           
+        //     $img = Image::make($photo)->resize($item['width'], $item['height'])->encode($item['type'], 75);
+
+        //     Storage::makeDirectory('photos/personnel/'.$key.'/');
+
+        //     $imgPath = storage_path('app/photos/personnel/'.$key.'/').$photo->hashName();
+        //     $img->save( $imgPath );
+
+        //     $personnel->photo = $imgPath;
+
+        //     dd($personnel->photo);
+        //     $personnel->save();
+        // }
 
 
         return redirect()->route('personnel.index')

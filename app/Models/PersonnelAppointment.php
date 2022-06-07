@@ -17,6 +17,10 @@ class PersonnelAppointment extends Model
 
     public static $appointment_type = ['Appointed','Acting', 'Ex Officio'];
 
+    protected $casts = [
+        'is_main' => 'integer',
+    ];
+
     public $fillable = [
         'role_type',
         'position',

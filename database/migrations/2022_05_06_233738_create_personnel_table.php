@@ -22,6 +22,7 @@ return new class extends Migration {
             $table->string('birthplace_city');
             $table->integer('birthplace_country_id')->unsigned();
             $table->boolean('gender');
+            $table->string('photo');
             $table->string('id_document_type');
             $table->string('id_personal_number')->nullable();
             $table->string('security_number')->nullable();

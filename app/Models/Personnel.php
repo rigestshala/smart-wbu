@@ -28,6 +28,7 @@ class Personnel extends Model
         'birthplace_city',
         'birthplace_country_id',
         'gender',
+        'photo',
         'id_document_type',
         'id_personal_number',
         'security_number',

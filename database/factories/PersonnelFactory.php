@@ -27,6 +27,7 @@ class PersonnelFactory extends Factory
             'birthplace_city' => $this->faker->city(),
             'birthplace_country_id' => Country::inRandomOrder()->first()->id,
             'gender' => $this->faker->boolean,
+            'photo' =>$this->faker->sha256,
             'id_document_type' => $this->faker->randomElement( Personnel::$document ),
             'id_personal_number' => $this->faker->sha256,
             'security_number' => $this->faker->sha256,
