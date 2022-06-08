@@ -26,3 +26,16 @@ Route::get('/personnel/index', [PersonnelController::class, 'index'])->name('per
 
 Route::resource('personnel', PersonnelController::class)
   ->only(['store', 'create', 'index', 'update', 'show']);
+
+use Intervention\Image\Facades\Image;
+Route::get('/photo/{accountType}/{image}.{dim}', function($accountType, $image, $dim){
+  $imageFile = storage_path("app/photos/{$accountType}/{$dim}/{$image}.jpg");
+
+  if( file_exists( $imageFile )) return Image::make( $imageFile )->response();
+
+  return abort(404);
+})->where([
+  'accountType' => 'student|personnel',
+  'image'=> '[a-zA-z0-9]+',
+  'dim' => 'thumb|mid|detail|big|orig'
+]);

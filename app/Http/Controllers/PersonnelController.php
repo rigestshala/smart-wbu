@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Personnel;
 use Illuminate\Support\Facades\DB;
 use App\Models\Country;
+use Illuminate\Support\Str;
 use App\Models\PersonnelAppointment;
 use App\Models\PersonnelEducationInfo;
 use App\Models\PersonnelTrainingInfo;
@@ -38,8 +39,9 @@ class PersonnelController extends Controller
         $this->validatePersonnel();
 
         $photo = $request->file('photo'); 
-        
+
         $photo_size = array(
+            'orig'=>array('height'=>'', 'width'=>'', 'type'=>'jpg'),
             'big'=>array('height'=>'640', 'width'=>'800', 'type'=>'jpg'),
             'mid'=>array('height'=>'240', 'width'=>'300', 'type'=>'jpg'),
             'detail'=>array('height'=>'320', 'width'=>'400', 'type'=>'jpg'),
@@ -52,18 +54,23 @@ class PersonnelController extends Controller
 
             Storage::makeDirectory('photos/personnel/'.$key.'/');
 
-            $imgPath = storage_path('app/photos/personnel/'.$key.'/').$photo->hashName();
+            $default_name = $photo->hashName();
+
+            $extension = Str::afterLast($default_name, '.');
+
+            $new_extension = str_replace($extension, "jpg", $default_name);
+
+            $imgPath = storage_path('app/photos/personnel/'.$key.'/').$new_extension;
+
             $img->save( $imgPath );
 
-            // $personnel->photo = $imgPath;
-
-            // dd($personnel->photo);
-            // $personnel->save();
         }
 
+        $default_name = $photo->hashName();
+        $new_name = Str::beforeLast($default_name, '.');
 
         $array1 = $request->input();
-        $array2 = array('photo' =>  $imgPath);
+        $array2 = array('photo' =>  $new_name);
         
         $new = array_merge($array1, $array2);
 
@@ -75,36 +82,11 @@ class PersonnelController extends Controller
         $training = $request->input('training');
         $language = $request->input('language');
         $appointment = $request->input('appointment');
-        // dd($request->input());
+        
         $personnel->education()->createMany($education);
         $personnel->training_info()->createMany($training);
         $personnel->language_info()->createMany($language);
         $personnel->appointment()->createMany($appointment);
-
-        // $photo = $request->file('photo'); 
-        
-        // $photo_size = array(
-        //     'big'=>array('height'=>'640', 'width'=>'800', 'type'=>'jpg'),
-        //     'mid'=>array('height'=>'240', 'width'=>'300', 'type'=>'jpg'),
-        //     'detail'=>array('height'=>'320', 'width'=>'400', 'type'=>'jpg'),
-        //     'thumb'=>array('height'=>'100', 'width'=>'125', 'type'=>'jpg')
-        // );
-            
-        // foreach( $photo_size as $key => $item){
-           
-        //     $img = Image::make($photo)->resize($item['width'], $item['height'])->encode($item['type'], 75);
-
-        //     Storage::makeDirectory('photos/personnel/'.$key.'/');
-
-        //     $imgPath = storage_path('app/photos/personnel/'.$key.'/').$photo->hashName();
-        //     $img->save( $imgPath );
-
-        //     $personnel->photo = $imgPath;
-
-        //     dd($personnel->photo);
-        //     $personnel->save();
-        // }
-
 
         return redirect()->route('personnel.index')
             ->with('status', 'Personnel created successfully!');
@@ -124,6 +106,47 @@ class PersonnelController extends Controller
         $this->validatePersonnel($id);
 
         $personnel = Personnel::findOrFail($id);
+
+        if($request->file('photo') !== null)
+        {
+            $photo = $request->file('photo');
+
+            $photo_size = array(
+                'orig'=>array('height'=>'', 'width'=>'', 'type'=>'jpg'),
+                'big'=>array('height'=>'640', 'width'=>'800', 'type'=>'jpg'),
+                'mid'=>array('height'=>'240', 'width'=>'300', 'type'=>'jpg'),
+                'detail'=>array('height'=>'320', 'width'=>'400', 'type'=>'jpg'),
+                'thumb'=>array('height'=>'100', 'width'=>'125', 'type'=>'jpg')
+            );
+                
+            foreach( $photo_size as $key => $item){
+               
+                $img = Image::make($photo)->resize($item['width'], $item['height'])->encode($item['type'], 75);
+                
+                Storage::makeDirectory('photos/personnel/'.$key.'/');
+    
+                $photo_png = $photo->hashName();
+
+                $photo_jpg = str_replace(".png",".jpg",  $photo_png);
+
+                $imgPath = storage_path('app/photos/personnel/'.$key.'/').$photo_jpg;
+            
+                $img->save( $imgPath );
+    
+            }
+
+            $default_name = $photo->hashName();
+            $new_name = Str::beforeLast($default_name, '.');
+
+            $array1 = $request->input();
+            $array2 = array('photo' =>  $new_name);
+        
+            $new = array_merge($array1, $array2);
+
+            $personnel->update($new);
+        }
+
+        $personnel->update($request->input());
         
         //education tab update
         $education = $request->input('education'); 
@@ -250,10 +273,6 @@ class PersonnelController extends Controller
                 PersonnelAppointment::findOrFail($app['id'])->update( $app );
             }
         }
-
-
-
-        $personnel->update($request->input());
             
         return redirect()->route('personnel.show', $id)
             ->with('status', 'Personnel updated successfully!');
@@ -267,11 +286,11 @@ class PersonnelController extends Controller
             'first_name' => 'required|min:1|max:255',
             'last_name' => 'required|min:1|max:255',
             'father_name' => 'required|min:1|max:255',
-            'photo' => 'required',
             'birthdate' => 'required|date',
             'birthplace_city' => 'required|min:1|max:255',
             'birthplace_country_id' => 'required|min:1|max:255|exists:countries,country_id',
             'gender' => ['required', Rule::in( array_keys( Personnel::$gender ) )],
+            'photo' => ($id === null) ? 'required' : '',
             'id_document_type' => ['required', Rule::in( array_keys( Personnel::$document) )],
             'id_personal_number' => 'min:1|max:255',
             'security_number' => 'min:1|max:255',

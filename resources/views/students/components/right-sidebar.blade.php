@@ -3,6 +3,9 @@ $elements = [
     'general_info' =>[
         'label' => 'General Info',
         'icon' => 'badge',
+        'fields' => [
+            'first_name',
+        ]
     ],
     'family' =>[
         'label' => 'Family',
