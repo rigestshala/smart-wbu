@@ -85,7 +85,7 @@ class Student extends Model
 
     public function documents():\Illuminate\Database\Eloquent\Relations\HasOne
     {
-        return $this->hasOne(StudentDocuments::class);
+        return $this->hasOne(StudentDocument::class);
     }
     // TODO: Add student languages
 

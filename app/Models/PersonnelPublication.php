@@ -6,7 +6,7 @@ use App\Custom\IsOrderedById;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class PersonnelPublications extends Model
+class PersonnelPublication extends Model
 {
     use HasFactory, IsOrderedById;
 

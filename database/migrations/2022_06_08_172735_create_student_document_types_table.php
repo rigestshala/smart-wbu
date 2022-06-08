@@ -13,9 +13,7 @@ return new class extends Migration
      */
     public function up()
     {
-        // Schema::create('student_document_types', function (Blueprint $table) {
-            \DB::unprepared( file_get_contents( database_path('dumps/student_document_types.sql') ));
-        // });
+        \DB::unprepared( file_get_contents( database_path('dumps/student_document_types.sql') ));
     }
 
     /**

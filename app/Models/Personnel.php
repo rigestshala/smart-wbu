@@ -77,11 +77,11 @@ class Personnel extends Model
 
     public function publications(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
-        return $this->hasMany(PersonnelPublications::class);
+        return $this->hasMany(PersonnelPublication::class);
     }
 
     public function documents(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
-        return $this->hasMany(PersonnelDocuments::class);
+        return $this->hasMany(PersonnelDocument::class);
     }
 }
