@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\DB;
 use App\Models\Country;
 use Illuminate\Validation\Rule;
 use Illuminate\Http\Request;
+use Illuminate\Support\Arr;
 
 class PersonnelController extends Controller
 {
@@ -48,11 +49,13 @@ class PersonnelController extends Controller
         $training = $request->input('training');
         $language = $request->input('language');
         $appointment = $request->input('appointment');
+        $publication = $request->input('publication');
 
         $personnel->education()->createMany($education);
         $personnel->training_info()->createMany($training);
         $personnel->language_info()->createMany($language);
         $personnel->appointment()->createMany($appointment);
+        $personnel->publications()->createMany($publication);
 
         return redirect()->route('personnel.index')
             ->with('status', 'Personnel created successfully!');
@@ -69,11 +72,24 @@ class PersonnelController extends Controller
 
     public function update(Request $request, PhotoSaverService $photoSaverService, $id)
     {
+
+        $personnel = Personnel::findOrFail($id);
+
+        $documents = $request->input('document');
+
+        $documentTypes = \DB::table('personnel_documents')->pluck('document_type_id');
+
+        foreach ($documentTypes as $key => $documentType) {
+            $personnel->documents()->where('document_type_id', $documentType)->update(['exists'=> false]);
+        }
+
+        foreach ($documents as $key => $value) {
+            $personnel->documents()->where('document_type_id', $key)->update(['exists'=> true]);
+        }
+
         $this->validatePersonnel($id);
         $photo = $request->file('photo');
         $personnelData = $request->input();
-
-        $personnel = Personnel::findOrFail($id);
 
         if ($photo !== null) {
             $photoSaverService
@@ -102,6 +118,10 @@ class PersonnelController extends Controller
         $data = $request->input('appointment');
         $this->updateRelationship($personnel, $data, 'appointment');
 
+        //publications tab update
+        $data = $request->input('publication');
+        $this->updateRelationship($personnel, $data, 'publications');
+
         return redirect()->route('personnel.show', $id)
             ->with('status', 'Personnel updated successfully!');
     }
@@ -110,14 +130,14 @@ class PersonnelController extends Controller
     {
         $relationshipData = $data ?? [];
 
-        $itemsInDb = $personnel->{$relationshipName}->pluck('id');
+        $itemsInDb = $personnel->{$relationshipName}()->pluck('id');
         $itemsToUpdate = collect($relationshipData)->pluck('id');
         $itemsToDelete = $itemsInDb->diff($itemsToUpdate);
 
-        $personnel->{$relationshipName}->whereIn('id', $itemsToDelete)->delete();
+        $personnel->{$relationshipName}()->whereIn('id', $itemsToDelete)->delete();
 
         foreach ($relationshipData as $rel) {
-            $personnel->{$relationshipName}()->updateOrCreate($rel);
+            $personnel->{$relationshipName}()->updateOrCreate(Arr::only($rel, 'id'), $rel);
         }
     }
 

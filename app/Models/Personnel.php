@@ -40,6 +40,16 @@ class Personnel extends Model
         'second_citizenship',
     ];
 
+    public static function booted()
+    {
+       static::created(function($personnel){
+            $documentTypes = \DB::table('personnel_document_types')->select('document_id', 'document_name')->get();
+            foreach ($documentTypes as $key => $documentType) {
+                $personnel->documents()->create(['document_type_id'=> $documentType->document_id]);
+            }
+       });
+    }
+
     public function country(): \Illuminate\Database\Eloquent\Relations\BelongsTo
     {
         return $this->belongsTo(Country::class, 'birthplace_country_id');
@@ -63,5 +73,15 @@ class Personnel extends Model
     public function appointment(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
         return $this->hasMany(PersonnelAppointment::class);
+    }
+
+    public function publications(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(PersonnelPublications::class);
+    }
+
+    public function documents(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(PersonnelDocuments::class);
     }
 }

@@ -1,0 +1,37 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     *
+     * @return void
+     */
+    public function up()
+    {
+        Schema::create('personnel_documents', function (Blueprint $table) {
+            $table->id();
+            $table->integer('personnel_id')->unsigned();
+            $table->integer('document_type_id')->unsigned();
+            $table->boolean('exists')->default(false);
+
+            $table->foreign('document_type_id')->references('document_id')->on('personnel_document_types')->restrictOnDelete();
+            $table->foreign('personnel_id')->references('id')->on('personnel')->restrictOnDelete();
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     *
+     * @return void
+     */
+    public function down()
+    {
+        Schema::dropIfExists('personnel_documents');
+    }
+};

@@ -10,7 +10,7 @@
                 ->map( fn($l) => ['key'=>$l->plang_id, 'label' => $l->plang_name] );
         @endphp
         <div class="w-full">
-            <x-select :options="$languageOptions" placeholder="select language" x-model="lang.plang_name" x-bind:name="'language['+index+'][language_id]'"></x-select>
+            <x-select :options="$languageOptions" placeholder="select language" x-model="lang.plang_id" x-bind:name="'language['+index+'][language_id]'"></x-select>
         </div>
     </div>
 
