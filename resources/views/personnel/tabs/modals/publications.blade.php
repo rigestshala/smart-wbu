@@ -3,7 +3,6 @@
     <div class="flex flex-col md:flex-row md:items-center pb-1">
         <div class="md:w-52 font-bold h-6 text-gray-800">Code</div>
         <div class="w-full">
-            <span x-text="p.id"></span>
             <x-input type="text" placeholder="code" x-bind:name="'publication['+index+'][code]'" x-model="p.code"></x-input>
         </div>
     </div>

@@ -9,9 +9,13 @@ class StudentDocument extends Model
 {
     use HasFactory;
 
-    public static $documents = ['Contract', 'Decision of Acceptance', 'Declaration Document', 'Health Certificate',
-                                'Identification Document', 'Language Certificate', 'Original Diploma', 'Original Transcript',
-                                'Performance Document', 'Photos', 'Registration Form', 'Residence Permit'];
+    protected $table = 'student_documents';
+
+    public $fillable = [
+        'document_type_id',
+        'is_required',
+        'is_available',
+    ];
 
     public function student(): \Illuminate\Database\Eloquent\Relations\BelongsTo
     {

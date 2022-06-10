@@ -4,6 +4,26 @@
         'general' =>[
             'label' => 'General Info',
             'icon' => 'badge',
+            'fields' => [
+                'title',
+                'first_name',
+                'last_name',
+                'father_name',
+                'birthdate',
+                'birthplace_city',
+                'birthplace_country_id',
+                'gender',
+                'photo',
+                'id_document_type',
+                'id_personal_number',
+                'security_number',
+                'employment_type',
+                'internal_phone',
+                'email',
+                'office_number',
+                'citizenship',
+                'second_citizenship',
+            ]
         ],
         'education' =>[
             'label' => 'Education',

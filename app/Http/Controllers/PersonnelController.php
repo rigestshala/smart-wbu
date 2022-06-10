@@ -27,13 +27,15 @@ class PersonnelController extends Controller
         return view('personnel.create', [
             'countries' => Country::all(),
             'languages' => DB::table('personnel_langs')->select('plang_id', 'plang_name')->get(),
+            'documentTypes' => DB::table('personnel_document_types')->select('document_id', 'document_name')->get(),
         ]);
     }
 
     public function store(Request $request, PhotoSaverService $photoSaverService)
     {
-
+        // dd($request->input('contact'));
         $this->validatePersonnel();
+
         $personnelData = $request->input();
         $photo = $request->file('photo');
 
@@ -45,17 +47,33 @@ class PersonnelController extends Controller
 
         $personnel = Personnel::create($personnelData);
 
+        $documentTypes = DB::table('personnel_document_types')->select('document_id', 'document_name')->get();
+        foreach ($documentTypes as $key => $documentType) {
+            $personnel->documents()->create(['document_type_id'=> $documentType->document_id]);
+        }
+
+        $documents = $request->input('document');
+        if($documents){
+            foreach ($documents as $key => $value) {
+                $personnel->documents()->where('document_type_id', $key)->update(['exists'=> true]);
+            }
+        }
+        
+
         $education = $request->input('education');
         $training = $request->input('training');
         $language = $request->input('language');
         $appointment = $request->input('appointment');
         $publication = $request->input('publication');
+        $contact = $request->input('contact');
 
         $personnel->education()->createMany($education);
         $personnel->training_info()->createMany($training);
         $personnel->language_info()->createMany($language);
         $personnel->appointment()->createMany($appointment);
         $personnel->publications()->createMany($publication);
+        $personnel->contact()->create($contact);
+
 
         return redirect()->route('personnel.index')
             ->with('status', 'Personnel created successfully!');
@@ -67,11 +85,13 @@ class PersonnelController extends Controller
         return view('personnel.show', [
             'personnel' => Personnel::findOrFail($id),
             'countries' => Country::all(),
+            'documentTypes' => DB::table('personnel_document_types')->select('document_id', 'document_name')->get(),
         ]);
     }
 
     public function update(Request $request, PhotoSaverService $photoSaverService, $id)
     {
+        $this->validatePersonnel($id);
 
         $personnel = Personnel::findOrFail($id);
 
@@ -83,11 +103,12 @@ class PersonnelController extends Controller
             $personnel->documents()->where('document_type_id', $documentType)->update(['exists'=> false]);
         }
 
-        foreach ($documents as $key => $value) {
-            $personnel->documents()->where('document_type_id', $key)->update(['exists'=> true]);
+        if($documents){
+           foreach ($documents as $key => $value) {
+               $personnel->documents()->where('document_type_id', $key)->update(['exists'=> true]);
+            }
         }
 
-        $this->validatePersonnel($id);
         $photo = $request->file('photo');
         $personnelData = $request->input();
 
@@ -121,6 +142,9 @@ class PersonnelController extends Controller
         //publications tab update
         $data = $request->input('publication');
         $this->updateRelationship($personnel, $data, 'publications');
+
+        $contactData = $request->input('contact');
+        $personnel->contact()->update($contactData);
 
         return redirect()->route('personnel.show', $id)
             ->with('status', 'Personnel updated successfully!');

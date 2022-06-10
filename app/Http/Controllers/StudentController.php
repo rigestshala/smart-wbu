@@ -15,26 +15,51 @@ class StudentController extends Controller
 {
     public function create()
     {
+        // $test = \DB::table('student_document_types')->select('doc_type_id', 'doc_name')->whereNotNull('match_code')->get();
+        // dd($test);
         return view('students.create', [
             'countries' => Country::all(),
-            'studentLanguages' =>  DB::table('student_langs')->select('slang_id', 'slang_name')->get(),
+            'studentLanguages' =>  \DB::table('student_langs')->select('slang_id', 'slang_name')->get(),
+            'documentTypes' => \DB::table('student_document_types')->select('doc_type_id', 'doc_name')->whereNull('match_code')->get(),
         ]);
     }
 
     public function store(Request $request)
     {
-        dd($request->input());
+        // $a = $request->input('is_required');
+        // $b = $request->input('is_available');
+        // dd($a, $b);
         $this->validateStudent();
 
         // dd($request->input('language'));
 
         $student = Student::create($request->input());
 
+       
+
+        $documentTypes = \DB::table('student_document_types')->select('doc_type_id', 'doc_name')->whereNotNull('match_code')->get();
+       
+        foreach ($documentTypes as $key => $documentType) {
+            $student->documents()->create(['document_type_id'=> $documentType->doc_type_id]);
+        }
+        
+        $required_docs = $request->input('is_required');
+        if($required_docs){
+            foreach ($required_docs as $key => $value) {
+                $student->documents()->where('document_type_id', $key)->update(['is_required'=> true]);
+            }
+        }
+
+        $available_docs = $request->input('is_available');
+        if($available_docs){
+            foreach ($available_docs as $key => $value) {
+                $student->documents()->where('document_type_id', $key)->update(['is_available'=> true]);
+            }
+        }
+
         $highSchoolData = $request->input('high_school');
         $universityData = $request->input('university');
         $languageData = $request->input('language');
-
-
 
         $highSchoolData['education_type'] = array_search( 'high school', StudentPreviousEducation::$education_types);
         $student->highSchool()->create($highSchoolData);
@@ -45,35 +70,11 @@ class StudentController extends Controller
             $student->previousUniversity()->create($universityData);
         }
 
-        $student->languageInfo()->create($languageData);
-        // TODO: create re        $this->validateStudent();
-        //
-        //        // dd($request->input('language'));
-        //
-        //        $student = Student::create($request->input());
-        //
-        //        $highSchoolData = $request->input('high_school');
-        //        $universityData = $request->input('university');
-        //        $languageData = $request->input('language');
-        //
-        //
-        //
-        //        $highSchoolData['education_type'] = array_search( 'high school', StudentPreviousEducation::$education_types);
-        //        $student->highSchool()->create($highSchoolData);
-        //        if(
-        //            count(array_filter( $universityData, function($element){ return $element !== null;} )) !== 0
-        //        ){
-        //            $universityData['education_type'] = array_search( 'bachelor', StudentPreviousEducation::$education_types);
-        //            $student->previousUniversity()->create($universityData);
-        //        }
-        //
-        //        $student->languageInfo()->create($languageData);
-        //        // TODO: create relationships (highSchool, previousUniversity, ect.)
-        //
-        //        return redirect('/')
-        //            ->with('status', 'Student created successfully!');lationships (highSchool, previousUniversity, ect.)
+       
 
-        return redirect('/')
+        $student->languageInfo()->create($languageData);
+
+        return redirect()->route('index')
             ->with('status', 'Student created successfully!');
     }
 

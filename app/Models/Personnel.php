@@ -84,4 +84,9 @@ class Personnel extends Model
     {
         return $this->hasMany(PersonnelDocument::class);
     }
+
+    public function contact(): \Illuminate\Database\Eloquent\Relations\HasOne
+    {
+        return $this->hasOne(PersonnelContact::class);
+    }
 }

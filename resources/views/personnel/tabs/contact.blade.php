@@ -1,6 +1,68 @@
 <x-card title="Contact Information">
-    <div class="p-2 flex flex-col items-center justify-center">
-        @svg('illustrations/sculpt', 'h-64 text-gray-300')
-        <div class="italic">Working on it!</div>
+    <div class="flex flex-col md:flex-row border-b border-gray-200 py-1 my-1 px-2">
+        <div class="md:w-64 font-bold h-6 mx-2 mt-3 text-gray-800">Personal E-Mail</div>
+        <div class="flex-1 flex flex-col md:flex-row">
+            <div class="flex-1 mx-2 mb-1">
+                 <x-input type="text" placeholder="personnal email" name="contact[personal_email]"  :value="$personnel->contact ? $personnel->contact->personal_email: '' "></x-input>
+            </div>
+        </div>
+    </div>
+
+    <div class="flex flex-col md:flex-row border-b border-gray-200 py-1 my-1 px-2">
+        <div class="md:w-64 font-bold h-6 mx-2 mt-3 text-gray-800">Address</div>
+        <div class="flex-1 flex flex-col md:flex-row">
+            <div class="flex-1 mx-2 mb-1">
+                <x-textarea type="text" placeholder="address" name="contact[address]" :value="$personnel->contact ? $personnel->contact->address: '' "></x-textarea>
+            </div>
+        </div>
+    </div>
+
+    <div class="flex flex-col md:flex-row border-b border-gray-200 py-1 my-1 px-2">
+        <div class="md:w-64 font-bold h-6 mx-2 mt-3 text-gray-800">Postal Code</div>
+        <div class="flex-1 flex flex-col md:flex-row">
+            <div class="flex-1 mx-2 mb-1">
+                <x-input type="number" placeholder="Postal Code" name="contact[post_code]" :value="$personnel->contact ? $personnel->contact->post_code: '' "></x-input>
+            </div>
+        </div>
+    </div>
+
+    <div class="flex flex-col md:flex-row border-b border-gray-200 py-1 my-1 px-2">
+        <div class="md:w-64 font-bold h-6 mx-2 mt-3 text-gray-800">District</div>
+        <div class="flex-1 flex flex-col md:flex-row">
+            <div class="flex-1 mx-2 mb-1">
+                 <x-input type="text" placeholder="district" name="contact[address_district]" :value="$personnel->contact ? $personnel->contact->address_district: '' "></x-input>
+            </div>
+        </div>
+    </div>
+
+    <div class="flex flex-col md:flex-row border-b border-gray-200 py-1 my-1 px-2">
+        <div class="md:w-64 font-bold h-6 mx-2 mt-3 text-gray-800">City</div>
+        <div class="flex-1 flex flex-col md:flex-row">
+            <div class="flex-1 mx-2 mb-1">
+                 <x-input type="text" placeholder="city" name="contact[address_city]" :value="$personnel->contact ? $personnel->contact->address_city: '' "></x-input>
+            </div>
+        </div>
+    </div>
+
+
+    @php $countryOptions = $countries
+        ->map(fn( $c ) => ['key' => $c->country_id, 'label' => $c->country_name])
+    @endphp
+    <div class="flex flex-col md:flex-row border-b border-gray-200 py-1 my-1 px-2">
+        <div class="md:w-64 font-bold h-6 mx-2 mt-3 text-gray-800">Country</div>
+        <div class="flex-1 flex flex-col md:flex-row">
+            <div class="flex-1 mx-2 mb-1">
+                <x-select  :options="$countryOptions" placeholder="Select country" name="contact[address_country_id]" :value="$personnel->contact ? $personnel->contact->address_country_id: '' "></x-select>
+            </div>
+        </div>
+    </div>
+
+    <div class="flex flex-col md:flex-row border-b border-gray-200 py-1 my-1 px-2">
+        <div class="md:w-64 font-bold h-6 mx-2 mt-3 text-gray-800">Contact Number</div>
+        <div class="flex-1 flex flex-col md:flex-row">
+            <div class="flex-1 mx-2 mb-1">
+                 <x-input type="tel" placeholder="contact number" name="contact[contact_number]" :value="$personnel->contact ? $personnel->contact->contact_number: '' "></x-input>
+            </div>
+        </div>
     </div>
 </x-card>
