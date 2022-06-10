@@ -25,7 +25,7 @@
                                   clip-rule="evenodd"></path>
                         </svg>
                     </div>
-                    <input datepicker type="text" name="university[graduation_date]"
+                    <input datepicker datepicker-format="yyyy-mm-dd" type="text" name="university[graduation_date]"
                            class="w-full bg-gray-50 focus:ring-indigo-500 pl-10 focus:border-indigo-500 flex-1 block rounded-md sm:text-sm border-gray-300"
                            placeholder="Select date" value="{{ old('university.graduation_date') ?: optional($student->previousUniversity)->graduation_date }}">
                 </div>

@@ -1,24 +1,12 @@
 <x-card title="Language Info">
+    @php $languageOptions = $studentLanguages
+        ->map(fn( $l ) => ['key' => $l->slang_id, 'label' => $l->slang_name])
+    @endphp
     <div class="flex flex-col md:flex-row border-b border-gray-200 py-1 my-1 px-2">
-        <div class="w-64 font-bold h-6 mx-2 mt-3 text-gray-800">Language</div>
+        <div class="md:w-64 font-bold h-6 mx-2 mt-3 text-gray-800">Language</div>
         <div class="flex-1 flex flex-col md:flex-row">
-            <div class="flex-1 mx-2">
-                <div class="p-1 flex bg-white">
-                    <select id="language[name]" name="language[name]"
-                            class="bg-gray-50 focus:ring-indigo-500 focus:border-indigo-500 flex-1 block rounded-md sm:text-sm border-gray-300">
-                        <option disabled selected value>Select Language</option>
-                        @foreach ($studentLanguages as $language )
-                            <option value="{{ $language->slang_name }}">
-                                    {{ $language->slang_name }}
-                            </option>
-                        @endforeach
-                    </select>
-                </div>
-                @error('language.name')
-                    <small class="font-bold text-red-500">
-                        {{ $message }}
-                    </small>
-                @enderror
+            <div class="flex-1 mx-2 mb-1">
+                <x-select  :options="$languageOptions" placeholder="Select language" name="language[name]" :value="$student->languageInfo ? $student->languageInfo->name: '' "></x-select>
             </div>
         </div>
     </div>
@@ -72,9 +60,9 @@
                                   clip-rule="evenodd"></path>
                         </svg>
                     </div>
-                    <input datepicker type="text" id="language[exam_date]" name="language[exam_date]"
+                    <input datepicker datepicker-format="yyyy-mm-dd" type="text" id="language[exam_date]" name="language[exam_date]"
                            class="w-full bg-gray-50 focus:ring-indigo-500 pl-10 focus:border-indigo-500 flex-1 block rounded-md sm:text-sm border-gray-300"
-                           placeholder="Select date" value="{{ old('language.exam_date') }}">
+                           placeholder="Select date" value="{{ old('language.exam_date') ?: optional($student->languageInfo)->exam_date }}">
                 </div>
                 @error('language.exam_date')
                     <small class="font-bold text-red-500">
@@ -84,22 +72,11 @@
             </div>
         </div>
     </div>
-    <div class="flex flex-col md:flex-row items-center border-b border-gray-200 py-1 my-1 px-2">
-        <div class="w-64 font-bold h-6 mx-2 text-gray-800">Score</div>
+    <div class="flex flex-col md:flex-row border-b border-gray-200 py-1 my-1 px-2">
+        <div class="md:w-64 font-bold h-6 mx-2 mt-3 text-gray-800">Score</div>
         <div class="flex-1 flex flex-col md:flex-row">
-            <div class="flex-1 mx-2">
-                <div class="p-1 bg-white">
-                    <input type="number" id="language[score]" name="language[score]" placeholder="Type exam score"
-                       class="focus:ring-indigo-500 focus:border-indigo-500 flex-1 block w-full rounded-md sm:text-sm border-gray-300"
-                       value="{{ old('language.score') }}">
-                </div>
-                <div>
-                    @error('language.score')
-                        <small class="font-bold text-red-500">
-                            {{ $message }}
-                        </small>
-                    @enderror
-                </div>
+            <div class="flex-1 mx-2 mb-1">
+                 <x-input type="number" placeholder="score" name="language[score]" :value="$student->languageInfo ? $student->languageInfo->score: '' "></x-input>
             </div>
         </div>
     </div>

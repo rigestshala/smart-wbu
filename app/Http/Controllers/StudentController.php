@@ -10,6 +10,7 @@ use App\Models\Student;
 use App\Models\StudentLanguageInfo;
 use App\Models\Country;
 use DB;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 class StudentController extends Controller
 {
@@ -37,7 +38,7 @@ class StudentController extends Controller
 
        
 
-        $documentTypes = \DB::table('student_document_types')->select('doc_type_id', 'doc_name')->whereNotNull('match_code')->get();
+        $documentTypes = \DB::table('student_document_types')->select('doc_type_id', 'doc_name')->whereNull('match_code')->get();
        
         foreach ($documentTypes as $key => $documentType) {
             $student->documents()->create(['document_type_id'=> $documentType->doc_type_id]);
@@ -84,19 +85,44 @@ class StudentController extends Controller
             'student' => Student::findOrFail($id),
             'countries' => Country::all(),
             'studentLanguages' =>  DB::table('student_langs')->select('slang_id', 'slang_name')->get(),
+            'documentTypes' => \DB::table('student_document_types')->select('doc_type_id', 'doc_name')->whereNull('match_code')->get(),
         ]);
     }
 
     public function update(Request $request, $id)
     {
+
         $this->validateStudent($id);
+
         $student = Student::findOrFail($id);
+
+        $documentTypes = \DB::table('student_document_types')->select('doc_type_id', 'doc_name')->whereNull('match_code')->get();
+        foreach ($documentTypes as $key => $documentType) {
+            $student->documents()->where('document_type_id', $documentType->doc_type_id)->update(['is_required'=> false]);
+        }
+
+        foreach ($documentTypes as $key => $documentType) {
+            $student->documents()->where('document_type_id', $documentType->doc_type_id)->update(['is_available'=> false]);
+        }
+
+        $required_docs = $request->input('is_required');
+        if($required_docs){
+            foreach ($required_docs as $key => $value) {
+               $student->documents()->where('document_type_id', $key)->update(['is_required'=> true]);
+            }
+        }
+
+        $available_docs = $request->input('is_available');
+        if($available_docs){
+            foreach ($available_docs as $key => $value) {
+               $student->documents()->where('document_type_id', $key)->update(['is_available'=> true]);
+            }
+        }
 
         $studentData    = $request->except(['high_school', 'university']);
         $highSchoolData = $request->input('high_school');
         $universityData = $request->input('university');
         $languageData = $request->input('language');
-        // TODO: update relationships (highSchool, previousUniversity, ect.)
 
         $student->update($studentData);
         $student->highSchool->update( $highSchoolData );
@@ -129,7 +155,7 @@ class StudentController extends Controller
             'id_document_type' => ['required', Rule::in(array_keys(Student::$document))],
             'id_personal_number' => 'required|min:1|max:255',
             'marital_status' => ['required', Rule::in(array_keys(Student::$marital_status))],
-            'blood' => ['required', Rule::in(Student::$blood)],
+            'blood' => ['required', Rule::in(array_keys(Student::$blood))],
             'citizenship' => 'required|exists:countries,country_id',
             'secondary_citizenship' => 'exists:countries,country_id',
             'personal_email' => ['required', 'string', 'email', 'max:255', Rule::unique('students')->ignore($id),],
@@ -149,11 +175,11 @@ class StudentController extends Controller
             'address_country_id' => 'required|exists:countries,country_id',
 
             'language.name' => 'required|string|min:1|max:100',
-            'language.is_native' => 'required|string|min:1|max:100',
+            // 'language.is_native' => 'required|string|min:1|max:100',
             'language.level' => ['required', Rule::in(array_keys(StudentLanguageInfo::$level))],
             'language.exam_type' => 'required|string|min:1|max:100',
             'language.exam_date' => 'required|date',
-            'language.score' => 'required',
+            'language.score' => 'required|numeric|min:1|max:1000',
 
             'family_address' => 'required|string|min:1|max:100',
             'family_address_city' => 'required|string|min:1|max:100',

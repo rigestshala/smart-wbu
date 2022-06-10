@@ -1,20 +1,29 @@
 <x-card title="General Info">
 
-    <x-students-inputs::text-input label="Name" key="first_name"
-                                   :value="$student->first_name"></x-students-inputs::text-input>
-    <x-students-inputs::text-input label="Surname" key="last_name"
-                                   :value="$student->last_name"></x-students-inputs::text-input>
-    <x-students-inputs::text-input label="Father's Name" key="father_name"
-                                value="{{ $student->father_name ?? old('father_name')}}">
+    <x-students-inputs::text-input 
+        label="Name" key="first_name"
+        :value="$student->first_name">
+    </x-students-inputs::text-input>
+    
+    <x-students-inputs::text-input 
+        label="Surname" key="last_name"
+        :value="$student->last_name">
+    </x-students-inputs::text-input>
+
+    <x-students-inputs::text-input 
+        label="Father's Name" key="father_name"
+        value="{{ $student->father_name ?? old('father_name')}}">
     </x-students-inputs::text-input>
 
     @php
         $genderOptions = collect(App\Models\Student::$gender)->map( fn($o, $k) => ['key' =>$k, 'label' => $o])
     @endphp
-    <x-students-inputs::select-input label="Gender" key="gender"
-                                     :value="$student->gender"
-                                     :options="$genderOptions"
-                                     placeholder="Select gender"></x-students-inputs::select-input>
+    <x-students-inputs::select-input 
+        label="Gender" key="gender"
+        :value="$student->gender"
+        :options="$genderOptions"
+        placeholder="Select gender">
+    </x-students-inputs::select-input>
 
     <div class="flex flex-col md:flex-row border-b border-gray-200 py-1 my-1 px-2">
         <div class="w-64 font-bold h-6 mx-2 mt-3 text-gray-800">Birthdate</div>
@@ -61,10 +70,12 @@
     @php
         $countryOptions = $countries->map( fn($c) => ['key' => $c->id, 'label' => $c->country_name ]);
     @endphp
-    <x-students-inputs::select-input label="Birth Place Country" key="birthplace_country_id"
-                                     :value="$student->birthplace_country_id"
-                                     :options="$countryOptions"
-                                     placeholder="Select birth country"></x-students-inputs::select-input>
+    <x-students-inputs::select-input 
+        label="Birth Place Country" key="birthplace_country_id"
+        :value="$student->birthplace_country_id"
+        :options="$countryOptions"
+        placeholder="Select birth country">
+    </x-students-inputs::select-input>
 
     {{-- TODO: Convert as many fields as possible into `x-students-inputs` components   --}}
 
@@ -91,48 +102,29 @@
             </div>
         </div>
     </div>
-    <div class="flex flex-col md:flex-row border-b border-gray-200 py-1 my-1 px-2">
-        <div class="w-64 font-bold h-6 mx-2 mt-3 text-gray-800">Marital Status</div>
-        <div class="flex-1 flex flex-col md:flex-row">
-            <div class="flex-1 mx-2">
-                <div class="p-1 flex bg-white">
-                    <select id="marital_status" name="marital_status"
-                            class="bg-gray-50 focus:ring-indigo-500 focus:border-indigo-500 flex-1 block rounded-md sm:text-sm border-gray-300">
-                        <option disabled selected value>Select marital status</option>
-                        @foreach ( App\Models\Student::$marital_status as $key => $s )
-                            <option @if ($student->marital_status == $key) selected="selected" @endif value="{{ $key }}">{{ $s }}</option>
-                        @endforeach
-                    </select>
-                </div>
-                @if($errors->has('marital_status'))
-                    <small class="font-bold text-red-500">
-                        {{$errors->first('marital_status')}}
-                    </small>
-                @endif
-            </div>
-        </div>
-    </div>
-    <div class="flex flex-col md:flex-row border-b border-gray-200 py-1 my-1 px-2">
-        <div class="w-64 font-bold h-6 mx-2 mt-3 text-gray-800">Blood Type</div>
-        <div class="flex-1 flex flex-col md:flex-row">
-            <div class="flex-1 mx-2">
-                <div class="p-1 flex bg-white">
-                    <select id="blood" name="blood"
-                            class="bg-gray-50 focus:ring-indigo-500 focus:border-indigo-500 flex-1 block rounded-md sm:text-sm border-gray-300">
-                        <option disabled selected value>Select blood group</option>
-                        @foreach ( App\Models\Student::$blood as $b )
-                            <option @if ($student->blood == $b) selected="selected" @endif>{{ $b }}</option>
-                        @endforeach
-                    </select>
-                </div>
-                @if($errors->has('blood'))
-                    <small class="font-bold text-red-500">
-                        {{$errors->first('blood')}}
-                    </small>
-                @endif
-            </div>
-        </div>
-    </div>
+
+    @php
+        $statusOptions = collect(App\Models\Student::$marital_status)->map( fn($o, $k) => ['key' =>$k, 'label' => $o])
+    @endphp
+    <x-students-inputs::select-input 
+        label="Marital Status" key="marital_status"
+        :value="$student->marital_status"
+        :options="$statusOptions"
+        placeholder="Select status">
+    </x-students-inputs::select-input>
+
+    @php
+        $bloodOptions = collect(App\Models\Student::$blood)->map( fn($o, $k) => ['key' =>$k, 'label' => $o])
+    @endphp
+    <x-students-inputs::select-input 
+        label="Blood Type" key="blood"
+        :value="$student->blood"
+        :options="$bloodOptions"
+        placeholder="Select blood type">
+    </x-students-inputs::select-input>
+
+
+
     <div class="flex flex-col md:flex-row border-b border-gray-200 py-1 my-1 px-2">
         <div class="w-64 font-bold h-6 mx-2 mt-3 text-gray-800">Citizenship</div>
         <div class="flex-1 flex flex-col md:flex-row">
@@ -142,7 +134,7 @@
                             class="bg-gray-50 focus:ring-indigo-500 focus:border-indigo-500 flex-1 block rounded-md sm:text-sm border-gray-300">
                         <option disabled selected value>Select citizenship</option>
                         @foreach ($countries as $country )
-                            <option value="{{ $country->id }}"
+                            <option value="{{  old('citizenship') ?: $country->id }}"
                                     @if ($student->citizenship == $country->id) selected="selected" @endif>
                                 @if ($country->nationality == NULL)
                                     {{ $country->name }}
@@ -170,7 +162,7 @@
                             class="bg-gray-50 focus:ring-indigo-500 focus:border-indigo-500 flex-1 block rounded-md sm:text-sm border-gray-300">
                         <option disabled selected value>Select second citizenship</option>
                         @foreach ($countries as $country )
-                            <option value="{{ $country->id }}"
+                            <option value="{{ old('second_citizenship') ?: $country->id }}"
                                     @if ($student->second_citizenship == $country->id) selected="selected" @endif>
                                 @if ($country->nationality == NULL)
                                     {{ $country->name }}
