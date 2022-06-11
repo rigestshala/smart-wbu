@@ -20,7 +20,7 @@ class StudentController extends Controller
         // dd($test);
         return view('students.create', [
             'countries' => Country::all(),
-            'studentLanguages' =>  \DB::table('student_langs')->select('slang_id', 'slang_name')->get(),
+            'studentLanguages' =>  \DB::table('student_languages')->select('id', 'name')->get(),
             'documentTypes' => \DB::table('student_document_types')->select('doc_type_id', 'doc_name')->whereNull('match_code')->get(),
         ]);
     }
@@ -36,14 +36,14 @@ class StudentController extends Controller
 
         $student = Student::create($request->input());
 
-       
+
 
         $documentTypes = \DB::table('student_document_types')->select('doc_type_id', 'doc_name')->whereNull('match_code')->get();
-       
+
         foreach ($documentTypes as $key => $documentType) {
             $student->documents()->create(['document_type_id'=> $documentType->doc_type_id]);
         }
-        
+
         $required_docs = $request->input('is_required');
         if($required_docs){
             foreach ($required_docs as $key => $value) {
@@ -71,7 +71,7 @@ class StudentController extends Controller
             $student->previousUniversity()->create($universityData);
         }
 
-       
+
 
         $student->languageInfo()->create($languageData);
 
@@ -84,7 +84,7 @@ class StudentController extends Controller
         return view('students.show', [
             'student' => Student::findOrFail($id),
             'countries' => Country::all(),
-            'studentLanguages' =>  DB::table('student_langs')->select('slang_id', 'slang_name')->get(),
+            'studentLanguages' =>  DB::table('student_languages')->select('id', 'name')->get(),
             'documentTypes' => \DB::table('student_document_types')->select('doc_type_id', 'doc_name')->whereNull('match_code')->get(),
         ]);
     }
@@ -194,21 +194,21 @@ class StudentController extends Controller
             'high_school.graduation_date' => 'required|date',
             'high_school.average' => 'required|numeric|min:0',
             'high_school.average_vkm' => 'numeric|min:0',
-            'high_school.study_language_id' => 'required|exists:student_langs,slang_id',
+            'high_school.study_language_id' => 'required|exists:student_languages,id',
             'high_school.diploma_no' => 'required|string|min:1|max:100',
             'high_school.matriculation_no' => 'string|min:1|max:20',
 
             'university.school_name' => 'string|min:1|max:100',
-            'university.school_city' => 'string|min:1|max:100',
-            'university.school_country_id' => 'exists:countries,country_id',
-            'university.graduation_date' => 'required|date',
-            'university.average' => 'numeric|min:0',
-            'university.study_language_id' => 'exists:student_langs,slang_id',
-            'university.diploma_no' => 'string|min:1|max:100',
-            'university.faculty' => 'string|min:1|max:100',
-            'university.department' => 'string|min:1|max:100',
-            'university.program' => 'string|min:1|max:100',
-            'university.matriculation_no' => 'string|min:1|max:20',
+            'university.school_city' => 'required_with:university.school_name|string|min:1|max:100',
+            'university.school_country_id' => 'required_with:university.school_name|exists:countries,country_id',
+            'university.graduation_date' => 'required_with:university.school_name|date',
+            'university.average' => 'required_with:university.school_name|numeric|min:0',
+            'university.study_language_id' => 'required_with:university.school_name|exists:student_languages,id',
+            'university.diploma_no' => 'required_with:university.school_name|string|min:1|max:100',
+            'university.faculty' => 'required_with:university.school_name|string|min:1|max:100',
+            'university.department' => 'required_with:university.school_name|string|min:1|max:100',
+            'university.program' => 'required_with:university.school_name|string|min:1|max:100',
+            'university.matriculation_no' => 'required_with:university.school_name|string|min:1|max:20',
         ]);
     }
 }

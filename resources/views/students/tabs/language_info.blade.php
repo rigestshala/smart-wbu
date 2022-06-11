@@ -1,12 +1,12 @@
 <x-card title="Language Info">
     @php $languageOptions = $studentLanguages
-        ->map(fn( $l ) => ['key' => $l->slang_id, 'label' => $l->slang_name])
+        ->map(fn( $l ) => ['key' => $l->id, 'label' => $l->name])
     @endphp
     <div class="flex flex-col md:flex-row border-b border-gray-200 py-1 my-1 px-2">
         <div class="md:w-64 font-bold h-6 mx-2 mt-3 text-gray-800">Language</div>
         <div class="flex-1 flex flex-col md:flex-row">
             <div class="flex-1 mx-2 mb-1">
-                <x-select  :options="$languageOptions" placeholder="Select language" name="language[name]" :value="$student->languageInfo ? $student->languageInfo->name: '' "></x-select>
+                <x-select  :options="$languageOptions" placeholder="Select language" name="language[name]" :value="$student->languageInfo()->count() ? $student->languageInfo->first()->language_id: '' "></x-select>
             </div>
         </div>
     </div>
@@ -16,8 +16,9 @@
             <div class="flex-1 mx-2">
                 <div class="p-1 bg-white">
                     <input type="checkbox" id="language[is_native]" name="language[is_native]"
+                          @if($student->languageInfo()->count() && $student->languageInfo->first()->is_native) checked @endif
                        class="focus:ring-red-800 h-4 w-4 text-red-900 border-gray-300 rounded cursor-pointer">
-                    <label for="language[is_native]" class="ml-2 font-medium text-gray-600">This language is main</label>
+                    <label for="language[is_native]" class="ml-2 font-medium text-gray-600">Yes</label>
                 </div>
                 <div>
                     @error('language.is_native')

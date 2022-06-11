@@ -33,7 +33,7 @@ return new class extends Migration {
 
             $table->foreign('student_id')->references('id')->on('students')->restrictOnDelete();
             $table->foreign('school_country_id')->references('country_id')->on('countries')->restrictOnDelete();
-            $table->foreign('study_language_id')->references('slang_id')->on('student_langs')->restrictOnDelete();
+            $table->foreign('study_language_id')->references('id')->on('student_languages')->restrictOnDelete();
         });
     }
 

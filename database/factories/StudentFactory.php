@@ -58,3 +58,24 @@ class StudentFactory extends Factory
         ];
     }
 }
+//
+//$studentFields = [
+//
+//    "high_school" => [
+//        "school_name" => null,
+//        "school_city" => null,
+//        "graduation_date" => null,
+//        "matriculation_no" => null,
+//        "diploma_no" => null,
+//        "average" => null,
+//        "average_vkm" => null,
+//    ],
+//    "university" => [
+//        "school_name" => null,
+//        "school_city" => null,
+//        "graduation_date" => null,
+//        "matriculation_no" => null,
+//        "diploma_no" => null,
+//        "average" => null,
+//    ],
+//]

@@ -1,16 +1,16 @@
 <x-card title="General Info">
 
-    <x-students-inputs::text-input 
+    <x-students-inputs::text-input
         label="Name" key="first_name"
         :value="$student->first_name">
     </x-students-inputs::text-input>
-    
-    <x-students-inputs::text-input 
+
+    <x-students-inputs::text-input
         label="Surname" key="last_name"
         :value="$student->last_name">
     </x-students-inputs::text-input>
 
-    <x-students-inputs::text-input 
+    <x-students-inputs::text-input
         label="Father's Name" key="father_name"
         value="{{ $student->father_name ?? old('father_name')}}">
     </x-students-inputs::text-input>
@@ -18,7 +18,7 @@
     @php
         $genderOptions = collect(App\Models\Student::$gender)->map( fn($o, $k) => ['key' =>$k, 'label' => $o])
     @endphp
-    <x-students-inputs::select-input 
+    <x-students-inputs::select-input
         label="Gender" key="gender"
         :value="$student->gender"
         :options="$genderOptions"
@@ -70,7 +70,7 @@
     @php
         $countryOptions = $countries->map( fn($c) => ['key' => $c->id, 'label' => $c->country_name ]);
     @endphp
-    <x-students-inputs::select-input 
+    <x-students-inputs::select-input
         label="Birth Place Country" key="birthplace_country_id"
         :value="$student->birthplace_country_id"
         :options="$countryOptions"
@@ -106,7 +106,7 @@
     @php
         $statusOptions = collect(App\Models\Student::$marital_status)->map( fn($o, $k) => ['key' =>$k, 'label' => $o])
     @endphp
-    <x-students-inputs::select-input 
+    <x-students-inputs::select-input
         label="Marital Status" key="marital_status"
         :value="$student->marital_status"
         :options="$statusOptions"
@@ -114,9 +114,9 @@
     </x-students-inputs::select-input>
 
     @php
-        $bloodOptions = collect(App\Models\Student::$blood)->map( fn($o, $k) => ['key' =>$k, 'label' => $o])
+        $bloodOptions = collect(App\Models\Student::$blood)->map( fn($blood) => ['key' => $blood, 'label' => $blood])
     @endphp
-    <x-students-inputs::select-input 
+    <x-students-inputs::select-input
         label="Blood Type" key="blood"
         :value="$student->blood"
         :options="$bloodOptions"

@@ -16,14 +16,15 @@ return new class extends Migration
         Schema::create('student_language_info', function (Blueprint $table) {
             $table->id();
             $table->integer('student_id')->unsigned();
-            $table->string('name', 100);
+            $table->integer('language_id')->unsigned();
             $table->boolean('is_native');
-            $table->string('level', 30);
+            $table->enum('level', \App\Models\StudentLanguageInfo::$level);
             $table->string('exam_type', 100);
             $table->date('exam_date');
             $table->integer('score')->unsigned();
             $table->timestamps();
 
+            $table->foreign('language_id')->references('id')->on('student_languages')->restrictOnDelete();
             $table->foreign('student_id')->references('id')->on('students')->restrictOnDelete();
         });
     }

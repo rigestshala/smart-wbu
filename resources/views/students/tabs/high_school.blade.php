@@ -79,7 +79,7 @@
     <x-students-inputs::text-input type="number" min="0" step="any" label="Average (VKM)" key="high_school[average_vkm]"
                                    :value="optional($student->highSchool)->average_vkm"></x-students-inputs::text-input>
     @php
-        $languageOptions = $studentLanguages->map( fn($c) => ['key' => $c->slang_id, 'label' => $c->slang_name ]);
+        $languageOptions = $studentLanguages->map( fn($c) => ['key' => $c->id, 'label' => $c->name ]);
     @endphp
     <x-students-inputs::select-input label="Language of Study" key="high_school[study_language_id]"
                                      :value="optional($student->highSchool)->study_language_id"

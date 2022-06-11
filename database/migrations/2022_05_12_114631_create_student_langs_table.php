@@ -12,7 +12,7 @@ return new class extends Migration
      */
     public function up()
     {
-        \DB::unprepared( file_get_contents( database_path('dumps/student_langs.sql') ));
+        \DB::unprepared( file_get_contents( database_path('dumps/student_languages.sql') ));
 
     }
 
@@ -23,6 +23,6 @@ return new class extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('student_langs');
+        Schema::dropIfExists('student_languages');
     }
 };
