@@ -28,26 +28,44 @@
         'education' =>[
             'label' => 'Education',
             'icon' => 'academic-cap',
+            'fields' => [
+               
+            ]
         ],
         'training' =>[
             'label' => 'Trainings',
             'icon' => 'file-certificate',
+            'fields' => [
+               
+            ]
         ],
         'language' =>[
             'label' => 'Languages',
             'icon' => 'translate-2',
+            'fields' => [
+               
+            ]
         ],
         'appointments' =>[
             'label' => 'Appointments',
             'icon' => 'evaluate',
+            'fields' => [
+               
+            ]
         ],
         'publications' =>[
             'label' => 'Publications',
             'icon' => 'newspaper',
+            'fields' => [
+               
+            ]
         ],
         'contact' =>[
             'label' => 'Contact',
             'icon' => 'mail',
+            'fields' => [
+               
+            ]
         ],
         'documents' =>[
             'label' => 'Documents',
@@ -56,6 +74,9 @@
         'photo' =>[
             'label' => 'Photo',
             'icon' => 'camera',
+            'fields' => [
+               'photo'
+            ]
         ],
     ];
 @endphp

@@ -22,6 +22,7 @@ class Student extends Model
         'last_name',
         'father_name',
         'gender',
+        'photo',
         'birthdate',
         'birthplace_district',
         'birthplace_municipality',
@@ -78,9 +79,9 @@ class Student extends Model
             ->whereNot('education_type', $highSchoolKey);
     }
 
-    public function languageInfo():\Illuminate\Database\Eloquent\Relations\HasOne
+    public function languageInfo():\Illuminate\Database\Eloquent\Relations\HasMany
     {
-        return $this->hasOne(StudentLanguageInfo::class);
+        return $this->hasMany(StudentLanguageInfo::class);
     }
 
     public function documents(): \Illuminate\Database\Eloquent\Relations\HasMany

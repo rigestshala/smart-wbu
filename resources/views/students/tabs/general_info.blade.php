@@ -114,7 +114,7 @@
     </x-students-inputs::select-input>
 
     @php
-        $bloodOptions = collect(App\Models\Student::$blood)->map( fn($blood) => ['key' => $blood, 'label' => $blood])
+        $bloodOptions = collect(App\Models\Student::$blood)->map( fn($blood) => ['key' =>$blood, 'label' => $blood])
     @endphp
     <x-students-inputs::select-input
         label="Blood Type" key="blood"
@@ -134,7 +134,7 @@
                             class="bg-gray-50 focus:ring-indigo-500 focus:border-indigo-500 flex-1 block rounded-md sm:text-sm border-gray-300">
                         <option disabled selected value>Select citizenship</option>
                         @foreach ($countries as $country )
-                            <option value="{{  old('citizenship') ?: $country->id }}"
+                            <option value="{{  old('citizenship') ?: $country->id  }}"
                                     @if ($student->citizenship == $country->id) selected="selected" @endif>
                                 @if ($country->nationality == NULL)
                                     {{ $country->name }}

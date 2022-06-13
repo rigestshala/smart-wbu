@@ -33,7 +33,6 @@ class PersonnelController extends Controller
 
     public function store(Request $request, PhotoSaverService $photoSaverService)
     {
-        // dd($request->input('contact'));
         $this->validatePersonnel();
 
         $personnelData = $request->input();

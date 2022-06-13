@@ -11,10 +11,10 @@ class StudentLanguageInfo extends Model
 
     protected $table = 'student_language_info';
 
-    public static $level = ['A1'=>'A1','A2'=>'A2', 'B1'=>'B1', 'B2'=>'B2', 'C1'=>'C1', 'C2'=>'C2'];
+    public static $level = ['A1','A2', 'B1', 'B2', 'C1', 'C2'];
 
     protected $fillable = [
-        'name',
+        'language_id',
         'is_native',
         'level',
         'exam_type',

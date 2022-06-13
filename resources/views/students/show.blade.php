@@ -5,11 +5,11 @@
             class="flex flex-col-reverse lg:flex-row w-full gap-5">
 
             <div class="table-container w-full lg:w-4/5">
-                <form action="{{ route('student.update', $student->id) }}" method="POST">
+                <form action="{{ route('student.update', $student->id) }}" method="POST" enctype="multipart/form-data">
                     @csrf
                     @method('PATCH')
 
-                    @foreach(['general_info', 'family', 'family_address', 'student_address', 'language_info', 'high_school', 'previous_university', 'documents', 'registration_info'] as $key)
+                    @foreach(['general_info', 'family', 'family_address', 'student_address', 'language_info', 'high_school', 'previous_university', 'documents', 'photo', 'registration_info'] as $key)
                         <div class="mx-auto" x-show="tab == '{{ $key }}'">
                             @include("students.tabs.{$key}")
                         </div>

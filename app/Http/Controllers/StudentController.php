@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\StudentPreviousEducation;
+use App\Services\PhotoSaverService;
 use Illuminate\Support\Arr;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -16,8 +17,6 @@ class StudentController extends Controller
 {
     public function create()
     {
-        // $test = \DB::table('student_document_types')->select('doc_type_id', 'doc_name')->whereNotNull('match_code')->get();
-        // dd($test);
         return view('students.create', [
             'countries' => Country::all(),
             'studentLanguages' =>  \DB::table('student_languages')->select('id', 'name')->get(),
@@ -25,18 +24,25 @@ class StudentController extends Controller
         ]);
     }
 
-    public function store(Request $request)
+    public function store(Request $request, PhotoSaverService $photoSaverService)
     {
-        // $a = $request->input('is_required');
-        // $b = $request->input('is_available');
-        // dd($a, $b);
+        // dd($request->input('language'));
         $this->validateStudent();
 
-        // dd($request->input('language'));
+       
 
-        $student = Student::create($request->input());
+        $studentData = $request->input();
+        $photo = $request->file('photo');
+
+        $photoSaverService->setAccountType('student')
+        ->setPhoto($photo)
+        ->save();
 
 
+        $studentData['photo'] = $photoSaverService->getPhotoName();
+
+        $student = Student::create($studentData);
+       
 
         $documentTypes = \DB::table('student_document_types')->select('doc_type_id', 'doc_name')->whereNull('match_code')->get();
 
@@ -71,9 +77,7 @@ class StudentController extends Controller
             $student->previousUniversity()->create($universityData);
         }
 
-
-
-        $student->languageInfo()->create($languageData);
+        $student->languageInfo()->createMany($languageData);
 
         return redirect()->route('index')
             ->with('status', 'Student created successfully!');
@@ -89,12 +93,27 @@ class StudentController extends Controller
         ]);
     }
 
-    public function update(Request $request, $id)
+    public function update(Request $request, PhotoSaverService $photoSaverService, $id)
     {
-
+        // dd($request->file('photo'));
         $this->validateStudent($id);
 
         $student = Student::findOrFail($id);
+
+        $studentData = $request->input();
+        $photo = $request->file('photo');
+
+        if ($photo !== null) {
+            $photoSaverService
+                ->setAccountType('student')
+                ->setPhoto($photo)
+                ->save();
+
+            $studentData['photo'] = $photoSaverService->getPhotoName();
+        }
+
+        $student->update($studentData);
+       
 
         $documentTypes = \DB::table('student_document_types')->select('doc_type_id', 'doc_name')->whereNull('match_code')->get();
         foreach ($documentTypes as $key => $documentType) {
@@ -134,10 +153,26 @@ class StudentController extends Controller
             $student->previousUniversity()->create( $universityData );
         }
 
-        $student->languageInfo->update( $languageData );
+        $this->updateRelationship($student, $languageData, 'languageInfo');
 
         return redirect()->route('student.show', $id)
             ->with('status', 'Student updated successfully!');
+    }
+
+
+    private function updateRelationship(Student $student, $data, string $relationshipName)
+    {
+        $relationshipData = $data ?? [];
+
+        $itemsInDb = $student->{$relationshipName}()->pluck('id');
+        $itemsToUpdate = collect($relationshipData)->pluck('id');
+        $itemsToDelete = $itemsInDb->diff($itemsToUpdate);
+
+        $student->{$relationshipName}()->whereIn('id', $itemsToDelete)->delete();
+
+        foreach ($relationshipData as $rel) {
+            $student->{$relationshipName}()->updateOrCreate(Arr::only($rel, 'id'), $rel);
+        }
     }
 
     private function validateStudent($id = null)
@@ -147,6 +182,7 @@ class StudentController extends Controller
             'last_name' => 'required|min:1|max:255',
             'father_name' => 'required|min:1|max:255',
             'gender' => ['required', Rule::in(array_keys(Student::$gender))],
+            'photo' => ($id === null) ? 'required' : '',
             'birthdate' => 'required|date',
             'birthplace_district' => 'required|min:1|max:255',
             'birthplace_municipality' => 'required|min:1|max:255',
@@ -155,7 +191,7 @@ class StudentController extends Controller
             'id_document_type' => ['required', Rule::in(array_keys(Student::$document))],
             'id_personal_number' => 'required|min:1|max:255',
             'marital_status' => ['required', Rule::in(array_keys(Student::$marital_status))],
-            'blood' => ['required', Rule::in(array_keys(Student::$blood))],
+            'blood' => ['required', Rule::in(Student::$blood)],
             'citizenship' => 'required|exists:countries,country_id',
             'secondary_citizenship' => 'exists:countries,country_id',
             'personal_email' => ['required', 'string', 'email', 'max:255', Rule::unique('students')->ignore($id),],
@@ -174,12 +210,12 @@ class StudentController extends Controller
             'address_municipality' => 'required|string|min:1|max:100',
             'address_country_id' => 'required|exists:countries,country_id',
 
-            'language.name' => 'required|string|min:1|max:100',
+            // 'language.name' => 'required|string|min:1|max:100',
             // 'language.is_native' => 'required|string|min:1|max:100',
-            'language.level' => ['required', Rule::in(array_keys(StudentLanguageInfo::$level))],
-            'language.exam_type' => 'required|string|min:1|max:100',
-            'language.exam_date' => 'required|date',
-            'language.score' => 'required|numeric|min:1|max:1000',
+            // 'language.level' => ['required', Rule::in(array_keys(StudentLanguageInfo::$level))],
+            // 'language.exam_type' => 'required|string|min:1|max:100',
+            // 'language.exam_date' => 'required|date',
+            // 'language.score' => 'required|numeric|min:1|max:1000',
 
             'family_address' => 'required|string|min:1|max:100',
             'family_address_city' => 'required|string|min:1|max:100',
@@ -198,17 +234,17 @@ class StudentController extends Controller
             'high_school.diploma_no' => 'required|string|min:1|max:100',
             'high_school.matriculation_no' => 'string|min:1|max:20',
 
-            'university.school_name' => 'string|min:1|max:100',
-            'university.school_city' => 'required_with:university.school_name|string|min:1|max:100',
-            'university.school_country_id' => 'required_with:university.school_name|exists:countries,country_id',
-            'university.graduation_date' => 'required_with:university.school_name|date',
-            'university.average' => 'required_with:university.school_name|numeric|min:0',
-            'university.study_language_id' => 'required_with:university.school_name|exists:student_languages,id',
-            'university.diploma_no' => 'required_with:university.school_name|string|min:1|max:100',
-            'university.faculty' => 'required_with:university.school_name|string|min:1|max:100',
-            'university.department' => 'required_with:university.school_name|string|min:1|max:100',
-            'university.program' => 'required_with:university.school_name|string|min:1|max:100',
-            'university.matriculation_no' => 'required_with:university.school_name|string|min:1|max:20',
+            // 'university.school_name' => 'string|min:1|max:100',
+            // 'university.school_city' => 'required_with:university.school_name|string|min:1|max:100',
+            // 'university.school_country_id' => 'required_with:university.school_name|exists:countries,country_id',
+            // 'university.graduation_date' => 'required_with:university.school_name|date',
+            // 'university.average' => 'required_with:university.school_name|numeric|min:0',
+            // 'university.study_language_id' => 'required_with:university.school_name|exists:student_languages,id',
+            // 'university.diploma_no' => 'required_with:university.school_name|string|min:1|max:100',
+            // 'university.faculty' => 'required_with:university.school_name|string|min:1|max:100',
+            // 'university.department' => 'required_with:university.school_name|string|min:1|max:100',
+            // 'university.program' => 'required_with:university.school_name|string|min:1|max:100',
+            // 'university.matriculation_no' => 'required_with:university.school_name|string|min:1|max:20',
         ]);
     }
 }

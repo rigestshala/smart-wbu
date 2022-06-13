@@ -49,7 +49,7 @@ class PhotoSaverService
                 ->encode($type, 75);
 
             $savePath = storage_path("app/photos/{$this->accountType}/{$key}/");
-            if (!File::exists($savePath)) File::makeDirectory($savePath);
+            if (!File::exists($savePath)) File::makeDirectory($savePath, 0777, true);
 
             $fileHashName = $this->photo->hashName();
             $newFileName = preg_replace('/\..+$/', '.jpg', $fileHashName);
