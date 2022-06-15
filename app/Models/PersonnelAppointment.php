@@ -35,4 +35,9 @@ class PersonnelAppointment extends Model
     {
         return $this->belongsTo(Personnel::class);
     }
+
+    // public function user(): \Illuminate\Database\Eloquent\Relations\HasMany
+    // {
+    //     return $this->hasMany(User::class);
+    // }
 }

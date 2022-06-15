@@ -84,21 +84,30 @@
         <div class="flex-1 flex flex-col md:flex-row">
             <div class="flex-1 mx-2">
                 <div class="p-1 bg-white flex">
-                    <select id="id_document_type" name="id_document_type"
+                    @php
+                        $documentTypeOptions = collect(App\Models\Student::$document)->map( fn($o, $k) => ['key' =>$k, 'label' => $o])
+                    @endphp
+                    {{-- <select id="id_document_type" name="id_document_type"
                             class="bg-gray-50 mr-2 focus:ring-indigo-500 focus:border-indigo-500 flex-1 block rounded-md sm:text-sm border-gray-300">
                         @foreach ( App\Models\Student::$document as $key => $d )
-                            <option @if ($student->id_document_type == $key) selected="selected" @endif value="{{ $key }}">{{ $d }}</option>
+                            <option @if ($student->id_document_type == $key) selected="selected" @endif value="{{ old('id_document_type') ?: $key }}">{{ $d }}</option>
                         @endforeach
-                    </select>
-                    <input type="text" name="id_personal_number" id="id_personal_number"
-                           class="focus:ring-indigo-500 focus:border-indigo-500 flex-1 block w-full rounded-md sm:text-sm border-gray-300"
-                           placeholder="Number" value="{{ old('id_personal_number') ?: $student->id_personal_number }}">
+                    </select> --}}
+                    <div class="w-1/2 mr-4">
+                        <x-select  :options="$documentTypeOptions" placeholder="Select document type" name="id_document_type" :value="$student ? $student->id_document_type: '' "></x-select>
+                    </div>
+                    <div class="w-1/2">
+                        <input type="text" name="id_personal_number" id="id_personal_number"
+                            class="focus:ring-indigo-500 focus:border-indigo-500 flex-1 block w-full rounded-md sm:text-sm border-gray-300"
+                            placeholder="Number" value="{{ old('id_personal_number') ?: $student->id_personal_number }}"
+                        >
+                        @if($errors->has('id_personal_number'))
+                            <small class="font-bold text-red-500">
+                                {{$errors->first('id_personal_number')}}
+                            </small>
+                        @endif
+                    </div>
                 </div>
-                @if($errors->has('id_personal_number'))
-                    <small class="font-bold text-red-500">
-                        {{$errors->first('id_personal_number')}}
-                    </small>
-                @endif
             </div>
         </div>
     </div>
@@ -135,7 +144,8 @@
                         <option disabled selected value>Select citizenship</option>
                         @foreach ($countries as $country )
                             <option value="{{  old('citizenship') ?: $country->id  }}"
-                                    @if ($student->citizenship == $country->id) selected="selected" @endif>
+                                    @if ($student->citizenship == $country->id) selected="selected" @endif
+                                    {{ old('citizenship') == $country->id ? 'selected' : '' }}>
                                 @if ($country->nationality == NULL)
                                     {{ $country->name }}
                                 @else
@@ -163,7 +173,8 @@
                         <option disabled selected value>Select second citizenship</option>
                         @foreach ($countries as $country )
                             <option value="{{ old('second_citizenship') ?: $country->id }}"
-                                    @if ($student->second_citizenship == $country->id) selected="selected" @endif>
+                                    @if ($student->second_citizenship == $country->id) selected="selected" @endif
+                                    {{ old('second_citizenship') == $country->id ? 'selected' : '' }}>
                                 @if ($country->nationality == NULL)
                                     {{ $country->name }}
                                 @else

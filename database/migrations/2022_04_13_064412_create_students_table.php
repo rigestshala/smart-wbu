@@ -17,6 +17,8 @@ class CreateStudentsTable extends Migration
             $table->increments('id');
             $table->string('first_name');
             $table->string('last_name');
+            // TODO: email should not be nullable
+            $table->string('email')->nullable();
             $table->string('father_name');
             $table->string('gender');
             $table->string('photo');

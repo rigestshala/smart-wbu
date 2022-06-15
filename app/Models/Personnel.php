@@ -2,12 +2,13 @@
 
 namespace App\Models;
 
+use App\Custom\HasRoles;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Personnel extends Model
 {
-    use HasFactory;
+    use HasFactory, HasRoles;
 
     public static $title = [0 => 'Mr', 1 => 'Mrs', 2 => 'PhD', 3 => 'Msc', 4 => 'MA', 5 => 'BA'];
 
@@ -70,7 +71,7 @@ class Personnel extends Model
         return $this->hasMany(PersonnelLanguageInfo::class);
     }
 
-    public function appointment(): \Illuminate\Database\Eloquent\Relations\HasMany
+    public function appointments(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
         return $this->hasMany(PersonnelAppointment::class);
     }
@@ -88,5 +89,10 @@ class Personnel extends Model
     public function contact(): \Illuminate\Database\Eloquent\Relations\HasOne
     {
         return $this->hasOne(PersonnelContact::class);
+    }
+
+    public function user()
+    {
+        return $this->morphOne(User::class, 'person');
     }
 }

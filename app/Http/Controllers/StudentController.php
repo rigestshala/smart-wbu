@@ -15,6 +15,13 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 class StudentController extends Controller
 {
+    public function index(){
+        
+        $students = DB::table('students')->paginate(20);
+
+        return view('students.index', compact('students'));
+    }
+
     public function create()
     {
         return view('students.create', [
@@ -209,6 +216,8 @@ class StudentController extends Controller
             'address_district' => 'required|string|min:1|max:100',
             'address_municipality' => 'required|string|min:1|max:100',
             'address_country_id' => 'required|exists:countries,country_id',
+
+            //TODO: make validation for student language
 
             // 'language.name' => 'required|string|min:1|max:100',
             // 'language.is_native' => 'required|string|min:1|max:100',

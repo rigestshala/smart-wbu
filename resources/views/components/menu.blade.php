@@ -70,7 +70,7 @@
     $ongoing = true; //Auth::user()->identity->studyStatus == 'Ongoing';
     $menuItems = [
       'Dashboard' => [ 'link' => '/dashboard', 'icon' => 'icons/dashboard' ],
-      'Students' => [ 'link' => route('index'), 'icon' => 'icons/academic' ],
+      'Students' => [ 'link' => route('student.index'), 'icon' => 'icons/academic' ],
       'Registrations' => [ 'link' => route('student.create'), 'icon' => 'icons/user-plus' ],
       'Personnel' => [ 'link' => route('personnel.index'), 'icon' => 'icons/user-plus' ],
       // 'Timetable' => [ 'link' => '/timetable', 'icon' => 'icons/calendar-week', 'show' => $ongoing ],

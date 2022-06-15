@@ -2,18 +2,19 @@
 
 namespace App\Models;
 
+use App\Custom\HasRoles;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Student extends Model
 {
-    use HasFactory;
+    use HasFactory, HasRoles;
 
     public static $gender = ['Male', 'Female'];
 
     public static $marital_status = ['Single', 'Married'];
 
-    public static $document = [ 'passport' => 'Passport', 'id_card' => 'ID Card'];
+    public static $document = ['Passport','ID Card'];
 
     public static $blood = ['A Rh-', 'B Rh+', 'B Rh-', 'AB Rh+', 'AB Rh-', '0 Rh+', '0 Rh-'];
 
@@ -87,5 +88,10 @@ class Student extends Model
     public function documents(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
         return $this->hasMany(StudentDocument::class);
+    }
+
+    public function user()
+    {
+        return $this->morphOne(User::class, 'person');
     }
 }

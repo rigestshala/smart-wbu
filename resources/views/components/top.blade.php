@@ -29,14 +29,25 @@
     @svg('icons/user', 'transition-colors transition-transform transform group-hover:-translate-y-1 group-hover:text-red-900')
     <div class="flex flex-col">
       <span class="text-xs font-light text-gray-400">Hello,</span>
-      <span class="font-medium text-gray-700">Name Surname{{-- Auth::user()->fullName --}}</span>
+      <span class="font-medium text-gray-700">{{ Auth::user()->person->first_name }}</span>
     </div>
   </div>
 
   <!-- Logout -->
-  <a class="ml-5 border-2 border-red-900 my-3 rounded-lg px-5 py-3 flex items-center font-medium space-x-2 text-sm transition-colors text-red-900 hover:bg-red-100 cursor-pointer group"
+  {{-- <a class="ml-5 border-2 border-red-900 my-3 rounded-lg px-5 py-3 flex items-center font-medium space-x-2 text-sm transition-colors text-red-900 hover:bg-red-100 cursor-pointer group"
     href="/logout">
     @svg('icons/unlock', 'transition-transform transform group-hover:scale-125 text-red-900')
     <span class="hidden lg:block">Log out</span>
+  </a> --}}
+
+  <a class="ml-5 border-2 border-red-900 my-3 rounded-lg px-5 py-3 flex items-center font-medium space-x-2 text-sm transition-colors text-red-900 hover:bg-red-100 cursor-pointer group" href="{{ route('logout') }}"
+      onclick="event.preventDefault();
+                    document.getElementById('logout-form').submit();">
+      @svg('icons/unlock', 'transition-transform transform group-hover:scale-125 text-red-900')
+    <span class="hidden lg:block">{{ __('Log out') }}</span>
   </a>
+
+  <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
+      @csrf
+  </form>
 </div>
