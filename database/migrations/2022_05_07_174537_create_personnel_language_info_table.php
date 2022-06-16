@@ -17,15 +17,17 @@ return new class extends Migration
             $table->id();
             $table->integer('personnel_id')->unsigned();
             $table->integer('language_id')->unsigned();
-            $table->boolean('is_main');
-            $table->string('level');
-            $table->string('training_type');
-            $table->string('exam_type');
-            $table->string('score');
+            $table->boolean('is_main')->default(false);
+            $table->string('level')->nullable();
+//            $table->string('training_type');
+            $table->string('exam_type')->nullable();
+            $table->string('score')->nullable();
+
+            $table->timestamps();
+            $table->softDeletes();
 
             $table->foreign('personnel_id')->references('id')->on('personnel')->restrictOnDelete();
             $table->foreign('language_id')->references('plang_id')->on('personnel_langs')->restrictOnDelete();
-            $table->timestamps();
         });
     }
 

@@ -16,7 +16,7 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 class StudentController extends Controller
 {
     public function index(){
-        
+
         $students = DB::table('students')->paginate(20);
 
         return view('students.index', compact('students'));
@@ -36,7 +36,7 @@ class StudentController extends Controller
         // dd($request->input('language'));
         $this->validateStudent();
 
-       
+
 
         $studentData = $request->input();
         $photo = $request->file('photo');
@@ -49,7 +49,7 @@ class StudentController extends Controller
         $studentData['photo'] = $photoSaverService->getPhotoName();
 
         $student = Student::create($studentData);
-       
+
 
         $documentTypes = \DB::table('student_document_types')->select('doc_type_id', 'doc_name')->whereNull('match_code')->get();
 
@@ -120,7 +120,7 @@ class StudentController extends Controller
         }
 
         $student->update($studentData);
-       
+
 
         $documentTypes = \DB::table('student_document_types')->select('doc_type_id', 'doc_name')->whereNull('match_code')->get();
         foreach ($documentTypes as $key => $documentType) {

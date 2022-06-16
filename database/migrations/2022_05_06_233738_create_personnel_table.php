@@ -17,12 +17,12 @@ return new class extends Migration {
             $table->string('title');
             $table->string('first_name');
             $table->string('last_name');
-            $table->string('father_name');
+            $table->string('father_name')->nullable();
             $table->date('birthdate');
-            $table->string('birthplace_city');
-            $table->integer('birthplace_country_id')->unsigned();
+            $table->string('birthplace_city')->nullable();
+            $table->integer('birthplace_country_id')->unsigned()->nullable();
             $table->boolean('gender');
-            $table->string('photo');
+            $table->string('photo')->nullable();
             $table->string('id_document_type');
             $table->string('id_personal_number')->nullable();
             $table->string('security_number')->nullable();
@@ -30,7 +30,7 @@ return new class extends Migration {
             $table->string('internal_phone')->nullable();
             $table->string('email');
             $table->string('office_number')->nullable(); // TODO: make offices it's own table
-            $table->integer('citizenship')->unsigned();
+            $table->integer('citizenship')->unsigned()->nullable();
             $table->integer('second_citizenship')->unsigned()->nullable();
 
             $table->foreign('birthplace_country_id')
@@ -41,6 +41,7 @@ return new class extends Migration {
                 ->references('country_id')->on('countries')->onDelete('SET NULL');
 
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

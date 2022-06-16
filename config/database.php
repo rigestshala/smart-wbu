@@ -78,6 +78,21 @@ return [
             'sslmode' => 'prefer',
         ],
 
+        'bis' => [
+            'driver' => 'pgsql',
+            'url' => env('BIS_DATABASE_URL'),
+            'host' => env('BIS_DB_HOST', '127.0.0.1'),
+            'port' => env('BIS_DB_PORT', '5432'),
+            'database' => env('BIS_DB_DATABASE', 'forge'),
+            'username' => env('BIS_DB_USERNAME', 'forge'),
+            'password' => env('BIS_DB_PASSWORD', ''),
+            'charset' => 'utf8',
+            'prefix' => '',
+            'prefix_indexes' => true,
+            'search_path' => 'public',
+            'sslmode' => 'prefer',
+        ],
+
         'sqlsrv' => [
             'driver' => 'sqlsrv',
             'url' => env('DATABASE_URL'),

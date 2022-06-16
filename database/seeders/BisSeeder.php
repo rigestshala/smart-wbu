@@ -1,0 +1,39 @@
+<?php
+
+namespace Database\Seeders;
+
+use Illuminate\Database\Seeder;
+
+class BisSeeder extends Seeder
+{
+    /**
+     * Seed the application's database.
+     *
+     * @return void
+     */
+    public function run()
+    {
+        \App\Connectors\StudentConnector::run();
+        \App\Connectors\PersonnelConnector::run();
+        \App\Connectors\PersonnelAppointmentConnector::run();
+        \App\Connectors\PersonnelContactConnector::run();
+        \App\Connectors\PersonnelLanguageInfoConnector::run();
+        \App\Connectors\PersonnelTrainingInfoConnector::run();
+        \App\Connectors\PersonnelEducationInfoConnector::run();
+        \App\Connectors\UserConnector::run();
+
+        \App\Models\User::withTrashed()->with('person')->orderBy('id')->each(function ($u) {
+            if ($u->person) $u->update(['email' => $u->person->email, 'password' => \Hash::make('password')]);
+        });
+
+        \DB::connection('bis')
+            ->table('personnel')
+            ->select('personnel_id', 'personnel_secondary_email')
+            ->whereNotNull('personnel_secondary_email')
+            ->orderBy('personnel_id')
+            ->each(function ($p) {
+                \App\Models\Personnel::find($p->personnel_id)->contact()
+                    ->update(['personal_email' => $p->personnel_secondary_email]);
+            });
+    }
+}

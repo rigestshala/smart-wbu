@@ -1,0 +1,100 @@
+<?php
+
+namespace App\Connectors;
+
+use Carbon\Carbon;
+
+class Connector
+{
+    public $model;
+    public $remoteTable;
+    protected $remotePrimaryKey;
+
+    public static function run($batchSize = 20)
+    {
+        $class = get_called_class();
+        (new $class)->transfer($batchSize);
+    }
+
+    public function setModel($model)
+    {
+        $this->model = $model;
+    }
+
+    public function getTable()
+    {
+        if ($this->model) return (new $this->model)->getTable();
+
+        $className = get_class($this);
+        $className = \Str::of($className)
+            ->afterLast('\\')
+            ->before('Connector');
+        $className = "App\Models\\{$className}";
+        $this->setModel(get_class(new $className));
+
+        return (new $className)->getTable();
+    }
+
+    private function transfer($batchSize = 20)
+    {
+        $remoteTable = $this->remoteTable ?: $this->getTable();
+        $connection = \DB::connection(env('CONNECTOR_CONNECTION'))->table($remoteTable);
+
+        $columns = collect($this->columnMap())->filter()->keys();
+
+        $query = $connection
+            ->select(...$columns)
+            ->orderBy($this->remotePrimaryKey ?: $columns[0]);
+
+        $query = $this->modifyQuery($query) ?: $query;
+
+        $query->chunk($batchSize, function ($rows) {
+                $translatedRows = array_map([$this, 'translate'], $rows->toArray());
+                \DB::table($this->getTable())->insert($translatedRows);
+            });
+    }
+
+    protected function modifyQuery($query)
+    {
+        //
+    }
+
+    protected function columnMap()
+    {
+        //
+    }
+
+    private function translate($row)
+    {
+        $output = [];
+        $columns = collect($this->columnMap())->filter();
+
+        foreach ($columns as $old => $new) {
+            $value = $row->{$old};
+            $newColumn = $new;
+            if (is_array($new)) {
+                $value = $new[1]($value);
+                $newColumn = $new[0];
+            }
+
+            $output[$newColumn] = $value;
+        }
+
+        return $output;
+    }
+
+    protected function zeroIsNull($column)
+    {
+        return [$column, fn($d) => $d == 0 ? null : $d];
+    }
+
+    protected function trueIsNow($column)
+    {
+        return [$column, fn($d) => $d ? Carbon::now() : null];
+    }
+
+    protected function isDate($column)
+    {
+        return [$column, fn($d) => $d ? Carbon::parse($d) : null];
+    }
+}

@@ -13,10 +13,10 @@ return new class extends Migration
      */
     public function up()
     {
-        Schema::create('personnel_appointment', function (Blueprint $table) {
+        Schema::create('personnel_appointments', function (Blueprint $table) {
             $table->id();
             $table->integer('personnel_id')->unsigned();
-            $table->string('role_type');
+//            $table->string('role_type');
             $table->string('position');
             $table->string('unit');
             $table->string('appointment_type');
@@ -26,6 +26,7 @@ return new class extends Migration
 
             $table->foreign('personnel_id')->references('id')->on('personnel')->restrictOnDelete();
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 
@@ -36,6 +37,6 @@ return new class extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('personnel_appointment');
+        Schema::dropIfExists('personnel_appointments');
     }
 };

@@ -9,8 +9,6 @@ class PersonnelAppointment extends Model
 {
     use HasFactory;
 
-    protected $table = 'personnel_appointment';
-
     public static $role_type = ['Administrative','Academic', 'Council'];
 
     public static $unit = ['Administrative','Academic', 'Council'];
@@ -24,7 +22,7 @@ class PersonnelAppointment extends Model
     ];
 
     public $fillable = [
-        'role_type',
+//        'role_type',
         'position',
         'unit',
         'appointment_type',
