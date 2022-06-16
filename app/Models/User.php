@@ -53,14 +53,19 @@ class User extends Authenticatable
 
     protected function roles(): Attribute
     {
-        $currentDate = \Carbon\Carbon::now();
-        // $dates = $this->person->appointments()->pluck('start',);
+        if (get_class($this->person) == Personnel::class) { 
 
-        if (get_class($this->person) == Personnel::class) {
-            $positions = $this->person->appointments()->pluck('position'); 
-            $roles = \DB::table('personnel_roles')->whereIn('prole_id', $positions)->pluck('bis_role_key')->toArray();
-            
+            $currentDate = \Carbon\Carbon::now();
+
+            $positions = \DB::table('personnel_appointment')
+                ->where('personnel_id', \Auth::user()->person->id)
+                ->where([['start_date', '<',  $currentDate],['end_date', '>', $currentDate],])
+                ->pluck('position')->toArray();
+
+            $roles = \DB::table('personnel_roles')->whereIn('prole_id', $positions)->pluck('bis_role_key')->toArray(); 
+
         }else{
+            
             $roles = ['student'];
         }
        
