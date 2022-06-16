@@ -2,13 +2,12 @@
 
 namespace App\Models;
 
-use App\Custom\HasRoles;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Personnel extends Model
 {
-    use HasFactory, HasRoles;
+    use HasFactory;
 
     public static $title = [0 => 'Mr', 1 => 'Mrs', 2 => 'PhD', 3 => 'Msc', 4 => 'MA', 5 => 'BA'];
 

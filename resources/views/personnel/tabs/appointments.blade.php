@@ -1,7 +1,7 @@
 <x-card title="Appointments">
     <div class="p-4 flex flex-col gap-4" 
     x-data="{
-        appointment: {{ Js::from($personnel->appointment) }},
+        appointment: {{ Js::from($personnel->appointments) }},
         addAppointment(){
             this.appointment.push(
                 {

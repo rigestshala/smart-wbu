@@ -2,13 +2,12 @@
 
 namespace App\Models;
 
-use App\Custom\HasRoles;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Student extends Model
 {
-    use HasFactory, HasRoles;
+    use HasFactory;
 
     public static $gender = ['Male', 'Female'];
 
@@ -94,4 +93,9 @@ class Student extends Model
     {
         return $this->morphOne(User::class, 'person');
     }
+
+    // public function roles()
+    // {
+    //     return rolet;
+    // }
 }

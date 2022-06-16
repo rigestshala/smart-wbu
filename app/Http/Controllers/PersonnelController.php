@@ -136,7 +136,7 @@ class PersonnelController extends Controller
 
         //appointment tab update
         $data = $request->input('appointment');
-        $this->updateRelationship($personnel, $data, 'appointment');
+        $this->updateRelationship($personnel, $data, 'appointments');
 
         //publications tab update
         $data = $request->input('publication');

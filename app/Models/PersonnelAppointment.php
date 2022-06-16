@@ -19,6 +19,8 @@ class PersonnelAppointment extends Model
 
     protected $casts = [
         'is_main' => 'integer',
+        'start_date' => 'date',
+        'end_date' => 'date',
     ];
 
     public $fillable = [

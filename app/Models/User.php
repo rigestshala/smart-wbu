@@ -53,18 +53,24 @@ class User extends Authenticatable
 
     protected function roles(): Attribute
     {
+        $currentDate = \Carbon\Carbon::now();
+        // $dates = $this->person->appointments()->pluck('start',);
+
+        if (get_class($this->person) == Personnel::class) {
+            $positions = $this->person->appointments()->pluck('position'); 
+            $roles = \DB::table('personnel_roles')->whereIn('prole_id', $positions)->pluck('bis_role_key')->toArray();
+            
+        }else{
+            $roles = ['student'];
+        }
+       
         return Attribute::make(
-            // get: fn () => \DB::table('personnel_appointment')->where('personnel_id', $this->user->person_id)->pluck('position'),
+            get: fn () => $roles,
         );
     }
 
     public function person()
     {
-        // return Student ose return Personnel (person_type dhe person_id); (polymorphic)
-
         return $this->morphTo();
-
-        // User::first()->person->first_name;
-        // User::first()->person->last_name;
     }
 }
