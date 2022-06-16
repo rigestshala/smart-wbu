@@ -25,6 +25,11 @@ class AppServiceProvider extends ServiceProvider
     public function boot()
     {
         SvgDirective::add();
+        
+        \Blade::if('roles', function ($roles) {
+            return \Auth::user()->hasRoles($roles);
+        });
+
         $this->registerCustomComponentNamespaces();
     }
 

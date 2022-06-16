@@ -20,7 +20,7 @@
     </div>
   </li>
 
-
+  {{--  
   <div class="md:flex flex-col md:flex-row w-full" x-data="{show: false}">
     <div @click.away="open = false" class="flex flex-col w-full md:w-64 text-gray-700 _dark-mode:text-gray-200 _dark-mode:bg-gray-800 flex-shrink-0" x-data="{ open: false }">
       <nav :class="{'block': open, 'hidden': !open}" class="flex-grow md:block p-2">
@@ -64,15 +64,16 @@
       </nav>
     </div>
   </div>
+  --}}
 
   @php
     // TODO: refactor in the student class
     $ongoing = true; //Auth::user()->identity->studyStatus == 'Ongoing';
     $menuItems = [
-      'Dashboard' => [ 'link' => '/dashboard', 'icon' => 'icons/dashboard' ],
-      'Students' => [ 'link' => route('student.index'), 'icon' => 'icons/academic' ],
-      'Registrations' => [ 'link' => route('student.create'), 'icon' => 'icons/user-plus' ],
-      'Personnel' => [ 'link' => route('personnel.index'), 'icon' => 'icons/user-plus' ],
+      // 'Dashboard' => [ 'link' => '/dashboard', 'icon' => 'icons/dashboard' ],
+      'Students' => [ 'link' => route('student.index'), 'icon' => 'icons/academic', 'roles' => ['bis_student_affairs']],
+      'Registrations' => [ 'link' => route('student.create'), 'icon' => 'icons/user-plus', 'roles' => ['bis_student_affairs'] ],
+      'Personnel' => [ 'link' => route('personnel.index'), 'icon' => 'icons/user-plus', 'roles' => ['bis_human_resources'] ],
       // 'Timetable' => [ 'link' => '/timetable', 'icon' => 'icons/calendar-week', 'show' => $ongoing ],
       // 'Course Selection' => [ 'link' => '/course-selection', 'icon' => 'icons/course-selection' ],
       // 'Course Evaluation' => [ 'link' => '/course-evaluation', 'icon' => 'icons/evaluate' ],
@@ -88,7 +89,7 @@
   @endphp
 
   @foreach($menuItems as $itemName=>$item)
-    @if(!isset($item['show']) || $item['show'])
+    @roles($item['roles'])
       <li :class="{'hidden': !open}" class="md:block text-gray-50 hover:bg-slate-800 text-sm border border-transparent hover:border-red-800 transition delay-100 duration-300 cursor-pointer rounded-xl mx-2
         {{ '/'.Route::current()->uri === $item["link"]?'text-red-900 border-red-900 bg-white':'' }}" x-cloak>
         <a href="{{ $item['link'] }}" class="flex p-3 items-center space-x-2">
@@ -96,7 +97,7 @@
           <span>{{ $itemName }}</span>
         </a>
       </li>
-    @endif
+    @endroles  
   @endforeach
 
   <li class="md:hidden flex-grow"></li>

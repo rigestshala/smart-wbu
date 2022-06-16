@@ -15,7 +15,7 @@ use Illuminate\Support\Facades\Route;
 
 use App\Http\Controllers\PersonnelController;
 use App\Http\Controllers\StudentController;
-use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\AdminController;
 use Illuminate\Support\Facades\Auth;
 use Intervention\Image\Facades\Image;
 
@@ -46,7 +46,8 @@ Route::middleware(['auth'])->group(function () {
 
 Auth::routes(['register' => false]);
 
-Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+Route::view('/impersonate', 'impersonate')->name('impersonate');
+Route::post('/impersonate', [AdminController::class, 'impersonate'])->name('impersonate');
 
 //Auth::login($user);
 //Route::get('kalsjflkajsdklfjuewrilfjdiouioalsdnfjkdsahiofqjweklfhiusdyfoijasdfnfcyusdofinoeiruwo', );

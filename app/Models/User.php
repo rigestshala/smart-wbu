@@ -55,17 +55,14 @@ class User extends Authenticatable
     {
         if (get_class($this->person) == Personnel::class) { 
 
-            $currentDate = \Carbon\Carbon::now();
-
             $positions = \DB::table('personnel_appointment')
-                ->where('personnel_id', \Auth::user()->person->id)
-                ->where([['start_date', '<',  $currentDate],['end_date', '>', $currentDate],])
+                ->where('personnel_id', $this->person->id)
+                ->where([['start_date', '<',  'now()'],['end_date', '>', 'now()'],])
                 ->pluck('position')->toArray();
 
             $roles = \DB::table('personnel_roles')->whereIn('prole_id', $positions)->pluck('bis_role_key')->toArray(); 
 
         }else{
-            
             $roles = ['student'];
         }
        
@@ -78,4 +75,17 @@ class User extends Authenticatable
     {
         return $this->morphTo();
     }
+
+    public function hasRoles($roles) 
+    {
+        foreach ($this->roles as $role) {
+            foreach ($roles as $r) {
+                if($role == $r) return true;
+            }
+        }
+        return false;
+    }
 }
+
+
+
