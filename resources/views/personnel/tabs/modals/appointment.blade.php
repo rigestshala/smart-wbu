@@ -1,4 +1,14 @@
-<div class="col-span-3 md:col-span-2 p-4 space-y-3">
+<div class="col-span-3 md:col-span-2 p-4 space-y-3"
+    x-data="{
+        personnel_positions: {{ Js::from( \DB::table('personnel_roles')
+            ->get()
+            ->groupBy('prole_type')
+            ->keyBy(fn($v, $k) => $k == 1 ? 'Administrative' : ($k == 2 ? 'Academic' : 'Council'))  ) }},
+        school_units: {{ Js::from( \DB::table('school_units')
+            ->get()
+            ->groupBy('unit_type_id')
+            ->keyBy(fn($v, $k) => $k == 1 ? 'Administrative' : ($k == 2 ? 'Academic' : 'Council'))  ) }},    
+    }">
     <input type="hidden" x-bind:name="'appointment['+index+'][id]'" x-model="app.id">
 
     <div class="flex flex-col md:flex-row md:items-center pb-1">
@@ -14,23 +24,43 @@
 
     <div class="flex flex-col md:flex-row md:items-center pb-1">
         <div class="md:w-52 font-bold h-6 text-gray-800">Position</div>
-        @php
-            $positionOptions =DB::table('personnel_roles')->select('prole_id', 'prole_name')->get()
-                ->map( fn($l) => ['key'=>$l->prole_id, 'label' => $l->prole_name] );
-        @endphp
-        <div class="w-full">
-            <x-select :options="$positionOptions" placeholder="select position" x-model="app.position" x-bind:name="'appointment['+index+'][position]'"></x-select>
+        <div class="w-full">    
+            <select x-bind:name="'appointment['+index+'][position]'" placeholder="placeholder" x-model="app.position" class="bg-gray-50 w-full focus:ring-indigo-500 focus:border-indigo-500 flex-1 block rounded-md sm:text-sm border-gray-300">
+                <option value="" selected disabled x-text="'Select an ' + app.role_type + ' position'"></option>
+                <template x-for="type in ['Administrative', 'Academic', 'Council']">
+                    <template x-if="app.role_type == type">
+                        <template x-for="ad in personnel_positions[type]">
+                            <option x-text="ad.prole_name" :selected="ad.prole_id == app.position" x-bind:value="ad.prole_id"></option>
+                        </template>
+                    </template>
+                </template>
+            </select>
         </div>
     </div>
 
     <div class="flex flex-col md:flex-row md:items-center pb-1">
         <div class="md:w-52 font-bold h-6 text-gray-800">Unit</div>
-        @php
-            $unitOptions =DB::table('school_units')->select('unit_id', 'unit_name')->get()
-                ->map( fn($l) => ['key'=>$l->unit_id, 'label' => $l->unit_name] );
-        @endphp
         <div class="w-full">
-            <x-select :options="$unitOptions" placeholder="select unit" x-model="app.unit" x-bind:name="'appointment['+index+'][unit]'"></x-select>
+            {{-- <x-select :options="$administrative_units" placeholder="select unit" x-model="app.unit" x-bind:name="'appointment['+index+'][unit]'"></x-select> --}}
+        
+            <select x-bind:name="'appointment['+index+'][unit]'" placeholder="select unit" x-model="app.unit" class="bg-gray-50 w-full focus:ring-indigo-500 focus:border-indigo-500 flex-1 block rounded-md sm:text-sm border-gray-300">
+                <option value="" selected disabled x-text="'Select an ' + app.role_type + ' unit'"></option>
+                <template x-if="app.role_type == 'Administrative'">
+                    <template x-for="ad in school_units.Administrative">
+                        <option x-text="ad.unit_name" x-bind:value="ad.unit_id"></option>
+                    </template>
+                </template>
+                <template x-if="app.role_type == 'Academic'">
+                    <template x-for="ac in school_units.Academic">
+                        <option x-text="ac.unit_name" x-bind:value="ac.unit_id"></option>
+                    </template>
+                </template>
+                <template x-if="app.role_type == 'Council'">
+                    <template x-for="c in school_units.Council">
+                        <option x-text="c.unit_name" x-bind:value="c.unit_id"></option>
+                    </template>
+                </template>
+            </select>
         </div>
     </div>
 
@@ -48,7 +78,6 @@
     <div class="flex flex-col md:flex-row md:items-center pb-1">
         <div class="md:w-44 font-bold h-6 text-gray-800">Is main?</div>
         <div class="flex flex-col flex-grow">
-            <span x-text="console.log(app)"></span>
             <div class="flex items-center">
                 <input type="radio" x-model="app.is_main" value="1" x-bind:name="'appointment['+index+'][is_main]'" class="w-4 h-4 text-red-900 bg-gray-100 border-gray-300 focus:ring-red-900 _dark:focus:ring-red-900 _dark:ring-offset-gray-800 focus:ring-2 _dark:bg-gray-700 _dark:border-gray-600">
                 <label :for="'appointment['+index+'][is_main]'" class="ml-2 text-sm font-medium text-gray-900 _dark:text-gray-300">Yes</label>

@@ -8,10 +8,12 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 use Illuminate\Database\Eloquent\Casts\Attribute;
+use Illuminate\Database\Eloquent\SoftDeletes;
+
 
 class User extends Authenticatable
 {
-    use HasApiTokens, HasFactory, Notifiable;
+    use SoftDeletes, HasApiTokens, HasFactory, Notifiable;
 
     /**
      * The attributes that are mass assignable.
@@ -55,7 +57,7 @@ class User extends Authenticatable
     {
         if (get_class($this->person) == Personnel::class) { 
 
-            $positions = \DB::table('personnel_appointment')
+            $positions = \DB::table('personnel_appointments')
                 ->where('personnel_id', $this->person->id)
                 ->where([['start_date', '<',  'now()'],['end_date', '>', 'now()'],])
                 ->pluck('position')->toArray();

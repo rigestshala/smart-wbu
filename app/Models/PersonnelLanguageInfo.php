@@ -17,7 +17,6 @@ class PersonnelLanguageInfo extends Model
         'language_id',
         'is_main',
         'level',
-        'training_type',
         'exam_type',
         'score',
     ];

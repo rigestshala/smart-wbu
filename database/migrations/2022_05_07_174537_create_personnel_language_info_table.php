@@ -19,7 +19,6 @@ return new class extends Migration
             $table->integer('language_id')->unsigned();
             $table->boolean('is_main')->default(false);
             $table->string('level')->nullable();
-//            $table->string('training_type');
             $table->string('exam_type')->nullable();
             $table->string('score')->nullable();
 

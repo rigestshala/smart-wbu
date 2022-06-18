@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -9,9 +10,7 @@ class PersonnelAppointment extends Model
 {
     use HasFactory;
 
-    public static $role_type = ['Administrative','Academic', 'Council'];
-
-    public static $unit = ['Administrative','Academic', 'Council'];
+    public static $role_type = ['Administrative', 'Academic', 'Council'];
 
     public static $appointment_type = ['Appointed','Acting', 'Ex Officio'];
 
@@ -22,7 +21,6 @@ class PersonnelAppointment extends Model
     ];
 
     public $fillable = [
-//        'role_type',
         'position',
         'unit',
         'appointment_type',
@@ -31,13 +29,36 @@ class PersonnelAppointment extends Model
         'end_date',
     ];
 
+    protected $appends = ['role_type', 'is_active'];
+
     public function personnel(): \Illuminate\Database\Eloquent\Relations\BelongsTo
     {
         return $this->belongsTo(Personnel::class);
     }
 
-    // public function user(): \Illuminate\Database\Eloquent\Relations\HasMany
-    // {
-    //     return $this->hasMany(User::class);
-    // }
+    protected function roleType(): Attribute
+    {
+        $role = \DB::table('personnel_roles')
+            ->where('prole_id', $this->position)
+            ->first();
+        
+        if($role === null) return new Attribute(get: fn() => null);
+
+        $role_type = $role->prole_type;
+            
+        return new Attribute(
+            get: function() use ($role_type){
+                if( $role_type == 1 ) return 'Administrative';
+                elseif ($role_type == 2) return 'Academic';
+                return 'Council';
+            }
+        );
+    }
+
+    protected function isActive(): Attribute
+    {
+        return new Attribute(
+            get: fn() => $this->start_date < now() && $this->end_date > now()
+        );
+    }   
 }
