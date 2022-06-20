@@ -1,6 +1,6 @@
 <x-card title="General Info">
     @php $titleOptions = collect(\App\Models\Personnel::$title)
-        ->map(fn( $t, $k ) => ['key' => $k, 'label' => $t])
+        ->map(fn( $t ) => ['key' => $t, 'label' => $t])
     @endphp
     <x-personnel-inputs::select-input
         label="Title"
@@ -83,30 +83,32 @@
     </x-personnel-inputs::select-input>
 
     <div class="flex flex-col md:flex-row border-b border-gray-200 py-1 my-1 px-2">
-        <div class="w-64 font-bold h-6 mx-2 mt-3 text-gray-800">ID document type/ID Number</div>
+        <div class="w-64 font-bold h-6 mx-2 mt-3 text-gray-800">ID document type/Number</div>
         <div class="flex-1 flex flex-col md:flex-row">
             <div class="flex-1 mx-2">
                 <div class="p-1 bg-white flex">
-                    <select id="id_document_type" name="id_document_type"
-                            class="md:w-1/3 bg-gray-50 mr-2 focus:ring-indigo-500 focus:border-indigo-500 block rounded-md sm:text-sm border-gray-300">
-                        @foreach ( App\Models\Personnel::$document as $key => $d )
-                            <option @if ($personnel->id_document_type == $key) selected="selected"
-                                    @endif value="{{ $key }}">{{ $d }}</option>
-                        @endforeach
-                    </select>
-                    <input type="text" name="id_personal_number" id="id_personal_number"
-                           class="md:w-2/3 focus:ring-indigo-500 focus:border-indigo-500 flex-1 block w-full rounded-md sm:text-sm border-gray-300"
-                           placeholder="ID Number"
-                           value="{{ old('id_personal_number') ?: $personnel->id_personal_number }}">
+                    @php
+                        $documentTypeOptions = collect(App\Models\Personnel::$document)->map( fn($o, $k) => ['key' =>$k, 'label' => $o])
+                    @endphp
+                    <div class="w-1/2 mr-4">
+                        <x-select  :options="$documentTypeOptions" placeholder="Select document type" name="id_document_type" :value="$personnel ? $personnel->id_document_type: '' "></x-select>
+                    </div>
+                    <div class="w-1/2">
+                        <input type="text" name="id_personal_number" id="id_personal_number"
+                            class="focus:ring-indigo-500 focus:border-indigo-500 flex-1 block w-full rounded-md sm:text-sm border-gray-300"
+                            placeholder="Number" value="{{ old('id_personal_number') ?: $personnel->id_personal_number }}"
+                        >
+                        @if($errors->has('id_personal_number'))
+                            <small class="font-bold text-red-500">
+                                {{$errors->first('id_personal_number')}}
+                            </small>
+                        @endif
+                    </div>
                 </div>
-                @if($errors->has('id_personal_number'))
-                    <small class="font-bold text-red-500">
-                        {{$errors->first('id_personal_number')}}
-                    </small>
-                @endif
             </div>
         </div>
     </div>
+
 
     <x-personnel-inputs::text-input
         label="Social Security Number"

@@ -16,8 +16,8 @@ class PersonnelAppointment extends Model
 
     protected $casts = [
         'is_main' => 'integer',
-        'start_date' => 'date',
-        'end_date' => 'date',
+        // 'start_date' => 'date',
+        // 'end_date' => 'date',
     ];
 
     public $fillable = [
@@ -60,5 +60,6 @@ class PersonnelAppointment extends Model
         return new Attribute(
             get: fn() => $this->start_date < now() && $this->end_date > now()
         );
-    }   
+    }  
+    
 }

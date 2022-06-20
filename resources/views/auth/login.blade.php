@@ -10,7 +10,7 @@
 
 </head>
 <body>
-<section class="h-screen">
+  <section class="h-screen">
     <div class="w-full h-full">
       <div class="flex justify-center items-center flex-wrap h-full text-gray-800 bg-gray-50">
         <div class="md:w-6/12 lg:w-8/12">
@@ -26,7 +26,7 @@
                 <div class="flex items-center before:flex-1 pb-6 before:border-t before:border-gray-200 before:mt-0.5 after:flex-1 after:border-t after:border-gray-200 after:mt-0.5">
                   <h1 class="uppercase text-center text-red-900 font-bold text-5xl px-2 border-x select-none">Bis</h1>
                 </div>
-                <h1 class="text-center text-red-900 font-bold text-3xl italic select-none">Bedër Information System</h1>
+                <h1 class="text-center text-red-900 font-bold text-2xl md:text-3xl italic select-none">Bedër Information System</h1>
               </div>
               <a
                 class="px-7 py-3 text-white font-medium text-sm leading-snug uppercase rounded shadow-md bg-red-900 hover:bg-red-800 hover:shadow-lg focus:shadow-lg focus:outline-none focus:ring-0 active:shadow-lg transition duration-150 ease-in-out w-full flex justify-center items-center"
@@ -36,10 +36,10 @@
                 data-mdb-ripple-color="light"
               >
                 Continue with Bedër Mail
-            </a>
-            <div class="flex items-center my-4 before:flex-1 before:border-t before:border-slate-900 before:mt-0.5 after:flex-1 after:border-t after:border-slate-900 after:mt-0.5">
-              <p class="text-center font-bold text-slate-900 mx-4 mb-0">OR</p>
-            </div>
+              </a>
+              <div class="flex items-center my-4 before:flex-1 before:border-t before:border-slate-900 before:mt-0.5 after:flex-1 after:border-t after:border-slate-900 after:mt-0.5">
+                <p class="text-center font-bold text-slate-900 mx-4 mb-0">OR</p>
+              </div>
                 <form action="{{ route('login') }}" method="POST">
                   @csrf
 
@@ -98,7 +98,7 @@
             <div class="absolute inset-x-0 bottom-0 bg-red-900 py-6">
                 <p class="mx-auto text-gray-50 text-center text-sm">Copyright © University College Bedër 2011-<span id="year"></span></p>
             </div>
-        </div>
+          </div>
         </div>
       </div>
     </div>

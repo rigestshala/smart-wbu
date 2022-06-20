@@ -41,23 +41,13 @@
     <div class="flex flex-col md:flex-row md:items-center pb-1">
         <div class="md:w-52 font-bold h-6 text-gray-800">Unit</div>
         <div class="w-full">
-            {{-- <x-select :options="$administrative_units" placeholder="select unit" x-model="app.unit" x-bind:name="'appointment['+index+'][unit]'"></x-select> --}}
-        
             <select x-bind:name="'appointment['+index+'][unit]'" placeholder="select unit" x-model="app.unit" class="bg-gray-50 w-full focus:ring-indigo-500 focus:border-indigo-500 flex-1 block rounded-md sm:text-sm border-gray-300">
                 <option value="" selected disabled x-text="'Select an ' + app.role_type + ' unit'"></option>
-                <template x-if="app.role_type == 'Administrative'">
-                    <template x-for="ad in school_units.Administrative">
-                        <option x-text="ad.unit_name" x-bind:value="ad.unit_id"></option>
-                    </template>
-                </template>
-                <template x-if="app.role_type == 'Academic'">
-                    <template x-for="ac in school_units.Academic">
-                        <option x-text="ac.unit_name" x-bind:value="ac.unit_id"></option>
-                    </template>
-                </template>
-                <template x-if="app.role_type == 'Council'">
-                    <template x-for="c in school_units.Council">
-                        <option x-text="c.unit_name" x-bind:value="c.unit_id"></option>
+                <template x-for="type in ['Administrative', 'Academic', 'Council']">
+                    <template x-if="app.role_type == type">
+                        <template x-for="ad in school_units.Administrative">
+                            <option x-text="ad.unit_name" :selected="ad.unit_id == app.unit" x-bind:value="ad.unit_id"></option>
+                        </template>
                     </template>
                 </template>
             </select>
