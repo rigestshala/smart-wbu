@@ -22,30 +22,40 @@
 
                 let position = this.appointment.indexOf(app);
                 this.appointment.splice(position, 1);
+            },
+            get hideNotActive(){
+                return this.appointment.filter( a => !a.is_active ).length == 0
             }
         }"
         x-init="console.log(appointment)">
-        <div class="flex items-center justify-end px-4 pt-4">
-            <a href="#" type="button" class="rounded px-2 py-1 bg-green-500 text-gray-50 mr-2" @click="active=true">Active</a>
-            <a href="#" type="button" class="rounded px-2 py-1 bg-gray-500 text-gray-50" @click="active=false">Not Active</a>
-        </div>
+        @if (\Request::route()->getName() != 'personnel.create')
+            <div class="flex items-bottom justify-start rounded-t-md">
+                <a href="#" type="button" class="rounded-t-md p-2 shrink-0 font-semibold" :class="{ 'border-x-2 border-t-2 border-gray-200 text-green-500': active === true, 'border-b-2':  active === false }" @click="active=true">&#10003; Active</a>
+                <a href="#" type="button" 
+                    class="rounded-t-md p-2 shrink-0 font-semibold" 
+                    :class="{ 'border-x-2 border-t-2': active === false, 'border-b-2':  active === true, 'hidden': hideNotActive}" 
+                    @click="active=false">&#128337; Not Active</a>
+                <div class="w-full border-b-2"></div>
+            </div>
+        @endif
 
-
-        <template x-for="(app, index) in appointment.filter( (a) =>{ if(active === true){ return a.is_active;} else{ return !a.is_active;}} )">
-            <div class="mt-1 justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-md bg-gray-50">
+        <template x-for="(app, index) in appointment">
+            <div class="mt-1 justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-md bg-gray-50"
+                :class="{'hidden': active ? !app.is_active : app.is_active}">
                 @include('personnel.tabs.modals.appointment')
             </div>
         </template>
 
-        <div class="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 hover:border-gray-400 border-gray-300 cursor-pointer border-dashed rounded-md bg-gray-50"
-            @click="addAppointment()">
-            <div class="space-y-1 text-center">
-                @svg('icons/course-selection', 'mx-auto h-12 w-12 text-gray-400')
-                <div class="flex text-sm text-gray-600">
-                    Add Appointment
+        <template x-if="active === true">
+            <div class="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 hover:border-gray-400 border-gray-300 cursor-pointer border-dashed rounded-md bg-gray-50"
+                @click="addAppointment()">
+                <div class="space-y-1 text-center">
+                    @svg('icons/course-selection', 'mx-auto h-12 w-12 text-gray-400')
+                    <div class="flex text-sm text-gray-600">
+                        Add Appointment
+                    </div>
                 </div>
             </div>
-        </div>
+        </template>
     </div>
-
 </x-card>

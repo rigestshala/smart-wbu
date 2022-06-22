@@ -18,14 +18,14 @@
                 ->map( fn($t) => ['key'=>$t, 'label' => $t] );
         @endphp
         <div class="w-full">
-            <x-select :options="$roleTypeOptions" placeholder="select role type" x-model="app.role_type" x-bind:name="'appointment['+index+'][role_type]'"></x-select>
+            <x-select x-bind:disabled="!app.is_active" :options="$roleTypeOptions" placeholder="select role type" x-model="app.role_type" x-bind:name="'appointment['+index+'][role_type]'"></x-select>
         </div>
     </div>
 
     <div class="flex flex-col md:flex-row md:items-center pb-1">
         <div class="md:w-52 font-bold h-6 text-gray-800">Position</div>
         <div class="w-full">    
-            <select x-bind:name="'appointment['+index+'][position]'" placeholder="placeholder" x-model="app.position" class="bg-gray-50 w-full focus:ring-indigo-500 focus:border-indigo-500 flex-1 block rounded-md sm:text-sm border-gray-300">
+            <select x-bind:disabled="!app.is_active" x-bind:name="'appointment['+index+'][position]'" placeholder="placeholder" x-model="app.position" class="bg-gray-50 w-full focus:ring-indigo-500 focus:border-indigo-500 flex-1 block rounded-md sm:text-sm border-gray-300">
                 <option value="" selected disabled x-text="'Select an ' + app.role_type + ' position'"></option>
                 <template x-for="type in ['Administrative', 'Academic', 'Council']">
                     <template x-if="app.role_type == type">
@@ -41,7 +41,7 @@
     <div class="flex flex-col md:flex-row md:items-center pb-1">
         <div class="md:w-52 font-bold h-6 text-gray-800">Unit</div>
         <div class="w-full">
-            <select x-bind:name="'appointment['+index+'][unit]'" placeholder="select unit" x-model="app.unit" class="bg-gray-50 w-full focus:ring-indigo-500 focus:border-indigo-500 flex-1 block rounded-md sm:text-sm border-gray-300">
+            <select x-bind:disabled="!app.is_active" x-bind:name="'appointment['+index+'][unit]'" placeholder="select unit" x-model="app.unit" class="bg-gray-50 w-full focus:ring-indigo-500 focus:border-indigo-500 flex-1 block rounded-md sm:text-sm border-gray-300">
                 <option value="" selected disabled x-text="'Select an ' + app.role_type + ' unit'"></option>
                 <template x-for="type in ['Administrative', 'Academic', 'Council']">
                     <template x-if="app.role_type == type">
@@ -61,7 +61,7 @@
                 ->map( fn($t) => ['key'=>$t, 'label' => $t] );
         @endphp
         <div class="w-full">
-            <x-select :options="$appTypeOptions" placeholder="select appointment type" x-model="app.appointment_type" x-bind:name="'appointment['+index+'][appointment_type]'"></x-select>
+            <x-select x-bind:disabled="!app.is_active" :options="$appTypeOptions" placeholder="select appointment type" x-model="app.appointment_type" x-bind:name="'appointment['+index+'][appointment_type]'"></x-select>
         </div>
     </div>
 
@@ -69,9 +69,9 @@
         <div class="md:w-44 font-bold h-6 text-gray-800">Is main?</div>
         <div class="flex flex-col flex-grow">
             <div class="flex items-center">
-                <input type="radio" x-model="app.is_main" value="1" x-bind:name="'appointment['+index+'][is_main]'" class="w-4 h-4 text-red-900 bg-gray-100 border-gray-300 focus:ring-red-900 _dark:focus:ring-red-900 _dark:ring-offset-gray-800 focus:ring-2 _dark:bg-gray-700 _dark:border-gray-600">
+                <input type="radio" :disabled="!app.is_active" x-model="app.is_main" value="1" x-bind:name="'appointment['+index+'][is_main]'" class="w-4 h-4 text-red-900 bg-gray-100 border-gray-300 focus:ring-red-900 _dark:focus:ring-red-900 _dark:ring-offset-gray-800 focus:ring-2 _dark:bg-gray-700 _dark:border-gray-600">
                 <label :for="'appointment['+index+'][is_main]'" class="ml-2 text-sm font-medium text-gray-900 _dark:text-gray-300">Yes</label>
-                <input type="radio" x-model="app.is_main" value="0" x-bind:name="'appointment['+index+'][is_main]'" class="w-4 h-4 text-red-900 bg-gray-100 border-gray-300 focus:ring-red-900 _dark:focus:ring-red-900 _dark:ring-offset-gray-800 focus:ring-2 _dark:bg-gray-700 _dark:border-gray-600 ml-4">
+                <input type="radio" :disabled="!app.is_active" x-model="app.is_main" value="0" x-bind:name="'appointment['+index+'][is_main]'" class="w-4 h-4 text-red-900 bg-gray-100 border-gray-300 focus:ring-red-900 _dark:focus:ring-red-900 _dark:ring-offset-gray-800 focus:ring-2 _dark:bg-gray-700 _dark:border-gray-600 ml-4">
                 <label :for="'appointment['+index+'][is_main]'" class="ml-2 text-sm font-medium text-gray-900 _dark:text-gray-300">No</label>
             </div>
         </div>
@@ -91,7 +91,7 @@
                               clip-rule="evenodd"></path>
                     </svg>
                 </div>
-                <input datepicker datepicker-format="yyyy-mm-dd" type="text" x-model="app.start_date" x-bind:name="'appointment['+index+'][start_date]'"
+                <input x-bind:disabled="!app.is_active" datepicker datepicker-format="yyyy-mm-dd" type="text" x-model="app.start_date" x-bind:name="'appointment['+index+'][start_date]'"
                 class="w-full bg-gray-50 focus:ring-indigo-500 pl-10 focus:border-indigo-500 flex-1 block rounded-md sm:text-sm border-gray-300"
                 placeholder="Select start date">
             </div>
@@ -116,7 +116,7 @@
                               clip-rule="evenodd"></path>
                     </svg>
                 </div>
-                <input datepicker datepicker-format="yyyy-mm-dd" type="text" x-model="app.end_date" x-bind:name="'appointment['+index+'][end_date]'" value="elsid"
+                <input x-bind:disabled="!app.is_active" datepicker datepicker-format="yyyy-mm-dd" type="text" x-model="app.end_date" x-bind:name="'appointment['+index+'][end_date]'" value="elsid"
                 class="w-full bg-gray-50 focus:ring-indigo-500 pl-10 focus:border-indigo-500 flex-1 block rounded-md sm:text-sm border-gray-300"
                 placeholder="Select end date">
             </div>
@@ -128,11 +128,13 @@
         </div>
     </div>
 
-    <div class="flex flex-col md:flex-row justify-end md:items-center pb-1">
-        <x-danger-button class="flex gap-2 items-center" type="button" @click="removeAppointment(app)">
-            @svg('icons/trash', 'h-6 w-6') Remove
-        </x-danger-button>
-    </div>
+    <template x-if="app.is_active">
+        <div class="flex flex-col md:flex-row justify-end md:items-center pb-1">
+            <x-danger-button class="flex gap-2 items-center" type="button" @click="removeAppointment(app)">
+                @svg('icons/trash', 'h-6 w-6') Remove
+            </x-danger-button>
+        </div>
+    </template>    
 </div>
 
 

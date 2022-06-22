@@ -16,8 +16,8 @@ class PersonnelAppointment extends Model
 
     protected $casts = [
         'is_main' => 'integer',
-        // 'start_date' => 'date',
-        // 'end_date' => 'date',
+        'start_date' => 'date',
+        'end_date' => 'date',
     ];
 
     public $fillable = [
@@ -30,6 +30,16 @@ class PersonnelAppointment extends Model
     ];
 
     protected $appends = ['role_type', 'is_active'];
+
+    protected static function booted()
+    {
+        static::updating(function ($appointment) {
+            return $appointment->isActive;
+        });
+        static::deleting(function ($appointment) {
+            return $appointment->isActive;
+        });
+    }
 
     public function personnel(): \Illuminate\Database\Eloquent\Relations\BelongsTo
     {
@@ -58,7 +68,7 @@ class PersonnelAppointment extends Model
     protected function isActive(): Attribute
     {
         return new Attribute(
-            get: fn() => $this->start_date < now() && $this->end_date > now()
+            get: fn() => $this->start_date < now() && $this->end_date->addMonth(1) > now()
         );
     }  
     
