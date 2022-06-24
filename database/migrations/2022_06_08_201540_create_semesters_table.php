@@ -1,0 +1,42 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     *
+     * @return void
+     */
+    public function up()
+    {
+        Schema::create('semesters', function (Blueprint $table) {
+            $table->id();
+            $table->integer('year_id')->unsigned();
+            $table->string('name');
+            $table->string('name_en');
+            $table->date('start_date');
+            $table->date('end_date');
+            $table->integer('week_count')->unsigned();
+            $table->enum('type', ['normal', 'summer', 'other']);
+
+            $table->softDeletes();
+            $table->timestamps();
+
+            $table->foreign('year_id')->references('id')->on('academic_years');
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     *
+     * @return void
+     */
+    public function down()
+    {
+        Schema::dropIfExists('semesters');
+    }
+};

@@ -4,13 +4,19 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Department extends Model
 {
-    use HasFactory;
+    use HasFactory, SoftDeletes;
 
-    public function studyPrograms()
+    public function studyPrograms(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
-        return $this->hasMany(StudyProgram::class, 'department_id', 'id');
+        return $this->hasMany(StudyProgram::class);
+    }
+
+    public function faculty(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    {
+        return $this->belongsTo(Faculty::class);
     }
 }

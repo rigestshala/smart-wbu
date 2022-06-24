@@ -30,11 +30,18 @@
         x-init="console.log(appointment)">
         @if (\Request::route()->getName() != 'personnel.create')
             <div class="flex items-bottom justify-start rounded-t-md">
-                <a href="#" type="button" class="rounded-t-md p-2 shrink-0 font-semibold" :class="{ 'border-x-2 border-t-2 border-gray-200 text-green-500': active === true, 'border-b-2':  active === false }" @click="active=true">&#10003; Active</a>
+                <a href="#" type="button" 
+                    class="rounded-t-md p-2 shrink-0 font-semibold" 
+                    :class="{ 'border-x-2 border-t-2 border-gray-200 text-green-500': active === true, 'border-b-2':  active === false }" 
+                    @click="active=true">
+                    &#10003; Active
+                </a>
                 <a href="#" type="button" 
                     class="rounded-t-md p-2 shrink-0 font-semibold" 
                     :class="{ 'border-x-2 border-t-2': active === false, 'border-b-2':  active === true, 'hidden': hideNotActive}" 
-                    @click="active=false">&#128337; Not Active</a>
+                    @click="active=false">
+                    &#128337; Not Active
+                </a>
                 <div class="w-full border-b-2"></div>
             </div>
         @endif

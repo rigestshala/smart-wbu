@@ -13,7 +13,26 @@ return new class extends Migration
      */
     public function up()
     {
-        \DB::unprepared( file_get_contents( database_path('dumps/study_programs.sql') ));
+        Schema::create('study_programs', function (Blueprint $table) {
+            $table->id();
+            $table->integer('department_id')->unsigned();
+            $table->string('name');
+            $table->string('name_en');
+            $table->date('start_date');
+            $table->date('end_date');
+            $table->enum('type', ['bachelor', 'master']);
+            $table->enum('master_type', ['science', 'professional'])->nullable();
+            $table->string('no')->nullable();
+            $table->string('diploma_desc_file')->nullable();
+            $table->smallInteger('ects_total');
+            $table->string('qualification_level')->nullable();
+            
+            
+            $table->softDeletes();
+            $table->timestamps();
+
+            $table->foreign('department_id')->references('id')->on('departments');
+        });
     }
 
     /**

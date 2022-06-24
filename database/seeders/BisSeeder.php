@@ -20,6 +20,11 @@ class BisSeeder extends Seeder
         \App\Connectors\PersonnelLanguageInfoConnector::run();
         \App\Connectors\PersonnelTrainingInfoConnector::run();
         \App\Connectors\PersonnelEducationInfoConnector::run();
+        \App\Connectors\AcademicYearConnector::run();
+        \App\Connectors\SemesterConnector::run();
+        \App\Connectors\FacultyConnector::run();
+        \App\Connectors\DepartmentConnector::run();
+        \App\Connectors\StudyProgramConnector::run();
         \App\Connectors\UserConnector::run();
 
         \App\Models\User::withTrashed()->with('person')->orderBy('id')->each(function ($u) {

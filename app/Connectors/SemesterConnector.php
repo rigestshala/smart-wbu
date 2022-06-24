@@ -1,0 +1,23 @@
+<?php
+
+namespace App\Connectors;
+
+class SemesterConnector extends Connector
+{
+
+    public function columnMap()
+    {
+        return [
+            'semester_id' => 'id',
+            'year_id' => 'year_id',
+            'semester_start_date' => 'start_date',
+            'semester_end_date' => 'end_date',
+            'semester_name' => 'name',
+            'semester_name_en' => 'name_en',
+            'deletedflag' => $this->trueIsNow('deleted_at'),
+            'semester_week_count' => 'week_count',
+            'semester_type' => ['type', fn($type) => $type == 1 ? 'normal' : ( $type == 2 ? 'summer' : 'other')],
+        ];
+    }
+}
+

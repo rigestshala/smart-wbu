@@ -13,7 +13,14 @@ return new class extends Migration
      */
     public function up()
     {
-        \DB::unprepared( file_get_contents( database_path('dumps/faculties.sql') ));
+        Schema::create('faculties', function (Blueprint $table) {
+            $table->id();
+            $table->string('name');
+            $table->string('name_en');
+            
+            $table->softDeletes();
+            $table->timestamps();
+        });
     }
 
     /**
