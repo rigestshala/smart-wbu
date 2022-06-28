@@ -25,6 +25,7 @@ class BisSeeder extends Seeder
         \App\Connectors\FacultyConnector::run();
         \App\Connectors\DepartmentConnector::run();
         \App\Connectors\StudyProgramConnector::run();
+        \App\Connectors\AdmissionApplicationConnector::run();
         \App\Connectors\UserConnector::run();
 
         \App\Models\User::withTrashed()->with('person')->orderBy('id')->each(function ($u) {
@@ -40,5 +41,14 @@ class BisSeeder extends Seeder
                 \App\Models\Personnel::find($p->personnel_id)->contact()
                     ->update(['personal_email' => $p->personnel_secondary_email]);
             });
+
+        // \DB::connection('bis')
+        //     ->table('admission_form')
+        //     ->select('admission_form_id', 'interested_program_ids')
+        //     ->orderBy('admission_form_id')
+        //     ->each( function($a) {
+        //         \App\Models\AdmissionApplication::find( $a->admission_form_id )
+        //             ->
+        //     })
     }
 }

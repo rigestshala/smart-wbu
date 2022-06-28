@@ -48,6 +48,3 @@ Auth::routes(['register' => false]);
 
 Route::view('/impersonate', 'impersonate')->name('impersonate');
 Route::post('/impersonate', [AdminController::class, 'impersonate'])->name('impersonate');
-
-//Auth::login($user);
-//Route::get('kalsjflkajsdklfjuewrilfjdiouioalsdnfjkdsahiofqjweklfhiusdyfoijasdfnfcyusdofinoeiruwo', );

@@ -16,4 +16,17 @@ class StudyProgram extends Model
     {
         return $this->belongsTo(Department::class);
     }
+
+    public function scopeActive($query)
+    {
+        return $query
+            ->where('start_date', '<', now())
+            ->where('end_date', '>', now());
+    }
+
+    public function scopeOrderById($query, $order = [])
+    {
+        return $query->orderByRaw('array_position(ARRAY['. implode(',', $order ).']::integer[], id)');
+    }
 }
+
