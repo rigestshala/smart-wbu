@@ -42,13 +42,18 @@ class BisSeeder extends Seeder
                     ->update(['personal_email' => $p->personnel_secondary_email]);
             });
 
-        // \DB::connection('bis')
-        //     ->table('admission_form')
-        //     ->select('admission_form_id', 'interested_program_ids')
-        //     ->orderBy('admission_form_id')
-        //     ->each( function($a) {
-        //         \App\Models\AdmissionApplication::find( $a->admission_form_id )
-        //             ->
-        //     })
+        \DB::connection('bis')
+            ->table('admission_form')
+            ->select('admission_form_id', 'interested_program_ids')
+            ->orderBy('admission_form_id')
+            ->each( function($a) {
+                $program_ids = \Str::of($a->interested_program_ids ?? '')->split('/,/')->filter();
+                if( empty($program_ids) ) return;
+
+                $application = \App\Models\AdmissionApplication::find( $a->admission_form_id );
+                if(!$application) return;
+
+                $application->studyPrograms()->attach( $program_ids );
+        });
     }
 }

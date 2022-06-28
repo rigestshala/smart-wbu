@@ -17,10 +17,10 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->string('surname');
-            $table->string('city');
-            $table->string('school');
-            $table->float('average');
-            $table->string('phone');
+            $table->string('city')->nullable();
+            $table->string('school')->nullable();
+            $table->float('average')->nullable();
+            $table->string('phone')->nullable();
             $table->string('email');
 
             $table->softDeletes();

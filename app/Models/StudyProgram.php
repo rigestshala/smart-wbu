@@ -12,6 +12,8 @@ class StudyProgram extends Model
 
     // TODO: Add view and controller to allow UI management for super-admin
 
+    protected $visible = ['id', 'name', 'type'];
+
     public function department(): \Illuminate\Database\Eloquent\Relations\BelongsTo
     {
         return $this->belongsTo(Department::class);

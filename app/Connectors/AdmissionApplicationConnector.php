@@ -5,6 +5,15 @@ namespace App\Connectors;
 class AdmissionApplicationConnector extends Connector
 {
 
+    public $remoteTable = 'admission_form';
+
+
+    protected function modifyQuery($query)
+    {
+        return $query->whereNotNull('name');
+    }
+
+
     public function columnMap()
     {
         return [
@@ -12,6 +21,7 @@ class AdmissionApplicationConnector extends Connector
             'name' => 'name',
             'surname' => 'surname',
             'mobileno' => 'phone',
+            'address_city' => 'city',
             'email' => 'email',
             'createdate' => $this->isDate('created_at'),
             'deletedflag' => $this->trueIsNow('deleted_at'),
