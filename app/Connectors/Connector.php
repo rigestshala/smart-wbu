@@ -14,6 +14,8 @@ class Connector
     {
         $class = get_called_class();
         (new $class)->transfer($batchSize);
+
+        echo "$class has finished running.\n";
     }
 
     public function setModel($model)
