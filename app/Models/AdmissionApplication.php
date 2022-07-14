@@ -18,10 +18,16 @@ class AdmissionApplication extends Model
         'average',
         'phone',
         'email',
+        'visit',
     ];
 
     public function studyPrograms()
     {
         return $this->belongsToMany(StudyProgram::class, 'admission_study_programs', 'admission_application_id', 'program_id');
+    }
+
+    public function studentScholarshipTypes()
+    {
+        return $this->belongsToMany(StudentScholarshipType::class, 'admission_scholarships', 'admission_application_id', 'scholarship_id');
     }
 }

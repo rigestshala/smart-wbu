@@ -54,6 +54,12 @@ class Connector
                 $translatedRows = array_map([$this, 'translate'], $rows->toArray());
                 \DB::table($this->getTable())->insert($translatedRows);
             });
+
+        $nextId = \DB::table($this->getTable())->max('id') + 1;
+
+        \DB::update(
+            \DB::raw("ALTER SEQUENCE {$this->getTable()}_id_seq RESTART WITH {$nextId}")
+        );
     }
 
     protected function modifyQuery($query)

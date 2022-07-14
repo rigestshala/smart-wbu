@@ -2,10 +2,12 @@
 
 namespace App\Http\Controllers\Api;
 
+
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Mail\AdmissionApplicationMail;
 use App\Models\AdmissionApplication;
+use App\Models\StudentScholarshipType;
 use App\Models\StudyProgram;
 use Illuminate\Support\Facades\Mail;
 
@@ -32,6 +34,15 @@ class AdmissionApplicationController extends Controller
         });
         return \Response::json( $studyPrograms->toJson());
     }
+
+
+    public function getScholarships()
+    {
+        $student_scholarships = StudentScholarshipType::where('status', true)->get();
+
+        return \Response::json( $student_scholarships->toJson());
+    }
+
 
     public function createApplication(Request $request)
     {
@@ -64,9 +75,12 @@ class AdmissionApplicationController extends Controller
         Mail::to( ...$emailsToNotify )->send(new AdmissionApplicationMail());
     
         $program_ids = $request->input('program_ids');
-    
         $application->studyPrograms()->attach( $program_ids );
+
+        $scholarship_ids = $request->input('scholarship_ids');
+        $application->studentScholarshipTypes()->attach( $scholarship_ids );
     
         return response()->json(['success' => 'Aplikimi u krye me sukses!']);
     }
+
 }

@@ -22,6 +22,7 @@ return new class extends Migration
             $table->float('average')->nullable();
             $table->string('phone')->nullable();
             $table->string('email');
+            $table->boolean('visit')->nullable();
 
             $table->softDeletes();
             $table->timestamps();

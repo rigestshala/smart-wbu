@@ -16,3 +16,5 @@ use App\Http\Controllers\Api\AdmissionApplicationController;
 Route::get('programs', [AdmissionApplicationController::class, 'getPrograms']);
   
 Route::post('apliko', [AdmissionApplicationController::class, 'createApplication']);
+
+Route::get('scholarships', [AdmissionApplicationController::class, 'getScholarships']);

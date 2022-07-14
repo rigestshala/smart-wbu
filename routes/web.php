@@ -16,6 +16,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PersonnelController;
 use App\Http\Controllers\StudentController;
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\DisplayController;
 use Illuminate\Support\Facades\Auth;
 use Intervention\Image\Facades\Image;
 
@@ -31,6 +32,9 @@ Route::middleware(['auth'])->group(function () {
   Route::resource('personnel', PersonnelController::class)
   ->only(['store', 'create', 'index', 'update', 'show']);
 
+  Route::resource('admission', DisplayController::class)
+  ->only(['index', 'show']);
+
   Route::get('/photo/{accountType}/{image}.{dim}', function($accountType, $image, $dim){
     $imageFile = storage_path("app/photos/{$accountType}/{$dim}/{$image}.jpg");
     
@@ -42,6 +46,7 @@ Route::middleware(['auth'])->group(function () {
     'image'=> '[a-zA-z0-9]+',
     'dim' => 'thumb|mid|detail|big|orig'
   ]);
+
 });
 
 Auth::routes(['register' => false]);
