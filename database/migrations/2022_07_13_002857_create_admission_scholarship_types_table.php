@@ -13,11 +13,11 @@ return new class extends Migration
      */
     public function up()
     {
-        Schema::create('student_scholarship_types', function (Blueprint $table) {
+        Schema::create('admission_scholarship_types', function (Blueprint $table) {
             $table->id();
             $table->string('name');
-            $table->boolean('status');
             $table->integer('percentage')->nullable();
+            $table->boolean('active');
         });
     }
 
@@ -28,6 +28,6 @@ return new class extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('student_scholarship_types');
+        Schema::dropIfExists('admission_scholarship_types');
     }
 };

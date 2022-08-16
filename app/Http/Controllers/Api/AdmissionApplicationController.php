@@ -7,7 +7,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Mail\AdmissionApplicationMail;
 use App\Models\AdmissionApplication;
-use App\Models\StudentScholarshipType;
+use App\Models\AdmissionScholarshipType;
 use App\Models\StudyProgram;
 use Illuminate\Support\Facades\Mail;
 
@@ -38,7 +38,7 @@ class AdmissionApplicationController extends Controller
 
     public function getScholarships()
     {
-        $student_scholarships = StudentScholarshipType::where('status', true)->get();
+        $student_scholarships = AdmissionScholarshipType::where('active', true)->get();
 
         return \Response::json( $student_scholarships->toJson());
     }
@@ -78,7 +78,7 @@ class AdmissionApplicationController extends Controller
         $application->studyPrograms()->attach( $program_ids );
 
         $scholarship_ids = $request->input('scholarship_ids');
-        $application->studentScholarshipTypes()->attach( $scholarship_ids );
+        $application->admissionScholarshipTypes()->attach( $scholarship_ids );
     
         return response()->json(['success' => 'Aplikimi u krye me sukses!']);
     }

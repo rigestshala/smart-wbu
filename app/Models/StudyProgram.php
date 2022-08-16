@@ -19,6 +19,11 @@ class StudyProgram extends Model
         return $this->belongsTo(Department::class);
     }
 
+    public function languages(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(Admission::class);
+    }
+
     public function scopeActive($query)
     {
         return $query

@@ -1,24 +1,278 @@
-<x-layout :title="$admission->name . ' ' . $admission->surname">
-    <div class="flex flex-col lg:flex-row">
-        <div x-data="{ tab: window.location.hash ? window.location.hash.substring(1) : 'general' }"
-             class="flex flex-col-reverse lg:flex-row w-full gap-5">
-            <div class="table-container w-full lg:w-4/5">
-                {{-- <form action="{{ route('personnel.update', $personnel->id) }}" method="POST" enctype="multipart/form-data">
-                    @csrf
-                    @method('PATCH')
-                    @foreach(['general', 'education', 'training', 'language', 'appointments', 'publications', 'contact', 'documents', 'photo'] as $key)
-                        <div class="mx-auto" x-show="tab == '{{ $key }}'">
-                            @include("personnel.tabs.{$key}")
-                        </div>
-                    @endforeach
-                    <div class="float-right py-4 pr-3">
-                        <x-primary-button type="submit">Update Profile</x-primary-button>
-                    </div>
-                </form> --}}
+<x-layout :title="$applicant->name . ' ' . $applicant->surname">
+    {{-- <x-slot:action>
+        <x-primary-button x-data="{}"
+                          class="flex gap-2"
+                          @click="window.location = '{{ route('admission.create', $applicant->id) }}'">
+            @svg('icons/plus', 'h-6 w-6') SEND TO ADMISSION
+        </x-primary-button>
+    </x-slot:action> --}}
+    <div class="flex justify-end mb-4">
+        <x-primary-button x-data="{}"
+            class="flex gap-2"
+            @click="window.location = '{{ route('admission.create', $applicant->id) }}'">
+            @svg('icons/plus', 'h-6 w-6') SEND TO ADMISSION
+        </x-primary-button>
+    </div>
+    <div class="w-full rounded-lg bg-gray-50 shadow mb-6">
+        <div class="px-8 py-5">
+            <div class="text-gray-500 font-semibold mb-4">
+                General Information
             </div>
-            {{-- <div class="sidebar w-full lg:w-1/5 mb-4">
-                @include('personnel.components.right-sidebar')
-            </div> --}}
+            <div class="flex items-center justify-start border-b border-gray-200 text-gray-600 text-sm mb-4">
+                <div class="w-1/2 lg:w-1/3">
+                    <div class="font-semibold text-gray-700">
+                        Name - Surname <span class="float-right mr-2">:</span>
+                    </div>
+                </div>
+                <div class="w-1/2 lg:w-2/3">
+                   {{ $applicant->name}} {{ $applicant->surname}}
+                </div>
+            </div>
+            <div class="flex items-center justify-start border-b border-gray-200 text-gray-600 text-sm mb-4">
+                <div class="w-1/2 lg:w-1/3">
+                    <div class="font-semibold text-gray-700">
+                        Gender <span class="float-right mr-2">:</span>
+                    </div>
+                </div>
+                <div class="w-1/2 lg:w-2/3">
+                   
+                </div>
+            </div>
+            <div class="flex items-center justify-start border-b border-gray-200 text-gray-600 text-sm mb-4">
+                <div class="w-1/2 lg:w-1/3">
+                    <div class="font-semibold text-gray-700">
+                        Birthdate <span class="float-right mr-2">:</span>
+                    </div>
+                </div>
+                <div class="w-1/2 lg:w-2/3">
+                   
+                </div>
+            </div>
+            <div class="flex items-center justify-start border-b border-gray-200 text-gray-600 text-sm mb-4">
+                <div class="w-1/2 lg:w-1/3">
+                    <div class="font-semibold text-gray-700">
+                        Birth Place <span class="float-right mr-2">:</span>
+                    </div>
+                </div>
+                <div class="w-1/2 lg:w-2/3">
+                     
+                </div>
+            </div>
+            <div class="flex items-center justify-start border-b border-gray-200 text-gray-600 text-sm mb-4">
+                <div class="w-1/2 lg:w-1/3">
+                    <div class="font-semibold text-gray-700">
+                        Nationality <span class="float-right mr-2">:</span>
+                    </div>
+                </div>
+                <div class="w-1/2 lg:w-2/3">
+                   
+                </div>
+            </div>
+            <div class="flex items-center justify-start border-b border-gray-200 text-gray-600 text-sm mb-4">
+                <div class="w-1/2 lg:w-1/3">
+                    <div class="font-semibold text-gray-700">
+                        Father's Name <span class="float-right mr-2">:</span>
+                    </div>
+                </div>
+                <div class="w-1/2 lg:w-2/3">
+                   
+                </div>
+            </div>
+            <div class="flex items-center justify-start border-b border-gray-200 text-gray-600 text-sm mb-4">
+                <div class="w-1/2 lg:w-1/3">
+                    <div class="font-semibold text-gray-700">
+                        Mother's Name <span class="float-right mr-2">:</span>
+                    </div>
+                </div>
+                <div class="w-1/2 lg:w-2/3">
+                   
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-5 mb-5">
+        <div class="w-full rounded-lg bg-gray-50 shadow">
+            <div class="px-8 py-5">
+                <div class="text-gray-500 font-semibold mb-4">
+                    Address Information
+                </div>
+                <div class="flex items-center justify-start border-b border-gray-200 text-gray-600 text-sm mb-4">
+                    <div class="w-1/2 lg:w-1/3">
+                        <div class="font-semibold text-gray-700">
+                            Address <span class="float-right mr-2">:</span>
+                        </div>
+                    </div>
+                    <div class="w-1/2 lg:w-2/3">
+                    
+                    </div>
+                </div>
+                <div class="flex items-center justify-start border-b border-gray-200 text-gray-600 text-sm mb-4">
+                    <div class="w-1/2 lg:w-1/3">
+                        <div class="font-semibold text-gray-700">
+                            City <span class="float-right mr-2">:</span>
+                        </div>
+                    </div>
+                    <div class="w-1/2 lg:w-2/3">
+                        {{ $applicant->city }}
+                    </div>
+                </div>
+                <div class="flex items-center justify-start border-b border-gray-200 text-gray-600 text-sm mb-4">
+                    <div class="w-1/2 lg:w-1/3">
+                        <div class="font-semibold text-gray-700">
+                            Country <span class="float-right mr-2">:</span>
+                        </div>
+                    </div>
+                    <div class="w-1/2 lg:w-2/3">
+                    
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="w-full rounded-lg bg-gray-50 shadow">
+            <div class="px-8 py-5">
+                <div class="text-gray-500 font-semibold mb-4">
+                    Contact Information
+                </div>
+                <div class="flex items-center justify-start border-b border-gray-200 text-gray-600 text-sm mb-4">
+                    <div class="w-1/2 lg:w-1/3">
+                        <div class="font-semibold text-gray-700">
+                            Tel. No.<span class="float-right mr-2">:</span>
+                        </div>
+                    </div>
+                    <div class="w-1/2 lg:w-2/3">
+                    
+                    </div>
+                </div>
+                <div class="flex items-center justify-start border-b border-gray-200 text-gray-600 text-sm mb-4">
+                    <div class="w-1/2 lg:w-1/3">
+                        <div class="font-semibold text-gray-700">
+                            Mobile No. <span class="float-right mr-2">:</span>
+                        </div>
+                    </div>
+                    <div class="w-1/2 lg:w-2/3">
+                       {{ $applicant->phone }}
+                    </div>
+                </div>
+                <div class="flex items-center justify-start border-b border-gray-200 text-gray-600 text-sm mb-4">
+                    <div class="w-1/2 lg:w-1/3">
+                        <div class="font-semibold text-gray-700">
+                            E-mail <span class="float-right mr-2">:</span>
+                        </div>
+                    </div>
+                    <div class="w-1/2 lg:w-2/3">
+                        {{ $applicant->email }}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="w-full rounded-lg bg-gray-50 shadow mb-6">
+        <div class="px-8 py-5">
+            <div class="text-gray-500 font-semibold mb-4">
+                Previous Education
+            </div>
+            <div class="flex items-center justify-start border-b border-gray-200 text-gray-600 text-sm mb-4">
+                <div class="w-1/2 lg:w-1/3">
+                    <div class="font-semibold text-gray-700">
+                        Education Type <span class="float-right mr-2">:</span>
+                    </div>
+                </div>
+                <div class="w-1/2 lg:w-2/3">
+                    -
+                </div>
+            </div>
+            <div class="flex items-center justify-start border-b border-gray-200 text-gray-600 text-sm mb-4">
+                <div class="w-1/2 lg:w-1/3">
+                    <div class="font-semibold text-gray-700">
+                        School/University Name <span class="float-right mr-2">:</span>
+                    </div>
+                </div>
+                <div class="w-1/2 lg:w-2/3">
+                   {{ $applicant->school }}
+                </div>
+            </div>
+            <div class="flex items-center justify-start border-b border-gray-200 text-gray-600 text-sm mb-4">
+                <div class="w-1/2 lg:w-1/3">
+                    <div class="font-semibold text-gray-700">
+                        University Program <span class="float-right mr-2">:</span>
+                    </div>
+                </div>
+                <div class="w-1/2 lg:w-2/3">
+                   
+                </div>
+            </div>
+            <div class="flex items-center justify-start border-b border-gray-200 text-gray-600 text-sm mb-4">
+                <div class="w-1/2 lg:w-1/3">
+                    <div class="font-semibold text-gray-700">
+                        City <span class="float-right mr-2">:</span>
+                    </div>
+                </div>
+                <div class="w-1/2 lg:w-2/3">
+                     {{ $applicant->city }}
+                </div>
+            </div>
+            <div class="flex items-center justify-start border-b border-gray-200 text-gray-600 text-sm mb-4">
+                <div class="w-1/2 lg:w-1/3">
+                    <div class="font-semibold text-gray-700">
+                        Country <span class="float-right mr-2">:</span>
+                    </div>
+                </div>
+                <div class="w-1/2 lg:w-2/3">
+                   
+                </div>
+            </div>
+            <div class="flex items-center justify-start border-b border-gray-200 text-gray-600 text-sm mb-4">
+                <div class="w-1/2 lg:w-1/3">
+                    <div class="font-semibold text-gray-700">
+                        Registration Year <span class="float-right mr-2">:</span>
+                    </div>
+                </div>
+                <div class="w-1/2 lg:w-2/3">
+                   
+                </div>
+            </div>
+            <div class="flex items-center justify-start border-b border-gray-200 text-gray-600 text-sm mb-4">
+                <div class="w-1/2 lg:w-1/3">
+                    <div class="font-semibold text-gray-700">
+                        Graduation Year <span class="float-right mr-2">:</span>
+                    </div>
+                </div>
+                <div class="w-1/2 lg:w-2/3">
+                   
+                </div>
+            </div>
+            <div class="flex items-center justify-start border-b border-gray-200 text-gray-600 text-sm mb-4">
+                <div class="w-1/2 lg:w-1/3">
+                    <div class="font-semibold text-gray-700">
+                        Average <span class="float-right mr-2">:</span>
+                    </div>
+                </div>
+                <div class="w-1/2 lg:w-2/3">
+                    {{ $applicant->average }}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="w-full rounded-lg bg-gray-50 shadow mb-6">
+        <div class="px-8 py-5">
+            <div class="text-gray-500 font-semibold mb-4">
+                Language Information
+            </div>
+            
+        </div>
+    </div>
+
+    <div class="w-full rounded-lg bg-gray-50 shadow mb-6">
+        <div class="px-8 py-5">
+            <div class="text-gray-500 font-semibold mb-4">
+                Interested Programs
+            </div>
+            <div class="text-gray-600 text-sm font-semibold">
+                Bachelor në Teknologji Informacioni dhe Komunikimi
+            </div>
         </div>
     </div>
 </x-layout>

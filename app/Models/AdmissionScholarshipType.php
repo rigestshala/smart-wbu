@@ -5,15 +5,15 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class StudentScholarshipType extends Model
+class AdmissionScholarshipType extends Model
 {
     use HasFactory;
 
-    protected $table = 'student_scholarship_types';
+    protected $table = 'admission_scholarship_types';
 
     protected $fillable = [
         'name',
-        'status',
         'percentage',
+        'active',
     ];
 }

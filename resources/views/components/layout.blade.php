@@ -27,16 +27,15 @@
                 <x-breadcrumbs :title="$title"></x-breadcrumbs>
 
                 <div class="px-8 md:pt-8 py-16">
-                    <div class="flex justify-between items-center mb-8">
+                    {{-- <div class="flex justify-between items-center mb-8">
                         @if(isset($title))
                             <h2 class="text-2xl font-medium">{{ $title }}</h2>
                         @endif
-
+            
                         @if(isset($action))
                             {{ $action }}
                         @endif
-                    </div>
-
+                    </div> --}}
                     <x-status></x-status>
 
                     {{ $slot }}

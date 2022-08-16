@@ -1,0 +1,93 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     *
+     * @return void
+     */
+    public function up()
+    {
+        Schema::create('admissions', function (Blueprint $table) {
+            $table->id();
+            $table->integer('admission_application_id')->unsigned();
+            $table->string('name');
+            $table->string('surname');
+            $table->string('father_name')->nullable();
+            $table->string('gender');
+            $table->date('birthdate');
+            $table->string('birthplace_district')->nullable();
+            $table->string('birthplace_municipality')->nullable();
+            $table->string('birthplace_city')->nullable();
+            $table->integer('birthplace_country_id')->unsigned();
+            $table->string('id_document_type');
+            $table->string('id_personal_number')->nullable();
+            $table->string('marital_status');
+            $table->string('blood')->nullable();
+            $table->integer('citizenship')->unsigned();
+            $table->integer('second_citizenship')->unsigned()->nullable();
+            $table->string('personal_email')->nullable();
+            $table->string('phone')->nullable();
+
+            $table->string('father_profession', 100)->nullable();
+            $table->string('father_phone', 30)->nullable();
+            $table->string('father_current_occupation', 100)->nullable();
+            $table->string('mother_profession', 100)->nullable();
+            $table->string('mother_phone', 30)->nullable();
+            $table->string('mother_current_occupation', 100)->nullable();
+            $table->string('home_phone', 30)->nullable();
+
+            $table->string('address',100)->nullable();
+            $table->string('address_city',100)->nullable();
+            $table->string('address_district',100)->nullable();
+            $table->string('address_municipality',100)->nullable();
+            $table->integer('address_country_id')->unsigned()->nullable();
+
+            $table->string('family_address',100)->nullable();
+            $table->string('family_address_city',100)->nullable();
+            $table->string('family_address_district',100)->nullable();
+            $table->string('family_address_municipality',100)->nullable();
+            $table->integer('family_address_country_id')->unsigned()->nullable();
+
+            
+            $table->float('discount_percent')->default('0.00')->nullable();
+            $table->integer('scholarship_id')->unsigned();
+            $table->float('scholarship_percent')->default('0.00')->nullable();
+
+            $table->integer('study_program_id')->unsigned();
+            $table->boolean('graduated_from_beder');
+            $table->string('note')->nullable();
+
+            $table->float('calculated_fee')->nullable();
+            $table->float('actual_fee')->nullable();
+
+            $table->timestamps();
+            $table->softDeletes();
+
+            $table->foreign('admission_application_id')->references('id')->on('admission_applications')->onDelete('SET NULL');
+            $table->foreign('birthplace_country_id')->references('country_id')->on('countries')->onDelete('SET NULL');
+            $table->foreign('citizenship')->references('country_id')->on('countries')->onDelete('SET NULL');
+            $table->foreign('second_citizenship')->references('country_id')->on('countries')->onDelete('SET NULL');
+            $table->foreign('address_country_id')->references('country_id')->on('countries')->onDelete('SET NULL');
+            $table->foreign('family_address_country_id')->references('country_id')->on('countries')->onDelete('SET NULL');
+            $table->foreign('scholarship_id')->references('id')->on('admission_scholarship_types')->onDelete('SET NULL');
+            $table->foreign('study_program_id')->references('id')->on('study_programs')->onDelete('SET NULL');
+
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     *
+     * @return void
+     */
+    public function down()
+    {
+        Schema::dropIfExists('admissions');
+    }
+};

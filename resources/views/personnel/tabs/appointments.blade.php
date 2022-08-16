@@ -34,13 +34,27 @@
                     class="rounded-t-md p-2 shrink-0 font-semibold" 
                     :class="{ 'border-x-2 border-t-2 border-gray-200 text-green-500': active === true, 'border-b-2':  active === false }" 
                     @click="active=true">
-                    &#10003; Active
+                    <div class="flex items-center">
+                        <div>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                            </svg>
+                        </div>
+                        <div> Active</div>
+                    </div> 
                 </a>
                 <a href="#" type="button" 
                     class="rounded-t-md p-2 shrink-0 font-semibold" 
                     :class="{ 'border-x-2 border-t-2': active === false, 'border-b-2':  active === true, 'hidden': hideNotActive}" 
                     @click="active=false">
-                    &#128337; Not Active
+                    <div class="flex items-center space-x-1">
+                        <div>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd" />
+                            </svg>
+                        </div>
+                        <div>Not Active</div>
+                    </div> 
                 </a>
                 <div class="w-full border-b-2"></div>
             </div>

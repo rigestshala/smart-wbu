@@ -1,11 +1,18 @@
 <x-layout title="Personnel Management">
-    <x-slot:action>
+    {{-- <x-slot:action>
         <x-primary-button x-data="{}"
                           class="flex gap-2"
                           @click="window.location = '{{ route('personnel.create') }}'">
             @svg('icons/user-plus', 'h-6 w-6') Add Personnel
         </x-primary-button>
-    </x-slot:action>
+    </x-slot:action> --}}
+    <div class="flex justify-end mb-4">
+        <x-primary-button x-data="{}"
+                          class="flex gap-2"
+                          @click="window.location = '{{ route('personnel.create') }}'">
+            @svg('icons/user-plus', 'h-6 w-6') Add Personnel
+        </x-primary-button>
+    </div>
     <div class="relative z-0 overflow-x-hidden shadow-md rounded-lg">
         <table class="w-full text-sm text-left text-gray-50">
             <thead class="text-xs text-gray-100 uppercase bg-gray-500">
@@ -22,7 +29,7 @@
             <tbody>
             @foreach($personnel as $p)
                 <tr class="border-b text-neutral-500 even:bg-neutral-50 odd:bg-neutral-200 hover:bg-gray-700 hover:text-gray-100 transition-colors cursor-pointer"
-                    @click="window.location = {{ route('personnel.show', $p->id) }}">
+                    onclick="window.location.href = '{{ route('personnel.show', $p->id) }}'">
                     <td class="px-6 py-1">{{ $p->title }}</td>
                     <td class="px-6 py-1">{{ $p->first_name }} {{ $p->last_name }}</td>
                     <td class="px-6 py-1">{{ $p->email }}</td>

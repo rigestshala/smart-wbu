@@ -26,8 +26,9 @@ class AdmissionApplication extends Model
         return $this->belongsToMany(StudyProgram::class, 'admission_study_programs', 'admission_application_id', 'program_id');
     }
 
-    public function studentScholarshipTypes()
+    public function admissionScholarshipTypes()
     {
-        return $this->belongsToMany(StudentScholarshipType::class, 'admission_scholarships', 'admission_application_id', 'scholarship_id');
+        return $this->belongsToMany(AdmissionScholarshipType::class, 'admission_application_scholarships', 'admission_application_id', 'scholarship_id');
     }
+    
 }

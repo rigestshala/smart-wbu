@@ -10,7 +10,7 @@
         {{ $attributes
             ->filter(fn ($val, $key) => $key !== 'value')
             ->merge([
-               'class' => "focus:ring-indigo-500 focus:border-indigo-500 flex-1 block w-full rounded-md sm:text-sm border-gray-300",
+               'class' => "focus:ring-indigo-500 focus:border-indigo-500 flex-1 block w-full rounded-md text-sm border-gray-300",
                'value' => old( $attributeName ) ?: ($value ?? null),
             ]) }}>
 
