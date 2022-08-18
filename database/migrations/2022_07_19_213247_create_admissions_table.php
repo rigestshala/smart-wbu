@@ -66,6 +66,8 @@ return new class extends Migration
             $table->float('calculated_fee')->nullable();
             $table->float('actual_fee')->nullable();
 
+            $table->string('status')->default('admitted');
+
             $table->timestamps();
             $table->softDeletes();
 

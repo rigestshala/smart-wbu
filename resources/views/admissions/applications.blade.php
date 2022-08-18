@@ -59,7 +59,7 @@
                     <td class="px-6 py-1" x-text="application.city"></td>
                     <td class="px-6 py-1" x-text="application.average"></td>
                     <td class="px-6 py-1">Program Type</td>
-                    <td class="px-6 py-1"><span class="bg-blue-100 text-blue-800 text-sm font-medium mr-2 px-2.5 py-0.5 rounded dark:bg-blue-200 dark:text-blue-800">Waiting</span></td>
+                    <td class="px-6 py-1"><span class="bg-blue-100 text-blue-800 text-sm font-medium mr-2 px-2.5 py-0.5 rounded dark:bg-blue-200 dark:text-blue-800" x-text="application.status"></span></td>
                     <td class="px-6 py-1" @click.stop="showDeleteApplicationConfirm(application.id)">@svg('icons/trash', 'h-5 w-5 text-red-500')</td>
                 </tr>
             </template>

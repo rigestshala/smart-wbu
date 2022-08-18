@@ -22,7 +22,7 @@ class AdmissionController extends Controller
 
     public function applications(){
         
-        $applications = AdmissionApplication::orderBy('id', 'DESC')->paginate(20);
+        $applications = AdmissionApplication::where('status', 'waiting')->orderBy('id', 'DESC')->paginate(20);
 
         return view('admissions.applications', compact('applications'));
     }
@@ -65,7 +65,7 @@ class AdmissionController extends Controller
         return response()->json("Application by {$admissionApplication->name} {$admissionApplication->surname} was successfully deleted");
     }
 
-    public function store(Request $request)
+    public function store(Request $request, $id)
     {
         // dd($request->input());
         $this->validateAdmission();
@@ -74,9 +74,13 @@ class AdmissionController extends Controller
         $language = $request->input('language');
         // dd($aplicantData);
         $admission = Admission::create($aplicantData);
-        $admission->languages()->createMany($language);
-
-
+        if($language){ 
+            $admission->languages()->createMany($language);
+        }
+        
+        $application = AdmissionApplication::findOrFail($id);
+        $application->status = 'admitted';
+        $application->save();
 
         return redirect()->route('admissions.index')
             ->with('status', 'Admission created successfully!');

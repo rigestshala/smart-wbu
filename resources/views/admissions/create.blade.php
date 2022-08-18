@@ -5,7 +5,7 @@
             class="flex flex-col-reverse lg:flex-row w-full gap-5">
     
             <div class="table-container w-full lg:w-4/5">
-                <form action="{{ route('admissions.store') }}" method="POST" enctype="multipart/form-data">
+                <form action="{{ route('admissions.store', $application->id) }}" method="POST" enctype="multipart/form-data">
                     @csrf
                     @php
                         $admission = new App\Models\Admission

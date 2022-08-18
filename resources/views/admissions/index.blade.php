@@ -20,7 +20,7 @@
                     <td class="px-6 py-1"></td>
                     <td class="px-6 py-1">{{ $admission->study_program->type }}</td>
                     <td class="px-6 py-1">{{ $admission->study_program->name }}</td>
-                    <td class="px-6 py-1"> <span class="bg-green-100 text-green-800 text-sm font-medium mr-2 px-3 py-0.5 rounded-full dark:bg-green-200 dark:text-green-900">Accepted</span> </td>
+                    <td class="px-6 py-1"> <span class="bg-green-100 text-green-800 text-sm font-medium mr-2 px-3 py-0.5 rounded-full dark:bg-green-200 dark:text-green-900">{{ $admission->status  }}</span> </td>
                 </tr>
             @endforeach
             </tbody>
