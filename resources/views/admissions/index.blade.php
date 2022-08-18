@@ -1,4 +1,4 @@
-<x-layout title="Admissions List">
+<x-layout title="Admissions">
     <div class="relative z-0 overflow-x-hidden shadow-md rounded-lg">
         <table class="w-full text-sm text-left text-gray-50">
             <thead class="text-xs text-gray-100 uppercase bg-gray-500">
@@ -8,7 +8,11 @@
                 <th scope="col" class="px-6 py-3">Accepted Date</th>
                 <th scope="col" class="px-6 py-3">Program Type</th>
                 <th scope="col" class="px-6 py-3">Program</th>
-                <th scope="col" class="px-6 py-3">Registration Status</th>
+                @if (in_array('bis_admission', Auth::user()->roles))
+                    <th scope="col" class="px-6 py-3">Registration Status</th>
+                @elseif (in_array('bis_student_affairs', Auth::user()->roles))
+                    <th scope="col" class="px-6 py-3">Registration Status</th>
+                @endif
             </tr>
             </thead>
             <tbody>
@@ -19,8 +23,12 @@
                     <td class="px-6 py-1">{{ $admission->name }} {{ $admission->surname }}</td>
                     <td class="px-6 py-1"></td>
                     <td class="px-6 py-1">{{ $admission->study_program->type }}</td>
-                    <td class="px-6 py-1">{{ $admission->study_program->name }}</td>
-                    <td class="px-6 py-1"> <span class="bg-green-100 text-green-800 text-sm font-medium mr-2 px-3 py-0.5 rounded-full dark:bg-green-200 dark:text-green-900">{{ $admission->status  }}</span> </td>
+                    <td class="px-6 py-1">{{ $admission->study_program->name_en }}</td>
+                    @if (in_array('bis_admission', Auth::user()->roles))
+                        <td class="px-6 py-1"> <span class="@if ($admission->status == 'waiting') bg-blue-100 text-blue-800 @else bg-green-100 text-green-800 @endif text-sm font-medium mr-2 px-3 py-0.5 rounded-full">{{ $admission->status == 'waiting' ? 'Admitted' : ucwords($admission->status) }}</span> </td>
+                    @elseif (in_array('bis_student_affairs', Auth::user()->roles))
+                        <td class="px-6 py-1"> <span class="@if ($admission->status == 'waiting') bg-blue-100 text-blue-800 @else bg-green-100 text-green-800 @endif text-sm font-medium mr-2 px-3 py-0.5 rounded-full">{{ ucwords($admission->status)  }}</span> </td>
+                    @endif
                 </tr>
             @endforeach
             </tbody>

@@ -72,7 +72,7 @@
     $menuItems = [
       // 'Dashboard' => [ 'link' => '/dashboard', 'icon' => 'icons/dashboard' ],
       'Students' => [ 'link' => route('student.index'), 'icon' => 'icons/academic', 'roles' => ['bis_student_affairs']],
-      'Registrations' => [ 'link' => route('student.create'), 'icon' => 'icons/user-plus', 'roles' => ['bis_student_affairs'] ],
+      'Registrations' => [ 'link' => route('admissions.index'), 'icon' => 'icons/user-plus', 'roles' => ['bis_student_affairs'] ],
       'Personnel' => [ 'link' => route('personnel.index'), 'icon' => 'icons/user-plus', 'roles' => ['bis_human_resources'] ],
       'Applications' => [ 'link' => route('applications.index'), 'icon' => 'icons/user-plus', 'roles' => ['bis_admission'] ],
       'Admissions' => [ 'link' => route('admissions.index'), 'icon' => 'icons/user-plus', 'roles' => ['bis_admission'] ],

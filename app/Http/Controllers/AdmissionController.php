@@ -15,7 +15,7 @@ class AdmissionController extends Controller
 {
     public function index(){
         
-        $admissions = Admission::with('study_program')->paginate(20);
+        $admissions = Admission::with('study_program')->orderBy('id', 'DESC')->paginate(20);
 
         return view('admissions.index', compact('admissions'));
     }
@@ -70,10 +70,10 @@ class AdmissionController extends Controller
         // dd($request->input());
         $this->validateAdmission();
 
-        $aplicantData = $request->input();
+        $applicantData = $request->input();
         $language = $request->input('language');
         // dd($aplicantData);
-        $admission = Admission::create($aplicantData);
+        $admission = Admission::create($applicantData);
         if($language){ 
             $admission->languages()->createMany($language);
         }
