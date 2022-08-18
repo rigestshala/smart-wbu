@@ -20,11 +20,11 @@ class AdmissionController extends Controller
         return view('admissions.index', compact('admissions'));
     }
 
-    public function applicants(){
+    public function applications(){
         
-        $applicants = DB::table('admission_applications')->orderBy('id', 'DESC')->paginate(20);
+        $applications = AdmissionApplication::orderBy('id', 'DESC')->paginate(20);
 
-        return view('admissions.applicants', compact('applicants'));
+        return view('admissions.applications', compact('applications'));
     }
 
     public function show($id)
@@ -34,10 +34,10 @@ class AdmissionController extends Controller
         ]);
     }
 
-    public function show_applicant($id)
+    public function show_application($id)
     {
         return view('admissions.show', [
-            'applicant' => AdmissionApplication::findOrFail($id)
+            'application' => AdmissionApplication::findOrFail($id)
         ]);
     }
 
@@ -48,12 +48,21 @@ class AdmissionController extends Controller
     
         $order = array_merge($order_b, $order_m);
         return view('admissions.create', [
-            'applicant' => AdmissionApplication::findOrFail($id),
+            'application' => AdmissionApplication::findOrFail($id),
             'countries' => Country::all(),
             'admissionLanguages' =>  \DB::table('student_languages')->select('id', 'name')->get(),
             'admissionScholarships' =>  \DB::table('admission_scholarship_types')->select('id', 'name')->where('active', true)->get(),
             'studyPrograms' => StudyProgram::active()->orderById($order)->get(),
         ]);
+    }
+
+    public function destroy(Request $request)
+    {
+        $admissionApplicationId = $request->input('id');
+        $admissionApplication = AdmissionApplication::findOrFail($admissionApplicationId);
+        $admissionApplication->delete();
+
+        return response()->json("Application by {$admissionApplication->name} {$admissionApplication->surname} was successfully deleted");
     }
 
     public function store(Request $request)
@@ -149,9 +158,9 @@ class AdmissionController extends Controller
             // 'university.program' => 'required_with:university.school_name|string|min:1|max:100',
             // 'university.matriculation_no' => 'required_with:university.school_name|string|min:1|max:20', 
 
-            'discount_percent' => 'required|min:1|max:255',
-            'scholarship_id' => 'required|min:1|max:255',
-            'scholarship_percent' => 'required|min:1|max:255',
+            // 'discount_percent' => 'required|min:1|max:255',
+            // 'scholarship_id' => 'required|min:1|max:255',
+            // 'scholarship_percent' => 'required|min:1|max:255',
 
             'study_program_id'  => 'required|min:1|max:255',
             'graduated_from_beder'  => 'required|min:1|max:255',

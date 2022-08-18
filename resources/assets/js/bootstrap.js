@@ -1,6 +1,7 @@
 
 window._ = require('lodash');
 
+window.moment = require('moment')
 /**
  * We'll load jQuery and the Bootstrap jQuery plugin which provides support
  * for JavaScript based Bootstrap features such as modals and tabs. This
@@ -22,6 +23,9 @@ window._ = require('lodash');
 window.axios = require('axios');
 
 window.axios.defaults.headers.common['X-Requested-With'] = 'XMLHttpRequest';
+
+import Swal from 'sweetalert2'
+window.Swal = Swal
 
 /**
  * Next we will register the CSRF Token as a common header with Axios so that

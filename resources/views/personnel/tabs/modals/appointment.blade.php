@@ -12,19 +12,19 @@
     <input type="hidden" x-bind:name="'appointment['+index+'][id]'" x-model="app.id">
 
     <div class="flex flex-col md:flex-row md:items-center pb-1">
-        <div class="md:w-52 font-bold h-6 text-gray-800">Role type</div>
+        <div class="w-1/5 font-bold h-6 text-gray-600">Role type</div>
         @php
              $roleTypeOptions = collect(\App\Models\PersonnelAppointment::$role_type)
                 ->map( fn($t) => ['key'=>$t, 'label' => $t] );
         @endphp
-        <div class="w-full">
+        <div class="w-4/5">
             <x-select x-bind:disabled="!app.is_active" :options="$roleTypeOptions" placeholder="select role type" x-model="app.role_type" x-bind:name="'appointment['+index+'][role_type]'"></x-select>
         </div>
     </div>
 
     <div class="flex flex-col md:flex-row md:items-center pb-1">
-        <div class="md:w-52 font-bold h-6 text-gray-800">Position</div>
-        <div class="w-full">    
+        <div class="w-1/5 font-bold h-6 text-gray-600">Position</div>
+        <div class="w-4/5">    
             <select x-bind:disabled="!app.is_active" x-bind:name="'appointment['+index+'][position]'" placeholder="placeholder" x-model="app.position" class="bg-gray-50 w-full focus:ring-indigo-500 focus:border-indigo-500 flex-1 block rounded-md sm:text-sm border-gray-300">
                 <option value="" selected disabled x-text="'Select an ' + app.role_type + ' position'"></option>
                 <template x-for="type in ['Administrative', 'Academic', 'Council']">
@@ -39,8 +39,8 @@
     </div>
 
     <div class="flex flex-col md:flex-row md:items-center pb-1">
-        <div class="md:w-52 font-bold h-6 text-gray-800">Unit</div>
-        <div class="w-full">
+        <div class="w-1/5 font-bold h-6 text-gray-600">Unit</div>
+        <div class="w-4/5">
             <select x-bind:disabled="!app.is_active" x-bind:name="'appointment['+index+'][unit]'" placeholder="select unit" x-model="app.unit" class="bg-gray-50 w-full focus:ring-indigo-500 focus:border-indigo-500 flex-1 block rounded-md sm:text-sm border-gray-300">
                 <option value="" selected disabled x-text="'Select an ' + app.role_type + ' unit'"></option>
                 <template x-for="type in ['Administrative', 'Academic', 'Council']">
@@ -55,18 +55,18 @@
     </div>
 
     <div class="flex flex-col md:flex-row md:items-center pb-1">
-        <div class="md:w-52 font-bold h-6 text-gray-800">Appointment type</div>
+        <div class="w-1/5 font-bold h-6 text-gray-600">Appointment type</div>
         @php
              $appTypeOptions = collect(\App\Models\PersonnelAppointment::$appointment_type)
                 ->map( fn($t) => ['key'=>$t, 'label' => $t] );
         @endphp
-        <div class="w-full">
+        <div class="w-4/5">
             <x-select x-bind:disabled="!app.is_active" :options="$appTypeOptions" placeholder="select appointment type" x-model="app.appointment_type" x-bind:name="'appointment['+index+'][appointment_type]'"></x-select>
         </div>
     </div>
 
     <div class="flex flex-col md:flex-row md:items-center pb-1">
-        <div class="md:w-44 font-bold h-6 text-gray-800">Is main?</div>
+        <div class="w-1/5 font-bold h-6 text-gray-600">Is main?</div>
         <div class="flex flex-col flex-grow">
             <div class="flex items-center">
                 <input type="radio" :disabled="!app.is_active" x-model="app.is_main" value="1" x-bind:name="'appointment['+index+'][is_main]'" class="w-4 h-4 text-red-900 bg-gray-100 border-gray-300 focus:ring-red-900 _dark:focus:ring-red-900 _dark:ring-offset-gray-800 focus:ring-2 _dark:bg-gray-700 _dark:border-gray-600">
@@ -79,7 +79,7 @@
 
 
     <div class="flex flex-col md:flex-row md:items-center pb-1">
-        <div class="md:w-44 font-bold text-gray-800">Start date:<span class="text-red-500"> *</span></div>
+        <div class="w-1/5 font-bold text-gray-600">Start date</div>
 
         <div class="flex flex-col flex-grow" x-data x-init="() => { if (typeof initDatepicker == 'function'){ initDatepicker() } }">
             <div class="relative">
@@ -104,7 +104,7 @@
     </div>
 
     <div class="flex flex-col md:flex-row md:items-center pb-1">
-        <div class="md:w-44 font-bold text-gray-800">End date:<span class="text-red-500"> *</span></div>
+        <div class="w-1/5 font-bold text-gray-600">End date</div>
 
         <div class="flex flex-col flex-grow" x-data x-init="() => { if (typeof initDatepicker == 'function'){ initDatepicker() } }">
             <div class="relative">

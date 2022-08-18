@@ -86,7 +86,7 @@
 <x-card title="Language Information">
     <div class="p-4 flex flex-col gap-4" 
         x-data="{
-            language: {{ Js::from($student->languageInfo) }},
+            language: {{ Js::from( old('language') ?? $student->languageInfo) }},
             addLanguage(){
                 this.language.push(
                     {
@@ -106,7 +106,8 @@
                 this.language.splice(position, 1);
             }
         }"
-    >
+    x-init="() => { console.log( {{  !$student->languageInfo->isEmpty() ? Js::from($student->languageInfo) : Js::from( old('language') ) }} ) }"
+        >
         <template x-for="(lang, index) in language">
             <div class="mt-1 justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-md bg-gray-50">
                 @include('students.tabs.modals.language')

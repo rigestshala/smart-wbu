@@ -1,24 +1,24 @@
 <x-card title="Previous University">
-     <x-students-inputs::text-input 
+     <x-admissions-inputs::text-input 
         label="University Name" 
         key="university[school_name]"
-        :value="optional($applicant->previousUniversity)->school_name">
-    </x-students-inputs::text-input>
+        :value="optional($application->previousUniversity)->school_name">
+    </x-admissions-inputs::text-input>
 
-    <x-students-inputs::text-input 
+    <x-admissions-inputs::text-input 
         label="City"
         key="university[school_city]"
-        :value="optional($applicant->previousUniversity)->school_city">
-    </x-students-inputs::text-input>
+        :value="optional($application->previousUniversity)->school_city">
+    </x-admissions-inputs::text-input>
     @php
         $countryOptions = $countries->map( fn($c) => ['key' => $c->id, 'label' => $c->country_name ]);
     @endphp
-    <x-students-inputs::select-input 
+    <x-admissions-inputs::select-input 
         label="Country" key="university[school_country_id]"
-        :value="optional($applicant->previousUniversity)->school_country_id"
+        :value="optional($application->previousUniversity)->school_country_id"
         :options="$countryOptions"
         placeholder="Select country">
-    </x-students-inputs::select-input>
+    </x-admissions-inputs::select-input>
 
     <div class="flex flex-col md:flex-row border-b border-gray-200 py-1 my-1 px-2">
         <div class="w-1/4 font-bold mb-1 mx-2 mt-3 text-gray-600">Graduation Date</div>
@@ -35,7 +35,7 @@
                     </div>
                     <input datepicker datepicker-format="yyyy-mm-dd" type="text" name="university[graduation_date]"
                            class="w-full bg-gray-50 focus:ring-indigo-500 pl-10 focus:border-indigo-500 flex-1 block rounded-md sm:text-sm border-gray-300"
-                           placeholder="Select date" value="{{ old('university.graduation_date') ?: optional($applicant->previousUniversity)->graduation_date }}">
+                           placeholder="Select date" value="{{ old('university.graduation_date') ?: optional($application->previousUniversity)->graduation_date }}">
                 </div>
                 @if($errors->has('university.graduation_date'))
                     <small class="font-bold text-red-500">
@@ -46,31 +46,31 @@
         </div>
     </div>
 
-    <x-students-inputs::text-input 
+    <x-admissions-inputs::text-input 
         label="Matriculation Number" 
         key="university[matriculation_no]"
-        :value="optional($applicant->previousUniversity)->matriculation_no">
-    </x-students-inputs::text-input>
-    <x-students-inputs::text-input 
+        :value="optional($application->previousUniversity)->matriculation_no">
+    </x-admissions-inputs::text-input>
+    <x-admissions-inputs::text-input 
         label="Diploma No." 
         key="university[diploma_no]"
-        :value="optional($applicant->previousUniversity)->diploma_no">
-    </x-students-inputs::text-input>
-    <x-students-inputs::text-input 
+        :value="optional($application->previousUniversity)->diploma_no">
+    </x-admissions-inputs::text-input>
+    <x-admissions-inputs::text-input 
         type="number" min="0" step="any" label="Average" 
         key="university[average]"
-        :value="optional($applicant->previousUniversity)->average">
-    </x-students-inputs::text-input>
+        :value="optional($application->previousUniversity)->average">
+    </x-admissions-inputs::text-input>
     @php
         $languageOptions = $admissionLanguages->map( fn($c) => ['key' => $c->id, 'label' => $c->name ]);
     @endphp
-    <x-students-inputs::select-input 
+    <x-admissions-inputs::select-input 
         label="Language of Study" 
         key="university[study_language_id]"
-        :value="optional($applicant->previousUniversity)->study_language_id"
+        :value="optional($application->previousUniversity)->study_language_id"
         :options="$languageOptions"
         placeholder="Select study language">
-    </x-students-inputs::select-input>
+    </x-admissions-inputs::select-input>
 
 </x-card>
 

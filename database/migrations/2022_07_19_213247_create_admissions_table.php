@@ -56,7 +56,7 @@ return new class extends Migration
 
             
             $table->float('discount_percent')->default('0.00')->nullable();
-            $table->integer('scholarship_id')->unsigned();
+            $table->integer('scholarship_id')->unsigned()->nullable();
             $table->float('scholarship_percent')->default('0.00')->nullable();
 
             $table->integer('study_program_id')->unsigned();

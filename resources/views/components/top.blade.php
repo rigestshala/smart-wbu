@@ -10,7 +10,7 @@
   </div> --}}
 
   <!-- Language Selector -->
-  <div class="flex relative items-center hover:bg-gray-50 px-10 cursor-pointer group">
+  {{-- <div class="flex relative items-center hover:bg-gray-50 px-10 cursor-pointer group">
     <div class="flex space-x-3 items-center">
       @svg('icons/translate', 'transition-colors transition-transform transform group-hover:-translate-y-1 text-gray-100 group-hover:text-red-900')
       <div class="flex flex-col">
@@ -22,7 +22,7 @@
       <li class="p-2.5 hover:text-red-900 transition-colors group-hover:text-red-900">English</li>
       <li class="p-2.5 hover:text-red-900 transition-colors group-hover:text-red-900">Shqip</li>
     </ul>
-  </div>
+  </div> --}}
 
   <!-- Hello Message -->
   <div class="flex items-center space-x-3 hover:bg-gray-50 px-10 cursor-pointer group group-hover:text-red-900">

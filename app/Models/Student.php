@@ -15,7 +15,7 @@ class Student extends Model
 
     public static $document = ['Passport','ID Card'];
 
-    public static $blood = ['A Rh-', 'B Rh+', 'B Rh-', 'AB Rh+', 'AB Rh-', '0 Rh+', '0 Rh-'];
+    public static $blood = ['A Rh+', 'A Rh-', 'B Rh+', 'B Rh-', 'AB Rh+', 'AB Rh-', '0 Rh+', '0 Rh-'];
 
     protected $fillable = [
         'first_name',

@@ -1,9 +1,9 @@
 <x-card title="High School">
-    <x-students-inputs::text-input 
+    <x-admissions-inputs::text-input 
         label="High School Name" 
         key="high_school[school_name]"
-        :value="optional($applicant->highSchool)->school_name">
-    </x-students-inputs::text-input>
+        :value="optional($application->highSchool)->school_name">
+    </x-admissions-inputs::text-input>
 
     <div class="flex flex-col md:flex-row border-b border-gray-200 py-1 my-1 px-2">
         <div class="w-1/4 font-bold mx-2 mt-3 text-gray-600">High School Type</div>
@@ -14,7 +14,7 @@
                         <fieldset class="mt-4">
                             <div class="space-y-4 sm:flex sm:items-center sm:space-y-0 sm:space-x-10">
                                 @php
-                                    $schoolType = old('high_school.school_type') !== null ? old('high_school.school_type') : optional($applicant->highSchool)->school_type;
+                                    $schoolType = old('high_school.school_type') !== null ? old('high_school.school_type') : optional($application->highSchool)->school_type;
                                 @endphp
 
                                 @foreach(App\Models\StudentPreviousEducation::$school_types as $key => $label)
@@ -37,21 +37,21 @@
     </div>
 
 
-    <x-students-inputs::text-input 
+    <x-admissions-inputs::text-input 
         label="City" 
         key="high_school[school_city]"
-        :value="optional($applicant->highSchool)->school_city">
-    </x-students-inputs::text-input>
+        :value="optional($application->highSchool)->school_city">
+    </x-admissions-inputs::text-input>
     @php
         $countryOptions = $countries->map( fn($c) => ['key' => $c->id, 'label' => $c->country_name ]);
     @endphp
-    <x-students-inputs::select-input 
+    <x-admissions-inputs::select-input 
         label="Country" 
         key="high_school[school_country_id]"
-        :value="optional($applicant->highSchool)->school_country_id"
+        :value="optional($application->highSchool)->school_country_id"
         :options="$countryOptions"
         placeholder="Select country">
-    </x-students-inputs::select-input>
+    </x-admissions-inputs::select-input>
 
     <div class="flex flex-col md:flex-row border-b border-gray-200 py-1 my-1 px-2">
         <div class="w-1/4 font-bold mx-2 mt-3 mb-1 text-gray-600">Graduation Date</div>
@@ -68,7 +68,7 @@
                     </div>
                     <input datepicker datepicker-format="yyyy-mm-dd" type="text" name="high_school[graduation_date]"
                            class="w-full bg-gray-50 focus:ring-indigo-500 pl-10 focus:border-indigo-500 flex-1 block rounded-md sm:text-sm border-gray-300"
-                           placeholder="Select date" value="{{ old('high_school.graduation_date') ?: optional($applicant->highSchool)->graduation_date }}">
+                           placeholder="Select date" value="{{ old('high_school.graduation_date') ?: optional($application->highSchool)->graduation_date }}">
                 </div>
                 @if($errors->has('high_school.graduation_date'))
                     <small class="font-bold text-red-500">
@@ -79,38 +79,38 @@
         </div>
     </div>
 
-    <x-students-inputs::text-input 
+    <x-admissions-inputs::text-input 
         label="ID No. of State Maturity"
         key="high_school[matriculation_no]"
-        :value="optional($applicant->highSchool)->matriculation_no">
-    </x-students-inputs::text-input>
-    <x-students-inputs::text-input 
+        :value="optional($application->highSchool)->matriculation_no">
+    </x-admissions-inputs::text-input>
+    <x-admissions-inputs::text-input 
         label="Diploma No." 
         key="high_school[diploma_no]"
-        :value="optional($applicant->highSchool)->diploma_no">
-    </x-students-inputs::text-input>
-    <x-students-inputs::text-input 
+        :value="optional($application->highSchool)->diploma_no">
+    </x-admissions-inputs::text-input>
+    <x-admissions-inputs::text-input 
         type="number" min="0" step="any" 
         label="Average" 
         key="high_school[average]"
-        :value="optional($applicant->highSchool)->average">
-    </x-students-inputs::text-input>
-    <x-students-inputs::text-input 
+        :value="optional($application->highSchool)->average">
+    </x-admissions-inputs::text-input>
+    <x-admissions-inputs::text-input 
         type="number" min="0" step="any" 
         label="Average (VKM)" 
         key="high_school[average_vkm]"
-        :value="optional($applicant->highSchool)->average_vkm">
-    </x-students-inputs::text-input>
+        :value="optional($application->highSchool)->average_vkm">
+    </x-admissions-inputs::text-input>
     
     @php
         $languageOptions = $admissionLanguages->map( fn($c) => ['key' => $c->id, 'label' => $c->name ]);
     @endphp
-    <x-students-inputs::select-input 
+    <x-admissions-inputs::select-input 
         label="Language of Study" 
         key="high_school[study_language_id]"
-        :value="optional($applicant->highSchool)->study_language_id"
+        :value="optional($application->highSchool)->study_language_id"
         :options="$languageOptions"
         placeholder="Select study language">
-    </x-students-inputs::select-input>
+    </x-admissions-inputs::select-input>
 
 </x-card>

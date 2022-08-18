@@ -1,30 +1,30 @@
 <x-card title="General Info">
-    <input name="admission_application_id" type="hidden" value="<?php echo $applicant->id; ?>">
+    <input name="admission_application_id" type="hidden" value="<?php echo $application->id; ?>">
 
-    <x-students-inputs::text-input
+    <x-admissions-inputs::text-input
         label="Name" key="name"
-        :value="$applicant->name">
-    </x-students-inputs::text-input>
+        :value="$application->name">
+    </x-admissions-inputs::text-input>
 
-    <x-students-inputs::text-input
+    <x-admissions-inputs::text-input
         label="Surname" key="surname"
-        :value="$applicant->surname">
-    </x-students-inputs::text-input>
+        :value="$application->surname">
+    </x-admissions-inputs::text-input>
  
-    <x-students-inputs::text-input
+    <x-admissions-inputs::text-input
         label="Father's Name" key="father_name"
-        value="{{ $applicant->father_name ?? old('father_name')}}">
-    </x-students-inputs::text-input>
+        value="{{ $application->father_name ?? old('father_name')}}">
+    </x-admissions-inputs::text-input>
 
     @php
         $genderOptions = collect(App\Models\Admission::$gender)->map( fn($o, $k) => ['key' =>$k, 'label' => $o])
     @endphp
-    <x-students-inputs::select-input
+    <x-admissions-inputs::select-input
         label="Gender" key="gender"
-        :value="$applicant->gender"
+        :value="$application->gender"
         :options="$genderOptions"
         placeholder="Select gender">
-    </x-students-inputs::select-input>
+    </x-admissions-inputs::select-input>
 
     <div class="flex flex-col md:flex-row border-b border-gray-200 py-1 my-1 px-2">
         <div class="w-1/4 font-bold mx-2 mt-3 text-gray-600">Birthdate</div>
@@ -41,7 +41,7 @@
                     </div>
                     <input datepicker datepicker-format="yyyy-mm-dd" type="text" name="birthdate"
                            class="w-full bg-gray-50 focus:ring-indigo-500 pl-10 focus:border-indigo-500 flex-1 block rounded-md sm:text-sm border-gray-300"
-                           placeholder="Select date" value="{{ old('birthdate') ?: $applicant->birthdate }}">
+                           placeholder="Select date" value="{{ old('birthdate') ?: $application->birthdate }}">
                 </div>
                 @if($errors->has('birthdate'))
                     <small class="font-bold text-red-500">
@@ -58,11 +58,11 @@
             <div class="flex-1 mx-2">
                 <div class="p-1 bg-white flex flex-col md:flex-row gap-4">
                     <x-input type="text" name="birthplace_district" placeholder="District"  id="birthplace_district"
-                             :value="$applicant->birthplace_district"></x-input>
+                             :value="$application->birthplace_district"></x-input>
                     <x-input type="text" name="birthplace_municipality" placeholder="Municipality"  id="birthplace_municipality"
-                             :value="$applicant->birthplace_municipality"></x-input>
+                             :value="$application->birthplace_municipality"></x-input>
                     <x-input type="text" name="birthplace_city" placeholder="City"  id="birthplace_city"
-                             :value="$applicant->birthplace_city"></x-input>
+                             :value="$application->birthplace_city"></x-input>
                 </div>
             </div>
         </div>
@@ -71,12 +71,12 @@
     @php
         $countryOptions = $countries->map( fn($c) => ['key' => $c->id, 'label' => $c->country_name ]);
     @endphp
-    <x-students-inputs::select-input
+    <x-admissions-inputs::select-input
         label="Birth Place Country" key="birthplace_country_id"
-        :value="$applicant->birthplace_country_id"
+        :value="$application->birthplace_country_id"
         :options="$countryOptions"
         placeholder="Select birth country">
-    </x-students-inputs::select-input>
+    </x-admissions-inputs::select-input>
 
 
     <div class="flex flex-col md:flex-row border-b border-gray-200 py-1 my-1 px-2">
@@ -88,12 +88,12 @@
                         $documentTypeOptions = collect(App\Models\Admission::$document)->map( fn($o, $k) => ['key' =>$k, 'label' => $o])
                     @endphp
                     <div class="w-1/2 mr-4">
-                        <x-select  :options="$documentTypeOptions" placeholder="Select document type" name="id_document_type" :value="$applicant ? $applicant->id_document_type: '' "></x-select>
+                        <x-select  :options="$documentTypeOptions" placeholder="Select document type" name="id_document_type" :value="$application ? $application->id_document_type: '' "></x-select>
                     </div>
                     <div class="w-1/2">
                         <input type="text" name="id_personal_number" id="id_personal_number"
                             class="focus:ring-indigo-500 focus:border-indigo-500 flex-1 block w-full rounded-md sm:text-sm border-gray-300"
-                            placeholder="Number" value="{{ old('id_personal_number') ?: $applicant->id_personal_number }}"
+                            placeholder="Number" value="{{ old('id_personal_number') ?: $application->id_personal_number }}"
                         >
                         @if($errors->has('id_personal_number'))
                             <small class="font-bold text-red-500">
@@ -110,23 +110,23 @@
     @php
         $statusOptions = collect(App\Models\Student::$marital_status)->map( fn($o, $k) => ['key' =>$k, 'label' => $o])
     @endphp
-    <x-students-inputs::select-input
+    <x-admissions-inputs::select-input
         label="Marital Status" key="marital_status"
-        :value="$applicant->marital_status"
+        :value="$application->marital_status"
         :options="$statusOptions"
         placeholder="Select status">
-    </x-students-inputs::select-input>
+    </x-admissions-inputs::select-input>
 
       
     @php
         $bloodOptions = collect(App\Models\Student::$blood)->map( fn($blood) => ['key' =>$blood, 'label' => $blood])
     @endphp
-    <x-students-inputs::select-input
+    <x-admissions-inputs::select-input
         label="Blood Type" key="blood"
-        :value="$applicant->blood"
+        :value="$application->blood"
         :options="$bloodOptions"
         placeholder="Select blood type">
-    </x-students-inputs::select-input>
+    </x-admissions-inputs::select-input>
 
 
 
@@ -140,7 +140,7 @@
                         <option disabled selected value>Select citizenship</option>
                         @foreach ($countries as $country )
                             <option value="{{  old('citizenship') ?: $country->id  }}"
-                                    @if ($applicant->citizenship == $country->id) selected="selected" @endif
+                                    @if ($application->citizenship == $country->id) selected="selected" @endif
                                     {{ old('citizenship') == $country->id ? 'selected' : '' }}>
                                 @if ($country->nationality == NULL)
                                     {{ $country->name }}
@@ -169,7 +169,7 @@
                         <option disabled selected value>Select second citizenship</option>
                         @foreach ($countries as $country )
                             <option value="{{ old('second_citizenship') ?: $country->id }}"
-                                    @if ($applicant->second_citizenship == $country->id) selected="selected" @endif
+                                    @if ($application->second_citizenship == $country->id) selected="selected" @endif
                                     {{ old('second_citizenship') == $country->id ? 'selected' : '' }}>
                                 @if ($country->nationality == NULL)
                                     {{ $country->name }}
@@ -189,12 +189,12 @@
         </div>
     </div>
 
-    <x-students-inputs::text-input type="email" label="Personal E-mail" key="personal_email"
+    <x-admissions-inputs::text-input type="email" label="Personal E-mail" key="personal_email"
                                    placeholder="Email"
-                                   :value="$applicant->personal_email"></x-students-inputs::text-input>
+                                   :value="$application->personal_email"></x-admissions-inputs::text-input>
 
-    <x-students-inputs::text-input type="tel" label="Phone Number" key="phone"
-                                   value="{{ $applicant->phone ?? old('phone') }}">
-    </x-students-inputs::text-input> 
+    <x-admissions-inputs::text-input type="tel" label="Phone Number" key="phone"
+                                   value="{{ $application->phone ?? old('phone') }}">
+    </x-admissions-inputs::text-input> 
 
 </x-card>

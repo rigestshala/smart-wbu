@@ -1,19 +1,18 @@
 <div class="col-span-3 md:col-span-2 p-4 space-y-3">
     <input type="hidden" x-bind:name="'education['+index+'][id]'" x-model="edu.id">
     <div class="flex flex-col md:flex-row md:items-center pb-1">
-        <div class="md:w-52 font-bold h-6 text-gray-800">Degree:<span class="text-red-500"> *</span></div>
-        <div class="w-full">
-        @php
-            $degreeOptions = collect(\App\Models\PersonnelEducationInfo::$degree)
-                ->map( fn($t) => ['key'=>$t, 'label' => $t] );
-        @endphp
-
+        <div class="w-1/5 font-bold h-6 text-gray-600">Degree</div>
+        <div class="w-4/5">
+            @php
+                $degreeOptions = collect(\App\Models\PersonnelEducationInfo::$degree)
+                    ->map( fn($t) => ['key'=>$t, 'label' => $t] );
+            @endphp
             <x-select x-bind:name="'education['+index+'][degree]'" :options="$degreeOptions" placeholder="Select degree" x-model="edu.degree"></x-select>
         </div>
     </div>
 
     <div class="flex flex-col md:flex-row md:items-center pb-1">
-        <div class="md:w-44 font-bold h-6 text-gray-800">Is Ongoing?</span></div>
+        <div class="w-1/5 font-bold h-6 text-gray-600">Is Ongoing?</div>
         <div class="flex flex-col flex-grow">
             <div class="flex items-center">
                 <input checked type="radio" value="true" id="is_ongoing"  x-bind:name="'education['+index+'][is_ongoing]'" class="w-4 h-4 text-red-900 bg-gray-100 border-gray-300 focus:ring-red-900 _dark:focus:ring-red-900 _dark:ring-offset-gray-800 focus:ring-2 _dark:bg-gray-700 _dark:border-gray-600">
@@ -25,9 +24,9 @@
     </div>
 
     <div class="flex flex-col md:flex-row md:items-center pb-1">
-        <div class="md:w-44 font-bold text-gray-800">Year Completed:<span class="text-red-500"> *</span></div>
+        <div class="w-1/5 font-bold text-gray-600">Year Completed</div>
 
-        <div class="flex flex-col flex-grow" x-data x-init="() => { if (typeof initDatepicker == 'function'){ initDatepicker() } }">
+        <div class="flex flex-col flex-grow w-4/5" x-data x-init="() => { if (typeof initDatepicker == 'function'){ initDatepicker() } }">
             <div class="relative">
                 <div class="flex absolute inset-y-0 left-0 items-center pl-3 pointer-events-none">
                     <svg class="w-5 h-5 text-gray-500 _dark:text-gray-400" fill="currentColor"
@@ -50,41 +49,41 @@
     </div>
 
     <div class="flex flex-col md:flex-row md:items-center pb-1">
-        <div class="md:w-52 font-bold h-6 text-gray-800">University:<span class="text-red-500"> *</span></div>
-        <div class="w-full">
+        <div class="md:w-1/5 font-bold h-6 text-gray-600">University</div>
+        <div class="w-4/5">
             <x-input type="text" placeholder="type university name" x-model="edu.university" x-bind:name="'education['+index+'][university]'"></x-input>
         </div>
     </div>
 
 
     <div class="flex flex-col md:flex-row md:items-center pb-1">
-        <div class="md:w-52 font-bold h-6 text-gray-800">Faculty:<span class="text-red-500"> *</span></div>
-        <div class="w-full">
+        <div class="md:w-1/5 font-bold h-6 text-gray-600">Faculty</div>
+        <div class="w-4/5">
             <x-input type="text" placeholder="type faculty name" x-model="edu.faculty" x-bind:name="'education['+index+'][faculty]'"></x-input>
         </div>
     </div>
 
     <div class="flex flex-col md:flex-row md:items-center pb-1">
-        <div class="md:w-52 font-bold h-6 text-gray-800">Department:<span class="text-red-500"> *</span></div>
-        <div class="w-full">
+        <div class="md:w-1/5 font-bold h-6 text-gray-600">Department</div>
+        <div class="w-4/5">
             <x-input type="text" placeholder="type department name" x-model="edu.department" x-bind:name="'education['+index+'][department]'"></x-input>
         </div>
     </div>
 
     <div class="flex flex-col md:flex-row md:items-center pb-1">
-        <div class="md:w-52 font-bold h-6 text-gray-800">Program:<span class="text-red-500"> *</span></div>
-        <div class="w-full">
+        <div class="md:w-1/5 font-bold h-6 text-gray-600">Program</div>
+        <div class="w-4/5">
             <x-input type="text" placeholder="type program name" x-model="edu.program" x-bind:name="'education['+index+'][program]'"></x-input>
         </div>
     </div>
 
     <div class="flex flex-col md:flex-row md:items-center pb-1">
-        <div class="md:w-52 font-bold h-6 text-gray-800">Country:<span class="text-red-500"> *</span></div>
+        <div class="md:w-1/5 font-bold h-6 text-gray-600">Country</div>
         @php
             $countryOptions = \App\Models\Country::all()
                 ->map( fn($c) => ['key'=>$c->country_id, 'label' => $c->country_name] );
         @endphp
-        <div class="w-full">
+        <div class="w-4/5">
             <x-select :options="$countryOptions" placeholder="select country" x-model="edu.country_id" x-bind:name="'education['+index+'][country_id]'"></x-select>
         </div>
     </div>

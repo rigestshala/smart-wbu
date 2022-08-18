@@ -20,7 +20,7 @@
     </div>
   </li>
 
-  {{--  
+   
   <div class="md:flex flex-col md:flex-row w-full" x-data="{show: false}">
     <div @click.away="open = false" class="flex flex-col w-full md:w-64 text-gray-700 _dark-mode:text-gray-200 _dark-mode:bg-gray-800 flex-shrink-0" x-data="{ open: false }">
       <nav :class="{'block': open, 'hidden': !open}" class="flex-grow md:block p-2">
@@ -64,7 +64,7 @@
       </nav>
     </div>
   </div>
-  --}}
+ 
 
   @php
     // TODO: refactor in the student class
@@ -74,6 +74,8 @@
       'Students' => [ 'link' => route('student.index'), 'icon' => 'icons/academic', 'roles' => ['bis_student_affairs']],
       'Registrations' => [ 'link' => route('student.create'), 'icon' => 'icons/user-plus', 'roles' => ['bis_student_affairs'] ],
       'Personnel' => [ 'link' => route('personnel.index'), 'icon' => 'icons/user-plus', 'roles' => ['bis_human_resources'] ],
+      'Applications' => [ 'link' => route('applications.index'), 'icon' => 'icons/user-plus', 'roles' => ['bis_admission'] ],
+      'Admissions' => [ 'link' => route('admissions.index'), 'icon' => 'icons/user-plus', 'roles' => ['bis_admission'] ],
       // 'Timetable' => [ 'link' => '/timetable', 'icon' => 'icons/calendar-week', 'show' => $ongoing ],
       // 'Course Selection' => [ 'link' => '/course-selection', 'icon' => 'icons/course-selection' ],
       // 'Course Evaluation' => [ 'link' => '/course-evaluation', 'icon' => 'icons/evaluate' ],

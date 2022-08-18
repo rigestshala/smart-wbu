@@ -1,15 +1,15 @@
-<x-layout :title="$applicant->name . ' ' . $applicant->surname">
+<x-layout :title="$application->name . ' ' . $application->surname">
     {{-- <x-slot:action>
         <x-primary-button x-data="{}"
                           class="flex gap-2"
-                          @click="window.location = '{{ route('admission.create', $applicant->id) }}'">
+                          @click="window.location = '{{ route('admission.create', $application->id) }}'">
             @svg('icons/plus', 'h-6 w-6') SEND TO ADMISSION
         </x-primary-button>
     </x-slot:action> --}}
     <div class="flex justify-end mb-4">
         <x-primary-button x-data="{}"
             class="flex gap-2"
-            @click="window.location = '{{ route('admission.create', $applicant->id) }}'">
+            @click="window.location = '{{ route('admission.create', $application->id) }}'">
             @svg('icons/plus', 'h-6 w-6') SEND TO ADMISSION
         </x-primary-button>
     </div>
@@ -25,7 +25,7 @@
                     </div>
                 </div>
                 <div class="w-1/2 lg:w-2/3">
-                   {{ $applicant->name}} {{ $applicant->surname}}
+                   {{ $application->name}} {{ $application->surname}}
                 </div>
             </div>
             <div class="flex items-center justify-start border-b border-gray-200 text-gray-600 text-sm mb-4">
@@ -114,7 +114,7 @@
                         </div>
                     </div>
                     <div class="w-1/2 lg:w-2/3">
-                        {{ $applicant->city }}
+                        {{ $application->city }}
                     </div>
                 </div>
                 <div class="flex items-center justify-start border-b border-gray-200 text-gray-600 text-sm mb-4">
@@ -151,7 +151,7 @@
                         </div>
                     </div>
                     <div class="w-1/2 lg:w-2/3">
-                       {{ $applicant->phone }}
+                       {{ $application->phone }}
                     </div>
                 </div>
                 <div class="flex items-center justify-start border-b border-gray-200 text-gray-600 text-sm mb-4">
@@ -161,7 +161,7 @@
                         </div>
                     </div>
                     <div class="w-1/2 lg:w-2/3">
-                        {{ $applicant->email }}
+                        {{ $application->email }}
                     </div>
                 </div>
             </div>
@@ -190,7 +190,7 @@
                     </div>
                 </div>
                 <div class="w-1/2 lg:w-2/3">
-                   {{ $applicant->school }}
+                   {{ $application->school }}
                 </div>
             </div>
             <div class="flex items-center justify-start border-b border-gray-200 text-gray-600 text-sm mb-4">
@@ -210,7 +210,7 @@
                     </div>
                 </div>
                 <div class="w-1/2 lg:w-2/3">
-                     {{ $applicant->city }}
+                     {{ $application->city }}
                 </div>
             </div>
             <div class="flex items-center justify-start border-b border-gray-200 text-gray-600 text-sm mb-4">
@@ -250,7 +250,7 @@
                     </div>
                 </div>
                 <div class="w-1/2 lg:w-2/3">
-                    {{ $applicant->average }}
+                    {{ $application->average }}
                 </div>
             </div>
         </div>

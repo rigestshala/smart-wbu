@@ -35,6 +35,7 @@ class AppServiceProvider extends ServiceProvider
 
     private function registerCustomComponentNamespaces()
     {
+        \Blade::anonymousComponentNamespace('admissions.inputs', 'admissions-inputs');
         \Blade::anonymousComponentNamespace('students.inputs', 'students-inputs');
         \Blade::anonymousComponentNamespace('personnel.inputs', 'personnel-inputs');
     }

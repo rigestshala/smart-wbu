@@ -17,7 +17,7 @@ class PersonnelController extends Controller
     {
 
         return view('personnel.index', [
-            'personnel' => Personnel::paginate(20),
+            'personnel' => Personnel::orderBy('first_name')->orderBy('last_name')->paginate(20),
             'countries' => Country::all(),
         ]);
     }
@@ -69,7 +69,7 @@ class PersonnelController extends Controller
         $personnel->education()->createMany($education);
         $personnel->training_info()->createMany($training);
         $personnel->language_info()->createMany($language);
-        $personnel->appointment()->createMany($appointment);
+        $personnel->appointments()->createMany($appointment);
         $personnel->publications()->createMany($publication);
         $personnel->contact()->create($contact);
 

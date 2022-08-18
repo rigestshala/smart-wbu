@@ -2,13 +2,13 @@
     @php
         $studyProgramOptions = $studyPrograms->map( fn($p) => ['key' => $p->id, 'label' => $p->name ]);
     @endphp
-    <x-students-inputs::select-input 
+    <x-admissions-inputs::select-input 
         label="Accepted Program" 
         key="study_program_id"
-        :value="$applicant->study_program_id"
+        :value="$application->study_program_id"
         :options="$studyProgramOptions"
         placeholder="Select program">
-    </x-students-inputs::select-input>
+    </x-admissions-inputs::select-input>
     
     <div class="flex flex-col items-center md:flex-row border-b border-gray-200 py-1 my-1 px-2">
         <div class="w-1/4 font-bold mx-2 my-2 text-gray-600">Graduated From Beder?</div>
@@ -30,9 +30,9 @@
 
     <div class="flex"></div>
 
-    <x-students-inputs::textarea-input 
+    <x-admissions-inputs::textarea-input 
         key="note"
         label="Note"
-        :value="$applicant->note">
-    </x-students-inputs::textarea-input>
+        :value="$application->note">
+    </x-admissions-inputs::textarea-input>
 </x-card>

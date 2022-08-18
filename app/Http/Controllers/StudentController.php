@@ -17,7 +17,7 @@ class StudentController extends Controller
 {
     public function index(){
 
-        $students = DB::table('students')->paginate(20);
+        $students = Student::orderBy('id','desc')->paginate(20);
 
         return view('students.index', compact('students'));
     }
@@ -86,7 +86,7 @@ class StudentController extends Controller
 
         $student->languageInfo()->createMany($languageData);
 
-        return redirect()->route('index')
+        return redirect()->route('student.index')
             ->with('status', 'Student created successfully!');
     }
 

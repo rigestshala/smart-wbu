@@ -26,8 +26,8 @@
     </x-students-inputs::select-input>
 
     <div class="flex flex-col md:flex-row border-b border-gray-200 py-1 my-1 px-2">
-        <div class="w-64 font-bold h-6 mx-2 mt-3 text-gray-800">Birthdate</div>
-        <div class="flex-1 flex flex-col md:flex-row">
+        <div class="w-1/4 font-bold h-6 mx-2 mt-3 text-gray-600">Birthdate</div>
+        <div class="flex-1 flex flex-col md:flex-row w-3/4">
             <div class="w-full flex-1 mx-3">
                 <div class="relative">
                     <div class="flex absolute inset-y-0 left-0 items-center pl-3 pointer-events-none">
@@ -52,8 +52,8 @@
     </div>
 
     <div class="flex flex-col md:flex-row border-b border-gray-200 py-1 my-1 px-2">
-        <div class="w-64 font-bold h-6 mx-2 mt-3 text-gray-800">Birthplace</div>
-        <div class="flex-1 flex flex-col md:flex-row">
+        <div class="w-1/4 font-bold h-6 mx-2 mt-3 text-gray-600">Birthplace</div>
+        <div class="flex-1 flex flex-col md:flex-row w-3/4">
             <div class="flex-1 mx-2">
                 <div class="p-1 bg-white flex flex-col md:flex-row gap-4">
                     <x-input type="text" name="birthplace_district" placeholder="District"  id="birthplace_district"
@@ -80,8 +80,8 @@
     {{-- TODO: Convert as many fields as possible into `x-students-inputs` components   --}}
 
     <div class="flex flex-col md:flex-row border-b border-gray-200 py-1 my-1 px-2">
-        <div class="w-64 font-bold h-6 mx-2 mt-3 text-gray-800">ID document type/Number</div>
-        <div class="flex-1 flex flex-col md:flex-row">
+        <div class="w-1/4 font-bold h-6 mx-2 mt-3 text-gray-600">ID document type/Number</div>
+        <div class="flex-1 flex flex-col md:flex-row w-3/4">
             <div class="flex-1 mx-2">
                 <div class="p-1 bg-white flex">
                     @php
@@ -125,6 +125,7 @@
     @php
         $bloodOptions = collect(App\Models\Student::$blood)->map( fn($blood) => ['key' =>$blood, 'label' => $blood])
     @endphp
+    
     <x-students-inputs::select-input
         label="Blood Type" key="blood"
         :value="$student->blood"
@@ -135,8 +136,8 @@
 
 
     <div class="flex flex-col md:flex-row border-b border-gray-200 py-1 my-1 px-2">
-        <div class="w-64 font-bold h-6 mx-2 mt-3 text-gray-800">Citizenship</div>
-        <div class="flex-1 flex flex-col md:flex-row">
+        <div class="w-1/4 font-bold h-6 mx-2 mt-3 text-gray-600">Citizenship</div>
+        <div class="flex-1 flex flex-col md:flex-row w-3/4">
             <div class="flex-1 mx-2">
                 <div class="p-1 flex bg-white">
                     <select id="citizenship" name="citizenship"
@@ -164,8 +165,8 @@
         </div>
     </div>
     <div class="flex flex-col md:flex-row border-b border-gray-200 py-1 my-1 px-2">
-        <div class="w-64 font-bold h-6 mx-2 mt-3 text-gray-800">Secondary Citizenship</div>
-        <div class="flex-1 flex flex-col md:flex-row">
+        <div class="w-1/4 font-bold h-6 mx-2 mt-3 text-gray-600">Secondary Citizenship</div>
+        <div class="flex-1 flex flex-col md:flex-row w-3/4">
             <div class="flex-1 mx-2">
                 <div class="p-1 bg-white flex">
                     <select id="second_citizenship" name="second_citizenship"

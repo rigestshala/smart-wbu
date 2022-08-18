@@ -3,8 +3,8 @@
                                    :value="optional($student->highSchool)->school_name"></x-students-inputs::text-input>
 
     <div class="flex flex-col md:flex-row border-b border-gray-200 py-1 my-1 px-2">
-        <div class="w-64 font-bold h-6 mx-2 mt-3 text-gray-800">High School Type</div>
-        <div class="flex-1 flex flex-col md:flex-row">
+        <div class="w-1/4 font-bold h-6 mx-2 mt-3 text-gray-600">High School Type</div>
+        <div class="flex-1 flex flex-col md:flex-row w-3/4">
             <div class="flex-1 mx-2">
                 <div class="p-1 bg-white flex flex-col">
                     <div>
@@ -45,8 +45,8 @@
                                      placeholder="Select country"></x-students-inputs::select-input>
 
     <div class="flex flex-col md:flex-row border-b border-gray-200 py-1 my-1 px-2">
-        <div class="w-64 font-bold h-6 mx-2 mt-3 text-gray-800">Graduation Date</div>
-        <div class="flex-1 flex flex-col md:flex-row">
+        <div class="w-1/4 font-bold h-6 mx-2 mt-3 text-gray-600">Graduation Date</div>
+        <div class="flex-1 flex flex-col md:flex-row w-3/4">
             <div class="w-full flex-1 mx-3">
                 <div class="relative">
                     <div class="flex absolute inset-y-0 left-0 items-center pl-3 pointer-events-none">
