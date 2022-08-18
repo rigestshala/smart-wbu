@@ -265,14 +265,24 @@
         </div>
     </div>
 
+    {{-- TODO:: Move this query to AdmissionController --}}
+    @php
+        $interested_programs = \DB::table('admission_study_programs')
+        ->join('study_programs', 'admission_study_programs.program_id', '=', 'study_programs.id')
+        ->select('study_programs.id', 'study_programs.name')
+        ->where('admission_study_programs.admission_application_id', $application->id)
+        ->get();
+    @endphp
     <div class="w-full rounded-lg bg-gray-50 shadow mb-6">
         <div class="px-8 py-5">
             <div class="text-gray-500 font-semibold mb-4">
                 Interested Programs
             </div>
-            <div class="text-gray-600 text-sm font-semibold">
-                Bachelor në Teknologji Informacioni dhe Komunikimi
-            </div>
+            <ul class="list-disc ml-5">
+                @foreach ($interested_programs as $interested_program)
+                    <li class="text-gray-600 text-sm mb-1">{{ $interested_program->name }}</li>
+                @endforeach
+            </ul>
         </div>
     </div>
 </x-layout>

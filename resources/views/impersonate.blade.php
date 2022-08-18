@@ -10,7 +10,7 @@
 
 </head>
 <body>
-    <section class="container mt-8">
+    <section class="container mt-8 mx-auto">
         <div class="flex justify-center">
             <div class="w-full max-w-md">
                 <form action="{{ route('impersonate') }}" method="POST" class="bg-white shadow-md rounded px-8 pt-6 pb-8 mb-4">
@@ -26,7 +26,51 @@
                     </button>
                 </form>
             </div>
-        </div>
+            <hr>
+            </div class="flex gap-5">
+               
+            </div>
+
+        
+            
+        <div class="grid grid-cols-4 gap-4">
+            @foreach([
+                'bis_admission' => 'Admission',
+                'bis_student_affairs' => 'Student Affairs', 
+                'bis_finance' => 'Finance',
+                'bis_human_resources' => 'Human Resources',
+                'bis_university_manager'=> 'University Menager',
+                'bis_academic_lecturer'=> 'Academic Lecturer',
+                'head_of_office'=> 'Head of Office',
+                'bis_department_secretary'=> 'Department Secretary',
+                'bis_department_head'=> 'Department Head'] as $role_key => $role)
+                <div>
+                    @php
+                        $role_ids = \DB::table('personnel_roles')->where('bis_role_key', $role_key)->pluck('prole_id');
+                        foreach($role_ids as $rid){
+                            $personnel_id = optional(\DB::table('personnel_appointments')
+                                ->where('position', $rid)
+                                ->where('start_date', '<', now())
+                                ->where('end_date', '>',now())->first())
+                                    ->personnel_id;
+                            $personnel = \App\Models\Personnel::find($personnel_id);
+                            if($personnel) break;
+                        }
+                    @endphp
+                    @if($personnel)
+                        <div>
+                            <form action="{{ route('impersonate') }}" method="POST" class="bg-white shadow-md rounded px-8 py-5 mb-4">
+                                @csrf
+                                <input id="email" name="email" type="hidden" value="{{ $personnel->email }}">
+                                <button  type="submit" class="bg-amber-500 hover:bg-amber-700 w-full text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">
+                                    {{ $role }}
+                                </button>
+                            </form>
+                        </div>
+                    @endif
+                </div>
+        @endforeach
+        </div>    
     </section>
 </body>
 </html>
