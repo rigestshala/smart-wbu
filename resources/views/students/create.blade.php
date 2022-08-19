@@ -8,7 +8,7 @@
                     @foreach(['general_info', 'family', 'family_address', 'student_address', 'language_info', 'high_school', 'previous_university', 'documents', 'photo', 'registration_info'] as $key)
                         <div class="mx-auto" x-show="tab == '{{ $key }}'">
                             @php
-                                $student = new App\Models\Student
+                                // $student = $stu;//new App\Models\Student
                             @endphp
                             @include("students.tabs.{$key}")
                         </div>

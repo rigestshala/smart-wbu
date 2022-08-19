@@ -1,13 +1,13 @@
 <x-card title="General Info">
     <input name="admission_application_id" type="hidden" value="<?php echo $application->id; ?>">
-
+    {{-- {{ dd($application->id) }} --}}
     <x-admissions-inputs::text-input
-        label="Name" key="name"
+        label="Name" key="first_name"
         :value="$application->name">
     </x-admissions-inputs::text-input>
 
     <x-admissions-inputs::text-input
-        label="Surname" key="surname"
+        label="Surname" key="last_name"
         :value="$application->surname">
     </x-admissions-inputs::text-input>
  

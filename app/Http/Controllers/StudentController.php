@@ -8,10 +8,9 @@ use Illuminate\Support\Arr;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use App\Models\Student;
-use App\Models\StudentLanguageInfo;
+use App\Models\Admission;
 use App\Models\Country;
 use DB;
-use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 class StudentController extends Controller
 {
@@ -22,9 +21,15 @@ class StudentController extends Controller
         return view('students.index', compact('students'));
     }
 
-    public function create()
+    public function create(Admission $admission)
     {
+
+        $student = new Student($admission->toArray());
+        $student->languageInfo = $admission->languages;
+        $student->highSchool = $admission->highSchool;
+        $student->previousUniversity = $admission->previousUniversity;
         return view('students.create', [
+            'student' => $student,
             'countries' => Country::all(),
             'studentLanguages' =>  \DB::table('student_languages')->select('id', 'name')->get(),
             'documentTypes' => \DB::table('student_document_types')->select('doc_type_id', 'doc_name')->whereNull('match_code')->get(),

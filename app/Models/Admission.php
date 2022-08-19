@@ -20,8 +20,8 @@ class Admission extends Model
 
     protected $fillable = [
         'admission_application_id',
-        'name',
-        'surname',
+        'first_name',
+        'last_name',
         'father_name',
         'gender',
         'photo',
@@ -76,5 +76,21 @@ class Admission extends Model
     public function study_program(): \Illuminate\Database\Eloquent\Relations\BelongsTo
     {
         return $this->belongsTo(StudyProgram::class);
+    }
+
+    public function highSchool()
+    {
+        $highSchoolKey = array_search( 'high school', AdmissionPreviousEducation::$education_types);
+
+        return $this->hasOne(AdmissionPreviousEducation::class)
+            ->where('education_type', $highSchoolKey);
+    }
+
+    public function previousUniversity()
+    {
+        $highSchoolKey = array_search( 'high school', AdmissionPreviousEducation::$education_types);
+
+        return $this->hasOne(AdmissionPreviousEducation::class)
+            ->whereNot('education_type', $highSchoolKey);
     }
 }

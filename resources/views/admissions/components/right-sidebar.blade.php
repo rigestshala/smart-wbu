@@ -4,8 +4,8 @@ $elements = [
         'label' => 'General Info',
         'icon' => 'badge',
         'fields' => [
-            'name',
-            'surname',
+            'first_name',
+            'last_name',
             'father_name',
             'gender',
             'birthdate',

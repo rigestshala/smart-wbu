@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\AdmissionApplication;
+use App\Models\AdmissionPreviousEducation;
 use App\Models\Admission;
 use Illuminate\Support\Facades\DB;
 use App\Models\Country;
@@ -67,16 +68,30 @@ class AdmissionController extends Controller
 
     public function store(Request $request, $id)
     {
-        // dd($request->input());
+       
         $this->validateAdmission();
-
+        // dd($request->input());
         $applicantData = $request->input();
         $language = $request->input('language');
-        // dd($aplicantData);
+        $highSchoolData = $request->input('high_school');
+        $universityData = $request->input('university');
+        
         $admission = Admission::create($applicantData);
+
         if($language){ 
             $admission->languages()->createMany($language);
         }
+
+        $highSchoolData['education_type'] = array_search( 'high school', AdmissionPreviousEducation::$education_types);
+        $admission->highSchool()->create($highSchoolData);
+        if(
+            count(array_filter( $universityData, function($element){ return $element !== null;} )) !== 0
+        ){
+            $universityData['education_type'] = array_search( 'bachelor', AdmissionPreviousEducation::$education_types);
+            $admission->previousUniversity()->create($universityData);
+        }
+
+       
         
         $application = AdmissionApplication::findOrFail($id);
         $application->status = 'admitted';
@@ -92,8 +107,8 @@ class AdmissionController extends Controller
     private function validateAdmission($id = null)
     {
         $this->validate(request(), [
-            'name' => 'required|min:1|max:255',
-            'surname' => 'required|min:1|max:255',
+            'first_name' => 'required|min:1|max:255',
+            'last_name' => 'required|min:1|max:255',
             'father_name' => 'required|min:1|max:255',
             'gender' => ['required', Rule::in(array_keys(Admission::$gender))],
             'birthdate' => 'required|date',
@@ -169,7 +184,6 @@ class AdmissionController extends Controller
             'study_program_id'  => 'required|min:1|max:255',
             'graduated_from_beder'  => 'required|min:1|max:255',
             'note'  => 'required|min:1|max:255',
-
         ]);
     }
 }

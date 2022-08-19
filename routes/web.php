@@ -27,7 +27,8 @@ Route::get('/', function () {
 Route::middleware(['auth'])->group(function () {
 
   Route::resource('student', StudentController::class)
-  ->only(['store', 'create', 'index', 'update', 'show']);
+  ->only(['store', 'index', 'update', 'show']);
+  Route::get('/student/register/{admission}', [StudentController::class, 'create'])->name('student.register');
 
   Route::resource('personnel', PersonnelController::class)
   ->only(['store', 'create', 'index', 'update', 'show']);
