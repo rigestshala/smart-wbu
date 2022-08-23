@@ -17,6 +17,8 @@ class Student extends Model
 
     public static $blood = ['A Rh+', 'A Rh-', 'B Rh+', 'B Rh-', 'AB Rh+', 'AB Rh-', '0 Rh+', '0 Rh-'];
 
+    public static $reasons = ['Admission Exam', 'GPA', 'OSYM', 'SAT'];
+
     protected $fillable = [
         'first_name',
         'last_name',

@@ -1,4 +1,54 @@
 <x-layout title="Students">
+    <div class="bg-blue-100 border border-blue-500 text-blue-700 px-4 py-3 mb-3 rounded-lg">
+        <div class="grid grid-cols-6 space-x-4">
+            <div class="flex items-center space-x-2">
+                <label for="countries" class="block text-sm font-medium text-gray-900 dark:text-gray-400">Cycle</label>
+                <select id="countries" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full p-1 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-indigo-500 dark:focus:border-indigo-500">
+                    <option selected>All</option>
+                    <option value="US">Bachelor</option>
+                    <option value="CA">Master</option>
+                </select>
+            </div>
+            <div class="flex items-center space-x-2">
+                <label for="countries" class="block text-sm font-medium text-gray-900 dark:text-gray-400">Status</label>
+                <select id="countries" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full p-1 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-indigo-500 dark:focus:border-indigo-500">
+                    <option selected>All</option>
+                    <option value="US">Normal</option>
+                    <option value="CA">Terminated</option>
+                    <option value="US">Exchange</option>
+                    <option value="CA">Graduated</option>
+                </select>
+            </div>
+            <div class="flex items-center space-x-2">
+                <label for="countries" class="block text-sm font-medium text-gray-900 dark:text-gray-400 shrink-0">Reg. Year</label>
+                <select id="countries" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full p-1 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-indigo-500 dark:focus:border-indigo-500">
+                    <option selected>2022</option>
+                    <option value="US">2021</option>
+                    <option value="CA">2020</option>
+                    <option value="US">2019</option>
+                    <option value="CA">2018</option>
+                </select>
+            </div>
+            <div class="flex items-center space-x-2">
+                <label for="countries" class="block text-sm font-medium text-gray-900 dark:text-gray-400">Class</label>
+                <select id="countries" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full p-1 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-indigo-500 dark:focus:border-indigo-500">
+                    <option selected>All</option>
+                    <option value="0">0</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                </select>
+            </div>
+            <div class="col-span-2 flex items-center space-x-2">
+                <label for="countries" class="block text-sm font-medium text-gray-900 dark:text-gray-400">Program</label>
+                <select id="countries" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full p-1 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-indigo-500 dark:focus:border-indigo-500">
+                    <option selected>All</option>
+                    <option value="US">United StatesUnited StatesUnited StatesUnited States</option>
+                    <option value="CA">Canada</option>
+                </select>
+            </div>
+        </div>
+    </div>
     <div class="relative overflow-x-auto shadow-md rounded-lg">
         <table class="w-full text-sm text-left text-gray-50">
             <thead class="text-xs text-gray-100 uppercase bg-gray-500">

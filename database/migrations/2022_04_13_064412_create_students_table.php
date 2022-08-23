@@ -15,8 +15,10 @@ class CreateStudentsTable extends Migration
     {
         Schema::create('students', function (Blueprint $table) {
             $table->increments('id');
-            $table->string('first_name');
-            $table->string('last_name');
+            $table->string('number', 100)->nullable();
+            $table->string('matricullation_number', 100)->nullable();
+            $table->string('first_name', 100);
+            $table->string('last_name', 100);
             // TODO: email should not be nullable
             $table->string('email')->nullable();
             $table->string('father_name')->nullable();
@@ -55,6 +57,10 @@ class CreateStudentsTable extends Migration
             $table->string('family_address_district',100)->nullable();
             $table->string('family_address_municipality',100)->nullable();
             $table->integer('family_address_country_id')->unsigned()->nullable();
+
+            $table->date('reg_date');
+            $table->string('reg_reason',200)->nullable();
+            $table->boolean('is_graduated_beder');
 
             $table->timestamps();
             $table->softDeletes();

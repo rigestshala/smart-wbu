@@ -105,4 +105,9 @@ class Connector
     {
         return [$column, fn($d) => $d ? Carbon::parse($d) : null];
     }
+
+    protected function twoIsFalse($column)
+    {
+        return [$column, fn($d) => $d == 2 ? true : false];
+    }
 }
