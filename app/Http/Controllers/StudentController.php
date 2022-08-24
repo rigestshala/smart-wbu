@@ -10,13 +10,14 @@ use Illuminate\Validation\Rule;
 use App\Models\Student;
 use App\Models\Admission;
 use App\Models\Country;
+use App\Models\StudyProgram;
 use DB;
 
 class StudentController extends Controller
 {
     public function index(){
 
-        $students = Student::orderBy('id','desc')->paginate(20);
+        $students = Student::with('studyProgram')->orderBy('id','desc')->paginate(20);
 
         return view('students.index', compact('students'));
     }
@@ -28,17 +29,22 @@ class StudentController extends Controller
         $student->languageInfo = $admission->languages;
         $student->highSchool = $admission->highSchool;
         $student->previousUniversity = $admission->previousUniversity;
+        $student->study_program_id = $admission->study_program_id;
+        $student->email = strtolower(mb_substr($student->first_name, 0, 1).$student->last_name.'22'.'@beder.edu.al');
+        $student->note = $admission->note;
         return view('students.create', [
             'student' => $student,
+            'admission' => $admission,
             'countries' => Country::all(),
+            'studyPrograms' => StudyProgram::all(),
             'studentLanguages' =>  \DB::table('student_languages')->select('id', 'name')->get(),
             'documentTypes' => \DB::table('student_document_types')->select('doc_type_id', 'doc_name')->whereNull('match_code')->get(),
         ]);
     }
 
-    public function store(Request $request, PhotoSaverService $photoSaverService)
+    public function store(Request $request, PhotoSaverService $photoSaverService, Admission $admission)
     {
-        // dd($request->input('language'));
+        // dd($request->input());
         $this->validateStudent();
 
 
@@ -91,6 +97,9 @@ class StudentController extends Controller
 
         $student->languageInfo()->createMany($languageData);
 
+        $admission->status = 'registered';
+        $admission->save();
+
         return redirect()->route('student.index')
             ->with('status', 'Student created successfully!');
     }
@@ -100,6 +109,7 @@ class StudentController extends Controller
         return view('students.show', [
             'student' => Student::findOrFail($id),
             'countries' => Country::all(),
+            'studyPrograms' => StudyProgram::all(),
             'studentLanguages' =>  DB::table('student_languages')->select('id', 'name')->get(),
             'documentTypes' => \DB::table('student_document_types')->select('doc_type_id', 'doc_name')->whereNull('match_code')->get(),
         ]);

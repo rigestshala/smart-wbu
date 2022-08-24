@@ -23,6 +23,11 @@ class StudyProgram extends Model
     {
         return $this->hasMany(Admission::class);
     }
+    
+    public function students(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(Student::class);
+    }
 
     public function scopeActive($query)
     {

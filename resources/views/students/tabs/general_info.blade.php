@@ -87,12 +87,6 @@
                     @php
                         $documentTypeOptions = collect(App\Models\Student::$document)->map( fn($o, $k) => ['key' =>$k, 'label' => $o])
                     @endphp
-                    {{-- <select id="id_document_type" name="id_document_type"
-                            class="bg-gray-50 mr-2 focus:ring-indigo-500 focus:border-indigo-500 flex-1 block rounded-md sm:text-sm border-gray-300">
-                        @foreach ( App\Models\Student::$document as $key => $d )
-                            <option @if ($student->id_document_type == $key) selected="selected" @endif value="{{ old('id_document_type') ?: $key }}">{{ $d }}</option>
-                        @endforeach
-                    </select> --}}
                     <div class="w-1/2 mr-4">
                         <x-select  :options="$documentTypeOptions" placeholder="Select document type" name="id_document_type" :value="$student ? $student->id_document_type: '' "></x-select>
                     </div>

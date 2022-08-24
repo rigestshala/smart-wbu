@@ -16,6 +16,9 @@ class BisSeeder extends Seeder
 
         \DB::unprepared( file_get_contents( database_path('dumps/admission_scholarship_types.sql') ));
 
+        \App\Connectors\FacultyConnector::run();
+        \App\Connectors\DepartmentConnector::run();
+        \App\Connectors\StudyProgramConnector::run();
         \App\Connectors\StudentConnector::run();
         \App\Connectors\PersonnelConnector::run();
         \App\Connectors\PersonnelAppointmentConnector::run();
@@ -25,9 +28,6 @@ class BisSeeder extends Seeder
         \App\Connectors\PersonnelEducationInfoConnector::run();
         \App\Connectors\AcademicYearConnector::run();
         \App\Connectors\SemesterConnector::run();
-        \App\Connectors\FacultyConnector::run();
-        \App\Connectors\DepartmentConnector::run();
-        \App\Connectors\StudyProgramConnector::run();
         \App\Connectors\AdmissionApplicationConnector::run();
         \App\Connectors\UserConnector::run();
 

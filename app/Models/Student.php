@@ -17,12 +17,13 @@ class Student extends Model
 
     public static $blood = ['A Rh+', 'A Rh-', 'B Rh+', 'B Rh-', 'AB Rh+', 'AB Rh-', '0 Rh+', '0 Rh-'];
 
-    public static $reasons = ['Admission Exam', 'GPA', 'OSYM', 'SAT'];
+    public static $reg_reasons = ['Admission Exam', 'GPA', 'OSYM', 'SAT'];
 
     protected $fillable = [
         'first_name',
         'last_name',
         'father_name',
+        'email',
         'gender',
         'photo',
         'birthdate',
@@ -57,7 +58,14 @@ class Student extends Model
         'family_address_city',
         'family_address_district',
         'family_address_municipality',
-        'family_address_country_id'
+        'family_address_country_id',
+
+        'study_program_id',
+        'matricullation_number',
+        'reg_date',
+        'reg_reason',
+        'reg_score',
+        'is_graduated_beder',
     ];
 
     public function country()
@@ -91,13 +99,14 @@ class Student extends Model
         return $this->hasMany(StudentDocument::class);
     }
 
+    public function studyProgram(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    {
+        return $this->belongsTo(StudyProgram::class);
+    }
+
     public function user()
     {
         return $this->morphOne(User::class, 'person');
     }
 
-    // public function roles()
-    // {
-    //     return rolet;
-    // }
 }

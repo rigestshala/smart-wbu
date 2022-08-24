@@ -58,8 +58,10 @@ class CreateStudentsTable extends Migration
             $table->string('family_address_municipality',100)->nullable();
             $table->integer('family_address_country_id')->unsigned()->nullable();
 
+            $table->integer('study_program_id')->unsigned();
             $table->date('reg_date');
             $table->string('reg_reason',200)->nullable();
+            $table->float('reg_score', 8, 2);
             $table->boolean('is_graduated_beder');
 
             $table->timestamps();
@@ -70,6 +72,7 @@ class CreateStudentsTable extends Migration
             $table->foreign('second_citizenship')->references('country_id')->on('countries')->onDelete('SET NULL');
             $table->foreign('address_country_id')->references('country_id')->on('countries')->onDelete('SET NULL');
             $table->foreign('family_address_country_id')->references('country_id')->on('countries')->onDelete('SET NULL');
+            $table->foreign('study_program_id')->references('id')->on('study_programs')->onDelete('SET NULL');
         });
     }
 

@@ -1,12 +1,16 @@
 <x-card title="Registration Info">
-        <x-students-inputs::text-input 
-            label="Accepted Program" key="program" disabled class="cursor-not-allowed select-none"
-            :value="optional($student->previousUniversity)->school_name">
-        </x-students-inputs::text-input>
-    
+        @php
+            $programOptions = $studyPrograms->map( fn($p) => ['key' => $p->id, 'label' => $p->name_en ]);
+        @endphp
+        <x-students-inputs::select-input 
+            label="Accepted Program" key="study_program_id"
+            :value="$student->study_program_id"
+            :options="$programOptions"
+            placeholder="Select program">
+        </x-students-inputs::select-input>
         <x-students-inputs::text-input 
             label="Matricullation No." key="matricullation_number"
-            :value="optional($student->previousUniversity)->school_city">
+            :value="$student->matricullation_number">
         </x-students-inputs::text-input>
 
         <div class="flex flex-col md:flex-row border-b border-gray-200 py-1 my-1 px-2">
@@ -22,13 +26,13 @@
                                       clip-rule="evenodd"></path>
                             </svg>
                         </div>
-                        <input datepicker datepicker-format="yyyy-mm-dd" type="text" name="university[graduation_date]"
+                        <input datepicker datepicker-format="yyyy-mm-dd" type="text" name="reg_date"
                                class="w-full bg-gray-50 focus:ring-indigo-500 pl-10 focus:border-indigo-500 flex-1 block rounded-md sm:text-sm border-gray-300"
-                               placeholder="Select date" value="{{ old('university.graduation_date') ?: optional($student->previousUniversity)->graduation_date }}">
+                               placeholder="Select date" value="{{ old('reg_date') ?: $student->reg_date }}">
                     </div>
-                    @if($errors->has('university.graduation_date'))
+                    @if($errors->has('reg_date'))
                         <small class="font-bold text-red-500">
-                            {{$errors->first('university.graduation_date')}}
+                            {{$errors->first('reg_date')}}
                         </small>
                     @endif
                 </div>
@@ -36,15 +40,15 @@
         </div>
 
         @php
-             $reasonOptions = collect(App\Models\Student::$reasons)->map( fn($o, $k) => ['key' =>$k, 'label' => $o])
+             $reasonOptions = collect(App\Models\Student::$reg_reasons)->map( fn($reg_reason) => ['key' =>$reg_reason, 'label' => $reg_reason])
         @endphp
         <div class="flex flex-col md:flex-row border-b border-gray-200 py-1 my-1 px-2">
             <div class="w-1/4 font-bold h-6 mx-2 mt-3 text-gray-600">Registr. Reason / Exam Score</div>
             <div class="flex-1 flex flex-col md:flex-row w-3/4">
                 <div class="flex-1 mx-2">
                     <div class="p-1 bg-white flex flex-col md:flex-row gap-4">
-                        <x-select :options="$reasonOptions" placeholder="Select" name="reason"></x-select>
-                        <x-input type="number" name="exam_score" placeholder="Score" :value="$student->birthplace_municipality"></x-input>
+                        <x-select :options="$reasonOptions" placeholder="Select" name="reg_reason" :value="$student->reg_reason"></x-select>
+                        <x-input type="number" name="reg_score" placeholder="Score" :value="$student->reg_score"></x-input>
                     </div>
                 </div>
             </div>
@@ -54,26 +58,26 @@
             <div class="w-1/4 font-bold h-6 mx-2 my-2.5 text-gray-600">Graduated From Beder?</div>
             <div class="flex-1 flex flex-col space-x-5 md:flex-row w-3/4 ml-4">
                 <div class="flex items-center">
-                    <input id="default-radio-1" type="radio" value="" name="default-radio" class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600">
-                    <label for="default-radio-1" class="ml-2 text-sm font-medium text-gray-900 dark:text-gray-300">Yes</label>
+                    <input type="radio" value="true" @if($student->is_graduated_beder) checked @endif name="is_graduated_beder" class="w-4 h-4 text-red-800 bg-gray-100 border-gray-300 focus:ring-red-700 _dark:focus:ring-blue-600 _dark:ring-offset-gray-800 focus:ring-2 _dark:bg-gray-700 _dark:border-gray-600">
+                    <label for="is_graduated_beder" class="ml-2 text-sm font-medium text-gray-900 _dark:text-gray-300">Yes</label>
                 </div>
                 <div class="flex items-center">
-                    <input id="default-radio-1" type="radio" value="" name="default-radio" class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600">
-                    <label for="default-radio-1" class="ml-2 text-sm font-medium text-gray-900 dark:text-gray-300">No</label>
+                    <input type="radio" value="false" @if(!$student->is_graduated_beder) checked @endif name="is_graduated_beder" class="w-4 h-4 text-red-800 bg-gray-100 border-gray-300 focus:ring-red-700 _dark:focus:ring-blue-600 _dark:ring-offset-gray-800 focus:ring-2 _dark:bg-gray-700 _dark:border-gray-600">
+                    <label for="is_graduated_beder" class="ml-2 text-sm font-medium text-gray-900 _dark:text-gray-300">No</label>
                 </div>
             </div>
         </div>
 
         <x-students-inputs::text-input 
-            type="email" label="Personal E-mail" key="personal_email"
+            type="email" label="E-mail" key="email"
             placeholder="Email"
-            :value="$student->personal_email">
+            :value="$student->email">
         </x-students-inputs::text-input>
 
         <div class="flex flex-col md:flex-row items-center border-b border-gray-200 py-1 my-1 px-2">
             <div class="w-1/4 font-bold h-6 mx-2 my-2.5 text-gray-600">Note from admission</div>
             <div class="flex-1 flex flex-col space-x-5 md:flex-row w-3/4 ml-4">
-                hello
+                {{ $student->note }}
             </div>
         </div>
 </x-card>
