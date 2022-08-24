@@ -120,6 +120,11 @@ $elements = [
     'registration_info' =>[
         'label' => 'Registration Info',
         'icon' => 'information-circle',
+        'fields' => [
+            'matricullation_number',
+            'reg_date',
+            'is_graduated_beder',
+        ]
     ],
 ];
 @endphp

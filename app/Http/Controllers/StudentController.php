@@ -269,6 +269,10 @@ class StudentController extends Controller
             // 'university.department' => 'required_with:university.school_name|string|min:1|max:100',
             // 'university.program' => 'required_with:university.school_name|string|min:1|max:100',
             // 'university.matriculation_no' => 'required_with:university.school_name|string|min:1|max:20',
+
+            'matricullation_number' => 'required|string|min:1|max:100',
+            'reg_date' => 'required|date',
+            'is_graduated_beder' => 'required|boolean',
         ]);
     }
 }
