@@ -13,7 +13,7 @@
             :value="$student->matricullation_number">
         </x-students-inputs::text-input>
 
-        <div class="flex flex-col md:flex-row border-b border-gray-200 py-1 my-1 px-2">
+        <div class="flex flex-col md:flex-row border-b border-gray-200 py-2 my-1 px-2">
             <div class="w-1/4 font-bold h-6 mx-2 mt-3 text-gray-600">Registration Date</div>
             <div class="flex-1 flex flex-col md:flex-row w-3/4">
                 <div class="w-full flex-1 mx-3">
@@ -35,21 +35,6 @@
                             {{$errors->first('reg_date')}}
                         </small>
                     @endif
-                </div>
-            </div>
-        </div>
-
-        @php
-             $reasonOptions = collect(App\Models\Student::$reg_reasons)->map( fn($reg_reason) => ['key' =>$reg_reason, 'label' => $reg_reason])
-        @endphp
-        <div class="flex flex-col md:flex-row border-b border-gray-200 py-1 my-1 px-2">
-            <div class="w-1/4 font-bold h-6 mx-2 mt-3 text-gray-600">Registr. Reason / Exam Score</div>
-            <div class="flex-1 flex flex-col md:flex-row w-3/4">
-                <div class="flex-1 mx-2">
-                    <div class="p-1 bg-white flex flex-col md:flex-row gap-4">
-                        <x-select :options="$reasonOptions" placeholder="Select" name="reg_reason" :value="$student->reg_reason"></x-select>
-                        <x-input type="number" name="reg_score" placeholder="Score" :value="$student->reg_score"></x-input>
-                    </div>
                 </div>
             </div>
         </div>

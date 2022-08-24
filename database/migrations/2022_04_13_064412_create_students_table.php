@@ -60,8 +60,6 @@ class CreateStudentsTable extends Migration
 
             $table->integer('study_program_id')->unsigned();
             $table->date('reg_date');
-            $table->string('reg_reason',200)->nullable();
-            $table->float('reg_score', 8, 2);
             $table->boolean('is_graduated_beder');
 
             $table->timestamps();
