@@ -2,12 +2,30 @@
         @php
             $programOptions = $studyPrograms->map( fn($p) => ['key' => $p->id, 'label' => $p->name_en ]);
         @endphp
-        <x-students-inputs::select-input 
+        {{-- <x-students-inputs::select-input 
             label="Accepted Program" key="study_program_id"
             :value="$student->study_program_id"
             :options="$programOptions"
             placeholder="Select program">
-        </x-students-inputs::select-input>
+        </x-students-inputs::select-input> --}}
+
+        <div class="flex flex-col md:flex-row border-b border-gray-200 py-1 my-1 px-2">
+            <div class="w-1/4 font-bold mx-2 mt-3 text-gray-600">Accepted Program</div>
+            <div class="flex-1 flex flex-col md:flex-row w-3/4">
+                <div class="flex-1 mx-2">
+                    <div class="p-1 bg-white flex flex-col">
+                        <x-select
+                            id="study_program_id"
+                            name="study_program_id"
+                            :options="$programOptions ?? []"
+                            value="{{ $student->study_program_id }}"
+                            disabled
+                            class="cursor-not-allowed"
+                        ></x-select>
+                    </div>
+                </div>
+            </div>
+        </div>
         <x-students-inputs::text-input 
             label="Matricullation No." key="matricullation_number"
             :value="$student->matricullation_number">
@@ -50,11 +68,18 @@
                     <input type="radio" value="false" @if(!$student->is_graduated_beder) checked @endif name="is_graduated_beder" class="w-4 h-4 text-red-800 bg-gray-100 border-gray-300 focus:ring-red-700 _dark:focus:ring-blue-600 _dark:ring-offset-gray-800 focus:ring-2 _dark:bg-gray-700 _dark:border-gray-600">
                     <label for="is_graduated_beder" class="ml-2 text-sm font-medium text-gray-900 _dark:text-gray-300">No</label>
                 </div>
+                <div class="flex items-center">
+                    @if($errors->has('is_graduated_beder'))
+                        <small class="block font-bold text-red-500">
+                            {{$errors->first('is_graduated_beder')}}
+                        </small>
+                    @endif
+                </div>
             </div>
         </div>
 
         <x-students-inputs::text-input 
-            type="email" label="E-mail" key="email"
+            type="email" label="E-mail" key="email" disabled class="cursor-not-allowed"
             placeholder="Email"
             :value="$student->email">
         </x-students-inputs::text-input>

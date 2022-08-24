@@ -6,6 +6,7 @@
         <div class="flex-1 mx-2">
             <div class="p-1 bg-white flex flex-col">
                 <x-select
+                        disabled
                         :id="$key"
                         :name="$key"
                         :placeholder="$placeholder ?? $label ?? null"
