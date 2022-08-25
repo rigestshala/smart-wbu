@@ -19,8 +19,7 @@ class CreateStudentsTable extends Migration
             $table->string('matricullation_number', 100)->nullable();
             $table->string('first_name', 100);
             $table->string('last_name', 100);
-            // TODO: email should not be nullable
-            $table->string('email')->nullable();
+            $table->string('email');
             $table->string('father_name')->nullable();
             $table->string('gender');
             $table->string('photo')->nullable();

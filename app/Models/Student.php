@@ -4,10 +4,12 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Carbon\Carbon;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Student extends Model
 {
-    use HasFactory;
+    use HasFactory, SoftDeletes;
 
     public static $gender = ['Male', 'Female'];
 
@@ -68,6 +70,13 @@ class Student extends Model
         'is_graduated_beder',
     ];
 
+    protected static function booted()
+    {
+        static::creating(function ($student) {
+            $student->email = $student->generate_email(Carbon::now()->year);
+        });
+    }
+
     public function country()
     {
         return $this->belongsTo(Country::class);
@@ -107,6 +116,49 @@ class Student extends Model
     public function user()
     {
         return $this->morphOne(User::class, 'person');
+    }
+
+    public function generate_email($year_orig, $count=1)
+    {
+        $first_name = \Str::of($this->first_name)->squish();
+        $last_name = \Str::of($this->last_name)->squish();
+        $year = \Str::of($year_orig)->substr(-2);
+
+        $first_name = preg_replace("/[^[:alpha:][:space:]]/ui", '', $first_name);
+        $last_name = preg_replace("/[^[:alpha:][:space:]]/ui", '', $last_name);
+
+        $first_name = \Str::of($first_name)
+            ->ascii()
+            ->lower()
+            ->explode(' ')
+            ->first();
+
+        $last_name = \Str::of($last_name)
+            ->ascii()
+            ->lower()
+            ->explode(' ')
+            ->last();
+
+        $doubleLetters = ['dh', 'gj', 'll', 'nj', 'rr', 'sh', 'th', 'xh', 'zh'];
+
+        $first_name = str_replace($doubleLetters, array_keys($doubleLetters), $first_name);
+        $first_name_short = \Str::of($first_name)->substr(0, $count);
+
+        $email = str_replace(array_keys($doubleLetters), $doubleLetters, $first_name_short) . $last_name . $year . '@beder.edu.al';
+
+        $emailExists = Student::where('email', $email)->count() > 0;
+
+        if( $emailExists )
+        {
+            if( $first_name_short == $first_name )
+            {
+                throw new \Error('Could not generate a unique email for student');
+            }
+
+            return $this->generate_email($year_orig, $count + 1);
+        }
+
+        return $email;
     }
 
 }

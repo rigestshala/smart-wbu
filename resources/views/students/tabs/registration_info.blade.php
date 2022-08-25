@@ -18,7 +18,7 @@
                             id="study_program_id"
                             name="study_program_id"
                             :options="$programOptions ?? []"
-                            value="{{ $student->study_program_id }}"
+                            :value="$student->study_program_id"
                             disabled
                             class="cursor-not-allowed"
                         ></x-select>

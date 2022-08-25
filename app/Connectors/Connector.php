@@ -110,4 +110,9 @@ class Connector
     {
         return [$column, fn($d) => $d == 2 ? true : false];
     }
+
+    protected function oneIsBachelor($column)
+    {
+        return [$column, fn($d) => $d == 1 ? 'bachelor' : 'master'];
+    }
 }

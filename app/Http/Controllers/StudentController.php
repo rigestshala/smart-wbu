@@ -11,6 +11,7 @@ use App\Models\Student;
 use App\Models\Admission;
 use App\Models\Country;
 use App\Models\StudyProgram;
+use Carbon\Carbon;
 use DB;
 
 class StudentController extends Controller
@@ -30,7 +31,7 @@ class StudentController extends Controller
         $student->highSchool = $admission->highSchool;
         $student->previousUniversity = $admission->previousUniversity;
         $student->study_program_id = $admission->study_program_id;
-        $student->email = strtolower(mb_substr($student->first_name, 0, 1).$student->last_name.'22'.'@beder.edu.al');
+        $student->email = $student->generate_email( Carbon::now()->year );
         $student->note = $admission->note;
         return view('students.create', [
             'student' => $student,
@@ -47,8 +48,6 @@ class StudentController extends Controller
         // dd($request->input());
         $this->validateStudent();
 
-
-
         $studentData = $request->input();
         $photo = $request->file('photo');
 
@@ -59,8 +58,9 @@ class StudentController extends Controller
 
         $studentData['photo'] = $photoSaverService->getPhotoName();
 
-        $student = Student::create($studentData);
+        $studentData['study_program_id'] = $admission->study_program_id;
 
+        $student = Student::create($studentData);
 
         $documentTypes = \DB::table('student_document_types')->select('doc_type_id', 'doc_name')->whereNull('match_code')->get();
 
@@ -272,7 +272,7 @@ class StudentController extends Controller
 
             'matricullation_number' => 'required|string|min:1|max:100',
             'reg_date' => 'required|date',
-            'is_graduated_beder' => 'required|boolean',
+            'is_graduated_beder' => 'required',
         ]);
     }
 }
