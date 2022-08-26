@@ -11,6 +11,7 @@ use App\Models\Student;
 use App\Models\Admission;
 use App\Models\Country;
 use App\Models\StudyProgram;
+use App\Models\Department;
 use Carbon\Carbon;
 use DB;
 
@@ -204,7 +205,7 @@ class StudentController extends Controller
             'last_name' => 'required|min:1|max:255',
             'father_name' => 'required|min:1|max:255',
             'gender' => ['required', Rule::in(array_keys(Student::$gender))],
-            'photo' => ($id === null) ? 'required' : '',
+            'photo' => '',
             'birthdate' => 'required|date',
             'birthplace_district' => 'required|min:1|max:255',
             'birthplace_municipality' => 'required|min:1|max:255',
@@ -270,7 +271,7 @@ class StudentController extends Controller
             // 'university.program' => 'required_with:university.school_name|string|min:1|max:100',
             // 'university.matriculation_no' => 'required_with:university.school_name|string|min:1|max:20',
 
-            'matricullation_number' => 'required|string|min:1|max:100',
+            'matricullation_number' => 'max:100',
             'reg_date' => 'required|date',
             'is_graduated_beder' => 'required',
         ]);

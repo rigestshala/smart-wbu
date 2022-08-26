@@ -72,10 +72,12 @@
                         <td class="px-6 py-1"> <span class="@if ($admission->status == 'registered') bg-green-100 text-green-800 @else bg-yellow-100 text-yellow-800 @endif text-sm font-medium mr-2 px-3 py-0.5 rounded-full">{{ $admission->status == 'waiting' ? 'Admitted' : ucwords($admission->status) }}</span> </td>
                     @elseif (in_array('bis_student_affairs', Auth::user()->roles))
                         <td class="px-6 py-1"> 
-                            <span class="@if ($admission->status == 'waiting') bg-blue-100 text-blue-800 @else bg-green-100 text-green-800 @endif text-sm font-medium mr-2 px-3 py-0.5 rounded-full">{{ ucwords($admission->status)  }} </span> 
-                            @if ($admission->status == 'waiting') 
-                                <button class="bg-lime-500 hover:bg-lime-600 px-2 rounded text-gray-50 font-semibold" onclick="window.location.href = '{{ route('student.register', $admission->id) }}'">Register</button> 
-                            @endif
+                            <div class="flex items-center">
+                                <span class="@if ($admission->status == 'waiting') bg-blue-100 text-blue-800 @else bg-green-100 text-green-800 @endif text-sm font-medium mr-2 px-3 py-0.5 rounded-full">{{ ucwords($admission->status)  }} </span> 
+                                @if ($admission->status == 'waiting') 
+                                    <button class="bg-lime-500 hover:bg-lime-600 px-2 py-0.5 rounded text-gray-50 font-semibold" onclick="window.location.href = '{{ route('student.register', $admission->id) }}'">Register</button> 
+                                @endif
+                            </div>
                         </td>
                     @endif
                 </tr>

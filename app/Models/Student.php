@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use DB;
 
 class Student extends Model
 {
@@ -74,6 +75,7 @@ class Student extends Model
     {
         static::creating(function ($student) {
             $student->email = $student->generate_email(Carbon::now()->year);
+            $student->number = $student->generate_number($student->id, $student->studyProgram->department_id, $student->studyProgram->master_type);
         });
     }
 
@@ -159,6 +161,38 @@ class Student extends Model
         }
 
         return $email;
+    }
+
+    public function generate_number($student_id, $department_id, $master_type)
+    {
+
+        $faculty_id = Department::all()->where('id', $department_id)->whereNull('deleted_at')->pluck('faculty_id');
+        $year = Carbon::now()->year;
+
+        $total = DB::table('students as s')
+            ->join('study_programs as p', 'p.id', '=', 's.study_program_id')
+            ->where('p.department_id', $department_id)
+            ->where(DB::raw("to_char(s.reg_date,'YYYY')"), strval($year))
+            ->where('s.id','!=', $student_id)
+            ->whereNull('p.deleted_at')
+            ->count(); 
+
+        $m_type = $master_type == null ? 0 : ( $master_type == 'science' ? 1 : 2);
+       
+        $student_number = Carbon::now()->format('y') . $faculty_id[0] . '0' . $department_id . $m_type . str_pad(($total+1), 3, "0", STR_PAD_LEFT);
+
+        $student_number_exists = Student::all()->where('number', $student_number)->whereNull('deleted_at');
+
+        if (!empty($student_number_exists->toArray())){
+
+                return $this->generate_number($student_id, $department_id, $master_type);
+
+        } else {
+
+                return $student_number;
+
+        }
+
     }
 
 }
