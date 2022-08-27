@@ -76,6 +76,7 @@
       'Personnel' => [ 'link' => route('personnel.index'), 'icon' => 'icons/user-plus', 'roles' => ['bis_human_resources'] ],
       'Applications' => [ 'link' => route('applications.index'), 'icon' => 'icons/user-plus', 'roles' => ['bis_admission'] ],
       'Admissions' => [ 'link' => route('admissions.index'), 'icon' => 'icons/user-plus', 'roles' => ['bis_admission'] ],
+      'Fees' => [ 'link' => route('fees.index'), 'icon' => 'icons/money', 'roles' => ['bis_finance']],
       // 'Timetable' => [ 'link' => '/timetable', 'icon' => 'icons/calendar-week', 'show' => $ongoing ],
       // 'Course Selection' => [ 'link' => '/course-selection', 'icon' => 'icons/course-selection' ],
       // 'Course Evaluation' => [ 'link' => '/course-evaluation', 'icon' => 'icons/evaluate' ],

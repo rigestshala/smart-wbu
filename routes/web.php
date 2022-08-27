@@ -17,6 +17,7 @@ use App\Http\Controllers\PersonnelController;
 use App\Http\Controllers\StudentController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AdmissionController;
+use App\Http\Controllers\FeeController;
 use Illuminate\Support\Facades\Auth;
 use Intervention\Image\Facades\Image;
 
@@ -44,7 +45,7 @@ Route::middleware(['auth'])->group(function () {
   Route::get('/admission/application/{id?}', [AdmissionController::class, 'show_application'])->name('application.show');
 
 
-
+  Route::resource('fees', FeeController::class)->only(['index']);
 
   Route::get('/photo/{accountType}/{image}.{dim}', function($accountType, $image, $dim){
     $imageFile = storage_path("app/photos/{$accountType}/{$dim}/{$image}.jpg");

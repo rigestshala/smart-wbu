@@ -13,4 +13,9 @@ class AcademicYear extends Model
     {
         return $this->hasMany(Semester::class, 'year_id');
     }
+
+    public function fees(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(UniversityFee::class, 'year_id');
+    }
 }

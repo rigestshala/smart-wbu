@@ -34,7 +34,7 @@
                     <td class="px-6 py-1">{{ $p->first_name }} {{ $p->last_name }}</td>
                     <td class="px-6 py-1">{{ $p->email }}</td>
                     <td class="px-6 py-1">{{ $p->employment_type ? 'Full Time' : 'Part Time'}}</td>
-                    <td class="px-6 py-1">{{ $p->gender ? 'Male' : 'Female' }}</td>
+                    <td class="px-6 py-1">{{ $p->gender ? 'Female' : 'Male' }}</td>
                     <td class="px-6 py-1">{{ $p->internal_phone }}</td>
                     <td class="px-6 py-1">{{ $p->office_number }}</td>
                 </tr>
