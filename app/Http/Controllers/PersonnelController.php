@@ -17,7 +17,8 @@ class PersonnelController extends Controller
     {
 
         return view('personnel.index', [
-            'personnel' => Personnel::orderBy('first_name')->orderBy('last_name')->paginate(20),
+            // 'personnel' => Personnel::orderBy('first_name')->orderBy('last_name')->paginate(20),
+            'personnel' => Personnel::orderBy('id', 'DESC')->paginate(20),
             'countries' => Country::all(),
         ]);
     }
@@ -48,16 +49,16 @@ class PersonnelController extends Controller
 
         $documentTypes = DB::table('personnel_document_types')->select('document_id', 'document_name')->get();
         foreach ($documentTypes as $key => $documentType) {
-            $personnel->documents()->create(['document_type_id'=> $documentType->document_id]);
+            $personnel->documents()->create(['document_type_id' => $documentType->document_id]);
         }
 
         $documents = $request->input('document');
-        if($documents){
+        if ($documents) {
             foreach ($documents as $key => $value) {
-                $personnel->documents()->where('document_type_id', $key)->update(['exists'=> true]);
+                $personnel->documents()->where('document_type_id', $key)->update(['exists' => true]);
             }
         }
-        
+
 
         $education = $request->input('education');
         $training = $request->input('training');
@@ -76,7 +77,6 @@ class PersonnelController extends Controller
 
         return redirect()->route('personnel.index')
             ->with('status', 'Personnel created successfully!');
-
     }
 
     public function show($id)
@@ -99,12 +99,12 @@ class PersonnelController extends Controller
         $documentTypes = \DB::table('personnel_documents')->pluck('document_type_id');
 
         foreach ($documentTypes as $key => $documentType) {
-            $personnel->documents()->where('document_type_id', $documentType)->update(['exists'=> false]);
+            $personnel->documents()->where('document_type_id', $documentType)->update(['exists' => false]);
         }
 
-        if($documents){
-           foreach ($documents as $key => $value) {
-               $personnel->documents()->where('document_type_id', $key)->update(['exists'=> true]);
+        if ($documents) {
+            foreach ($documents as $key => $value) {
+                $personnel->documents()->where('document_type_id', $key)->update(['exists' => true]);
             }
         }
 

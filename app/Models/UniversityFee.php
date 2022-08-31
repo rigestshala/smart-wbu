@@ -9,6 +9,15 @@ class UniversityFee extends Model
 {
     use HasFactory;
 
+    protected $fillable = [
+        "year_id",
+        "study_program_type",
+        "study_program_id",
+        "is_beder",
+        "country_group",
+        "fee",
+      ];
+
     public function academicYear(): \Illuminate\Database\Eloquent\Relations\BelongsTo
     {
         return $this->belongsTo(AcademicYear::class, 'year_id');

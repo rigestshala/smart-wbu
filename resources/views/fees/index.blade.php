@@ -1,21 +1,44 @@
 <x-layout title="Fees">
-    {{-- <div class="relative overflow-x-auto shadow-md rounded-lg">
+    <div class="relative overflow-x-auto shadow-md rounded-lg">
         <table class="w-full text-sm text-left text-gray-50">
             <thead class="text-xs text-gray-100 uppercase bg-gray-500">
             <tr>
+                <th scope="col" class="px-6 py-3">ID</th>
                 <th scope="col" class="px-6 py-3">Year</th>
+                <th scope="col" class="px-6 py-3">total students</th>
                 <th scope="col" class="px-6 py-3 float-right">Action</th>
             </tr>
             </thead>
             <tbody x-data="{}">
                 @foreach($academic_years as $academic_year)
-                    <tr class="border-b text-neutral-500 even:bg-neutral-50 odd:bg-neutral-200 hover:bg-gray-700 hover:text-gray-100 transition-colors cursor-pointer"
-                        @click="() => window.location = '#'">
+                    <tr class="border-b text-neutral-500 even:bg-neutral-50 odd:bg-neutral-200">
                         <td class="px-6 py-1">
-                            {{ $academic_year->name }}
+                            {{ $academic_year->id }}
                         </td>
+                        <td class="px-6 py-1">
+                            <span class="bg-yellow-100 text-yellow-800 text-xs font-semibold mr-2 px-2.5 py-0.5 rounded dark:bg-yellow-200 dark:text-yellow-900">{{ $academic_year->name }}</span>
+                        </td>
+                        @php
+                            $total_students = \DB::table('students as s')
+                                        ->join('university_fees as f', 'f.study_program_id', '=', 's.study_program_id')
+                                        ->where('f.year_id', $academic_year->id)
+                                        ->groupBy('f.year_id')
+                                        ->count();
+                        @endphp
+                        <td class="px-6 py-1">
+                            {{ $total_students }}
+                        </td>
+                        {{-- {{ dd( $total_students) }} --}}
                         <td class="px-6 py-1 float-right">
-                           <a href="#">see all fees for this year</a>
+                            {{-- {{ dd($year_ids) }} --}}
+                            @if (!in_array($academic_year->id, $year_ids))
+                            <div class="flex items-center text-red-500">
+                                @svg('icons/alert', 'w-5 h-5') <span class="font-semibold px-1"> this year has no fees.</span> 
+                                <a href="{{ route('fees.create', $academic_year->id) }}" type="button" class="bg-blue-500 text-gray-50 rounded-lg py-1 px-3">Add fees</a>
+                            </div>
+                            @else
+                                <a href="{{ route('fees.show', $academic_year->id) }}" type="button" class="bg-blue-500 text-gray-50 rounded-lg py-1 px-3">See all fees for this year</a>
+                            @endif
                         </td>
                     </tr>
                 @endforeach
@@ -24,9 +47,9 @@
         <div class="p-5">
             {{ $academic_years->links() }}
         </div>
-    </div> --}}
+    </div>
 
-    <div class="flex flex-col lg:flex-row">
+    {{-- <div class="flex flex-col lg:flex-row">
         <div x-data="{ tab: window.location.hash ? window.location.hash.substring(1) : '2021-2022' }" 
             class="flex flex-col-reverse lg:flex-row w-full gap-5">
             <div class="table-container w-full lg:w-4/5">
@@ -40,7 +63,6 @@
                             ->orderBy('f.id','desc')
                             ->get();
                     @endphp
-                    {{-- {{ dd($fees) }} --}}
                     <div class="mx-auto" x-show="tab == '{{ $academic_year->name }}'">
                         <div class="rounded-lg overflow-hidden shadow bg-white border">
                             <div class="mt-2 pb-10">
@@ -60,7 +82,6 @@
                 @endforeach
             </div>
             <div class="sidebar w-full lg:w-1/5 lg:ml-4">
-                {{-- @include('fees.right-sidebar') --}}
                 <div class="_rounded-lg overflow-hidden _shadow">
                     <div class="">
                             @foreach( $academic_years as $academic_year )
@@ -74,5 +95,5 @@
                 </div>
             </div>
         </div>
-    </div>
+    </div> --}}
 </x-layout>

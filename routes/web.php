@@ -31,10 +31,10 @@ Route::middleware(['auth'])->group(function () {
   ->only(['index', 'update', 'show']);
   Route::get('/student/register/{admission}', [StudentController::class, 'create'])->name('student.register');
   Route::post('/student/store/{admission}', [StudentController::class, 'store'])->name('student.store');
-
+  
   Route::resource('personnel', PersonnelController::class)
   ->only(['store', 'create', 'index', 'update', 'show']);
-
+  
   Route::resource('admissions', AdmissionController::class)
   ->only(['index', 'show']);
   
@@ -43,9 +43,11 @@ Route::middleware(['auth'])->group(function () {
   Route::delete('/admission/application', [AdmissionController::class, 'destroy'])->name('admission.destroy');
   Route::get('/admission/applications', [AdmissionController::class, 'applications'])->name('applications.index');
   Route::get('/admission/application/{id?}', [AdmissionController::class, 'show_application'])->name('application.show');
-
-
-  Route::resource('fees', FeeController::class)->only(['index']);
+  
+  
+  Route::resource('fees', FeeController::class)->only(['index', 'show']);
+  Route::get('/fees/create/{id}', [FeeController::class, 'create'])->name('fees.create');
+  Route::post('/fees/store/{id}', [FeeController::class, 'store'])->name('fees.store');
 
   Route::get('/photo/{accountType}/{image}.{dim}', function($accountType, $image, $dim){
     $imageFile = storage_path("app/photos/{$accountType}/{$dim}/{$image}.jpg");

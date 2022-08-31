@@ -6,13 +6,6 @@
             @svg('icons/user-plus', 'h-6 w-6') Add Personnel
         </x-primary-button>
     </x-slot:action> --}}
-    <div class="flex justify-end mb-4">
-        <x-primary-button x-data="{}"
-                          class="flex gap-2"
-                          @click="window.location = '{{ route('personnel.create') }}'">
-            @svg('icons/user-plus', 'h-6 w-6') Add Personnel
-        </x-primary-button>
-    </div>
     <div class="relative z-0 overflow-x-hidden shadow-md rounded-lg">
         <table class="w-full text-sm text-left text-gray-50">
             <thead class="text-xs text-gray-100 uppercase bg-gray-500">
@@ -45,5 +38,12 @@
         <div class="p-5">
             {{ $personnel->links() }}
         </div>
+    </div>
+    <div class="flex justify-end mt-4">
+        <x-primary-button x-data="{}"
+                          class="flex gap-2"
+                          @click="window.location = '{{ route('personnel.create') }}'">
+            @svg('icons/user-plus', 'h-6 w-6') Add Personnel
+        </x-primary-button>
     </div>
 </x-layout>

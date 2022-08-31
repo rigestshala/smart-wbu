@@ -6,7 +6,8 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use DB;
+use Illuminate\Database\Eloquent\Builder;
+use Str;
 
 class Student extends Model
 {
@@ -16,7 +17,7 @@ class Student extends Model
 
     public static $marital_status = ['Single', 'Married'];
 
-    public static $document = ['Passport','ID Card'];
+    public static $document = ['Passport', 'ID Card'];
 
     public static $blood = ['A Rh+', 'A Rh-', 'B Rh+', 'B Rh-', 'AB Rh+', 'AB Rh-', '0 Rh+', '0 Rh-'];
 
@@ -71,11 +72,13 @@ class Student extends Model
         'is_graduated_beder',
     ];
 
+    protected $dates = ['reg_date'];
+
     protected static function booted()
     {
         static::creating(function ($student) {
             $student->email = $student->generate_email(Carbon::now()->year);
-            $student->number = $student->generate_number($student->id, $student->studyProgram->department_id, $student->studyProgram->master_type);
+            $student->number = $student->generate_number();
         });
     }
 
@@ -86,7 +89,7 @@ class Student extends Model
 
     public function highSchool()
     {
-        $highSchoolKey = array_search( 'high school', StudentPreviousEducation::$education_types);
+        $highSchoolKey = array_search('high school', StudentPreviousEducation::$education_types);
 
         return $this->hasOne(StudentPreviousEducation::class)
             ->where('education_type', $highSchoolKey);
@@ -94,13 +97,13 @@ class Student extends Model
 
     public function previousUniversity()
     {
-        $highSchoolKey = array_search( 'high school', StudentPreviousEducation::$education_types);
+        $highSchoolKey = array_search('high school', StudentPreviousEducation::$education_types);
 
         return $this->hasOne(StudentPreviousEducation::class)
             ->whereNot('education_type', $highSchoolKey);
     }
 
-    public function languageInfo():\Illuminate\Database\Eloquent\Relations\HasMany
+    public function languageInfo(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
         return $this->hasMany(StudentLanguageInfo::class);
     }
@@ -120,7 +123,7 @@ class Student extends Model
         return $this->morphOne(User::class, 'person');
     }
 
-    public function generate_email($year_orig, $count=1)
+    public function generate_email($year_orig, $count = 1)
     {
         $first_name = \Str::of($this->first_name)->squish();
         $last_name = \Str::of($this->last_name)->squish();
@@ -150,10 +153,8 @@ class Student extends Model
 
         $emailExists = Student::where('email', $email)->count() > 0;
 
-        if( $emailExists )
-        {
-            if( $first_name_short == $first_name )
-            {
+        if ($emailExists) {
+            if ($first_name_short == $first_name) {
                 throw new \Error('Could not generate a unique email for student');
             }
 
@@ -163,36 +164,30 @@ class Student extends Model
         return $email;
     }
 
-    public function generate_number($student_id, $department_id, $master_type)
+    public function generate_number($count = 1)
     {
 
-        $faculty_id = Department::all()->where('id', $department_id)->whereNull('deleted_at')->pluck('faculty_id');
-        $year = Carbon::now()->year;
+        $faculty_id = $this->studyProgram->department->faculty->id;
 
-        $total = DB::table('students as s')
-            ->join('study_programs as p', 'p.id', '=', 's.study_program_id')
-            ->where('p.department_id', $department_id)
-            ->where(DB::raw("to_char(s.reg_date,'YYYY')"), strval($year))
-            ->where('s.id','!=', $student_id)
-            ->whereNull('p.deleted_at')
-            ->count(); 
+        $total = Department::where('id', $this->studyProgram->department->id)
+            ->with(['studyPrograms.students' => fn ($query) => $query->whereYear('reg_date', $this->reg_date->year)])
+            ->get()
+            ->pluck('studyPrograms')
+            ->flatten()
+            ->pluck('students')
+            ->where('id', '<>', $this->id)
+            ->flatten()
+            ->count();
 
-        $m_type = $master_type == null ? 0 : ( $master_type == 'science' ? 1 : 2);
-       
-        $student_number = Carbon::now()->format('y') . $faculty_id[0] . '0' . $department_id . $m_type . str_pad(($total+1), 3, "0", STR_PAD_LEFT);
+        $master_map = ['science' => 1, 'professional' => 2];
+        $m_type = $this->master_type == null ? 0 : $master_map[$this->master_type];
 
-        $student_number_exists = Student::all()->where('number', $student_number)->whereNull('deleted_at');
+        $student_number = $this->reg_date->format('y') . $faculty_id . '0' . $this->studyProgram->department->id . $m_type . Str::padLeft(($total + $count), 3, "0");
 
-        if (!empty($student_number_exists->toArray())){
-
-                return $this->generate_number($student_id, $department_id, $master_type);
-
-        } else {
-
-                return $student_number;
-
+        if (Student::where('number', $student_number)->exists()) {
+            return $this->generate_number($count + 1);
         }
 
+        return $student_number;
     }
-
 }
