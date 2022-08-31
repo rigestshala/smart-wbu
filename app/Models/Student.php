@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use Illuminate\Database\Eloquent\Builder;
+use App\Services\GoogleService;
 use Str;
 
 class Student extends Model
@@ -79,6 +79,8 @@ class Student extends Model
         static::creating(function ($student) {
             $student->email = $student->generate_email(Carbon::now()->year);
             $student->number = $student->generate_number();
+            $student->addGoogleUser();
+            $student->addUserToOngoingGoogleGroup();
         });
     }
 
@@ -189,5 +191,59 @@ class Student extends Model
         }
 
         return $student_number;
+    }
+
+    public function addGoogleUser()
+    {
+        $service = new \Google\Service\Directory((new GoogleService)->client);
+        $user = new \Google\Service\Directory\User;
+
+        $user->setGender(strtolower(Student::$gender[$this->gender]));
+
+        $userName = new \Google\Service\Directory\UserName;
+        $userName->setGivenName($this->first_name);
+        $userName->setFamilyName($this->last_name);
+        $user->setName($userName);
+
+        $user->setPrimaryEmail($this->email);
+        $user->setPassword($this->phone);
+        $user->setChangePasswordAtNextLogin(true);
+
+        //TODO: Add laravel jobs Queueable to create user
+
+        $service->users->insert($user);
+    }
+
+    public function addUserToOngoingGoogleGroup()
+    {
+        $service = new \Google\Service\Directory((new GoogleService)->client);
+        $member = new \Google\Service\Directory\Member([
+            'email' => $this->email,
+            'kind' => 'admin#directory#member',
+            'role' => 'MEMBER',
+            'type' => 'USER'
+        ]);
+
+        if ($this->studyProgram->type == 'bachelor') {
+            $service->members->insert('ongoing-bachelor@beder.edu.al', $member);
+        } else if ($this->studyProgram->type == 'master') {
+            $service->members->insert('ongoing-master@beder.edu.al', $member);
+        }
+    }
+
+    public function removeUserFromOngoingGoogleGroup()
+    {
+        $service = new \Google\Service\Directory((new GoogleService)->client);
+
+        try {
+            if ($this->studyProgram->type == 'bachelor') {
+                $service->members->delete('ongoing-bachelor@beder.edu.al', $this->email);
+            } else if ($this->studyProgram->type == 'master') {
+                $service->members->delete('ongoing-master@beder.edu.al', $this->email);
+            }
+            return true;
+        } catch (\Exception $e) {
+            return false;
+        }
     }
 }

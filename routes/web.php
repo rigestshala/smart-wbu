@@ -20,6 +20,8 @@ use App\Http\Controllers\AdmissionController;
 use App\Http\Controllers\FeeController;
 use Illuminate\Support\Facades\Auth;
 use Intervention\Image\Facades\Image;
+use App\Services\GoogleService;
+use Whoops\Run;
 
 Route::get('/', function () {
   return redirect()->route('login');
@@ -28,42 +30,47 @@ Route::get('/', function () {
 Route::middleware(['auth'])->group(function () {
 
   Route::resource('student', StudentController::class)
-  ->only(['index', 'update', 'show']);
+    ->only(['index', 'update', 'show']);
   Route::get('/student/register/{admission}', [StudentController::class, 'create'])->name('student.register');
   Route::post('/student/store/{admission}', [StudentController::class, 'store'])->name('student.store');
-  
+
   Route::resource('personnel', PersonnelController::class)
-  ->only(['store', 'create', 'index', 'update', 'show']);
-  
+    ->only(['store', 'create', 'index', 'update', 'show']);
+
   Route::resource('admissions', AdmissionController::class)
-  ->only(['index', 'show']);
-  
+    ->only(['index', 'show']);
+
   Route::post('/admission/store/{id}', [AdmissionController::class, 'store'])->name('admissions.store');
   Route::get('/admission/application/create/{id}', [AdmissionController::class, 'create'])->name('admission.create');
   Route::delete('/admission/application', [AdmissionController::class, 'destroy'])->name('admission.destroy');
   Route::get('/admission/applications', [AdmissionController::class, 'applications'])->name('applications.index');
   Route::get('/admission/application/{id?}', [AdmissionController::class, 'show_application'])->name('application.show');
-  
-  
+
+
   Route::resource('fees', FeeController::class)->only(['index', 'show']);
   Route::get('/fees/create/{id}', [FeeController::class, 'create'])->name('fees.create');
   Route::post('/fees/store/{id}', [FeeController::class, 'store'])->name('fees.store');
 
-  Route::get('/photo/{accountType}/{image}.{dim}', function($accountType, $image, $dim){
+  Route::get('/photo/{accountType}/{image}.{dim}', function ($accountType, $image, $dim) {
     $imageFile = storage_path("app/photos/{$accountType}/{$dim}/{$image}.jpg");
-    
-    if( file_exists( $imageFile )) return Image::make( $imageFile )->response();
-    
+
+    if (file_exists($imageFile)) return Image::make($imageFile)->response();
+
     return abort(404);
   })->where([
     'accountType' => 'student|personnel',
-    'image'=> '[a-zA-z0-9]+',
+    'image' => '[a-zA-z0-9]+',
     'dim' => 'thumb|mid|detail|big|orig'
   ]);
-
 });
 
 Auth::routes(['register' => false]);
 
 Route::view('/impersonate', 'impersonate')->name('impersonate');
 Route::post('/impersonate', [AdminController::class, 'impersonate'])->name('impersonate');
+
+
+Route::get('google', function (GoogleService $googleService) {
+  $service = new \Google\Service\Directory($googleService->client);
+  dd($service->users->get('rshala@beder.edu.al'));
+});
