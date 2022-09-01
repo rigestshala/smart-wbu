@@ -42,19 +42,19 @@ return new class extends Migration
             $table->string('mother_current_occupation', 100)->nullable();
             $table->string('home_phone', 30)->nullable();
 
-            $table->string('address',100)->nullable();
-            $table->string('address_city',100)->nullable();
-            $table->string('address_district',100)->nullable();
-            $table->string('address_municipality',100)->nullable();
+            $table->string('address', 100)->nullable();
+            $table->string('address_city', 100)->nullable();
+            $table->string('address_district', 100)->nullable();
+            $table->string('address_municipality', 100)->nullable();
             $table->integer('address_country_id')->unsigned()->nullable();
 
-            $table->string('family_address',100)->nullable();
-            $table->string('family_address_city',100)->nullable();
-            $table->string('family_address_district',100)->nullable();
-            $table->string('family_address_municipality',100)->nullable();
+            $table->string('family_address', 100)->nullable();
+            $table->string('family_address_city', 100)->nullable();
+            $table->string('family_address_district', 100)->nullable();
+            $table->string('family_address_municipality', 100)->nullable();
             $table->integer('family_address_country_id')->unsigned()->nullable();
 
-            
+
             $table->float('discount_percent')->default('0.00')->nullable();
             $table->integer('scholarship_id')->unsigned()->nullable();
             $table->float('scholarship_percent')->default('0.00')->nullable();
@@ -79,7 +79,6 @@ return new class extends Migration
             $table->foreign('family_address_country_id')->references('country_id')->on('countries')->onDelete('SET NULL');
             $table->foreign('scholarship_id')->references('id')->on('admission_scholarship_types')->onDelete('SET NULL');
             $table->foreign('study_program_id')->references('id')->on('study_programs')->onDelete('SET NULL');
-
         });
     }
 

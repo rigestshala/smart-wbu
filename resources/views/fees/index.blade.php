@@ -18,15 +18,17 @@
                         <td class="px-6 py-1">
                             <span class="bg-yellow-100 text-yellow-800 text-xs font-semibold mr-2 px-2.5 py-0.5 rounded dark:bg-yellow-200 dark:text-yellow-900">{{ $academic_year->name }}</span>
                         </td>
-                        @php
-                            $total_students = \DB::table('students as s')
-                                        ->join('university_fees as f', 'f.study_program_id', '=', 's.study_program_id')
-                                        ->where('f.year_id', $academic_year->id)
-                                        ->groupBy('f.year_id')
-                                        ->count();
+                        @php 
+                            // $total_students = \DB::table('study_programs as sp')
+                            //             ->join('students as s', 's.study_program_id', '=', 'sp.id')
+                            //             ->join('university_fees as f', 'f.study_program_id', '=', 'sp.id')
+                            //             ->where('f.year_id', $academic_year->id)
+                            //             ->count();
+
+                      
                         @endphp
                         <td class="px-6 py-1">
-                            {{ $total_students }}
+                            {{-- {{ $total_students }} --}}
                         </td>
                         {{-- {{ dd( $total_students) }} --}}
                         <td class="px-6 py-1 float-right">

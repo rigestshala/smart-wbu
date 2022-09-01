@@ -17,9 +17,10 @@ use DB;
 
 class StudentController extends Controller
 {
-    public function index(){
+    public function index()
+    {
 
-        $students = Student::with('studyProgram')->orderBy('id','desc')->paginate(20);
+        $students = Student::with('studyProgram')->orderBy('id', 'desc')->paginate(20);
 
         return view('students.index', compact('students'));
     }
@@ -32,7 +33,7 @@ class StudentController extends Controller
         $student->highSchool = $admission->highSchool;
         $student->previousUniversity = $admission->previousUniversity;
         $student->study_program_id = $admission->study_program_id;
-        $student->email = $student->generate_email( Carbon::now()->year );
+        $student->email = $student->generate_email(Carbon::now()->year);
         $student->note = $admission->note;
         return view('students.create', [
             'student' => $student,
@@ -49,12 +50,13 @@ class StudentController extends Controller
         // dd($request->input());
         $this->validateStudent();
 
+
         $studentData = $request->input();
         $photo = $request->file('photo');
 
         $photoSaverService->setAccountType('student')
-        ->setPhoto($photo)
-        ->save();
+            ->setPhoto($photo)
+            ->save();
 
 
         $studentData['photo'] = $photoSaverService->getPhotoName();
@@ -66,33 +68,36 @@ class StudentController extends Controller
         $documentTypes = \DB::table('student_document_types')->select('doc_type_id', 'doc_name')->whereNull('match_code')->get();
 
         foreach ($documentTypes as $key => $documentType) {
-            $student->documents()->create(['document_type_id'=> $documentType->doc_type_id]);
+            $student->documents()->create(['document_type_id' => $documentType->doc_type_id]);
         }
 
         $required_docs = $request->input('is_required');
-        if($required_docs){
+        if ($required_docs) {
             foreach ($required_docs as $key => $value) {
-                $student->documents()->where('document_type_id', $key)->update(['is_required'=> true]);
+                $student->documents()->where('document_type_id', $key)->update(['is_required' => true]);
             }
         }
 
         $available_docs = $request->input('is_available');
-        if($available_docs){
+        if ($available_docs) {
             foreach ($available_docs as $key => $value) {
-                $student->documents()->where('document_type_id', $key)->update(['is_available'=> true]);
+                $student->documents()->where('document_type_id', $key)->update(['is_available' => true]);
             }
         }
+
 
         $highSchoolData = $request->input('high_school');
         $universityData = $request->input('university');
         $languageData = $request->input('language');
 
-        $highSchoolData['education_type'] = array_search( 'high school', StudentPreviousEducation::$education_types);
+        $highSchoolData['education_type'] = array_search('high school', StudentPreviousEducation::$education_types);
         $student->highSchool()->create($highSchoolData);
-        if(
-            count(array_filter( $universityData, function($element){ return $element !== null;} )) !== 0
-        ){
-            $universityData['education_type'] = array_search( 'bachelor', StudentPreviousEducation::$education_types);
+        if (
+            count(array_filter($universityData, function ($element) {
+                return $element !== null;
+            })) !== 0
+        ) {
+            $universityData['education_type'] = array_search('bachelor', StudentPreviousEducation::$education_types);
             $student->previousUniversity()->create($universityData);
         }
 
@@ -140,24 +145,24 @@ class StudentController extends Controller
 
         $documentTypes = \DB::table('student_document_types')->select('doc_type_id', 'doc_name')->whereNull('match_code')->get();
         foreach ($documentTypes as $key => $documentType) {
-            $student->documents()->where('document_type_id', $documentType->doc_type_id)->update(['is_required'=> false]);
+            $student->documents()->where('document_type_id', $documentType->doc_type_id)->update(['is_required' => false]);
         }
 
         foreach ($documentTypes as $key => $documentType) {
-            $student->documents()->where('document_type_id', $documentType->doc_type_id)->update(['is_available'=> false]);
+            $student->documents()->where('document_type_id', $documentType->doc_type_id)->update(['is_available' => false]);
         }
 
         $required_docs = $request->input('is_required');
-        if($required_docs){
+        if ($required_docs) {
             foreach ($required_docs as $key => $value) {
-               $student->documents()->where('document_type_id', $key)->update(['is_required'=> true]);
+                $student->documents()->where('document_type_id', $key)->update(['is_required' => true]);
             }
         }
 
         $available_docs = $request->input('is_available');
-        if($available_docs){
+        if ($available_docs) {
             foreach ($available_docs as $key => $value) {
-               $student->documents()->where('document_type_id', $key)->update(['is_available'=> true]);
+                $student->documents()->where('document_type_id', $key)->update(['is_available' => true]);
             }
         }
 
@@ -167,13 +172,12 @@ class StudentController extends Controller
         $languageData = $request->input('language');
 
         $student->update($studentData);
-        $student->highSchool->update( $highSchoolData );
+        $student->highSchool->update($highSchoolData);
 
-        if($student->previousUniversity)
-        {
-            $student->previousUniversity->update( $universityData );
+        if ($student->previousUniversity) {
+            $student->previousUniversity->update($universityData);
         } else {
-            $student->previousUniversity()->create( $universityData );
+            $student->previousUniversity()->create($universityData);
         }
 
         $this->updateRelationship($student, $languageData, 'languageInfo');

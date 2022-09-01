@@ -79,8 +79,8 @@ class Student extends Model
         static::creating(function ($student) {
             $student->email = $student->generate_email(Carbon::now()->year);
             $student->number = $student->generate_number();
-            $student->addGoogleUser();
-            $student->addUserToOngoingGoogleGroup();
+            // $student->addGoogleUser();
+            // $student->addUserToOngoingGoogleGroup();
         });
     }
 

@@ -1,29 +1,11 @@
 <x-card title="Scholarship">
-    <x-admissions-inputs::text-input 
+    {{-- <x-admissions-inputs::text-input 
         type="number" min="0" step="any" 
         label="Discount Percent" 
         placeholder="0.00"
         key="discount_percent"
         :value="$application->discount">
-    </x-admissions-inputs::text-input>
-    {{-- @php
-        $scholarshipOptions = $admissionScholarships->map( fn($s) => ['key' => $s->id, 'label' => $s->name ]);
-    @endphp
-    <x-admissions-inputs::select-input 
-        label="Scholarship Type" 
-        key="scholarship_id"
-        :value="$application->family_address_country_id"
-        :options="$scholarshipOptions"
-        placeholder="Select scholarship type">
-    </x-admissions-inputs::select-input>
---}}
-    {{-- <x-admissions-inputs::text-input 
-        type="number" min="0" step="any" 
-        label="Scholarship Percent" 
-        placeholder="0.00"
-        key="scholarship_percent"
-        :value="$application->discount">
-    </x-admissions-inputs::text-input>  --}}
+    </x-admissions-inputs::text-input> --}}
 
     @php
         $scholarships = App\Models\AdmissionScholarshipType::query()

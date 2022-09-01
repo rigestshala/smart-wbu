@@ -17,7 +17,7 @@ class FeeController extends Controller
             'fees.index',
             [
                 'academic_years'  => AcademicYear::has('fees')->orderBy('id', 'desc')->paginate(20),
-                'year_ids' => UniversityFee::pluck('year_id')->toArray(),
+                'year_ids' => \DB::table('university_fees')->pluck('year_id')->toArray(),
             ]
         );
     }
@@ -31,8 +31,9 @@ class FeeController extends Controller
                     ->join('study_programs as p', 'p.id', '=', 'f.study_program_id')
                     ->where('f.year_id', $id)
                     ->where('f.is_beder', false)
-                    ->where('f.country_group', 2)
-                    ->orderBy('f.id', 'desc')
+                    ->whereIn('f.country_group', [0, 1])
+                    ->whereNull('p.deleted_at')
+                    ->orderBy('f.study_program_type')
                     ->get(),
                 'academic_year' => AcademicYear::findOrFail($id)
             ]
@@ -47,10 +48,11 @@ class FeeController extends Controller
                 'academic_year' => AcademicYear::findOrFail($id),
                 'fees'  => \DB::table('university_fees as f')
                     ->join('study_programs as p', 'p.id', '=', 'f.study_program_id')
-                    ->where('f.year_id', $id - 1)
+                    ->where('f.year_id', $id)
                     ->where('f.is_beder', false)
-                    ->where('f.country_group', 2)
-                    ->orderBy('f.id', 'desc')
+                    ->whereIn('f.country_group', [0, 1])
+                    ->whereNull('p.deleted_at')
+                    ->orderBy('f.study_program_type')
                     ->get(),
             ]
         );
@@ -59,13 +61,19 @@ class FeeController extends Controller
     public function store(Request $request, $id)
     {
         // dd();
-        $copied = UniversityFee::where('year_id', $id - 1)->get()->toArray();
-        // dd($copied[0]);
-        // $fees = $request->input();
-        // dd($fees);
+        $copied = \DB::table('university_fees as f')
+            ->join('study_programs as p', 'p.id', '=', 'f.study_program_id')
+            ->where('f.year_id', $id)
+            ->where('f.is_beder', false)
+            ->whereIn('f.country_group', [0, 1])
+            ->whereNull('p.deleted_at')
+            ->orderBy('f.study_program_type')
+            ->get()
+            ->toArray();
+
+        // dd($copied);
         foreach ($copied as $key => $value) {
             // dd($value);
-            // $fee = UniversityFee::create();
             $fee = new UniversityFee($value);
             $fee->year_id = $id;
             $fee->save();

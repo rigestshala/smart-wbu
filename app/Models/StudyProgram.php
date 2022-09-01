@@ -23,7 +23,7 @@ class StudyProgram extends Model
     {
         return $this->hasMany(Admission::class);
     }
-    
+
     public function students(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
         return $this->hasMany(Student::class);
@@ -38,7 +38,6 @@ class StudyProgram extends Model
 
     public function scopeOrderById($query, $order = [])
     {
-        return $query->orderByRaw('array_position(ARRAY['. implode(',', $order ).']::integer[], id)');
+        return $query->orderByRaw('array_position(ARRAY[' . implode(',', $order) . ']::integer[], id)');
     }
 }
-
