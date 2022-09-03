@@ -48,8 +48,10 @@ Route::middleware(['auth'])->group(function () {
 
 
   Route::resource('fees', FeeController::class)->only(['index', 'show']);
-  Route::get('/fees/create/{id}', [FeeController::class, 'create'])->name('fees.create');
+  Route::get('/fees/create/{academicYear}', [FeeController::class, 'create'])->name('fees.create');
   Route::post('/fees/store/{id}', [FeeController::class, 'store'])->name('fees.store');
+  Route::get('/fees/edit/{academicYear}', [FeeController::class, 'edit'])->name('fees.edit');
+  Route::post('/fees/update/{academicYear}', [FeeController::class, 'update'])->name('fees.update');
 
   Route::get('/photo/{accountType}/{image}.{dim}', function ($accountType, $image, $dim) {
     $imageFile = storage_path("app/photos/{$accountType}/{$dim}/{$image}.jpg");

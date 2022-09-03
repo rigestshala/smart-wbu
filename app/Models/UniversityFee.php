@@ -16,10 +16,15 @@ class UniversityFee extends Model
         "is_beder",
         "country_group",
         "fee",
-      ];
+    ];
 
     public function academicYear(): \Illuminate\Database\Eloquent\Relations\BelongsTo
     {
         return $this->belongsTo(AcademicYear::class, 'year_id');
+    }
+
+    public function studyProgram()
+    {
+        return $this->belongsTo(StudyProgram::class, 'study_program_id');
     }
 }

@@ -18,4 +18,9 @@ class AcademicYear extends Model
     {
         return $this->hasMany(UniversityFee::class, 'year_id');
     }
+
+    public function getStudentsAttribute()
+    {
+        return Student::whereBetween('reg_date', [$this->start_date, $this->end_date])->get();
+    }
 }

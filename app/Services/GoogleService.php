@@ -28,18 +28,20 @@ class GoogleService
         }
 
         // If there is no previous token or it's expired.
+
         if ($client->isAccessTokenExpired()) {
+
             // Refresh the token if possible, else fetch a new one.
             if ($client->getRefreshToken()) {
                 $client->fetchAccessTokenWithRefreshToken($client->getRefreshToken());
             } else {
 
-                $isAdmin = true;
+                // TODO: show the google auth prompt only for super admin users.
+                $isAdmin = false;
+
                 if (!$isAdmin) {
                     throw new \Exception('Please contact the IT office! Google Admin Auth required.');
                 }
-
-                // TODO: show the google auth prompt only for super admin users.
 
                 // Request authorization from the user.
                 $authUrl = $client->createAuthUrl();
@@ -55,12 +57,13 @@ class GoogleService
                     if (!file_exists(dirname($tokenPath))) {
                         mkdir(dirname($tokenPath), 0700, true);
                     }
+                    // Save the token to a file.
                     file_put_contents($tokenPath, json_encode($client->getAccessToken()));
                 }
+                die();
             }
-            // Save the token to a file.
-            die();
         }
+
         $this->client = $client;
         return $this->client;
     }
