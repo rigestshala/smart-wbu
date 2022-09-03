@@ -21,7 +21,7 @@ use App\Http\Controllers\FeeController;
 use Illuminate\Support\Facades\Auth;
 use Intervention\Image\Facades\Image;
 use App\Services\GoogleService;
-use Whoops\Run;
+use Barryvdh\DomPDF\Facade\Pdf;
 
 Route::get('/', function () {
   return redirect()->route('login');
@@ -30,7 +30,8 @@ Route::get('/', function () {
 Route::middleware(['auth'])->group(function () {
 
   Route::resource('student', StudentController::class)
-    ->only(['index', 'update', 'show']);
+    ->only(['index', 'update', 'edit', 'show']);
+  Route::get('/student/register/{admission}', [StudentController::class, 'create'])->name('student.register');
   Route::get('/student/register/{admission}', [StudentController::class, 'create'])->name('student.register');
   Route::post('/student/store/{admission}', [StudentController::class, 'store'])->name('student.store');
 
@@ -76,3 +77,10 @@ Route::get('google', function (GoogleService $googleService) {
   $service = new \Google\Service\Directory($googleService->client);
   dd($service->users->get('rshala@beder.edu.al'));
 });
+
+
+Route::get('pdf/{student}', function (App\Models\Student $student) {
+
+  $pdf = Pdf::loadView('print.contracts.2022.bachelor', compact('student'));
+  return $pdf->stream();
+})->name('print.contract');

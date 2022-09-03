@@ -72,7 +72,7 @@ class Student extends Model
         'is_graduated_beder',
     ];
 
-    protected $dates = ['reg_date'];
+    protected $dates = ['reg_date', 'birthdate'];
 
     protected static function booted()
     {
@@ -84,6 +84,33 @@ class Student extends Model
                 $student->addUserToOngoingGoogleGroup();
             }
         });
+    }
+
+
+    public function familyCountry()
+    {
+        return $this->belongsTo(Country::class, 'family_address_country_id');
+    }
+
+    public function birthplaceCountry()
+    {
+        return $this->belongsTo(Country::class, 'birthplace_country_id');
+    }
+
+    public function nationality()
+    {
+        // TODO: should be citizenship, but only after migration is updated to have citizenship_id
+        return $this->belongsTo(Country::class, 'citizenship');
+    }
+
+    public function secondNationality()
+    {
+        return $this->belongsTo(Country::class, 'second_citizenship');
+    }
+
+    public function getAcademicYearAttribute()
+    {
+        return AcademicYear::where('start_date', '<=', $this->reg_date->toDateString())->where('end_date', '>=', $this->reg_date->toDateString())->first();
     }
 
     public function country()

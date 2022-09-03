@@ -110,9 +110,14 @@ class StudentController extends Controller
             ->with('status', 'Student created successfully!');
     }
 
-    public function show($id)
+    public function show(Student $student)
     {
-        return view('students.show', [
+        return view('students.show')->with(['student' => $student]);
+    }
+
+    public function edit($id)
+    {
+        return view('students.edit', [
             'student' => Student::findOrFail($id),
             'countries' => Country::all(),
             'studyPrograms' => StudyProgram::all(),

@@ -5,9 +5,13 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
+
+
 class AcademicYear extends Model
 {
     use HasFactory;
+
+    protected $dates = ['start_date', 'end_date'];
 
     public function semesters(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
