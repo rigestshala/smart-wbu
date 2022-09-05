@@ -51,9 +51,9 @@ class Connector
         $query = $this->modifyQuery($query) ?: $query;
 
         $query->chunk($batchSize, function ($rows) {
-                $translatedRows = array_map([$this, 'translate'], $rows->toArray());
-                \DB::table($this->getTable())->insert($translatedRows);
-            });
+            $translatedRows = array_map([$this, 'translate'], $rows->toArray());
+            \DB::table($this->getTable())->insert($translatedRows);
+        });
 
         $nextId = \DB::table($this->getTable())->max('id') + 1;
 
@@ -93,26 +93,30 @@ class Connector
 
     protected function zeroIsNull($column)
     {
-        return [$column, fn($d) => $d == 0 ? null : $d];
+        return [$column, fn ($d) => $d == 0 ? null : $d];
     }
 
     protected function trueIsNow($column)
     {
-        return [$column, fn($d) => $d ? Carbon::now() : null];
+        return [$column, fn ($d) => $d ? Carbon::now() : null];
     }
 
     protected function isDate($column)
     {
-        return [$column, fn($d) => $d ? Carbon::parse($d) : null];
+        return [$column, fn ($d) => $d ? Carbon::parse($d) : null];
     }
 
     protected function twoIsFalse($column)
     {
-        return [$column, fn($d) => $d == 2 ? true : false];
+        return [$column, fn ($d) => $d == 2 ? true : false];
     }
 
     protected function oneIsBachelor($column)
     {
-        return [$column, fn($d) => $d == 1 ? 'bachelor' : 'master'];
+        return [$column, fn ($d) => $d == 1 ? 'bachelor' : 'master'];
+    }
+    protected function zeroIsFemale($column)
+    {
+        return [$column, fn ($g) => $g == 1 ? 0 : 1];
     }
 }

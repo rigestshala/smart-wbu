@@ -223,7 +223,7 @@ class StudentController extends Controller
             'id_document_type' => ['required', Rule::in(array_keys(Student::$document))],
             'id_personal_number' => 'required|min:1|max:255',
             'marital_status' => ['required', Rule::in(array_keys(Student::$marital_status))],
-            'blood' => ['required', Rule::in(Student::$blood)],
+            'blood' => ['required', Rule::in(Student::$blood)], //NOTE: blood field is not required in old BIS
             'citizenship' => 'required|exists:countries,country_id',
             'secondary_citizenship' => 'exists:countries,country_id',
             'personal_email' => ['required', 'string', 'email', 'max:255', Rule::unique('students')->ignore($id),],

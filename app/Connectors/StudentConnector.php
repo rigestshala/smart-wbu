@@ -6,14 +6,15 @@ use Carbon\Carbon;
 
 class StudentConnector extends Connector
 {
-    public function columnMap(){
+    public function columnMap()
+    {
         return [
             'student_id' => 'id',
             'student_no' => 'number',
             'student_matricullation_no' => 'matricullation_number',
             'student_name' => 'first_name',
             'student_surname' => 'last_name',
-            'student_gender' => 'gender',
+            'student_gender' => $this->zeroIsFemale('gender'),
             'student_email' => 'email',
             'student_birthdate' => 'birthdate',
             'student_reg_date' => 'reg_date',

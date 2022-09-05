@@ -13,7 +13,7 @@ class Student extends Model
 {
     use HasFactory, SoftDeletes;
 
-    public static $gender = ['Male', 'Female'];
+    public static $gender = ['Female', 'Male'];
 
     public static $marital_status = ['Single', 'Married'];
 
