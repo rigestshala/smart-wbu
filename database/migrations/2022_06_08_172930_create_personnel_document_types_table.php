@@ -13,9 +13,11 @@ return new class extends Migration
      */
     public function up()
     {
-        // Schema::create('personnel_document_types', function (Blueprint $table) {
-            \DB::unprepared( file_get_contents( database_path('dumps/personnel_document_types.sql') ));
-        // });
+        Schema::create('personnel_document_types', function (Blueprint $table) {
+            $table->id();
+            $table->string('name');
+            $table->timestamps();
+        });
     }
 
     /**

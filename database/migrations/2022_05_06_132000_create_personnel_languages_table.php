@@ -13,7 +13,10 @@ return new class extends Migration
      */
     public function up()
     {
-        \DB::unprepared( file_get_contents( database_path('dumps/personnel_langs.sql') ));
+        Schema::create('personnel_languages', function (Blueprint $table) {
+            $table->id();
+            $table->string('name');
+        });
     }
 
     /**
@@ -23,6 +26,6 @@ return new class extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('personnel_langs');
+        Schema::dropIfExists('personnel_languages');
     }
 };

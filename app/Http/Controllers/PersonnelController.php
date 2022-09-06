@@ -27,8 +27,8 @@ class PersonnelController extends Controller
     {
         return view('personnel.create', [
             'countries' => Country::all(),
-            'languages' => DB::table('personnel_langs')->select('plang_id', 'plang_name')->get(),
-            'documentTypes' => DB::table('personnel_document_types')->select('document_id', 'document_name')->get(),
+            'languages' => DB::table('personnel_languages')->select('id', 'name')->get(),
+            'documentTypes' => DB::table('personnel_document_types')->select('id', 'name')->get(),
         ]);
     }
 
@@ -47,9 +47,9 @@ class PersonnelController extends Controller
 
         $personnel = Personnel::create($personnelData);
 
-        $documentTypes = DB::table('personnel_document_types')->select('document_id', 'document_name')->get();
+        $documentTypes = DB::table('personnel_document_types')->select('id', 'name')->get();
         foreach ($documentTypes as $key => $documentType) {
-            $personnel->documents()->create(['document_type_id' => $documentType->document_id]);
+            $personnel->documents()->create(['document_type_id' => $documentType->id]);
         }
 
         $documents = $request->input('document');
@@ -84,7 +84,7 @@ class PersonnelController extends Controller
         return view('personnel.show', [
             'personnel' => Personnel::findOrFail($id),
             'countries' => Country::all(),
-            'documentTypes' => DB::table('personnel_document_types')->select('document_id', 'document_name')->get(),
+            'documentTypes' => DB::table('personnel_document_types')->select('id', 'name')->get(),
         ]);
     }
 

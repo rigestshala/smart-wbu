@@ -15,14 +15,14 @@
                 @foreach ($documentTypes as $documentType)
                 <tr class="bg-white border-b _dark:bg-gray-800 _dark:border-gray-700">
                     <th scope="row" class="px-6 py-2 font-medium text-gray-900 _dark:text-white whitespace-nowrap">
-                       {{ $documentType->document_name }}
+                       {{ $documentType->name }}
                     </th>
                     <td class="px-6 py-2">
                         <div class="form-check">
-                            <input name="document[{{ $documentType->document_id }}]"
-                                @if ($personnel->documents()->where('document_type_id', $documentType->document_id)->first())
+                            <input name="document[{{ $documentType->id }}]"
+                                @if ($personnel->documents()->where('document_type_id', $documentType->id)->first())
                                     {{ $personnel->documents()
-                                        ->where('document_type_id', $documentType->document_id)
+                                        ->where('document_type_id', $documentType->id)
                                         ->first()
                                         ->getAttribute('exists') ? 'checked' : '' }}
                                 @endif

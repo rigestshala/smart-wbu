@@ -6,8 +6,8 @@
     <div class="flex flex-col md:flex-row md:items-center pb-1">
         <div class="w-1/5 font-bold h-6 text-gray-600">Language</div>
         @php
-            $languageOptions =DB::table('personnel_langs')->select('plang_id', 'plang_name')->get()
-                ->map( fn($l) => ['key'=>$l->plang_id, 'label' => $l->plang_name] );
+            $languageOptions =DB::table('personnel_languages')->select('id', 'name')->get()
+                ->map( fn($l) => ['key'=>$l->id, 'label' => $l->name] );
         @endphp
         <div class="w-full">
             <x-select :options="$languageOptions" placeholder="select language" x-model="lang.language_id" x-bind:name="'language['+index+'][language_id]'"></x-select>

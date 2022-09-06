@@ -11,7 +11,7 @@ use App\Models\Student;
 use App\Models\Admission;
 use App\Models\Country;
 use App\Models\StudyProgram;
-use App\Models\Department;
+use App\Models\StudentLanguageInfo;
 use Carbon\Carbon;
 use DB;
 
@@ -41,7 +41,7 @@ class StudentController extends Controller
             'countries' => Country::all(),
             'studyPrograms' => StudyProgram::all(),
             'studentLanguages' =>  \DB::table('student_languages')->select('id', 'name')->get(),
-            'documentTypes' => \DB::table('student_document_types')->select('doc_type_id', 'doc_name')->whereNull('match_code')->get(),
+            'documentTypes' => \DB::table('student_document_types')->select('id', 'name')->whereNull('match_code')->get(),
         ]);
     }
 
@@ -53,10 +53,14 @@ class StudentController extends Controller
 
         $studentData = $request->input();
         $photo = $request->file('photo');
+        // dd($photo);
 
-        $photoSaverService->setAccountType('student')
-            ->setPhoto($photo)
-            ->save();
+        if ($photo !== null) {
+            $photoSaverService->setAccountType('student')
+                ->setPhoto($photo)
+                ->save();
+        }
+
 
 
         $studentData['photo'] = $photoSaverService->getPhotoName();
@@ -65,10 +69,10 @@ class StudentController extends Controller
 
         $student = Student::create($studentData);
 
-        $documentTypes = \DB::table('student_document_types')->select('doc_type_id', 'doc_name')->whereNull('match_code')->get();
+        $documentTypes = \DB::table('student_document_types')->select('id', 'name')->whereNull('match_code')->get();
 
         foreach ($documentTypes as $key => $documentType) {
-            $student->documents()->create(['document_type_id' => $documentType->doc_type_id]);
+            $student->documents()->create(['document_type_id' => $documentType->id]);
         }
 
         $required_docs = $request->input('is_required');
@@ -122,7 +126,7 @@ class StudentController extends Controller
             'countries' => Country::all(),
             'studyPrograms' => StudyProgram::all(),
             'studentLanguages' =>  DB::table('student_languages')->select('id', 'name')->get(),
-            'documentTypes' => \DB::table('student_document_types')->select('doc_type_id', 'doc_name')->whereNull('match_code')->get(),
+            'documentTypes' => \DB::table('student_document_types')->select('id', 'name')->whereNull('match_code')->get(),
         ]);
     }
 
@@ -148,13 +152,13 @@ class StudentController extends Controller
         $student->update($studentData);
 
 
-        $documentTypes = \DB::table('student_document_types')->select('doc_type_id', 'doc_name')->whereNull('match_code')->get();
+        $documentTypes = \DB::table('student_document_types')->select('id', 'name')->whereNull('match_code')->get();
         foreach ($documentTypes as $key => $documentType) {
-            $student->documents()->where('document_type_id', $documentType->doc_type_id)->update(['is_required' => false]);
+            $student->documents()->where('document_type_id', $documentType->id)->update(['is_required' => false]);
         }
 
         foreach ($documentTypes as $key => $documentType) {
-            $student->documents()->where('document_type_id', $documentType->doc_type_id)->update(['is_available' => false]);
+            $student->documents()->where('document_type_id', $documentType->id)->update(['is_available' => false]);
         }
 
         $required_docs = $request->input('is_required');

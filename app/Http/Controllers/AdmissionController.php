@@ -11,18 +11,21 @@ use App\Models\StudyProgram;
 use Illuminate\Validation\Rule;
 use Illuminate\Http\Request;
 
+use function PHPUnit\Framework\isEmpty;
 
 class AdmissionController extends Controller
 {
-    public function index(){
-        
+    public function index()
+    {
+
         $admissions = Admission::with('study_program')->orderBy('id', 'DESC')->paginate(20);
 
         return view('admissions.index', compact('admissions'));
     }
 
-    public function applications(){
-        
+    public function applications()
+    {
+
         $applications = AdmissionApplication::where('status', 'waiting')->orderBy('id', 'DESC')->paginate(20);
 
         return view('admissions.applications', compact('applications'));
@@ -46,7 +49,7 @@ class AdmissionController extends Controller
     {
         $order_b = [33, 27, 28, 22, 15, 26, 18, 7, 35, 36, 34, 43];
         $order_m = [38, 30, 9, 41, 42, 5, 6, 17, 16, 31, 37, 39, 40];
-    
+
         $order = array_merge($order_b, $order_m);
         return view('admissions.create', [
             'application' => AdmissionApplication::findOrFail($id),
@@ -66,33 +69,43 @@ class AdmissionController extends Controller
         return response()->json("Application by {$admissionApplication->name} {$admissionApplication->surname} was successfully deleted");
     }
 
-    public function store(Request $request, $id)
+    public function store(Request $request, $id, $count = 0)
     {
-       
+
         $this->validateAdmission();
-        // dd($request->input());
+        // dd($request->input('language'));
         $applicantData = $request->input();
         $language = $request->input('language');
         $highSchoolData = $request->input('high_school');
         $universityData = $request->input('university');
-        
+
         $admission = Admission::create($applicantData);
 
-        if($language){ 
-            $admission->languages()->createMany($language);
+        if ($language) {
+            foreach ($language as $lang) {
+                foreach ($lang as $key => $l) {
+                    if ($key == 'admission_id') continue;
+                    if ($l == null) $count++;
+                }
+            }
+            if ($count == 0) {
+                $admission->languages()->createMany($language);
+            }
         }
 
-        $highSchoolData['education_type'] = array_search( 'high school', AdmissionPreviousEducation::$education_types);
+        $highSchoolData['education_type'] = array_search('high school', AdmissionPreviousEducation::$education_types);
         $admission->highSchool()->create($highSchoolData);
-        if(
-            count(array_filter( $universityData, function($element){ return $element !== null;} )) !== 0
-        ){
-            $universityData['education_type'] = array_search( 'bachelor', AdmissionPreviousEducation::$education_types);
+        if (
+            count(array_filter($universityData, function ($element) {
+                return $element !== null;
+            })) !== 0
+        ) {
+            $universityData['education_type'] = array_search('bachelor', AdmissionPreviousEducation::$education_types);
             $admission->previousUniversity()->create($universityData);
         }
 
-       
-        
+
+
         $application = AdmissionApplication::findOrFail($id);
         $application->status = 'admitted';
         $application->save();
@@ -139,14 +152,15 @@ class AdmissionController extends Controller
             'address_municipality' => 'required|string|min:1|max:100',
             'address_country_id' => 'required|exists:countries,country_id',
 
-            //TODO: make validation for student language
+            //TODO: make validation for admission language
 
-            // 'language.name' => 'required|string|min:1|max:100',
+
+            'language.name' => 'sometimes',
             // 'language.is_native' => 'required|string|min:1|max:100',
-            // 'language.level' => ['required', Rule::in(array_keys(StudentLanguageInfo::$level))],
-            // 'language.exam_type' => 'required|string|min:1|max:100',
+            'language.level' => ['sometimes', Rule::in(array_keys(\App\Models\StudentLanguageInfo::$level))],
+            // 'language.exam_type' => 'required',
             // 'language.exam_date' => 'required|date',
-            // 'language.score' => 'required|numeric|min:1|max:1000',
+            'language.score' => 'sometimes|numeric|min:1|max:1000',
 
             'family_address' => 'required|string|min:1|max:100',
             'family_address_city' => 'required|string|min:1|max:100',

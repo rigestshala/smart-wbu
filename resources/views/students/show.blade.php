@@ -1,8 +1,11 @@
 <x-layout title="Student">
     <div class="flex flex-col lg:flex-row">
         <div class="flex flex-col lg:flex-row w-full gap-5">
-            <div class="w-full lg:w-2/6 space-y-5">
-                <div class="rounded-lg overflow-hidden shadow-lg bg-white">
+            <div class="w-full lg:w-2/6 space-y-5 relative">
+                <div class="rounded-lg overflow-hidden shadow-lg bg-white static">
+                    <div class="absolute -right-2 -top-3 lg:hidden">
+                        <a href="{{ route('student.edit', $student->id) }}" class="bg-blue-400 hover:bg-blue-500 shrink-0 text-gray-50 font-normal px-3 py-1.5 rounded-md mb-4">Edit student profile</a>
+                    </div>
                     <div x-data="imageViewer()">
                         <template x-if="imageUrl">
                             <img :src="imageUrl" class="rounded-lg p-5">
@@ -184,8 +187,11 @@
             </div>
             
 
-            <div class="w-full lg:w-4/6 space-y-5">
-                <div class="rounded-lg overflow-hidden shadow-lg bg-white">
+            <div class="w-full lg:w-4/6 space-y-5 relative">
+                <div class="rounded-lg overflow-hidden shadow-lg bg-white static">
+                    <div class="absolute -right-2 -top-3 hidden lg:block">
+                        <a href="{{ route('student.edit', $student->id) }}" class="bg-blue-400 hover:bg-blue-500 shrink-0 text-gray-50 font-normal px-3 py-1.5 rounded-md mb-4">Edit student profile</a>
+                    </div>
                     <div class="px-6 py-4">
                       <div class="font-medium text-base text-gray-500 mb-2">Student Information</div>
                       <div class="flex flex-col sm:flex-row items-center border-b border-gray-200 mb-2">

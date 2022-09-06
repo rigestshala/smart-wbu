@@ -13,7 +13,16 @@ return new class extends Migration
      */
     public function up()
     {
-        \DB::unprepared( file_get_contents( database_path('dumps/school_units.sql') ));
+        Schema::create('school_units', function (Blueprint $table) {
+            $table->id();
+            $table->string('name');
+            $table->integer('upid');
+            $table->integer('status');
+            $table->integer('type_id');
+            $table->integer('is_department');
+            $table->integer('department_id');
+            $table->timestamps();
+        });
     }
 
     /**

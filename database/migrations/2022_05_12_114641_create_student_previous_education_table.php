@@ -4,7 +4,8 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration {
+return new class extends Migration
+{
     /**
      * Run the migrations.
      *
@@ -32,7 +33,7 @@ return new class extends Migration {
             $table->timestamps();
 
             $table->foreign('student_id')->references('id')->on('students')->restrictOnDelete();
-            $table->foreign('school_country_id')->references('country_id')->on('countries')->restrictOnDelete();
+            $table->foreign('school_country_id')->references('id')->on('countries')->restrictOnDelete();
             $table->foreign('study_language_id')->references('id')->on('student_languages')->restrictOnDelete();
         });
     }

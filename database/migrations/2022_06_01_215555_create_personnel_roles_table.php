@@ -2,6 +2,7 @@
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Database\Schema\Blueprint;
 
 return new class extends Migration
 {
@@ -12,9 +13,13 @@ return new class extends Migration
      */
     public function up()
     {
-//        Schema::create('p_roles', function (Blueprint $table) {
-            \DB::unprepared( file_get_contents( database_path('dumps/personnel_roles.sql') ));
-//        });
+        Schema::create('personnel_roles', function (Blueprint $table) {
+            $table->id();
+            $table->string('name');
+            $table->integer('type');
+            $table->string('bis_role_key')->nullable();
+            $table->timestamps();
+        });
     }
 
     /**

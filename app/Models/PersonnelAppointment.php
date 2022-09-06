@@ -12,7 +12,7 @@ class PersonnelAppointment extends Model
 
     public static $role_type = ['Administrative', 'Academic', 'Council'];
 
-    public static $appointment_type = ['Appointed','Acting', 'Ex Officio'];
+    public static $appointment_type = ['Appointed', 'Acting', 'Ex Officio'];
 
     protected $casts = [
         'is_main' => 'integer',
@@ -49,16 +49,16 @@ class PersonnelAppointment extends Model
     protected function roleType(): Attribute
     {
         $role = \DB::table('personnel_roles')
-            ->where('prole_id', $this->position)
+            ->where('id', $this->position)
             ->first();
-        
-        if($role === null) return new Attribute(get: fn() => null);
+
+        if ($role === null) return new Attribute(get: fn () => null);
 
         $role_type = $role->prole_type;
-            
+
         return new Attribute(
-            get: function() use ($role_type){
-                if( $role_type == 1 ) return 'Administrative';
+            get: function () use ($role_type) {
+                if ($role_type == 1) return 'Administrative';
                 elseif ($role_type == 2) return 'Academic';
                 return 'Council';
             }
@@ -68,8 +68,7 @@ class PersonnelAppointment extends Model
     protected function isActive(): Attribute
     {
         return new Attribute(
-            get: fn() => $this->start_date < now() && $this->end_date->addMonth(1) > now()
+            get: fn () => $this->start_date < now() && $this->end_date->addMonth(1) > now()
         );
-    }  
-    
+    }
 }

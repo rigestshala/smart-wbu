@@ -26,7 +26,7 @@ return new class extends Migration
             $table->softDeletes();
 
             $table->foreign('personnel_id')->references('id')->on('personnel')->restrictOnDelete();
-            $table->foreign('country_id')->references('country_id')->on('countries')->restrictOnDelete();
+            $table->foreign('country_id')->references('id')->on('countries')->restrictOnDelete();
         });
     }
 

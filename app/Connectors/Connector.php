@@ -8,12 +8,13 @@ class Connector
 {
     public $model;
     public $remoteTable;
+    public $localTable;
     protected $remotePrimaryKey;
 
     public static function run($batchSize = 20)
     {
         $class = get_called_class();
-        (new $class)->transfer($batchSize);
+        (new $class)->transfer($batchSize); // thërret funksionin transfer.
 
         echo "$class has finished running.\n";
     }
@@ -40,6 +41,7 @@ class Connector
     private function transfer($batchSize = 20)
     {
         $remoteTable = $this->remoteTable ?: $this->getTable();
+        $localTable = $this->localTable ?: $this->getTable();
         $connection = \DB::connection(env('CONNECTOR_CONNECTION'))->table($remoteTable);
 
         $columns = collect($this->columnMap())->filter()->keys();
@@ -50,15 +52,15 @@ class Connector
 
         $query = $this->modifyQuery($query) ?: $query;
 
-        $query->chunk($batchSize, function ($rows) {
+        $query->chunk($batchSize, function ($rows) use ($remoteTable, $localTable) {
             $translatedRows = array_map([$this, 'translate'], $rows->toArray());
-            \DB::table($this->getTable())->insert($translatedRows);
+            \DB::table($localTable)->insert($translatedRows);
         });
 
-        $nextId = \DB::table($this->getTable())->max('id') + 1;
+        $nextId = \DB::table($localTable)->max('id') + 1;
 
         \DB::update(
-            \DB::raw("ALTER SEQUENCE {$this->getTable()}_id_seq RESTART WITH {$nextId}")
+            \DB::raw("ALTER SEQUENCE {$localTable}_id_seq RESTART WITH {$nextId}")
         );
     }
 

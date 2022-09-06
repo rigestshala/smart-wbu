@@ -14,8 +14,15 @@ class BisSeeder extends Seeder
     public function run()
     {
 
-        \DB::unprepared( file_get_contents( database_path('dumps/admission_scholarship_types.sql') ));
+        \DB::unprepared(file_get_contents(database_path('dumps/admission_scholarship_types.sql')));
 
+        \App\Connectors\PersonnelRoleConnector::run();
+        \App\Connectors\PersonnelDocumentTypeConnector::run();
+        \App\Connectors\PersonnelLanguageConnector::run();
+        \App\Connectors\SchoolUnitConnector::run();
+        \App\Connectors\CountryConnector::run();
+        \App\Connectors\StudentLanguageConnector::run();
+        \App\Connectors\StudentDocumentTypeConnector::run();
         \App\Connectors\FacultyConnector::run();
         \App\Connectors\DepartmentConnector::run();
         \App\Connectors\StudyProgramConnector::run();
@@ -31,6 +38,7 @@ class BisSeeder extends Seeder
         \App\Connectors\SemesterConnector::run();
         \App\Connectors\AdmissionApplicationConnector::run();
         \App\Connectors\UserConnector::run();
+
 
         \App\Models\User::withTrashed()->with('person')->orderBy('id')->each(function ($u) {
             if ($u->person) $u->update(['email' => $u->person->email, 'password' => \Hash::make('password')]);
@@ -50,14 +58,14 @@ class BisSeeder extends Seeder
             ->table('admission_form')
             ->select('admission_form_id', 'interested_program_ids')
             ->orderBy('admission_form_id')
-            ->each( function($a) {
+            ->each(function ($a) {
                 $program_ids = \Str::of($a->interested_program_ids ?? '')->split('/,/')->filter();
-                if( empty($program_ids) ) return;
+                if (empty($program_ids)) return;
 
-                $application = \App\Models\AdmissionApplication::find( $a->admission_form_id );
-                if(!$application) return;
+                $application = \App\Models\AdmissionApplication::find($a->admission_form_id);
+                if (!$application) return;
 
-                $application->studyPrograms()->attach( $program_ids );
-        });
+                $application->studyPrograms()->attach($program_ids);
+            });
     }
 }

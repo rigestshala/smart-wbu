@@ -4,7 +4,8 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration {
+return new class extends Migration
+{
     /**
      * Run the migrations.
      *
@@ -34,11 +35,11 @@ return new class extends Migration {
             $table->integer('second_citizenship')->unsigned()->nullable();
 
             $table->foreign('birthplace_country_id')
-                ->references('country_id')->on('countries')->restrictOnDelete();
+                ->references('id')->on('countries')->restrictOnDelete();
             $table->foreign('citizenship')
-                ->references('country_id')->on('countries')->restrictOnDelete();
+                ->references('id')->on('countries')->restrictOnDelete();
             $table->foreign('second_citizenship')
-                ->references('country_id')->on('countries')->onDelete('SET NULL');
+                ->references('id')->on('countries')->onDelete('SET NULL');
 
             $table->timestamps();
             $table->softDeletes();

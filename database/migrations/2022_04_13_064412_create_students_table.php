@@ -45,30 +45,31 @@ class CreateStudentsTable extends Migration
             $table->string('mother_current_occupation', 100)->nullable();
             $table->string('home_phone', 30)->nullable();
 
-            $table->string('address',100)->nullable();
-            $table->string('address_city',100)->nullable();
-            $table->string('address_district',100)->nullable();
-            $table->string('address_municipality',100)->nullable();
+            $table->string('address', 100)->nullable();
+            $table->string('address_city', 100)->nullable();
+            $table->string('address_district', 100)->nullable();
+            $table->string('address_municipality', 100)->nullable();
             $table->integer('address_country_id')->unsigned()->nullable();
 
-            $table->string('family_address',100)->nullable();
-            $table->string('family_address_city',100)->nullable();
-            $table->string('family_address_district',100)->nullable();
-            $table->string('family_address_municipality',100)->nullable();
+            $table->string('family_address', 100)->nullable();
+            $table->string('family_address_city', 100)->nullable();
+            $table->string('family_address_district', 100)->nullable();
+            $table->string('family_address_municipality', 100)->nullable();
             $table->integer('family_address_country_id')->unsigned()->nullable();
 
             $table->integer('study_program_id')->unsigned();
             $table->date('reg_date');
             $table->boolean('is_graduated_beder');
+            $table->string('status', 30)->default('on going');
 
             $table->timestamps();
             $table->softDeletes();
 
-            $table->foreign('birthplace_country_id')->references('country_id')->on('countries')->onDelete('SET NULL');
-            $table->foreign('citizenship')->references('country_id')->on('countries')->onDelete('SET NULL');
-            $table->foreign('second_citizenship')->references('country_id')->on('countries')->onDelete('SET NULL');
-            $table->foreign('address_country_id')->references('country_id')->on('countries')->onDelete('SET NULL');
-            $table->foreign('family_address_country_id')->references('country_id')->on('countries')->onDelete('SET NULL');
+            $table->foreign('birthplace_country_id')->references('id')->on('countries')->onDelete('SET NULL');
+            $table->foreign('citizenship')->references('id')->on('countries')->onDelete('SET NULL');
+            $table->foreign('second_citizenship')->references('id')->on('countries')->onDelete('SET NULL');
+            $table->foreign('address_country_id')->references('id')->on('countries')->onDelete('SET NULL');
+            $table->foreign('family_address_country_id')->references('id')->on('countries')->onDelete('SET NULL');
             $table->foreign('study_program_id')->references('id')->on('study_programs')->onDelete('SET NULL');
         });
     }

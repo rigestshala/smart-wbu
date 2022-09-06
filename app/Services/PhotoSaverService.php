@@ -30,7 +30,7 @@ class PhotoSaverService
     public function getPhotoName(): string
     {
         $hashName = $this->photo->hashName();
-        return Str::beforeLast( $hashName, '.');
+        return Str::beforeLast($hashName, '.');
     }
 
     public function save(): void
@@ -40,7 +40,7 @@ class PhotoSaverService
         }
 
         $photoDimensions = config('image.dimensions');
-        foreach ($photoDimensions as $key => $dimensions){
+        foreach ($photoDimensions as $key => $dimensions) {
 
             ['width' => $width, 'height' => $height, 'type' => $type] = $dimensions;
 

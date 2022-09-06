@@ -24,14 +24,14 @@
             @foreach ($documentTypes as $documentType)
                 <tr class="bg-white border-b _dark:bg-gray-800 _dark:border-gray-700">
                     <th scope="row" class="px-6 py-2 font-medium text-gray-900 _dark:text-white whitespace-nowrap">
-                        {{ $documentType->doc_name }}
+                        {{ $documentType->name }}
                     </th>
                     <td class="px-6 py-2">
                         <div class="form-check">
-                            <input name="is_required[{{ $documentType->doc_type_id }}]" 
-                                @if ($student->documents()->where('document_type_id', $documentType->doc_type_id)->first())
+                            <input name="is_required[{{ $documentType->id }}]" 
+                                @if ($student->documents()->where('document_type_id', $documentType->id)->first())
                                     {{ $student->documents()
-                                        ->where('document_type_id', $documentType->doc_type_id)
+                                        ->where('document_type_id', $documentType->id)
                                         ->first()
                                         ->getAttribute('is_required') ? 'checked' : '' }}
                                 @endif
@@ -41,10 +41,10 @@
                     </td>
                     <td class="px-6 py-2">
                         <div class="form-check">
-                            <input name="is_available[{{ $documentType->doc_type_id }}]"
-                                @if ($student->documents()->where('document_type_id', $documentType->doc_type_id)->first())
+                            <input name="is_available[{{ $documentType->id }}]"
+                                @if ($student->documents()->where('document_type_id', $documentType->id)->first())
                                     {{ $student->documents()
-                                    ->where('document_type_id', $documentType->doc_type_id)
+                                    ->where('document_type_id', $documentType->id)
                                     ->first()
                                     ->getAttribute('is_available') ? 'checked' : '' }}
                                 @endif 

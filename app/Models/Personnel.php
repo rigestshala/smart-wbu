@@ -13,7 +13,7 @@ class Personnel extends Model
 
     public static $gender = ['Male', 'Female'];
 
-    public static $document = ['Passport','ID Card'];
+    public static $document = ['Passport', 'ID Card'];
 
     public static $employment_type = [0 => 'Full-Time', 1 => 'Part-Time'];
 
@@ -42,12 +42,12 @@ class Personnel extends Model
 
     public static function booted()
     {
-       static::created(function($personnel){
-            $documentTypes = \DB::table('personnel_document_types')->select('document_id', 'document_name')->get();
+        static::created(function ($personnel) {
+            $documentTypes = \DB::table('personnel_document_types')->select('id', 'name')->get();
             foreach ($documentTypes as $key => $documentType) {
-                $personnel->documents()->create(['document_type_id'=> $documentType->document_id]);
+                $personnel->documents()->create(['document_type_id' => $documentType->id]);
             }
-       });
+        });
     }
 
     public function country(): \Illuminate\Database\Eloquent\Relations\BelongsTo

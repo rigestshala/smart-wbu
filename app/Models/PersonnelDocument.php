@@ -24,9 +24,9 @@ class PersonnelDocument extends Model
     public function getTypeAttribute()
     {
         return \DB::table('personnel_document_types')
-            ->select('document_name')
-            ->where('document_id', $this->document_type_id)
-            ->pluck('document_name')
+            ->select('name')
+            ->where('id', $this->document_type_id)
+            ->pluck('name')
             ->first();
     }
 }

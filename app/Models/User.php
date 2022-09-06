@@ -55,19 +55,18 @@ class User extends Authenticatable
 
     protected function roles(): Attribute
     {
-        if (get_class($this->person) == Personnel::class) { 
+        if (get_class($this->person) == Personnel::class) {
 
             $positions = \DB::table('personnel_appointments')
                 ->where('personnel_id', $this->person->id)
-                ->where([['start_date', '<',  'now()'],['end_date', '>', 'now()'],])
+                ->where([['start_date', '<',  'now()'], ['end_date', '>', 'now()'],])
                 ->pluck('position')->toArray();
 
-            $roles = \DB::table('personnel_roles')->whereIn('prole_id', $positions)->pluck('bis_role_key')->toArray(); 
-
-        }else{
+            $roles = \DB::table('personnel_roles')->whereIn('id', $positions)->pluck('bis_role_key')->toArray();
+        } else {
             $roles = ['student'];
         }
-       
+
         return Attribute::make(
             get: fn () => $roles,
         );
@@ -78,16 +77,13 @@ class User extends Authenticatable
         return $this->morphTo();
     }
 
-    public function hasRoles($roles) 
+    public function hasRoles($roles)
     {
         foreach ($this->roles as $role) {
             foreach ($roles as $r) {
-                if($role == $r) return true;
+                if ($role == $r) return true;
             }
         }
         return false;
     }
 }
-
-
-

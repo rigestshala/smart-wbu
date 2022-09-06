@@ -6,7 +6,7 @@
             ->keyBy(fn($v, $k) => $k == 1 ? 'Administrative' : ($k == 2 ? 'Academic' : 'Council'))  ) }},
         school_units: {{ Js::from( \DB::table('school_units')
             ->get()
-            ->groupBy('unit_type_id')
+            ->groupBy('type_id')
             ->keyBy(fn($v, $k) => $k == 1 ? 'Administrative' : ($k == 2 ? 'Academic' : 'Council'))  ) }},    
     }">
     <input type="hidden" x-bind:name="'appointment['+index+'][id]'" x-model="app.id">
@@ -30,7 +30,7 @@
                 <template x-for="type in ['Administrative', 'Academic', 'Council']">
                     <template x-if="app.role_type == type">
                         <template x-for="ad in personnel_positions[type]">
-                            <option x-text="ad.prole_name" :selected="ad.prole_id == app.position" x-bind:value="ad.prole_id"></option>
+                            <option x-text="ad.prole_name" :selected="ad.id == app.position" x-bind:value="ad.id"></option>
                         </template>
                     </template>
                 </template>
@@ -46,7 +46,7 @@
                 <template x-for="type in ['Administrative', 'Academic', 'Council']">
                     <template x-if="app.role_type == type">
                         <template x-for="ad in school_units.Administrative">
-                            <option x-text="ad.unit_name" :selected="ad.unit_id == app.unit" x-bind:value="ad.unit_id"></option>
+                            <option x-text="ad.unit_name" :selected="ad.id == app.unit" x-bind:value="ad.id"></option>
                         </template>
                     </template>
                 </template>

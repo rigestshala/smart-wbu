@@ -13,7 +13,17 @@ return new class extends Migration
      */
     public function up()
     {
-        \DB::unprepared( file_get_contents( database_path('dumps/student_document_types.sql') ));
+        Schema::create('student_document_types', function (Blueprint $table) {
+            $table->id();
+            $table->string('name');
+            $table->integer('is_required');
+            $table->integer('program_type_id');
+            $table->date('valid_from');
+            $table->date('valid_to');
+            $table->integer('check_valid_date');
+            $table->string('match_code')->nullable();
+            $table->timestamps();
+        });
     }
 
     /**

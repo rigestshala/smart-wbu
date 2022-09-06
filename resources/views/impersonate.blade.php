@@ -46,7 +46,7 @@
                 'bis_department_head'=> 'Department Head'] as $role_key => $role)
                 <div>
                     @php
-                        $role_ids = \DB::table('personnel_roles')->where('bis_role_key', $role_key)->pluck('prole_id');
+                        $role_ids = \DB::table('personnel_roles')->where('bis_role_key', $role_key)->pluck('id');
                         foreach($role_ids as $rid){
                             $personnel_id = optional(\DB::table('personnel_appointments')
                                 ->where('position', $rid)

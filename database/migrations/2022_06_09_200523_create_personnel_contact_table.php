@@ -17,18 +17,18 @@ return new class extends Migration
             $table->id();
             $table->integer('personnel_id')->unsigned();
             $table->string('personal_email')->nullable();
-            $table->string('address',100)->nullable();
+            $table->string('address', 100)->nullable();
             $table->string('post_code')->nullable();
-            $table->string('address_district',100)->nullable();
-            $table->string('address_city',100)->nullable();
+            $table->string('address_district', 100)->nullable();
+            $table->string('address_city', 100)->nullable();
             $table->integer('address_country_id')->unsigned()->nullable();
-            $table->string('contact_number',100)->nullable();
+            $table->string('contact_number', 100)->nullable();
 
             $table->timestamps();
             $table->softDeletes();
 
             $table->foreign('personnel_id')->references('id')->on('personnel')->restrictOnDelete();
-            $table->foreign('address_country_id')->references('country_id')->on('countries')->onDelete('SET NULL');
+            $table->foreign('address_country_id')->references('id')->on('countries')->onDelete('SET NULL');
         });
     }
 
