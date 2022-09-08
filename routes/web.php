@@ -18,6 +18,7 @@ use App\Http\Controllers\StudentController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AdmissionController;
 use App\Http\Controllers\FeeController;
+use App\Http\Controllers\EvaluationController;
 use Illuminate\Support\Facades\Auth;
 use Intervention\Image\Facades\Image;
 use App\Services\GoogleService;
@@ -53,6 +54,11 @@ Route::middleware(['auth'])->group(function () {
   Route::post('/fees/store/{id}', [FeeController::class, 'store'])->name('fees.store');
   Route::get('/fees/edit/{academicYear}', [FeeController::class, 'edit'])->name('fees.edit');
   Route::post('/fees/update/{academicYear}', [FeeController::class, 'update'])->name('fees.update');
+
+
+  Route::get('/evaluation', [EvaluationController::class, 'index'])->name('evaluation.index');
+  Route::get('/evaluation/{course}', [EvaluationController::class, 'show'])->name('evaluation.show');
+
 
   Route::get('/photo/{accountType}/{image}.{dim}', function ($accountType, $image, $dim) {
     $imageFile = storage_path("app/photos/{$accountType}/{$dim}/{$image}.jpg");

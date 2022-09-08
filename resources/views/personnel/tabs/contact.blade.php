@@ -46,7 +46,7 @@
 
 
     @php $countryOptions = $countries
-        ->map(fn( $c ) => ['key' => $c->country_id, 'label' => $c->country_name])
+        ->map(fn( $c ) => ['key' => $c->id, 'label' => $c->name])
     @endphp
     <div class="flex flex-col md:flex-row border-b border-gray-200 py-1 my-1 px-2">
         <div class="md:w-1/4 font-bold h-6 mx-2 mt-3 text-gray-600">Country</div>

@@ -14,4 +14,9 @@ class Semester extends Model
     {
         return $this->belongsTo(AcademicYear::class, 'year_id');
     }
+
+    public function courses(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(Course::class);
+    }
 }

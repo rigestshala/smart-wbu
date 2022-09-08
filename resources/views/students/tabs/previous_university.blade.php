@@ -5,7 +5,7 @@
     <x-students-inputs::text-input label="City" key="university[school_city]"
                                    :value="optional($student->previousUniversity)->school_city"></x-students-inputs::text-input>
     @php
-        $countryOptions = $countries->map( fn($c) => ['key' => $c->id, 'label' => $c->country_name ]);
+        $countryOptions = $countries->map( fn($c) => ['key' => $c->id, 'label' => $c->name ]);
     @endphp
     <x-students-inputs::select-input label="Country" key="university[school_country_id]"
                                      :value="optional($student->previousUniversity)->school_country_id"

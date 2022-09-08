@@ -1,5 +1,5 @@
 <x-layout :title="$academic_year->name">
-    @if (!isset($students[$academic_year->id]))
+    @if (!isset($student->$academic_year->id))
         <div class="flex justify-end mb-3">
             <a href="{{ route('fees.edit', $academic_year->id) }}" type="button" class="bg-blue-500 hover:bg-blue-600 duration-300 text-white font-bold py-2 px-4 rounded-lg">Update fees</a>
         </div>

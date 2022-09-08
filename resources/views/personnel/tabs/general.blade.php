@@ -61,7 +61,7 @@
     </x-personnel-inputs::text-input>
 
     @php $countryOptions = $countries
-        ->map(fn( $c ) => ['key' => $c->country_id, 'label' => $c->country_name])
+        ->map(fn( $c ) => ['key' => $c->id, 'label' => $c->name])
     @endphp
     <x-personnel-inputs::select-input
         label="Birthplace Country"

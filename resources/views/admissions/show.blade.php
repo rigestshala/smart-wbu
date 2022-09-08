@@ -1,11 +1,4 @@
 <x-layout :title="$application->name . ' ' . $application->surname">
-    {{-- <x-slot:action>
-        <x-primary-button x-data="{}"
-                          class="flex gap-2"
-                          @click="window.location = '{{ route('admission.create', $application->id) }}'">
-            @svg('icons/plus', 'h-6 w-6') SEND TO ADMISSION
-        </x-primary-button>
-    </x-slot:action> --}}
     <div class="w-full rounded-lg bg-gray-50 shadow mb-6">
         <div class="px-8 py-5">
             <div class="text-gray-500 font-semibold mb-4">

@@ -223,13 +223,13 @@ class StudentController extends Controller
             'birthplace_district' => 'required|min:1|max:255',
             'birthplace_municipality' => 'required|min:1|max:255',
             'birthplace_city' => 'required|min:1|max:255',
-            'birthplace_country_id' => 'required|min:1|max:255|exists:countries,country_id',
+            'birthplace_country_id' => 'required|min:1|max:255|exists:countries,id',
             'id_document_type' => ['required', Rule::in(array_keys(Student::$document))],
             'id_personal_number' => 'required|min:1|max:255',
             'marital_status' => ['required', Rule::in(array_keys(Student::$marital_status))],
             'blood' => ['required', Rule::in(Student::$blood)], //NOTE: blood field is not required in old BIS
-            'citizenship' => 'required|exists:countries,country_id',
-            'secondary_citizenship' => 'exists:countries,country_id',
+            'citizenship' => 'required|exists:countries,id',
+            'secondary_citizenship' => 'exists:countries,id',
             'personal_email' => ['required', 'string', 'email', 'max:255', Rule::unique('students')->ignore($id),],
             'phone' => 'required',
             'father_phone' => 'required|string|min:1|max:30',
@@ -244,7 +244,7 @@ class StudentController extends Controller
             'address_city' => 'required|string|min:1|max:100',
             'address_district' => 'required|string|min:1|max:100',
             'address_municipality' => 'required|string|min:1|max:100',
-            'address_country_id' => 'required|exists:countries,country_id',
+            'address_country_id' => 'required|exists:countries,id',
 
             //TODO: make validation for student language
 
@@ -259,12 +259,12 @@ class StudentController extends Controller
             'family_address_city' => 'required|string|min:1|max:100',
             'family_address_district' => 'required|string|min:1|max:100',
             'family_address_municipality' => 'required|string|min:1|max:100',
-            'family_address_country_id' => 'required|exists:countries,country_id',
+            'family_address_country_id' => 'required|exists:countries,id',
 
             'high_school.school_name' => 'required|string|min:1|max:100',
             'high_school.school_type' => ['required', Rule::in(array_keys(StudentPreviousEducation::$school_types))],
             'high_school.school_city' => 'required|string|min:1|max:100',
-            'high_school.school_country_id' => 'required|exists:countries,country_id',
+            'high_school.school_country_id' => 'required|exists:countries,id',
             'high_school.graduation_date' => 'required|date',
             'high_school.average' => 'required|numeric|min:0',
             'high_school.average_vkm' => 'numeric|min:0',
@@ -274,7 +274,7 @@ class StudentController extends Controller
 
             // 'university.school_name' => 'string|min:1|max:100',
             // 'university.school_city' => 'required_with:university.school_name|string|min:1|max:100',
-            // 'university.school_country_id' => 'required_with:university.school_name|exists:countries,country_id',
+            // 'university.school_country_id' => 'required_with:university.school_name|exists:countries,id',
             // 'university.graduation_date' => 'required_with:university.school_name|date',
             // 'university.average' => 'required_with:university.school_name|numeric|min:0',
             // 'university.study_language_id' => 'required_with:university.school_name|exists:student_languages,id',

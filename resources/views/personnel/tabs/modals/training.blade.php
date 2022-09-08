@@ -55,7 +55,7 @@
         <div class="w-1/5 font-bold h-6 text-gray-600">Country</div>
         @php
             $countryOptions = \App\Models\Country::all()
-                ->map( fn($c) => ['key'=>$c->country_id, 'label' => $c->country_name] );
+                ->map( fn($c) => ['key'=>$c->id, 'label' => $c->name] );
         @endphp
         <div class="w-4/5">
             <x-select :options="$countryOptions" placeholder="select country" x-bind:name="'training['+index+'][country_id]'" x-model="t.country_id"></x-select>

@@ -37,7 +37,7 @@
     <x-students-inputs::text-input label="City" key="high_school[school_city]"
                                    :value="optional($student->highSchool)->school_city"></x-students-inputs::text-input>
     @php
-        $countryOptions = $countries->map( fn($c) => ['key' => $c->id, 'label' => $c->country_name ]);
+        $countryOptions = $countries->map( fn($c) => ['key' => $c->id, 'label' => $c->name ]);
     @endphp
     <x-students-inputs::select-input label="Country" key="high_school[school_country_id]"
                                      :value="optional($student->highSchool)->school_country_id"

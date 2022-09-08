@@ -23,7 +23,7 @@
     </x-students-inputs::text-input>
 
     @php
-        $countryOptions = $countries->map( fn($c) => ['key' => $c->id, 'label' => $c->country_name ]);
+        $countryOptions = $countries->map( fn($c) => ['key' => $c->id, 'label' => $c->name ]);
     @endphp
     <x-students-inputs::select-input 
         label="Country" key="family_address_country_id"

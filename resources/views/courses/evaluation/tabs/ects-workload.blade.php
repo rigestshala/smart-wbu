@@ -1,0 +1,124 @@
+<x-card>
+   <div class="px-4 pt-4" x-data={}>
+       <div class="flex p-4 mb-4 w-full lg:w-4/5 text-xs sm:text-sm text-blue-700 bg-blue-100 rounded-lg dark:bg-blue-200 dark:text-blue-800" role="alert">
+           <svg aria-hidden="true" class="flex-shrink-0 inline w-5 h-5 mr-3" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
+           <span class="sr-only">Info</span>
+           <div>
+               <span class="font-medium">
+                  1 ECTS është ekuivalente me 25 orë të shpenzuara nga studenti. 
+                  Këtu duhet të përafroni orët e shpenzuara nga studenti për secilin prej aktiviteteve që do të vlerësohen. 
+                  Totali i orëve të shpenzuara për lëndën, nëse pjestohet me 25 duhet të jetë i barabartë me numrin e ECTS që lënda ka.
+               </span>
+           </div>
+         </div>
+       <div class="flex flex-row justify-between items-center border-b border-gray-200 w-full pb-2">
+           <div class="w-4/12"><p class="text-gray-800 font-semibold text-xs sm:text-sm w-full">Activities</p></div>
+           <div class="w-2/12"><p class="text-gray-800 font-semibold text-xs sm:text-sm w-full">Quantity</p></div>
+           <div class="w-2/12"><p class="text-gray-800 font-semibold text-xs sm:text-sm w-full">Duration (hours)</p></div>
+           <div class="w-2/12"><p class="text-gray-800 font-semibold text-xs sm:text-sm w-full">Total (hours)</p></div>
+       </div>
+       <div class="flex flex-row justify-between items-center w-full mb-2 mt-3">
+           <div class="w-4/12"><p class="text-gray-600 font-normal text-xs sm:text-sm w-full">Course Duration (Including the exam weeks)</p></div>
+           <div class="w-2/12">
+               <input type="number" x-model="workload.course.quantity" disabled class="bg-gray-200 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5 cursor-not-allowed">
+           </div>
+           <div class="w-2/12">
+            <input type="number" x-model="workload.course.duration" disabled class="bg-gray-200 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5 cursor-not-allowed">
+           </div>
+           <div class="w-2/12"><p class="text-gray-600 font-normal text-xs sm:text-sm w-full" x-text="workload.course.hours"></p></div>
+       </div>
+
+       <div class="flex flex-row justify-between items-center w-full mb-2 mt-3">
+           <div class="w-4/12"><p class="text-gray-600 font-normal text-xs sm:text-sm w-full">Hours for off-the-classroom study</p></div>
+           <div class="w-2/12">
+            <input type="number" x-model="workload.class_study.quantity" disabled class="bg-gray-200 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5 cursor-not-allowed">
+           </div>
+           <div class="w-2/12">
+               <select x-model="workload.class_study.duration" class="bg-gray-50 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5">
+                   <template x-for="i in 51">
+                       <option x-bind:value="i-1" x-text="i-1"></option>
+                   </template>
+               </select>
+           </div>
+           <div class="w-2/12"><p class="text-gray-600 font-normal text-xs sm:text-sm w-full" x-text="duration_hours.class_study"></p></div>
+       </div>
+       <div class="flex flex-row justify-between items-center w-full mb-2 mt-3">
+           <div class="w-4/12"><p class="text-gray-600 font-normal text-xs sm:text-sm w-full">Duties - Assignments</p></div>
+           <div class="w-2/12">
+            <input type="number" x-bind:value="duties_assignments.total" x-model="workload.duty.quantity" disabled class="bg-gray-200 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5 cursor-not-allowed">
+           </div>
+           <div class="w-2/12">
+               <select x-model="workload.duty.duration" class="bg-gray-50 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5">
+                   <template x-for="i in 51">
+                       <option x-bind:value="i-1" x-text="i-1"></option>
+                   </template>
+               </select>
+           </div>
+           <div class="w-2/12"><p class="text-gray-600 font-normal text-xs sm:text-sm w-full" x-text="duration_hours.duty"></p></div>
+       </div>
+       <div class="flex flex-row justify-between items-center w-full mb-2 mt-3">
+           <div class="w-4/12"><p class="text-gray-600 font-normal text-xs sm:text-sm w-full">Midterms</p></div>
+           <div class="w-2/12">
+            <input type="number" value="1" x-model="workload.midterm.quantity" disabled class="bg-gray-200 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5 cursor-not-allowed">
+           </div>
+           <div class="w-2/12">
+               <select x-model="workload.midterm.duration" class="bg-gray-50 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5">
+                   <template x-for="i in 51">
+                       <option x-bind:value="i-1" x-text="i-1"></option>
+                   </template>
+               </select>
+           </div>
+           <div class="w-2/12"><p class="text-gray-600 font-normal text-xs sm:text-sm w-full">0%</p></div>
+       </div>
+       <div class="flex flex-row justify-between items-center w-full mb-2 mt-3">
+           <div class="w-4/12"><p class="text-gray-600 font-normal text-xs sm:text-sm w-full">Final examination</p></div>
+           <div class="w-2/12">
+            <input type="number" value="1" x-model="workload.final_examination.quantity" disabled class="bg-gray-200 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5 cursor-not-allowed">
+           </div>
+           <div class="w-2/12">
+               <select x-model="workload.final_examination.duration" class="bg-gray-50 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5">
+                   <template x-for="i in 51">
+                       <option x-bind:value="i-1" x-text="i-1"></option>
+                   </template>
+               </select>
+           </div>
+           <div class="w-2/12"><p class="text-gray-600 font-normal text-xs sm:text-sm w-full">0%</p></div>
+       </div>
+       <div class="flex flex-row justify-between items-center w-full mb-2 mt-3">
+           <div class="w-4/12"><p class="text-gray-600 font-normal text-xs sm:text-sm w-full">Other</p></div>
+           <div class="w-2/12">
+               <select x-model="workload.other.quantity" class="bg-gray-50 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5">
+                   <template x-for="i in 51">
+                       <option x-bind:value="i-1" x-text="i-1"></option>
+                   </template>
+               </select>
+           </div>
+           <div class="w-2/12">
+               <select x-model="workload.other.duration" class="bg-gray-50 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5">
+                   <template x-for="i in 51">
+                       <option x-bind:value="i-1" x-text="i-1"></option>
+                   </template>
+               </select>
+           </div>
+           <div class="w-2/12"><p class="text-gray-600 font-normal text-xs sm:text-sm w-full" x-text="workload.other.hours"></p></div>
+       </div>
+       <div class="flex flex-row justify-between items-center border-b border-gray-200 w-full mb-2 mt-3 pb-2">
+           <div class="w-4/12"><p class="text-gray-600 font-semibold text-xs sm:text-sm w-full">Total Work Load</p></div>
+           <div class="w-2/12"></div>
+           <div class="w-2/12"></div>
+           <div class="w-2/12"><p class="text-gray-600 font-bold text-xs sm:text-sm w-full">0%</p></div>
+       </div>
+       <div class="flex flex-row justify-between items-center border-b border-gray-200 w-full mb-2 mt-3 pb-2">
+           <div class="w-4/12"><p class="text-gray-600 font-semibold text-xs sm:text-sm w-full">Total Work Load / 25 (hours)</p></div>
+           <div class="w-2/12"></div>
+           <div class="w-2/12"></div>
+           <div class="w-2/12"><p class="text-gray-600 font-bold text-xs sm:text-sm w-full">100%</p></div>
+       </div>
+       <div class="flex flex-row justify-between items-center w-full mt-3">
+           <div class="w-4/12"><p class="text-gray-600 font-semibold text-xs sm:text-sm w-full">ECTS</p></div>
+           <div class="w-2/12"></div>
+           <div class="w-2/12"></div>
+           <div class="w-2/12"><p class="text-gray-600 font-bold text-xs sm:text-sm w-full">100%</p></div>
+       </div>
+   </div>
+</x-card>

@@ -173,7 +173,7 @@ class PersonnelController extends Controller
             'father_name' => 'required|min:1|max:255',
             'birthdate' => 'required|date',
             'birthplace_city' => 'required|min:1|max:255',
-            'birthplace_country_id' => 'required|min:1|max:255|exists:countries,country_id',
+            'birthplace_country_id' => 'required|min:1|max:255|exists:countries,id',
             'gender' => ['required', Rule::in(array_keys(Personnel::$gender))],
             'photo' => ($id === null) ? 'required' : '',
             'id_document_type' => ['required', Rule::in(array_keys(Personnel::$document))],
@@ -183,8 +183,8 @@ class PersonnelController extends Controller
             'internal_phone' => 'min:1|max:255',
             'email' => ['required', 'string', 'email', 'max:255', Rule::unique('personnel')->ignore($id),],
             'office_number' => 'required',
-            'citizenship' => 'required|exists:countries,country_id',
-            'second_citizenship' => 'exists:countries,country_id',
+            'citizenship' => 'required|exists:countries,id',
+            'second_citizenship' => 'exists:countries,id',
 
             // 'education.degree.*' => ['required', 'min:1', 'max:255', Rule::in( array_keys( PersonnelEducationInfo::$degree) )],
             // 'education.is_ongoing.*' => ['required', Rule::in(array_keys(PersonnelEducationInfo::$is_ongoing))],
@@ -193,7 +193,7 @@ class PersonnelController extends Controller
             // 'education.faculty.*' => 'required|string|min:1|max:100',
             // 'education.department.*' => 'required|string|min:1|max:100',
             // 'education.program.*' => 'required|string|min:1|max:100',
-            // 'education.country_id.*' => 'required|min:1|max:255|exists:countries,country_id',
+            // 'education.country_id.*' => 'required|min:1|max:255|exists:countries,id',
         ]);
     }
 }

@@ -19,4 +19,9 @@ class Department extends Model
     {
         return $this->belongsTo(Faculty::class);
     }
+
+    public function courses(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(Course::class);
+    }
 }

@@ -303,17 +303,17 @@
                       </div>
                       <div class="flex flex-col sm:flex-row items-center border-b border-gray-200 mb-2">
                         @php
-                            $citizenship = \App\Models\Country::select('country_name')->where('country_id',$student->citizenship)->first();
+                            $citizenship = \App\Models\Country::select('name')->where('id',$student->citizenship)->first();
                         @endphp
                         <p class="text-gray-700 font-medium text-sm w-full sm:w-1/3">Citizenship <span class="float-right pr-1 hidden sm:block">: </span></p>
-                        <p class="text-gray-600 text-sm w-full sm:w-2/3">{{ $citizenship->country_name  }}</p>
+                        <p class="text-gray-600 text-sm w-full sm:w-2/3">{{ $citizenship->name  }}</p>
                       </div>
                       <div class="flex flex-col sm:flex-row items-center border-b border-gray-200 mb-2">
                         @php
-                            $second_citizenship = \App\Models\Country::select('country_name')->where('country_id', $student->second_citizenship)->first();
+                            $second_citizenship = \App\Models\Country::select('name')->where('id', $student->second_citizenship)->first();
                         @endphp
                         <p class="text-gray-700 font-medium text-sm w-full sm:w-1/3">Secondary Citizenship <span class="float-right pr-1 hidden sm:block">: </span></p>
-                        <p class="text-gray-600 text-sm w-full sm:w-2/3">{{ $second_citizenship !== null ?? $second_citizenship->country_name  }}</p>
+                        <p class="text-gray-600 text-sm w-full sm:w-2/3">{{ $second_citizenship !== null ?? $second_citizenship->name  }}</p>
                       </div>
                       <div class="flex flex-col sm:flex-row items-center border-b border-gray-200 mb-2">
                         <p class="text-gray-700 font-medium text-sm w-full sm:w-1/3">Birth Date <span class="float-right pr-1 hidden sm:block">: </span></p>
