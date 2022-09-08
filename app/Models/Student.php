@@ -113,6 +113,11 @@ class Student extends Model
         return AcademicYear::where('start_date', '<=', $this->reg_date->toDateString())->where('end_date', '>=', $this->reg_date->toDateString())->first();
     }
 
+    public function getAdvisorAttribute()
+    {
+        return StudentAdvisor::with('personnel')->where('student_id', $this->id)->first();
+    }
+
     public function country()
     {
         return $this->belongsTo(Country::class);

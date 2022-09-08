@@ -9,4 +9,9 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class StudentAdvisor extends Model
 {
     use HasFactory, SoftDeletes;
+
+    public function personnel(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    {
+        return $this->belongsTo(Personnel::class);
+    }
 }

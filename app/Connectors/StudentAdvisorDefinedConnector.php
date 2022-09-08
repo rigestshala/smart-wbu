@@ -8,6 +8,11 @@ class StudentAdvisorDefinedConnector extends Connector
     public $localTable = 'student_advisors_defined';
     public $remotePrimaryKey = 'defined_advisor_id';
 
+    public function modifyQuery($query)
+    {
+        return $query->whereNotIn('program_rel_id', [10, 14, 21]);
+    }
+
     public function columnMap()
     {
         return [

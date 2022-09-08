@@ -6,7 +6,8 @@ class StudentCourseConnector extends Connector
 {
     public function modifyQuery($query)
     {
-        // return $query->whereNotIn('course_id', [312, 1050, 1045, 1057, 1559]);
+        return $query->whereNotIn('course_id', [312, 1045, 1050, 1057, 1456, 1493, 1559, 1576, 1580, 1589])
+            ->whereNotIn('semester_id', [-57]);
     }
     public function columnMap()
     {

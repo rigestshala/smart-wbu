@@ -232,7 +232,7 @@
                       </div>
                       <div class="flex flex-col sm:flex-row items-center border-b border-gray-200 mb-2">
                         <p class="text-gray-700 font-medium text-sm w-full sm:w-1/3">Academic Advisor <span class="float-right pr-1 hidden sm:block">: </span></p>
-                        <p class="text-gray-600 text-sm w-full sm:w-2/3">Genti Kruja, PhD</p>
+                        <p class="text-gray-600 text-sm w-full sm:w-2/3">{{ $student->advisor->personnel->first_name }} {{ $student->advisor->personnel->last_name }}, {{ $student->advisor->personnel->title }}</p>
                       </div>
                     </div>
                 </div>
