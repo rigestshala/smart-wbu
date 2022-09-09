@@ -40,12 +40,12 @@
                    </template>
                </select>
            </div>
-           <div class="w-2/12"><p class="text-gray-600 font-normal text-xs sm:text-sm w-full" x-text="duration_hours.class_study"></p></div>
+           <div class="w-2/12"><p class="text-gray-600 font-normal text-xs sm:text-sm w-full" x-text="workload.class_study.hours"></p></div>
        </div>
        <div class="flex flex-row justify-between items-center w-full mb-2 mt-3">
            <div class="w-4/12"><p class="text-gray-600 font-normal text-xs sm:text-sm w-full">Duties - Assignments</p></div>
            <div class="w-2/12">
-            <input type="number" x-bind:value="duties_assignments.total" x-model="workload.duty.quantity" disabled class="bg-gray-200 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5 cursor-not-allowed">
+            <input type="number" x-model="workload.duty.quantity" disabled class="bg-gray-200 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5 cursor-not-allowed">
            </div>
            <div class="w-2/12">
                <select x-model="workload.duty.duration" class="bg-gray-50 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5">
@@ -54,7 +54,7 @@
                    </template>
                </select>
            </div>
-           <div class="w-2/12"><p class="text-gray-600 font-normal text-xs sm:text-sm w-full" x-text="duration_hours.duty"></p></div>
+           <div class="w-2/12"><p class="text-gray-600 font-normal text-xs sm:text-sm w-full" x-text="workload.duty.hours"></p></div>
        </div>
        <div class="flex flex-row justify-between items-center w-full mb-2 mt-3">
            <div class="w-4/12"><p class="text-gray-600 font-normal text-xs sm:text-sm w-full">Midterms</p></div>
@@ -68,7 +68,7 @@
                    </template>
                </select>
            </div>
-           <div class="w-2/12"><p class="text-gray-600 font-normal text-xs sm:text-sm w-full">0%</p></div>
+           <div class="w-2/12"><p class="text-gray-600 font-normal text-xs sm:text-sm w-full" x-text="workload.midterm.hours"></p></div>
        </div>
        <div class="flex flex-row justify-between items-center w-full mb-2 mt-3">
            <div class="w-4/12"><p class="text-gray-600 font-normal text-xs sm:text-sm w-full">Final examination</p></div>
@@ -82,7 +82,7 @@
                    </template>
                </select>
            </div>
-           <div class="w-2/12"><p class="text-gray-600 font-normal text-xs sm:text-sm w-full">0%</p></div>
+           <div class="w-2/12"><p class="text-gray-600 font-normal text-xs sm:text-sm w-full" x-text="workload.final_examination.hours">0%</p></div>
        </div>
        <div class="flex flex-row justify-between items-center w-full mb-2 mt-3">
            <div class="w-4/12"><p class="text-gray-600 font-normal text-xs sm:text-sm w-full">Other</p></div>
@@ -106,19 +106,24 @@
            <div class="w-4/12"><p class="text-gray-600 font-semibold text-xs sm:text-sm w-full">Total Work Load</p></div>
            <div class="w-2/12"></div>
            <div class="w-2/12"></div>
-           <div class="w-2/12"><p class="text-gray-600 font-bold text-xs sm:text-sm w-full">0%</p></div>
+           <div class="w-2/12"><p class="text-gray-600 font-bold text-xs sm:text-sm w-full" x-text="workload.total"></p></div>
        </div>
        <div class="flex flex-row justify-between items-center border-b border-gray-200 w-full mb-2 mt-3 pb-2">
-           <div class="w-4/12"><p class="text-gray-600 font-semibold text-xs sm:text-sm w-full">Total Work Load / 25 (hours)</p></div>
+           <div class="w-4/12"><p class="text-gray-600 font-semibold text-xs sm:text-sm w-full" x-text="'Total Work Load / ' +workload.ECTSToHours+' (hours)'"></p></div>
            <div class="w-2/12"></div>
            <div class="w-2/12"></div>
-           <div class="w-2/12"><p class="text-gray-600 font-bold text-xs sm:text-sm w-full">100%</p></div>
+           <div class="w-2/12">
+                <p :class="{'text-gray-600 font-bold text-xs sm:text-sm w-full': workload.isValid(),
+                            'text-red-600 font-bold text-xs sm:text-sm w-full': !workload.isValid()}" 
+                            x-text="workload.roundedTotalHours +' ('+workload.totalOverHours+')'">
+                </p>
+            </div>
        </div>
        <div class="flex flex-row justify-between items-center w-full mt-3">
            <div class="w-4/12"><p class="text-gray-600 font-semibold text-xs sm:text-sm w-full">ECTS</p></div>
            <div class="w-2/12"></div>
            <div class="w-2/12"></div>
-           <div class="w-2/12"><p class="text-gray-600 font-bold text-xs sm:text-sm w-full">100%</p></div>
+           <div class="w-2/12"><p class="text-gray-600 font-bold text-xs sm:text-sm w-full" x-text="course_ects"></p></div>
        </div>
    </div>
 </x-card>

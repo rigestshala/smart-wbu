@@ -7,8 +7,7 @@
         </div>
     </div>
     <div class="flex flex-col lg:flex-row">
-        <div x-data="load()"
-           x-init="$nextTick( () => { workload.duration = tot_course_duration_hours; console.log(tot_course_duration_hours)})"
+        <div x-data="load()" x-init="init($data)"
             class="flex flex-col-reverse lg:flex-row w-full gap-5">
     
             <div class="table-container w-full lg:w-4/5">
@@ -25,107 +24,161 @@
 
                     <div class="flex items-center justify-end space-x-3 py-4 pr-3">
                         <x-success-button type="submit">SAVE ALL</x-success-button>
-                        <x-primary-button type="submit">FINALIZE</x-primary-button>
+                        <a href="#" class="bg-blue-500 hover:bg-blue-600 duration-300 text-white font-bold py-2 px-4 rounded-lg" x-on:click="$refs.dialog.showModal()">FINALIZE</a>
                     </div>
+                    {{-- modal --}}
+                    <dialog x-ref="dialog" class="rounded-lg max-w-2xl">
+                        <div class="flex items-center justify-between rounded-lg">
+                            <div></div>
+                            <a href="#" x-on:click="$refs.dialog.close()" class="text-gray-500 hover:text-gray-800 hover:bg-gray-200 p-1 rounded"> @svg('icons/cross', 'h-5 w-5')</a>
+                        </div>
+                        <div class="flex justify-center">
+                            <div class="rounded-full bg-yellow-50 p-3">
+                                @svg('icons/error-circle', 'h-24 w-24 text-orange-200')
+                            </div>
+                        </div> 
+                        <div class="text-center p-5">
+                            <div class="font-semibold text-gray-500 text-lg md:text-2xl mb-5">Finalize and lock the syllabus?</div>
+                            <p class="font-normal text-lg text-gray-600 mb-2">If you finalize the syllabus,<span class="text-red-500 font-semibold"> you won't be able to update it again.</span> </p>
+                            <p class="font-normal text-lg text-gray-600 mb-2">After finalization, exams, quizzes, projects will be created based on the evaluation part of the syllabus.</p>
+                            <p class="font-normal text-lg text-gray-600 mb-3">Are you sure to finalize the syllabus and lock it for editing?</p>
+                            <div class="flex items-center justify-center gap-2">
+                                <button class="bg-blue-500 hover:bg-blue-600 rounded text-xl text-gray-50 px-4 py-1">Finalize!</button>
+                                <a href="#" x-on:click="$refs.dialog.close()" class="bg-red-500 hover:bg-red-600 rounded text-xl text-gray-50 px-4 py-1">Cancel</a>
+                            </div>
+                        </div>
+                
+                    </dialog>
                 </form>
             </div>
 
             <div class="sidebar w-full lg:w-1/5 lg:ml-4">
                 @include('courses.evaluation.components.right-sidebar')
             </div>
+           
+       </div>
+
+            
 
             @section('scripts')
                 <script>
+                    class EvaluationItem
+                    {
+                        constructor(quantity = 0, percentage = 0)
+                        {
+                            this.quantity = quantity
+                            this.percentage = percentage
+                        }
+
+                        get tot_percent(){
+                            return this.quantity * this.percentage 
+                        }
+
+                        get tot_percent_text()
+                        {
+                            return this.tot_percent + '%'
+                        }
+                    }
                     class WorkloadItem
                     {
                         constructor(quantity = 0, duration = 0)
                         {
                             this.quantity = quantity
-                            this.duration = duration
-                            console.log(this.quantity, this.duration, quantity, duration)
+                            if(typeof duration == 'object') this.duration = duration.value
+                            else this.duration = duration
                         }
 
                         get hours(){
-                            return this.quantity * this.duration
+                            return this.quantity * this.duration 
                         }
                     }
+
+                    class Evaluation
+                    {
+                        constructor()
+                        {
+                            this.midterm = new EvaluationItem()
+                            this.quiz = new EvaluationItem()
+                            this.project = new EvaluationItem()
+                            this.team_project = new EvaluationItem()
+                            this.lab = new EvaluationItem()
+                            this.class_participation = new EvaluationItem()
+                        }
+
+                        get total()
+                        {
+                            return Object.keys(this).map(key => this[key].tot_percent).reduce((a, b)=>a+b, 0)
+                        }
+
+                        get finalExamPercent()
+                        {
+                            return 100 - this.total;
+                        }
+
+                        isValid()
+                        {
+                            return this.total <= 100
+                        }
+                    }
+
+                    class Workload
+                    {
+                        constructor()
+                        {
+                            this.course = new WorkloadItem(16),
+                            this.class_study = new WorkloadItem(14),
+                            this.duty = new WorkloadItem(),
+                            this.midterm = new WorkloadItem(),
+                            this.final_examination = new WorkloadItem(1),
+                            this.other = new WorkloadItem()
+                        }
+
+                        get total()
+                        {
+                            return Object.keys(this).map(key => this[key].hours).reduce((a, b)=>a+b)
+                        }
+
+                        get ECTSToHours()
+                        {
+                            return {{ $course->ects }} * 5;
+                        }
+
+                        get totalOverHours()
+                        {
+                            return (this.total/this.ECTSToHours).toFixed(2);
+                        }
+
+                        get roundedTotalHours(){
+                            return Math.round(this.totalOverHours);
+                        }
+
+                        isValid()
+                        {
+                            return this.roundedTotalHours == {{ $course->ects }}
+                        }
+                    }
+                    function init(data){
+                        Alpine.effect(() => {
+                            data.workload.course.duration = data.lecture_hour_per_week + data.seminar_hour_per_week + data.lab_hour_per_week
+                            data.workload.duty.quantity = Number(data.evaluation.project.quantity) + Number(data.evaluation.team_project.quantity)
+                            data.workload.midterm.quantity = data.evaluation.midterm.quantity
+                        })
+                    }
+
                     function load(){
-                        return {
+                        return { 
                             errors:{
-                                'evaluation': function() { return !this.evaluation_percent_valid; },
-                                'ects_workload': false
+                                'evaluation': function() { return !this.evaluation.isValid(); },
+                                'ects_workload': function() { return !this.workload.isValid(); }
                             },
                             tab: window.location.hash ? window.location.hash.substring(1) : 'general_info',
                             lecture_hour_per_week: {{ $course->lecture_hour_per_week }},
                             seminar_hour_per_week: {{ $course->seminar_hour_per_week }},
                             lab_hour_per_week: {{ $course->lab_hour_per_week }},
-                            evaluation_quantities: {
-                                'midterm': 0,
-                                'quiz': 0,
-                                'project': 0,
-                                'team_project': 0,
-                                'lab': 0,
-                                'class_participation': 0,
-                            },
-                            percentages: {
-                                'midterm': 0,
-                                'quiz': 0,
-                                'project': 0,
-                                'team_project': 0,
-                                'lab': 0,
-                                'class_participation': 0,
-                            },
-                            workload: {
-                                course: new WorkloadItem(16, 0),
-                                class_study: new WorkloadItem(14, 0),
-                                duty: new WorkloadItem(),
-                                midterm: new WorkloadItem(),
-                                final_examination: new WorkloadItem(1),
-                                other: new WorkloadItem(),
-                            },
-                            get tot_percent() {
-                                return {
-                                    'midterm': this.evaluation_quantities.midterm * this.percentages.midterm,
-                                    'quiz': this.evaluation_quantities.quiz * this.percentages.quiz,
-                                    'project': this.evaluation_quantities.project * this.percentages.project,
-                                    'team_project': this.evaluation_quantities.team_project * this.percentages.team_project,
-                                    'lab': this.evaluation_quantities.lab * this.percentages.lab,
-                                    'class_participation': this.evaluation_quantities.class_participation * this.percentages.class_participation,
-                                }
-                            },
-                            get evaluation_percent(){
-                                return{ 'total':
-                                    this.tot_percent.midterm +
-                                    this.tot_percent.quiz +
-                                    this.tot_percent.project +
-                                    this.tot_percent.team_project +
-                                    this.tot_percent.lab +
-                                    this.tot_percent.class_participation
-                                }
-                            },
-                            get final_exam_percent(){
-                                return{ 'value':
-                                    100 - this.evaluation_percent.total
-                                }
-                            },
-                            get evaluation_percent_valid(){
-                                return this.evaluation_percent.total <= 100
-                            },
-                            get duties_assignments(){
-                                return {'total': Number(this.evaluation_quantities.project) + Number(this.evaluation_quantities.team_project)}
-                            },
-                            get tot_course_duration_hours(){
-                                return  this.lecture_hour_per_week + this.seminar_hour_per_week + this.lab_hour_per_week 
-                            },
-                            get duration_hours() {
-                                return {
-                                    'course': this.workload.course.quantity * this.workload.tot_course_duration_hours,
-                                    'class_study': this.workload.class_study.quantity * this.workload.class_study.duration,
-                                    'duty': this.workload.duty.quantity * this.workload.duty.duration,
-                                    'midterm': this.workload.midterm.quantity * this.workload.midterm.duration,
-                                    'final_examination': this.workload.final_examination.quantity * this.workload.final_examination.duration,
-                                }
-                            },
+                            course_ects: {{ $course->ects }},
+
+                            evaluation: new Evaluation(),
+                            workload: new Workload(),
                         }
                     }
                 </script>

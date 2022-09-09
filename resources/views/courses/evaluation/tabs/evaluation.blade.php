@@ -16,122 +16,122 @@
         <div class="flex flex-row justify-between items-center w-full mb-2 mt-3">
             <div class="w-4/12"><p class="text-gray-600 font-normal text-xs sm:text-sm w-full">Midterms</p></div>
             <div class="w-2/12">
-                <select x-model="evaluation_quantities.midterm" class="bg-gray-50 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5">
+                <select x-model="evaluation.midterm.quantity" class="bg-gray-50 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5">
                     <template x-for="i in 11">
                         <option x-bind:value="i-1" x-text="i-1"></option>
                     </template>
                 </select>
             </div>
             <div class="w-2/12">
-                <select x-model="percentages.midterm" class="bg-gray-50 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5">
+                <select x-model="evaluation.midterm.percentage" class="bg-gray-50 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5">
                     <template x-for="i in 101">
                         <option x-bind:value="i-1" x-text="i-1 +'%'"></option>
                     </template>
                 </select>
             </div>
-            <div class="w-2/12"><p class="text-gray-600 font-normal text-xs sm:text-sm w-full" x-text="tot_percent.midterm +'%'"></p></div>
+            <div class="w-2/12"><p class="text-gray-600 font-normal text-xs sm:text-sm w-full" x-text="evaluation.midterm.tot_percent_text"></p></div>
         </div>
 
         <div class="flex flex-row justify-between items-center w-full mb-2 mt-3">
             <div class="w-4/12"><p class="text-gray-600 font-normal text-xs sm:text-sm w-full">Quizzes</p></div>
             <div class="w-2/12">
-                <select x-model="evaluation_quantities.quiz" class="bg-gray-50 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5">
+                <select x-model="evaluation.quiz.quantity" class="bg-gray-50 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5">
                     <template x-for="i in 11">
                         <option x-bind:value="i-1" x-text="i-1"></option>
                     </template>
                 </select>
             </div>
             <div class="w-2/12">
-                <select x-model="percentages.quiz" class="bg-gray-50 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5">
+                <select x-model="evaluation.quiz.percentage" class="bg-gray-50 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5">
                     <template x-for="i in 101">
                         <option x-bind:value="i-1" x-text="i-1 +'%'"></option>
                     </template>
                 </select>
             </div>
-            <div class="w-2/12"><p class="text-gray-600 font-normal text-xs sm:text-sm w-full" x-text="tot_percent.quiz +'%'"></p></div>
+            <div class="w-2/12"><p class="text-gray-600 font-normal text-xs sm:text-sm w-full" x-text="evaluation.quiz.tot_percent_text"></p></div>
         </div>
         <div class="flex flex-row justify-between items-center w-full mb-2 mt-3">
             <div class="w-4/12"><p class="text-gray-600 font-normal text-xs sm:text-sm w-full">Projects</p></div>
             <div class="w-2/12">
-                <select x-model="evaluation_quantities.project" class="bg-gray-50 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5">
+                <select x-model="evaluation.project.quantity" class="bg-gray-50 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5">
                     <template x-for="i in 11">
                         <option x-bind:value="i-1" x-text="i-1"></option>
                     </template>
                 </select>
             </div>
             <div class="w-2/12">
-                <select x-model="percentages.project" class="bg-gray-50 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5">
+                <select x-model="evaluation.project.percentage" class="bg-gray-50 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5">
                     <template x-for="i in 101">
                         <option x-bind:value="i-1" x-text="i-1 +'%'"></option>
                     </template>
                 </select>
             </div>
-            <div class="w-2/12"><p class="text-gray-600 font-normal text-xs sm:text-sm w-full" x-text="tot_percent.project +'%'"></p></div>
+            <div class="w-2/12"><p class="text-gray-600 font-normal text-xs sm:text-sm w-full" x-text="evaluation.project.tot_percent_text"></p></div>
         </div>
         <div class="flex flex-row justify-between items-center w-full mb-2 mt-3">
             <div class="w-4/12"><p class="text-gray-600 font-normal text-xs sm:text-sm w-full">Team Projects</p></div>
             <div class="w-2/12">
-                <select x-model="evaluation_quantities.team_project" class="bg-gray-50 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5">
+                <select x-model="evaluation.team_project.quantity" class="bg-gray-50 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5">
                     <template x-for="i in 11">
                         <option x-bind:value="i-1" x-text="i-1"></option>
                     </template>
                 </select>
             </div>
             <div class="w-2/12">
-                <select x-model="percentages.team_project" class="bg-gray-50 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5">
+                <select x-model="evaluation.team_project.percentage" class="bg-gray-50 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5">
                     <template x-for="i in 101">
                         <option x-bind:value="i-1" x-text="i-1 +'%'"></option>
                     </template>
                 </select>
             </div>
-            <div class="w-2/12"><p class="text-gray-600 font-normal text-xs sm:text-sm w-full" x-text="tot_percent.team_project +'%'"></p></div>
+            <div class="w-2/12"><p class="text-gray-600 font-normal text-xs sm:text-sm w-full" x-text="evaluation.team_project.tot_percent_text"></p></div>
         </div>
         <div class="flex flex-row justify-between items-center w-full mb-2 mt-3">
             <div class="w-4/12"><p class="text-gray-600 font-normal text-xs sm:text-sm w-full">Laboratory</p></div>
             <div class="w-2/12">
-                <select x-model="evaluation_quantities.lab" class="bg-gray-50 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5">
+                <select x-model="evaluation.lab.quantity" class="bg-gray-50 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5">
                     <template x-for="i in 11">
                         <option x-bind:value="i-1" x-text="i-1"></option>
                     </template>
                 </select>
             </div>
             <div class="w-2/12">
-                <select x-model="percentages.lab" class="bg-gray-50 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5">
+                <select x-model="evaluation.lab.percentage" class="bg-gray-50 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5">
                     <template x-for="i in 101">
                         <option x-bind:value="i-1" x-text="i-1 +'%'"></option>
                     </template>
                 </select>
             </div>
-            <div class="w-2/12"><p class="text-gray-600 font-normal text-xs sm:text-sm w-full" x-text="tot_percent.lab +'%'"></p></div>
+            <div class="w-2/12"><p class="text-gray-600 font-normal text-xs sm:text-sm w-full" x-text="evaluation.lab.tot_percent_text"></p></div>
         </div>
         <div class="flex flex-row justify-between items-center w-full mb-2 mt-3">
             <div class="w-4/12"><p class="text-gray-600 font-normal text-xs sm:text-sm w-full">Class Participation</p></div>
             <div class="w-2/12">
-                <select x-model="evaluation_quantities.class_participation" class="bg-gray-50 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5">
+                <select x-model="evaluation.class_participation.quantity" class="bg-gray-50 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5">
                     <template x-for="i in 2">
                         <option x-bind:value="i-1" x-text="i-1"></option>
                     </template>
                 </select>
             </div>
             <div class="w-2/12">
-                <select x-model="percentages.class_participation" class="bg-gray-50 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5">
+                <select x-model="evaluation.class_participation.percentage" class="bg-gray-50 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5">
                     <template x-for="i in 101">
                         <option x-bind:value="i-1" x-text="i-1 +'%'"></option>
                     </template>
                 </select>
             </div>
-            <div class="w-2/12"><p class="text-gray-600 font-normal text-xs sm:text-sm w-full" x-text="tot_percent.class_participation +'%'"></p></div>
+            <div class="w-2/12"><p class="text-gray-600 font-normal text-xs sm:text-sm w-full" x-text="evaluation.class_participation.tot_percent_text"></p></div>
         </div>
         <div class="flex flex-row justify-between items-center border-b border-gray-200 w-full mb-2 mt-3 pb-2">
             <div class="w-4/12"><p class="text-gray-600 font-semibold text-xs sm:text-sm w-full">Total in-term evaluation percent</p></div>
             <div class="w-2/12"></div>
             <div class="w-2/12"></div>
             <div class="w-2/12">
-                <p 
-                    :class="{
-                        'text-red-600 font-bold text-xs sm:text-sm w-full': !evaluation_percent_valid, 
-                        'text-gray-600 font-bold text-xs sm:text-sm w-full': evaluation_percent_valid
-                        }" x-text="evaluation_percent.total + '%'"></p>
+                <p :class="{
+                    'text-red-600 font-bold text-xs sm:text-sm w-full': !evaluation.isValid(), 
+                    'text-gray-600 font-bold text-xs sm:text-sm w-full': evaluation.isValid()
+                    }" x-text="evaluation.total + '%'">
+                </p>
             </div>
         </div>
         <div class="flex flex-row justify-between items-center border-b border-gray-200 w-full mb-2 mt-3 pb-2">
@@ -139,11 +139,11 @@
             <div class="w-2/12"></div>
             <div class="w-2/12"></div>
             <div class="w-2/12">
-                <template x-if="!evaluation_percent_valid">
+                <template x-if="!evaluation.isValid()">
                     <p class="text-red-600 font-bold text-xs sm:text-sm w-full">!ERROR!</p>
                 </template>
-                <template x-if="evaluation_percent_valid">
-                    <p class="text-gray-600 font-bold text-xs sm:text-sm w-full" x-text="final_exam_percent.value + '%'"></p>
+                <template x-if="evaluation.isValid()">
+                    <p class="text-gray-600 font-bold text-xs sm:text-sm w-full" x-text="evaluation.finalExamPercent + '%'"></p>
                 </template>
             </div>
         </div>
@@ -152,10 +152,10 @@
             <div class="w-2/12"></div>
             <div class="w-2/12"></div>
             <div class="w-2/12">
-                <template x-if="!evaluation_percent_valid">
+                <template x-if="!evaluation.isValid()">
                     <p class="text-red-600 font-bold text-xs sm:text-sm w-full">!ERROR!</p>
                 </template>
-                <template x-if="evaluation_percent_valid">
+                <template x-if="evaluation.isValid()">
                     <p class="text-gray-600 font-bold text-xs sm:text-sm w-full">100%</p>
                 </template>
             </div>

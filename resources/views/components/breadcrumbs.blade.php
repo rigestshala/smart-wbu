@@ -1,8 +1,8 @@
-<nav class="bg-gray-50 px-5 py-2 w-full border-b border-gray-200">
+<nav class="bg-gray-50 px-5 py-1.5 w-full border-b border-gray-200">
     <div class="flex justify-between items-center mx-2.5">
         <div class="">
             @if(isset($title))
-                <h2 class="text-xl font-medium">{{ $title }}</h2>
+                <h2 class="text-lg font-medium">{{ $title }}</h2>
             @endif
 
             @if(isset($action))
