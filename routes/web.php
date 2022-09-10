@@ -19,6 +19,7 @@ use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AdmissionController;
 use App\Http\Controllers\FeeController;
 use App\Http\Controllers\EvaluationController;
+use App\Http\Controllers\SyllabusController;
 use Illuminate\Support\Facades\Auth;
 use Intervention\Image\Facades\Image;
 use App\Services\GoogleService;
@@ -58,6 +59,9 @@ Route::middleware(['auth'])->group(function () {
 
   Route::get('/evaluation', [EvaluationController::class, 'index'])->name('evaluation.index');
   Route::get('/evaluation/{course}', [EvaluationController::class, 'show'])->name('evaluation.show');
+
+  Route::get('/syllabus', [SyllabusController::class, 'index'])->name('syllabus.index');
+  Route::get('/syllabus/{course}', [SyllabusController::class, 'show'])->name('syllabus.show');
 
 
   Route::get('/photo/{accountType}/{image}.{dim}', function ($accountType, $image, $dim) {

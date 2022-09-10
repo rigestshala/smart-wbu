@@ -55,7 +55,7 @@
           </button>
           <div x-show="open" x-transition:enter="transition ease-out duration-100" x-transition:enter-start="transform opacity-0 scale-95" x-transition:enter-end="transform opacity-100 scale-100" x-transition:leave="transition ease-in duration-75" x-transition:leave-start="transform opacity-100 scale-100" x-transition:leave-end="transform opacity-0 scale-95" class="right-0 w-full mt-2 origin-top-right rounded-md" style="display: none;">
             <div>
-              <a class="block px-4 py-3 mt-2 text-sm text-gray-200 font-semibold bg-transparent rounded-lg md:mt-0 border border-transparent hover:bg-slate-800 hover:border-red-800 rounded-lg" href="#">Syllabus</a>
+              <a class="block px-4 py-3 mt-2 text-sm text-gray-200 font-semibold bg-transparent rounded-lg md:mt-0 border border-transparent hover:bg-slate-800 hover:border-red-800 rounded-lg" href="{{ route('syllabus.index') }}">Syllabus</a>
               <a class="block px-4 py-3 mt-2 text-sm text-gray-200 font-semibold bg-transparent rounded-lg md:mt-0 border border-transparent hover:bg-slate-800 hover:border-red-800 rounded-lg" href="{{ route('evaluation.index') }}">Evaluation</a>
               <a class="block px-4 py-3 mt-2 text-sm text-gray-200 font-semibold bg-transparent rounded-lg md:mt-0 border border-transparent hover:bg-slate-800 hover:border-red-800 rounded-lg" href="#">Students</a>
             </div>
