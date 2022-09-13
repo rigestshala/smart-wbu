@@ -43,6 +43,8 @@ class BisSeeder extends Seeder
         \App\Connectors\StudentAdvisorDefinedConnector::run();
         \App\Connectors\CourseExamConnector::run();
         \App\Connectors\SyllabusConnector::run();
+        // \App\Connectors\SyllabusOutlineConnector::run();
+        // \App\Connectors\SyllabusOutcomeConnector::run();
         \App\Connectors\AdmissionApplicationConnector::run();
         \App\Connectors\UserConnector::run();
 

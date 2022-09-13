@@ -16,14 +16,14 @@
         <div class="flex flex-row justify-between items-center w-full mb-2 mt-3">
             <div class="w-4/12"><p class="text-gray-600 font-normal text-xs sm:text-sm w-full">Midterms</p></div>
             <div class="w-2/12">
-                <select x-model="evaluation.midterm.quantity" class="bg-gray-50 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5">
+                <select x-model="evaluation.midterm.quantity" name="midterm_count" class="bg-gray-50 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5">
                     <template x-for="i in 11">
                         <option x-bind:value="i-1" x-text="i-1"></option>
                     </template>
                 </select>
             </div>
             <div class="w-2/12">
-                <select x-model="evaluation.midterm.percentage" class="bg-gray-50 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5">
+                <select x-model="evaluation.midterm.percentage" name="midterm_percent" class="bg-gray-50 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5">
                     <template x-for="i in 101">
                         <option x-bind:value="i-1" x-text="i-1 +'%'"></option>
                     </template>
@@ -35,14 +35,14 @@
         <div class="flex flex-row justify-between items-center w-full mb-2 mt-3">
             <div class="w-4/12"><p class="text-gray-600 font-normal text-xs sm:text-sm w-full">Quizzes</p></div>
             <div class="w-2/12">
-                <select x-model="evaluation.quiz.quantity" class="bg-gray-50 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5">
+                <select x-model="evaluation.quiz.quantity" name="quiz_count" class="bg-gray-50 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5">
                     <template x-for="i in 11">
                         <option x-bind:value="i-1" x-text="i-1"></option>
                     </template>
                 </select>
             </div>
             <div class="w-2/12">
-                <select x-model="evaluation.quiz.percentage" class="bg-gray-50 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5">
+                <select x-model="evaluation.quiz.percentage" name="quiz_percent" class="bg-gray-50 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5">
                     <template x-for="i in 101">
                         <option x-bind:value="i-1" x-text="i-1 +'%'"></option>
                     </template>
@@ -53,14 +53,14 @@
         <div class="flex flex-row justify-between items-center w-full mb-2 mt-3">
             <div class="w-4/12"><p class="text-gray-600 font-normal text-xs sm:text-sm w-full">Projects</p></div>
             <div class="w-2/12">
-                <select x-model="evaluation.project.quantity" class="bg-gray-50 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5">
+                <select x-model="evaluation.project.quantity" name="project_count" class="bg-gray-50 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5">
                     <template x-for="i in 11">
                         <option x-bind:value="i-1" x-text="i-1"></option>
                     </template>
                 </select>
             </div>
             <div class="w-2/12">
-                <select x-model="evaluation.project.percentage" class="bg-gray-50 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5">
+                <select x-model="evaluation.project.percentage" name="project_percent" class="bg-gray-50 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5">
                     <template x-for="i in 101">
                         <option x-bind:value="i-1" x-text="i-1 +'%'"></option>
                     </template>
@@ -71,14 +71,14 @@
         <div class="flex flex-row justify-between items-center w-full mb-2 mt-3">
             <div class="w-4/12"><p class="text-gray-600 font-normal text-xs sm:text-sm w-full">Team Projects</p></div>
             <div class="w-2/12">
-                <select x-model="evaluation.team_project.quantity" class="bg-gray-50 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5">
+                <select x-model="evaluation.team_project.quantity" name="term_project_count" class="bg-gray-50 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5">
                     <template x-for="i in 11">
                         <option x-bind:value="i-1" x-text="i-1"></option>
                     </template>
                 </select>
             </div>
             <div class="w-2/12">
-                <select x-model="evaluation.team_project.percentage" class="bg-gray-50 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5">
+                <select x-model="evaluation.team_project.percentage" name="term_project_percent" class="bg-gray-50 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5">
                     <template x-for="i in 101">
                         <option x-bind:value="i-1" x-text="i-1 +'%'"></option>
                     </template>
@@ -89,14 +89,14 @@
         <div class="flex flex-row justify-between items-center w-full mb-2 mt-3">
             <div class="w-4/12"><p class="text-gray-600 font-normal text-xs sm:text-sm w-full">Laboratory</p></div>
             <div class="w-2/12">
-                <select x-model="evaluation.lab.quantity" class="bg-gray-50 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5">
+                <select x-model="evaluation.lab.quantity" name="lab_count" class="bg-gray-50 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5">
                     <template x-for="i in 11">
                         <option x-bind:value="i-1" x-text="i-1"></option>
                     </template>
                 </select>
             </div>
             <div class="w-2/12">
-                <select x-model="evaluation.lab.percentage" class="bg-gray-50 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5">
+                <select x-model="evaluation.lab.percentage" name="lab_percent" class="bg-gray-50 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5">
                     <template x-for="i in 101">
                         <option x-bind:value="i-1" x-text="i-1 +'%'"></option>
                     </template>
@@ -107,14 +107,14 @@
         <div class="flex flex-row justify-between items-center w-full mb-2 mt-3">
             <div class="w-4/12"><p class="text-gray-600 font-normal text-xs sm:text-sm w-full">Class Participation</p></div>
             <div class="w-2/12">
-                <select x-model="evaluation.class_participation.quantity" class="bg-gray-50 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5">
+                <select x-model="evaluation.class_participation.quantity" name="attendance_count" class="bg-gray-50 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5">
                     <template x-for="i in 2">
                         <option x-bind:value="i-1" x-text="i-1"></option>
                     </template>
                 </select>
             </div>
             <div class="w-2/12">
-                <select x-model="evaluation.class_participation.percentage" class="bg-gray-50 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5">
+                <select x-model="evaluation.class_participation.percentage" name="attendance_percent" class="bg-gray-50 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5">
                     <template x-for="i in 101">
                         <option x-bind:value="i-1" x-text="i-1 +'%'"></option>
                     </template>

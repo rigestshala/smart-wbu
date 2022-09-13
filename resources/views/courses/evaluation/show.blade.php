@@ -11,7 +11,7 @@
             class="flex flex-col-reverse lg:flex-row w-full gap-5">
     
             <div class="table-container w-full lg:w-4/5">
-                <form action="$" method="POST">
+                <form action="{{ route('evaluation.update', $course->id) }}" method="POST">
                     @csrf
                     @php
                         $courses = new App\Models\Course
@@ -176,6 +176,7 @@
                             seminar_hour_per_week: {{ $course->seminar_hour_per_week }},
                             lab_hour_per_week: {{ $course->lab_hour_per_week }},
                             course_ects: {{ $course->ects }},
+                            course_midterm_hour: {{ $course->midterm_hour }},
 
                             evaluation: new Evaluation(),
                             workload: new Workload(),
