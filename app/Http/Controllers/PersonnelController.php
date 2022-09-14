@@ -9,6 +9,7 @@ use App\Models\Country;
 use Illuminate\Validation\Rule;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
+use App\Http\Requests\PersonnelPostRequest;
 
 class PersonnelController extends Controller
 {
@@ -32,9 +33,9 @@ class PersonnelController extends Controller
         ]);
     }
 
-    public function store(Request $request, PhotoSaverService $photoSaverService)
+    public function store(PersonnelPostRequest $request, PhotoSaverService $photoSaverService)
     {
-        $this->validatePersonnel();
+        // $this->validatePersonnel();
 
         $personnelData = $request->input();
         $photo = $request->file('photo');
@@ -88,9 +89,9 @@ class PersonnelController extends Controller
         ]);
     }
 
-    public function update(Request $request, PhotoSaverService $photoSaverService, $id)
+    public function update(PersonnelPostRequest $request, PhotoSaverService $photoSaverService, $id)
     {
-        $this->validatePersonnel($id);
+        // $this->validatePersonnel($id);
 
         $personnel = Personnel::findOrFail($id);
 

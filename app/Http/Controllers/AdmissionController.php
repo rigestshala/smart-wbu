@@ -9,6 +9,7 @@ use App\Models\Country;
 use App\Models\StudyProgram;
 use Illuminate\Validation\Rule;
 use Illuminate\Http\Request;
+use App\Http\Requests\AdmissionPostRequest;
 
 use function PHPUnit\Framework\isEmpty;
 
@@ -68,10 +69,10 @@ class AdmissionController extends Controller
         return response()->json("Application by {$admissionApplication->name} {$admissionApplication->surname} was successfully deleted");
     }
 
-    public function store(Request $request, $id, $count = 0)
+    public function store(AdmissionPostRequest $request, $id, $count = 0)
     {
 
-        $this->validateAdmission();
+        // $this->validateAdmission();
         // dd($request->input('language'));
         $applicantData = $request->input();
         $language = $request->input('language');

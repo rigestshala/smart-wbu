@@ -11,7 +11,7 @@ use App\Models\Student;
 use App\Models\Admission;
 use App\Models\Country;
 use App\Models\StudyProgram;
-use App\Models\StudentLanguageInfo;
+use App\Http\Requests\StudentPostRequest;
 use Carbon\Carbon;
 use DB;
 
@@ -45,29 +45,27 @@ class StudentController extends Controller
         ]);
     }
 
-    public function store(Request $request, PhotoSaverService $photoSaverService, Admission $admission)
+    public function store(StudentPostRequest $request, PhotoSaverService $photoSaverService, Admission $admission)
     {
         // dd($request->input());
-        $this->validateStudent();
+        // $this->validateStudent();
 
 
         $studentData = $request->input();
         $photo = $request->file('photo');
-        // dd($photo);
 
-        if ($photo !== null) {
+        if (!is_null($photo)) {
             $photoSaverService->setAccountType('student')
                 ->setPhoto($photo)
                 ->save();
+            $studentData['photo'] = $photoSaverService->getPhotoName();
         }
-
-
-
-        $studentData['photo'] = $photoSaverService->getPhotoName();
 
         $studentData['study_program_id'] = $admission->study_program_id;
 
         $student = Student::create($studentData);
+
+
 
         $documentTypes = \DB::table('student_document_types')->select('id', 'name')->whereNull('match_code')->get();
 
@@ -81,6 +79,8 @@ class StudentController extends Controller
                 $student->documents()->where('document_type_id', $key)->update(['is_required' => true]);
             }
         }
+
+
 
         $available_docs = $request->input('is_available');
         if ($available_docs) {
@@ -105,7 +105,10 @@ class StudentController extends Controller
             $student->previousUniversity()->create($universityData);
         }
 
-        $student->languageInfo()->createMany($languageData);
+        if ($languageData) {
+            $student->languageInfo()->createMany($languageData);
+        }
+        // dd(1);
 
         $admission->status = 'registered';
         $admission->save();
@@ -130,17 +133,17 @@ class StudentController extends Controller
         ]);
     }
 
-    public function update(Request $request, PhotoSaverService $photoSaverService, $id)
+    public function update(StudentPostRequest $request, PhotoSaverService $photoSaverService, $id)
     {
         // dd($request->file('photo'));
-        $this->validateStudent($id);
+        $validated = $request->validated($id);
 
         $student = Student::findOrFail($id);
 
         $studentData = $request->input();
         $photo = $request->file('photo');
 
-        if ($photo !== null) {
+        if (!is_null($photo)) {
             $photoSaverService
                 ->setAccountType('student')
                 ->setPhoto($photo)
@@ -188,6 +191,7 @@ class StudentController extends Controller
         } else {
             $student->previousUniversity()->create($universityData);
         }
+
 
         $this->updateRelationship($student, $languageData, 'languageInfo');
 

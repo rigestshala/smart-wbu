@@ -27,6 +27,7 @@ class Course extends Model
         'term_project_count',
         'lab_count',
         'attendance_count',
+        'attendance_percent',
         'midterm_percent',
         'quiz_percent',
         'project_percent',

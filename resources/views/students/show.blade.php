@@ -8,7 +8,7 @@
                     </div>
                     <div x-data="imageViewer()">
                         <template x-if="imageUrl">
-                            <img :src="imageUrl" class="rounded-lg p-5">
+                            <img :src="imageUrl" class="p-5">
                         </template>
                     </div>
                     <div class="px-6 py-4">
@@ -185,8 +185,6 @@
                     </div>
                 </div>
             </div>
-            
-
             <div class="w-full lg:w-4/6 space-y-5 relative">
                 <div class="rounded-lg overflow-hidden shadow-lg bg-white static">
                     <div class="absolute -right-2 -top-3 hidden lg:block">
@@ -232,10 +230,11 @@
                       </div>
                       <div class="flex flex-col sm:flex-row items-center border-b border-gray-200 mb-2">
                         <p class="text-gray-700 font-medium text-sm w-full sm:w-1/3">Academic Advisor <span class="float-right pr-1 hidden sm:block">: </span></p>
-                        <p class="text-gray-600 text-sm w-full sm:w-2/3">{{ $student->advisor->personnel->first_name }} {{ $student->advisor->personnel->last_name }}, {{ $student->advisor->personnel->title }}</p>
+                        <p class="text-gray-600 text-sm w-full sm:w-2/3"> @if ($student->advisor)  {{ $student->advisor->personnel->first_name }} {{ $student->advisor->personnel->last_name }}, {{ $student->advisor->personnel->title }}@endif</p>
                       </div>
                     </div>
                 </div>
+                
                 <div class="rounded-lg overflow-hidden shadow-lg bg-white">
                     <div class="px-6 py-4">
                       <div class="font-medium text-base text-gray-500 mb-2">Semester Information</div>

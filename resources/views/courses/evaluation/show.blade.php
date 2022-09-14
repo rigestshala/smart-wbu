@@ -23,8 +23,17 @@
                     @endforeach
 
                     <div class="flex items-center justify-end space-x-3 py-4 pr-3">
-                        <x-success-button type="submit">SAVE ALL</x-success-button>
-                        <a href="#" class="bg-blue-500 hover:bg-blue-600 duration-300 text-white font-bold py-2 px-4 rounded-lg" x-on:click="$refs.dialog.showModal()">FINALIZE</a>
+                        <button 
+                            :disabled="false" 
+                            class="duration-300 font-bold py-2 px-4 rounded-lg"
+                            type="submit">SAVE ALL
+                        </button>
+                        <a href="#"
+                            :disabled="hasErrors()"
+                            :class="{'bg-blue-500 hover:bg-blue-600 text-white':!hasErrors(), 'text-white bg-blue-300 cursor-not-allowed':hasErrors()}" 
+                            class="duration-300 font-bold py-2 px-4 rounded-lg" x-on:click="!hasErrors() && $refs.dialog.showModal()">
+                            FINALIZE
+                        </a>
                     </div>
                     {{-- modal --}}
                     <dialog x-ref="dialog" class="rounded-lg max-w-2xl">
@@ -95,14 +104,14 @@
 
                     class Evaluation
                     {
-                        constructor()
+                        constructor( course )
                         {
-                            this.midterm = new EvaluationItem()
-                            this.quiz = new EvaluationItem()
-                            this.project = new EvaluationItem()
-                            this.team_project = new EvaluationItem()
-                            this.lab = new EvaluationItem()
-                            this.class_participation = new EvaluationItem()
+                            this.midterm = new EvaluationItem(course.midterm_count, course.midterm_percent)
+                            this.quiz = new EvaluationItem(course.quiz_count, course.quiz_percent)
+                            this.project = new EvaluationItem(course.project_count, course.project_percent)
+                            this.term_project = new EvaluationItem(course.term_project_count, course.term_project_percent)
+                            this.lab = new EvaluationItem(course.lab_count, course.lab_percent)
+                            this.class_participation = new EvaluationItem(course.attendance_count, course.attendance_percent)
                         }
 
                         get total()
@@ -123,14 +132,14 @@
 
                     class Workload
                     {
-                        constructor()
+                        constructor( course )
                         {
                             this.course = new WorkloadItem(16),
-                            this.class_study = new WorkloadItem(14),
-                            this.duty = new WorkloadItem(),
-                            this.midterm = new WorkloadItem(),
-                            this.final_examination = new WorkloadItem(1),
-                            this.other = new WorkloadItem()
+                            this.class_study = new WorkloadItem(14, course.off_classrom_study_hour ),
+                            this.duty = new WorkloadItem(course.assignment_count, course.assignment_hour),
+                            this.midterm = new WorkloadItem(course.midterm_hour),
+                            this.final_examination = new WorkloadItem(1, course.final_hour),
+                            this.other = new WorkloadItem(course.other_count, course.other_hour)
                         }
 
                         get total()
@@ -158,9 +167,14 @@
                         }
                     }
                     function init(data){
+                        
+                        data.evaluation = new Evaluation( data.course )
+                        data.workload = new Workload(data.course)
+
                         Alpine.effect(() => {
+                            if(data.evaluation === null) return
                             data.workload.course.duration = data.lecture_hour_per_week + data.seminar_hour_per_week + data.lab_hour_per_week
-                            data.workload.duty.quantity = Number(data.evaluation.project.quantity) + Number(data.evaluation.team_project.quantity)
+                            data.workload.duty.quantity = Number(data.evaluation.project.quantity) + Number(data.evaluation.term_project.quantity)
                             data.workload.midterm.quantity = data.evaluation.midterm.quantity
                         })
                     }
@@ -176,10 +190,55 @@
                             seminar_hour_per_week: {{ $course->seminar_hour_per_week }},
                             lab_hour_per_week: {{ $course->lab_hour_per_week }},
                             course_ects: {{ $course->ects }},
-                            course_midterm_hour: {{ $course->midterm_hour }},
+                            
+                            // course_midterm_hour: {{ $course->midterm_hour }},
+                            // course_assignment_count: {{ $course->assignment_count }},
+                            // course_assignment_hour: {{ $course->assignment_hour }},
+                            // course_off_classrom_study_hour: {{ $course->off_classrom_study_hour }},
+                            // course_final_hour: {{ $course->final_hour }},
+                            // course_other_count: {{ $course->other_count }},
+                            // course_other_hour: {{ $course->other_hour }},
 
-                            evaluation: new Evaluation(),
-                            workload: new Workload(),
+                            @php
+                                $evaluationDataColumns = [
+                                    'midterm_count',
+                                    'quiz_count',
+                                    'project_count',
+                                    'term_project_count',
+                                    'lab_count',
+                                    'attendance_count',
+                                    'attendance_percent',
+                                    'midterm_percent',
+                                    'quiz_percent',
+                                    'project_percent',
+                                    'term_project_percent',
+                                    'lab_percent',
+                                    'final_percent',
+                                ];
+
+                                $workloadDataColumns = [
+                                    'off_classrom_study_count',
+                                    'off_classrom_study_hour',
+                                    'assignment_count',
+                                    'assignment_hour',
+                                    'midterm_hour',
+                                    'final_hour',
+                                    'other_count',
+                                    'other_hour',
+                                    'classroom_hours',
+                                ];
+                            @endphp
+
+                            course: {{  Js::from( $course->only([
+                                ...$evaluationDataColumns,
+                                ...$workloadDataColumns
+                            ])) }},
+                            evaluation: null,
+                            workload: null,
+                            hasErrors()
+                            {
+                                return !(this.evaluation.isValid() && this.workload.isValid())
+                            }
                         }
                     }
                 </script>

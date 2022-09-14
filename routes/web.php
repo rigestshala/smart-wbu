@@ -60,6 +60,7 @@ Route::middleware(['auth'])->group(function () {
   Route::get('/evaluation', [EvaluationController::class, 'index'])->name('evaluation.index');
   Route::get('/evaluation/{course}', [EvaluationController::class, 'show'])->name('evaluation.show');
   Route::post('/evaluation/update/{course}', [EvaluationController::class, 'update'])->name('evaluation.update');
+  Route::post('/evaluation/finalize/{course}', [EvaluationController::class, 'finalize'])->name('evaluation.finalize');
 
   Route::get('/syllabus', [SyllabusController::class, 'index'])->name('syllabus.index');
   Route::get('/syllabus/{course}', [SyllabusController::class, 'show'])->name('syllabus.show');

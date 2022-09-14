@@ -54,7 +54,7 @@ class PersonnelAppointment extends Model
 
         if ($role === null) return new Attribute(get: fn () => null);
 
-        $role_type = $role->prole_type;
+        $role_type = $role->type;
 
         return new Attribute(
             get: function () use ($role_type) {

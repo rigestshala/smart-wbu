@@ -36,7 +36,7 @@
            <div class="w-2/12">
                <select x-model="workload.class_study.duration" name="off_classrom_study_hour" class="bg-gray-50 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5">
                    <template x-for="i in 51">
-                       <option x-bind:value="i-1" x-text="i-1"></option>
+                       <option x-bind:value="i-1" x-bind:selected="i-1 == course_off_classrom_study_hour" x-text="i-1"></option>
                    </template>
                </select>
            </div>
@@ -45,12 +45,12 @@
        <div class="flex flex-row justify-between items-center w-full mb-2 mt-3">
            <div class="w-4/12"><p class="text-gray-600 font-normal text-xs sm:text-sm w-full">Duties - Assignments</p></div>
            <div class="w-2/12">
-            <input type="number" x-model="workload.duty.quantity" name="assignment_count" disabled class="bg-gray-200 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5 cursor-not-allowed">
+            <input type="number" x-model="workload.duty.quantity" x-bind:value="course_assignment_count" name="assignment_count" disabled class="bg-gray-200 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5 cursor-not-allowed">
            </div>
            <div class="w-2/12">
                <select x-model="workload.duty.duration" name="assignment_hour" class="bg-gray-50 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5">
                    <template x-for="i in 51">
-                       <option x-bind:value="i-1" x-text="i-1"></option>
+                       <option x-bind:value="i-1" x-bind:selected="i-1 == course_assignment_hour" x-text="i-1"></option>
                    </template>
                </select>
            </div>
@@ -64,7 +64,7 @@
            <div class="w-2/12">
                <select x-model="workload.midterm.duration" name="midterm_hour" class="bg-gray-50 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5">
                    <template x-for="i in 51">
-                       <option x-bind:value="i-1" :class="{'selected': course_midterm_hour:i-1}" x-text="i-1"></option>
+                       <option x-bind:value="i-1" x-bind:selected="i-1 == course_midterm_hour" x-text="i-1"></option>
                    </template>
                </select>
            </div>
@@ -78,7 +78,7 @@
            <div class="w-2/12">
                <select x-model="workload.final_examination.duration" name="final_hour" class="bg-gray-50 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5">
                    <template x-for="i in 51">
-                       <option x-bind:value="i-1" x-text="i-1"></option>
+                       <option x-bind:value="i-1" x-bind:selected="i-1 == course_final_hour" x-text="i-1"></option>
                    </template>
                </select>
            </div>
@@ -89,14 +89,14 @@
            <div class="w-2/12">
                <select x-model="workload.other.quantity" name="other_count" class="bg-gray-50 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5">
                    <template x-for="i in 51">
-                       <option x-bind:value="i-1" x-text="i-1"></option>
+                       <option x-bind:value="i-1" x-bind:selected="i-1 == course_other_count" x-text="i-1"></option>
                    </template>
                </select>
            </div>
            <div class="w-2/12">
                <select x-model="workload.other.duration" name="other_hour" class="bg-gray-50 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5">
                    <template x-for="i in 51">
-                       <option x-bind:value="i-1" x-text="i-1"></option>
+                       <option x-bind:value="i-1" x-bind:selected="i-1 == course_other_hour" x-text="i-1"></option>
                    </template>
                </select>
            </div>
