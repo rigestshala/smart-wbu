@@ -1,6 +1,6 @@
 <x-card>
-    <div class="flex items-center justify-between mx-4 pt-5 border-b border-gray-300">
-        <div class="text-sm font-medium">Textbooks (Literatura e detyrueshme)</div>
+    <div class="flex items-center justify-between mx-4 pt-5 ">
+        <div class="text-sm font-medium text-gray-600 border-b border-blue-200 bg-blue-50 rounded p-0.5">Textbooks (Literatura e detyrueshme)</div>
         <div id="addTextBookButton"></div>
     </div>
     <div class="p-4 flex flex-col gap-4" 
@@ -44,8 +44,8 @@
             <a class="cursor-pointer select-none bg-lime-400 hover:bg-lime-500 text-sm text-gray-50 px-2 py-1 rounded" @click="addTextBook()">Add New Textbook</a>
         </template>
 
-        <div class="flex items-center justify-between pt-5 border-b border-gray-300">
-            <div class="text-sm font-medium">References (Literatura e rekomanduar)</div>
+        <div class="flex items-center justify-between pt-5">
+            <div class="text-sm font-medium text-gray-600 border-b border-blue-200 bg-blue-50 rounded p-0.5">References (Literatura e rekomanduar)</div>
             <a class="cursor-pointer select-none bg-lime-400 hover:bg-lime-500 text-sm text-gray-50 px-2 py-1 rounded" @click="addReference()">Add New Reference</a>
         </div>
         <template x-for="(ref, index) in references">

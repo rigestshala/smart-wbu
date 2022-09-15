@@ -15,11 +15,11 @@
         </div>
         <div class="flex flex-col sm:flex-row items-center border-b border-gray-200 mb-2">
           <p class="text-gray-700 font-medium text-sm w-full sm:w-1/3">Course Name (Albanian) <span class="float-right pr-1 hidden sm:block">: </span></p>
-          <p class="text-gray-600 text-sm w-full sm:w-2/3">{{ $course->name }}</p>
+          <p class="text-gray-600 text-sm w-full font-semibold sm:w-2/3">{{ $course->name }}</p>
         </div>
         <div class="flex flex-col sm:flex-row items-center border-b border-gray-200 mb-2">
           <p class="text-gray-700 font-medium text-sm w-full sm:w-1/3">Course Name (English) <span class="float-right pr-1 hidden sm:block">: </span></p>
-          <p class="text-gray-600 text-sm w-full sm:w-2/3">{{ $course->name_en }}</p>
+          <p class="text-gray-600 text-sm w-full font-semibold sm:w-2/3">{{ $course->name_en }}</p>
         </div>
         <div class="flex flex-col sm:flex-row items-center border-b border-gray-200 mb-2">
           <p class="text-gray-700 font-medium text-sm w-full sm:w-1/3">Weekly Lecture Hours <span class="float-right pr-1 hidden sm:block">: </span></p>

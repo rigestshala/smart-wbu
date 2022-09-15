@@ -1,4 +1,8 @@
-<x-card title="Outcome Albanian">
+<x-card>
+    <div class="flex items-center justify-between mx-4 pt-5 ">
+        <div class="text-sm font-medium text-gray-600 border-b border-blue-200 bg-blue-50 rounded py-1 px-2">Outcome Albanian</div>
+        <div id="addOutcomeAlbButton"></div>
+    </div>
     <div class="p-4 flex flex-col gap-4" 
         x-data="{
             outcomeAlbanian: {{ Js::from( old('outcomeAlbanian') ?? $course->syllabuses) }},
@@ -23,14 +27,8 @@
             </div>
         </template>
 
-        <div class="mt-1 flex justify-center px-6 py-2 border-2 hover:border-gray-400 border-dashed border-gray-300 cursor-pointer rounded-md bg-gray-50"
-             @click="addOutcomeAlb()">
-            <div class="space-y-1 text-center">
-                @svg('icons/course-selection', 'mx-auto h-10 w-10 text-gray-400')
-                <div class="flex text-sm text-gray-600">
-                   Add Outcome
-                </div>
-            </div>
-        </div>
+        <template x-teleport="#addOutcomeAlbButton">
+            <a class="cursor-pointer select-none bg-lime-400 hover:bg-lime-500 text-sm text-gray-50 px-2 py-1 rounded" @click="addOutcomeAlb()">Add New Outcome</a>
+        </template>
     </div>
 </x-card>
