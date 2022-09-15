@@ -24,4 +24,8 @@
                 <p class="text-gray-600 text-sm w-full sm:w-2/3">{{ $course->ects }}</p>
             </div>
         </div>
+    </div>  
+    <div class="flex justify-end mt-5">
+        <a href="{{ route('syllabus.edit', $course->id) }}" type="button" class="bg-blue-500 hover:bg-blue-600 text-gray-50 rounded-md px-3 py-1">Update</a>
+    </div>  
 </x-layout>

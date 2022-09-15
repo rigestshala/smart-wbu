@@ -26,8 +26,6 @@ class StudentPostRequest extends FormRequest
      */
     public function rules()
     {
-        // $id = $this->route('student');
-        // dd($id);
         return [
             'first_name' => 'required|min:1|max:255',
             'last_name' => 'required|min:1|max:255',

@@ -64,6 +64,7 @@ Route::middleware(['auth'])->group(function () {
 
   Route::get('/syllabus', [SyllabusController::class, 'index'])->name('syllabus.index');
   Route::get('/syllabus/{course}', [SyllabusController::class, 'show'])->name('syllabus.show');
+  Route::get('/syllabus/edit/{course}', [SyllabusController::class, 'edit'])->name('syllabus.edit');
 
 
   Route::get('/photo/{accountType}/{image}.{dim}', function ($accountType, $image, $dim) {

@@ -25,7 +25,7 @@ class AppServiceProvider extends ServiceProvider
     public function boot()
     {
         SvgDirective::add();
-        
+
         \Blade::if('roles', function ($roles) {
             return \Auth::user()->hasRoles($roles);
         });
@@ -38,5 +38,6 @@ class AppServiceProvider extends ServiceProvider
         \Blade::anonymousComponentNamespace('admissions.inputs', 'admissions-inputs');
         \Blade::anonymousComponentNamespace('students.inputs', 'students-inputs');
         \Blade::anonymousComponentNamespace('personnel.inputs', 'personnel-inputs');
+        \Blade::anonymousComponentNamespace('courses.syllabus.inputs', 'syllabus-inputs');
     }
 }

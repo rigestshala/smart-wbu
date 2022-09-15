@@ -61,4 +61,9 @@ class Course extends Model
     {
         return $this->belongsTo(Department::class);
     }
+
+    public function syllabuses(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(Syllabus::class);
+    }
 }

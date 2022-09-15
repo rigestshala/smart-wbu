@@ -19,4 +19,9 @@ class Semester extends Model
     {
         return $this->hasMany(Course::class);
     }
+
+    public function syllabuses(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(Syllabus::class);
+    }
 }
