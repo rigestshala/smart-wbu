@@ -47,7 +47,7 @@ class StudentController extends Controller
 
     public function store(StudentPostRequest $request, PhotoSaverService $photoSaverService, Admission $admission)
     {
-        // dd($request->input());
+        dd($request->input());
         // $this->validateStudent();
 
 

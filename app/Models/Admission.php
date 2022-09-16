@@ -14,7 +14,7 @@ class Admission extends Model
 
     public static $marital_status = ['Single', 'Married'];
 
-    public static $document = ['Passport','ID Card'];
+    public static $document = ['Passport', 'ID Card'];
 
     public static $blood = ['A Rh+', 'A Rh-', 'B Rh+', 'B Rh-', 'AB Rh+', 'AB Rh-', '0 Rh+', '0 Rh-'];
 
@@ -67,7 +67,7 @@ class Admission extends Model
         'graduated_from_beder',
         'note',
     ];
-    
+
     public function languages(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
         return $this->hasMany(AdmissionLanguage::class);
@@ -80,7 +80,7 @@ class Admission extends Model
 
     public function highSchool()
     {
-        $highSchoolKey = array_search( 'high school', AdmissionPreviousEducation::$education_types);
+        $highSchoolKey = array_search('high school', AdmissionPreviousEducation::$education_types);
 
         return $this->hasOne(AdmissionPreviousEducation::class)
             ->where('education_type', $highSchoolKey);
@@ -88,7 +88,7 @@ class Admission extends Model
 
     public function previousUniversity()
     {
-        $highSchoolKey = array_search( 'high school', AdmissionPreviousEducation::$education_types);
+        $highSchoolKey = array_search('high school', AdmissionPreviousEducation::$education_types);
 
         return $this->hasOne(AdmissionPreviousEducation::class)
             ->whereNot('education_type', $highSchoolKey);

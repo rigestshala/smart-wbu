@@ -55,16 +55,16 @@ return new class extends Migration
             $table->integer('family_address_country_id')->unsigned()->nullable();
 
 
-            $table->float('discount_percent')->default('0.00')->nullable();
+            $table->decimal('discount_percent', 3, 2)->default('0.00')->nullable();
             $table->integer('scholarship_id')->unsigned()->nullable();
-            $table->float('scholarship_percent')->default('0.00')->nullable();
+            $table->decimal('scholarship_percent', 5, 2)->default('0.00')->nullable();
 
             $table->integer('study_program_id')->unsigned();
             $table->boolean('graduated_from_beder');
             $table->string('note')->nullable();
 
-            $table->float('calculated_fee')->nullable();
-            $table->float('actual_fee')->nullable();
+            $table->decimal('calculated_fee', 10, 2)->nullable();
+            $table->decimal('actual_fee', 10, 2)->nullable();
 
             $table->string('status')->default('waiting');
 

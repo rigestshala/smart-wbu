@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use App\Http\Requests\AdmissionPostRequest;
 
 class AdmissionApplication extends Model
 {
@@ -30,5 +31,10 @@ class AdmissionApplication extends Model
     {
         return $this->belongsToMany(AdmissionScholarshipType::class, 'admission_application_scholarships', 'admission_application_id', 'scholarship_id');
     }
-    
+
+    public function isFieldRequired(AdmissionPostRequest $request)
+    {
+        // dd($request->rules());
+        return true;
+    }
 }

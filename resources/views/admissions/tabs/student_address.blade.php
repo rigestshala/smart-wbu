@@ -1,4 +1,4 @@
-<x-card title="Family Address">
+<x-card title="Student Address">
     <x-admissions-inputs::textarea-input 
         key="address"
         label="Address"

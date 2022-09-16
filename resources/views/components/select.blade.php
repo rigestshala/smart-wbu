@@ -7,7 +7,7 @@
 
 <select
     {{ $attributes->merge([
-       'class' => "bg-gray-50 w-full focus:ring-indigo-500 focus:border-indigo-500 flex-1 block rounded-md sm:text-sm border-gray-300",
+       'class' => "bg-gray-50 w-full focus:ring-indigo-500 focus:border-indigo-500 flex-1 block p-1.5 rounded-md text-sm border-gray-300",
     ]) }}>
 
     @if( isset($placeholder) )
@@ -35,7 +35,7 @@
 </select>
 
 @if($errors->has( $attributeName ))
-    <small class="font-bold text-red-500">
+    <small class="font-bold text-xs text-red-500">
         {{$errors->first(  $attributeName  )}}
     </small>
 @endif
