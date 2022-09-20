@@ -26,4 +26,9 @@ class Syllabus extends Model
     {
         return $this->hasMany(SyllabusOutcome::class);
     }
+
+    public function syllabusOutlines(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(SyllabusOutline::class);
+    }
 }

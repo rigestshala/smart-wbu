@@ -11,7 +11,7 @@
     <x-syllabus-inputs::textarea-input 
         key="decription"
         label="Core Concepts (Albanian)"
-        :value="null">
+        :value="$course->syllabus->basic_concepts">
     </x-syllabus-inputs::textarea-input>
     <x-syllabus-inputs::textarea-input 
         key="decription"

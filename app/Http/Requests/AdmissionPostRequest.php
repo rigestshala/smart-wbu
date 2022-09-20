@@ -27,19 +27,19 @@ class AdmissionPostRequest extends FormRequest
     public function rules()
     {
         return [
-            'first_name' => 'required|min:2|max:255',
-            'last_name' => 'required|min:2|max:255',
-            'father_name' => 'required|min:2|max:255',
+            'first_name' => 'required|min:2|max:100',
+            'last_name' => 'required|min:2|max:100',
+            'father_name' => 'required|min:2|max:100',
             'gender' => ['required', Rule::in(array_keys(Admission::$gender))],
             'birthdate' => 'required|date',
             'birthplace_district' => 'required|min:2|max:255',
             'birthplace_municipality' => 'required|min:2|max:255',
             'birthplace_city' => 'required|min:2|max:255',
-            'birthplace_country_id' => 'required|max:255|exists:countries,id',
+            'birthplace_country_id' => 'required|exists:countries,id',
             'id_document_type' => ['required', Rule::in(array_keys(Admission::$document))],
             'id_personal_number' => 'required|min:2|max:255',
             'marital_status' => ['required', Rule::in(array_keys(Admission::$marital_status))],
-            'blood' => ['', Rule::in(Admission::$blood)],
+            'blood' => ['nullable', Rule::in(Admission::$blood)],
             'citizenship' => 'required|exists:countries,id',
             'secondary_citizenship' => 'exists:countries,id',
             'personal_email' => 'required|email|max:255',
@@ -84,7 +84,7 @@ class AdmissionPostRequest extends FormRequest
             'high_school.average_vkm' => 'numeric|min:0|max:100',
             'high_school.study_language_id' => 'required|exists:student_languages,id',
             'high_school.diploma_no' => 'required|string|min:2|max:100',
-            'high_school.matriculation_no' => 'string|min:2|max:20',
+            'high_school.matriculation_no' => 'string|min:2|max:100',
 
             'university.school_name' => 'nullable|string|min:2|max:100',
             'university.school_city' => 'nullable|required_with:university.school_name|string|min:2|max:100',
@@ -95,11 +95,11 @@ class AdmissionPostRequest extends FormRequest
             'university.average' => 'nullable|required_with:university.school_name|numeric|min:0',
             'university.study_language_id' => 'nullable|required_with:university.school_name|exists:student_languages,id',
 
-            'discount_percent' => 'nullable|min:2|max:255',
-            'scholarship_id' => 'nullable|min:0|max:255',
-            'scholarship_percent' => 'nullable|min:2|max:255',
+            'discount_percent' => 'nullable',
+            'scholarship_id' => 'nullable',
+            'scholarship_percent' => 'nullable|min:0|max:100',
 
-            'study_program_id'  => 'required|min:0|max:255',
+            'study_program_id'  => 'required',
             'graduated_from_beder'  => 'required|min:0|max:255',
             'note'  => 'required|min:2|max:255',
         ];

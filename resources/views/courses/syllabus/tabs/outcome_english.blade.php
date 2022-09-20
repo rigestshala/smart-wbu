@@ -1,11 +1,11 @@
 <x-card>
     <div class="flex items-center justify-between mx-4 pt-5 ">
-        <div class="text-sm font-medium text-gray-600 border-b border-blue-200 bg-blue-50 rounded py-1 px-2">Outcome English</div>
+        <div class="text-sm font-medium text-gray-600">Outcome English</div>
         <div id="addOutcomeEnButton"></div>
     </div>
     <div class="p-4 flex flex-col gap-4" 
         x-data="{
-            outcomeEnglish: {{ Js::from( old('outcome') ?? $course->syllabuses) }},
+            outcomeEnglish: {{ Js::from( old('outcome') ?? $course->syllabus->syllabusOutcomes) }},
             addOutcomeEn(){
                 this.outcomeEnglish.push(
                     {
@@ -23,7 +23,7 @@
         >
         <template x-for="(otc, index) in outcomeEnglish">
             <div class="mt-1 justify-center rounded-md">
-                @include('courses.syllabus.tabs.modals.outcome_albanian')
+                @include('courses.syllabus.tabs.modals.outcome_english')
             </div>
         </template>
 

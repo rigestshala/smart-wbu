@@ -6,6 +6,7 @@
             Ju lutemi të jepni shpjegim rreth një paragraf të çdo teme të leksionit sipas javëve, shoqëruar me literaturën përkatëse të detajuar me faqe.
         </div>
     </div>
+    {{-- {{ dd($course->syllabus->syllabusOutlines) }} --}}
     @for ($i=1; $i<16; $i++)
     <x-syllabus-inputs::textarea-input 
         key="decription"

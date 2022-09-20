@@ -21,7 +21,6 @@
                 this.language.splice(position, 1);
             }
         }"
-    x-init="() => { console.log( {{  !$student->languageInfo->isEmpty() ? Js::from($student->languageInfo) : Js::from( old('language') ) }} ) }"
         >
         <template x-for="(lang, index) in language">
             <div class="mt-1 justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-md bg-gray-50">

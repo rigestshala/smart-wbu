@@ -1,11 +1,11 @@
 <x-card>
     <div class="flex items-center justify-between mx-4 pt-5 ">
-        <div class="text-sm font-medium text-gray-600 border-b border-blue-200 bg-blue-50 rounded py-1 px-2">Outcome Albanian</div>
+        <div class="text-sm font-medium text-gray-600">Outcome Albanian</div>
         <div id="addOutcomeAlbButton"></div>
     </div>
     <div class="p-4 flex flex-col gap-4" 
         x-data="{
-            outcomeAlbanian: {{ Js::from( old('outcomeAlbanian') ?? $course->syllabuses) }},
+            outcomeAlbanian: {{ Js::from( old('outcomeAlbanian') ?? $course->syllabus->syllabusOutcomes) }},
             addOutcomeAlb(){
                 this.outcomeAlbanian.push(
                     {

@@ -11,7 +11,7 @@
     <x-syllabus-inputs::textarea-input 
         key="decription"
         label="Objectives (Albanian)"
-        :value="null">
+        :value="$course->syllabus->course_objective">
     </x-syllabus-inputs::textarea-input>
     <x-syllabus-inputs::textarea-input 
         key="decription"

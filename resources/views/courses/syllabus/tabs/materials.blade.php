@@ -1,11 +1,11 @@
 <x-card>
     <div class="flex items-center justify-between mx-4 pt-5 ">
-        <div class="text-sm font-medium text-gray-600 border-b border-blue-200 bg-blue-50 rounded p-0.5">Textbooks (Literatura e detyrueshme)</div>
+        <div class="text-sm font-medium text-gray-600">Textbooks (Literatura e detyrueshme)</div>
         <div id="addTextBookButton"></div>
     </div>
     <div class="p-4 flex flex-col gap-4" 
         x-data="{
-            textBooks: {{ Js::from( old('outcomeAlbanian') ?? $course->syllabuses) }},
+            textBooks: {{ Js::from( old('outcomeAlbanian') ?? $course->syllabus) }},
             addTextBook(){
                 this.textBooks.push(
                     {
@@ -19,7 +19,7 @@
                 let position = this.textBooks.indexOf(book);
                 this.textBooks.splice(position, 1);
             },
-            references: {{ Js::from( old('outcomeAlbanian') ?? $course->syllabuses) }},
+            references: {{ Js::from( old('outcomeAlbanian') ?? $course->syllabus) }},
             addReference(){
                 this.references.push(
                     {
@@ -45,7 +45,7 @@
         </template>
 
         <div class="flex items-center justify-between pt-5">
-            <div class="text-sm font-medium text-gray-600 border-b border-blue-200 bg-blue-50 rounded p-0.5">References (Literatura e rekomanduar)</div>
+            <div class="text-sm font-medium text-gray-600">References (Literatura e rekomanduar)</div>
             <a class="cursor-pointer select-none bg-lime-400 hover:bg-lime-500 text-sm text-gray-50 px-2 py-1 rounded" @click="addReference()">Add New Reference</a>
         </div>
         <template x-for="(ref, index) in references">

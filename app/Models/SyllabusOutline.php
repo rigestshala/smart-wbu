@@ -9,4 +9,9 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class SyllabusOutline extends Model
 {
     use HasFactory, SoftDeletes;
+
+    public function syllabus(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    {
+        return $this->belongsTo(Syllabus::class);
+    }
 }

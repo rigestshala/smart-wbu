@@ -32,9 +32,19 @@ class AdmissionApplication extends Model
         return $this->belongsToMany(AdmissionScholarshipType::class, 'admission_application_scholarships', 'admission_application_id', 'scholarship_id');
     }
 
-    public function isFieldRequired(AdmissionPostRequest $request)
+    public function isFieldRequired($field)
     {
-        // dd($request->rules());
-        return true;
+        $test = new AdmissionPostRequest();
+        $rules = $test->rules();
+        if (array_key_exists($field, $rules)) {
+            foreach ($rules as $key => $rule) {
+                $rule = explode("|", $rule);
+                if (in_array("required", $rule)) {
+                    return true;
+                } else {
+                    return false;
+                }
+            }
+        }
     }
 }
