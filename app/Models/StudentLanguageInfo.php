@@ -7,11 +7,11 @@ use Illuminate\Database\Eloquent\Model;
 
 class StudentLanguageInfo extends Model
 {
-    use HasFactory; 
+    use HasFactory;
 
     protected $table = 'student_language_info';
 
-    public static $level = ['A1','A2', 'B1', 'B2', 'C1', 'C2'];
+    public static $level = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 
     protected $fillable = [
         'language_id',

@@ -5,7 +5,7 @@
     </div>
     <div class="p-4 flex flex-col gap-4" 
         x-data="{
-            textBooks: {{ Js::from( old('outcomeAlbanian') ?? $course->syllabus) }},
+            textBooks: {{ Js::from( old('outcomeAlbanian') ?? null) }},
             addTextBook(){
                 this.textBooks.push(
                     {
@@ -19,7 +19,7 @@
                 let position = this.textBooks.indexOf(book);
                 this.textBooks.splice(position, 1);
             },
-            references: {{ Js::from( old('outcomeAlbanian') ?? $course->syllabus) }},
+            references: {{ Js::from( old('outcomeAlbanian') ?? null) }},
             addReference(){
                 this.references.push(
                     {

@@ -97,6 +97,11 @@ class Student extends Model
         return $this->belongsTo(Country::class, 'birthplace_country_id');
     }
 
+    public function courses(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(StudentCourse::class);
+    }
+
     public function nationality()
     {
         // TODO: should be citizenship, but only after migration is updated to have citizenship_id

@@ -19,6 +19,45 @@ class AdmissionPostRequest extends FormRequest
         return true;
     }
 
+
+    public function messages()
+    {
+        return [
+            'language.*.is_native.required_with' => 'The native field is required when a language option is selected',
+            'language.*.level.required_with' => 'The level field is required when a language option is selected',
+            'language.*.exam_type.required_with' => 'The exam type field is required when a language option is selected',
+            'language.*.exam_date.required_with'    => 'The exam date field is required when a language option is selected',
+            'language.*.score.required_with' => 'The score field is required when a language option is selected',
+        ];
+    }
+
+
+
+    public function attributes()
+    {
+        return [
+            'high_school.school_name' => 'school name',
+            'high_school.school_type' => 'school type',
+            'high_school.school_city' => 'city',
+            'high_school.school_country_id' => 'country',
+            'high_school.graduation_date' => 'graduation date',
+            'high_school.average' => 'average',
+            'high_school.average_vkm' => 'average vkm',
+            'high_school.study_language_id' => 'study language',
+            'high_school.diploma_no' => 'diploma number',
+            'high_school.matriculation_no' => 'matricullation number',
+
+            'university.school_name' => 'university name',
+            'university.school_city' => 'city',
+            'university.school_country_id' => 'country',
+            'university.graduation_date' => 'graduation date',
+            'university.matriculation_no' => 'matricullation number',
+            'university.diploma_no' => 'diploma number',
+            'university.average' => 'average',
+            'university.study_language_id' => 'study language',
+        ];
+    }
+
     /**
      * Get the validation rules that apply to the request.
      *
@@ -62,12 +101,12 @@ class AdmissionPostRequest extends FormRequest
             //TODO: make validation for admission language
 
 
-            'language[0].language_id' => 'nullable|string|min:0|max:100',
-            'language[0].is_native' => 'nullable|required_with:language[0].language_id|string|min:2|max:100',
-            'language[0].level' => ['nullable|required_with:language[0].language_id|', Rule::in(array_keys(\App\Models\StudentLanguageInfo::$level))],
-            'language[0].exam_type' => 'nullable|required_with:language[0].language_id|',
-            'language[0].exam_date' => 'nullable|required_with:language[0].language_id|date',
-            'language[0].score' => 'nullable|required_with:language[0].language_id|numeric|min:2|max:1000',
+            'language.*.language_id' => 'nullable|string|min:0|max:100',
+            'language.*.is_native' => 'nullable|required_with:language.*.language_id|string',
+            'language.*.level' => ['nullable|required_with:language.*.language_id|', Rule::in(array_keys(\App\Models\StudentLanguageInfo::$level))],
+            'language.*.exam_type' => 'nullable|required_with:language.*.language_id',
+            'language.*.exam_date' => 'nullable|required_with:language.*.language_id|date',
+            'language.*.score' => 'nullable|required_with:language.*.language_id|numeric',
 
             'family_address' => 'required|string|min:2|max:100',
             'family_address_city' => 'required|string|min:2|max:100',
@@ -101,7 +140,7 @@ class AdmissionPostRequest extends FormRequest
 
             'study_program_id'  => 'required',
             'graduated_from_beder'  => 'required|min:0|max:255',
-            'note'  => 'required|min:2|max:255',
+            'note'  => 'nullable|min:2|max:255',
         ];
     }
 }

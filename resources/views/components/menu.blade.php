@@ -57,7 +57,7 @@
             <div>
               <a class="block px-4 py-3 mt-2 text-sm text-gray-200 font-semibold bg-transparent rounded-lg md:mt-0 border border-transparent hover:bg-slate-800 hover:border-red-800 rounded-lg" href="{{ route('syllabus.index') }}">Syllabus</a>
               <a class="block px-4 py-3 mt-2 text-sm text-gray-200 font-semibold bg-transparent rounded-lg md:mt-0 border border-transparent hover:bg-slate-800 hover:border-red-800 rounded-lg" href="{{ route('evaluation.index') }}">Evaluation</a>
-              <a class="block px-4 py-3 mt-2 text-sm text-gray-200 font-semibold bg-transparent rounded-lg md:mt-0 border border-transparent hover:bg-slate-800 hover:border-red-800 rounded-lg" href="#">Students</a>
+              <a class="block px-4 py-3 mt-2 text-sm text-gray-200 font-semibold bg-transparent rounded-lg md:mt-0 border border-transparent hover:bg-slate-800 hover:border-red-800 rounded-lg" href="{{ route('course.index') }}">Students</a>
             </div>
           </div>
         </div>

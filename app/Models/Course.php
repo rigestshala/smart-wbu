@@ -67,6 +67,11 @@ class Course extends Model
         return $this->hasOne(Syllabus::class);
     }
 
+    public function students(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(StudentCourse::class);
+    }
+
     public function getTotalEvaluationPercentAttribute()
     {
         return $this->midterm_count * $this->midterm_percent +

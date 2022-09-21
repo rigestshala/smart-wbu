@@ -8,7 +8,7 @@
         @endphp
         <div class="w-4/5">
             <x-select :options="$languageOptions" placeholder="select language" x-model="lang.id" x-bind:name="'language['+index+'][language_id]'"></x-select>
-            @error('language.language_id')
+            @error('language[][0].language_id')
                 <small class="font-bold text-xs text-red-500">
                     {{ $message }}
                 </small>
@@ -25,7 +25,7 @@
                 <input type="radio" x-model="lang.is_native" value="0" x-bind:name="'language['+index+'][is_native]'" class="w-4 h-4 text-red-900 bg-gray-100 border-gray-300 focus:ring-red-900 _dark:focus:ring-red-900 _dark:ring-offset-gray-800 focus:ring-2 _dark:bg-gray-700 _dark:border-gray-600 ml-4">
                 <label :for="'language['+index+'][is_native]'" class="ml-2 text-sm font-medium text-gray-900 _dark:text-gray-300">No</label>
             </div>
-            @error('language.is_native')
+            @error('language.*.is_native')
                 <small class="font-bold text-xs text-red-500">
                     {{ $message }}
                 </small>
@@ -41,7 +41,7 @@
         @endphp
         <div class="w-4/5">
             <x-select x-bind:name="'language['+index+'][level]'" :options="$levelOptions" placeholder="Select level" x-model="lang.level"></x-select>
-            @error('language.level')
+            @error('language.*.level')
                 <small class="font-bold text-xs text-red-500">
                     {{ $message }}
                 </small>
@@ -54,7 +54,7 @@
         <div class="w-1/5 font-semibold text-sm h-6 text-gray-600">Exam type</div>
         <div class="w-4/5">
             <x-input type="text" placeholder="exam type" x-model="lang.exam_type" x-bind:name="'language['+index+'][exam_type]'"></x-input>
-            @error('language.exam_type')
+            @error('language.*.exam_type')
                 <small class="font-bold text-xs text-red-500">
                     {{ $message }}
                 </small>
@@ -73,7 +73,7 @@
                 class="w-full bg-gray-50 focus:ring-indigo-500 pl-10 focus:border-indigo-500 flex-1 block p-1.5 rounded-md sm:text-sm border-gray-300"
                 placeholder="Select exam date">
             </div>
-            @error('language.exam_date')
+            @error('language.*.exam_date')
                 <small class="font-bold text-xs text-red-500">
                     {{ $message }}
                 </small>
@@ -85,7 +85,7 @@
         <div class="w-1/5 font-semibold text-sm h-6 text-gray-600">Score</div>
         <div class="w-4/5">
             <x-input type="number" placeholder="type score number" x-model="lang.score" x-bind:name="'language['+index+'][score]'"></x-input>
-            @error('language.score')
+            @error('language.*.score')
                 <small class="font-bold text-xs text-red-500">
                     {{ $message }}
                 </small>

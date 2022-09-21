@@ -1,7 +1,7 @@
 <x-card title="Language Information">
     <div class="p-4 flex flex-col gap-4" 
         x-data="{
-            language: {{ Js::from($admission->languages) }},
+            language: {{ Js::from( old('language') ?? $admission->languages) }},
             addLanguage(){
                 this.language.push(
                     {

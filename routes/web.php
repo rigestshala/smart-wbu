@@ -17,6 +17,7 @@ use App\Http\Controllers\PersonnelController;
 use App\Http\Controllers\StudentController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AdmissionController;
+use App\Http\Controllers\CourseController;
 use App\Http\Controllers\FeeController;
 use App\Http\Controllers\EvaluationController;
 use App\Http\Controllers\SyllabusController;
@@ -65,6 +66,9 @@ Route::middleware(['auth'])->group(function () {
   Route::get('/syllabus', [SyllabusController::class, 'index'])->name('syllabus.index');
   Route::get('/syllabus/{course}', [SyllabusController::class, 'show'])->name('syllabus.show');
   Route::get('/syllabus/edit/{course}', [SyllabusController::class, 'edit'])->name('syllabus.edit');
+
+  Route::get('/courses', [CourseController::class, 'index'])->name('course.index');
+  Route::get('/course/{course}/students', [CourseController::class, 'students'])->name('course.students');
 
 
   Route::get('/photo/{accountType}/{image}.{dim}', function ($accountType, $image, $dim) {

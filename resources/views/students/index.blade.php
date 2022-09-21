@@ -69,21 +69,21 @@
             </thead>
             <tbody x-data="{}">
             @foreach($students as $student)
-                <tr class="border-b text-neutral-500 even:bg-neutral-50 odd:bg-neutral-200 hover:bg-gray-700 hover:text-gray-100 transition-colors cursor-pointer"
+                <tr class="border-b text-neutral-500 even:bg-neutral-50 odd:bg-neutral-200 hover:bg-gray-500 hover:text-gray-100 transition-colors cursor-pointer"
                     @click="() => window.location = '{{ route('student.show', $student->id) }}'">
-                    <td class="px-6 py-1">
+                    <td class="px-6 py-2">
                         {{ $student->number }}
                     </td>
-                    <td scope="row" class="px-6 py-1 font-medium">
+                    <td scope="row" class="px-6 py-2 font-medium">
                         {{ $student->first_name }} {{ $student->last_name }}
                     </td>
-                    <td class="px-6 py-1">
+                    <td class="px-6 py-2">
                         {{ $student->studyProgram->name }}
                     </td>
-                    <td class="px-6 py-1">
+                    <td class="px-6 py-2">
                         {{ $student->reg_date->year }}
                     </td>
-                    <td class="px-6 py-1">
+                    <td class="px-6 py-2">
                         <span class="bg-blue-100 text-blue-800 text-sm font-medium mr-2 px-2.5 py-0.5 rounded dark:bg-blue-200 dark:text-blue-800">Graduated</span>
                     </td>
                 </tr>
