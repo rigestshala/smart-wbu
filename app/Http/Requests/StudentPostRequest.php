@@ -103,7 +103,7 @@ class StudentPostRequest extends FormRequest
 
             //TODO: make validation for student language
 
-            'language.*.language_id' => 'nullable|string',
+            'language.*.language_id' => 'nullable',
             'language.*.is_native' => 'nullable|required_with:language.*.language_id|boolean',
             'language.*.level' => ['nullable|required_with:language.*.language_id', Rule::in(StudentLanguageInfo::$level)],
             'language.*.exam_type' => 'nullable|required_with:language.*.language_id|string',
@@ -122,10 +122,10 @@ class StudentPostRequest extends FormRequest
             'high_school.school_country_id' => 'required|exists:countries,id',
             'high_school.graduation_date' => 'nullable|date',
             'high_school.average' => 'required|numeric|min:0',
-            'high_school.average_vkm' => 'numeric|min:0',
+            'high_school.average_vkm' => 'required|numeric|min:0',
             'high_school.study_language_id' => 'required|exists:student_languages,id',
             'high_school.diploma_no' => 'required|string|min:2|max:100',
-            'high_school.matriculation_no' => 'string|min:2|max:20',
+            'high_school.matriculation_no' => 'required|string|min:2|max:20',
 
             'university.school_name' => 'nullable|string|min:2|max:100',
             'university.school_city' => 'nullable|required_with:university.school_name|string|min:2|max:100',

@@ -61,13 +61,7 @@ $elements = [
     'language_info' =>[
         'label' => 'Language Info',
         'icon' => 'translate-2',
-        'fields' => [
-            'language.name',
-            'language.level',
-            'language.exam_type',
-            'language.exam_date',
-            'language.score',
-        ]
+        'fields' => array_keys($errors->get('language.*')),
     ],
     'high_school' =>[
         'label' => 'High School',
@@ -96,6 +90,7 @@ $elements = [
             'university.graduation_date',
             'university.average',
             'university.study_language_id',
+            
             'university.diploma_no',
             'university.faculty',
             'university.department',

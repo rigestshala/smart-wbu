@@ -28,6 +28,10 @@ class AdmissionPostRequest extends FormRequest
             'language.*.exam_type.required_with' => 'The exam type field is required when a language option is selected',
             'language.*.exam_date.required_with'    => 'The exam date field is required when a language option is selected',
             'language.*.score.required_with' => 'The score field is required when a language option is selected',
+
+            'birthplace_district.required' => 'District is required',
+            'birthplace_municipality.required' => 'Municipality is required',
+            'birthplace_city.required' => 'City is required',
         ];
     }
 
@@ -101,9 +105,9 @@ class AdmissionPostRequest extends FormRequest
             //TODO: make validation for admission language
 
 
-            'language.*.language_id' => 'nullable|string|min:0|max:100',
-            'language.*.is_native' => 'nullable|required_with:language.*.language_id|string',
-            'language.*.level' => ['nullable|required_with:language.*.language_id|', Rule::in(array_keys(\App\Models\StudentLanguageInfo::$level))],
+            'language.*.language_id' => 'nullable',
+            'language.*.is_native' => 'nullable|required_with:language.*.language_id|boolean',
+            'language.*.level' => ['nullable|required_with:language.*.language_id|', Rule::in(\App\Models\StudentLanguageInfo::$level)],
             'language.*.exam_type' => 'nullable|required_with:language.*.language_id',
             'language.*.exam_date' => 'nullable|required_with:language.*.language_id|date',
             'language.*.score' => 'nullable|required_with:language.*.language_id|numeric',
@@ -120,10 +124,10 @@ class AdmissionPostRequest extends FormRequest
             'high_school.school_country_id' => 'required|exists:countries,id',
             'high_school.graduation_date' => 'date|nullable',
             'high_school.average' => 'required|numeric|min:0|max:100',
-            'high_school.average_vkm' => 'numeric|min:0|max:100',
+            'high_school.average_vkm' => 'required|numeric|min:0|max:100',
             'high_school.study_language_id' => 'required|exists:student_languages,id',
             'high_school.diploma_no' => 'required|string|min:2|max:100',
-            'high_school.matriculation_no' => 'string|min:2|max:100',
+            'high_school.matriculation_no' => 'required|string|min:2|max:100',
 
             'university.school_name' => 'nullable|string|min:2|max:100',
             'university.school_city' => 'nullable|required_with:university.school_name|string|min:2|max:100',

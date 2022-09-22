@@ -61,13 +61,7 @@ $elements = [
     'language_info' =>[
         'label' => 'Language Info',
         'icon' => 'translate-2',
-        'fields' => [
-            'language.name',
-            'language.level',
-            'language.exam_type',
-            'language.exam_date',
-            'language.score',
-        ]
+        'fields' => array_keys($errors->get('language.*')),
     ],
     'high_school' =>[
         'label' => 'High School',
@@ -124,6 +118,7 @@ $elements = [
             'matricullation_number',
             'reg_date',
             'is_graduated_beder',
+            'email',
         ]
     ],
 ];

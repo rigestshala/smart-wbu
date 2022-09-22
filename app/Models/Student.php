@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use App\Services\GoogleService;
+use App\Http\Requests\StudentPostRequest;
 use Str;
 
 class Student extends Model
@@ -284,5 +285,16 @@ class Student extends Model
         } catch (\Exception $e) {
             return false;
         }
+    }
+
+    public function isFieldRequired($field)
+    {
+        $rules = (new StudentPostRequest)->rules();
+
+        $rule = $rules[$field] ?? null;
+        if ($rule === null) return false;
+
+        $rulesArray = is_array($rule) ? $rule : explode("|", $rule);
+        return in_array('required', $rulesArray);
     }
 }

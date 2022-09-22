@@ -71,7 +71,7 @@ class AdmissionController extends Controller
     public function store(AdmissionPostRequest $request, $id, $count = 0)
     {
 
-        dd($request->input());
+        // dd($request->input());
         // $this->validateAdmission();
         $applicantData = $request->input();
         $language = $request->input('language');

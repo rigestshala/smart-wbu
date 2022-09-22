@@ -1,4 +1,9 @@
-<div class="col-span-3 md:col-span-2 p-4 space-y-3">
+<div class="col-span-3 md:col-span-2 p-4 space-y-3" x-data="{
+    languageErrors: {{ Js::from($errors->get('language.*')) }},
+        getLanguageError(id, prop){
+            return this.languageErrors[`language.${id}.${prop}`]
+        }
+    }">
     <input type="hidden" x-bind:name="'language['+index+'][id]'" x-model="lang.id">
     <div class="flex flex-col md:flex-row md:items-center pb-1">
         <div class="w-1/5 font-semibold text-sm h-6 text-gray-600">Language</div>
@@ -8,11 +13,9 @@
         @endphp
         <div class="w-4/5">
             <x-select :options="$languageOptions" placeholder="select language" x-model="lang.id" x-bind:name="'language['+index+'][language_id]'"></x-select>
-            @error('language[][0].language_id')
-                <small class="font-bold text-xs text-red-500">
-                    {{ $message }}
-                </small>
-            @enderror
+            <template x-for="error of getLanguageError(index,'language_id')">
+                <small class="font-bold text-xs text-red-500" x-text="error"></small>
+            </template>
         </div>
     </div>
 
@@ -25,11 +28,9 @@
                 <input type="radio" x-model="lang.is_native" value="0" x-bind:name="'language['+index+'][is_native]'" class="w-4 h-4 text-red-900 bg-gray-100 border-gray-300 focus:ring-red-900 _dark:focus:ring-red-900 _dark:ring-offset-gray-800 focus:ring-2 _dark:bg-gray-700 _dark:border-gray-600 ml-4">
                 <label :for="'language['+index+'][is_native]'" class="ml-2 text-sm font-medium text-gray-900 _dark:text-gray-300">No</label>
             </div>
-            @error('language.*.is_native')
-                <small class="font-bold text-xs text-red-500">
-                    {{ $message }}
-                </small>
-            @enderror
+            <template x-for="error of getLanguageError(index,'is_native')">
+                <small class="font-bold text-xs text-red-500" x-text="error"></small>
+            </template>
         </div>
     </div>
 
@@ -41,11 +42,9 @@
         @endphp
         <div class="w-4/5">
             <x-select x-bind:name="'language['+index+'][level]'" :options="$levelOptions" placeholder="Select level" x-model="lang.level"></x-select>
-            @error('language.*.level')
-                <small class="font-bold text-xs text-red-500">
-                    {{ $message }}
-                </small>
-            @enderror
+            <template x-for="error of getLanguageError(index,'level')">
+                <small class="font-bold text-xs text-red-500" x-text="error"></small>
+            </template>
         </div>
     </div>
 
@@ -54,11 +53,9 @@
         <div class="w-1/5 font-semibold text-sm h-6 text-gray-600">Exam type</div>
         <div class="w-4/5">
             <x-input type="text" placeholder="exam type" x-model="lang.exam_type" x-bind:name="'language['+index+'][exam_type]'"></x-input>
-            @error('language.*.exam_type')
-                <small class="font-bold text-xs text-red-500">
-                    {{ $message }}
-                </small>
-            @enderror
+            <template x-for="error of getLanguageError(index,'exam_type')">
+                <small class="font-bold text-xs text-red-500" x-text="error"></small>
+            </template>
         </div>
     </div>
 
@@ -70,14 +67,12 @@
                     @svg('icons/calendar-icon', 'h-5 w-5 text-gray-500 _dark:text-gray-400')
                 </div>
                 <input datepicker datepicker-format="yyyy-mm-dd" type="text" x-model="lang.exam_date" x-bind:name="'language['+index+'][exam_date]'"
-                class="w-full bg-gray-50 focus:ring-indigo-500 pl-10 focus:border-indigo-500 flex-1 block p-1.5 rounded-md sm:text-sm border-gray-300"
+                class="w-full bg-cyan-50 focus:ring-indigo-500 pl-10 focus:border-indigo-500 flex-1 block p-1.5 rounded-md sm:text-sm border-gray-300"
                 placeholder="Select exam date">
             </div>
-            @error('language.*.exam_date')
-                <small class="font-bold text-xs text-red-500">
-                    {{ $message }}
-                </small>
-            @enderror
+            <template x-for="error of getLanguageError(index,'exam_date')">
+                <small class="font-bold text-xs text-red-500" x-text="error"></small>
+            </template>
         </div>
     </div>
 
@@ -85,11 +80,9 @@
         <div class="w-1/5 font-semibold text-sm h-6 text-gray-600">Score</div>
         <div class="w-4/5">
             <x-input type="number" placeholder="type score number" x-model="lang.score" x-bind:name="'language['+index+'][score]'"></x-input>
-            @error('language.*.score')
-                <small class="font-bold text-xs text-red-500">
-                    {{ $message }}
-                </small>
-            @enderror
+            <template x-for="error of getLanguageError(index,'score')">
+                <small class="font-bold text-xs text-red-500" x-text="error"></small>
+            </template>
         </div>
     </div>
 

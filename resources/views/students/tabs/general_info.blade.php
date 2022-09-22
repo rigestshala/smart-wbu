@@ -26,19 +26,20 @@
     </x-students-inputs::select-input>
 
     <div class="flex flex-col md:flex-row border-b border-gray-200 py-1 my-1 px-2">
-        <div class="w-1/4 font-semibold text-sm h-6 mx-2 mt-3 text-gray-600">Birthdate</div>
-        <div class="flex-1 flex flex-col md:flex-row w-3/4">
-            <div class="w-full flex-1 mx-3">
+        <div class="w-1/4 font-semibold text-sm mx-2 mt-3 text-gray-600">Birthdate</div>
+        <div class="flex flex-col md:flex-row w-3/4 ml-6 mr-2 mb-1">
+            <span class="text-red-500 font-bold mr-2">*</span>
+            <div class="w-full">
                 <div class="relative">
                     <div class="flex absolute inset-y-0 left-0 items-center pl-3 pointer-events-none">
                         @svg('icons/calendar-icon', 'h-5 w-5 text-gray-500 _dark:text-gray-400')
                     </div>
                     <input datepicker datepicker-format="yyyy-mm-dd" type="text" name="birthdate"
-                           class="w-full bg-gray-50 focus:ring-indigo-500 pl-10 focus:border-indigo-500 flex-1 block p-1.5 rounded-md sm:text-sm border-gray-300"
-                           placeholder="Select date" value="{{ old('birthdate') ?: $student->birthdate }}">
+                    class="@error('birthdate') border-red-500 @enderror bg-gradient-to-t from-cyan-50 to-blue-50 w-full focus:ring-indigo-500 pl-10 focus:border-indigo-500 flex-1 block p-1.5 rounded-md sm:text-sm border-gray-300"
+                    placeholder="Select date" value="{{ old('birthdate') ?: $student->birthdate }}">
                 </div>
                 @if($errors->has('birthdate'))
-                    <small class="font-bold text-red-500">
+                    <small class="font-bold text-xs text-red-500">
                         {{$errors->first('birthdate')}}
                     </small>
                 @endif
@@ -47,14 +48,17 @@
     </div>
 
     <div class="flex flex-col md:flex-row border-b border-gray-200 py-1 my-1 px-2">
-        <div class="w-1/4 font-semibold text-sm h-6 mx-2 mt-3 text-gray-600">Birthplace</div>
+        <div class="w-1/4 font-semibold text-sm mx-2 mt-3 text-gray-600">Birthplace</div>
         <div class="flex-1 flex flex-col md:flex-row w-3/4">
             <div class="flex-1 mx-2">
-                <div class="p-1 bg-white flex flex-col md:flex-row gap-4">
+                <div class="p-1 bg-white flex flex-col md:flex-row gap-2">
+                    <span class="text-red-500 font-bold">*</span>
                     <x-input type="text" name="birthplace_district" placeholder="District"  id="birthplace_district"
                              :value="$student->birthplace_district"></x-input>
+                    <span class="text-red-500 font-bold">*</span>
                     <x-input type="text" name="birthplace_municipality" placeholder="Municipality"  id="birthplace_municipality"
                              :value="$student->birthplace_municipality"></x-input>
+                    <span class="text-red-500 font-bold">*</span>
                     <x-input type="text" name="birthplace_city" placeholder="City"  id="birthplace_city"
                              :value="$student->birthplace_city"></x-input>
                 </div>
@@ -80,12 +84,15 @@
                     @php
                         $documentTypeOptions = collect(App\Models\Student::$document)->map( fn($o, $k) => ['key' =>$k, 'label' => $o])
                     @endphp
-                    <div class="w-1/2 mr-4">
-                        <x-select  :options="$documentTypeOptions" placeholder="Select document type" name="id_document_type" :value="$student ? $student->id_document_type: '' "></x-select>
+                    <div class="w-1/2 mr-4 flex">
+                        <span class="text-red-500 font-bold mr-2">*</span>
+                        <div class="w-full">
+                            <x-select  :options="$documentTypeOptions" placeholder="Select document type" name="id_document_type" :value="$student ? $student->id_document_type: '' "></x-select>
+                        </div>
                     </div>
                     <div class="w-1/2">
                         <input type="text" name="id_personal_number" id="id_personal_number"
-                            class="focus:ring-indigo-500 focus:border-indigo-500 flex-1 block w-full rounded-md sm:text-sm border-gray-300"
+                            class="bg-gradient-to-t from-cyan-50 to-blue-50 focus:ring-indigo-500 focus:border-indigo-500 flex-1 block p-1.5 w-full rounded-md sm:text-sm border-gray-300"
                             placeholder="Number" value="{{ old('id_personal_number') ?: $student->id_personal_number }}"
                         >
                         @if($errors->has('id_personal_number'))
@@ -123,12 +130,13 @@
 
 
     <div class="flex flex-col md:flex-row border-b border-gray-200 py-1 my-1 px-2">
-        <div class="w-1/4 font-semibold text-sm h-6 mx-2 mt-3 text-gray-600">Citizenship</div>
+        <div class="w-1/4 font-semibold text-sm mx-2 mt-3 text-gray-600">Citizenship</div>
         <div class="flex-1 flex flex-col md:flex-row w-3/4">
-            <div class="flex-1 mx-2">
+            <div class="flex-1 ml-2 mr-1">
                 <div class="p-1 flex bg-white">
+                    <span class="text-red-500 font-bold mr-2">*</span>
                     <select id="citizenship" name="citizenship"
-                            class="bg-gray-50 focus:ring-indigo-500 focus:border-indigo-500 flex-1 block p-1.5 rounded-md sm:text-sm border-gray-300">
+                            class="@error('citizenship') border-red-500 @enderror bg-cyan-50 focus:ring-indigo-500 focus:border-indigo-500 flex-1 block p-1.5 rounded-md sm:text-sm border-gray-300">
                         <option disabled selected value>Select citizenship</option>
                         @foreach ($countries as $country )
                             <option value="{{  old('citizenship') ?: $country->id  }}"
@@ -144,7 +152,7 @@
                     </select>
                 </div>
                 @if($errors->has('citizenship'))
-                    <small class="font-bold text-red-500">
+                    <small class="font-bold text-xs text-red-500 ml-5">
                         {{$errors->first('citizenship')}}
                     </small>
                 @endif
@@ -152,12 +160,13 @@
         </div>
     </div>
     <div class="flex flex-col md:flex-row border-b border-gray-200 py-1 my-1 px-2">
-        <div class="w-1/4 font-semibold text-sm h-6 mx-2 mt-3 text-gray-600">Secondary Citizenship</div>
+        <div class="w-1/4 font-semibold text-sm mx-2 mt-3 text-gray-600">Secondary Citizenship</div>
         <div class="flex-1 flex flex-col md:flex-row w-3/4">
-            <div class="flex-1 mx-2">
+            <div class="flex-1 ml-2 mr-1">
                 <div class="p-1 bg-white flex">
+                    <span class="text-red-500 font-bold mr-2">&nbsp;</span>
                     <select id="second_citizenship" name="second_citizenship"
-                            class="bg-gray-50 focus:ring-indigo-500 focus:border-indigo-500 flex-1 block p-1.5 rounded-md text-sm border-gray-300">
+                            class="@error('second_citizenship') border-red-500 @enderror bg-cyan-50 focus:ring-indigo-500 focus:border-indigo-500 flex-1 block p-1.5 rounded-md sm:text-sm border-gray-300">
                         <option disabled selected value>Select second citizenship</option>
                         @foreach ($countries as $country )
                             <option value="{{ old('second_citizenship') ?: $country->id }}"
@@ -173,7 +182,7 @@
                     </select>
                 </div>
                 @if($errors->has('second_citizenship'))
-                    <small class="font-bold text-red-500">
+                    <small class="font-bold text-xs text-red-500 ml-5">
                         {{$errors->first('second_citizenship')}}
                     </small>
                 @endif

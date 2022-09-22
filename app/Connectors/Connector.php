@@ -42,6 +42,7 @@ class Connector
     {
         $remoteTable = $this->remoteTable ?: $this->getTable();
         $localTable = $this->localTable ?: $this->getTable();
+
         $connection = \DB::connection(env('CONNECTOR_CONNECTION'))->table($remoteTable);
 
         $columns = collect($this->columnMap())->filter()->keys();

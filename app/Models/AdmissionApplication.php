@@ -34,17 +34,12 @@ class AdmissionApplication extends Model
 
     public function isFieldRequired($field)
     {
-        $test = new AdmissionPostRequest();
-        $rules = $test->rules();
-        if (array_key_exists($field, $rules)) {
-            foreach ($rules as $key => $rule) {
-                $rule = explode("|", $rule);
-                if (in_array("required", $rule)) {
-                    return true;
-                } else {
-                    return false;
-                }
-            }
-        }
+        $rules = (new AdmissionPostRequest)->rules();
+
+        $rule = $rules[$field] ?? null;
+        if ($rule === null) return false;
+
+        $rulesArray = is_array($rule) ? $rule : explode("|", $rule);
+        return in_array('required', $rulesArray);
     }
 }
