@@ -7,6 +7,17 @@ class CourseReferenceConnector extends Connector
     public $remoteTable = 'course_references';
     public $localTable = 'course_references';
     public $remotePrimaryKey = 'reference_id';
+
+    public function modifyQuery($query)
+    {
+        $referencesCourseIds = \DB::connection(env('CONNECTOR_CONNECTION'))->table('course_references')->pluck('course_id');
+        $localCourseIds = \DB::table('courses')->pluck('id');
+
+        $notAvailableCourses = $referencesCourseIds->diff($localCourseIds)->values()->unique();
+
+        return $query->whereNotIn('course_id', $notAvailableCourses->toArray());
+    }
+
     public function columnMap()
     {
         return [
