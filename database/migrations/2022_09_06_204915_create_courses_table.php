@@ -56,9 +56,11 @@ return new class extends Migration
             $table->integer('version_id')->nullable();
             $table->boolean('is_locked')->nullable();
 
+            $table->timestamps();
+            $table->softDeletes();
+
             $table->foreign('semester_id')->references('id')->on('semesters')->onDelete('set null');
             $table->foreign('department_id')->references('id')->on('departments')->onDelete('set null');
-            $table->timestamps();
         });
     }
 

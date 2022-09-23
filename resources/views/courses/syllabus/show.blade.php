@@ -80,11 +80,11 @@
     <div class="rounded overflow-hidden shadow-md bg-gray-50 mt-5">
         <div class="px-6 py-4">
             <div class="font-semibold text-gray-400 text-base mb-3">Course Outcome</div>
-            @if ($course->syllabus)
+            {{-- @if ($course->syllabus)
                 @foreach ($course->syllabus->syllabusOutcomes as $key => $outcome)
                     <p class="text-gray-600 text-sm w-full mb-1.5"><span class="font-semibold">{{ $key+1 }}.</span> {{ $outcome->text }}</p>
                 @endforeach
-            @endif
+            @endif --}}
         </div>
     </div>  
     <div class="rounded overflow-hidden shadow-md bg-gray-50 mt-5">

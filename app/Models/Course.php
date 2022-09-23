@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Course extends Model
 {
-    use HasFactory;
+    use HasFactory, SoftDeletes;
 
     public $fillable = [
         'semester_id',
@@ -71,6 +71,16 @@ class Course extends Model
     public function students(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
         return $this->hasMany(StudentCourse::class);
+    }
+
+    public function textbooks(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(CourseTextbook::class);
+    }
+
+    public function references(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(CourseReference::class);
     }
 
     public function getTotalEvaluationPercentAttribute()

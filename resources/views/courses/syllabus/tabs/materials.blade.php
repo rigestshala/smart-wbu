@@ -3,14 +3,15 @@
         <div class="text-sm font-medium text-gray-600">Textbooks (Literatura e detyrueshme)</div>
         <div id="addTextBookButton"></div>
     </div>
+    {{-- {{ dd($course->textbooks) }} --}}
     <div class="p-4 flex flex-col gap-4" 
         x-data="{
-            textBooks: {{ Js::from( old('outcomeAlbanian') ?? null) }},
+            textBooks: {{ Js::from( old('textBooks') ?? $course->textbooks) }},
             addTextBook(){
                 this.textBooks.push(
                     {
                         id: null,
-                        text: '',
+                        textbook: '',
                     }
                 );
             },
@@ -19,12 +20,12 @@
                 let position = this.textBooks.indexOf(book);
                 this.textBooks.splice(position, 1);
             },
-            references: {{ Js::from( old('outcomeAlbanian') ?? null) }},
+            references: {{ Js::from( old('references') ?? $course->references) }},
             addReference(){
                 this.references.push(
                     {
                         id: null,
-                        text: '',
+                        reference: '',
                     }
                 );
             },

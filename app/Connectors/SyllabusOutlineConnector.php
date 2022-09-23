@@ -4,23 +4,35 @@ namespace App\Connectors;
 
 class SyllabusOutlineConnector extends Connector
 {
-    public function getInvalidSyllabuses()
-    {
-        $old = \DB::connection(env('CONNECTOR_CONNECTION'))->table('syllabuses')->pluck('syllabus_id');
-        $new = \DB::table('syllabuses')->pluck('id');
+    // public function getInvalidSyllabuses()
+    // {
+    //     $old = \DB::connection(env('CONNECTOR_CONNECTION'))->table('syllabuses')->pluck('syllabus_id');
+    //     $new = \DB::table('syllabuses')->pluck('id');
 
-        $result = $old->diff($new);
-        $result->push(2916);
+    //     $result = $old->diff($new);
+    //     $result->push(2916);
 
-        return $result->all();
-    }
+    //     return $result->all();
+    // }
+
+    // public function modifyQuery($query)
+    // {
+
+    //     return $query
+    //         ->whereNotIn('syllabus_id', $this->getInvalidSyllabuses())
+    //         ->where('deletedflag', 0);
+    // }
 
     public function modifyQuery($query)
     {
+        $outlineSyllabusIds = \DB::connection(env('CONNECTOR_CONNECTION'))->table('syllabuses')->pluck('syllabus_id');
+        $localSyllabusIds = \DB::table('syllabuses')->pluck('id');
 
-        return $query
-            ->whereNotIn('syllabus_id', $this->getInvalidSyllabuses())
-            ->where('deletedflag', 0);
+        $notAvailableSyllabuses = $outlineSyllabusIds->diff($localSyllabusIds)->values()->unique();
+
+        $notAvailableSyllabuses->push(2916);
+
+        return $query->whereNotIn('syllabus_id', $notAvailableSyllabuses->toArray());
     }
 
 

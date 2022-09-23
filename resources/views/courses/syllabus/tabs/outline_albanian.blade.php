@@ -6,29 +6,12 @@
             Ju lutemi të jepni shpjegim rreth një paragraf të çdo teme të leksionit sipas javëve, shoqëruar me literaturën përkatëse të detajuar me faqe.
         </div>
     </div>
-    {{-- {{ dd($course->syllabus->syllabusOutlines) }} --}}
-    @for ($i=1; $i<16; $i++)
+    {{-- {{ dd($course->syllabus->outlines) }} --}}
+    @foreach ($course->syllabus->outlines as $key => $outline)
     <x-syllabus-inputs::textarea-input 
         key="decription"
-        label="{{ $i }}."
-        :value="null">
+        label="{{ $key+1 }}."
+        :value="$outline->text">
     </x-syllabus-inputs::textarea-input>
-    @endfor
-    
-    <div class="flex flex-col md:flex-row border-b border-gray-200 py-1 my-1 px-2">
-        <div class="w-1/4 text-sm font-semibold mx-2 mt-3 text-gray-600">16.</div>
-        <div class="flex-1 flex flex-col md:flex-row w-3/4">
-            <div class="flex-1 mx-2">
-                <div class="p-1 bg-white">
-                    <div class="flex flex-col flex-grow">
-                        <textarea rows="4" cols="50"
-                            disabled 
-                            class ="focus:ring-indigo-500 focus:border-indigo-500 bg-gray-200 flex-1 block w-full rounded-md sm:text-sm border-gray-300">
-                            Provimi Final
-                        </textarea>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+    @endforeach
 </x-card>

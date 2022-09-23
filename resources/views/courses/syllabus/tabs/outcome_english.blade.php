@@ -5,7 +5,7 @@
     </div>
     <div class="p-4 flex flex-col gap-4" 
         x-data="{
-            outcomeEnglish: {{ Js::from( old('outcome') ?? $course->syllabus->syllabusOutcomes) }},
+            outcomeEnglish: {{ Js::from( old('outcome') ?? $course->syllabus->outcomes) }},
             addOutcomeEn(){
                 this.outcomeEnglish.push(
                     {
