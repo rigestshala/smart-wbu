@@ -6,10 +6,10 @@
             Ju lutemi të jepni shpjegim rreth një paragraf të çdo teme të leksionit sipas javëve, shoqëruar me literaturën përkatëse të detajuar me faqe.
         </div>
     </div>
-    {{-- {{ dd($course->syllabus->outlines) }} --}}
-    @foreach ($course->syllabus->outlines as $key => $outline)
+    @foreach ($course->syllabusAlb->outlines as $key => $outline)
+    <input type="hidden" value="" name="outlinesAlb[{{$key}}][id]">
     <x-syllabus-inputs::textarea-input 
-        key="decription"
+        key="outlinesAlb[{{$key}}][text]"
         label="{{ $key+1 }}."
         :value="$outline->text">
     </x-syllabus-inputs::textarea-input>

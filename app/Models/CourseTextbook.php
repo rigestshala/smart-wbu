@@ -10,6 +10,12 @@ class CourseTextbook extends Model
 {
     use HasFactory, SoftDeletes;
 
+    public $fillable = [
+        'course_id',
+        'semester_id',
+        'textbook',
+    ];
+
     public function course(): \Illuminate\Database\Eloquent\Relations\BelongsTo
     {
         return $this->belongsTo(Course::class);

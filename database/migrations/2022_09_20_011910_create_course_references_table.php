@@ -17,9 +17,7 @@ return new class extends Migration
             $table->id();
             $table->integer('course_id')->unsigned();
             $table->integer('semester_id')->unsigned();
-            $table->integer('section_order')->default(1);
             $table->text('reference')->nullable();
-            $table->integer('order')->nullable();
 
             $table->timestamps();
             $table->softDeletes();

@@ -4910,6 +4910,10 @@ select{
     margin-right: -1.5rem;
   }
 
+  .sm\:ml-10{
+    margin-left: 2.5rem;
+  }
+
   .sm\:block{
     display: block;
   }
@@ -4932,6 +4936,14 @@ select{
 
   .sm\:w-1\/2{
     width: 50%;
+  }
+
+  .sm\:w-1\/4{
+    width: 25%;
+  }
+
+  .sm\:w-3\/4{
+    width: 75%;
   }
 
   .sm\:flex-1{
@@ -4981,6 +4993,30 @@ select{
   .sm\:px-6{
     padding-left: 1.5rem;
     padding-right: 1.5rem;
+  }
+
+  .sm\:pl-10{
+    padding-left: 2.5rem;
+  }
+
+  .sm\:pr-10{
+    padding-right: 2.5rem;
+  }
+
+  .sm\:pr-6{
+    padding-right: 1.5rem;
+  }
+
+  .sm\:pr-4{
+    padding-right: 1rem;
+  }
+
+  .sm\:pr-2{
+    padding-right: 0.5rem;
+  }
+
+  .sm\:pr-5{
+    padding-right: 1.25rem;
   }
 
   .sm\:text-sm{

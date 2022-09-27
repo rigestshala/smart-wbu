@@ -37,7 +37,6 @@ class SyllabusOutcomeConnector extends Connector
         return [
             'outcome_id' => 'id',
             'syllabus_id' => 'syllabus_id',
-            'outcome_order' => 'order',
             'outcome_text' => 'text',
             'deletedflag' => $this->trueIsNow('deleted_at'),
         ];

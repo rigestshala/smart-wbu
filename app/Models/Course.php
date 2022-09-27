@@ -44,7 +44,6 @@ class Course extends Model
         'other_count',
         'other_hour',
         'classroom_hours',
-        'section_order',
         'name_en',
         'old_id',
         'grades_finalized',
@@ -66,6 +65,14 @@ class Course extends Model
     public function syllabus(): \Illuminate\Database\Eloquent\Relations\HasOne
     {
         return $this->hasOne(Syllabus::class);
+    }
+    public function syllabusAlb(): \Illuminate\Database\Eloquent\Relations\HasOne
+    {
+        return $this->hasOne(Syllabus::class)->where('syllabus_lang_id', 1);
+    }
+    public function syllabusEn(): \Illuminate\Database\Eloquent\Relations\HasOne
+    {
+        return $this->hasOne(Syllabus::class)->where('syllabus_lang_id', 2);
     }
 
     public function students(): \Illuminate\Database\Eloquent\Relations\HasMany

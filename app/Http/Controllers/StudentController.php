@@ -181,7 +181,7 @@ class StudentController extends Controller
         $highSchoolData = $request->input('high_school');
         $universityData = $request->input('university');
         $languageData = $request->input('language');
-
+        // dd($languageData);
         $student->update($studentData);
         $student->highSchool->update($highSchoolData);
 

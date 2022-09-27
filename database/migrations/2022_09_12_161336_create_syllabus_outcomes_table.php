@@ -16,7 +16,6 @@ return new class extends Migration
         Schema::create('syllabus_outcomes', function (Blueprint $table) {
             $table->id();
             $table->integer('syllabus_id')->unsigned();
-            $table->integer('order')->default(0);
             $table->text('text')->nullable();
 
             $table->timestamps();

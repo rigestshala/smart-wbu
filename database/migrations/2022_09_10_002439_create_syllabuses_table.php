@@ -17,10 +17,9 @@ return new class extends Migration
             $table->id();
             $table->integer('semester_id')->unsigned();
             $table->integer('course_id')->unsigned();
-            $table->integer('section_order')->default(1);
             $table->text('course_desc')->nullable();
             $table->text('course_objective')->nullable();
-            $table->integer('syllabus_lang_id')->unsigned()->default(0);
+            $table->integer('lang_id')->unsigned()->default(0);
             $table->boolean('is_locked')->default(0);
             $table->text('basic_concepts')->nullable();
             $table->text('lecturer_notes')->nullable();

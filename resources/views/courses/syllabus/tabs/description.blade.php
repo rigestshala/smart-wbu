@@ -9,13 +9,13 @@
         </div>
     </div>
     <x-syllabus-inputs::textarea-input 
-        key="decriptionAlb"
+        key="course_descAlb[]"
         label="Description (Albanian)"
-        :value="$course->syllabus->course_desc">
+        :value="$course->syllabusAlb->course_desc">
     </x-syllabus-inputs::textarea-input>
     <x-syllabus-inputs::textarea-input 
-        key="decriptionEn"
+        key="course_descEn[]"
         label="Description (English)"
-        :value="null">
+        :value="$course->syllabusEn->course_desc">
     </x-syllabus-inputs::textarea-input>
 </x-card>

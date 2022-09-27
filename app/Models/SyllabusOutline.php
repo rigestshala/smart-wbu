@@ -10,6 +10,12 @@ class SyllabusOutline extends Model
 {
     use HasFactory, SoftDeletes;
 
+    public $fillable = [
+        'syllabus_id',
+        'text',
+    ];
+
+
     public function syllabus(): \Illuminate\Database\Eloquent\Relations\BelongsTo
     {
         return $this->belongsTo(Syllabus::class);

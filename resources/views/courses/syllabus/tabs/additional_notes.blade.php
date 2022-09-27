@@ -23,13 +23,13 @@
         </div>
     </div>
     <x-syllabus-inputs::textarea-input 
-        key="decription"
+        key="lecturer_notes[]"
         label="* (seksion opsional)"
-        :value="null">
+        :value="$course->syllabusAlb->lecturer_notes">
     </x-syllabus-inputs::textarea-input>
     <x-syllabus-inputs::textarea-input 
-        key="decription"
+        key="lecturer_notes[]"
         label="* (seksion opsional)"
-        :value="null">
+        :value="$course->syllabusEn->lecturer_notes">
     </x-syllabus-inputs::textarea-input>
 </x-card>

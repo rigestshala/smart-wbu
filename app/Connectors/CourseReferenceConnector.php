@@ -24,9 +24,7 @@ class CourseReferenceConnector extends Connector
             'reference_id' => 'id',
             'course_id' => 'course_id',
             'semester_id' => 'semester_id',
-            'section_order' => 'section_order',
             'reference' => 'reference',
-            'reference_order' => 'order',
             'deletedflag' => $this->trueIsNow('deleted_at'),
         ];
     }

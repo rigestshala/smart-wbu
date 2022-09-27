@@ -16,7 +16,7 @@
             class="flex flex-col-reverse lg:flex-row w-full gap-5">
 
             <div class="table-container w-full lg:w-4/5">
-                <form action="#" method="POST" enctype="multipart/form-data">
+                <form action="{{ route('syllabus.store', $course->id) }}" method="POST" enctype="multipart/form-data">
                     @csrf
                     @method('PATCH')
 

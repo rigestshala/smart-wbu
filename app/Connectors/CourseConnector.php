@@ -41,7 +41,6 @@ class CourseConnector extends Connector
             'other_count' => 'other_count',
             'other_hour' => 'other_hour',
             'course_classroom_hours' => 'classroom_hours',
-            'section_order' => 'section_order',
             'course_name_en' => 'name_en',
             'old_id' => 'old_id',
             'grades_finalized' => 'grades_finalized',

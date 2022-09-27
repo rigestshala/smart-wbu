@@ -7,84 +7,97 @@
         <div class="px-6 py-4">
             <div class="font-semibold text-gray-400 text-base mb-3">Main Course Information</div>
             <div class="flex flex-col sm:flex-row items-center border-b border-gray-200 mb-2">
-                <p class="text-gray-700 font-medium text-sm w-full sm:w-1/3">Course Level <span class="float-right pr-1 hidden sm:block">: </span></p>
-                <p class="text-gray-600 text-sm w-full sm:w-2/3">{{ $course->level }}</p>
+                <p class="text-gray-700 font-medium text-sm w-full sm:w-1/4">Course Level <span class="float-right pr-1 hidden sm:block">: </span></p>
+                <p class="text-gray-600 text-sm w-full sm:w-3/4">{{ $course->level }}</p>
             </div>
             <div class="flex flex-col sm:flex-row items-center border-b border-gray-200 mb-2">
-                <p class="text-gray-700 font-medium text-sm w-full sm:w-1/3">Course Type <span class="float-right pr-1 hidden sm:block">: </span></p>
-                <p class="text-gray-600 text-sm w-full sm:w-2/3">{{ $course->type }}</p>
+                <p class="text-gray-700 font-medium text-sm w-full sm:w-1/4">Course Type <span class="float-right pr-1 hidden sm:block">: </span></p>
+                <p class="text-gray-600 text-sm w-full sm:w-3/4">{{ $course->type }}</p>
             </div>
             <div class="flex flex-col sm:flex-row items-center border-b border-gray-200 mb-2">
-                <p class="text-gray-700 font-medium text-sm w-full sm:w-1/3">Prerequisites <span class="float-right pr-1 hidden sm:block">: </span></p>
-                <p class="text-gray-600 text-sm w-full sm:w-2/3"></p>
+                <p class="text-gray-700 font-medium text-sm w-full sm:w-1/4">Prerequisites <span class="float-right pr-1 hidden sm:block">: </span></p>
+                <p class="text-gray-600 text-sm w-full sm:w-3/4"></p>
             </div>
             <div class="flex flex-col sm:flex-row items-center border-b border-gray-200 mb-2">
-                <p class="text-gray-700 font-medium text-sm w-full sm:w-1/3">Regular Semester <span class="float-right pr-1 hidden sm:block">: </span></p>
-                <p class="text-gray-600 text-sm w-full sm:w-2/3">{{ $course->semester->name }}</p>
+                <p class="text-gray-700 font-medium text-sm w-full sm:w-1/4">Regular Semester <span class="float-right pr-1 hidden sm:block">: </span></p>
+                <p class="text-gray-600 text-sm w-full sm:w-3/4">{{ $course->semester->name }}</p>
             </div>
             <div class="flex flex-col sm:flex-row items-center border-b border-gray-200 mb-2">
-                <p class="text-gray-700 font-medium text-sm w-full sm:w-1/3">Lecture Hours <span class="float-right pr-1 hidden sm:block">: </span></p>
-                <p class="text-gray-600 text-sm w-full sm:w-2/3">{{ $course->lecture_hour_per_week }} hours(s)/week</p>
+                <p class="text-gray-700 font-medium text-sm w-full sm:w-1/4">Lecture Hours <span class="float-right pr-1 hidden sm:block">: </span></p>
+                <p class="text-gray-600 text-sm w-full sm:w-3/4">{{ $course->lecture_hour_per_week }} hours(s)/week</p>
             </div>
             <div class="flex flex-col sm:flex-row items-center border-b border-gray-200 mb-2">
-                <p class="text-gray-700 font-medium text-sm w-full sm:w-1/3">Seminar Hours <span class="float-right pr-1 hidden sm:block">: </span></p>
-                <p class="text-gray-600 text-sm w-full sm:w-2/3">{{ $course->seminar_hour_per_week }} hours(s)/week</p>
+                <p class="text-gray-700 font-medium text-sm w-full sm:w-1/4">Seminar Hours <span class="float-right pr-1 hidden sm:block">: </span></p>
+                <p class="text-gray-600 text-sm w-full sm:w-3/4">{{ $course->seminar_hour_per_week }} hours(s)/week</p>
             </div>
             <div class="flex flex-col sm:flex-row items-center border-b border-gray-200 mb-2">
-                <p class="text-gray-700 font-medium text-sm w-full sm:w-1/3">Lab. Hours <span class="float-right pr-1 hidden sm:block">: </span></p>
-                <p class="text-gray-600 text-sm w-full sm:w-2/3">{{ $course->lab_hour_per_week }} hours(s)/week</p>
+                <p class="text-gray-700 font-medium text-sm w-full sm:w-1/4">Lab. Hours <span class="float-right pr-1 hidden sm:block">: </span></p>
+                <p class="text-gray-600 text-sm w-full sm:w-3/4">{{ $course->lab_hour_per_week }} hours(s)/week</p>
             </div>
             <div class="flex flex-col sm:flex-row items-center border-b border-gray-200 mb-2">
-                <p class="text-gray-700 font-medium text-sm w-full sm:w-1/3">Credit <span class="float-right pr-1 hidden sm:block">: </span></p>
-                <p class="text-gray-600 text-sm w-full sm:w-2/3">{{ $course->credit }}</p>
+                <p class="text-gray-700 font-medium text-sm w-full sm:w-1/4">Credit <span class="float-right pr-1 hidden sm:block">: </span></p>
+                <p class="text-gray-600 text-sm w-full sm:w-3/4">{{ $course->credit }}</p>
             </div>
             <div class="flex flex-col sm:flex-row items-center border-b border-gray-200 mb-2">
-                <p class="text-gray-700 font-medium text-sm w-full sm:w-1/3">ECTS <span class="float-right pr-1 hidden sm:block">: </span></p>
-                <p class="text-gray-600 text-sm w-full sm:w-2/3">{{ $course->ects }}</p>
+                <p class="text-gray-700 font-medium text-sm w-full sm:w-1/4">ECTS <span class="float-right pr-1 hidden sm:block">: </span></p>
+                <p class="text-gray-600 text-sm w-full sm:w-3/4">{{ $course->ects }}</p>
             </div>
             <div class="flex flex-col sm:flex-row items-center border-b border-gray-200 mb-2">
-                <p class="text-gray-700 font-medium text-sm w-full sm:w-1/3">Course Languages <span class="float-right pr-1 hidden sm:block">: </span></p>
-                <p class="text-gray-600 text-sm w-full sm:w-2/3"></p>
+                <p class="text-gray-700 font-medium text-sm w-full sm:w-1/4">Course Languages <span class="float-right pr-1 hidden sm:block">: </span></p>
+                <p class="text-gray-600 text-sm w-full sm:w-3/4"></p>
             </div>
             <div class="flex flex-col sm:flex-row items-bottom border-b border-gray-200 mb-2">
-                <p class="text-gray-700 font-medium text-sm w-full sm:w-1/3">Course Description <span class="float-right pr-1 hidden sm:block">: </span></p>
-                <p class="text-gray-600 text-sm w-full sm:w-2/3">{{ $course->syllabus->course_desc ?? '' }}</p>
+                <p class="text-gray-700 font-medium text-sm w-full sm:w-1/4">Course Description <span class="float-right pr-1 hidden sm:block">: </span></p>
+                <p class="text-gray-600 text-sm w-full sm:w-3/4 sm:pr-5">{{ $course->syllabus ? $course->syllabus->course_desc : '' }}</p>
             </div>
             <div class="flex flex-col sm:flex-row items-bottom border-b border-gray-200 mb-2">
-                <p class="text-gray-700 font-medium text-sm w-full sm:w-1/3">Course Objectives <span class="float-right pr-1 hidden sm:block">: </span></p>
-                <p class="text-gray-600 text-sm w-full sm:w-2/3">{{ $course->syllabus->course_objective ?? '' }}</p>
+                <p class="text-gray-700 font-medium text-sm w-full sm:w-1/4">Course Objectives <span class="float-right pr-1 hidden sm:block">: </span></p>
+                <p class="text-gray-600 text-sm w-full sm:w-3/4">{{ $course->syllabus ? $course->syllabus->course_objective : '' }}</p>
             </div>
         </div>
     </div>  
     <div class="rounded overflow-hidden shadow-md bg-gray-50 mt-5">
         <div class="px-6 py-4">
             <div class="font-semibold text-gray-400 text-base mb-3">Course Outline</div>
-            @for ($i=1; $i<17; $i++)
-            <div class="flex flex-col sm:flex-row items-center border-b border-gray-200 mb-2">
-                <p class="text-gray-700 font-medium text-sm w-full sm:w-1/3">{{ $i }}. week <span class="float-right pr-1 hidden sm:block">: </span></p>
-                <p class="text-gray-600 text-sm w-full sm:w-2/3">Provim final</p>
-            </div>
-            @endfor
+            @if ($course->syllabus)
+                @foreach ($course->syllabus->outlines as $key => $outline)
+                    <div class="flex flex-col sm:flex-row items-top border-b border-gray-200 mb-2">
+                        <p class="text-gray-700 font-medium text-sm w-full sm:w-1/4">{{ $key+1 }}. week <span class="float-right pr-1 hidden sm:block">: </span></p>
+                        <p class="text-gray-600 text-sm w-full sm:w-3/4">{{ $outline->text }}</p>
+                    </div>
+                @endforeach
+            @endif
         </div>
     </div>  
     <div class="rounded overflow-hidden shadow-md bg-gray-50 mt-5">
         <div class="px-6 py-4">
             <div class="font-semibold text-gray-400 text-base mb-3">Course Materials</div>
-            <div class="flex flex-col sm:flex-row items-center border-b border-gray-200 mb-2">
-                <p class="text-gray-700 font-medium text-sm w-full sm:w-1/3">Textbooks<span class="float-right pr-1 hidden sm:block">: </span></p>
-                <p class="text-gray-600 text-sm w-full sm:w-2/3">Algoritme dhe struktura e të dhënave, Avni Rexhepi 2014
-                    Cikël leksionesh Teori Grafesh, E. Cuni 2010</p>
+            <div class="flex flex-col sm:flex-row items-top border-b border-gray-200 mb-2">
+                <p class="text-gray-700 font-medium text-sm w-full sm:w-1/4">Textbooks<span class="float-right pr-1 hidden sm:block">: </span></p>
+                <ul class="w-full sm:w-3/4">
+                    @foreach ($course->textbooks as $textbook)
+                    <li class="text-gray-600 text-sm">{{ $textbook->textbook }}</li>
+                    @endforeach
+                </ul>
+            </div>
+            <div class="flex flex-col sm:flex-row items-top border-b border-gray-200 mb-2">
+                <p class="text-gray-700 font-medium text-sm w-full sm:w-1/4">Other References<span class="float-right pr-1 hidden sm:block">: </span></p>
+                <ul class="w-full sm:w-3/4">
+                    @foreach ($course->references as $reference)
+                    <li class="text-gray-600 text-sm">{{ $reference->reference }}</li>
+                    @endforeach
+                </ul>
             </div>
         </div>
     </div>  
     <div class="rounded overflow-hidden shadow-md bg-gray-50 mt-5">
         <div class="px-6 py-4">
             <div class="font-semibold text-gray-400 text-base mb-3">Course Outcome</div>
-            {{-- @if ($course->syllabus)
-                @foreach ($course->syllabus->syllabusOutcomes as $key => $outcome)
+            @if ($course->syllabus)
+                @foreach ($course->syllabus->outcomes as $key => $outcome)
                     <p class="text-gray-600 text-sm w-full mb-1.5"><span class="font-semibold">{{ $key+1 }}.</span> {{ $outcome->text }}</p>
                 @endforeach
-            @endif --}}
+            @endif
         </div>
     </div>  
     <div class="rounded overflow-hidden shadow-md bg-gray-50 mt-5">
