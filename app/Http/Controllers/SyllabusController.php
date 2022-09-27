@@ -82,10 +82,67 @@ class SyllabusController extends Controller
                 $outlinesAlbData[] = array_merge($outline, $otherOutlinesAlbFields);
             }
         }
-        foreach ($outlinesAlbData as $key => $outline) {
-            $course->syllabusAlb->outlines()->updateOrCreate($outline);
+
+        $outlinesEn = $request->input('outlinesEn');
+        $otherOutlinesEnFields = ["syllabus_id" => $course->syllabusEn->id];
+        $outlinesEnData = [];
+
+        if ($outlinesEn) {
+            foreach ($outlinesEn as $key => $outline) {
+                $outlinesEnData[] = array_merge($outline, $otherOutlinesEnFields);
+            }
         }
 
+        //update or create syllabus Albanian data
+        $courseDescAlb = $request->input('courseDescAlb');
+        $courseObjectivesAlb = $request->input('courseObjectivesAlb');
+        $coreConceptsAlb = $request->input('coreConceptsAlb');
+        $lecturerNotesAlb = $request->input('additionalNotesAlb');
+        $otherSyllabusAlbFields = [
+            'id' => $course->syllabusAlb->id ?? null,
+            "semester_id" => $course->syllabusAlb->semester_id,
+            "course_id" => $course->id,
+            "section_order" => 1,
+            "syllabus_lang_id" => 1,
+            "is_locked" => false,
+        ];
+
+        $syllabusAlbData = [];
+        $syllabusAlbData[] = array_merge(
+            $otherSyllabusAlbFields,
+            $courseDescAlb,
+            $courseObjectivesAlb,
+            $coreConceptsAlb,
+            $lecturerNotesAlb,
+        );
+
+        $course->syllabusAlb()->updateOrCreate(Arr::only($syllabusAlbData[0], 'id'), $syllabusAlbData[0]);
+
+
+        //update or create syllabus English data
+        $courseDescEn = $request->input('courseDescEn');
+        $courseObjectivesEn = $request->input('courseObjectivesEn');
+        $coreConceptsEn = $request->input('coreConceptsEn');
+        $lecturerNotesEn = $request->input('additionalNotesEn');
+        $otherSyllabusEnFields = [
+            'id' => $course->syllabusEn->id,
+            "semester_id" => $course->syllabusEn->semester_id,
+            "course_id" => $course->id,
+            "section_order" => 1,
+            "syllabus_lang_id" => 2,
+            "is_locked" => false,
+        ];
+
+        $syllabusEnData = [];
+        $syllabusEnData[] = array_merge(
+            $otherSyllabusEnFields,
+            $courseDescEn,
+            $courseObjectivesEn,
+            $coreConceptsEn,
+            $lecturerNotesEn,
+        );
+
+        $course->syllabusEn()->updateOrCreate(Arr::only($syllabusEnData[0], 'id'), $syllabusEnData[0]);
 
         $this->updateCourseRelationship($course, $textbookData, 'textbooks');
 
@@ -94,6 +151,10 @@ class SyllabusController extends Controller
         $this->updateSyllabusRelationship($course->syllabusAlb, $outcomeAlbData, 'outcomes');
 
         $this->updateSyllabusRelationship($course->syllabusEn, $outcomeEnData, 'outcomes');
+
+        $this->updateSyllabusRelationship($course->syllabusAlb, $outlinesAlbData, 'outlines');
+
+        $this->updateSyllabusRelationship($course->syllabusEn, $outlinesEnData, 'outlines');
 
 
         return redirect()->route('syllabus.edit', $course->id)

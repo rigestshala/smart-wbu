@@ -6,7 +6,7 @@
             Ju lutemi të jepni shpjegim rreth një paragraf të çdo teme të leksionit sipas javëve, shoqëruar me literaturën përkatëse të detajuar me faqe.
         </div>
     </div>
-    @foreach ($course->syllabusAlb->outlines as $key => $outline)
+    @foreach ($course->syllabusAlb->outlines()->orderBy('id')->get() as $key => $outline)
     <input type="hidden" value="" name="outlinesAlb[{{$key}}][id]">
     <x-syllabus-inputs::textarea-input 
         key="outlinesAlb[{{$key}}][text]"

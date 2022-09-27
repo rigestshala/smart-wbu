@@ -26,8 +26,9 @@
                         </div>
                     @endforeach
 
-                    <div class="float-right py-4 pr-3">
-                        <x-primary-button type="submit">Update</x-primary-button>
+                    <div class="float-right flex space-x-2 py-4 pr-3">
+                        <x-success-button type="submit">Save</x-success-button>
+                        <a href="#" class="duration-300 font-bold py-2 px-4 rounded-lg bg-blue-500 text-gray-50">Finalize</a>
                     </div>
                 </form>
             </div>

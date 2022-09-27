@@ -12,6 +12,18 @@ class Syllabus extends Model
 
     protected $table = 'syllabuses';
 
+    public $fillable = [
+        'semester_id',
+        'course_id',
+        'section_order',
+        'course_desc',
+        'course_objective',
+        'syllabus_lang_id',
+        'is_locked',
+        'basic_concepts',
+        'lecturer_notes',
+    ];
+
     public function course(): \Illuminate\Database\Eloquent\Relations\BelongsTo
     {
         return $this->belongsTo(Course::class);

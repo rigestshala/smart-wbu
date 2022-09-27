@@ -8,13 +8,15 @@
             </span>
         </div>
     </div>
+    {{-- <input type="hidden" value="" name="courseDescAlb[id]"> --}}
     <x-syllabus-inputs::textarea-input 
-        key="course_descAlb[]"
+        key="courseDescAlb[course_desc]"
         label="Description (Albanian)"
         :value="$course->syllabusAlb->course_desc">
     </x-syllabus-inputs::textarea-input>
+    {{-- <input type="hidden" value="" name="courseDescEn[id]"> --}}
     <x-syllabus-inputs::textarea-input 
-        key="course_descEn[]"
+        key="courseDescEn[course_desc]"
         label="Description (English)"
         :value="$course->syllabusEn->course_desc">
     </x-syllabus-inputs::textarea-input>
