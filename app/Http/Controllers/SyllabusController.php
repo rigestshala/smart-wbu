@@ -6,6 +6,7 @@ use App\Models\Course;
 use App\Models\Syllabus;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
+use App\Http\Requests\SyllabusPostRequest;
 
 class SyllabusController extends Controller
 {
@@ -53,7 +54,7 @@ class SyllabusController extends Controller
         }
 
         $outcomeAlb = $request->input('outcomeAlb');
-        $otherOutcomeAlbFields = ["syllabus_id" => $course->syllabusAlb->id];
+        $otherOutcomeAlbFields = ["syllabus_id" => $course->syllabusAlb ? $course->syllabusAlb->id : null];
         $outcomeAlbData = [];
 
         if ($outcomeAlb) {
@@ -63,7 +64,7 @@ class SyllabusController extends Controller
         }
 
         $outcomeEn = $request->input('outcomeEn');
-        $otherOutcomeEnFields = ["syllabus_id" => $course->syllabusEn->id];
+        $otherOutcomeEnFields = ["syllabus_id" => $course->syllabusEn ? $course->syllabusEn->id : null];
         $outcomeEnData = [];
 
         if ($outcomeEn) {
@@ -74,7 +75,7 @@ class SyllabusController extends Controller
 
 
         $outlinesAlb = $request->input('outlinesAlb');
-        $otherOutlinesAlbFields = ["syllabus_id" => $course->syllabusAlb->id];
+        $otherOutlinesAlbFields = ["syllabus_id" => $course->syllabusAlb ? $course->syllabusAlb->id : null];
         $outlinesAlbData = [];
 
         if ($outlinesAlb) {
@@ -84,7 +85,7 @@ class SyllabusController extends Controller
         }
 
         $outlinesEn = $request->input('outlinesEn');
-        $otherOutlinesEnFields = ["syllabus_id" => $course->syllabusEn->id];
+        $otherOutlinesEnFields = ["syllabus_id" => $course->syllabusEn ? $course->syllabusEn->id : null];
         $outlinesEnData = [];
 
         if ($outlinesEn) {
@@ -99,11 +100,10 @@ class SyllabusController extends Controller
         $coreConceptsAlb = $request->input('coreConceptsAlb');
         $lecturerNotesAlb = $request->input('additionalNotesAlb');
         $otherSyllabusAlbFields = [
-            'id' => $course->syllabusAlb->id ?? null,
-            "semester_id" => $course->syllabusAlb->semester_id,
+            'id' =>  $course->syllabusAlb ? $course->syllabusAlb->id : null,
+            "semester_id" => $course->semester_id,
             "course_id" => $course->id,
-            "section_order" => 1,
-            "syllabus_lang_id" => 1,
+            "lang_id" => 1,
             "is_locked" => false,
         ];
 
@@ -125,11 +125,10 @@ class SyllabusController extends Controller
         $coreConceptsEn = $request->input('coreConceptsEn');
         $lecturerNotesEn = $request->input('additionalNotesEn');
         $otherSyllabusEnFields = [
-            'id' => $course->syllabusEn->id,
-            "semester_id" => $course->syllabusEn->semester_id,
+            'id' => $course->syllabusEn ? $course->syllabusEn->id : null,
+            "semester_id" => $course->semester_id,
             "course_id" => $course->id,
-            "section_order" => 1,
-            "syllabus_lang_id" => 2,
+            "lang_id" => 2,
             "is_locked" => false,
         ];
 
@@ -159,6 +158,21 @@ class SyllabusController extends Controller
 
         return redirect()->route('syllabus.edit', $course->id)
             ->with('status', 'Syllabus updated successfully!');
+    }
+
+    public function finalize(SyllabusPostRequest $request, Course $course)
+    {
+
+        $this->store($request, $course);
+
+        // lock the syllabus
+        $course->syllabusAlb->is_locked = true;
+        $course->syllabusEn->is_locked = true;
+        $course->syllabusAlb->save();
+        $course->syllabusEn->save();
+
+        return redirect()->route('syllabus.edit', $course->id)
+            ->with('status', 'Syllabus finalized successfully!');
     }
 
 

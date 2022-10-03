@@ -7,72 +7,51 @@ $elements = [
     'materials' =>[
         'label' => 'Materials',
         'icon' => 'book-open',
-        'fields' => [
-            'father_phone',
-            'father_profession',
-            'father_current_occupation',
-            'mother_phone',
-            'mother_profession',
-            'mother_current_occupation',
-            'home_phone',
-        ]
+        'fields' => array_merge(array_keys($errors->get('textbooks.*')), array_keys($errors->get('references.*')))
     ],
     'description' =>[
         'label' => 'Description',
         'icon' => 'newspaper',
         'fields' => [
-            'family_address',
-            'family_address_city',
+            'courseDescAlb.course_desc',
+            'courseDescEn.course_desc',
         ]
     ],
     'objectives' =>[
         'label' => 'Objectives',
         'icon' => 'newspaper',
         'fields' => [
-            'address',
-            'address_city',
+            'courseObjectivesAlb.course_objective',
+            'courseObjectivesEn.course_objective',
         ]
     ],
     'core_concepts' =>[
         'label' => 'Core Concepts',
         'icon' => 'newspaper',
         'fields' => [
-            'language.name',
-            'language.level',
+            'coreConceptsAlb.basic_concepts',
+            'coreConceptsEn.basic_concepts',
         ]
     ],
     'outline_albanian' =>[
         'label' => 'Outline-Albanian',
         'icon' => 'puzzle-piece',
-        'fields' => [
-            'high_school.school_name',
-            'high_school.school_type',
-        ]
+        'fields' => array_keys($errors->get('outlinesAlb.*'))
     ],
     'outline_english' =>[
         'label' => 'Outline-English',
         'icon' => 'puzzle-piece',
-        'fields' => [
-            'high_school.school_name',
-            'high_school.school_type',
-        ]
+        'fields' => array_keys($errors->get('outlinesEn.*'))
     ],
     'outcome_albanian' =>[
         'label' => 'Outcome Albanian',
         'icon' => 'list-bullet',
-        'fields' => [
-            'university.school_name',
-            'university.school_city',
-        ]
+        'fields' => array_keys($errors->get('outcomeAlb.*'))
     ],
     'outcome_english' =>[
         'label' => 'Outcome English',
         'icon' => 'list-bullet',
-        'fields' => [
-            'discount_percent',
-            'scholarship_id',
-            'scholarship_percent',
-        ]
+        'fields' => array_keys($errors->get('outcomeEn.*'))
     ],
     'additional_notes' =>[
         'label' => 'Additional Notes',

@@ -5,7 +5,11 @@
     </div>
     <div class="p-4 flex flex-col gap-4" 
         x-data="{
-            outcomeEnglish: {{ Js::from( old('outcome') ?? $course->syllabusEn->outcomes()->orderBY('id')->get()) }},
+            outcomeEnglish: {{ Js::from( old('outcomeEn') ?? ($course->syllabusEn ? $course->syllabusEn->outcomes()->orderBY('id')->get(): [])) }},
+            outcomeEnErrors: {{ Js::from($errors->get('outcomeEn.*')) }},
+            getOutcomeEnError(id, prop){
+                return this.outcomeEnErrors[`outcomeEn.${id}.${prop}`]
+            },
             addOutcomeEn(){
                 this.outcomeEnglish.push(
                     {
@@ -16,9 +20,14 @@
             },
             removeOutcome(otc){
 
+                if(this.outcomeEnglish.length == 1)  return;
+
                 let position = this.outcomeEnglish.indexOf(otc);
                 this.outcomeEnglish.splice(position, 1);
             }
+        }"
+        x-init="() => {
+            if (outcomeEnglish.length == 0) addOutcomeEn()
         }"
         >
         <template x-for="(otc, index) in outcomeEnglish">
@@ -27,8 +36,10 @@
             </div>
         </template>
 
-        <template x-teleport="#addOutcomeEnButton">
-            <a class="cursor-pointer select-none bg-lime-400 hover:bg-lime-500 text-sm text-gray-50 px-2 py-1 rounded" @click="addOutcomeEn()">Add New Outcome</a>
+        <template x-if="!syllabusLocked">
+            <template x-teleport="#addOutcomeEnButton">
+                <a class="cursor-pointer select-none bg-lime-400 hover:bg-lime-500 text-sm text-gray-50 px-2 py-1 rounded" @click="addOutcomeEn()">Add New Outcome</a>
+            </template>
         </template>
     </div>
 </x-card>

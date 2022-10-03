@@ -4,22 +4,6 @@ namespace App\Connectors;
 
 class SyllabusOutcomeConnector extends Connector
 {
-    // public function getInvalidSyllabuses()
-    // {
-    //     $old = \DB::connection(env('CONNECTOR_CONNECTION'))->table('syllabuses')->pluck('syllabus_id');
-    //     $new = \DB::table('syllabuses')->pluck('id');
-
-    //     $result = $old->diff($new);
-    //     $result->push(2916);
-
-    //     return $result->all();
-    // }
-
-    // public function modifyQuery($query)
-    // {
-    //     return $query->whereNotIn('syllabus_id', $this->getInvalidSyllabuses())->where('deletedflag', 0);
-    // }
-
     public function modifyQuery($query)
     {
         $outcomeSyllabusIds = \DB::connection(env('CONNECTOR_CONNECTION'))->table('syllabuses')->pluck('syllabus_id');

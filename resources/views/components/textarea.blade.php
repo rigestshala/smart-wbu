@@ -7,7 +7,7 @@
 @endphp
 
 <div class="flex flex-col flex-grow">
-    <textarea rows="4" cols="50"
+    <textarea rows="5" cols="50"
         {{ $attributes->merge([
            'class' => $class,
            'rows' => "3",

@@ -25,11 +25,11 @@
     <x-syllabus-inputs::textarea-input 
         key="additionalNotesAlb[lecturer_notes]"
         label="Albanian note *(opsional)"
-        :value="$course->syllabusAlb->lecturer_notes">
+        :value="$course->syllabusAlb ? $course->syllabusAlb->lecturer_notes: ''">
     </x-syllabus-inputs::textarea-input>
     <x-syllabus-inputs::textarea-input 
         key="additionalNotesEn[lecturer_notes]"
         label="English note *(opsional)"
-        :value="$course->syllabusEn->lecturer_notes">
+        :value="$course->syllabusEn ? $course->syllabusEn->lecturer_notes: ''">
     </x-syllabus-inputs::textarea-input>
 </x-card>

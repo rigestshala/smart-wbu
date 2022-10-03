@@ -19,7 +19,7 @@ return new class extends Migration
             $table->integer('course_id')->unsigned();
             $table->text('course_desc')->nullable();
             $table->text('course_objective')->nullable();
-            $table->integer('lang_id')->unsigned()->default(0);
+            $table->integer('lang_id')->unsigned()->default(1);
             $table->boolean('is_locked')->default(0);
             $table->text('basic_concepts')->nullable();
             $table->text('lecturer_notes')->nullable();
@@ -29,7 +29,7 @@ return new class extends Migration
 
             $table->foreign('semester_id')->references('id')->on('semesters')->onDelete('set null');
             $table->foreign('course_id')->references('id')->on('courses')->onDelete('set null');
-            $table->foreign('syllabus_lang_id')->references('id')->on('languages')->onDelete('set null');
+            $table->foreign('lang_id')->references('id')->on('languages')->onDelete('set null');
         });
     }
 

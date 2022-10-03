@@ -56,7 +56,6 @@
                                 <a href="#" x-on:click="$refs.dialog.close()" class="bg-red-500 hover:bg-red-600 rounded text-xl text-gray-50 px-4 py-1">Cancel</a>
                             </div>
                         </div>
-                
                     </dialog>
                 </form>
             </div>
@@ -64,185 +63,182 @@
             <div class="sidebar w-full lg:w-1/5 lg:ml-4">
                 @include('courses.evaluation.components.right-sidebar')
             </div>
-           
        </div>
 
-            
-
-            @section('scripts')
-                <script>
-                    class EvaluationItem
+        @section('scripts')
+            <script>
+                class EvaluationItem
+                {
+                    constructor(quantity = 0, percentage = 0)
                     {
-                        constructor(quantity = 0, percentage = 0)
-                        {
-                            this.quantity = quantity
-                            this.percentage = percentage
-                        }
-
-                        get tot_percent(){
-                            return this.quantity * this.percentage 
-                        }
-
-                        get tot_percent_text()
-                        {
-                            return this.tot_percent + '%'
-                        }
-                    }
-                    class WorkloadItem
-                    {
-                        constructor(quantity = 0, duration = 0)
-                        {
-                            this.quantity = quantity
-                            if(typeof duration == 'object') this.duration = duration.value
-                            else this.duration = duration
-                        }
-
-                        get hours(){
-                            return this.quantity * this.duration 
-                        }
+                        this.quantity = quantity
+                        this.percentage = percentage
                     }
 
-                    class Evaluation
-                    {
-                        constructor( course )
-                        {
-                            this.midterm = new EvaluationItem(course.midterm_count, course.midterm_percent)
-                            this.quiz = new EvaluationItem(course.quiz_count, course.quiz_percent)
-                            this.project = new EvaluationItem(course.project_count, course.project_percent)
-                            this.term_project = new EvaluationItem(course.term_project_count, course.term_project_percent)
-                            this.lab = new EvaluationItem(course.lab_count, course.lab_percent)
-                            this.class_participation = new EvaluationItem(course.attendance_count, course.attendance_percent)
-                        }
-
-                        get total()
-                        {
-                            return Object.keys(this).map(key => this[key].tot_percent).reduce((a, b)=>a+b, 0)
-                        }
-
-                        get finalExamPercent()
-                        {
-                            return 100 - this.total;
-                        }
-
-                        isValid()
-                        {
-                            return this.total <= 100
-                        }
+                    get tot_percent(){
+                        return this.quantity * this.percentage 
                     }
 
-                    class Workload
+                    get tot_percent_text()
                     {
-                        constructor( course )
-                        {
-                            this.course = new WorkloadItem(16),
-                            this.class_study = new WorkloadItem(14, course.off_classrom_study_hour ),
-                            this.duty = new WorkloadItem(course.assignment_count, course.assignment_hour),
-                            this.midterm = new WorkloadItem(course.midterm_hour),
-                            this.final_examination = new WorkloadItem(1, course.final_hour),
-                            this.other = new WorkloadItem(course.other_count, course.other_hour)
-                        }
-
-                        get total()
-                        {
-                            return Object.keys(this).map(key => this[key].hours).reduce((a, b)=>a+b)
-                        }
-
-                        get ECTSToHours()
-                        {
-                            return {{ $course->ects }} * 5;
-                        }
-
-                        get totalOverHours()
-                        {
-                            return (this.total/this.ECTSToHours).toFixed(2);
-                        }
-
-                        get roundedTotalHours(){
-                            return Math.round(this.totalOverHours);
-                        }
-
-                        isValid()
-                        {
-                            return this.roundedTotalHours == {{ $course->ects }}
-                        }
+                        return this.tot_percent + '%'
                     }
-                    function init(data){
+                }
+                class WorkloadItem
+                {
+                    constructor(quantity = 0, duration = 0)
+                    {
+                        this.quantity = quantity
+                        if(typeof duration == 'object') this.duration = duration.value
+                        else this.duration = duration
+                    }
+
+                    get hours(){
+                        return this.quantity * this.duration 
+                    }
+                }
+
+                class Evaluation
+                {
+                    constructor( course )
+                    {
+                        this.midterm = new EvaluationItem(course.midterm_count, course.midterm_percent)
+                        this.quiz = new EvaluationItem(course.quiz_count, course.quiz_percent)
+                        this.project = new EvaluationItem(course.project_count, course.project_percent)
+                        this.term_project = new EvaluationItem(course.term_project_count, course.term_project_percent)
+                        this.lab = new EvaluationItem(course.lab_count, course.lab_percent)
+                        this.class_participation = new EvaluationItem(course.attendance_count, course.attendance_percent)
+                    }
+
+                    get total()
+                    {
+                        return Object.keys(this).map(key => this[key].tot_percent).reduce((a, b)=>a+b, 0)
+                    }
+
+                    get finalExamPercent()
+                    {
+                        return 100 - this.total;
+                    }
+
+                    isValid()
+                    {
+                        return this.total <= 100
+                    }
+                }
+
+                class Workload
+                {
+                    constructor( course )
+                    {
+                        this.course = new WorkloadItem(16),
+                        this.class_study = new WorkloadItem(14, course.off_classrom_study_hour ),
+                        this.duty = new WorkloadItem(course.assignment_count, course.assignment_hour),
+                        this.midterm = new WorkloadItem(course.midterm_hour),
+                        this.final_examination = new WorkloadItem(1, course.final_hour),
+                        this.other = new WorkloadItem(course.other_count, course.other_hour)
+                    }
+
+                    get total()
+                    {
+                        return Object.keys(this).map(key => this[key].hours).reduce((a, b)=>a+b)
+                    }
+
+                    get ECTSToHours()
+                    {
+                        return {{ $course->ects }} * 5;
+                    }
+
+                    get totalOverHours()
+                    {
+                        return (this.total/this.ECTSToHours).toFixed(2);
+                    }
+
+                    get roundedTotalHours(){
+                        return Math.round(this.totalOverHours);
+                    }
+
+                    isValid()
+                    {
+                        return this.roundedTotalHours == {{ $course->ects }}
+                    }
+                }
+                function init(data){
+                    
+                    data.evaluation = new Evaluation( data.course )
+                    data.workload = new Workload(data.course)
+
+                    Alpine.effect(() => {
+                        if(data.evaluation === null) return
+                        data.workload.course.duration = data.lecture_hour_per_week + data.seminar_hour_per_week + data.lab_hour_per_week
+                        data.workload.duty.quantity = Number(data.evaluation.project.quantity) + Number(data.evaluation.term_project.quantity)
+                        data.workload.midterm.quantity = data.evaluation.midterm.quantity
+                    })
+                }
+
+                function load(){
+                    return { 
+                        errors:{
+                            'evaluation': function() { return !this.evaluation.isValid(); },
+                            'ects_workload': function() { return !this.workload.isValid(); }
+                        },
+                        tab: window.location.hash ? window.location.hash.substring(1) : 'general_info',
+                        lecture_hour_per_week: {{ $course->lecture_hour_per_week }},
+                        seminar_hour_per_week: {{ $course->seminar_hour_per_week }},
+                        lab_hour_per_week: {{ $course->lab_hour_per_week }},
+                        course_ects: {{ $course->ects }},
                         
-                        data.evaluation = new Evaluation( data.course )
-                        data.workload = new Workload(data.course)
+                        // course_midterm_hour: {{ $course->midterm_hour }},
+                        // course_assignment_count: {{ $course->assignment_count }},
+                        // course_assignment_hour: {{ $course->assignment_hour }},
+                        // course_off_classrom_study_hour: {{ $course->off_classrom_study_hour }},
+                        // course_final_hour: {{ $course->final_hour }},
+                        // course_other_count: {{ $course->other_count }},
+                        // course_other_hour: {{ $course->other_hour }},
 
-                        Alpine.effect(() => {
-                            if(data.evaluation === null) return
-                            data.workload.course.duration = data.lecture_hour_per_week + data.seminar_hour_per_week + data.lab_hour_per_week
-                            data.workload.duty.quantity = Number(data.evaluation.project.quantity) + Number(data.evaluation.term_project.quantity)
-                            data.workload.midterm.quantity = data.evaluation.midterm.quantity
-                        })
-                    }
+                        @php
+                            $evaluationDataColumns = [
+                                'midterm_count',
+                                'quiz_count',
+                                'project_count',
+                                'term_project_count',
+                                'lab_count',
+                                'attendance_count',
+                                'attendance_percent',
+                                'midterm_percent',
+                                'quiz_percent',
+                                'project_percent',
+                                'term_project_percent',
+                                'lab_percent',
+                                'final_percent',
+                            ];
 
-                    function load(){
-                        return { 
-                            errors:{
-                                'evaluation': function() { return !this.evaluation.isValid(); },
-                                'ects_workload': function() { return !this.workload.isValid(); }
-                            },
-                            tab: window.location.hash ? window.location.hash.substring(1) : 'general_info',
-                            lecture_hour_per_week: {{ $course->lecture_hour_per_week }},
-                            seminar_hour_per_week: {{ $course->seminar_hour_per_week }},
-                            lab_hour_per_week: {{ $course->lab_hour_per_week }},
-                            course_ects: {{ $course->ects }},
-                            
-                            // course_midterm_hour: {{ $course->midterm_hour }},
-                            // course_assignment_count: {{ $course->assignment_count }},
-                            // course_assignment_hour: {{ $course->assignment_hour }},
-                            // course_off_classrom_study_hour: {{ $course->off_classrom_study_hour }},
-                            // course_final_hour: {{ $course->final_hour }},
-                            // course_other_count: {{ $course->other_count }},
-                            // course_other_hour: {{ $course->other_hour }},
+                            $workloadDataColumns = [
+                                'off_classrom_study_count',
+                                'off_classrom_study_hour',
+                                'assignment_count',
+                                'assignment_hour',
+                                'midterm_hour',
+                                'final_hour',
+                                'other_count',
+                                'other_hour',
+                                'classroom_hours',
+                            ];
+                        @endphp
 
-                            @php
-                                $evaluationDataColumns = [
-                                    'midterm_count',
-                                    'quiz_count',
-                                    'project_count',
-                                    'term_project_count',
-                                    'lab_count',
-                                    'attendance_count',
-                                    'attendance_percent',
-                                    'midterm_percent',
-                                    'quiz_percent',
-                                    'project_percent',
-                                    'term_project_percent',
-                                    'lab_percent',
-                                    'final_percent',
-                                ];
-
-                                $workloadDataColumns = [
-                                    'off_classrom_study_count',
-                                    'off_classrom_study_hour',
-                                    'assignment_count',
-                                    'assignment_hour',
-                                    'midterm_hour',
-                                    'final_hour',
-                                    'other_count',
-                                    'other_hour',
-                                    'classroom_hours',
-                                ];
-                            @endphp
-
-                            course: {{  Js::from( $course->only([
-                                ...$evaluationDataColumns,
-                                ...$workloadDataColumns
-                            ])) }},
-                            evaluation: null,
-                            workload: null,
-                            hasErrors()
-                            {
-                                return !(this.evaluation.isValid() && this.workload.isValid())
-                            }
+                        course: {{  Js::from( $course->only([
+                            ...$evaluationDataColumns,
+                            ...$workloadDataColumns
+                        ])) }},
+                        evaluation: null,
+                        workload: null,
+                        hasErrors()
+                        {
+                            return !(this.evaluation.isValid() && this.workload.isValid())
                         }
                     }
-                </script>
-            @endsection
+                }
+            </script>
+        @endsection
         </div>
     </div>
 </x-layout>

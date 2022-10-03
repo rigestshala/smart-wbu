@@ -11,12 +11,12 @@
     <x-syllabus-inputs::textarea-input 
         key="coreConceptsAlb[basic_concepts]"
         label="Core Concepts (Albanian)"
-        :value="$course->syllabusAlb->basic_concepts">
+        :value="$course->syllabusAlb ? $course->syllabusAlb->basic_concepts : '' ">
     </x-syllabus-inputs::textarea-input>
     <x-syllabus-inputs::textarea-input 
         key="coreConceptsEn[basic_concepts]"
         label="Core Concepts (English)"
-        :value="$course->syllabusEn->basic_concepts">
+        :value="$course->syllabusEn ? $course->syllabusEn->basic_concepts : '' ">
     </x-syllabus-inputs::textarea-input>
 </x-card>
 

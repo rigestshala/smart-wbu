@@ -62,17 +62,17 @@ class Course extends Model
         return $this->belongsTo(Department::class);
     }
 
-    public function syllabus(): \Illuminate\Database\Eloquent\Relations\HasOne
+    public function syllabuses(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
-        return $this->hasOne(Syllabus::class);
+        return $this->hasMany(Syllabus::class);
     }
     public function syllabusAlb(): \Illuminate\Database\Eloquent\Relations\HasOne
     {
-        return $this->hasOne(Syllabus::class)->where('syllabus_lang_id', 1);
+        return $this->hasOne(Syllabus::class)->where('lang_id', 1);
     }
     public function syllabusEn(): \Illuminate\Database\Eloquent\Relations\HasOne
     {
-        return $this->hasOne(Syllabus::class)->where('syllabus_lang_id', 2);
+        return $this->hasOne(Syllabus::class)->where('lang_id', 2);
     }
 
     public function students(): \Illuminate\Database\Eloquent\Relations\HasMany
@@ -123,5 +123,12 @@ class Course extends Model
     public function getTotalWorkloadOverTwentyFiveAttribute()
     {
         return $this->TotalWorkload / 25;
+    }
+
+    public function getSyllabusLockedAttribute()
+    {
+        foreach ($this->syllabuses as $syllabus) {
+            return $syllabus->is_locked;
+        }
     }
 }

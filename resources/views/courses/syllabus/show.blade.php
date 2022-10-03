@@ -48,19 +48,19 @@
             </div>
             <div class="flex flex-col sm:flex-row items-bottom border-b border-gray-200 mb-2">
                 <p class="text-gray-700 font-medium text-sm w-full sm:w-1/4">Course Description <span class="float-right pr-1 hidden sm:block">: </span></p>
-                <p class="text-gray-600 text-sm w-full sm:w-3/4 sm:pr-5">{{ $course->syllabus ? $course->syllabus->course_desc : '' }}</p>
+                <p class="text-gray-600 text-sm w-full sm:w-3/4 sm:pr-5">{{ $course->syllabusAlb ? $course->syllabusAlb->course_desc : '' }}</p>
             </div>
             <div class="flex flex-col sm:flex-row items-bottom border-b border-gray-200 mb-2">
                 <p class="text-gray-700 font-medium text-sm w-full sm:w-1/4">Course Objectives <span class="float-right pr-1 hidden sm:block">: </span></p>
-                <p class="text-gray-600 text-sm w-full sm:w-3/4">{{ $course->syllabus ? $course->syllabus->course_objective : '' }}</p>
+                <p class="text-gray-600 text-sm w-full sm:w-3/4">{{ $course->syllabusAlb ? $course->syllabusAlb->course_objective : '' }}</p>
             </div>
         </div>
     </div>  
     <div class="rounded overflow-hidden shadow-md bg-gray-50 mt-5">
         <div class="px-6 py-4">
             <div class="font-semibold text-gray-400 text-base mb-3">Course Outline</div>
-            @if ($course->syllabus)
-                @foreach ($course->syllabus->outlines as $key => $outline)
+            @if ($course->syllabusAlb)
+                @foreach ($course->syllabusAlb->outlines as $key => $outline)
                     <div class="flex flex-col sm:flex-row items-top border-b border-gray-200 mb-2">
                         <p class="text-gray-700 font-medium text-sm w-full sm:w-1/4">{{ $key+1 }}. week <span class="float-right pr-1 hidden sm:block">: </span></p>
                         <p class="text-gray-600 text-sm w-full sm:w-3/4">{{ $outline->text }}</p>
@@ -93,8 +93,8 @@
     <div class="rounded overflow-hidden shadow-md bg-gray-50 mt-5">
         <div class="px-6 py-4">
             <div class="font-semibold text-gray-400 text-base mb-3">Course Outcome</div>
-            @if ($course->syllabus)
-                @foreach ($course->syllabus->outcomes as $key => $outcome)
+            @if ($course->syllabusAlb)
+                @foreach ($course->syllabusAlb->outcomes as $key => $outcome)
                     <p class="text-gray-600 text-sm w-full mb-1.5"><span class="font-semibold">{{ $key+1 }}.</span> {{ $outcome->text }}</p>
                 @endforeach
             @endif

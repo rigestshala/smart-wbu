@@ -6,12 +6,42 @@
             Ju lutemi të jepni shpjegim rreth një paragraf të çdo teme të leksionit sipas javëve, shoqëruar me literaturën përkatëse të detajuar me faqe.
         </div>
     </div>
-    @foreach ($course->syllabusAlb->outlines()->orderBy('id')->get() as $key => $outline)
-    <input type="hidden" value="" name="outlinesAlb[{{$key}}][id]">
-    <x-syllabus-inputs::textarea-input 
-        key="outlinesAlb[{{$key}}][text]"
-        label="{{ $key+1 }}."
-        :value="$outline->text">
-    </x-syllabus-inputs::textarea-input>
-    @endforeach
+    @php
+        $outlines = [];
+        if ($course->syllabusAlb){
+            if ($course->syllabusAlb->outlines) {
+                foreach ($course->syllabusAlb->outlines()->orderBy('id')->get() as $key => $outline){
+                    $outlines[] = $outline->text;
+                }
+            }
+        }
+    @endphp
+
+    @for ($index = 0; $index < 15; $index++)
+        <input type="hidden" value="" name="outlinesAlb[{{$index}}][id]">
+        <x-syllabus-inputs::textarea-input 
+            key="outlinesAlb[{{$index}}][text]"
+            label="{{ $index+1 }}."
+            :value="$outlines ? $outlines[$index] : null">
+        </x-syllabus-inputs::textarea-input>
+    @endfor
+
+    <input type="hidden" value="" name="outlinesAlb[15][id]">
+    <input type="hidden" value="Provim Final" name="outlinesAlb[15][text]">
+        
+    <div class="flex flex-col md:flex-row border-b border-gray-200 py-1 my-1 px-2">
+        <div class="w-1/5 text-sm font-semibold mx-2 mt-3 text-gray-500">16</div>
+        <div class="flex-1 flex flex-col md:flex-row w-4/5">
+            <div class="flex-1 mx-2">
+                <div class="p-1 bg-white">
+                    <div class="flex">
+                        <span class="text-red-500 font-bold mr-2">&nbsp;&nbsp;</span>
+                        <textarea rows="5" cols="50" disabled class="cursor-not-allowed flex-1 block w-full rounded-md text-sm p-1.5 border-gray-300 bg-gray-200">Provim Final</textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+   
 </x-card>
