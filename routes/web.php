@@ -71,6 +71,7 @@ Route::middleware(['auth'])->group(function () {
 
   Route::get('/courses', [CourseController::class, 'index'])->name('course.index');
   Route::get('/course/{course}/students', [CourseController::class, 'students'])->name('course.students');
+  Route::get('/course/students/{student}', [CourseController::class, 'show'])->name('course.student.show');
 
 
   Route::get('/photo/{accountType}/{image}.{dim}', function ($accountType, $image, $dim) {

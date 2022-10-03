@@ -22,6 +22,11 @@ class CourseController extends Controller
         // $students = StudentCourse::with('student')->where('course_id', $course->id)->get();
         // dd($course->students->id);
         // dd($students);
-        return view('courses.students.students')->with(['students' => $students]);
+        return view('courses.students.students')->with(['course' => $course]);
+    }
+
+    public function show(Student $student)
+    {
+        return view('courses.students.show')->with(['student' => $student]);
     }
 }
