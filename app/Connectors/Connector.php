@@ -127,4 +127,22 @@ class Connector
     {
         return [$column, fn ($g) => $g == 1 ? 0 : 1];
     }
+
+    //this function is for student_course_registrations, update_by column.
+    protected function oneIsStudent($column)
+    {
+        return [$column, fn ($updated_by) => $updated_by == 1 ? 'student' : 'advisor'];
+    }
+
+    //this function is for student_course_registrations, approval_status column.
+    protected function oneIsApproved($column)
+    {
+        return [$column, fn ($status) => $status == 1 ? 'approved' : ($status == 2 ? 'waiting' : 'rejected')];
+    }
+
+    //this function is for student_course_registrations, approval_status column.
+    protected function zeroIsInactive($column)
+    {
+        return [$column, fn ($status) => $status == 0 ? 'inactive' : 'processed even once'];
+    }
 }
