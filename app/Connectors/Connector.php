@@ -145,4 +145,16 @@ class Connector
     {
         return [$column, fn ($status) => $status == 0 ? 'inactive' : 'processed even once'];
     }
+
+    //this function is for semester_course_registrations, user_type column.
+    protected function userType($column)
+    {
+        return [$column, fn ($type) => $type == 1 ? 'App\Models\Personnel' : 'App\Models\Student'];
+    }
+
+    //this function is for semester_course_registrations, type column.
+    protected function type($column)
+    {
+        return [$column, fn ($type) => $type == 1 ? 'registration' : 'add drop'];
+    }
 }
