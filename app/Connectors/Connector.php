@@ -128,7 +128,6 @@ class Connector
         return [$column, fn ($g) => $g == 1 ? 0 : 1];
     }
 
-    //this function is for student_course_registrations, update_by column.
     protected function oneIsStudent($column)
     {
         return [$column, fn ($updated_by) => $updated_by == 1 ? 'student' : 'advisor'];
