@@ -1,49 +1,75 @@
-<x-layout title="Personnel Management">
-    {{-- <x-slot:action>
-        <x-primary-button x-data="{}"
-                          class="flex gap-2"
-                          @click="window.location = '{{ route('personnel.create') }}'">
-            @svg('icons/user-plus', 'h-6 w-6') Add Personnel
-        </x-primary-button>
-    </x-slot:action> --}}
-    <div class="relative z-0 overflow-x-hidden shadow-md rounded-lg">
-        <table class="w-full text-sm text-left text-gray-50">
-            <thead class="text-xs text-gray-100 uppercase bg-gray-500">
-            <tr>
-                <th scope="col" class="px-6 py-3">Title</th>
-                <th scope="col" class="px-6 py-3">Name</th>
-                <th scope="col" class="px-6 py-3">E-mail</th>
-                <th scope="col" class="px-6 py-3">Employment Type</th>
-                <th scope="col" class="px-6 py-3">Gender</th>
-                <th scope="col" class="px-6 py-3">Internal Phone</th>
-                <th scope="col" class="px-6 py-3">Office No</th>
-            </tr>
-            </thead>
-            <tbody>
-            @foreach($personnel as $p)
-                <tr class="border-b text-neutral-500 even:bg-neutral-50 odd:bg-neutral-200 hover:bg-gray-700 hover:text-gray-100 transition-colors cursor-pointer"
-                    onclick="window.location.href = '{{ route('personnel.show', $p->id) }}'">
-                    <td class="px-6 py-1">{{ $p->title }}</td>
-                    <td class="px-6 py-1">{{ $p->first_name }} {{ $p->last_name }}</td>
-                    <td class="px-6 py-1">{{ $p->email }}</td>
-                    <td class="px-6 py-1">{{ $p->employment_type ? 'Full Time' : 'Part Time'}}</td>
-                    <td class="px-6 py-1">{{ $p->gender ? 'Female' : 'Male' }}</td>
-                    <td class="px-6 py-1">{{ $p->internal_phone }}</td>
-                    <td class="px-6 py-1">{{ $p->office_number }}</td>
+<x-layout title="Personnel">
+<x-slot:action>
+    <x-primary-button x-data="{}"
+                        class="flex gap-2"
+                        @click="window.location = '{{ route('personnel.create') }}'">
+        @svg('icons/user-plus', 'h-6 w-6') Add Personnel
+    </x-primary-button>
+</x-slot:action>
+<div class="px-4 sm:px-0">
+    <div class="flex flex-col">
+      <div class="-my-2 -mx-4 overflow-x-auto sm:-mx-6 lg:-mx-8">
+        <div class="inline-block min-w-full py-2 align-middle md:px-6 lg:px-8">
+          <div class="overflow-hidden shadow ring-1 ring-black ring-opacity-5 md:rounded-lg">
+            <table class="min-w-full divide-y divide-gray-300">
+              <thead class="bg-gray-50">
+                <tr>
+                    <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Role</th>
+                  <th scope="col" class="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-6">Name</th>
+                  <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Phone</th>
+                  <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Status</th>
+                  <th scope="col" class="relative py-3.5 pl-3 pr-4 sm:pr-6">
+                    <span class="sr-only">Edit</span>
+                  </th>
                 </tr>
-            @endforeach
-            </tbody>
-        </table>
-
-        <div class="p-5">
-            {{ $personnel->links() }}
+              </thead>
+              <tbody class="divide-y divide-gray-200 bg-white">
+                @foreach($personnel as $p)
+                    <tr>
+                    <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $p->title }}</td>
+                    <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm sm:pl-6">
+                        <div class="flex items-center">
+                        <div class="h-10 w-10 flex-shrink-0">
+                            @if ( $p->photo)
+                            <img src="https://bis.beder.edu.al/content/photos/personnel/mid/{{ $p->photo }}" class="h-10 w-10 rounded-full" alt="">  
+                            @else
+                                <span class="inline-block h-10 w-10 rounded-full overflow-hidden bg-gray-100">
+                                   @svg('icons/avatar','h-full w-full text-blue-300')
+                                </span>
+                            @endif
+                        </div>
+                        <div class="ml-4">
+                            <div class="font-medium text-gray-900">{{ $p->fullname }}</div>
+                            <div class="text-gray-500">{{ $p->email }}</div>
+                        </div>
+                        </div>
+                    </td>
+                    <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
+                        <div class="text-gray-900">+355 698 986 152</div>
+                    </td>
+                    <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
+                        @if ($p->employment_type)
+                            <span class="inline-flex rounded-full bg-green-100 px-2 text-xs font-semibold leading-5 text-green-800">Full Time</span>
+                        @else
+                            <span class="inline-flex rounded-full bg-yellow-100 px-2 text-xs font-semibold leading-5 text-yellow-800">Part Time</span>
+                        @endif
+                    </td>
+                    <td class="relative whitespace-nowrap py-4 pl-3 pr-4 text-right text-sm font-medium sm:pr-6">
+                        <a href="{{ route('personnel.show', $p->id) }}" class="text-indigo-600 hover:text-indigo-900">Edit</a>
+                    </td>
+                    </tr>
+                @endforeach
+  
+                <!-- More people... -->
+              </tbody>
+            </table>
+            <div class="p-5">
+                {{ $personnel->links() }}
+            </div>
+          </div>
         </div>
+      </div>
     </div>
-    <div class="flex justify-end mt-4">
-        <x-primary-button x-data="{}"
-                          class="flex gap-2"
-                          @click="window.location = '{{ route('personnel.create') }}'">
-            @svg('icons/user-plus', 'h-6 w-6') Add Personnel
-        </x-primary-button>
-    </div>
+  </div>
+  
 </x-layout>

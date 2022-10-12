@@ -17,6 +17,7 @@ use App\Http\Controllers\PersonnelController;
 use App\Http\Controllers\StudentController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AdmissionController;
+use App\Http\Controllers\AttendanceController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\FeeController;
 use App\Http\Controllers\EvaluationController;
@@ -57,21 +58,24 @@ Route::middleware(['auth'])->group(function () {
   Route::get('/fees/edit/{academicYear}', [FeeController::class, 'edit'])->name('fees.edit');
   Route::post('/fees/update/{academicYear}', [FeeController::class, 'update'])->name('fees.update');
 
+  Route::prefix('course')->name('course.')->group(function () {
+    Route::get('/evaluation/{course}', [EvaluationController::class, 'show'])->name('evaluation.show');
+    Route::post('/evaluation/update/{course}', [EvaluationController::class, 'update'])->name('evaluation.update');
+    Route::post('/evaluation/finalize/{course}', [EvaluationController::class, 'finalize'])->name('evaluation.finalize');
 
-  Route::get('/evaluation', [EvaluationController::class, 'index'])->name('evaluation.index');
-  Route::get('/evaluation/{course}', [EvaluationController::class, 'show'])->name('evaluation.show');
-  Route::post('/evaluation/update/{course}', [EvaluationController::class, 'update'])->name('evaluation.update');
-  Route::post('/evaluation/finalize/{course}', [EvaluationController::class, 'finalize'])->name('evaluation.finalize');
+    Route::get('/syllabus/{course}', [SyllabusController::class, 'show'])->name('syllabus.show');
+    Route::get('/syllabus/edit/{course}', [SyllabusController::class, 'edit'])->name('syllabus.edit');
+    Route::post('/syllabus/store/{course}', [SyllabusController::class, 'store'])->name('syllabus.store');
+    Route::post('/syllabus/finalize/{course}', [SyllabusController::class, 'finalize'])->name('syllabus.finalize');
 
-  Route::get('/syllabus', [SyllabusController::class, 'index'])->name('syllabus.index');
-  Route::get('/syllabus/{course}', [SyllabusController::class, 'show'])->name('syllabus.show');
-  Route::get('/syllabus/edit/{course}', [SyllabusController::class, 'edit'])->name('syllabus.edit');
-  Route::any('/syllabus/store/{course}', [SyllabusController::class, 'store'])->name('syllabus.store');
-  Route::any('/syllabus/finalize/{course}', [SyllabusController::class, 'finalize'])->name('syllabus.finalize');
+    Route::get('/attendance', [AttendanceController::class, 'index'])->name('attendance.index');
 
-  Route::get('/courses', [CourseController::class, 'index'])->name('course.index');
-  Route::get('/course/{course}/students', [CourseController::class, 'students'])->name('course.students');
-  Route::get('/course/students/{student}', [CourseController::class, 'show'])->name('course.student.show');
+    Route::get('/', [CourseController::class, 'index'])->name('index');
+    Route::get('/{course}/students', [CourseController::class, 'students'])->name('students');
+    Route::get('/students/{student}', [CourseController::class, 'show'])->name('student.show');
+  });
+
+  Route::view('/advisors', 'it.advisors')->name('advisors'); //[CourseController::class, 'index'])->name('course.index');
 
 
   Route::get('/photo/{accountType}/{image}.{dim}', function ($accountType, $image, $dim) {

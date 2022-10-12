@@ -14,7 +14,13 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register()
     {
-        //
+        $this->app->singleton('currentSemester', function () {
+            return \App\Models\Semester::query()
+                ->where('start_date', '<', now())
+                ->where('end_date', '>', now())
+                ->orderByDesc('id')
+                ->first();
+        });
     }
 
     /**

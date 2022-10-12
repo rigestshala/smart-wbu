@@ -4,25 +4,32 @@ namespace App\Http\Controllers;
 
 use App\Models\Course;
 use App\Models\Student;
-use Illuminate\Http\Request;
+use App\Models\StudentCourse;
 
 class CourseController extends Controller
 {
     public function index()
     {
+        $lecturer = auth()->user()->person;
+        $semester = app()->make('currentSemester');
 
-        $courses = Course::where('department_id', 7)->orderBy('id', 'DESC')->paginate(20);
+        $courses = $lecturer->courses;
 
-        return view('courses.students.index', compact('courses'));
+        return view('courses.index', compact('courses'));
     }
 
     public function students(Course $course)
     {
 
-        // $students = StudentCourse::with('student')->where('course_id', $course->id)->get();
-        // dd($course->students->id);
-        // dd($students);
-        return view('courses.students.students')->with(['course' => $course]);
+        $students = StudentCourse::query()
+            ->has('student')
+            ->with('student')
+            ->where('course_id', $course->id)
+            ->get()
+            ->sortBy(['student.first_name', 'student.last_name'])
+            ->map(fn ($s) => $s->student);
+
+        return view('courses.students.students')->with(['students' => $students]);
     }
 
     public function show(Student $student)

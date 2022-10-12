@@ -2,12 +2,13 @@
 
 namespace App\Models;
 
+use App\Custom\HasFullName;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Personnel extends Model
 {
-    use HasFactory;
+    use HasFactory, HasFullName;
 
     public static $title = [0 => 'Mr', 1 => 'Mrs', 2 => 'PhD', 3 => 'Msc', 4 => 'MA', 5 => 'BA'];
 
@@ -88,6 +89,25 @@ class Personnel extends Model
     public function contact(): \Illuminate\Database\Eloquent\Relations\HasOne
     {
         return $this->hasOne(PersonnelContact::class);
+    }
+
+    /**
+     * Scope a query to only include popular users.
+     *
+     * @param  \Illuminate\Database\Eloquent\Builder  $query
+     * @return \Illuminate\Database\Eloquent\Builder
+     */
+    // public function scopeCurrent($query)
+    // {
+    //     return $query->where('courses.semester_id', app()->make('currentSemester')->id);
+    // }
+
+    /**
+     * The courses that belong to the personnel.
+     */
+    public function courses()
+    {
+        return $this->belongsToMany(Course::class, 'personnel_courses')->where('courses.semester_id', app()->make('currentSemester')->id);
     }
 
     public function user()

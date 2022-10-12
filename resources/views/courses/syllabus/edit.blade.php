@@ -27,10 +27,8 @@
     <div  class="flex flex-col lg:flex-row">
         <div class="flex flex-col-reverse lg:flex-row w-full gap-5">
             <div class="table-container w-full lg:w-4/5">
-                <form action="{{ route('syllabus.store', $course->id) }}" method="POST" id="form">
+                <form action="{{ route('course.syllabus.store', $course->id) }}" method="POST" id="form">
                     @csrf
-                    @method('PATCH')
-
                     @foreach(['general_info', 'materials', 'description', 'objectives', 'core_concepts', 'outline_albanian', 'outline_english', 'outcome_albanian', 'outcome_english', 'additional_notes',] as $key)
                         <div class="mx-auto" x-show="tab == '{{ $key }}'">
                             @include("courses.syllabus.tabs.{$key}")
@@ -41,7 +39,7 @@
                         <template x-if="!syllabusLocked">
                             <div>
                                 <x-success-button type="submit">Save draft</x-success-button>
-                                <a href="#" x-on:click="showFinalizeModal() && (clickedButton = finalizeButton)" class="duration-300  font-bold py-2.5 px-4 rounded-lg bg-blue-500 hover:bg-blue-600 text-gray-50">Finalize</a>
+                                <a href="#" x-on:click="showFinalizeModal()" class="duration-300  font-bold py-2.5 px-4 rounded-lg bg-blue-500 hover:bg-blue-600 text-gray-50">Finalize</a>
                             </div>
                         </template>
                     </div>
@@ -76,7 +74,7 @@
                         allowEscapeKey: false
                         }).then((result) => {
                         if (result.isConfirmed) {
-                            document.getElementById("form").setAttribute('action',"/syllabus/finalize/"+this.course_id+"/");
+                            document.getElementById("form").setAttribute('action',"/course/syllabus/finalize/"+this.course_id+"/");
                             document.getElementById("form").submit();
                         }
                         })

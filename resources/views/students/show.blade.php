@@ -6,11 +6,8 @@
                     <div class="absolute -right-2 -top-3 lg:hidden">
                         <a href="{{ route('student.edit', $student->id) }}" class="bg-blue-400 hover:bg-blue-500 shrink-0 text-gray-50 font-normal px-3 py-1.5 rounded-md mb-4">Edit student profile</a>
                     </div>
-                    <div x-data="imageViewer()">
-                        <template x-if="imageUrl">
-                            <img :src="imageUrl" class="p-5">
-                        </template>
-                    </div>
+                   
+                    <img src="https://bis.beder.edu.al/content/photos/students/mid/{{ $student->photo }}">
                     <div class="px-6 py-4">
                         <div class="flex justify-between items-center mb-4">
                             <div class="font-bold text-base">{{ $student->first_name }} {{ $student->last_name }}</div>

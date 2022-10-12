@@ -62,6 +62,14 @@ class Course extends Model
         return $this->belongsTo(Department::class);
     }
 
+    /**
+     * The personnel that belong to the course.
+     */
+    public function personnel()
+    {
+        return $this->belongsToMany(Personnel::class);
+    }
+
     public function syllabuses(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
         return $this->hasMany(Syllabus::class);
@@ -75,7 +83,7 @@ class Course extends Model
         return $this->hasOne(Syllabus::class)->where('lang_id', 2);
     }
 
-    public function students(): \Illuminate\Database\Eloquent\Relations\HasMany
+    public function studentCourses(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
         return $this->hasMany(StudentCourse::class);
     }
@@ -90,39 +98,9 @@ class Course extends Model
         return $this->hasMany(CourseReference::class);
     }
 
-    public function getTotalEvaluationPercentAttribute()
-    {
-        return $this->midterm_count * $this->midterm_percent +
-            $this->quiz_count * $this->quiz_percent +
-            $this->project_count * $this->project_percent +
-            $this->term_project_count * $this->term_project_percent +
-            $this->lab_count * $this->lab_percent +
-            $this->attendance_count * $this->attendance_percent;
-    }
-
-    public function getFinalExamPercentAttribute()
-    {
-        return 100 - $this->TotalEvaluationPercent;
-    }
-
     public function getDurationHoursAttribute()
     {
         return $this->lecture_hour_per_week + $this->seminar_hour_per_week + $this->lab_hour_per_week;
-    }
-
-    public function getTotalWorkloadAttribute()
-    {
-        return 16 * $this->DurationHours +
-            $this->off_classrom_study_count * $this->off_classrom_study_hour +
-            $this->assignment_count * $this->assignment_hour +
-            $this->midterm_count * $this->midterm_hour +
-            $this->final_hour +
-            $this->other_count * $this->other_hour;
-    }
-
-    public function getTotalWorkloadOverTwentyFiveAttribute()
-    {
-        return $this->TotalWorkload / 25;
     }
 
     public function getSyllabusLockedAttribute()

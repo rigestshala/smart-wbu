@@ -24,6 +24,7 @@ class EvaluationController extends Controller
 
     public function update(CourseEvaluationPostRequest $request, Course $course)
     {
+        // dd($request->input());
         $sum = $request->get('midterm_count') * $request->get('midterm_percent') +
             $request->get('quiz_count') * $request->get('quiz_percent') +
             $request->get('project_count') * $request->get('project_percent') +
@@ -31,22 +32,42 @@ class EvaluationController extends Controller
             $request->get('lab_count') * $request->get('lab_percent') +
             $request->get('attendance_count') * $request->get('attendance_percent');
 
-        if ($sum > 100) throw new \Exception('Total Evaluation Percent cannot be higher than 100%!');
+        if ($sum > 100) throw new \Exception('Total Evaluation Percent cannot be higher or equal to 100%!');
 
-        $total = $request->get('off_classrom_study_count') * $request->get('off_classrom_study_hour') +
-            $request->get('assignment_count') * $request->get('assignment_hour') +
+        $assignment_count = $request->get('project_count') + $request->get('term_project_count');
+
+        $total = 16 * $course->duration_hours +
+            14 * $request->get('off_classrom_study_hour') +
+            $assignment_count * $request->get('assignment_hour') +
             $request->get('midterm_count') * $request->get('midterm_hour') +
             $request->get('final_hour') +
-            $request->get('other_count') * $request->get('other_hour') +
-            $request->get('classroom_hours') * $request->get('attendance_percent');
+            $request->get('other_count') * $request->get('other_hour');
 
         $finalExamPercent = 100 - $sum;
 
+        $totalWorkloadOverHours = intval(round($total / 25));
+
+        if (!($totalWorkloadOverHours === $course->ects)) abort(403);
+
+
         $data = $request->input();
         $course->update($data);
-        $course->final_hour = $finalExamPercent;
+        $course->final_percent = $finalExamPercent;
         $course->save();
-        return redirect()->route('evaluation.index')
-            ->with('status', 'Evaluation created successfully!');
+        return redirect()->route('course.evaluation.show', $course->id)
+            ->with('status', ['type' => 'success', 'message' => 'Evaluation created successfully!']);
+    }
+
+    public function finalize(CourseEvaluationPostRequest $request, Course $course)
+    {
+
+        $this->update($request, $course);
+
+        // lock evaluation
+        $course->is_locked = true;
+        $course->save();
+
+        return redirect()->route('course.evaluation.show', $course->id)
+            ->with('status', ['type' => 'success', 'message' => 'Evaluation finalized successfully!']);
     }
 }

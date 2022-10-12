@@ -17,22 +17,22 @@ class AdmissionApplicationController extends Controller
     {
         $order_b = [33, 27, 28, 22, 15, 26, 18, 7, 35, 36, 34, 43];
         $order_m = [38, 30, 9, 41, 42, 5, 6, 17, 16, 31, 37, 39, 40];
-    
+
         $order = array_merge($order_b, $order_m);
-    
+
         $studyPrograms = StudyProgram::active()->orderById($order)->get();
-    
+
         $nameMap = [
             22 => 'Drejtësi <em>(5 vite)</em>',
             34 => 'Financë Kontabilitet <em>(Program i ri)</em>',
         ];
-    
-        $studyPrograms= $studyPrograms->map(function($sp) use ($nameMap) {
+
+        $studyPrograms = $studyPrograms->map(function ($sp) use ($nameMap) {
             $sp->setAttribute('name', $nameMap[$sp->id] ?? $sp->name);
-            if($sp->type == 'bachelor') $sp->setAttribute('name', \Str::after($sp->name, 'Bachelor në'));
+            if ($sp->type == 'bachelor') $sp->setAttribute('name', \Str::after($sp->name, 'Bachelor në'));
             return $sp;
         });
-        return \Response::json( $studyPrograms->toJson());
+        return \Response::json($studyPrograms->toJson());
     }
 
 
@@ -40,7 +40,7 @@ class AdmissionApplicationController extends Controller
     {
         $student_scholarships = AdmissionScholarshipType::where('active', true)->get();
 
-        return \Response::json( $student_scholarships->toJson());
+        return \Response::json($student_scholarships->toJson());
     }
 
 
@@ -56,31 +56,29 @@ class AdmissionApplicationController extends Controller
             'phone' => 'required|min:1|max:255',
             'email' => 'required|email',
         ];
-    
+
         $validator = \Validator::make($request->all(), $validationRules);
-        
-        if( !$validator->passes() )
-        {
+
+        if (!$validator->passes()) {
             $errorMessage = collect([
                 'message' => 'Aplikimi nuk u krye dot!',
                 'errors' => $validator->errors()
             ]);
-    
+
             return response()->json($errorMessage->toJson(), 400);
         }
-    
-        $application = AdmissionApplication::create( $request->input() );
-    
-        $emailsToNotify = config('notify.create_application' );
-        Mail::to( ...$emailsToNotify )->send(new AdmissionApplicationMail());
-    
+
+        $application = AdmissionApplication::create($request->input());
+
+        $emailsToNotify = config('notify.create_application');
+        Mail::to(...$emailsToNotify)->send(new AdmissionApplicationMail());
+
         $program_ids = $request->input('program_ids');
-        $application->studyPrograms()->attach( $program_ids );
+        $application->studyPrograms()->attach($program_ids);
 
         $scholarship_ids = $request->input('scholarship_ids');
-        $application->admissionScholarshipTypes()->attach( $scholarship_ids );
-    
+        $application->admissionScholarshipTypes()->attach($scholarship_ids);
+
         return response()->json(['success' => 'Aplikimi u krye me sukses!']);
     }
-
 }

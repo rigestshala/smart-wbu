@@ -22,7 +22,7 @@ class PersonnelConnector extends Connector
             'personnel_title' => 'title',
             'personnel_email' => 'email',
             'deletedflag' => $this->trueIsNow('deleted_at'),
-            'personnel_employement_type' => ['employment_type',  fn($d) => $d == 1 ? 0 : 1],
+            'personnel_employement_type' => ['employment_type',  fn ($d) => $d == 1 ? 1 : 0],
             'personnel_is_academic' => '',
             'personnel_photo' => 'photo',
             'personnel_father_name' => 'father_name',

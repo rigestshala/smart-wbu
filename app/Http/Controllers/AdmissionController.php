@@ -110,6 +110,6 @@ class AdmissionController extends Controller
         $application->save();
 
         return redirect()->route('admissions.index')
-            ->with('status', 'Admission created successfully!');
+            ->with('status', ['type' => 'success', 'message' => 'Admission created successfully!']);
     }
 }

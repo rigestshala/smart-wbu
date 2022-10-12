@@ -10,6 +10,12 @@ class StudentAdvisor extends Model
 {
     use HasFactory, SoftDeletes;
 
+    protected $fillable = [
+        'student_id',
+        'personnel_id',
+    ];
+
+
     public function personnel(): \Illuminate\Database\Eloquent\Relations\BelongsTo
     {
         return $this->belongsTo(Personnel::class);

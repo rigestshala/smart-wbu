@@ -26,6 +26,7 @@ class CourseConnector extends Connector
             'term_project_count' => 'term_project_count',
             'lab_count' => 'lab_count',
             'attendance_count' => 'attendance_count',
+            'attendance_percent' => 'attendance_percent',
             'midterm_percent' => 'midterm_percent',
             'quiz_percent' => 'quiz_percent',
             'project_percent' => 'project_percent',

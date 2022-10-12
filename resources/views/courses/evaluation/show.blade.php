@@ -11,52 +11,30 @@
             class="flex flex-col-reverse lg:flex-row w-full gap-5">
     
             <div class="table-container w-full lg:w-4/5">
-                <form action="{{ route('evaluation.update', $course->id) }}" method="POST">
+                <form action="{{ route('course.evaluation.update', $course->id) }}" method="POST" id="form">
                     @csrf
-                    @php
-                        $courses = new App\Models\Course
-                    @endphp
                     @foreach(['general_info', 'evaluation', 'ects-workload'] as $key)
                         <div class="mx-auto" x-show="tab == '{{ $key }}'">
                             @include("courses.evaluation.tabs.{$key}")
                         </div>
                     @endforeach
 
-                    <div class="flex items-center justify-end space-x-3 py-4 pr-3">
-                        <button 
-                            :disabled="false" 
-                            class="duration-300 font-bold py-2 px-4 rounded-lg"
-                            type="submit">SAVE ALL
-                        </button>
-                        <a href="#"
-                            :disabled="hasErrors()"
-                            :class="{'bg-blue-500 hover:bg-blue-600 text-white':!hasErrors(), 'text-white bg-blue-300 cursor-not-allowed':hasErrors()}" 
-                            class="duration-300 font-bold py-2 px-4 rounded-lg" x-on:click="!hasErrors() && $refs.dialog.showModal()">
-                            FINALIZE
-                        </a>
-                    </div>
-                    {{-- modal --}}
-                    <dialog x-ref="dialog" class="rounded-lg max-w-2xl">
-                        <div class="flex items-center justify-between rounded-lg">
-                            <div></div>
-                            <a href="#" x-on:click="$refs.dialog.close()" class="text-gray-500 hover:text-gray-800 hover:bg-gray-200 p-1 rounded"> @svg('icons/cross', 'h-5 w-5')</a>
+                    <template x-if="!courseIsLocked">
+                        <div class="flex items-center justify-end space-x-3 py-4">
+                            <button 
+                                :disabled="hasErrors()"
+                                :class="{'bg-lime-500 hover:bg-lime-600 text-white':!hasErrors(), 'text-white bg-lime-200 cursor-not-allowed':hasErrors()}" 
+                                class="duration-300 font-bold py-2 px-4 rounded-lg"
+                                type="submit">Save draft
+                            </button>
+                            <a href="#"
+                                :disabled="hasErrors()"
+                                :class="{'bg-blue-500 hover:bg-blue-600 text-white':!hasErrors(), 'text-white bg-blue-200 cursor-not-allowed':hasErrors()}" 
+                                class="duration-300 font-bold py-2 px-4 rounded-lg" x-on:click="!hasErrors() && showFinalizeModal()">
+                                Finalize
+                            </a>
                         </div>
-                        <div class="flex justify-center">
-                            <div class="rounded-full bg-yellow-50 p-3">
-                                @svg('icons/error-circle', 'h-24 w-24 text-orange-200')
-                            </div>
-                        </div> 
-                        <div class="text-center p-5">
-                            <div class="font-semibold text-gray-500 text-lg md:text-2xl mb-5">Finalize and lock the syllabus?</div>
-                            <p class="font-normal text-lg text-gray-600 mb-2">If you finalize the syllabus,<span class="text-red-500 font-semibold"> you won't be able to update it again.</span> </p>
-                            <p class="font-normal text-lg text-gray-600 mb-2">After finalization, exams, quizzes, projects will be created based on the evaluation part of the syllabus.</p>
-                            <p class="font-normal text-lg text-gray-600 mb-3">Are you sure to finalize the syllabus and lock it for editing?</p>
-                            <div class="flex items-center justify-center gap-2">
-                                <button class="bg-blue-500 hover:bg-blue-600 rounded text-xl text-gray-50 px-4 py-1">Finalize!</button>
-                                <a href="#" x-on:click="$refs.dialog.close()" class="bg-red-500 hover:bg-red-600 rounded text-xl text-gray-50 px-4 py-1">Cancel</a>
-                            </div>
-                        </div>
-                    </dialog>
+                    </template>
                 </form>
             </div>
 
@@ -133,7 +111,7 @@
                         this.course = new WorkloadItem(16),
                         this.class_study = new WorkloadItem(14, course.off_classrom_study_hour ),
                         this.duty = new WorkloadItem(course.assignment_count, course.assignment_hour),
-                        this.midterm = new WorkloadItem(course.midterm_hour),
+                        this.midterm = new WorkloadItem(course.midterm_count, course.midterm_hour),
                         this.final_examination = new WorkloadItem(1, course.final_hour),
                         this.other = new WorkloadItem(course.other_count, course.other_hour)
                     }
@@ -143,14 +121,9 @@
                         return Object.keys(this).map(key => this[key].hours).reduce((a, b)=>a+b)
                     }
 
-                    get ECTSToHours()
-                    {
-                        return {{ $course->ects }} * 5;
-                    }
-
                     get totalOverHours()
                     {
-                        return (this.total/this.ECTSToHours).toFixed(2);
+                        return (this.total/25).toFixed(2);
                     }
 
                     get roundedTotalHours(){
@@ -159,11 +132,21 @@
 
                     isValid()
                     {
-                        return this.roundedTotalHours == {{ $course->ects }}
+                        return this.roundedTotalHours == {{ Js::from($course->ects) }}
                     }
                 }
                 function init(data){
-                    
+                    if(data.courseIsLocked){
+                        data.$nextTick(() => {
+                            const selectInputs = document.getElementById('form').querySelectorAll('select');
+                            const textareas = document.getElementById('form').querySelectorAll('textarea');
+    
+                            selectInputs.forEach(selectInput => {
+                                selectInput.setAttribute("disabled", '');
+                                selectInput.setAttribute("class", "cursor-not-allowed bg-gray-50 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5");
+                            });
+                        })   
+                    }
                     data.evaluation = new Evaluation( data.course )
                     data.workload = new Workload(data.course)
 
@@ -182,33 +165,65 @@
                             'ects_workload': function() { return !this.workload.isValid(); }
                         },
                         tab: window.location.hash ? window.location.hash.substring(1) : 'general_info',
-                        lecture_hour_per_week: {{ $course->lecture_hour_per_week }},
-                        seminar_hour_per_week: {{ $course->seminar_hour_per_week }},
-                        lab_hour_per_week: {{ $course->lab_hour_per_week }},
-                        course_ects: {{ $course->ects }},
+                        lecture_hour_per_week: {{ Js::from($course->lecture_hour_per_week) }},
+                        seminar_hour_per_week: {{ Js::from($course->seminar_hour_per_week) }},
+                        lab_hour_per_week: {{ Js::from($course->lab_hour_per_week) }},
+                        course_id: {{ Js::from($course->id) }},
+                        course_ects: {{ Js::from($course->ects) }},
+                        courseIsLocked: {{ Js::from($course->is_locked) }},
+                        showFinalizeModal(){ 
+                            Swal.fire({
+                            title: 'Finalize and lock evaluation?',
+                            html: "<span style='font-weight:500'>If you finalize</span>, <span style='color:red; font-weight: 500;'>you won't be able to update it again.</span><br>After finalization, exams, quizzes, projects will be created based on this evaluation part.</br> Are you sure to finalize evaluation and lock it for editing?",
+                            icon: 'warning',
+                            showCancelButton: true,
+                            showCloseButton: true,
+                            confirmButtonColor: '#3085d6',
+                            cancelButtonColor: '#d33',
+                            confirmButtonText: 'Finalize!',
+                            allowOutsideClick: false,
+                            allowEscapeKey: false
+                            }).then((result) => {
+                            if (result.isConfirmed) {
+                                document.getElementById("form").setAttribute('action',"/course/evaluation/finalize/"+this.course_id+"/");
+                                document.getElementById("form").submit();
+                            }
+                            })
+                        },
                         
-                        // course_midterm_hour: {{ $course->midterm_hour }},
-                        // course_assignment_count: {{ $course->assignment_count }},
-                        // course_assignment_hour: {{ $course->assignment_hour }},
-                        // course_off_classrom_study_hour: {{ $course->off_classrom_study_hour }},
-                        // course_final_hour: {{ $course->final_hour }},
-                        // course_other_count: {{ $course->other_count }},
-                        // course_other_hour: {{ $course->other_hour }},
+                        // init()
+                        // {
+                        //     if(this.courseIsLocked){
+                        //         this.$nextTick(() => {
+                        //             const inputs = document.getElementById('form').querySelectorAll('input');
+                        //             const textareas = document.getElementById('form').querySelectorAll('textarea');
+            
+                        //             inputs.forEach(input => {
+                        //                 input.setAttribute("disabled", '');
+                        //                 input.setAttribute("class", "bg-gray-200 cursor-not-allowed border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2");
+                        //             });
+                        //             textareas.forEach(textarea => {
+                        //                 textarea.setAttribute("disabled", '');
+                        //                 textarea.setAttribute("class", "bg-gray-200 cursor-not-allowed flex-1 block w-full rounded-md text-sm p-1.5 border-gray-300");
+                        //             });
+                        //         })                            
+                        //     }
+                        // },
 
                         @php
                             $evaluationDataColumns = [
                                 'midterm_count',
+                                'midterm_percent',
                                 'quiz_count',
+                                'quiz_percent',
                                 'project_count',
+                                'project_percent',
                                 'term_project_count',
+                                'term_project_percent',
                                 'lab_count',
+                                'lab_percent',
                                 'attendance_count',
                                 'attendance_percent',
-                                'midterm_percent',
-                                'quiz_percent',
-                                'project_percent',
-                                'term_project_percent',
-                                'lab_percent',
                                 'final_percent',
                             ];
 

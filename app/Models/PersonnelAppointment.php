@@ -41,6 +41,11 @@ class PersonnelAppointment extends Model
         });
     }
 
+    public function schoolUnit()
+    {
+        return $this->belongsTo(SchoolUnit::class, 'unit');
+    }
+
     public function personnel(): \Illuminate\Database\Eloquent\Relations\BelongsTo
     {
         return $this->belongsTo(Personnel::class);

@@ -55,7 +55,9 @@ class User extends Authenticatable
 
     protected function roles(): Attribute
     {
-        if (get_class($this->person) == Personnel::class) {
+        if ($this->person === null) {
+            $roles = [];
+        } else if (get_class($this->person) == Personnel::class) {
 
             $positions = \DB::table('personnel_appointments')
                 ->where('personnel_id', $this->person->id)

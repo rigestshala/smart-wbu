@@ -53,6 +53,7 @@ class BisSeeder extends Seeder
         \App\Connectors\StudentCourseRegistrationConnector::run();
         \App\Connectors\SemesterCourseRegistrationConnector::run();
         \App\Connectors\StudentCourseRegistrationMessageConnector::run();
+        \App\Connectors\PersonnelCourseConnector::run();
 
 
 

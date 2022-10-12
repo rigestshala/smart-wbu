@@ -156,4 +156,11 @@ class Connector
     {
         return [$column, fn ($type) => $type == 1 ? 'registration' : 'add drop'];
     }
+
+
+    //this function is for personnel_courses, role_type column.
+    protected function oneIsLecturer($column)
+    {
+        return [$column, fn ($role) => $role == 1 ? 'lecturer' : ($role == 2 ? 'assistant' : 'guest')];
+    }
 }

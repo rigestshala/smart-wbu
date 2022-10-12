@@ -71,6 +71,12 @@ class StudentConnector extends Connector
             'current_class' => '',
             'suspended' => '',
             'matriculation_register_no' => '',
+            'status' => ['status', function ($status) {
+                if ($status == 1) return 'ongoing';
+                else if ($status == 2) return 'terminated';
+                else if ($status == 3) return 'exchange';
+                else if ($status == 4) return 'graduated';
+            }]
         ];
     }
 }

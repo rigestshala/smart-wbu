@@ -54,7 +54,7 @@ return new class extends Migration
             $table->integer('grades_finalized')->default(0);
             $table->integer('ref_id')->nullable();
             $table->integer('version_id')->nullable();
-            $table->boolean('is_locked')->nullable();
+            $table->boolean('is_locked')->nullable()->default(false);
 
             $table->timestamps();
             $table->softDeletes();

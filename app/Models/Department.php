@@ -24,4 +24,9 @@ class Department extends Model
     {
         return $this->hasMany(Course::class);
     }
+
+    public function schoolUnit()
+    {
+        return $this->hasOne(SchoolUnit::class);
+    }
 }

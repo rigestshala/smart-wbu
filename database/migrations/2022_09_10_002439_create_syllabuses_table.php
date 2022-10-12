@@ -20,7 +20,7 @@ return new class extends Migration
             $table->text('course_desc')->nullable();
             $table->text('course_objective')->nullable();
             $table->integer('lang_id')->unsigned()->default(1);
-            $table->boolean('is_locked')->default(0);
+            $table->boolean('is_locked')->default(false);
             $table->text('basic_concepts')->nullable();
             $table->text('lecturer_notes')->nullable();
 

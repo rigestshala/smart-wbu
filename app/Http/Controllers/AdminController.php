@@ -22,6 +22,6 @@ class AdminController extends Controller
         if ($user === null) abort(404);
 
         \Auth::login($user);
-        return redirect()->route('login')->with('status', 'You impersonated successfully!');
+        return redirect()->route('login')->with('status', ['type' => 'success', 'message' => 'You impersonated successfully!']);
     }
 }

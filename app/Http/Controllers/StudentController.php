@@ -19,7 +19,7 @@ class StudentController extends Controller
     public function index()
     {
 
-        $students = Student::with('studyProgram')->orderBy('id', 'desc')->paginate(20);
+        $students = Student::with('studyProgram')->orderBy('first_name', 'asc')->orderBy('last_name', 'asc')->paginate(20);
 
         return view('students.index', compact('students'));
     }

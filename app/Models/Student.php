@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Custom\HasFullName;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Carbon\Carbon;
@@ -12,7 +13,7 @@ use Str;
 
 class Student extends Model
 {
-    use HasFactory, SoftDeletes;
+    use HasFactory, SoftDeletes, HasFullName;
 
     public static $gender = ['Female', 'Male'];
 
@@ -98,7 +99,7 @@ class Student extends Model
         return $this->belongsTo(Country::class, 'birthplace_country_id');
     }
 
-    public function courses(): \Illuminate\Database\Eloquent\Relations\HasMany
+    public function studentCourses(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
         return $this->hasMany(StudentCourse::class);
     }
@@ -118,6 +119,7 @@ class Student extends Model
     {
         return AcademicYear::where('start_date', '<=', $this->reg_date->toDateString())->where('end_date', '>=', $this->reg_date->toDateString())->first();
     }
+
 
     public function getAdvisorAttribute()
     {
