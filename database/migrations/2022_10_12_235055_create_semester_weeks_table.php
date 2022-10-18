@@ -18,7 +18,8 @@ return new class extends Migration
             $table->integer('semester_id')->unsigned();
             $table->date('start_date')->nullable();
             $table->date('end_date')->nullable();
-            $table->smallInteger('week_order');
+            $table->smallInteger('order');
+            $table->string('type')->nullable()->default(null);
 
             $table->timestamps();
             $table->softDeletes();

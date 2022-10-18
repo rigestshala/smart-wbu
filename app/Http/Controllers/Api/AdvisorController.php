@@ -36,7 +36,7 @@ class AdvisorController extends Controller
     {
         return $program
             ->students()
-            ->where('status', 'on going')
+            ->where('status', 'ongoing')
             ->get()
             ->map(fn ($s) => collect($s->only('id', 'number', 'fullname', 'email', 'reg_date', 'photo'))
                 ->put('advisor', $s->advisor->personnel->only('id', 'fullname')));

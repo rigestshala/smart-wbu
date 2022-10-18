@@ -231,7 +231,19 @@
                 </a>
     
                 @if (true)
-                <div x-data="{open:false}" class="block" x-cloak>
+                <div x-data="{
+                    open: true, 
+                    uri: {{ Js::from(request()->routeIs('student*')) }},
+                    stayOpen(){
+                        if(this.uri){
+                            this.open = true;
+                        }else{
+                            this.open = false;
+                        }
+                        return this.open;
+                    }
+                }"
+                x-init="stayOpen()" class="block" x-cloak>
                     <div class="text-gray-300 bg-slate-900 hover:bg-slate-800 hover:cursor-pointer hover:text-white group flex items-center px-2 text-sm font-medium rounded-lg">
                         <button x-on:click="open=!open" class="flex flex-grow items-center justify-between py-2">
                             <div class="flex items-center">
@@ -245,14 +257,20 @@
                     </div>
                     <div x-show="open" x-collapse.duration.500ms>
                         <div class="">
-                            <div class="text-gray-300 bg-slate-900 hover:bg-slate-800 hover:cursor-pointer hover:text-white group flex items-center px-2 py-2 text-sm font-medium rounded-lg my-1">
+                            <a href="{{ route('admissions.index') }}"
+                                class="{{ request()->routeIs('admissions*') ? 
+                                ' text-white bg-slate-900 bg-slate-800 border border-transparent hover:cursor-pointer group flex items-center px-2 py-2 text-sm font-medium rounded-lg my-1' : 
+                                'text-gray-300 bg-slate-900 hover:bg-slate-800 hover:cursor-pointer hover:text-white group flex items-center px-2 py-2 text-sm font-medium rounded-lg my-1' }}">
                                 @svg('icons/right-arrow', 'text-gray-400 animate-pulse group-hover:text-gray-300 mr-4 flex-shrink-0 h-5 w-5')
-                                <a href="{{ route('admissions.index') }}">Registrations</a>
-                            </div>
-                            <div class="text-gray-300 bg-slate-900 hover:bg-slate-800 hover:cursor-pointer hover:text-white group flex items-center px-2 py-2 text-sm font-medium rounded-lg my-1">
+                                Registrations
+                            </a>
+                            <a href="{{ route('student.index') }}"
+                                class="{{ request()->routeIs('student*') ? 
+                                ' text-white bg-slate-900 bg-slate-800 border border-transparent hover:cursor-pointer group flex items-center px-2 py-2 text-sm font-medium rounded-lg my-1' : 
+                                'text-gray-300 bg-slate-900 hover:bg-slate-800 hover:cursor-pointer hover:text-white group flex items-center px-2 py-2 text-sm font-medium rounded-lg my-1' }}">
                                 @svg('icons/right-arrow', 'text-gray-400 animate-pulse group-hover:text-gray-300 mr-4 flex-shrink-0 h-5 w-5')
-                                <a href="{{ route('student.index') }}">Students</a>
-                            </div>
+                                Students
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -351,7 +369,7 @@
                             </div>
                             <div class="text-gray-300 bg-slate-900 hover:bg-slate-800 hover:cursor-pointer hover:text-white group flex items-center px-2 py-2 text-sm font-medium rounded-lg my-1">
                                 @svg('icons/right-arrow', 'text-gray-400 animate-pulse group-hover:text-gray-300 mr-4 flex-shrink-0 h-5 w-5')
-                                <a href="{{ route('course.attendance.index') }}">Attendance</a>
+                                <a href="$">Attendance</a>
                             </div>
                             <div class="text-gray-300 bg-slate-900 hover:bg-slate-800 hover:cursor-pointer hover:text-white group flex items-center px-2 py-2 text-sm font-medium rounded-lg my-1">
                                 @svg('icons/right-arrow', 'text-gray-400 animate-pulse group-hover:text-gray-300 mr-4 flex-shrink-0 h-5 w-5')

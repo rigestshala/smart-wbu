@@ -97,10 +97,10 @@ class Personnel extends Model
      * @param  \Illuminate\Database\Eloquent\Builder  $query
      * @return \Illuminate\Database\Eloquent\Builder
      */
-    // public function scopeCurrent($query)
-    // {
-    //     return $query->where('courses.semester_id', app()->make('currentSemester')->id);
-    // }
+    public function scopeCurrent($query)
+    {
+        return $query->where('courses.semester_id', app()->make('currentSemester')->id);
+    }
 
     /**
      * The courses that belong to the personnel.

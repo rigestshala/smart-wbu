@@ -24,4 +24,12 @@ class Semester extends Model
     {
         return $this->hasMany(Syllabus::class);
     }
+
+    /**
+     * Get the weeks for the semester.
+     */
+    public function weeks()
+    {
+        return $this->hasMany(SemesterWeek::class);
+    }
 }

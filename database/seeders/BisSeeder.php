@@ -35,6 +35,19 @@ class BisSeeder extends Seeder
         \App\Connectors\PersonnelLanguageInfoConnector::run();
         \App\Connectors\PersonnelTrainingInfoConnector::run();
         \App\Connectors\PersonnelEducationInfoConnector::run();
+        \App\Models\User::withTrashed()->with('person')->orderBy('id')->each(function ($u) {
+            if ($u->person) $u->update(['email' => $u->person->email, 'password' => \Hash::make('password')]);
+        });
+
+        \DB::connection('bis')
+            ->table('personnel')
+            ->select('personnel_id', 'personnel_secondary_email')
+            ->whereNotNull('personnel_secondary_email')
+            ->orderBy('personnel_id')
+            ->each(function ($p) {
+                \App\Models\Personnel::find($p->personnel_id)->contact()
+                    ->update(['personal_email' => $p->personnel_secondary_email]);
+            });
         \App\Connectors\AcademicYearConnector::run();
         \App\Connectors\UniversityFeeConnector::run();
         \App\Connectors\SemesterConnector::run();
@@ -56,21 +69,6 @@ class BisSeeder extends Seeder
         \App\Connectors\PersonnelCourseConnector::run();
         \App\Connectors\SemesterWeekConnector::run();
 
-
-
-        \App\Models\User::withTrashed()->with('person')->orderBy('id')->each(function ($u) {
-            if ($u->person) $u->update(['email' => $u->person->email, 'password' => \Hash::make('password')]);
-        });
-
-        \DB::connection('bis')
-            ->table('personnel')
-            ->select('personnel_id', 'personnel_secondary_email')
-            ->whereNotNull('personnel_secondary_email')
-            ->orderBy('personnel_id')
-            ->each(function ($p) {
-                \App\Models\Personnel::find($p->personnel_id)->contact()
-                    ->update(['personal_email' => $p->personnel_secondary_email]);
-            });
 
         \DB::connection('bis')
             ->table('admission_form')

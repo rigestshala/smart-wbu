@@ -33,7 +33,7 @@
               </a>
             </div>
             <div class="w-0 flex-1 flex pl-3">
-              <a href="tel:+1-202-555-0170" class="relative w-0 flex-1 inline-flex items-start group justify-start py-4 text-sm text-gray-500 hover:font-semibold border border-transparent rounded-br-lg hover:text-gray-500">
+              <a href="{{ route('course.attendance.index', $course->id) }}" class="relative w-0 flex-1 inline-flex items-start group justify-start py-4 text-sm text-gray-500 hover:font-semibold border border-transparent rounded-br-lg hover:text-gray-500">
                 @svg('icons/users', 'w-5 h-5 text-gray-500 group-hover:text-gray-600')
                 <span class="ml-3">Attendance</span>
               </a>

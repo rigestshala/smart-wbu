@@ -9,4 +9,13 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class SemesterWeek extends Model
 {
     use HasFactory, SoftDeletes;
+
+
+    /**
+     * Get the semester that owns the week.
+     */
+    public function semester()
+    {
+        return $this->belongsTo(Semester::class);
+    }
 }
