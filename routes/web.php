@@ -76,7 +76,11 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/students/{student}', [CourseController::class, 'show'])->name('student.show');
   });
 
-  Route::view('/advisors', 'it.advisors')->name('advisors'); //[CourseController::class, 'index'])->name('course.index');
+  Route::view('/advisors', 'it.advisors')->name('advisors');
+
+  Route::view('/advisor/students', 'personnel.advisor.students')->name('advisor.students');
+  Route::get('advisor-students', [PersonnelController::class, 'getAdvisorStudents']);
+  Route::get('advisor/student/{student}', [PersonnelController::class, 'studentDetails'])->name('advisor.student.details');
 
 
   Route::get('/photo/{accountType}/{image}.{dim}', function ($accountType, $image, $dim) {

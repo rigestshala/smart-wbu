@@ -104,6 +104,16 @@ class Student extends Model
         return $this->hasMany(StudentCourse::class);
     }
 
+    public function studentAdvisor(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(StudentAdvisor::class);
+    }
+
+    public function studentAdvisors(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(StudentAdvisor::class);
+    }
+
     public function nationality()
     {
         // TODO: should be citizenship, but only after migration is updated to have citizenship_id

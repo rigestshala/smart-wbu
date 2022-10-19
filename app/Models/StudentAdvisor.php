@@ -20,4 +20,9 @@ class StudentAdvisor extends Model
     {
         return $this->belongsTo(Personnel::class);
     }
+
+    public function student(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    {
+        return $this->belongsTo(Student::class);
+    }
 }

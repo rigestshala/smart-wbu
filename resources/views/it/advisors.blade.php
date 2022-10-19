@@ -46,7 +46,7 @@
                 <select id="years" class="w-full rounded-md border border-gray-300 bg-white py-2 pl-3 pr-12 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500 sm:text-sm"
                     x-model="selectedFilterYear">
                     <option selected disabled>Choose a year</option>
-                    <option selected x-bind:value="null">All Years</option>
+                    <option selected value="all">All Years</option>
                     <template x-for="year in availableYears">
                         <option x-bind:value="year" x-text="year"></option>
                     </template>
@@ -378,6 +378,8 @@
                 },
                 get filteredStudents(){
                     if(this.selectedFilterYear === null) return this.students;
+
+                    if(this.selectedFilterYear === 'all') return this.students;
 
                     return this.students.filter(s => s.reg_year == this.selectedFilterYear);
                 },

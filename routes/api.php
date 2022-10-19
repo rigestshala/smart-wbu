@@ -22,8 +22,7 @@ Route::post('apliko', [AdmissionApplicationController::class, 'createApplication
 
 Route::get('scholarships', [AdmissionApplicationController::class, 'getScholarships']);
 
-
-//advisor routes
+//it advisors routes
 Route::get('study-programs', [AdvisorController::class, 'getPrograms']);
 
 Route::get('program-lecturers/{program}', [AdvisorController::class, 'getProgramLecturers']);

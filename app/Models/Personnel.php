@@ -110,6 +110,11 @@ class Personnel extends Model
         return $this->belongsToMany(Course::class, 'personnel_courses')->where('courses.semester_id', app()->make('currentSemester')->id);
     }
 
+    public function studentAdvisors(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(StudentAdvisor::class);
+    }
+
     public function user()
     {
         return $this->morphOne(User::class, 'person');

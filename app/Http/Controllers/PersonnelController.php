@@ -6,10 +6,12 @@ use App\Models\Personnel;
 use App\Services\PhotoSaverService;
 use Illuminate\Support\Facades\DB;
 use App\Models\Country;
+use App\Models\Student;
 use Illuminate\Validation\Rule;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
 use App\Http\Requests\PersonnelPostRequest;
+use App\Models\StudentAdvisor;
 
 class PersonnelController extends Controller
 {
@@ -150,6 +152,36 @@ class PersonnelController extends Controller
             ->with('status', 'Personnel updated successfully!');
     }
 
+    public function getAdvisorStudents()
+    {
+        return StudentAdvisor::query()
+            ->with(['student' => function ($query) {
+                $query->where('status', 'ongoing');
+            }])
+            ->where('personnel_id', auth()->user()->person->id)
+            ->get()
+            ->sortBy(['student.first_name', 'student.last_name'])
+            ->map(fn ($s) => $s->student)->filter()
+            ->map(fn ($s) => collect($s->only('id', 'number', 'fullname', 'email', 'reg_date', 'photo', 'status'))
+                ->put('study_program_name', $s->studyProgram->name));
+    }
+
+
+
+    public function studentDetails(Student $student)
+    {
+        $randomStudents = StudentAdvisor::query()
+            ->with(['student' => function ($query) {
+                $query->where('status', 'ongoing');
+            }])
+            ->where('personnel_id', auth()->user()->person->id)
+            ->inRandomOrder()->limit(4)->get()
+            ->sortBy(['student.first_name', 'student.last_name'])
+            ->map(fn ($s) => $s->student)->filter();
+
+        return view('personnel.advisor.student-details', compact('randomStudents'))->with(['student' => $student]);
+    }
+
     private function updateRelationship(Personnel $personnel, $data, string $relationshipName)
     {
         $relationshipData = $data ?? [];
@@ -164,6 +196,7 @@ class PersonnelController extends Controller
             $personnel->{$relationshipName}()->updateOrCreate(Arr::only($rel, 'id'), $rel);
         }
     }
+
 
     private function validatePersonnel($id = null)
     {
