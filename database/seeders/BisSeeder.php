@@ -68,6 +68,7 @@ class BisSeeder extends Seeder
         \App\Connectors\StudentCourseRegistrationMessageConnector::run();
         \App\Connectors\PersonnelCourseConnector::run();
         \App\Connectors\SemesterWeekConnector::run();
+        \App\Connectors\AdmissionConnector::run();
 
 
         \DB::connection('bis')

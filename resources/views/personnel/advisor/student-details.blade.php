@@ -3,7 +3,7 @@
         <article>
           <div>
             <div>
-              <img class="h-32 w-full rounded-lg object-cover lg:h-48" src="{{ asset('gradient-bg.jpg') }}" alt="">
+              <img class="h-32 w-full rounded-2xl object-cover lg:h-48" src="{{ asset('gradient-bg.jpg') }}" alt="">
             </div>
             <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
               <div class="-mt-12 sm:-mt-16 sm:flex sm:items-end sm:space-x-5">

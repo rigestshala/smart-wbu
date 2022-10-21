@@ -111,7 +111,7 @@ class Connector
 
     protected function twoIsFalse($column)
     {
-        return [$column, fn ($d) => $d == 2 ? true : false];
+        return [$column, fn ($d) => $d == 2 ? false : true];
     }
 
     protected function zeroIsFalse($column)

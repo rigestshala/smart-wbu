@@ -16,10 +16,10 @@ return new class extends Migration
         Schema::create('admissions', function (Blueprint $table) {
             $table->id();
             $table->integer('admission_application_id')->unsigned();
-            $table->string('first_name');
-            $table->string('last_name');
-            $table->string('father_name')->nullable();
-            $table->string('gender');
+            $table->string('first_name', 100);
+            $table->string('last_name', 100);
+            $table->string('father_name', 100)->nullable();
+            $table->boolean('gender');
             $table->date('birthdate');
             $table->string('birthplace_district')->nullable();
             $table->string('birthplace_municipality')->nullable();

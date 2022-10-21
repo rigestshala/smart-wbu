@@ -30,7 +30,7 @@
                                     <img class="rounded" src="https://bis.beder.edu.al/content/photos/students/thumb/{{ $student->photo }}" alt="">
                                 </div>
                                 <div class="ml-4">
-                                    <div class="font-medium text-gray-900"> {{ $student->first_name }} {{ $student->last_name }}</div>
+                                    <div class="font-medium text-gray-900"> {{ $student->fullname }}</div>
                                     <div class="text-gray-500">{{ $student->email }}</div>
                                 </div>
                                 </div>

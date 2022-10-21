@@ -26,7 +26,6 @@
                             <div class="pl-0.5 pb-0.5 shrink-0">Reg. Year </div> 
                             <select id="years" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-0.5"
                             x-model="selectedFilterYear">
-                                <option selected disabled>Choose a year</option>
                                 <option selected value="all">all years</option>
                                 <template x-for="year in availableYears">
                                     <option x-bind:value="year" x-text="year"></option>
