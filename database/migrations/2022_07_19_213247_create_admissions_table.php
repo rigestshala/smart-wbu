@@ -55,7 +55,7 @@ return new class extends Migration
             $table->integer('family_address_country_id')->unsigned()->nullable();
 
 
-            $table->decimal('discount_percent', 3, 2)->default('0.00')->nullable();
+            $table->decimal('discount_percent', 5, 2)->default('0.00')->nullable();
             $table->integer('scholarship_id')->unsigned()->nullable();
             $table->decimal('scholarship_percent', 5, 2)->default('0.00')->nullable();
 
