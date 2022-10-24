@@ -69,20 +69,17 @@ class BisSeeder extends Seeder
         \App\Connectors\PersonnelCourseConnector::run();
         \App\Connectors\SemesterWeekConnector::run();
         \App\Connectors\AdmissionConnector::run();
+        \App\Connectors\BookLendingConnector::run();
 
 
-        \DB::connection('bis')
-            ->table('admission_form')
-            ->select('admission_form_id', 'interested_program_ids')
-            ->orderBy('admission_form_id')
-            ->each(function ($a) {
-                $program_ids = \Str::of($a->interested_program_ids ?? '')->split('/,/')->filter();
-                if (empty($program_ids)) return;
+        \DB::connection('bis')->table('admission_form')->select('admission_form_id', 'interested_program_ids')->orderBy('admission_form_id')->each(function ($a) {
+            $program_ids = \Str::of($a->interested_program_ids ?? '')->split('/,/')->filter();
+            if (empty($program_ids)) return;
 
-                $application = \App\Models\AdmissionApplication::find($a->admission_form_id);
-                if (!$application) return;
+            $application = \App\Models\AdmissionApplication::find($a->admission_form_id);
+            if (!$application) return;
 
-                $application->studyPrograms()->attach($program_ids);
-            });
+            $application->studyPrograms()->attach($program_ids);
+        });
     }
 }
