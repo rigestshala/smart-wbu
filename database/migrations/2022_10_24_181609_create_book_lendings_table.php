@@ -17,7 +17,7 @@ return new class extends Migration
         Schema::create('book_lendings', function (Blueprint $table) {
             $table->id();
             $table->integer('borrower_id')->unsigned();
-            $table->string('user_type');
+            $table->string('user_type')->nullable();
             $table->string('person_name')->nullable();
             $table->integer('inventory_id')->default(0);
             $table->string('book_title')->nullable();
@@ -29,7 +29,6 @@ return new class extends Migration
             $table->date('date_last_notified')->nullable();
             $table->integer('notification_count')->default(0);
             $table->string('inventory_no')->nullable();
-            $table->string('user_variety')->nullable();
 
             $table->timestamps();
             $table->softDeletes();

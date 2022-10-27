@@ -164,11 +164,6 @@ class Connector
         return [$column, fn ($role) => $role == 1 ? 'lecturer' : ($role == 2 ? 'assistant' : 'guest')];
     }
 
-    //this function is for borrowed_books table, user_type column.
-    protected function oneIsPersonnel($column)
-    {
-        return [$column, fn ($type) => $type == 1 ? 'App\Models\Personnel' : 'App\Models\Student'];
-    }
     //this function is for borrowed_books table, status column.
     protected function oneIsTaken($column)
     {

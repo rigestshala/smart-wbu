@@ -14,7 +14,7 @@ class BookLendingConnector extends Connector
         return [
             'lib_holding_id' => 'id',
             'lib_internal_id' => 'borrower_id',
-            'lib_user_type' => $this->oneIsPersonnel('user_type'),
+            'user_variety' => 'user_type',
             'lib_person_name' => 'person_name',
             'lib_inventory_id' => 'inventory_id',
             'lib_book_title' => 'book_title',
@@ -27,7 +27,6 @@ class BookLendingConnector extends Connector
             'lib_date_last_notify' => 'date_last_notified',
             'lib_notification_count' => 'notification_count',
             'lib_inventory_no' => 'inventory_no',
-            'user_variety' => 'user_variety',
         ];
     }
 }
