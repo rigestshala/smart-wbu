@@ -4,6 +4,10 @@ namespace App\Console\Commands;
 
 use Illuminate\Console\Command;
 
+use GuzzleHttp\Client;
+use \GuzzleHttp\Psr7\Request;
+
+
 class SyncStudents extends Command
 {
     /**
@@ -27,7 +31,25 @@ class SyncStudents extends Command
      */
     public function handle()
     {
+        ob_start();
         \App\StudentConnector\StudentConnector::run();
+        $out = ob_get_contents();
+
+        $client = new Client();
+        $options = [
+        'multipart' => [
+            [
+            'name' => 'payload',
+            'contents' => json_encode([
+                "text" => "newbis-sync-students: " . json_encode($out),
+                "channel" => "#operations",
+                "icon_emoji" => ":wrench:",
+            ]),
+            ]
+        ]];
+        $request = new Request('POST', 'https://hooks.slack.com/services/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');
+        $res = $client->sendAsync($request, $options)->wait();
+
         return 0;
     }
 }
