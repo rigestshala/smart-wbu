@@ -19,6 +19,7 @@ use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AdmissionController;
 use App\Http\Controllers\AttendanceController;
 use App\Http\Controllers\CourseController;
+use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\FeeController;
 use App\Http\Controllers\EvaluationController;
 use App\Http\Controllers\SyllabusController;
@@ -26,6 +27,16 @@ use Illuminate\Support\Facades\Auth;
 use Intervention\Image\Facades\Image;
 use App\Services\GoogleService;
 use Barryvdh\DomPDF\Facade\Pdf;
+use Laravel\Socialite\Facades\Socialite;
+ 
+Route::get('/redirect', [LoginController::class, 'redirectGoogleAuth'])->name('redirectGoogleAuth'); 
+Route::get('/callback', [LoginController::class, 'googleCallback'])->name('googleCallback');
+
+Route::get('/auth/callback', function () {
+    $user = Socialite::driver('google')->user();
+    dd($user);
+    // $user->token
+});
 
 Route::get('/', function () {
   return redirect()->route('login');
@@ -98,9 +109,10 @@ Route::middleware(['auth'])->group(function () {
 
 Auth::routes(['register' => false]);
 
-Route::view('/impersonate', 'impersonate')->name('impersonate');
-Route::post('/impersonate', [AdminController::class, 'impersonate'])->name('impersonate');
-
+Route::middleware(['admin'])->group(function () {
+  Route::view('/impersonate', 'impersonate')->name('impersonate');
+  Route::post('/impersonate', [AdminController::class, 'impersonate'])->name('impersonate');
+});
 
 Route::get('google', function (GoogleService $googleService) {
   $service = new \Google\Service\Directory($googleService->client);

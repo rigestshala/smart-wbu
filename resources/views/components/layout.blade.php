@@ -10,57 +10,6 @@
 
 </head>
 <body class="h-full">
-    {{-- @if( true || Auth::user() )
-    <div class="flex relative md:max-h-screen md:overflow-hidden">
-        <x-menu></x-menu>
-        <div class="relative flex flex-col flex-grow w-full md:w-9/12 lg:w-9/12">
-
-            <div class="md:shadow-md md:z-20">
-                <!-- Top Menu -->
-                <x-top></x-top>
-            </div>
-
-            <!-- Content -->
-            <div class="flex flex-col md:overflow-y-scroll" style="min-height: calc(100vh - 4rem);">
-
-                 <!-- Breadcrumbs -->
-                <x-breadcrumbs :title="$title"></x-breadcrumbs>
-
-                <div class="px-8 md:pt-8 py-16"> --}}
-                    {{-- <div class="flex justify-between items-center mb-8">
-                        @if(isset($title))
-                            <h2 class="text-2xl font-medium">{{ $title }}</h2>
-                        @endif
-            
-                        @if(isset($action))
-                            {{ $action }}
-                        @endif
-                    </div> --}}
-                    {{-- <x-status></x-status>
-
-                    {{ $slot }}
-                </div>
-            </div>
-        </div>
-    </div>
-    @else
-        @yield('login')
-    @endif
-
-    @yield('scripts') --}}
-
-    
-   
-    
-    
-
-
-
-
-
-
-
-
     @if( true || Auth::user() )
     <div x-data="{mobileMenuOpen: false, profileDropdownOpen: false}">
        <x-new-menu></x-new-menu>

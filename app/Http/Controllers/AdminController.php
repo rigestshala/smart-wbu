@@ -12,10 +12,6 @@ class AdminController extends Controller
 
         $request->validate([]);
 
-        // save
-
-        $request->validate([]);
-
         $email = $request->input('email');
         $user = User::firstWhere('email', $email);
 

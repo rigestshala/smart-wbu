@@ -41,7 +41,7 @@ class SyncStudents extends Command
             [
             'name' => 'payload',
             'contents' => json_encode([
-                "text" => "newbis-sync-students: " . json_encode($out),
+                "text" => "newbis-sync-students: " . $out,
                 "channel" => "#operations",
                 "icon_emoji" => ":wrench:",
             ]),

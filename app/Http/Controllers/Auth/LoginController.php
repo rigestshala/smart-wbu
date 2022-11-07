@@ -5,6 +5,9 @@ namespace App\Http\Controllers\Auth;
 use App\Http\Controllers\Controller;
 use App\Providers\RouteServiceProvider;
 use Illuminate\Foundation\Auth\AuthenticatesUsers;
+use Laravel\Socialite\Facades\Socialite;
+use Illuminate\Support\Facades\Auth;
+use App\Models\User;
 use Illuminate\Http\Request;
 
 class LoginController extends Controller
@@ -37,5 +40,51 @@ class LoginController extends Controller
     public function __construct()
     {
         $this->middleware('guest')->except('logout');
+    }
+
+
+    /**
+     * Redirect the user to the Google authentication page.
+    *
+    * @return \Illuminate\Http\Response
+    */
+    public function redirectGoogleAuth()
+    {
+        return Socialite::driver('google')->redirect();
+    }
+
+
+    /**
+     * Obtain the user information from Google.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function googleCallback()
+    {
+        try {
+            $googleUser = Socialite::driver('google')->user();
+        } catch (\Exception $e) {
+            return $e->getMessage();
+        }
+
+        $superadmins = explode(',', env('superadmins'));
+        if( in_array($googleUser->email, $superadmins))
+        {
+            session()->put('superadmin', true);
+            return redirect()->route('impersonate');
+        }
+    
+        $user = User::firstWhere('email', $googleUser->email);
+        if($user)
+        {
+            Auth::login($user);
+            return redirect()->route('student.index');
+        }
+
+
+        return redirect()->route('login')->with([
+            'error' => "This google account was not recognized by system. Please try another account!",
+        ]);
+       
     }
 }
