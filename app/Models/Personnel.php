@@ -5,10 +5,11 @@ namespace App\Models;
 use App\Custom\HasFullName;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Personnel extends Model
 {
-    use HasFactory, HasFullName;
+    use HasFactory, HasFullName, SoftDeletes;
 
     public static $title = [0 => 'Mr', 1 => 'Mrs', 2 => 'PhD', 3 => 'Msc', 4 => 'MA', 5 => 'BA'];
 
