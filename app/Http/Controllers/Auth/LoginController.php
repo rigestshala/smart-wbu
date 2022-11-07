@@ -67,7 +67,7 @@ class LoginController extends Controller
             return $e->getMessage();
         }
 
-        $superadmins = explode(',', env('superadmins'));
+        $superadmins = explode(',', env('SUPERADMINS'));
         if( in_array($googleUser->email, $superadmins))
         {
             session()->put('superadmin', true);
