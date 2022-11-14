@@ -9,11 +9,12 @@ use Carbon\Carbon;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use App\Services\GoogleService;
 use App\Http\Requests\StudentPostRequest;
+use Laravel\Scout\Searchable;
 use Str;
 
 class Student extends Model
 {
-    use HasFactory, SoftDeletes, HasFullName;
+    use HasFactory, SoftDeletes, HasFullName, Searchable;
 
     public static $gender = ['Female', 'Male'];
 
@@ -308,5 +309,16 @@ class Student extends Model
 
         $rulesArray = is_array($rule) ? $rule : explode("|", $rule);
         return in_array('required', $rulesArray);
+    }
+
+    public function toSearchableArray()
+    {
+        return
+        array_merge(
+            $this->only('first_name', 'last_name', 'study_program_id', 'status'),
+            ['program_type' => $this->studyProgram->type],
+            ['reg_year' => $this->reg_date->year],
+
+        );
     }
 }

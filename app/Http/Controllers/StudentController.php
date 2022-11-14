@@ -12,16 +12,45 @@ use App\Models\Country;
 use App\Models\StudyProgram;
 use App\Http\Requests\StudentPostRequest;
 use Carbon\Carbon;
+use Illuminate\Support\Str;
 use DB;
 
 class StudentController extends Controller
 {
     public function index()
     {
+        $query = request()->input('query');
 
-        $students = Student::with('studyProgram')->orderBy('first_name', 'asc')->orderBy('last_name', 'asc')->paginate(20);
+        $filters = Str::of(request()->input('filters'))->explode('|');
+        $filters = $filters->map(fn($v) => str_replace(':', '=', $v));
 
-        return view('students.index', compact('students'));
+        $sort = request()->get('sort');
+
+        $sorts = collect($sort)->filter()->map(fn($v, $k) => "{$k}:{$v}")->values()->toArray();
+
+        $students = Student::search($query, function(\MeiliSearch\Endpoints\Indexes $index, $query, $options) use ($filters, $sorts) {
+                $options['filter'] = $filters;
+                $options['sort'] = $sorts;
+                return $index->rawSearch($query, $options);
+            })
+            ->paginate(20);
+
+        $students = $students->appends(request()->except('page'));
+
+        //Makes an asoc array with query filters.
+        $filters_array = Arr::collapse($filters->map(fn($f) => Str::of($f)->explode('=')->toArray()));
+
+        //Makes new array with odd elemets as keys and even elements as values.  
+        $filters = array();
+        for ($i = 0, $lim = sizeof($filters_array); $i < $lim; $i += 2) {
+            $filters[$filters_array[$i]] = isset($filters_array[$i + 1]) ? $filters_array[$i + 1]: null;
+        }
+    
+        if(request()->getMethod() == 'POST'){
+            return view('students.components.student-list')->with(['students' => $students]);
+        }
+
+        return view('students.index', compact('students', 'query', 'filters'));
     }
 
     public function create(Admission $admission)

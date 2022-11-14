@@ -22,21 +22,17 @@ use App\Http\Controllers\CourseController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\FeeController;
 use App\Http\Controllers\EvaluationController;
+use App\Http\Controllers\SearchController;
 use App\Http\Controllers\SyllabusController;
 use Illuminate\Support\Facades\Auth;
 use Intervention\Image\Facades\Image;
 use App\Services\GoogleService;
 use Barryvdh\DomPDF\Facade\Pdf;
+use Google\Service\CustomSearchAPI\Search;
 use Laravel\Socialite\Facades\Socialite;
  
 Route::get('/redirect', [LoginController::class, 'redirectGoogleAuth'])->name('redirectGoogleAuth'); 
 Route::get('/callback', [LoginController::class, 'googleCallback'])->name('googleCallback');
-
-Route::get('/auth/callback', function () {
-    $user = Socialite::driver('google')->user();
-    dd($user);
-    // $user->token
-});
 
 Route::get('/', function () {
   return redirect()->route('login');
@@ -49,6 +45,7 @@ Route::middleware(['auth'])->group(function () {
   Route::get('/student/register/{admission}', [StudentController::class, 'create'])->name('student.register');
   Route::get('/student/register/{admission}', [StudentController::class, 'create'])->name('student.register');
   Route::post('/student/store/{admission}', [StudentController::class, 'store'])->name('student.store');
+  Route::post('student', [StudentController::class, 'index'])->name('searchStudents');
 
   Route::resource('personnel', PersonnelController::class)
     ->only(['store', 'create', 'index', 'update', 'show']);
@@ -125,3 +122,4 @@ Route::get('pdf/{student}', function (App\Models\Student $student) {
   $pdf = Pdf::loadView('print.contracts.2022.bachelor', compact('student'));
   return $pdf->stream();
 })->name('print.contract');
+

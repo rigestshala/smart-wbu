@@ -1,126 +1,94 @@
 <x-layout title="Students">
-    {{-- <div class="bg-blue-100 border border-blue-200 text-blue-700 px-4 py-3 mb-3 rounded-lg">
-        <div class="grid grid-cols-7 space-x-4">
-            <div class="flex items-center space-x-2">
-                <label for="countries" class="block text-sm font-medium text-gray-900 dark:text-gray-400">Cycle</label>
-                <select id="countries" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-indigo-300 focus:border-indigo-500 block w-full p-1 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-indigo-300 dark:focus:border-indigo-500">
-                    <option selected>All</option>
-                    <option value="US">Bachelor</option>
-                    <option value="CA">Master</option>
-                </select>
+<div class="" x-data="setupSearch()" x-cloak>
+    <form class="flex items-center mb-3">
+        <label for="simple-search" class="sr-only">Search</label>
+        <div class="relative w-full">
+            <div class="flex absolute inset-y-0 left-0 items-center pl-3 pointer-events-none">
+                @svg('icons/search-icon', 'w-4 h-4 text-gray-400 dark:text-gray-400')
             </div>
-            <div class="flex items-center space-x-2">
-                <label for="countries" class="block text-sm font-medium text-gray-900 dark:text-gray-400">Status</label>
-                <select id="countries" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-indigo-300 focus:border-indigo-500 block w-full p-1 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-indigo-500 dark:focus:border-indigo-500">
-                    <option selected>All</option>
-                    <option value="US">Normal</option>
-                    <option value="CA">Terminated</option>
-                    <option value="US">Exchange</option>
-                    <option value="CA">Graduated</option>
-                </select>
-            </div>
-            <div class="flex items-center space-x-2">
-                <label for="countries" class="block text-sm font-medium text-gray-900 dark:text-gray-400 shrink-0">Reg. Year</label>
-                <select id="countries" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-indigo-300 focus:border-indigo-500 block w-full p-1 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-indigo-500 dark:focus:border-indigo-500">
-                    <option selected>All</option>
-                    <option value="US">2022</option>
-                    <option value="US">2021</option>
-                    <option value="CA">2020</option>
-                    <option value="US">2019</option>
-                    <option value="CA">2018</option>
-                </select>
-            </div>
-            <div class="flex items-center space-x-2">
-                <label for="countries" class="block text-sm font-medium text-gray-900 dark:text-gray-400">Class</label>
-                <select id="countries" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-indigo-300 focus:border-indigo-500 block w-full p-1 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-indigo-500 dark:focus:border-indigo-500">
-                    <option selected>All</option>
-                    <option value="0">0</option>
-                    <option value="1">1</option>
-                    <option value="2">2</option>
-                    <option value="3">3</option>
-                </select>
-            </div>
-            <div class="flex items-center space-x-2">
-                <label for="countries" class="block text-sm font-medium text-gray-900 dark:text-gray-400">Program</label>
-                <select id="countries" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-indigo-300 focus:border-indigo-500 block w-full p-1 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-indigo-500 dark:focus:border-indigo-500">
-                    <option selected>All</option>
-                    <option value="US">United StatesUnited StatesUnited StatesUnited States</option>
-                    <option value="CA">Canada</option>
-                </select>
-            </div>
-            <div class="col-span-2">
-                <div class="flex items-center space-x-2 w-4/6 float-right">
-                    <label for="search" class="block text-sm font-medium text-gray-900 dark:text-gray-300">Search</label>
-                    <input type="text" id="first_name" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-indigo-300 focus:border-indigo-500 block w-full p-1 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-indigo-500 dark:focus:border-indigo-500">
-                </div>
-            </div>
+            <input type="text" x-model.debounce.500ms="query" x-bind:value="query" id="simple-search" name="index" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full pl-10 p-1.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Search" required>
+        </div>
+    </form>
+
+    <div class="grid grid-cols-3 xl:grid-cols-6 gap-2 mb-3">
+        <div class="col-span-3">
+            <select id="program" name="program" x-model="filters.study_program_id" class="bg-gray-50 block w-full pl-3 pr-10 py-1.5 text-xs border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md">
+                <option value="all">Filter by study program ( All )</option>
+                <template x-for="program in studyPrograms">
+                    <option x-bind:value="program.id" x-bind:selected="program.id==filters.study_program_id" x-text="program.name"></option>
+                </template>
+            </select>
+        </div>
+        <div>
+            <select id="program_type" name="program_type" x-model="filters.program_type" x-bind:disabled="filters.study_program_id!=null" class="bg-gray-50 block w-full pl-3 pr-10 py-1.5 text-xs border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md">
+                <option value="all">Program type ( All )</option>
+                <option value="bachelor">Bachelor</option>
+                <option value="master">Master</option>
+            </select>
+        </div>
+        <div>
+            <select id="status" name="status" x-model="filters.status" class="bg-gray-50 block w-full pl-3 pr-10 py-1.5 text-xs border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md">
+                <option value="all">Status ( All )</option>
+                <option value="ongoing">Ongoing</option>
+                <option value="graduated">Graduated</option>
+                <option value="terminated">Terminated</option>
+                <option value="exchange">Exchange</option>
+            </select>
+        </div>
+        <div>
+            <select id="reg_year" name="reg_year" x-model="filters.reg_year" class="bg-gray-50 block w-full pl-3 pr-10 py-1.5 text-xs border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md">
+                <option value="all">Reg. year ( All )</option>
+                @for ( $i = 2011; $i < \Carbon\Carbon::now()->year+1; $i++)
+                    <option value="{{ $i }}">{{ $i }}</option>
+                @endfor
+            </select>
         </div>
     </div>
-    --}}
-<div class="">
-    {{-- <div class="sm:flex sm:items-center">
-      <div class="sm:flex-auto">
-        <h1 class="text-xl font-semibold text-gray-900">Users</h1>
-        <p class="mt-2 text-sm text-gray-700">A list of all the users in your account including their name, title, email and role.</p>
-      </div>
-      <div class="mt-4 sm:mt-0 sm:ml-16 sm:flex-none">
-        <button type="button" class="inline-flex items-center justify-center rounded-md border border-transparent bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 sm:w-auto">Add user</button>
-      </div>
-    </div> --}}
-    <div class="flex flex-col">
-      <div class="-my-2 -mx-4 overflow-x-auto sm:-mx-6 lg:-mx-8">
-        <div class="inline-block min-w-full py-2 align-middle md:px-6 lg:px-8">
-          <div class="overflow-hidden shadow ring-1 ring-black ring-opacity-5 md:rounded-lg">
-            <table class="min-w-full divide-y divide-gray-300">
-              <thead class="bg-gray-50">
-                <tr>
-                    <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Student No.</th>
-                  <th scope="col" class="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-6">Name</th>
-                  <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Program</th>
-                  <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Status</th>
-                  <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Reg. Year</th>
-                  <th scope="col" class="relative py-3.5 pl-3 pr-4 sm:pr-6">
-                    <span class="sr-only">Edit</span>
-                  </th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-gray-200 bg-white">
-                @foreach($students as $student)
-                    <tr>
-                        <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $student->number }}</td>
-                        <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm sm:pl-6">
-                            <div class="flex items-center">
-                            <div class="h-10 w-10 flex-shrink-0">
-                                <img class="rounded" src="https://bis.beder.edu.al/content/photos/students/thumb/{{ $student->photo }}" alt="">
-                            </div>
-                            <div class="ml-4">
-                                <div class="font-medium text-gray-900">{{ $student->first_name }} {{ $student->last_name }}</div>
-                                <div class="text-gray-500">{{ $student->email }}</div>
-                            </div>
-                            </div>
-                        </td>
-                        <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
-                            <div class="text-gray-900">{{ $student->studyProgram->name }}</div>
-                            <div class="text-gray-500">{{ $student->studyProgram->department->name }}</div>
-                        </td>
-                        <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
-                            <span class="inline-flex rounded-full bg-green-100 px-2 text-xs font-semibold leading-5 text-green-800">On going</span>
-                        </td>
-                        <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $student->reg_date->year }}</td>
-                        <td class="relative whitespace-nowrap py-4 pl-3 pr-4 text-right text-sm font-medium sm:pr-6">
-                            <a href="{{ route('student.show', $student->id) }}" class="text-indigo-600 hover:text-indigo-900">Details</a>
-                        </td>
-                    </tr>
-                @endforeach
-              </tbody>
-            </table>
-            <div class="p-5">
-                {{ $students->links() }}
-            </div>
-          </div>
-        </div>
-      </div>
+    
+    <div id="students">
+        @include('students.components.student-list')
     </div>
 </div>
   
+
+@section('scripts')
+<script>
+    function setupSearch(){
+        return {
+            studyPrograms: {{ Js::from(\App\Models\StudyProgram::select('id', 'name')->get()) }},
+            query: {{ Js::from($query) }} ?? "",
+            filters: {{ Js::from($filters) }} ?? {'study_program_id': null, 'program_type': null, 'status': null, 'reg_year': null},
+            sort: {first_name: null, last_name: null, reg_year: null},
+            sortWays(){
+                return this.sort.reg_year = this.sort.reg_year == 'asc' ? 'desc' : 'asc';
+            },
+            init() {
+                this.$watch('query', val => this.search())
+                this.$watch('filters', val => this.search()) 
+                this.$watch('sort', val => this.search()) 
+            },
+            search(){
+                const filters = Object.fromEntries(Object.entries(this.filters).map((v) => v[1] == 'all' ? [v[0], null] : [v[0], v[1]]))
+
+                const filtersString = Object.entries(filters)
+                        .filter(v => v[1] !== null)
+                        .map(v => v[0] + ':' + v[1])
+                        .join('|')
+                    
+                axios.post('student', {
+                    query: this.query,
+                    filters: filtersString,
+                    sort: this.sort
+                })
+                .then((response) => {
+                    history.pushState(null, '', `/student?query=${this.query}&filters=${filtersString}`);
+                    document.getElementById('students').innerHTML = response.data;
+                })
+                .catch((error) => console.error(error.data.response.status));
+            },
+        }
+    }
+</script>
+@endsection
+
 </x-layout>

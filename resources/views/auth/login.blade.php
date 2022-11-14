@@ -122,7 +122,7 @@
   </section>
 
 
-{{-- <div class="min-h-full flex">
+{{-- <div class="min-h-full flex relative">
   <div class="flex-1 flex flex-col justify-center py-12 px-4 sm:px-6 lg:flex-none lg:px-20 xl:px-24">
     <div class="mx-auto w-full max-w-sm lg:w-96">
       <div>
@@ -140,7 +140,7 @@
             <p class="text-sm font-medium text-gray-700">Sign in with</p>
 
             <div class="mt-1">
-              <button type="submit" class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">Sign in</button>
+              <button type="submit" class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-red-900 hover:bg-red-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-600">Sign in with Bedër mail</button>
             </div>
           </div>
 
@@ -172,21 +172,21 @@
 
             <div class="flex items-center justify-between">
               <div class="flex items-center">
-                <input id="remember-me" name="remember-me" type="checkbox" class="h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-gray-300 rounded">
+                <input id="remember-me" name="remember-me" type="checkbox" class="h-4 w-4 text-slate-900 focus:ring-slate-800 border-gray-300 rounded">
                 <label for="remember-me" class="ml-2 block text-sm text-gray-900"> Remember me </label>
               </div>
-
-              <div class="text-sm">
-                {{-- <a href="#" class="font-medium text-indigo-600 hover:text-indigo-500"> Forgot your password? </a> --}}
-              {{-- </div>
+              <div></div>
             </div>
 
             <div>
-              <button type="submit" class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">Sign in</button>
+              <button type="submit" class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-slate-900 hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-slate-500">Sign in</button>
             </div>
           </form>
         </div>
       </div>
+    </div>
+    <div class="mt-12 border-t border-gray-200 py-8 absolute inset-x-0 bottom-0">
+      <p class="text-sm sm:text-base text-gray-400 text-left pl-16 sm:pl-6 lg:pl-20 xl:pl-24">Copyright &copy; University College Bedër 2011-<span id="year"></span>.</p>
     </div>
   </div>
   <div class="hidden lg:block relative w-0 flex-1">

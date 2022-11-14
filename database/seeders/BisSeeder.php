@@ -13,6 +13,31 @@ class BisSeeder extends Seeder
      */
     public function run()
     {
+     
+ return (new \App\Models\Student)->searchableUsing()
+            ->index( (new \App\Models\Student)->searchableAs() )
+            ->updateSettings([
+                'filterableAttributes' => [
+                    'study_program_id',
+                    'program_type',
+                    'status',
+                    'reg_year',
+                ],
+                'sortableAttributes' => [
+                    'first_name',
+                    'last_name',
+                    'reg_year',
+                ],
+                'rankingRules' => [
+                    "sort",
+                    "exactness",
+                    "first_name:asc",
+                    "last_name:asc",
+                    "study_program_id:asc",
+                    "status:asc",
+                    "reg_year:asc"
+                ]
+            ]);
 
         \DB::unprepared(file_get_contents(database_path('dumps/admission_scholarship_types.sql')));
 
@@ -81,5 +106,35 @@ class BisSeeder extends Seeder
 
             $application->studyPrograms()->attach($program_ids);
         });
+
+        \App\Models\Student::removeAllFromSearch();
+        \App\Models\Personnel::searchableremoveAllFromSearch();
+
+        \App\Models\Student::makeAllSearchable();
+
+        (new \App\Models\Student)->searchableUsing()
+            ->index( (new \App\Models\Student)->searchableAs() )
+            ->updateSettings([
+                'filterableAttributes' => [
+                    'study_program_id',
+                    'program_type',
+                    'status',
+                    'reg_year',
+                ],
+                'sortableAttributes' => [
+                    'first_name:desc',
+                    'last_name:desc',
+                    'reg_year',
+                ],
+                "rankingRules" => [
+                    "first_name:desc",
+                    "last_name:desc",
+                    "study_program_id",
+                    "status",
+                    "reg_year:asc",
+                    "id:desc",
+                ]
+            ]);
+        \App\Models\Personnel::query()->searchable();
     }
 }
