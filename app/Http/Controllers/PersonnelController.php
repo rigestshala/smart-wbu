@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\DB;
 use App\Models\Country;
 use App\Models\Student;
 use Illuminate\Validation\Rule;
-use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 use Illuminate\Support\Arr;
 use App\Http\Requests\PersonnelPostRequest;
 use App\Models\StudentAdvisor;
@@ -18,11 +18,39 @@ class PersonnelController extends Controller
 
     public function index()
     {
+        $query = request()->input('query');
 
+        $filters = Str::of(request()->input('filters'))->explode('|');
+        $filters = $filters->map(fn($v) => str_replace(':', '=', $v));
+
+        $personnel = Personnel::search($query, function(\MeiliSearch\Endpoints\Indexes $index, $query, $options) use ($filters) {
+            $options['filter'] = $filters;;
+            return $index->rawSearch($query, $options);
+        })
+        ->paginate(20);
+
+        $personnel = $personnel->appends(request()->except('page'));
+
+        $titles = Personnel::select('title')->distinct()->get();
+
+        //Makes an asoc array with query filters.
+        $filters_array = Arr::collapse($filters->map(fn($f) => Str::of($f)->explode('=')->toArray()));
+
+        //Makes new array with odd elemets as keys and even elements as values.  
+        $filters = array();
+        for ($i = 0, $lim = sizeof($filters_array); $i < $lim; $i += 2) {
+            $filters[$filters_array[$i]] = isset($filters_array[$i + 1]) ? $filters_array[$i + 1]: null;
+        }
+
+        if(request()->getMethod() == 'POST'){
+            return view('personnel.components.personnel-list')->with(['personnel' => $personnel]);
+        }
+        
         return view('personnel.index', [
-            // 'personnel' => Personnel::orderBy('first_name')->orderBy('last_name')->paginate(20),
-            'personnel' => Personnel::orderBy('id', 'DESC')->paginate(20),
-            'countries' => Country::all(),
+            'personnel' => $personnel,
+            'filters' => $filters,
+            'query' => $query,
+            'titles' => $titles,
         ]);
     }
 

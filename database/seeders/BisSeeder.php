@@ -13,32 +13,6 @@ class BisSeeder extends Seeder
      */
     public function run()
     {
-     
- return (new \App\Models\Student)->searchableUsing()
-            ->index( (new \App\Models\Student)->searchableAs() )
-            ->updateSettings([
-                'filterableAttributes' => [
-                    'study_program_id',
-                    'program_type',
-                    'status',
-                    'reg_year',
-                ],
-                'sortableAttributes' => [
-                    'first_name',
-                    'last_name',
-                    'reg_year',
-                ],
-                'rankingRules' => [
-                    "sort",
-                    "exactness",
-                    "first_name:asc",
-                    "last_name:asc",
-                    "study_program_id:asc",
-                    "status:asc",
-                    "reg_year:asc"
-                ]
-            ]);
-
         \DB::unprepared(file_get_contents(database_path('dumps/admission_scholarship_types.sql')));
 
         \App\Connectors\UserConnector::run();
@@ -108,8 +82,6 @@ class BisSeeder extends Seeder
         });
 
         \App\Models\Student::removeAllFromSearch();
-        \App\Models\Personnel::searchableremoveAllFromSearch();
-
         \App\Models\Student::makeAllSearchable();
 
         (new \App\Models\Student)->searchableUsing()
@@ -122,19 +94,39 @@ class BisSeeder extends Seeder
                     'reg_year',
                 ],
                 'sortableAttributes' => [
-                    'first_name:desc',
-                    'last_name:desc',
+                    'first_name',
+                    'last_name',
                     'reg_year',
                 ],
-                "rankingRules" => [
-                    "first_name:desc",
-                    "last_name:desc",
-                    "study_program_id",
-                    "status",
-                    "reg_year:asc",
-                    "id:desc",
+                'rankingRules' => [
+                    "sort",
+                    "exactness",
+                    "first_name:asc",
+                    "last_name:asc",
+                    "study_program_id:asc",
+                    "status:asc",
+                    "reg_year:asc"
                 ]
             ]);
-        \App\Models\Personnel::query()->searchable();
+
+
+        \App\Models\Personnel::removeAllFromSearch();
+        \App\Models\Personnel::makeAllSearchable();
+
+        (new \App\Models\Personnel)->searchableUsing()
+            ->index( (new \App\Models\Personnel)->searchableAs() )
+            ->updateSettings([
+                'filterableAttributes' => [
+                    'title',
+                    'employment_type',
+                ],
+                'rankingRules' => [
+                    "sort",
+                    "exactness",
+                    "first_name:asc",
+                    "last_name:asc",
+                    "employment_type:asc",
+                ]
+            ]);
     }
 }

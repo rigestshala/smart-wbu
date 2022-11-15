@@ -6,10 +6,11 @@ use App\Custom\HasFullName;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Laravel\Scout\Searchable;
 
 class Personnel extends Model
 {
-    use HasFactory, HasFullName, SoftDeletes;
+    use HasFactory, HasFullName, SoftDeletes, Searchable;
 
     public static $title = [0 => 'Mr', 1 => 'Mrs', 2 => 'PhD', 3 => 'Msc', 4 => 'MA', 5 => 'BA'];
 
@@ -119,5 +120,13 @@ class Personnel extends Model
     public function user()
     {
         return $this->morphOne(User::class, 'person');
+    }
+
+    public function toSearchableArray()
+    {
+        return
+        array_merge(
+            $this->only('title', 'first_name', 'last_name', 'employment_type'),
+        );
     }
 }

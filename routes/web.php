@@ -49,6 +49,7 @@ Route::middleware(['auth'])->group(function () {
 
   Route::resource('personnel', PersonnelController::class)
     ->only(['store', 'create', 'index', 'update', 'show']);
+  Route::post('personnel', [PersonnelController::class, 'index'])->name('searchPersonnel');
 
   Route::resource('admissions', AdmissionController::class)
     ->only(['index', 'show']);

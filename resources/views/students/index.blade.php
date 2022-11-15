@@ -1,5 +1,5 @@
 <x-layout title="Students">
-<div class="" x-data="setupSearch()" x-cloak>
+<div x-data="setupSearch()" x-cloak>
     <form class="flex items-center mb-3">
         <label for="simple-search" class="sr-only">Search</label>
         <div class="relative w-full">
