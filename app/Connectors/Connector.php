@@ -169,4 +169,10 @@ class Connector
     {
         return [$column, fn ($status) => $status == 1 ? 'taken' : 'returned'];
     }
+
+    //this function is for admissions table, status column.
+    protected function oneIsWaiting($column)
+    {
+        return [$column, fn ($status) => $status == 1 ? 'waiting' : 'registered'];
+    }
 }

@@ -3353,6 +3353,9 @@ select{
 .max-w-7xl{
   max-width: 80rem;
 }
+.max-w-0{
+  max-width: 0rem;
+}
 .flex-1{
   flex: 1 1 0%;
 }
@@ -5298,8 +5301,16 @@ select{
     display: block;
   }
 
+  .sm\:inline{
+    display: inline;
+  }
+
   .sm\:flex{
     display: flex;
+  }
+
+  .sm\:table-cell{
+    display: table-cell;
   }
 
   .sm\:hidden{
@@ -5340,6 +5351,10 @@ select{
 
   .sm\:min-w-0{
     min-width: 0px;
+  }
+
+  .sm\:max-w-none{
+    max-width: none;
   }
 
   .sm\:flex-auto{
@@ -5481,6 +5496,11 @@ select{
 
   .md\:col-span-2{
     grid-column: span 2 / span 2;
+  }
+
+  .md\:mx-0{
+    margin-left: 0px;
+    margin-right: 0px;
   }
 
   .md\:mt-0{
@@ -5641,6 +5661,10 @@ select{
 
   .lg\:block{
     display: block;
+  }
+
+  .lg\:table-cell{
+    display: table-cell;
   }
 
   .lg\:hidden{

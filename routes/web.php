@@ -59,6 +59,7 @@ Route::middleware(['auth'])->group(function () {
   Route::delete('/admission/application', [AdmissionController::class, 'destroy'])->name('admission.destroy');
   Route::get('/admission/applications', [AdmissionController::class, 'applications'])->name('applications.index');
   Route::get('/admission/application/{id?}', [AdmissionController::class, 'show_application'])->name('application.show');
+  Route::post('admissions', [AdmissionController::class, 'index'])->name('searchAdmission');
 
 
   Route::resource('fees', FeeController::class)->only(['index', 'show']);

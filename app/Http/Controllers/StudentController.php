@@ -29,13 +29,13 @@ class StudentController extends Controller
         $sorts = collect($sort)->filter()->map(fn($v, $k) => "{$k}:{$v}")->values()->toArray();
 
         $students = Student::search($query, function(\MeiliSearch\Endpoints\Indexes $index, $query, $options) use ($filters, $sorts) {
-                $options['filter'] = $filters;
-                $options['sort'] = $sorts;
-                return $index->rawSearch($query, $options);
-            })
-            ->paginate(20);
-
+            $options['filter'] = $filters;
+            $options['sort'] = $sorts;
+            return $index->rawSearch($query, $options);
+        })
+        ->paginate(20);
         $students = $students->appends(request()->except('page'));
+
 
         //Makes an asoc array with query filters.
         $filters_array = Arr::collapse($filters->map(fn($f) => Str::of($f)->explode('=')->toArray()));

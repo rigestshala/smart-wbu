@@ -13,7 +13,7 @@ class AdmissionConnector extends Connector
             'student_gender' => 'gender',
             'student_email' => '',
             'student_birthdate' => 'birthdate',
-            'status' => 'status',
+            'status' => $this->oneIsWaiting('status'),
             'createdate' => $this->isDate('created_at'),
             'deletedflag' => $this->trueIsNow('deleted_at'),
             'student_citizenship_id' => 'citizenship',

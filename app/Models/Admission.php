@@ -5,10 +5,11 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Laravel\Scout\Searchable;
 
 class Admission extends Model
 {
-    use HasFactory, SoftDeletes;
+    use HasFactory, SoftDeletes, Searchable;
 
     public static $gender = ['Male', 'Female'];
 
@@ -92,5 +93,17 @@ class Admission extends Model
 
         return $this->hasOne(AdmissionPreviousEducation::class)
             ->whereNot('education_type', $highSchoolKey);
+    }
+
+
+    public function toSearchableArray()
+    {
+        return
+        array_merge(
+            $this->only('first_name', 'last_name', 'study_program_id', 'status'),
+            ['program_type' => $this->study_program->type],
+            ['academic_year' => $this->created_at->year],
+
+        );
     }
 }

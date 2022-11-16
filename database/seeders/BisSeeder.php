@@ -106,6 +106,9 @@ class BisSeeder extends Seeder
                     "study_program_id:asc",
                     "status:asc",
                     "reg_year:asc"
+                ],
+                "pagination" => [
+                    "maxTotalHits" => 9999
                 ]
             ]);
 
@@ -126,6 +129,38 @@ class BisSeeder extends Seeder
                     "first_name:asc",
                     "last_name:asc",
                     "employment_type:asc",
+                ],
+            ]);
+
+
+        \App\Models\Admission::removeAllFromSearch();
+        \App\Models\Admission::makeAllSearchable();
+
+        (new \App\Models\Admission)->searchableUsing()
+            ->index( (new \App\Models\Admission)->searchableAs() )
+            ->updateSettings([
+                'filterableAttributes' => [
+                    'study_program_id',
+                    'program_type',
+                    'status',
+                    'academic_year',
+                ],
+                'sortableAttributes' => [
+                    'first_name',
+                    'last_name',
+                    'academic_year',
+                ],
+                'rankingRules' => [
+                    "sort",
+                    "exactness",
+                    "first_name:asc",
+                    "last_name:asc",
+                    "study_program_id:asc",
+                    "status:asc",
+                    "academic_year:asc"
+                ],
+                "pagination" => [
+                    "maxTotalHits" => 9999
                 ]
             ]);
     }
