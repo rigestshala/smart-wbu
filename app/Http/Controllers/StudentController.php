@@ -18,9 +18,13 @@ use DB;
 class StudentController extends Controller
 {
 
-    public function cardStore(Request $request)
+    public function cardStore($student_no)
     {
-        dd($request->input());
+        $student = Student::firstWhere('number', $student_no);
+        if(!$student) abort(404);
+        \DB::table('student_card_applications')->insert(['student_id' => $student->id, 'created_at' => now()]);
+        session()->put('success', true);
+        return redirect()->back()->with(['success', true]);
     }
     public function index()
     {
@@ -45,12 +49,12 @@ class StudentController extends Controller
         //Makes an asoc array with query filters.
         $filters_array = Arr::collapse($filters->map(fn($f) => Str::of($f)->explode('=')->toArray()));
 
-        //Makes new array with odd elemets as keys and even elements as values.  
+        //Makes new array with odd elemets as keys and even elements as values.
         $filters = array();
         for ($i = 0, $lim = sizeof($filters_array); $i < $lim; $i += 2) {
             $filters[$filters_array[$i]] = isset($filters_array[$i + 1]) ? $filters_array[$i + 1]: null;
         }
-    
+
         if(request()->getMethod() == 'POST'){
             return view('students.components.student-list')->with(['students' => $students]);
         }

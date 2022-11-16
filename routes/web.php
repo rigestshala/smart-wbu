@@ -33,18 +33,19 @@ use Laravel\Socialite\Facades\Socialite;
 
 
 
- 
-Route::get('/card', function () {
+
+Route::get('/card/{student_no}', function ($student_no) {
   $studyPrograms=\App\Models\StudyProgram::select('id', 'name')->get();
-  $student = \App\Models\Student::where('number', 010111001)->first();
+  $student = \App\Models\Student::firstWhere('number', $student_no);
+  if(!$student) abort(404);
   return view('students.card_applications')->with(['studyPrograms' => $studyPrograms, 'student' => $student ]);
-}); 
+});
 
-Route::post('/card/{student_no}', [StudentController::class, 'cardStore'])->name('card.store'); 
+Route::post('/card/{student_no}', [StudentController::class, 'cardStore'])->name('card.store');
 
 
 
-Route::get('/redirect', [LoginController::class, 'redirectGoogleAuth'])->name('redirectGoogleAuth'); 
+Route::get('/redirect', [LoginController::class, 'redirectGoogleAuth'])->name('redirectGoogleAuth');
 Route::get('/callback', [LoginController::class, 'googleCallback'])->name('googleCallback');
 
 Route::get('/', function () {
