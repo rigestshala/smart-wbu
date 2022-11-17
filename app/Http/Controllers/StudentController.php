@@ -11,6 +11,7 @@ use App\Models\Admission;
 use App\Models\Country;
 use App\Models\StudyProgram;
 use App\Http\Requests\StudentPostRequest;
+use App\Models\StudentCardApplication;
 use Carbon\Carbon;
 use Illuminate\Support\Str;
 use DB;
@@ -25,6 +26,12 @@ class StudentController extends Controller
         \DB::table('student_card_applications')->insert(['student_id' => $student->id, 'created_at' => now()]);
         session()->put('success', true);
         return redirect()->back()->with(['success', true]);
+    }
+    public function cardApplications()
+    {
+        // $cardApplications = Student::select('first_name', 'father_name', 'last_name', );
+        $cardApplications = StudentCardApplication::with('student')->get();
+        return view('students.card_applications', compact('cardApplications'));
     }
     public function index()
     {

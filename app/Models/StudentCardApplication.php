@@ -8,4 +8,9 @@ use Illuminate\Database\Eloquent\Model;
 class StudentCardApplication extends Model
 {
     use HasFactory;
+
+    public function student(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    {
+        return $this->belongsTo(Student::class);
+    }
 }
