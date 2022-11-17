@@ -47,8 +47,34 @@ class AdmissionController extends Controller
 
     public function applications()
     {
+        $query = request()->input('query');
 
-        $applications = AdmissionApplication::where('status', 'waiting')->orderBy('id', 'DESC')->paginate(20);
+        $filters = Str::of(request()->input('filters'))->explode('|');
+        $filters = $filters->map(fn($v) => str_replace(':', '=', $v));
+
+        $applications = AdmissionApplication::search($query, function(\MeiliSearch\Endpoints\Indexes $index, $query, $options) use ($filters) {
+            $options['filter'] = $filters;
+            return $index->rawSearch($query, $options);
+        })
+        ->paginate(20);
+        $applications = $applications->appends(request()->except('page'));
+        // dd($filters);
+
+        // $applications = AdmissionApplication::with('studyPrograms')->limit(5)->get();
+        // foreach ($applications as $key => $value) {
+        //     foreach ($value->studyPrograms as $key => $value) {
+        //         dd($value);
+        //     }
+        // }
+        // dd(1);
+
+        // $applications = AdmissionApplication::with('studyPrograms')->where('status', 'waiting')->orderBy('id', 'DESC')->paginate(20);
+        // $applications = AdmissionApplication::where('status', 'waiting')->orderBy('id', 'DESC')->paginate(20);
+
+
+        if(request()->getMethod() == 'POST'){
+            return view('admissions.components.application-list')->with(['applications' => $applications]);
+        }
 
         return view('admissions.applications', compact('applications'));
     }

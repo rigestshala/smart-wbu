@@ -30,7 +30,20 @@ use App\Services\GoogleService;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Google\Service\CustomSearchAPI\Search;
 use Laravel\Socialite\Facades\Socialite;
+
+
+
  
+Route::get('/card', function () {
+  $studyPrograms=\App\Models\StudyProgram::select('id', 'name')->get();
+  $student = \App\Models\Student::where('number', 010111001)->first();
+  return view('students.card_applications')->with(['studyPrograms' => $studyPrograms, 'student' => $student ]);
+}); 
+
+Route::post('/card/{student_no}', [StudentController::class, 'cardStore'])->name('card.store'); 
+
+
+
 Route::get('/redirect', [LoginController::class, 'redirectGoogleAuth'])->name('redirectGoogleAuth'); 
 Route::get('/callback', [LoginController::class, 'googleCallback'])->name('googleCallback');
 
@@ -53,13 +66,14 @@ Route::middleware(['auth'])->group(function () {
 
   Route::resource('admissions', AdmissionController::class)
     ->only(['index', 'show']);
+  Route::post('admissions', [AdmissionController::class, 'index'])->name('searchAdmission');
 
   Route::post('/admission/store/{id}', [AdmissionController::class, 'store'])->name('admissions.store');
   Route::get('/admission/application/create/{id}', [AdmissionController::class, 'create'])->name('admission.create');
   Route::delete('/admission/application', [AdmissionController::class, 'destroy'])->name('admission.destroy');
   Route::get('/admission/applications', [AdmissionController::class, 'applications'])->name('applications.index');
   Route::get('/admission/application/{id?}', [AdmissionController::class, 'show_application'])->name('application.show');
-  Route::post('admissions', [AdmissionController::class, 'index'])->name('searchAdmission');
+  Route::post('/admission/applications', [AdmissionController::class, 'applications'])->name('searchApplicant');
 
 
   Route::resource('fees', FeeController::class)->only(['index', 'show']);

@@ -31,6 +31,38 @@ class SyncStudents extends Command
      */
     public function handle()
     {
+        (new \App\Models\AdmissionApplication)->searchableUsing()
+            ->index( (new \App\Models\AdmissionApplication)->searchableAs() )
+            ->updateSettings([
+                'filterableAttributes' => [
+                    'name',
+                    'surname',
+                    'email',
+                    'city',
+                    'school',
+                    'status',
+                ],
+                'sortableAttributes' => [
+                    'name',
+                    'surname',
+                    'email',
+                    'city',
+                    'school',
+                ],
+                'rankingRules' => [
+                    "sort",
+                    "exactness",
+                    "name:asc",
+                    "surname:asc",
+                    "email:asc",
+                    "city:asc",
+                    "school:asc",
+                ],
+                "pagination" => [
+                    "maxTotalHits" => 9999
+                ]
+            ]);
+            return;
         ob_start();
         \App\StudentConnector\StudentConnector::run();
         $out = ob_get_contents();

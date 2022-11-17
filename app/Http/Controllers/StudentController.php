@@ -17,6 +17,11 @@ use DB;
 
 class StudentController extends Controller
 {
+
+    public function cardStore(Request $request)
+    {
+        dd($request->input());
+    }
     public function index()
     {
         $query = request()->input('query');

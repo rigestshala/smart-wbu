@@ -6,10 +6,11 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use App\Http\Requests\AdmissionPostRequest;
+use Laravel\Scout\Searchable;
 
 class AdmissionApplication extends Model
 {
-    use HasFactory, SoftDeletes;
+    use HasFactory, SoftDeletes, Searchable;
 
     protected $fillable = [
         'name',
@@ -41,5 +42,13 @@ class AdmissionApplication extends Model
 
         $rulesArray = is_array($rule) ? $rule : explode("|", $rule);
         return in_array('required', $rulesArray);
+    }
+
+    public function toSearchableArray()
+    {
+        return
+        array_merge(
+            $this->only('name', 'surname', 'email', 'city', 'school', 'status'),
+        );
     }
 }

@@ -163,5 +163,38 @@ class BisSeeder extends Seeder
                     "maxTotalHits" => 9999
                 ]
             ]);
+
+
+
+
+        \App\Models\AdmissionApplication::removeAllFromSearch();
+        \App\Models\AdmissionApplication::makeAllSearchable();
+
+        (new \App\Models\AdmissionApplication)->searchableUsing()
+            ->index( (new \App\Models\AdmissionApplication)->searchableAs() )
+            ->updateSettings([
+                'filterableAttributes' => [
+                    'status',
+                ],
+                'sortableAttributes' => [
+                    'name',
+                    'surname',
+                    'email',
+                    'city',
+                    'school',
+                ],
+                'rankingRules' => [
+                    "sort",
+                    "exactness",
+                    "name:asc",
+                    "surname:asc",
+                    "email:asc",
+                    "city:asc",
+                    "school:asc",
+                ],
+                "pagination" => [
+                    "maxTotalHits" => 9999
+                ]
+            ]);
     }
 }
