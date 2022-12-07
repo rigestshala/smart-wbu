@@ -4,11 +4,6 @@ namespace App\Connectors;
 
 class CourseDefinitionVersionConnector extends Connector
 {
-    public function modifyQuery($query)
-    {
-        return $query->whereNotIn('department_id', [0]);
-    }
-
     public function columnMap()
     {
         return [

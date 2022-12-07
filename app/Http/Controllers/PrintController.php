@@ -16,9 +16,13 @@ class PrintController extends Controller
         return $pdf->stream();
     }
 
-    public function studentCertificate(Student $student, Semester $semester)
+    public function studentCertificate(Student $student, $locale = 'en')
     {
-        $pdf = Pdf::loadView('print.certificates_al.2022.bachelor', compact('student', 'semester'));
+
+        \App::setLocale($locale);
+
+        
+        $pdf = Pdf::loadView('print.student_affairs.student_certificate', compact('student'));
         return $pdf->stream();
     }
 }

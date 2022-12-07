@@ -88,7 +88,6 @@ table.info th{
     padding:5px;
 }
 
-
 div.sign {
     font-size:12px;
     margin-top:60px;
@@ -99,86 +98,95 @@ div.sign strong {
     margin-bottom:20px;
 }
 
+footer {
+                position: fixed; 
+                bottom: -5mm; 
+                left: 0px; 
+                right: 0px;
+                height: 50px; 
+            }
 </style>
 </head>
 <body>
 <div class="container">
 
-    <h1>THE REGISTRAR'S OFFICE</h1>
-    <h2>STUDENT CERTIFICATE</h2>
+    <h1>ZYRA E SEKRETARISË MËSIMORE</h1>
+    <h2>{{  Str::upper( trans('certificate.title') ) }}</h2>
 
     <div class="head">
-        <div class="left">Prot. No : ________</div>
-        <div class="right">Tirana, ____ . ____ . _______</div>
+        <div class="left">Nr. Prot : ________</div>
+        <div class="right">Tiranë, më ____ . ____ . _______</div>
     </div>
 
     <table class="info">
         <tr>
-            <th width="45%">Name - Surname</th>
+            <th width="45%">Emër - Mbiemër</th>
             <td width="55%">{{ $student->fullname }}</td>
         </tr>
         <tr>
-            <th>Father’s name</th>
+            <th>Atësia</th>
             <td>{{ $student->father_name }}</td>
         </tr>
         <tr>
-            <th>Student ID</th>
+            <th>ID e Studentit</th>
             <td>{{ $student->number }}</td>
         </tr>
         <tr>
-            <th>Matriculation No.</th>
+            <th>Nr. i Matrikullimit</th>
             <td>{{ $student->matricullation_number }}</td>
         </tr>
         <tr>
-            <th>Date and Place of Birth</th>
+            <th>Datëlindja / Vendlindja</th>
             <td>{{ $student->birthdate->format('d.m.Y') }} - {{ $student->birthplace_city }} / {{ $student->birthplaceCountry->name }}</td>
         </tr>
         <tr>
-            <th>{{ $student->id_document_type }}</th>
+            <th>Nr. personal</th>
             <td>{{ $student->id_personal_number }}</td>
         </tr>
         <tr>
-            <th>Citizenship</th>
-            <td>{{ $student->citizenship }}</td>
+            <th>Shtetësia</th>
+            <td>{{ $student->nationality->name }}</td>
         </tr>
         <tr>
-            <th>Language of Study</th>
-            <? if ($_rd['student']['program_rel_id'] == 18 && date('Y', strtotime($_rd['student']['registration_date'])) == 2021 ): ?>
-            <td>: English</td>
-            <? else: ?>
-            <td>: <?=$_rd['student']['program_langs']; ?> 
-            <? endif ?>
+            <th>Gjuha e Mësimdhënies</th>
+            <td>TODO</td>
         </tr>
         <tr>
-            <th>Semester</th>
+            <th>Semestri</th>
             <td>{{ $student->semester_count }}</td>
         </tr>
         <tr>
-            <th>Level of Study</th>
-            <td> 
+            <th>Niveli i studimit</th>
+            <td>
                 @if ($student->studyProgram->type === 'bachelor')
-                  First Cycle / Bachelor
+                    Cikli i parë / Bachelor
                 @else
-                  Second Cycle / Master
+                    Cikli i dytë / Master
                 @endif
             </td>
         </tr>
     </table>
 
-    <p>
-        This is to certify that <? if ($_rd['student']['gender']=='Male') : ?>Mr.<? else : ?>Ms.<? endif; ?> <strong><?=$_rd['student']['name'] . ' ' . $_rd['student']['surname']; ?></strong> has been enrolled at <strong>University College "Bedër"</strong> since <em><?=date('d.m.Y', strtotime($_rd['student']['registration_date'])); ?></em>, in the <?=$_rd['student']['faculty_name']; ?>,  <?=$_rd['student']['department_name']; ?> at the <em><?=$_rd['student']['program_name']; ?></em> program. (<?= $_rd['student']['ects_total'] ?>  ECTS).
+    {!! trans('certificate.text', [
+        'student_name' => $student->fullname
+    ]) !!}
+    {{-- <p>
+        Vërtetojmë që z/znj. <strong>{{ $student->fullname }}</strong> është regjistruar në  <strong>Kolegjin Universitar "Bedër"</strong> më <em>{{ $student->reg_date->format('d.m.Y') }}</em>, pranë <?=str_replace('Fakulteti', 'Fakultetit', str_replace(array(' e ', ' i '), ' të ', $student->studyProgram->department->faculty->name)); ?>,  <?=$student->studyProgram->department->name; ?>, në programin <em><?=$student->studyProgram->name; ?></em> (<?= $student->studyProgram->ects_total ?> ECTS), me kohë të plotë.
     </p>
     <p>
-    The student is attending full time studies on <?=$_rd['semester']['year_name']; ?> academic year.
+    Studenti është në vazhdim të studimeve në vitin akademik {{ $student->academicYear->name }}.
     </p>
     <p>
-    This statement is issued upon the student's request to be used wherever deemed necessary.
-    </p>
+    Lëshohet ky vërtetim me kërkesën e personit të interesuar.
+    </p> --}}
 
     <div class="sign">
         <strong>Bismiljana Demaj</strong><br/>
-        Head of Registrar’s Office
+        Përgjegjëse e Zyrës së Sekretarisë Mësimore
     </div>
 </div>
+<footer>
+    <div style="color:#555; margin-bottom:2em; font-size:10px;">BU-FRM-010-008-AL  Pub. Date: 01/10/2012 Upd: 01</div>
+</footer>
 </body>
 </html>

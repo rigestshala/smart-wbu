@@ -19,7 +19,7 @@ return new class extends Migration
             $table->string('name');
             $table->string('name_en');
             $table->smallInteger('level');
-            $table->integer('department_id')->unsigned();
+            $table->smallInteger('department_id');
             $table->smallInteger('lecture_hour_per_week');
             $table->smallInteger('seminar_hour_per_week');
             $table->smallInteger('lab_hour_per_week');
@@ -29,7 +29,6 @@ return new class extends Migration
 
             $table->timestamps();
             $table->softDeletes();
-            $table->foreign('department_id')->references('id')->on('departments')->onDelete('set null');
         });
     }
 

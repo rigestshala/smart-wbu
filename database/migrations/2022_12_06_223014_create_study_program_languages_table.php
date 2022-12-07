@@ -19,7 +19,7 @@ return new class extends Migration
             $table->integer('language_id')->unsigned();
             $table->year('start_year')->default(2011);
 
-            $table->timestamps();
+            $table->softDeletes();
             $table->foreign('study_program_id')->references('id')->on('study_programs')->onDelete('set null');
             $table->foreign('language_id')->references('id')->on('languages')->onDelete('set null');
         });

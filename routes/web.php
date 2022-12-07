@@ -134,7 +134,9 @@ Route::get('google', function (GoogleService $googleService) {
 });
 
 Route::get('student-contract/{student}', [PrintController::class, 'studentContract'])->name('print.contract');
-Route::get('student/certificate/shqip/{student}', [PrintController::class, 'studentCertificate'])->name('print.certificate.shqip');
+Route::get('student/certificate/{student}/{lang}', [PrintController::class, 'studentCertificate'])
+  ->where('lang', 'sq|en')
+  ->name('print.certificate');
 // Route::get('pdf/{student}', function (App\Models\Student $student) {
 
 //   $pdf = Pdf::loadView('print.contracts.2022.bachelor', compact('student'));
