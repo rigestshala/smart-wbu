@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use App\Services\GoogleService;
 use App\Http\Requests\StudentPostRequest;
 use Laravel\Scout\Searchable;
+use App\Models\StudentCourseRegistration;
 use Str;
 
 class Student extends Model
@@ -105,10 +106,10 @@ class Student extends Model
         return $this->hasMany(StudentCourse::class);
     }
 
-    public function studentAdvisor(): \Illuminate\Database\Eloquent\Relations\HasMany
-    {
-        return $this->hasMany(StudentAdvisor::class);
-    }
+    // public function studentAdvisor(): \Illuminate\Database\Eloquent\Relations\HasMany
+    // {
+    //     return $this->hasMany(StudentAdvisor::class);
+    // }
 
     public function studentAdvisors(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
@@ -128,7 +129,14 @@ class Student extends Model
 
     public function getAcademicYearAttribute()
     {
-        return AcademicYear::where('start_date', '<=', $this->reg_date->toDateString())->where('end_date', '>=', $this->reg_date->toDateString())->first();
+        return AcademicYear::where('start_date', '<=', $this->reg_date->toDateString())
+            ->where('end_date', '>=', $this->reg_date->toDateString())
+            ->first();
+    }
+    
+    public function getSemesterCountAttribute()
+    {
+        return StudentCourseRegistration::where('student_id', $this->id)->count();
     }
 
 

@@ -22,12 +22,11 @@ use App\Http\Controllers\CourseController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\FeeController;
 use App\Http\Controllers\EvaluationController;
-use App\Http\Controllers\SearchController;
+use App\Http\Controllers\PrintController;
 use App\Http\Controllers\SyllabusController;
 use Illuminate\Support\Facades\Auth;
 use Intervention\Image\Facades\Image;
 use App\Services\GoogleService;
-use Barryvdh\DomPDF\Facade\Pdf;
 use Google\Service\CustomSearchAPI\Search;
 use Laravel\Socialite\Facades\Socialite;
 
@@ -134,10 +133,11 @@ Route::get('google', function (GoogleService $googleService) {
   dd($service->users->get('rshala@beder.edu.al'));
 });
 
+Route::get('student-contract/{student}', [PrintController::class, 'studentContract'])->name('print.contract');
+Route::get('student/certificate/shqip/{student}', [PrintController::class, 'studentCertificate'])->name('print.certificate.shqip');
+// Route::get('pdf/{student}', function (App\Models\Student $student) {
 
-Route::get('pdf/{student}', function (App\Models\Student $student) {
-
-  $pdf = Pdf::loadView('print.contracts.2022.bachelor', compact('student'));
-  return $pdf->stream();
-})->name('print.contract');
+//   $pdf = Pdf::loadView('print.contracts.2022.bachelor', compact('student'));
+//   return $pdf->stream();
+// })->name('print.contract');
 

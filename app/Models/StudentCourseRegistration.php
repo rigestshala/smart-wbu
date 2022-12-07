@@ -9,4 +9,9 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class StudentCourseRegistration extends Model
 {
     use HasFactory, SoftDeletes;
+
+    public function semester(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    {
+        return $this->belongsTo(Semester::class);
+    }
 }

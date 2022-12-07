@@ -19,4 +19,9 @@ class StudentCourse extends Model
     {
         return $this->belongsTo(Student::class);
     }
+
+    public function semester(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    {
+        return $this->belongsTo(Semester::class);
+    }
 }
