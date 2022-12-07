@@ -136,7 +136,7 @@ class Student extends Model
     
     public function getSemesterCountAttribute()
     {
-        return StudentCourseRegistration::where('student_id', $this->id)->count();
+        return StudentCourseRegistration::where('student_id', $this->id)->where('approval_status', 'approved')->count();
     }
 
 

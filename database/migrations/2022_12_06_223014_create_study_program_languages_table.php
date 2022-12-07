@@ -17,6 +17,7 @@ return new class extends Migration
             $table->id();
             $table->integer('study_program_id')->unsigned();
             $table->integer('language_id')->unsigned();
+            $table->year('start_year')->default(2011);
 
             $table->timestamps();
             $table->foreign('study_program_id')->references('id')->on('study_programs')->onDelete('set null');
