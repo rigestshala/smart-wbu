@@ -77,9 +77,10 @@
                                 </div>
                                 <div class="flex items-center space-x-2 mb-2.5">
                                     <div>@svg('icons/pdf', 'h-6 w-6')</div>
-                                    <a href="{{ route('print.certificate.shqip', $student->id) }}" target="blank" class="text-gray-600 font-normal text-sm hover:text-blue-500">Student Certificate - Shqip</a>
+                                    <a href="{{ route('print.certificate', [$student->id, 'sq']) }}" target="blank" class="text-gray-600 font-normal text-sm hover:text-blue-500">Student Certificate - Shqip</a>
                                 </div>
                             </div>
+
                         
                             <div  x-show="selected === 'option-2'"
                                   x-transition:enter="transition ease-out duration-300"
@@ -100,7 +101,7 @@
                                 </div>
                                 <div class="flex items-center space-x-2 mb-2.5">
                                     <div>@svg('icons/pdf', 'h-6 w-6')</div>
-                                    <a href="{{ route('print.contract', $student->id) }}" class="text-gray-600 font-normal text-sm hover:text-blue-500">Student Certificate - English</a>
+                                    <a href="{{ route('print.certificate', [$student->id, 'en']) }}" target="blank" class="text-gray-600 font-normal text-sm hover:text-blue-500">Student Certificate - English</a>
                                 </div>
                             </div>
                         </div>

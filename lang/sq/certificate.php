@@ -1,7 +1,27 @@
 <?php
 
 return [
-    'title' => 'Vërtetim Studenti',
-    'text' => "Vërtetojmë që z/znj. <strong>:student_name</strong> është regjistruar në <strong>Kolegjin Universitar \"Bedër\"</strong> më 18.09.2021, pranë Fakultetit të Shkencave
-    Humane dhe Drejtësisë, Departamenti i Edukimit dhe Gjuhës Angleze, në programin Bachelor në Gjuhë dhe Letërsi Angleze (180 ECTS), me kohë të plotë."
+    "office" => "zyra e sekretarisë mësimore",
+    "title" => "vërtetim studenti",
+    "prot_no" => "nr. prot",
+    "city" => "tiranë, më",
+    "name" => "emër",
+    "surname" => "mbiemër",
+    "fathers_name" => "atësia",
+    "student_id" => "ID e Studentit",
+    "matriculation_number" => "nr. i Matrikullimit",
+    "birthdate" => "datëlindja ",
+    "birthplace" => "vendlindja",
+    "passport_number" => "nr. personal",
+    "citizenship" => "shtetësia",
+    "study_language" => "gjuha e Mësimdhënies",
+    "semester" => "semestri",
+    "study_level" => "niveli i studimit",
+    'text' => "Vërtetojmë që z/znj. <strong>:student_name</strong> është regjistruar në 
+                <strong>Kolegjin Universitar \"Bedër\"</strong> më <em>:student_reg_date</em>, 
+                pranë :faculty, :department, në programin <em>:study_program</em> (:study_program_ects ECTS),
+                me kohë të plotë. <br><br>
+                Studenti është në vazhdim të studimeve në vitin akademik :academic_year. <br><br>
+                Lëshohet ky vërtetim me kërkesën e personit të interesuar.",
+    "office_employer_role" => "<p>Përgjegjëse e Zyrës së Sekretarisë Mësimore</p>"
 ];

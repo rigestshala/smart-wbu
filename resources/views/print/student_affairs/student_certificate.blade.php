@@ -110,79 +110,98 @@ footer {
 <body>
 <div class="container">
 
-    <h1>ZYRA E SEKRETARISË MËSIMORE</h1>
+    <h1>{{  Str::upper( trans('certificate.office') ) }}</h1>
     <h2>{{  Str::upper( trans('certificate.title') ) }}</h2>
 
     <div class="head">
-        <div class="left">Nr. Prot : ________</div>
-        <div class="right">Tiranë, më ____ . ____ . _______</div>
+        <div class="left">{{  Str::ucfirst( trans('certificate.prot_no') ) }} : ________</div>
+        <div class="right">{{  Str::ucfirst( trans('certificate.city') ) }} ____ . ____ . _______</div>
     </div>
 
     <table class="info">
         <tr>
-            <th width="45%">Emër - Mbiemër</th>
+            <th width="45%">{{  Str::ucfirst( trans('certificate.name') ) }} - {{  Str::ucfirst( trans('certificate.surname') ) }}</th>
             <td width="55%">{{ $student->fullname }}</td>
         </tr>
         <tr>
-            <th>Atësia</th>
+            <th>{{  Str::ucfirst( trans('certificate.fathers_name') ) }}</th>
             <td>{{ $student->father_name }}</td>
         </tr>
         <tr>
-            <th>ID e Studentit</th>
+            <th>{{  Str::ucfirst( trans('certificate.student_id') ) }}</th>
             <td>{{ $student->number }}</td>
         </tr>
         <tr>
-            <th>Nr. i Matrikullimit</th>
+            <th>{{  Str::ucfirst( trans('certificate.matriculation_number') ) }}</th>
             <td>{{ $student->matricullation_number }}</td>
         </tr>
         <tr>
-            <th>Datëlindja / Vendlindja</th>
+            <th>{{  Str::ucfirst( trans('certificate.birthdate') ) }} {{  Str::ucfirst( trans('certificate.birthplace') ) }}</th>
             <td>{{ $student->birthdate->format('d.m.Y') }} - {{ $student->birthplace_city }} / {{ $student->birthplaceCountry->name }}</td>
         </tr>
         <tr>
-            <th>Nr. personal</th>
+            <th>{{  Str::ucfirst( trans('certificate.passport_number') ) }}</th>
             <td>{{ $student->id_personal_number }}</td>
         </tr>
         <tr>
-            <th>Shtetësia</th>
-            <td>{{ $student->nationality->name }}</td>
+            <th>{{  Str::ucfirst( trans('certificate.citizenship') ) }}</th>
+            <td>
+                @if (App::getLocale()=='sq')
+                    @if ($student->gender)
+                        {{ $student->nationality->nationality_male_sh }}
+                    @else
+                        {{ $student->nationality->nationality_female_sh }}
+                    @endif
+                @else
+                    {{ $student->nationality->nationality }}
+                @endif
+            </td>
         </tr>
         <tr>
-            <th>Gjuha e Mësimdhënies</th>
+            <th>{{  Str::ucfirst( trans('certificate.study_language') ) }}</th>
             <td>TODO</td>
         </tr>
         <tr>
-            <th>Semestri</th>
+            <th>{{  Str::ucfirst( trans('certificate.semester') ) }}</th>
             <td>{{ $student->semester_count }}</td>
         </tr>
         <tr>
-            <th>Niveli i studimit</th>
+            <th>{{  Str::ucfirst( trans('certificate.study_level') ) }}</th>
             <td>
-                @if ($student->studyProgram->type === 'bachelor')
-                    Cikli i parë / Bachelor
+                @if (App::getLocale()=='sq') 
+                    @if ($student->studyProgram->type === 'bachelor')
+                        Cikli i parë / Bachelor
+                    @else
+                        Cikli i dytë / Master
+                    @endif
                 @else
-                    Cikli i dytë / Master
+                    @if ($student->studyProgram->type === 'bachelor')
+                        First Cycle / Bachelor
+                    @else
+                        Second Cycle / Master
+                    @endif
                 @endif
             </td>
         </tr>
     </table>
+    @php
+        $faculty_name = str_replace('Fakulteti', 'Fakultetit', str_replace(array(' e ', ' i '), ' të ', $student->studyProgram->department->faculty->name));
+        $faculty_name_en = str_replace('Fakulteti', 'Fakultetit', str_replace(array(' e ', ' i '), ' të ', $student->studyProgram->department->faculty->name_en));
+    @endphp
 
     {!! trans('certificate.text', [
-        'student_name' => $student->fullname
+        'student_name' => $student->fullname,
+        'student_reg_date' => $student->reg_date->format('d.m.Y'),
+        'faculty' => \App::getLocale() == 'en' ? $faculty_name_en : $faculty_name,
+        'department' =>\App::getLocale() == 'en' ? $student->studyProgram->department->name_en : $student->studyProgram->department->name ,
+        'study_program' => \App::getLocale() == 'en' ? $student->studyProgram->name_en : $student->studyProgram->name,
+        'study_program_ects' => $student->studyProgram->ects_total,
+        'academic_year' => $student->academicYear->name,
     ]) !!}
-    {{-- <p>
-        Vërtetojmë që z/znj. <strong>{{ $student->fullname }}</strong> është regjistruar në  <strong>Kolegjin Universitar "Bedër"</strong> më <em>{{ $student->reg_date->format('d.m.Y') }}</em>, pranë <?=str_replace('Fakulteti', 'Fakultetit', str_replace(array(' e ', ' i '), ' të ', $student->studyProgram->department->faculty->name)); ?>,  <?=$student->studyProgram->department->name; ?>, në programin <em><?=$student->studyProgram->name; ?></em> (<?= $student->studyProgram->ects_total ?> ECTS), me kohë të plotë.
-    </p>
-    <p>
-    Studenti është në vazhdim të studimeve në vitin akademik {{ $student->academicYear->name }}.
-    </p>
-    <p>
-    Lëshohet ky vërtetim me kërkesën e personit të interesuar.
-    </p> --}}
-
+   
     <div class="sign">
         <strong>Bismiljana Demaj</strong><br/>
-        Përgjegjëse e Zyrës së Sekretarisë Mësimore
+        {!!  Str::ucfirst( trans('certificate.office_employer_role') ) !!}
     </div>
 </div>
 <footer>

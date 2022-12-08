@@ -37,6 +37,8 @@ class BisSeeder extends Seeder
         \App\Connectors\StudyProgramLanguageConnector::run();
         \App\Connectors\CourseDefinitionConnector::run();
         \App\Connectors\CourseDefinitionVersionConnector::run();
+        \App\Connectors\CurriculaDefinitionVersionConnector::run();
+        \App\Connectors\CurriculaDefinitionVersionCourseConnector::run();
         \App\Models\User::withTrashed()->with('person')->orderBy('id')->each(function ($u) {
             if ($u->person) $u->update(['email' => $u->person->email, 'password' => \Hash::make('password')]);
         });
