@@ -101,15 +101,13 @@ class Student extends Model
         return $this->belongsTo(Country::class, 'birthplace_country_id');
     }
 
-    public function studentCourses(): \Illuminate\Database\Eloquent\Relations\HasMany
+    /**
+     * The courses that belong to the student.
+     */
+    public function courses()
     {
-        return $this->hasMany(StudentCourse::class);
+        return $this->belongsToMany(Course::class, 'student_courses', 'student_id', 'course_id');
     }
-
-    // public function studentAdvisor(): \Illuminate\Database\Eloquent\Relations\HasMany
-    // {
-    //     return $this->hasMany(StudentAdvisor::class);
-    // }
 
     public function studentAdvisors(): \Illuminate\Database\Eloquent\Relations\HasMany
     {

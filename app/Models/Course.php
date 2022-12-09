@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 
 class Course extends Model
 {
@@ -83,9 +84,22 @@ class Course extends Model
         return $this->hasOne(Syllabus::class)->where('lang_id', 2);
     }
 
-    public function studentCourses(): \Illuminate\Database\Eloquent\Relations\HasMany
+    public function getDescriptionAlbAttribute()
     {
-        return $this->hasMany(StudentCourse::class);
+        return Syllabus::where('course_id', $this->id)->where('lang_id', 1)->pluck('course_desc')->values();
+    }
+
+    public function getDescriptionEnAttribute()
+    {
+        return Syllabus::select('course_desc')->where('course_id', $this->id)->where('lang_id', 2)->get();
+    }
+
+    /**
+     * The students that belong to the course.
+     */
+    public function students()
+    {
+        return $this->belongsToMany(Student::class, 'student_courses',  'course_id', 'student_id');
     }
 
     public function textbooks(): \Illuminate\Database\Eloquent\Relations\HasMany

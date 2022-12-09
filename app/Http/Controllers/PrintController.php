@@ -25,4 +25,12 @@ class PrintController extends Controller
         $pdf = Pdf::loadView('print.student_affairs.student_certificate', compact('student'));
         return $pdf->stream();
     }
+
+    public function studentCourseDesc(Student $student, $locale = 'en')
+    {
+        \App::setLocale($locale);
+        
+        $pdf = Pdf::loadView('print.student_affairs.student_course_desc', compact('student'));
+        return $pdf->stream();
+    }
 }

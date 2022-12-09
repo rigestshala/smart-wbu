@@ -137,9 +137,8 @@ Route::get('student-contract/{student}', [PrintController::class, 'studentContra
 Route::get('student/certificate/{student}/{lang}', [PrintController::class, 'studentCertificate'])
   ->where('lang', 'sq|en')
   ->name('print.certificate');
-// Route::get('pdf/{student}', function (App\Models\Student $student) {
+Route::get('student/course/descriptions/{student}/{lang}', [PrintController::class, 'studentCourseDesc'])->name('print.courseDesc');
 
-//   $pdf = Pdf::loadView('print.contracts.2022.bachelor', compact('student'));
-//   return $pdf->stream();
-// })->name('print.contract');
+
+
 
