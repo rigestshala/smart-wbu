@@ -159,7 +159,15 @@ footer {
         </tr>
         <tr>
             <th>{{  Str::ucfirst( trans('certificate.study_language') ) }}</th>
-            <td>TODO</td>
+            <td>
+                @foreach ($student->program_langs as $lang )
+                    @if (App::getLocale()=='sq') 
+                        {{ $lang->name_sh }}
+                    @else
+                        {{ $lang->name }}
+                    @endif
+                @endforeach
+            </td>
         </tr>
         <tr>
             <th>{{  Str::ucfirst( trans('certificate.semester') ) }}</th>

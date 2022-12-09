@@ -139,6 +139,21 @@ class Student extends Model
         return StudentCourseRegistration::where('student_id', $this->id)->where('approval_status', 'approved')->count();
     }
 
+    public function getProgramLangsAttribute()
+    {
+        //returns the closest start year of program lang to the student's registration year
+        $programLanguage = \App\Models\StudyProgramLanguage::select('start_year')
+            ->where('study_program_id', $this->study_program_id)
+            ->where('start_year', '<=', $this->reg_date->year)
+            ->orderBy('start_year', 'desc')->first();
+            
+        //returns language id's related to the start year above
+        $studentProgramLangIds = \App\Models\StudyProgramLanguage::where('start_year', $programLanguage->start_year)
+            ->where('study_program_id', $this->study_program_id)->pluck('language_id');
+
+        return Language::whereIn('id', $studentProgramLangIds)->get();
+    }
+
 
     public function getAdvisorAttribute()
     {
