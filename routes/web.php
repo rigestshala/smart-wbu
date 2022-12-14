@@ -23,7 +23,9 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\FeeController;
 use App\Http\Controllers\EvaluationController;
 use App\Http\Controllers\PrintController;
+use App\Http\Controllers\StudyProgramController;
 use App\Http\Controllers\SyllabusController;
+use App\Models\StudyProgram;
 use Illuminate\Support\Facades\Auth;
 use Intervention\Image\Facades\Image;
 use App\Services\GoogleService;
@@ -135,9 +137,15 @@ Route::get('google', function (GoogleService $googleService) {
 
 Route::get('student-contract/{student}', [PrintController::class, 'studentContract'])->name('print.contract');
 Route::get('student/certificate/{student}/{lang}', [PrintController::class, 'studentCertificate'])
-  ->where('lang', 'sq|en')
+  ->where('lang', 'al|en')
   ->name('print.certificate');
-Route::get('student/course/descriptions/{student}/{lang}', [PrintController::class, 'studentCourseDesc'])->name('print.courseDesc');
+Route::get('student/course/descriptions/{student}/{lang}', [PrintController::class, 'studentCourseDesc'])
+  ->where('lang', 'al|en')
+  ->name('print.courseDesc');
+
+
+
+Route::get('/study-program/{id}',[StudyProgramController::class, 'showCourses']);
 
 
 

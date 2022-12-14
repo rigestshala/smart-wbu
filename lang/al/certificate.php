@@ -19,9 +19,9 @@ return [
     "study_level" => "niveli i studimit",
     'text' => "Vërtetojmë që z/znj. <strong>:student_name</strong> është regjistruar në 
                 <strong>Kolegjin Universitar \"Bedër\"</strong> më <em>:student_reg_date</em>, 
-                pranë :faculty, :department, në programin <em>:study_program</em> (:study_program_ects ECTS),
+                pranë :faculty, :department, në programin <em> :study_program</em> (:study_program_ects ECTS),
                 me kohë të plotë. <br><br>
                 Studenti është në vazhdim të studimeve në vitin akademik :academic_year. <br><br>
                 Lëshohet ky vërtetim me kërkesën e personit të interesuar.",
-    "office_employer_role" => "<p>Përgjegjëse e Zyrës së Sekretarisë Mësimore</p>"
+    "office_employer_role" => "Përgjegjëse e Zyrës së Sekretarisë Mësimore"
 ];

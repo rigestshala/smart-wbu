@@ -86,12 +86,12 @@ class Course extends Model
 
     public function getDescriptionAlbAttribute()
     {
-        return Syllabus::where('course_id', $this->id)->where('lang_id', 1)->pluck('course_desc')->values();
+        return collect(Syllabus::where('course_id', $this->id)->where('lang_id', 1)->pluck('course_desc'))->first();
     }
 
     public function getDescriptionEnAttribute()
     {
-        return Syllabus::select('course_desc')->where('course_id', $this->id)->where('lang_id', 2)->get();
+        return collect(Syllabus::where('course_id', $this->id)->where('lang_id', 2)->pluck('course_desc'))->first();
     }
 
     /**
@@ -100,6 +100,14 @@ class Course extends Model
     public function students()
     {
         return $this->belongsToMany(Student::class, 'student_courses',  'course_id', 'student_id');
+    }
+
+    /**
+     * The semesters that belong to the course.
+     */
+    public function semesters()
+    {
+        return $this->belongsToMany(Semester::class, 'student_courses',  'course_id', 'semester_id');
     }
 
     public function textbooks(): \Illuminate\Database\Eloquent\Relations\HasMany

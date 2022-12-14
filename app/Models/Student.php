@@ -109,6 +109,14 @@ class Student extends Model
         return $this->belongsToMany(Course::class, 'student_courses', 'student_id', 'course_id');
     }
 
+    /**
+     * The semesters that belong to the course.
+     */
+    public function semesters()
+    {
+        return $this->belongsToMany(Semester::class, 'student_courses',  'student_id', 'semester_id');
+    }
+
     public function studentAdvisors(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
         return $this->hasMany(StudentAdvisor::class);
@@ -125,11 +133,22 @@ class Student extends Model
         return $this->belongsTo(Country::class, 'second_citizenship');
     }
 
+    /**
+     * The academic year when the student was registered.
+     */
     public function getAcademicYearAttribute()
     {
         return AcademicYear::where('start_date', '<=', $this->reg_date->toDateString())
             ->where('end_date', '>=', $this->reg_date->toDateString())
             ->first();
+    }
+
+    /**
+     * The actual academic year of the student.
+     */
+    public function getActualAcademicYearAttribute()
+    {
+        return $this->semesters()->orderBy('id', 'desc')->first()->academicYear->name;
     }
     
     public function getSemesterCountAttribute()

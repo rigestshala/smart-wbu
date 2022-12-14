@@ -4,7 +4,7 @@
 body {
     margin:0;
     padding:0;
-    font-family:arial;
+    font-family:Helvetica;
     margin:0%;
 }
 
@@ -49,7 +49,7 @@ table th.header {
     background-color:#eee;
 }
 
-h3 {
+h4 {
     margin:5pt 0;
 }
 
@@ -71,10 +71,21 @@ div.date {
     font-size:12px;
 }
 
+footer {
+    position: fixed; 
+    bottom: -20px; 
+    left: 10px; 
+    right: 10px;
+    height: 50px; 
+}
+
 </style>
 <body>
+    <footer>
+        <hr> 
+    </footer>
     <div class="content">
-    <h3>{{  Str::upper( trans('course_descriptions.title') ) }}</h3>
+    <h4>{{  Str::upper( trans('course_descriptions.title') ) }}</h4>
     <div class="leftmain">
         <div class="info">
             <table border="0" cellspacing="0" cellpadding="0" >
@@ -101,7 +112,7 @@ div.date {
                 <tr>
                     <td align="left" valign="top" class="th">{{  Str::ucfirst( trans('course_descriptions.study_level') ) }}</td>
                     <td>
-                        @if (App::getLocale()=='sq') 
+                        @if (App::getLocale() === 'al') 
                             @if ($student->studyProgram->type === 'bachelor')
                                 Cikli i parë
                             @else
@@ -119,7 +130,7 @@ div.date {
                 <tr>
                     <td align="left" valign="top" class="th">{{  Str::ucfirst( trans('course_descriptions.program') ) }}</td>
                     <td>
-                        @if (App::getLocale()=='sq') 
+                        @if (App::getLocale() === 'al') 
                             {{ $student->studyProgram->name }}
                         @else
                             {{ $student->studyProgram->name_en }}
@@ -129,7 +140,7 @@ div.date {
                 <tr>
                     <td align="left" valign="top" class="th">{{  Str::ucfirst( trans('course_descriptions.department') ) }}</td>
                     <td>
-                        @if (App::getLocale()=='sq') 
+                        @if (App::getLocale() === 'al') 
                             {{ $student->studyProgram->department->name }}
                         @else
                             {{ $student->studyProgram->department->name_en }}
@@ -151,7 +162,30 @@ div.date {
 
                 <tr>
                     <td align="left" valign="top" class="th">{{  Str::ucfirst( trans('course_descriptions.status') ) }}</td>
-                    <td>{{ $student->status }}</td>
+                    <td>
+                        
+                        @if (App::getLocale() === 'al') 
+                            @if ($student->status === 'ongoing')
+                                Në vijim
+                            @elseif ($student->status === 'graduated')
+                                Diplomuar
+                            @elseif ($student->status === 'terminated')
+                                Ndërprerë
+                            @else
+                                Shkëmbyer
+                            @endif
+                        @else
+                        @if ($student->status === 'ongoing')
+                                Ongoing
+                            @elseif ($student->status === 'graduated')
+                                Graduated
+                            @elseif ($student->status === 'terminated')
+                                Terminated
+                            @else
+                                Exchanged
+                            @endif
+                        @endif
+                    </td>
                 </tr>
                 <tr>
                     <td align="left" valign="top" class="th">{{  Str::ucfirst( trans('course_descriptions.grad_date') ) }}</td>
@@ -162,7 +196,7 @@ div.date {
     </div>
 
     <div class="rightmain">
-        @foreach ($student->courses as $course)
+        @foreach ($courses as $course)
         <table cellspacing="0">
             <tr>
                 <th align="left" colspan="7" class="header">{{ $course->code }} - {{ $course->name }}</th>
@@ -187,7 +221,15 @@ div.date {
                 <td width="13%" align="center">{{ $course->ects }}</td>
             </tr>
             <tr>
-                <td align="justify" colspan="7" class="desc">{{  $course->description_alb[0] }}</td>
+                {{-- {{ dd( \Str::string($course->description_alb)) }} --}}
+                <td align="justify" colspan="7" class="desc">
+                    @if (App::getLocale() === 'al') 
+                        {{ $course->description_alb }}
+                    @else
+                        {{  $course->description_en }}
+                    @endif
+                    
+                </td>
             </tr>
 
         </table>
@@ -205,5 +247,20 @@ div.date {
         </div>
     </div>
    </div>
+   
+    <script type="text/php">
+        if ( isset($pdf) ) {
+            $y = 800;
+            $x = 535;
+            $text = "{PAGE_NUM} / {PAGE_COUNT}";
+            $font = $fontMetrics->get_font("helvetica");
+            $size = 8.5;
+            $color = array(0,0,0);
+            $word_space = 0.0;  //  default
+            $char_space = 0.0;  //  default
+            $angle = 0.0;   //  default
+            $pdf->page_text($x, $y, $text, $font, $size, $color, $word_space, $char_space, $angle);
+        }
+    </script>
 </body>
 </html>

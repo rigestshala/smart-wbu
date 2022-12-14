@@ -9,4 +9,12 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class CurriculaDefinitionVersionCourse extends Model
 {
     use HasFactory, SoftDeletes;
+
+     /**
+     * The courses that belong to the curricula.
+     */
+    public function courses()
+    {
+        return $this->belongsTo(CourseDefinitionVersion::class);
+    }
 }

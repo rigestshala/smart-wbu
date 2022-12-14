@@ -23,6 +23,7 @@ return new class extends Migration
             $table->timestamps();
             $table->softDeletes();
             $table->foreign('curricula_definition_version_id')->references('id')->on('curricula_definition_versions')->onDelete('set null');
+            $table->foreign('course_definition_version_id')->references('id')->on('course_definition_versions')->onDelete('set null');
         });
     }
 

@@ -18,9 +18,9 @@ class PrintController extends Controller
 
     public function studentCertificate(Student $student, $locale = 'en')
     {
-
+        if($student->status === 'graduated' || $student->status === 'terminated') abort(403);
+        
         \App::setLocale($locale);
-
         
         $pdf = Pdf::loadView('print.student_affairs.student_certificate', compact('student'));
         return $pdf->stream();
@@ -29,8 +29,13 @@ class PrintController extends Controller
     public function studentCourseDesc(Student $student, $locale = 'en')
     {
         \App::setLocale($locale);
+
+        $courses = $student->courses()->orderBy('code')->get();
+       
         
-        $pdf = Pdf::loadView('print.student_affairs.student_course_desc', compact('student'));
+        $pdf = Pdf::loadView('print.student_affairs.student_course_desc', compact('student', 'courses'));
+        $pdf->set_option("isPhpEnabled", true);
+
         return $pdf->stream();
     }
 }

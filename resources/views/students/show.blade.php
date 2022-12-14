@@ -1,5 +1,5 @@
 <x-layout title="Student">
-    <div class="flex flex-col lg:flex-row">
+    <div class="flex flex-col lg:flex-row" x-data="load()" x-cloak>
         <div class="flex flex-col lg:flex-row w-full gap-5">
             <div class="w-full lg:w-2/6 space-y-5 relative">
                 <div class="rounded-lg overflow-hidden shadow-lg bg-white static">
@@ -65,7 +65,7 @@
                                   class="pt-4">
                                 <div class="flex items-center space-x-2 mb-2.5">
                                     <div>@svg('icons/pdf', 'h-6 w-6')</div>
-                                    <a href="{{ route('print.courseDesc',[$student->id, 'sq']) }}" target="blank" class="text-gray-600 font-normal text-sm hover:text-blue-500">Course Description List - Shqip</a>
+                                    <a href="{{ route('print.courseDesc',[$student->id, 'al']) }}" target="blank" class="text-gray-600 font-normal text-sm hover:text-blue-500">Course Description List - Shqip</a>
                                 </div>
                                 <div class="flex items-center space-x-2 mb-2.5">
                                     <div>@svg('icons/pdf', 'h-6 w-6')</div>
@@ -77,7 +77,15 @@
                                 </div>
                                 <div class="flex items-center space-x-2 mb-2.5">
                                     <div>@svg('icons/pdf', 'h-6 w-6')</div>
-                                    <a href="{{ route('print.certificate', [$student->id, 'sq']) }}" target="blank" class="text-gray-600 font-normal text-sm hover:text-blue-500">Student Certificate - Shqip</a>
+                                    <a class="text-gray-600 font-normal text-sm hover:text-blue-500 hover:cursor-pointer" target="blank"
+                                      @if ($student->status === 'graduated' || $student->status === 'terminated')
+                                        x-on:click="showModal()" 
+                                      @else
+                                        href="{{ route('print.certificate', [$student->id, 'al']) }}"
+                                      @endif  
+                                    >
+                                      Student Certificate - Shqip
+                                    </a>
                                 </div>
                             </div>
 
@@ -101,7 +109,15 @@
                                 </div>
                                 <div class="flex items-center space-x-2 mb-2.5">
                                     <div>@svg('icons/pdf', 'h-6 w-6')</div>
-                                    <a href="{{ route('print.certificate', [$student->id, 'en']) }}" target="blank" class="text-gray-600 font-normal text-sm hover:text-blue-500">Student Certificate - English</a>
+                                    <a class="text-gray-600 font-normal text-sm hover:text-blue-500 hover:cursor-pointer" target="blank" 
+                                      @if ($student->status === 'graduated' || $student->status === 'terminated')
+                                        x-on:click="showModal()" 
+                                      @else
+                                        href="{{ route('print.certificate', [$student->id, 'al']) }}"
+                                      @endif
+                                    >
+                                      Student Certificate - English
+                                    </a>
                                 </div>
                             </div>
                         </div>
@@ -375,30 +391,21 @@
     
 
 
+    @section('scripts')
     <script>
-        function imageViewer() {
+        function load(){
             return {
-
-                @if ($student->photo)
-                    imageUrl: "/photo/student/{{ $student->photo }}.orig",
-                @else
-                    imageUrl: '',
-                @endif
-
-                fileChosen(event) {
-                this.fileToDataUrl(event, src => this.imageUrl = src)
-                },
-
-                fileToDataUrl(event, callback) {
-                if (! event.target.files.length) return
-
-                let file = event.target.files[0],
-                    reader = new FileReader()
-
-                reader.readAsDataURL(file)
-                reader.onload = e => callback(e.target.result)
-                },
+                showModal(){ 
+                    Swal.fire({
+                    icon: 'error',
+                    title: 'Oops...',
+                    html: "This student cannot have student certificate, </br> because the student has either <strong>graduated</strong> or <strong>terminated</strong> status.",
+                    allowOutsideClick: false,
+                    allowEscapeKey: false
+                    })
+                }
             }
         }
     </script>
+@endsection
 </x-layout>

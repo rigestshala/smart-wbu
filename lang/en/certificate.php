@@ -19,7 +19,7 @@ return [
     "study_level" => "level of study",
     'text' => "This is to certify that Mr. <strong>:student_name</strong> has been enrolled at <strong>University College \"Bedër\"</strong>
     since <em>:student_reg_date</em>, in the :faculty, :department at the
-    <em>:study_program</em>. (:study_program_ects ECTS). <br><br>
+    <em> :study_program</em>. (:study_program_ects ECTS). <br><br>
     The student is attending full time studies on :academic_year academic year. <br><br>
     This statement is issued upon the student's request to be used wherever deemed necessary",
     "office_employer_role" => "Head of Registrar’s Office"

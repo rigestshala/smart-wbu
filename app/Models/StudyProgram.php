@@ -19,17 +19,20 @@ class StudyProgram extends Model
         return $this->belongsTo(Department::class);
     }
 
-    // public function languages(): \Illuminate\Database\Eloquent\Relations\HasMany
-    // {
-    //     return $this->hasMany(Admission::class);
-    // }
-
     /**
      * The languages that belong to the study program.
      */
     public function languages()
     {
         return $this->belongsToMany(Language::class, 'study_program_languages', 'study_program_id', 'language_id');
+    }
+
+    /**
+     * Get the curriculums for the study program.
+     */
+    public function curricula()
+    {
+        return $this->hasOne(CurriculaDefinitionVersion::class)->ofMany('start_year', 'max');
     }
 
     public function students(): \Illuminate\Database\Eloquent\Relations\HasMany

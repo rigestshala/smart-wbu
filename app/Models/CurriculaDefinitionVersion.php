@@ -9,4 +9,20 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class CurriculaDefinitionVersion extends Model
 {
     use HasFactory, SoftDeletes;
+
+    /**
+     * Get the curriculums for the study program.
+     */
+    public function curriculaDefinitions()
+    {
+        return $this->hasMany(CurriculaDefinitionVersionCourse::class);
+    }
+
+    /**
+     * The courses that belong to the curricula.
+     */
+    public function courses()
+    {
+        return $this->belongsToMany(CourseDefinitionVersion::class, 'curricula_definition_version_courses')->withPivot('semester', 'type')->orderByPivot('semester');
+    }
 }
