@@ -16,7 +16,7 @@ class UniversityFeeConnector extends Connector
             'program_type_id' => $this->oneIsBachelor('study_program_type'),
             'program_rel_id' => 'study_program_id',
             'is_beder' => 'is_beder',
-            'country_group' => 'country_group',
+            'country_group' =>  $this->zeroIsThree('fee_category_id'),
             'fee' => 'fee',
             'deletedflag' => $this->trueIsNow('deleted_at'),
         ];

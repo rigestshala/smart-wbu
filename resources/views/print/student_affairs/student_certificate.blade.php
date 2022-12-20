@@ -6,13 +6,16 @@
 body {
     margin:0;
     padding:0;
-    font-family: Helvetica;
+    font-family: "Times";
     font-size:13px;
     color:#000;
     padding-top:10pt;
     line-height:25px;
 }
 
+@font-face {
+            font-family: "Times";
+}       
 p {
     text-align:justify;
 }

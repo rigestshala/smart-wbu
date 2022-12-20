@@ -19,7 +19,7 @@ return new class extends Migration
             $table->string('study_program_type', 100);
             $table->integer('study_program_id')->unsigned();
             $table->boolean('is_beder');
-            $table->integer('country_group');
+            $table->integer('fee_category_id')->unsigned();
             $table->float('fee', 10, 2);
 
             $table->timestamps();
@@ -27,6 +27,7 @@ return new class extends Migration
 
             $table->foreign('year_id')->references('id')->on('academic_years')->onDelete('SET NULL');
             $table->foreign('study_program_id')->references('id')->on('study_programs')->onDelete('SET NULL');
+            $table->foreign('fee_category_id')->references('id')->on('fee_categories')->onDelete('SET NULL');
         });
     }
 

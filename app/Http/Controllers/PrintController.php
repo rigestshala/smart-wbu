@@ -34,7 +34,7 @@ class PrintController extends Controller
        
         
         $pdf = Pdf::loadView('print.student_affairs.student_course_desc', compact('student', 'courses'));
-        $pdf->set_option("isPhpEnabled", true);
+        // $pdf->set_option("isPhpEnabled", true);
 
         return $pdf->stream();
     }

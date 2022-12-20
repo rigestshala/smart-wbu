@@ -84,6 +84,8 @@ Route::middleware(['auth'])->group(function () {
   Route::post('/fees/store/{id}', [FeeController::class, 'store'])->name('fees.store');
   Route::get('/fees/edit/{academicYear}', [FeeController::class, 'edit'])->name('fees.edit');
   Route::post('/fees/update/{academicYear}', [FeeController::class, 'update'])->name('fees.update');
+  Route::get('fee/category/create', [FeeController::class, 'createCategory'])->name('fee.category.create');
+  Route::post('fee/category/store', [FeeController::class, 'storeCategory'])->name('fee.store.category');
 
   Route::prefix('course')->name('course.')->group(function () {
     Route::get('/evaluation/{course}', [EvaluationController::class, 'show'])->name('evaluation.show');
@@ -145,7 +147,10 @@ Route::get('student/course/descriptions/{student}/{lang}', [PrintController::cla
 
 
 
-Route::get('/study-program/{id}',[StudyProgramController::class, 'showCourses']);
+Route::get('study-programs',[StudyProgramController::class, 'showPrograms'])->name('programs');
+Route::get('/study-program/{id}',[StudyProgramController::class, 'showCourses'])->name("program.courses");
+Route::get('/study-program/course/{id}/versions',[StudyProgramController::class, 'showCourseVersions'])->name("course.versions");
+Route::get('/study-program/course/{id}/version/show',[StudyProgramController::class, 'showCourseVersion'])->name("course.version.show");
 
 
 

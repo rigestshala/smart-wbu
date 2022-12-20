@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\AcademicYear;
+use App\Models\FeeCategory;
 use App\Models\UniversityFee;
 use App\Models\Student;
 use Illuminate\Http\Request;
@@ -51,12 +52,15 @@ class FeeController extends Controller
 
     public function create(AcademicYear $academicYear)
     {
-        $this->canNotEditBecauseHasStudents($academicYear);
+        // $this->canNotEditBecauseHasStudents($academicYear);
+        // dd(1);
 
         $previousAcademicYear = AcademicYear::query()
             ->orderByDesc('start_date')
             ->where('start_date', '<', $academicYear->start_date)
             ->first();
+
+        $feeCategories = FeeCategory::all();
 
         return view(
             'fees.create',
@@ -71,8 +75,29 @@ class FeeController extends Controller
                     ->groupBy(['study_program_id'])
                     ->map(fn ($program) => $program->sortBy('country_group')->first())
                     ->sortBy(['studyProgram.type', 'studyProgram.name']),
+                'fee_categories' =>  $feeCategories,
             ]
         );
+    }
+
+    public function createCategory()
+    {
+        $categories = FeeCategory::all();
+
+        return view('fees.fee_categories.create', compact('categories'));
+    }
+
+    public function storeCategory(Request $request)
+    {
+        $request->validate([
+            'name' => 'required|min:2|max:255',
+            'name_en' => 'required|min:2|max:255',
+        ]);
+        $newCategory = $request->input();
+        FeeCategory::create($newCategory);
+
+        return redirect()->route('fee.category.create')
+        ->with('status', ['type' => 'success', 'message' => 'Category created successfully!']);
     }
 
     public function edit(AcademicYear $academicYear)
@@ -100,22 +125,26 @@ class FeeController extends Controller
         $fees = $request->input('fee');
 
         $fees = collect($fees)->map(fn ($f, $spid) => [
-            'study_program_id' => $spid,
-            'study_program_type' => \App\Models\StudyProgram::find($spid)->type,
-            'fee' => $f,
-            'is_beder' => false,
-            'country_group' => 0,
+            collect($f)->map(fn ($fee, $cid) => [
+                'study_program_id' => $spid,
+                'study_program_type' => \App\Models\StudyProgram::find($spid)->type,
+                'fee' => $fee,
+                'is_beder' => false,
+                'fee_category_id' => $cid,
+            ])->values()->toArray(),
         ])->values()->toArray();
-
-        // dd($fees);
+        
+        $collapsed = \Arr::collapse($fees);
+        $finalFees = \Arr::collapse($collapsed);
+        
         try {
-            AcademicYear::find($id)->fees()->createMany($fees);
+            AcademicYear::find($id)->fees()->createMany($finalFees);
             return redirect()->route('fees.index')
-                ->with('status', 'Fees created successfully!');
+                ->with('status', ['type' => 'success', 'message' => 'Fees created successfully!']);
         } catch (\Exception $e) {
             dd($e);
             return redirect()->route('fees.index')
-                ->with('status', 'There was an error!');
+                ->with('status', ['type' => 'error', 'message' => 'Something went wrong!']);
         }
     }
 

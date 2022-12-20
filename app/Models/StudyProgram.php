@@ -35,6 +35,22 @@ class StudyProgram extends Model
         return $this->hasOne(CurriculaDefinitionVersion::class)->ofMany('start_year', 'max');
     }
 
+    /**
+     * Get the curriculums for the study program.
+     */
+    public function curriculums()
+    {
+        return $this->hasMany(CurriculaDefinitionVersion::class);
+    }
+
+    /**
+     * Get the curriculum versions to string seperated by comma for the study program.
+     */
+    public function getCurriculumVersionsAttribute()
+    {
+        return collect($this->curriculums->pluck('start_year'))->implode(',');
+    }
+
     public function students(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
         return $this->hasMany(Student::class);

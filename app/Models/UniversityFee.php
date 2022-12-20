@@ -14,7 +14,7 @@ class UniversityFee extends Model
         "study_program_type",
         "study_program_id",
         "is_beder",
-        "country_group",
+        "fee_category_id",
         "fee",
     ];
 

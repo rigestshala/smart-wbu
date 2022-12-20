@@ -128,6 +128,11 @@ class Connector
         return [$column, fn ($g) => $g == 1 ? 0 : 1];
     }
 
+    protected function zeroIsThree($column)
+    {
+        return [$column, fn ($cat) => $cat == 0 ? 3 : ($cat == 2 ? 2 : 1)];
+    }
+
     protected function oneIsStudent($column)
     {
         return [$column, fn ($updated_by) => $updated_by == 1 ? 'student' : 'advisor'];
