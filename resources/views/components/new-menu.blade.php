@@ -39,7 +39,7 @@
         <div class="mt-5 flex-1 h-0 overflow-y-auto">
             <nav class="px-2 space-y-1">
                 <!-- Current: "bg-gray-900 text-white", Default: "text-gray-300 hover:bg-gray-700 hover:text-white" -->
-                <a href="#" class="text-gray-300 bg-slate-800 hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-lg">
+                <a href="{{ route('home') }}" class="text-gray-300 bg-slate-800 hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-lg">
                     @svg('icons/home', 'text-gray-400 group-hover:text-gray-300 mr-4 flex-shrink-0 h-6 w-6')
                     Dashboard
                 </a>
@@ -220,7 +220,7 @@
         <div class="flex-1 flex flex-col overflow-y-auto">
             <nav class="flex-1 px-2 py-4 space-y-1">
                 <!-- Current: "bg-gray-900 text-white", Default: "text-gray-300 hover:bg-gray-700 hover:text-white" -->
-                <a href="#" class="text-gray-300 bg-slate-900 hover:bg-slate-800 hover:text-white group flex items-center px-2 py-2 text-sm font-medium rounded-lg">
+                <a href="{{ route('home') }}" class="text-gray-300 bg-slate-900 hover:bg-slate-800 hover:text-white group flex items-center px-2 py-2 text-sm font-medium rounded-lg">
                 <!--
                     Heroicon name: outline/home
     

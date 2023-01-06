@@ -40,10 +40,10 @@ class StudyProgramController extends Controller
         return view('curricula.course_versions', compact('courses'));
     }
 
-    public function showCourseVersion($id){
+    public function showCourseVersion(Course $course){
 
-       dd($id);
+    //    dd($id);
 
-        return view('curricula.course_versions', compact('courses'));
+        return view('curricula.course_details', compact('course'));
     }
 }

@@ -124,6 +124,15 @@ class Course extends Model
     {
         return $this->lecture_hour_per_week + $this->seminar_hour_per_week + $this->lab_hour_per_week;
     }
+    public function getTotalWorkloadAttribute()
+    {
+        return (16 * $this->duration_hours) 
+                + ($this->off_classrom_study_count * $this->off_classrom_study_hour) 
+                + ($this->assignment_count * $this->assignment_hour)
+                + ($this->midterm_count * $this->midterm_hour)
+                + $this->final_hour
+                + ($this->other_count * $this->other_hour);
+    }
 
     public function getSyllabusLockedAttribute()
     {

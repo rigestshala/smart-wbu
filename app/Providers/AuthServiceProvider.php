@@ -25,6 +25,7 @@ class AuthServiceProvider extends ServiceProvider
     {
         $this->registerPolicies();
 
-        //
+        Gate::define('personnel', fn(\App\Models\User $user) => $user->is_personnel);
+        Gate::define('student', fn(\App\Models\User $user) => $user->is_student);
     }
 }

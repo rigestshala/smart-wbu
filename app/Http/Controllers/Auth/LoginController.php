@@ -78,7 +78,7 @@ class LoginController extends Controller
         if($user)
         {
             Auth::login($user);
-            return redirect()->route('student.index');
+            return redirect()->route('home');
         }
 
 

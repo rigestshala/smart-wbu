@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Custom\HasFullName;
+use App\Custom\StringGender;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Carbon\Carbon;
@@ -15,7 +16,7 @@ use Str;
 
 class Student extends Model
 {
-    use HasFactory, SoftDeletes, HasFullName, Searchable;
+    use HasFactory, SoftDeletes, HasFullName, Searchable, StringGender;
 
     public static $gender = ['Female', 'Male'];
 

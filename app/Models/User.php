@@ -88,4 +88,12 @@ class User extends Authenticatable
         }
         return false;
     }
+
+    public function getIsPersonnelAttribute()
+    {
+        return $this->person_type === "App\Models\Personnel";
+    }
+    public function getIsStudentAttribute(){
+        return $this->person_type === "App\Models\Student";
+    }
 }

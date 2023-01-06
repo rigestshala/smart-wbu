@@ -2,11 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Course;
 use Illuminate\Http\Request;
 use Barryvdh\DomPDF\Facade\Pdf;
 use App\Models\Student;
 use App\Models\Semester;
 use PhpParser\Node\Stmt\Switch_;
+use Dompdf\Dompdf;
 
 class PrintController extends Controller
 {
@@ -34,7 +36,23 @@ class PrintController extends Controller
        
         
         $pdf = Pdf::loadView('print.student_affairs.student_course_desc', compact('student', 'courses'));
-        // $pdf->set_option("isPhpEnabled", true);
+        // $pdf->setOption('isPhpEnabled', true);
+
+        return $pdf->stream();
+    }
+
+    public function courseSyllabus(Course $course, $locale = 'en')
+    {
+        \App::setLocale($locale);
+
+        // Output the generated PDF to Browser
+        // $dompdf->stream();
+        
+       
+        $pdf = Pdf::loadView('print.courses.syllabus', compact('course'));
+        // $pdf->set_option('defaultFont', 'Helvetica');
+        // $pdf->setOption(['defaultFont' => 'Courier']);
+        // $pdf->setOption('defaultFont', 'Courier');
 
         return $pdf->stream();
     }

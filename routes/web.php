@@ -50,11 +50,16 @@ Route::get('card-applications', [StudentController::class, 'cardApplications'])-
 Route::get('/redirect', [LoginController::class, 'redirectGoogleAuth'])->name('redirectGoogleAuth');
 Route::get('/callback', [LoginController::class, 'googleCallback'])->name('googleCallback');
 
-Route::get('/', function () {
-  return redirect()->route('login');
-});
+// Route::get('/', function () {
+//   return redirect()->route('login');
+// });
+
+
 
 Route::middleware(['auth'])->group(function () {
+  Route::get('/', function () {
+    return view('home');
+  })->name('home');
 
   Route::resource('student', StudentController::class)
     ->only(['index', 'update', 'edit', 'show']);
@@ -144,13 +149,16 @@ Route::get('student/certificate/{student}/{lang}', [PrintController::class, 'stu
 Route::get('student/course/descriptions/{student}/{lang}', [PrintController::class, 'studentCourseDesc'])
   ->where('lang', 'al|en')
   ->name('print.courseDesc');
+Route::get('course/{course}/syllabus/{lang}', [PrintController::class, 'courseSyllabus'])
+  ->where('lang', 'al|en')
+  ->name('print.courseSyllabus');
 
 
 
 Route::get('study-programs',[StudyProgramController::class, 'showPrograms'])->name('programs');
 Route::get('/study-program/{id}',[StudyProgramController::class, 'showCourses'])->name("program.courses");
 Route::get('/study-program/course/{id}/versions',[StudyProgramController::class, 'showCourseVersions'])->name("course.versions");
-Route::get('/study-program/course/{id}/version/show',[StudyProgramController::class, 'showCourseVersion'])->name("course.version.show");
+Route::get('/study-program/course/{course}/version/show',[StudyProgramController::class, 'showCourseVersion'])->name("course.version.show");
 
 
 
