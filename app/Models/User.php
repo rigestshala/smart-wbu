@@ -96,4 +96,10 @@ class User extends Authenticatable
     public function getIsStudentAttribute(){
         return $this->person_type === "App\Models\Student";
     }
+    public function getBisAdmissionAttribute(){
+        return $this->hasRoles(['bis_admission']);
+    }
+    public function getBisStudentAffairsAttribute(){
+        return $this->hasRoles(['bis_student_affairs']);
+    }
 }

@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Models\User;
 use Illuminate\Foundation\Support\Providers\AuthServiceProvider as ServiceProvider;
 use Illuminate\Support\Facades\Gate;
 
@@ -25,7 +26,9 @@ class AuthServiceProvider extends ServiceProvider
     {
         $this->registerPolicies();
 
-        Gate::define('personnel', fn(\App\Models\User $user) => $user->is_personnel);
-        Gate::define('student', fn(\App\Models\User $user) => $user->is_student);
+        Gate::define('personnel', fn(User $user) => $user->is_personnel);
+        Gate::define('student', fn(User $user) => $user->is_student);
+        Gate::define('bis_admission', fn(User $user) => $user->bis_admission);
+        Gate::define('bis_student_affairs', fn(User $user) => $user->bis_student_affairs);
     }
 }

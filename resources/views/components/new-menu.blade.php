@@ -39,87 +39,34 @@
         <div class="mt-5 flex-1 h-0 overflow-y-auto">
             <nav class="px-2 space-y-1">
                 <!-- Current: "bg-gray-900 text-white", Default: "text-gray-300 hover:bg-gray-700 hover:text-white" -->
-                <a href="{{ route('home') }}" class="text-gray-300 bg-slate-800 hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-lg">
+                <a href="{{ route('home') }}" 
+                    class="{{ request()->routeIs('home') ?
+                    'text-gray-300 bg-slate-800 hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-lg':
+                    'text-gray-300 bg-slate-900 hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-lg'}}">
                     @svg('icons/home', 'text-gray-400 group-hover:text-gray-300 mr-4 flex-shrink-0 h-6 w-6')
                     Dashboard
                 </a>
                 
 
-                @if (Auth::user()->hasRoles(['bis_student_affairs']))
-                <div x-data="{open:false}" class="block" x-cloak>
-                    <div class="text-gray-300 bg-slate-800 hover:cursor-pointer hover:text-white group flex items-center px-2 text-sm font-medium rounded-lg">
-                        <button x-on:click="open=!open" class="flex flex-grow items-center justify-between py-2">
-                            <div class="flex items-center">
-                                @svg('icons/users', 'text-gray-400 group-hover:text-gray-300 mr-4 flex-shrink-0 h-6 w-6')
-                                <div class="font-semibold">Students</div> 
-                            </div>
-                            <span class="bg-slate-700 rounded-md">
-                                <svg fill="currentColor" viewBox="0 0 20 20" :class="{'rotate-180': open, 'rotate-0': !open}" class="inline w-5 h-5 transition-transform rounded p-0.5 duration-200 transform md:-mt-1"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
-                            </span>
-                        </button>
-                    </div>
-                    <div x-show="open" x-collapse.duration.500ms>
-                        <div class="">
-                            <div class="text-gray-300 bg-slate-800 hover:cursor-pointer hover:text-white group flex items-center px-2 py-2 text-sm font-medium rounded-lg my-1">
-                                @svg('icons/right-arrow', 'text-gray-400 animate-pulse group-hover:text-gray-300 mr-4 flex-shrink-0 h-5 w-5')
-                                <a href="{{ route('admissions.index') }}">Registrations</a>
-                            </div>
-                            <div class="text-gray-300 bg-slate-800 hover:cursor-pointer hover:text-white group flex items-center px-2 py-2 text-sm font-medium rounded-lg my-1">
-                                @svg('icons/right-arrow', 'text-gray-400 animate-pulse group-hover:text-gray-300 mr-4 flex-shrink-0 h-5 w-5')
-                                <a href="{{ route('student.index') }}">Students</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                @endif
-                @if (Auth::user()->hasRoles(['bis_admission']))
-                <div x-data="{open:false}" class="block" x-cloak>
-                    <div class="text-gray-300 bg-slate-800 hover:cursor-pointer hover:text-white group flex items-center px-2 text-sm font-medium rounded-lg">
-                        <button x-on:click="open=!open" class="flex flex-grow items-center justify-between py-2">
-                            <div class="flex items-center">
-                                @svg('icons/users', 'text-gray-400 group-hover:text-gray-300 mr-4 flex-shrink-0 h-6 w-6')
-                                <div class="font-semibold">Students</div> 
-                            </div>
-                            <span class="bg-slate-700 rounded-md">
-                                <svg fill="currentColor" viewBox="0 0 20 20" :class="{'rotate-180': open, 'rotate-0': !open}" class="inline w-5 h-5 transition-transform rounded p-0.5 duration-200 transform md:-mt-1"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
-                            </span>
-                        </button>
-                    </div>
-                    <div x-show="open" x-collapse.duration.500ms>
-                        <div class="">
-                            <div class="text-gray-300 bg-slate-800 hover:cursor-pointer hover:text-white group flex items-center px-2 py-2 text-sm font-medium rounded-lg my-1">
-                                @svg('icons/right-arrow', 'text-gray-400 animate-pulse group-hover:text-gray-300 mr-4 flex-shrink-0 h-5 w-5')
-                                <a href="{{ route('applications.index') }}">Applicants</a>
-                            </div>
-                            <div class="text-gray-300 bg-slate-800 hover:cursor-pointer hover:text-white group flex items-center px-2 py-2 text-sm font-medium rounded-lg my-1">
-                                @svg('icons/right-arrow', 'text-gray-400 animate-pulse group-hover:text-gray-300 mr-4 flex-shrink-0 h-5 w-5')
-                                <a href="">Students</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                @endif
-
-
-                @if (true)
+                {{-- @can() --}}
                 <div x-data="{
-                        open: true, 
-                        uri: {{ Js::from(request()->is('evaluation')) }},
-                        stayOpen(){
-                            if(this.uri){
-                                this.open = true;
-                            }else{
-                                this.open = false;
-                            }
-                            return this.open;
+                    open: true, 
+                    studentUri: {{ Js::from(request()->routeIs('student*')) }},
+                    admissionUri: {{ Js::from(request()->routeIs('admissions*')) }},
+                    stayOpen(){
+                        if(this.studentUri || this.admissionUri){
+                            this.open = true;
+                        }else{
+                            this.open = false;
                         }
-                    }"
-                    x-init="stayOpen()" class="block" x-cloak>
-                    <div class="text-gray-300 bg-slate-800 hover:cursor-pointer hover:text-white group flex items-center px-2 text-sm font-medium rounded-lg">
+                        return this.open;
+                    }
+                }" x-init="stayOpen()" class="block" x-cloak>
+                    <div class="text-gray-300 bg-slate-900 hover:cursor-pointer hover:text-white group flex items-center px-2 text-sm font-medium rounded-lg">
                         <button x-on:click="open=!open" class="flex flex-grow items-center justify-between py-2">
                             <div class="flex items-center">
-                                @svg('icons/book-open', 'text-gray-400 group-hover:text-gray-300 mr-4 flex-shrink-0 h-6 w-6')
-                                <div class="font-semibold text-base">Courses</div> 
+                                @svg('icons/users', 'text-gray-400 group-hover:text-gray-300 mr-4 flex-shrink-0 h-6 w-6')
+                                <div class="font-semibold text-base">Students</div> 
                             </div>
                             <span class="bg-slate-700 rounded-md">
                                 <svg fill="currentColor" viewBox="0 0 20 20" :class="{'rotate-180': open, 'rotate-0': !open}" class="inline w-5 h-5 transition-transform rounded p-0.5 duration-200 transform md:-mt-1"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
@@ -128,73 +75,105 @@
                     </div>
                     <div x-show="open" x-collapse.duration.500ms>
                         <div class="">
-                            <div class="text-gray-300 bg-slate-800 hover:cursor-pointer hover:text-white group flex items-center px-2 py-2 text-sm font-medium rounded-lg my-1">
+                            <a href="{{ route('admissions.index') }}" class="{{ request()->routeIs('admissions*') ? 
+                                'text-gray-300 bg-slate-800 hover:cursor-pointer hover:text-white group flex items-center px-2 py-2 text-sm ml-1 font-medium rounded-lg':
+                                'text-gray-300 bg-slate-900 hover:cursor-pointer hover:text-white group flex items-center px-2 py-2 text-sm ml-1 font-medium rounded-lg' }}">
                                 @svg('icons/right-arrow', 'text-gray-400 animate-pulse group-hover:text-gray-300 mr-4 flex-shrink-0 h-5 w-5')
-                                <a href="#">Syllabus</a>
-                            </div>
-                            <div class="text-gray-300 bg-slate-800 hover:cursor-pointer hover:text-white group flex items-center px-2 py-2 text-sm font-medium rounded-lg my-1">
+                                Registrations
+                            </a>
+                            <a href="{{ route('student.index') }}"
+                             class="{{ request()->routeIs('student*') ? 
+                                'text-gray-300 bg-slate-800 hover:cursor-pointer hover:text-white group flex items-center px-2 py-2 text-sm ml-1 font-medium rounded-lg':
+                                'text-gray-300 bg-slate-900 hover:cursor-pointer hover:text-white group flex items-center px-2 py-2 text-sm ml-1 font-medium rounded-lg' }}">
                                 @svg('icons/right-arrow', 'text-gray-400 animate-pulse group-hover:text-gray-300 mr-4 flex-shrink-0 h-5 w-5')
-                                <a href="#">Evaluation</a>
-                            </div>
-                            <div class="text-gray-300 bg-slate-800 hover:cursor-pointer hover:text-white group flex items-center px-2 py-2 text-sm font-medium rounded-lg my-1">
-                                @svg('icons/right-arrow', 'text-gray-400 animate-pulse group-hover:text-gray-300 mr-4 flex-shrink-0 h-5 w-5')
-                                <a href="{{ route('course.index') }}">Students</a>
-                            </div>
-                            <div class="text-gray-300 bg-slate-800 hover:cursor-pointer hover:text-white group flex items-center px-2 py-2 text-sm font-medium rounded-lg my-1">
-                                @svg('icons/right-arrow', 'text-gray-400 animate-pulse group-hover:text-gray-300 mr-4 flex-shrink-0 h-5 w-5')
-                                <a href="#">Attendance</a>
-                            </div>
-                            <div class="text-gray-300 bg-slate-800 hover:cursor-pointer hover:text-white group flex items-center px-2 py-2 text-sm font-medium rounded-lg my-1">
-                                @svg('icons/right-arrow', 'text-gray-400 animate-pulse group-hover:text-gray-300 mr-4 flex-shrink-0 h-5 w-5')
-                                <a href="#">Exams</a>
-                            </div>
-                            <div class="text-gray-300 bg-slate-800 hover:cursor-pointer hover:text-white group flex items-center px-2 py-2 text-sm font-medium rounded-lg my-1">
-                                @svg('icons/right-arrow', 'text-gray-400 animate-pulse group-hover:text-gray-300 mr-4 flex-shrink-0 h-5 w-5')
-                                <a href="#">Grades</a>
-                            </div>
+                                Students
+                            </a>
                         </div>
                     </div>
                 </div>
-                @endif
+               {{-- @endcan --}}
+                {{-- @can() --}}
+                <div x-data="{
+                    open: true, 
+                    studentUri: {{ Js::from(request()->routeIs('student*')) }},
+                    admissionUri: {{ Js::from(request()->routeIs('admissions*')) }},
+                    stayOpen(){
+                        if(this.studentUri || this.admissionUri){
+                            this.open = true;
+                        }else{
+                            this.open = false;
+                        }
+                        return this.open;
+                    }
+                }" x-init="stayOpen()" class="block" x-cloak>
+                    <div class="text-gray-300 bg-slate-900 hover:cursor-pointer hover:text-white group flex items-center px-2 text-sm font-medium rounded-lg">
+                        <button x-on:click="open=!open" class="flex flex-grow items-center justify-between py-2">
+                            <div class="flex items-center">
+                                @svg('icons/users', 'text-gray-400 group-hover:text-gray-300 mr-4 flex-shrink-0 h-6 w-6')
+                                <div class="font-semibold text-base">Students</div> 
+                            </div>
+                            <span class="bg-slate-700 rounded-md">
+                                <svg fill="currentColor" viewBox="0 0 20 20" :class="{'rotate-180': open, 'rotate-0': !open}" class="inline w-5 h-5 transition-transform rounded p-0.5 duration-200 transform md:-mt-1"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
+                            </span>
+                        </button>
+                    </div>
+                    <div x-show="open" x-collapse.duration.500ms>
+                        <div class="">
+                            <a href="{{ route('applications.index') }}" class="{{ request()->routeIs('applications*') ? 
+                                'text-gray-300 bg-slate-800 hover:cursor-pointer hover:text-white group flex items-center px-2 py-2 text-sm ml-1 font-medium rounded-lg':
+                                'text-gray-300 bg-slate-900 hover:cursor-pointer hover:text-white group flex items-center px-2 py-2 text-sm ml-1 font-medium rounded-lg' }}">
+                                @svg('icons/right-arrow', 'text-gray-400 animate-pulse group-hover:text-gray-300 mr-4 flex-shrink-0 h-5 w-5')
+                                Applicants
+                            </a>
+                            <a href="{{ route('admissions.index') }}" class="{{ request()->routeIs('admissions*') ? 
+                                'text-gray-300 bg-slate-800 hover:cursor-pointer hover:text-white group flex items-center px-2 py-2 text-sm ml-1 font-medium rounded-lg':
+                                'text-gray-300 bg-slate-900 hover:cursor-pointer hover:text-white group flex items-center px-2 py-2 text-sm ml-1 font-medium rounded-lg' }}">
+                                @svg('icons/right-arrow', 'text-gray-400 animate-pulse group-hover:text-gray-300 mr-4 flex-shrink-0 h-5 w-5')
+                                Admission List
+                            </a>
+                        </div>
+                    </div>
+                </div>
+               {{-- @endcan --}}
 
-                @if (Auth::user()->hasRoles(['bis_human_resources']))
-                    <a href="{{ route('personnel.index') }}" class="text-gray-300 bg-slate-800 hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-lg">
-                    <!-- Heroicon name: outline/users -->
-                        @svg('icons/users', 'text-gray-400 group-hover:text-gray-300 mr-4 flex-shrink-0 h-6 w-6')
-                        Personnel
-                    </a>
-                @endif
+                <a href="{{ route('course.index') }}" 
+                    class="{{ request()->routeIs('course*') ?
+                    'text-gray-300 bg-slate-800 hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-lg':
+                    'text-gray-300 bg-slate-900 hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-lg'}}">
+                    @svg('icons/book-open', 'text-gray-400 group-hover:text-gray-300 mr-4 flex-shrink-0 h-6 w-6')
+                    Courses
+                </a>
+
+                <a href="{{ route('personnel.index') }}" 
+                    class="{{ request()->routeIs('personnel*') ?
+                    'text-gray-300 bg-slate-800 hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-lg':
+                    'text-gray-300 bg-slate-900 hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-lg'}}">
+                    @svg('icons/users', 'text-gray-400 group-hover:text-gray-300 mr-4 flex-shrink-0 h-6 w-6')
+                    Personnel
+                </a>
     
-                <a href="#" class="text-gray-300 bg-slate-800 hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-lg">
-                <!-- Heroicon name: outline/folder -->
+                {{-- <a href="#" class="text-gray-300 bg-slate-900 hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-lg">
                     <svg class="text-gray-400 group-hover:text-gray-300 mr-4 flex-shrink-0 h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" />
                     </svg>
                 Projects
+                </a> --}}
+    
+                <a href="{{ route('programs') }}" class="text-gray-300 bg-slate-900 hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-lg">
+                    @svg('icons/newspaper' , 'text-gray-400 group-hover:text-gray-300 mr-4 flex-shrink-0 h-6 w-6')
+                    Curricula
                 </a>
     
-                <a href="#" class="text-gray-300 bg-slate-800 hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-lg">
-                <!-- Heroicon name: outline/calendar -->
-                    <svg class="text-gray-400 group-hover:text-gray-300 mr-4 flex-shrink-0 h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                    </svg>
-                Calendar
+                <a href="{{ route('advisors') }}" class="{{ request()->routeIs('advisors*') ? 
+                    'text-gray-300 bg-slate-800 hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-lg':
+                    'text-gray-300 bg-slate-900 hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-lg'}}">
+                    @svg('icons/academic-cap', 'text-gray-400 group-hover:text-gray-300 mr-4 flex-shrink-0 h-6 w-6')
+                    Advisors
                 </a>
     
-                <a href="#" class="text-gray-300 bg-slate-800 hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-lg">
-                <!-- Heroicon name: outline/inbox -->
-                    <svg class="text-gray-400 group-hover:text-gray-300 mr-4 flex-shrink-0 h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4" />
-                    </svg>
-                Documents
-                </a>
-    
-                <a href="#" class="text-gray-300 bg-slate-800 hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-lg">
-                <!-- Heroicon name: outline/chart-bar -->
-                    <svg class="text-gray-400 group-hover:text-gray-300 mr-4 flex-shrink-0 h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-                    </svg>
-                Reports
+                <a href="{{ route('fees.index') }}" class="text-gray-300 bg-slate-900 hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-lg">
+                    @svg('icons/money' , 'text-gray-400 group-hover:text-gray-300 mr-3 flex-shrink-0 h-6 w-6')
+                    Fees
                 </a>
             </nav>
         </div>
@@ -220,22 +199,22 @@
         <div class="flex-1 flex flex-col overflow-y-auto">
             <nav class="flex-1 px-2 py-4 space-y-1">
                 <!-- Current: "bg-gray-900 text-white", Default: "text-gray-300 hover:bg-gray-700 hover:text-white" -->
-                <a href="{{ route('home') }}" class="text-gray-300 bg-slate-900 hover:bg-slate-800 hover:text-white group flex items-center px-2 py-2 text-sm font-medium rounded-lg">
-                <!--
-                    Heroicon name: outline/home
-    
-                    Current: "text-gray-300", Default: "text-gray-400 group-hover:text-gray-300"
-                -->
-                @svg('icons/home', 'text-gray-400 group-hover:text-gray-300 mr-3 flex-shrink-0 h-6 w-6')
-                Dashboard
+                <a href="{{ route('home') }}"
+                    class="{{ request()->routeIs('home') ?
+                        'text-white bg-slate-900 bg-slate-800 border border-transparent hover:cursor-pointer group flex items-center px-2 py-2 text-sm font-medium rounded-lg' :  
+                        'text-gray-300 bg-slate-900 hover:bg-slate-800 hover:cursor-pointer hover:text-white group flex items-center px-2 py-2 text-sm font-medium rounded-lg' }}"
+                    >
+                    @svg('icons/home', 'text-gray-400 group-hover:text-gray-300 mr-3 flex-shrink-0 h-6 w-6')
+                    Dashboard
                 </a>
     
-                @if (true)
+                @can('bis_student_affairs')
                 <div x-data="{
                     open: true, 
-                    uri: {{ Js::from(request()->routeIs('student*')) }},
+                    studentUri: {{ Js::from(request()->routeIs('student*')) }},
+                    admissionUri: {{ Js::from(request()->routeIs('admissions*')) }},
                     stayOpen(){
-                        if(this.uri){
+                        if(this.studentUri || this.admissionUri){
                             this.open = true;
                         }else{
                             this.open = false;
@@ -274,9 +253,9 @@
                         </div>
                     </div>
                 </div>
-                @endif
+                @endcan
                 
-                @if (true)
+                {{-- @can('bis_admission') --}}
                 <div x-data="{open:false}" class="block" x-cloak>
                     <div class="text-gray-300 bg-slate-900 hover:bg-slate-800 hover:cursor-pointer hover:text-white group flex items-center px-2 text-sm font-medium rounded-lg">
                         <button x-on:click="open=!open" class="flex flex-grow items-center justify-between py-2">
@@ -302,19 +281,19 @@
                         </div>
                     </div>
                 </div>
-                @endif
+                {{-- @endcan --}}
 
-                @if (Auth::user()->hasRoles(['bis_academic_lecturer']))
+                {{-- @can() --}}
                     <a href="{{ route('course.index') }}"
                         class="{{ request()->routeIs('course*') ? 
-                        ' text-white bg-slate-900 bg-slate-800 border border-transparent hover:cursor-pointer group flex items-center px-2 py-2 text-sm font-medium rounded-lg my-1' : 
-                        'text-gray-300 bg-slate-900 hover:bg-slate-800 hover:cursor-pointer hover:text-white group flex items-center px-2 py-2 text-sm font-medium rounded-lg my-1' }}">
+                        'text-white bg-slate-900 bg-slate-800 border border-transparent hover:cursor-pointer group flex items-center px-2 py-2 text-sm font-medium rounded-lg' : 
+                        'text-gray-300 bg-slate-900 hover:bg-slate-800 hover:cursor-pointer hover:text-white group flex items-center px-2 py-2 text-sm font-medium rounded-lg' }}">
                         @svg('icons/book-open', 'text-gray-400 group-hover:text-gray-300 mr-3 flex-shrink-0 h-6 w-6')
                         Courses
                     </a>
-                @endif
+               {{-- @endcan --}}
 
-                @if (true)
+                {{-- @can() --}}
                     <a href="{{ route('personnel.index') }}" 
                         class="{{ request()->routeIs('personnel*') ? 
                         'text-white bg-slate-900 bg-slate-800 border border-transparent hover:cursor-pointer group flex items-center px-2 py-2 text-sm font-medium rounded-lg my-1' : 
@@ -322,7 +301,7 @@
                         @svg('icons/users', 'text-gray-400 group-hover:text-gray-300 mr-3 flex-shrink-0 h-6 w-6')
                     Personnel
                     </a>
-                @endif
+               {{-- @endcan --}}
     
                 
                 <div x-data="{
@@ -361,27 +340,22 @@
     
                 <a href="{{ route('programs') }}" class="text-gray-300 bg-slate-900 hover:bg-slate-800 hover:text-white group flex items-center px-2 py-2 text-sm font-medium rounded-lg">
                 <!-- Heroicon name: outline/calendar -->
-                    <svg class="text-gray-400 group-hover:text-gray-300 mr-3 flex-shrink-0 h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                    </svg>
+                @svg('icons/newspaper' , 'text-gray-400 group-hover:text-gray-300 mr-3 flex-shrink-0 h-6 w-6')
                 Curricula
                 </a>
     
-                @if (true)
+                {{-- @can() --}}
                     <a href="{{ route('advisors') }}" class="{{ request()->routeIs('advisors*') ? 
                         'text-white bg-slate-900 bg-slate-800 border border-transparent hover:cursor-pointer group flex items-center px-2 py-2 text-sm font-medium rounded-lg my-1' : 
                         'text-gray-300 bg-slate-900 hover:bg-slate-800 hover:cursor-pointer hover:text-white group flex items-center px-2 py-2 text-sm font-medium rounded-lg my-1' }}">
                         @svg('icons/academic-cap', 'text-gray-400 group-hover:text-gray-300 mr-3 flex-shrink-0 h-6 w-6')
                     Advisors
                     </a>
-                @endif
+               {{-- @endcan --}}
     
                 <a href="{{ route('fees.index') }}" class="text-gray-300 bg-slate-900 hover:bg-slate-800 hover:text-white group flex items-center px-2 py-2 text-sm font-medium rounded-lg">
-                <!-- Heroicon name: outline/chart-bar -->
-                    <svg class="text-gray-400 group-hover:text-gray-300 mr-3 flex-shrink-0 h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-                    </svg>
-                Fees
+                    @svg('icons/money' , 'text-gray-400 group-hover:text-gray-300 mr-3 flex-shrink-0 h-6 w-6')
+                    Fees
                 </a>
             </nav>
         </div>
