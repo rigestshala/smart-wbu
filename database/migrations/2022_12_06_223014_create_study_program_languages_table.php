@@ -20,8 +20,10 @@ return new class extends Migration
             $table->year('start_year')->default(2011);
 
             $table->softDeletes();
-            $table->foreign('study_program_id')->references('id')->on('study_programs')->onDelete('set null');
-            $table->foreign('language_id')->references('id')->on('languages')->onDelete('set null');
+            if(env('WITH_FOREIGN_KEYS')){
+                $table->foreign('study_program_id')->references('id')->on('study_programs')->onDelete('set null');
+                $table->foreign('language_id')->references('id')->on('languages')->onDelete('set null');
+            }
         });
     }
 

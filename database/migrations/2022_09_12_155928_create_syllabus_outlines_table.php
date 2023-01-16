@@ -21,7 +21,9 @@ return new class extends Migration
             $table->timestamps();
             $table->softDeletes();
 
-            $table->foreign('syllabus_id')->references('id')->on('syllabuses')->onDelete('set null');
+            if(env('WITH_FOREIGN_KEYS')){
+                $table->foreign('syllabus_id')->references('id')->on('syllabuses')->onDelete('set null');
+            }
         });
     }
 

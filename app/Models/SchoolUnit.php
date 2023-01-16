@@ -16,6 +16,6 @@ class SchoolUnit extends Model
 
     public function appointments()
     {
-        return $this->hasMany(PersonnelAppointment::class, 'unit');
+        return $this->hasMany(PersonnelAppointment::class, 'school_unit_id');
     }
 }

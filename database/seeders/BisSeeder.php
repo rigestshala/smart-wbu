@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\FeeCategory;
 use Illuminate\Database\Seeder;
 
 class BisSeeder extends Seeder
@@ -28,7 +29,7 @@ class BisSeeder extends Seeder
         \App\Connectors\DepartmentConnector::run();
         \App\Connectors\StudyProgramConnector::run();
         \App\Connectors\StudentConnector::run();
-        \App\Connectors\PersonnelConnector::run();
+        \App\PersonnelConnector\PersonnelConnector::run();
         \App\Connectors\PersonnelAppointmentConnector::run();
         \App\Connectors\PersonnelContactConnector::run();
         \App\Connectors\PersonnelLanguageInfoConnector::run();
@@ -42,19 +43,20 @@ class BisSeeder extends Seeder
         \App\Models\User::withTrashed()->with('person')->orderBy('id')->each(function ($u) {
             if ($u->person) $u->update(['email' => $u->person->email, 'password' => \Hash::make('password')]);
         });
-
-        \DB::connection('bis')
-            ->table('personnel')
-            ->select('personnel_id', 'personnel_secondary_email')
-            ->whereNotNull('personnel_secondary_email')
-            ->orderBy('personnel_id')
-            ->each(function ($p) {
-                \App\Models\Personnel::find($p->personnel_id)->contact()
-                    ->update(['personal_email' => $p->personnel_secondary_email]);
-            });
+            
         \App\Connectors\AcademicYearConnector::run();
+
+        //create three rows at fee_categories table
+        $fee_categories_alb = ['shqipetar', 'turk', 'indonezian'];
+        $fee_categories_en = ['albanian', 'turk', 'indonesian'];
+        foreach($fee_categories_alb as $key => $category){
+            $fee_category = new \App\Models\FeeCategory();
+            $fee_category->name = $category;
+            $fee_category->name_en = $fee_categories_en[$key];
+            $fee_category->save();
+        }
         \App\Connectors\UniversityFeeConnector::run();
-        \App\Connectors\SemesterConnector::run();
+        \App\Connectors\SemesterConnector::run(); //TODO: add semester row with id 67
         \App\Connectors\CourseConnector::run();
         \App\Connectors\StudentCourseConnector::run();
         \App\Connectors\StudentAdvisorConnector::run();
@@ -201,5 +203,12 @@ class BisSeeder extends Seeder
                     "maxTotalHits" => 9999
                 ]
             ]);
+
+        \DB::connection('bis')->table('personnel')
+            ->select('personnel_id', 'personnel_secondary_email')
+            ->whereNotNull('personnel_secondary_email')
+            ->orderBy('personnel_id')
+            ->each(function ($p) {\App\Models\Personnel::find($p->personnel_id)->contact()
+            ->update(['personal_email' => $p->personnel_secondary_email]);});
     }
 }

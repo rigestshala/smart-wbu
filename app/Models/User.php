@@ -62,7 +62,7 @@ class User extends Authenticatable
             $positions = \DB::table('personnel_appointments')
                 ->where('personnel_id', $this->person->id)
                 ->where([['start_date', '<',  'now()'], ['end_date', '>', 'now()'],])
-                ->pluck('position')->toArray();
+                ->pluck('personnel_role_id')->toArray();
 
             $roles = \DB::table('personnel_roles')->whereIn('id', $positions)->pluck('bis_role_key')->toArray();
         } else {

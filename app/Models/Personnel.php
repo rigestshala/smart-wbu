@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Custom\HasFullName;
+use App\Custom\StringEmploymentType;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -10,7 +11,7 @@ use Laravel\Scout\Searchable;
 
 class Personnel extends Model
 {
-    use HasFactory, HasFullName, SoftDeletes, Searchable;
+    use HasFactory, HasFullName, SoftDeletes, Searchable, StringEmploymentType;
 
     public static $title = [0 => 'Mr', 1 => 'Mrs', 2 => 'PhD', 3 => 'Msc', 4 => 'MA', 5 => 'BA'];
 

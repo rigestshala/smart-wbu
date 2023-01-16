@@ -22,9 +22,11 @@ return new class extends Migration
 
             $table->timestamps();
 
-            $table->foreign('semester_id')->references('id')->on('semesters')->onDelete('set null');
-            $table->foreign('personnel_id')->references('id')->on('personnel')->onDelete('set null');
-            $table->foreign('study_program_id')->references('id')->on('study_programs')->onDelete('set null');
+            if(env('WITH_FOREIGN_KEYS')){
+                $table->foreign('semester_id')->references('id')->on('semesters')->onDelete('set null');
+                $table->foreign('personnel_id')->references('id')->on('personnel')->onDelete('set null');
+                $table->foreign('study_program_id')->references('id')->on('study_programs')->onDelete('set null');
+            }
         });
     }
 

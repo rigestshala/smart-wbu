@@ -21,7 +21,7 @@ class CreateStudentsTable extends Migration
             $table->string('last_name', 100);
             $table->string('email');
             $table->string('father_name')->nullable();
-            $table->string('gender');
+            $table->boolean('gender');
             $table->string('photo')->nullable();
             $table->date('birthdate');
             $table->string('birthplace_district')->nullable();
@@ -72,13 +72,15 @@ class CreateStudentsTable extends Migration
             $table->timestamps();
             $table->softDeletes();
 
-            $table->foreign('birthplace_country_id')->references('id')->on('countries')->onDelete('SET NULL');
-            $table->foreign('citizenship')->references('id')->on('countries')->onDelete('SET NULL');
-            $table->foreign('second_citizenship')->references('id')->on('countries')->onDelete('SET NULL');
-            $table->foreign('address_country_id')->references('id')->on('countries')->onDelete('SET NULL');
-            $table->foreign('family_address_country_id')->references('id')->on('countries')->onDelete('SET NULL');
-            $table->foreign('study_program_id')->references('id')->on('study_programs')->onDelete('SET NULL');
-            $table->foreign('scholarship_id')->references('id')->on('admission_scholarship_types')->onDelete('SET NULL');
+            if(env('WITH_FOREIGN_KEYS')){
+                $table->foreign('birthplace_country_id')->references('id')->on('countries')->onDelete('SET NULL');
+                $table->foreign('citizenship')->references('id')->on('countries')->onDelete('SET NULL');
+                $table->foreign('second_citizenship')->references('id')->on('countries')->onDelete('SET NULL');
+                $table->foreign('address_country_id')->references('id')->on('countries')->onDelete('SET NULL');
+                $table->foreign('family_address_country_id')->references('id')->on('countries')->onDelete('SET NULL');
+                $table->foreign('study_program_id')->references('id')->on('study_programs')->onDelete('SET NULL');
+                $table->foreign('scholarship_id')->references('id')->on('admission_scholarship_types')->onDelete('SET NULL');
+            }
         });
     }
 

@@ -21,8 +21,10 @@ return new class extends Migration
 
             $table->timestamps();
 
-            $table->foreign('course_id')->references('id')->on('courses')->onDelete('set null');
-            $table->foreign('personnel_id')->references('id')->on('personnel')->onDelete('set null');
+            if(env('WITH_FOREIGN_KEYS')){
+                $table->foreign('course_id')->references('id')->on('courses')->onDelete('set null');
+                $table->foreign('personnel_id')->references('id')->on('personnel')->onDelete('set null');
+            }
         });
     }
 

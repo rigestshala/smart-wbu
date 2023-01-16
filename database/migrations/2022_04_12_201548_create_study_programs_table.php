@@ -31,7 +31,9 @@ return new class extends Migration
             $table->softDeletes();
             $table->timestamps();
 
-            $table->foreign('department_id')->references('id')->on('departments');
+            if(env('WITH_FOREIGN_KEYS')){
+                $table->foreign('department_id')->references('id')->on('departments');
+            }
         });
     }
 

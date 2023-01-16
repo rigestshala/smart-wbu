@@ -24,7 +24,7 @@ class AdvisorController extends Controller
             ->department
             ->schoolUnit
             ->appointments()
-            ->where('position', 19)
+            ->where('personnel_role_id', 19)
             ->get()
             ->filter(fn ($a) => $a->isActive)
             ->map(fn ($a) => $a->personnel->only(['id', 'fullname', 'photo']))

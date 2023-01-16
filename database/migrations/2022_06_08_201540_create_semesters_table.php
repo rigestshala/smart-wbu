@@ -26,7 +26,9 @@ return new class extends Migration
             $table->softDeletes();
             $table->timestamps();
 
-            $table->foreign('year_id')->references('id')->on('academic_years');
+            if(env('WITH_FOREIGN_KEYS')){
+                $table->foreign('year_id')->references('id')->on('academic_years');
+            }
         });
     }
 

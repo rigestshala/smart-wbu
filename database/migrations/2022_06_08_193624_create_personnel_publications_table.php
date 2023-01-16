@@ -20,7 +20,9 @@ return new class extends Migration
             $table->text('citation');
             $table->integer('author_count');
 
-            $table->foreign('personnel_id')->references('id')->on('personnel')->restrictOnDelete();
+            if(env('WITH_FOREIGN_KEYS')){
+                $table->foreign('personnel_id')->references('id')->on('personnel')->restrictOnDelete();
+            }
             $table->timestamps();
         });
     }

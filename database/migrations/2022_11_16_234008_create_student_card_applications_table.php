@@ -18,7 +18,9 @@ return new class extends Migration
             $table->integer('student_id')->unsigned();
 
             $table->timestamps();
-            $table->foreign('student_id')->references('id')->on('students')->onDelete('set null');
+            if(env('WITH_FOREIGN_KEYS')){
+                $table->foreign('student_id')->references('id')->on('students')->onDelete('set null');
+            }
         });
     }
 

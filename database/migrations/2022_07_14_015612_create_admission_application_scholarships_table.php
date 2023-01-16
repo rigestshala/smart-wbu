@@ -18,8 +18,10 @@ return new class extends Migration
             $table->integer('admission_application_id');
             $table->integer('scholarship_id');
             
-            $table->foreign('admission_application_id')->references('id')->on('admission_applications');
-            $table->foreign('scholarship_id')->references('id')->on('admission_scholarship_types');
+            if(env('WITH_FOREIGN_KEYS')){
+                $table->foreign('admission_application_id')->references('id')->on('admission_applications');
+                $table->foreign('scholarship_id')->references('id')->on('admission_scholarship_types');
+            }
         });
     }
 

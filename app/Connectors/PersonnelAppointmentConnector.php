@@ -14,8 +14,8 @@ class PersonnelAppointmentConnector extends Connector
         return [
             'appointment_id' => 'id',
             'personnel_id' => 'personnel_id',
-            'prole_id' => 'position',
-            'unit_id' => 'unit',
+            'prole_id' => 'personnel_role_id',
+            'unit_id' => 'school_unit_id',
             'is_vice' => ['appointment_type', fn($d) => $d === 0 ? 'Appointed' : ($d === 1 ? 'Acting' : 'Ex-Officio' )],
             'start_date' => 'start_date',
             'end_date' => 'end_date',

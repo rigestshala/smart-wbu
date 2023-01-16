@@ -34,12 +34,14 @@ return new class extends Migration
             $table->integer('citizenship')->unsigned()->nullable();
             $table->integer('second_citizenship')->unsigned()->nullable();
 
-            $table->foreign('birthplace_country_id')
-                ->references('id')->on('countries')->restrictOnDelete();
-            $table->foreign('citizenship')
-                ->references('id')->on('countries')->restrictOnDelete();
-            $table->foreign('second_citizenship')
-                ->references('id')->on('countries')->onDelete('SET NULL');
+            if(env('WITH_FOREIGN_KEYS')){
+                $table->foreign('birthplace_country_id')
+                    ->references('id')->on('countries')->restrictOnDelete();
+                $table->foreign('citizenship')
+                    ->references('id')->on('countries')->restrictOnDelete();
+                $table->foreign('second_citizenship')
+                    ->references('id')->on('countries')->onDelete('SET NULL');
+            }
 
             $table->timestamps();
             $table->softDeletes();

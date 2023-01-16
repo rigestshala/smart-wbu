@@ -20,8 +20,10 @@ return new class extends Migration
             $table->boolean('is_required')->default(false);
             $table->boolean('is_available')->default(false);
 
-            $table->foreign('document_type_id')->references('id')->on('student_document_types')->restrictOnDelete();
-            $table->foreign('student_id')->references('id')->on('students')->restrictOnDelete();
+            if(env('WITH_FOREIGN_KEYS')){
+                $table->foreign('document_type_id')->references('id')->on('student_document_types')->restrictOnDelete();
+                $table->foreign('student_id')->references('id')->on('students')->restrictOnDelete();
+            }
             $table->timestamps();
         });
     }

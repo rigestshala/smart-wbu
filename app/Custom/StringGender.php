@@ -6,7 +6,7 @@ trait StringGender
 {
     public function getStringGenderAttribute()
     {
-        if($this->gender == 1){
+        if($this->gender === true){
             return "male";
         }else{
             return "female";

@@ -21,8 +21,8 @@ class PersonnelAppointment extends Model
     ];
 
     public $fillable = [
-        'position',
-        'unit',
+        'personnel_role_id',
+        'school_unit_id',
         'appointment_type',
         'is_main',
         'start_date',
@@ -43,7 +43,7 @@ class PersonnelAppointment extends Model
 
     public function schoolUnit()
     {
-        return $this->belongsTo(SchoolUnit::class, 'unit');
+        return $this->belongsTo(SchoolUnit::class);
     }
 
     public function personnel(): \Illuminate\Database\Eloquent\Relations\BelongsTo
@@ -54,7 +54,7 @@ class PersonnelAppointment extends Model
     protected function roleType(): Attribute
     {
         $role = \DB::table('personnel_roles')
-            ->where('id', $this->position)
+            ->where('id', $this->personnel_role_id)
             ->first();
 
         if ($role === null) return new Attribute(get: fn () => null);

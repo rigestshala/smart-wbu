@@ -24,8 +24,10 @@ return new class extends Migration
             $table->integer('score')->unsigned();
             $table->timestamps();
 
-            $table->foreign('language_id')->references('id')->on('student_languages')->restrictOnDelete();
-            $table->foreign('student_id')->references('id')->on('students')->restrictOnDelete();
+            if(env('WITH_FOREIGN_KEYS')){
+                $table->foreign('language_id')->references('id')->on('student_languages')->restrictOnDelete();
+                $table->foreign('student_id')->references('id')->on('students')->restrictOnDelete();
+            }
         });
     }
 

@@ -71,14 +71,16 @@ return new class extends Migration
             $table->timestamps();
             $table->softDeletes();
 
-            $table->foreign('admission_application_id')->references('id')->on('admission_applications')->onDelete('SET NULL');
-            $table->foreign('birthplace_country_id')->references('id')->on('countries')->onDelete('SET NULL');
-            $table->foreign('citizenship')->references('id')->on('countries')->onDelete('SET NULL');
-            $table->foreign('second_citizenship')->references('id')->on('countries')->onDelete('SET NULL');
-            $table->foreign('address_country_id')->references('id')->on('countries')->onDelete('SET NULL');
-            $table->foreign('family_address_country_id')->references('id')->on('countries')->onDelete('SET NULL');
-            $table->foreign('scholarship_id')->references('id')->on('admission_scholarship_types')->onDelete('SET NULL');
-            $table->foreign('study_program_id')->references('id')->on('study_programs')->onDelete('SET NULL');
+            if(env('WITH_FOREIGN_KEYS')){
+                $table->foreign('admission_application_id')->references('id')->on('admission_applications')->onDelete('SET NULL');
+                $table->foreign('birthplace_country_id')->references('id')->on('countries')->onDelete('SET NULL');
+                $table->foreign('citizenship')->references('id')->on('countries')->onDelete('SET NULL');
+                $table->foreign('second_citizenship')->references('id')->on('countries')->onDelete('SET NULL');
+                $table->foreign('address_country_id')->references('id')->on('countries')->onDelete('SET NULL');
+                $table->foreign('family_address_country_id')->references('id')->on('countries')->onDelete('SET NULL');
+                $table->foreign('scholarship_id')->references('id')->on('admission_scholarship_types')->onDelete('SET NULL');
+                $table->foreign('study_program_id')->references('id')->on('study_programs')->onDelete('SET NULL');
+            }
         });
     }
 

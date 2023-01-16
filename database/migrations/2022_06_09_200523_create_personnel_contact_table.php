@@ -27,8 +27,10 @@ return new class extends Migration
             $table->timestamps();
             $table->softDeletes();
 
-            $table->foreign('personnel_id')->references('id')->on('personnel')->restrictOnDelete();
-            $table->foreign('address_country_id')->references('id')->on('countries')->onDelete('SET NULL');
+            if(env('WITH_FOREIGN_KEYS')){
+                $table->foreign('personnel_id')->references('id')->on('personnel')->restrictOnDelete();
+                $table->foreign('address_country_id')->references('id')->on('countries')->onDelete('SET NULL');
+            }
         });
     }
 

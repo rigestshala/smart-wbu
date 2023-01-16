@@ -25,9 +25,11 @@ return new class extends Migration
             $table->timestamps();
             $table->softDeletes();
 
-            $table->foreign('year_id')->references('id')->on('academic_years')->onDelete('SET NULL');
-            $table->foreign('study_program_id')->references('id')->on('study_programs')->onDelete('SET NULL');
-            $table->foreign('fee_category_id')->references('id')->on('fee_categories')->onDelete('SET NULL');
+            if(env('WITH_FOREIGN_KEYS')){
+                $table->foreign('year_id')->references('id')->on('academic_years')->onDelete('SET NULL');
+                $table->foreign('study_program_id')->references('id')->on('study_programs')->onDelete('SET NULL');
+                $table->foreign('fee_category_id')->references('id')->on('fee_categories')->onDelete('SET NULL');
+            }
         });
     }
 
