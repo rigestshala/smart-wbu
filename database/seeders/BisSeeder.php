@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\FeeCategory;
+use App\Models\Semester;
 use Illuminate\Database\Seeder;
 
 class BisSeeder extends Seeder
@@ -31,7 +32,7 @@ class BisSeeder extends Seeder
         \App\Connectors\StudentConnector::run();
         \App\PersonnelConnector\PersonnelConnector::run();
         \App\Connectors\PersonnelAppointmentConnector::run();
-        \App\Connectors\PersonnelContactConnector::run();
+        \App\Connectors\PersonnelContactConnector::run(); //TODO: check in details this connector bcs datas are not transfered correctly.
         \App\Connectors\PersonnelLanguageInfoConnector::run();
         \App\Connectors\PersonnelTrainingInfoConnector::run();
         \App\Connectors\PersonnelEducationInfoConnector::run();
@@ -47,7 +48,7 @@ class BisSeeder extends Seeder
         \App\Connectors\AcademicYearConnector::run();
 
         //create three rows at fee_categories table
-        $fee_categories_alb = ['shqipetar', 'turk', 'indonezian'];
+        $fee_categories_alb = ['shqipëtar', 'turk', 'indonezian'];
         $fee_categories_en = ['albanian', 'turk', 'indonesian'];
         foreach($fee_categories_alb as $key => $category){
             $fee_category = new \App\Models\FeeCategory();
@@ -56,7 +57,19 @@ class BisSeeder extends Seeder
             $fee_category->save();
         }
         \App\Connectors\UniversityFeeConnector::run();
-        \App\Connectors\SemesterConnector::run(); //TODO: add semester row with id 67
+        \App\Connectors\SemesterConnector::run(); 
+        // creates a semster row with id 67
+            $semester = new \App\Models\Semester();
+            $semester->id = 67;
+            $semester->year_id = 11;
+            $semester->name = 'Pranverë';
+            $semester->name_en = 'Spring';
+            $semester->start_date = date(2023-03-21);
+            $semester->end_date = date(2024-12-21);
+            $semester->week_count = 16;
+            $semester->type = 'normal';
+            $semester->save();
+
         \App\Connectors\CourseConnector::run();
         \App\Connectors\StudentCourseConnector::run();
         \App\Connectors\StudentAdvisorConnector::run();
