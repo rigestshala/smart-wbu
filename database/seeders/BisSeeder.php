@@ -64,8 +64,8 @@ class BisSeeder extends Seeder
             $semester->year_id = 11;
             $semester->name = 'Pranverë';
             $semester->name_en = 'Spring';
-            $semester->start_date = date(2023-03-21);
-            $semester->end_date = date(2024-12-21);
+            $semester->start_date = '2023-03-21';
+            $semester->end_date = '2024-12-21';
             $semester->week_count = 16;
             $semester->type = 'normal';
             $semester->save();
