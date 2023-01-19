@@ -33,16 +33,8 @@ use Google\Service\CustomSearchAPI\Search;
 use Laravel\Socialite\Facades\Socialite;
 
 
-
-
-Route::get('/card/{student_no}', function ($student_no) {
-  $studyPrograms=\App\Models\StudyProgram::select('id', 'name')->get();
-  $student = \App\Models\Student::firstWhere('number', $student_no);
-  if(!$student) abort(404);
-  return view('students.card_application_form')->with(['studyPrograms' => $studyPrograms, 'student' => $student ]);
-});
-
-Route::post('/card/{student_no}', [StudentController::class, 'cardStore'])->name('card.store');
+Route::get('card/{student_no}', [StudentController::class, 'cardApplicationForm']);
+Route::post('card/{student_no}', [StudentController::class, 'cardStore'])->name('card.store');
 Route::get('card-applications', [StudentController::class, 'cardApplications'])->name('card.applications');
 
 

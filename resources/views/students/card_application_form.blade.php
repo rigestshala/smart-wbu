@@ -38,6 +38,12 @@
                 Aplikimi u krye me sukses!
             </div>
         @endif
+        @if(session()->get('warning'))
+            {{ session()->forget('warning') }}
+            <div class="bg-yellow-300 border border-yellow-500 p-4 rounded-md text-yellow-800">
+                Ju keni aplikuar per kartë studenti.
+            </div>
+        @endif
 
         <div class="text-xl font-semibold my-10">
             Apliko per karte studenti

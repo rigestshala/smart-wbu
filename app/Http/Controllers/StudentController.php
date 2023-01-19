@@ -19,18 +19,34 @@ use DB;
 class StudentController extends Controller
 {
 
+    public function cardApplicationForm($student_no)
+    {
+        $studyPrograms=\App\Models\StudyProgram::select('id', 'name')->get();
+        $student = \App\Models\Student::firstWhere('number', $student_no);
+        if(!$student) abort(404);
+
+        return view('students.card_application_form')->with(['studyPrograms' => $studyPrograms, 'student' => $student ]);
+    }
     public function cardStore($student_no)
     {
         $student = Student::firstWhere('number', $student_no);
         if(!$student) abort(404);
+
+        $student_ids = StudentCardApplication::all()->pluck('student_id')->toArray();
+
+        if(in_array($student->id, $student_ids)){
+            session()->put('warning', true);
+            return redirect()->back()->with(['warning', true]);
+        }
+
         \DB::table('student_card_applications')->insert(['student_id' => $student->id, 'created_at' => now()]);
         session()->put('success', true);
         return redirect()->back()->with(['success', true]);
     }
     public function cardApplications()
     {
-        // $cardApplications = Student::select('first_name', 'father_name', 'last_name', );
         $cardApplications = StudentCardApplication::with('student')->get();
+
         return view('students.card_applications', compact('cardApplications'));
     }
     public function index()

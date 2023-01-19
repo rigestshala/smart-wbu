@@ -23,9 +23,24 @@ class PrintController extends Controller
         if($student->status === 'graduated' || $student->status === 'terminated') abort(403);
         
         \App::setLocale($locale);
-        
-        $pdf = Pdf::loadView('print.student_affairs.student_certificate', compact('student'));
-        return $pdf->stream();
+
+        // $pdf = Pdf::loadView('print.student_affairs.student_certificate', compact('student'));
+        // // return $pdf->stream();
+        // $mpdf = new \Mpdf\Mpdf();
+        // $mpdf->WriteHTML('<div>Section 1 text</div>');
+        // $mpdf = new \Mpdf\Mpdf();
+        // $mpdf->SetHTMLFooter('
+        // <table width="100%">
+        //     <tr>
+        //         <td width="33%">{DATE j-m-Y}</td>
+        //         <td width="33%" align="center">{PAGENO}/{nbpg}</td>
+        //         <td width="33%" style="text-align: right;">My document</td>
+        //     </tr>
+        // </table>');
+
+        $mpdf = \rigestshala\LaravelPdf\PDF::loadView('print.student_affairs.student_certificate', compact('student'));
+        return $mpdf->stream();
+
     }
 
     public function studentCourseDesc(Student $student, $locale = 'en')
@@ -35,10 +50,10 @@ class PrintController extends Controller
         $courses = $student->courses()->orderBy('code')->get();
        
         
-        $pdf = Pdf::loadView('print.student_affairs.student_course_desc', compact('student', 'courses'));
+        $mpdf = Pdf::loadView('print.student_affairs.student_course_desc', compact('student', 'courses'));
         // $pdf->setOption('isPhpEnabled', true);
 
-        return $pdf->stream();
+        return $mpdf->stream();
     }
 
     public function courseSyllabus(Course $course, $locale = 'en')
