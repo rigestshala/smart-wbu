@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "60bd5cd01186082b438b0bd1b089ad9e",
+    "content-hash": "23e16a3a8b61272d13b3ee31263636a9",
     "packages": [
         {
             "name": "brick/math",
@@ -4657,6 +4657,61 @@
                 }
             ],
             "time": "2023-01-12T18:13:24+00:00"
+        },
+        {
+            "name": "rigestshala/laravel-pdf",
+            "version": "dev-development",
+            "dist": {
+                "type": "path",
+                "url": "./packages/rigestshala/laravel-pdf",
+                "reference": "f11d45c526df26da31dfcede708b91c76127a261"
+            },
+            "require": {
+                "mpdf/mpdf": "^8.0",
+                "php": ">=7.0"
+            },
+            "require-dev": {
+                "orchestra/testbench": "^3.7",
+                "phpunit/phpunit": "^7.4"
+            },
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "rigestshala\\LaravelPdf\\PdfServiceProvider"
+                    ],
+                    "aliases": {
+                        "PDF": "rigestshala\\LaravelPdf\\Facades\\Pdf"
+                    }
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "rigestshala\\LaravelPdf\\": "src/LaravelPdf"
+                }
+            },
+            "autoload-dev": {
+                "psr-4": {
+                    "rigestshala\\LaravelPdf\\Test\\": "tests/"
+                }
+            },
+            "scripts": {
+                "test": [
+                    "phpunit --colors=always"
+                ]
+            },
+            "license": [
+                "MIT"
+            ],
+            "description": "Generate PDFs in Laravel with this mPDF wrapper.",
+            "keywords": [
+                "laravel",
+                "mpdf",
+                "pdf"
+            ],
+            "transport-options": {
+                "relative": true
+            }
         },
         {
             "name": "sabberworm/php-css-parser",
@@ -9641,7 +9696,9 @@
     ],
     "aliases": [],
     "minimum-stability": "dev",
-    "stability-flags": [],
+    "stability-flags": {
+        "rigestshala/laravel-pdf": 20
+    },
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {

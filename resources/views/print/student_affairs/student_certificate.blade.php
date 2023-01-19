@@ -2,7 +2,15 @@
 <head>
 <style type="text/css">
 
- 
+    body {
+        margin:0;
+        padding:0;
+        font-family:Helvetica;
+        font-size:12px;
+        color:#000;
+        padding-top:10pt;
+        line-height:25px;
+    }
     
     p {
         text-align:justify;
@@ -89,16 +97,19 @@
         font-size:13px;
         margin-bottom:20px;
     }
-    @page{
-        footer: 'html_Abc';
-        background: blue;
-        size: landscape;
-    }
+    
 </style>
 </head>
 <body>
-    <htmlpagefooter name="Abc">
-        <div style="color:#555; margin-bottom:2em; font-size:10px;">BU-FRM-010-008-AL  Pub. Date: 01/10/2012 Upd: 01</div>
-    </htmlpagefooter>
+    <htmlpagefooter
+    name="accompanied_by_supplement"
+    >bla</htmlpagefooter>
+
+<setpagefooter name="accompanied_by_supplement"/>
+okay? yess tani bejme edhe backups. ku po ruan te dhenat e reja te kartave? te ferrari po nuk me plq shm aty. jam dakord. hajde transferojme te dhat dhe pastaj bejme backup. ok? ok
+
+di si ti transferosh? ku do i marim dhe ku do i cojme. si ta mendosh ti. psh ferrari -> phoenix te phoenix do ishte mire po sdi 
+
+kemi newbis atje. po ende pa db apo jo? e ka db po ka nevoj per naj rreg tj
 </body>
 </html>

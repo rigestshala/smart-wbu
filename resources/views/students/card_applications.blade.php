@@ -35,12 +35,6 @@
             <td class="px-3 py-4 text-sm text-gray-500">{{  $application->id }}</td>
             <td class="w-full max-w-0 py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:w-auto sm:max-w-none sm:pl-6">
                 {{ $application->student->first_name }} {{  $application->student->father_name }} {{  $application->student->last_name }}
-                <dl class="font-normal lg:hidden">
-                <dt class="sr-only">Program</dt>
-                <dd class="mt-1 truncate text-gray-700">{{  $application->student->studyProgram->name }}</dd>
-                <dt class="sr-only sm:hidden">Email</dt>
-                <dd class="mt-1 truncate text-gray-500 sm:hidden">{{  $application->student->email }}</dd>
-                </dl>
             </td>
             <td class="hidden px-3 py-4 text-sm text-gray-500 lg:table-cell">{{  $application->student->studyProgram->name }}</td>
             <td class="hidden px-3 py-4 text-sm text-gray-500 sm:table-cell">{{  $application->student->email }}</td>

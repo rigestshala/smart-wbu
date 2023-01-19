@@ -3,13 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\Course;
-use Illuminate\Http\Request;
-use Barryvdh\DomPDF\Facade\Pdf;
 use App\Models\Student;
-use App\Models\Semester;
-use PhpParser\Node\Stmt\Switch_;
-use Dompdf\Dompdf;
-
+use \rigestshala\LaravelPdf\Facades\Pdf;
 class PrintController extends Controller
 {
     public function studentContract(Student $student)
@@ -38,7 +33,7 @@ class PrintController extends Controller
         //     </tr>
         // </table>');
 
-        $mpdf = \rigestshala\LaravelPdf\PDF::loadView('print.student_affairs.student_certificate', compact('student'));
+        $mpdf = Pdf::loadView('print.student_affairs.student_certificate', compact('student'));
         return $mpdf->stream();
 
     }

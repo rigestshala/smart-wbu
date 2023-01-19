@@ -170,6 +170,7 @@ return [
          * Package Service Providers...
          */
 
+        // \rigestshala\LaravelPdf\Facades\Pdf::class,
         /*
          * Application Service Providers...
          */
