@@ -17,11 +17,13 @@ return [
     "study_language" => "gjuha e Mësimdhënies",
     "semester" => "semestri",
     "study_level" => "niveli i studimit",
-    'text' => "Vërtetojmë që z/znj. <strong>:student_name</strong> është regjistruar në 
-                <strong>Kolegjin Universitar \"Bedër\"</strong> më <em>:student_reg_date</em>, 
-                pranë :faculty, :department, në programin <em> :study_program</em> (:study_program_ects ECTS),
-                me kohë të plotë. <br><br>
-                Studenti është në vazhdim të studimeve në vitin akademik :academic_year. <br><br>
-                Lëshohet ky vërtetim me kërkesën e personit të interesuar.",
+    'text' => " <p>
+                    Vërtetojmë që z/znj. <strong>:student_name</strong> është regjistruar në 
+                    <strong>Kolegjin Universitar \"Bedër\"</strong> më <em>:student_reg_date</em>, 
+                    pranë :faculty, :department, në programin <em> :study_program</em> (:study_program_ects ECTS),
+                    me kohë të plotë.
+                </p>
+                <p>Studenti është në vazhdim të studimeve në vitin akademik :academic_year.</p>
+                <p>Lëshohet ky vërtetim me kërkesën e personit të interesuar.</p>",
     "office_employer_role" => "Përgjegjëse e Zyrës së Sekretarisë Mësimore"
 ];

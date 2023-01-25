@@ -5,7 +5,7 @@
     body {
         margin:0;
         padding:0;
-        font-family:Helvetica;
+        font-family:arial;
         font-size:12px;
         color:#000;
         padding-top:10pt;
@@ -77,12 +77,12 @@
     }
     
     table.info td {
-        /* border:1px solid #999; */
+        border:1px solid #999;
         padding:5px;
     }
     
     table.info th{
-        /* border:1px solid #999; */
+        border:1px solid #999;
         text-align:left;
         padding:5px;
     }
@@ -101,15 +101,115 @@
 </style>
 </head>
 <body>
-    <htmlpagefooter
-    name="accompanied_by_supplement"
-    >bla</htmlpagefooter>
+    <div class="container">
 
-<setpagefooter name="accompanied_by_supplement"/>
-okay? yess tani bejme edhe backups. ku po ruan te dhenat e reja te kartave? te ferrari po nuk me plq shm aty. jam dakord. hajde transferojme te dhat dhe pastaj bejme backup. ok? ok
+        <h1>{{  Str::upper( trans('certificate.office') ) }}</h1>
+        <h2>{{  Str::upper( trans('certificate.title') ) }}</h2>
+    
+        <div class="head">
+            <div class="left">{{  Str::ucfirst( trans('certificate.prot_no') ) }} : ________</div>
+            <div class="right">{{  Str::ucfirst( trans('certificate.city') ) }} ____ . ____ . _______</div>
+        </div>
+    
+        <table class="info">
+            <tr>
+                <th width="45%">{{  Str::ucfirst( trans('certificate.name') ) }} - {{  Str::ucfirst( trans('certificate.surname') ) }}</th>
+                <td width="55%">: {{ $student->fullname }}</td>
+            </tr>
+            <tr>
+                <th>{{  Str::ucfirst( trans('certificate.fathers_name') ) }}</th>
+                <td>: {{ $student->father_name }}</td>
+            </tr>
+            <tr>
+                <th>{{  Str::ucfirst( trans('certificate.student_id') ) }}</th>
+                <td>: {{ $student->number }}</td>
+            </tr>
+            <tr>
+                <th>{{  Str::ucfirst( trans('certificate.matriculation_number') ) }}</th>
+                <td>: {{ $student->matricullation_number }}</td>
+            </tr>
+            <tr>
+                <th>{{  Str::ucfirst( trans('certificate.birthdate') ) }} {{  Str::ucfirst( trans('certificate.birthplace') ) }}</th>
+                <td>: {{ $student->birthdate->format('d.m.Y') }} - {{ $student->birthplace_city }} / {{ $student->birthplaceCountry->name }}</td>
+            </tr>
+            <tr>
+                <th>{{  Str::ucfirst( trans('certificate.passport_number') ) }}</th>
+                <td>: {{ $student->id_personal_number }}</td>
+            </tr>
+            <tr>
+                <th>{{  Str::ucfirst( trans('certificate.citizenship') ) }}</th>
+                <td>
+                    @if (App::getLocale() === 'al')
+                        @if ($student->gender)
+                            : {{ $student->nationality->nationality_male_sh }}
+                        @else
+                            : {{ $student->nationality->nationality_female_sh }}
+                        @endif
+                    @else
+                        : {{ $student->nationality->nationality }}
+                    @endif
+                </td>
+            </tr>
+            <tr>
+                <th>{{  Str::ucfirst( trans('certificate.study_language') ) }}</th>
+                <td>:
+                    @foreach ($student->program_langs as $lang )
+                        @if (App::getLocale() === 'al') 
+                             {{ $lang->name_sh }}
+                        @else
+                             {{ $lang->name }}
+                        @endif
+                    @endforeach
+                </td>
+            </tr>
+            <tr>
+                <th>{{  Str::ucfirst( trans('certificate.semester') ) }}</th>
+                <td>: {{ $student->semester_count }}</td>
+            </tr>
+            <tr>
+                <th>{{  Str::ucfirst( trans('certificate.study_level') ) }}</th>
+                <td>
+                    @if (App::getLocale() === 'al') 
+                        @if ($student->studyProgram->type === 'bachelor')
+                            : Cikli i parë / Bachelor
+                        @else
+                            : Cikli i dytë / Master
+                        @endif
+                    @else
+                        @if ($student->studyProgram->type === 'bachelor')
+                            : First Cycle / Bachelor
+                        @else
+                            : Second Cycle / Master
+                        @endif
+                    @endif
+                </td>
+            </tr>
+        </table>
+        @php
+            $faculty_name = str_replace('Fakulteti', 'Fakultetit', str_replace(array(' e ', ' i '), ' të ', $student->studyProgram->department->faculty->name));
+            $faculty_name_en = str_replace('Fakulteti', 'Fakultetit', str_replace(array(' e ', ' i '), ' të ', $student->studyProgram->department->faculty->name_en));
+        @endphp
+    
+        {!! trans('certificate.text', [
+            'student_name' => $student->fullname,
+            'student_reg_date' => $student->reg_date->format('d.m.Y'),
+            'faculty' => \App::getLocale() === 'en' ? $faculty_name_en : $faculty_name,
+            'department' =>\App::getLocale() === 'en' ? $student->studyProgram->department->name_en : $student->studyProgram->department->name ,
+            'study_program' => \App::getLocale() === 'en' ? $student->studyProgram->name_en : $student->studyProgram->name,
+            'study_program_ects' => $student->studyProgram->ects_total,
+            'academic_year' => $student->actual_academic_year,
+        ]) !!}
+       
+        <div class="sign">
+            <strong>Bismiljana Demaj</strong><br/>
+            {{ Str::ucfirst( trans('certificate.office_employer_role') ) }}
+        </div>
+    </div>
 
-di si ti transferosh? ku do i marim dhe ku do i cojme. si ta mendosh ti. psh ferrari -> phoenix te phoenix do ishte mire po sdi 
+    <htmlpagefooter name="footer">
+        <div style="color:#555; margin-bottom:2em; font-size:10px;">BU-FRM-010-008-AL  Pub. Date: 01/10/2012 Upd: 01</div>
+    </htmlpagefooter>
 
-kemi newbis atje. po ende pa db apo jo? e ka db po ka nevoj per naj rreg tj
+    <setpagefooter name="footer"/>
 </body>
 </html>

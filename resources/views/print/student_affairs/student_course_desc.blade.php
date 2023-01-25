@@ -1,85 +1,73 @@
 <html>
 <style type="text/css">
-
-body {
-    margin:0;
-    padding:0;
-    font-family:Helvetica;
-    margin:0%;
-}
-
-.content {
-    width:98%;
-    margin:0 auto;
-}
-
-table {
-    border-collapse:collapse;
-    font-size:8pt;
-    line-height:1.5em;
-    margin-bottom:15pt;
-    width:100%;
-    page-break-inside:avoid;
-}
-
-td, th {
-    padding:2pt;
-    border:1px solid #eee;
-}
-
-.leftmain .info table {
-    width:100%;
-}
-
-.leftmain .info td {
-
-}
-
-.leftmain .info td.th {
-    width:25%;
-    font-weight:bold;
-}
-
-td.desc  {
-    padding:4px;
-    text-align:justify;
-}
-
-table th.header {
-    background-color:#eee;
-}
-
-h4 {
-    margin:5pt 0;
-}
-
-.sign-container {
-    margin-top:40px;
-    margin-bottom:40px;
-}
-
-div.sign {
-    width:50%;
-    float:left;
-    font-size:12px;
-}
-
-div.date {
-    width:45%;
-    float:right;
-    text-align:right;
-    font-size:12px;
-}
-
-/* @page{
-    footer: html_Abc;
-    size: landscape;
-} */
+    body {
+        margin:0;
+        padding:0;
+        font-family:arial;
+        margin:0%;
+    }
+    
+    .content {
+        width:98%;
+        margin:0 auto;
+    }
+    
+    table {
+        border-collapse:collapse;
+        font-size:8pt;
+        line-height:1.5em;
+        margin-bottom:15pt;
+        width:100%;
+        page-break-inside: avoid;
+    }
+    
+    td, th {
+        padding:2pt;
+        border:1px solid #eee;
+    }
+    
+    .leftmain .info table {
+        width:100%;
+    }
+    
+    .leftmain .info td.th {
+        width:25%;
+        font-weight:bold;
+    }
+    
+    td.desc  {
+        padding:4px;
+        text-align:justify;
+    }
+    
+    table th.header {
+        background-color:#eee;
+    }
+    
+    h3 {
+        margin:5pt 0;
+    }
+    
+    .sign-container {
+        margin-top:40px;
+        margin-bottom:40px;
+    }
+    
+    div.sign {
+        width:50%;
+        float:left;
+        font-size:12px;
+    }
+    
+    div.date {
+        width:45%;
+        float:right;
+        text-align:right;
+        font-size:12px;
+    }
 </style>
-<div align="center"><b>{PAGENO} / {nbpg}</b></div>
-
-    <div class="content">
-    <h4>{{  Str::upper( trans('course_descriptions.title') ) }}</h4>
+<div class="content">
+    <h3>{{  Str::upper( trans('course_descriptions.title') ) }}</h3>
     <div class="leftmain">
         <div class="info">
             <table border="0" cellspacing="0" cellpadding="0" >
@@ -215,18 +203,20 @@ div.date {
                 <td width="13%" align="center">{{ $course->ects }}</td>
             </tr>
             <tr>
-                {{-- {{ dd( \Str::string($course->description_alb)) }} --}}
                 <td align="justify" colspan="7" class="desc">
                     @if (App::getLocale() === 'al') 
                         {{ $course->description_alb }}
                     @else
-                        {{  $course->description_en }}
+                        {{ $course->description_en }}
                     @endif
-                    
                 </td>
             </tr>
-
         </table>
+        <htmlpagefooter name="footer">
+            <div align="right" style="font-size: 10px; border-top: 2px solid gray;"><b><em>{PAGENO} / {nbpg}</em></b></div>
+        </htmlpagefooter>
+        
+        <setpagefooter name="footer"/>
         @endforeach
     </div>
     <div class="sign-container">
@@ -239,7 +229,8 @@ div.date {
             {{  Str::ucfirst( trans('course_descriptions.city') ) }} {{ \Carbon\Carbon::now()->format('d.m.Y') }}
         </div>
     </div>
-   </div>
+</div>
+</html>
 
    
 
