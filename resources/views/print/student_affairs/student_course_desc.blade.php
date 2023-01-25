@@ -181,16 +181,22 @@
         @foreach ($courses as $course)
         <table cellspacing="0">
             <tr>
-                <th align="left" colspan="7" class="header">{{ $course->code }} - {{ $course->name }}</th>
+                <th align="left" colspan="7" class="header">
+                    @if (App::getLocale() === 'al') 
+                        {{ $course->code }} - {{ $course->name }}
+                    @else
+                        {{ $course->code }} - {{ $course->name_en }}
+                    @endif
+                </th>
             </tr>
 
             <tr>
-                <th align="center" width="14%">Tipi i lëndës</th>
-                <th align="center" width="14%">Semestri</th>
-                <th align="center" width="15%">Leksione (orë/javë)</th>
-                <th width="15%" align="center">Seminare (orë/javë)</th>
-                <th width="15%" align="center">Lab (orë/javë)</th>
-                <th width="14%" align="center">Kredite</th>
+                <th align="center" width="14%">{{  Str::ucfirst( trans('course_descriptions.course_type') ) }}</th>
+                <th align="center" width="14%">{{  Str::ucfirst( trans('course_descriptions.semester') ) }}</th>
+                <th align="center" width="15%">{{  Str::ucfirst( trans('course_descriptions.lectures') ) }}</th>
+                <th width="15%" align="center">{{  Str::ucfirst( trans('course_descriptions.seminars') ) }}</th>
+                <th width="15%" align="center">{{  Str::ucfirst( trans('course_descriptions.lab') ) }}</th>
+                <th width="14%" align="center">{{  Str::ucfirst( trans('course_descriptions.credits') ) }}</th>
                 <th width="13%" align="center">ECTS</th>
             </tr>
             <tr>

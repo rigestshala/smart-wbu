@@ -16,4 +16,10 @@ return [
     "grad_date" => "grad. Date",
     "office_employer_role" => "Head of Registrar’s Office",
     "city" => "tirana,",
+    "course_type" => "course Type",
+    "semester" => "regular Semester",
+    "lectures" => "lecture (hours/week)",
+    "seminars" => "seminar (hours/week)",
+    "lab" => "lab. (hours/week)",
+    "credits" => "credits",
 ];

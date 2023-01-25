@@ -16,4 +16,10 @@ return [
     "grad_date" => "data Diplomimit",
     "office_employer_role" => "përgjegjëse e Zyrës së Sekretarisë Mësimore",
     "city" => "tiranë, më,",
+    "course_type" => "tipi i lëndës",
+    "semester" => "semestri",
+    "lectures" => "leksione (orë/javë)",
+    "seminars" => "seminare (orë/javë)",
+    "lab" => "lab (orë/javë)",
+    "credits" => "kredite",
 ];

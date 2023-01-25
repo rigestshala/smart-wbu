@@ -20,6 +20,7 @@ class PrintController extends Controller
         \App::setLocale($locale);
 
         $mpdf = Pdf::loadView('print.student_affairs.student_certificate', compact('student'));
+        
         return $mpdf->stream();
     }
 
@@ -28,10 +29,8 @@ class PrintController extends Controller
         \App::setLocale($locale);
 
         $courses = $student->courses()->orderBy('code')->get();
-       
         
         $mpdf = Pdf::loadView('print.student_affairs.student_course_desc', compact('student', 'courses'));
-        // $pdf->setOption('isPhpEnabled', true);
 
         return $mpdf->stream();
     }
