@@ -49,7 +49,7 @@
                         $role_ids = \DB::table('personnel_roles')->where('bis_role_key', $role_key)->pluck('id');
                         foreach($role_ids as $rid){
                             $personnel_id = optional(\DB::table('personnel_appointments')
-                                ->where('position', $rid)
+                                ->where('personnel_role_id', $rid)
                                 ->where('start_date', '<', now())
                                 ->where('end_date', '>',now())->first())
                                     ->personnel_id;

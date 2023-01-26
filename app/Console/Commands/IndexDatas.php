@@ -18,7 +18,7 @@ class IndexDatas extends Command
      *
      * @var string
      */
-    protected $description = 'This command run other commands.';
+    protected $description = 'This command run all other index commands.';
 
     /**
      * Execute the console command.
@@ -31,7 +31,7 @@ class IndexDatas extends Command
         $this->call('newbis:index-personnel');
         $this->call('newbis:index-admissions');
         $this->call('newbis:index-admissionApplications');
-        
+
         return Command::SUCCESS;
     }
 }
