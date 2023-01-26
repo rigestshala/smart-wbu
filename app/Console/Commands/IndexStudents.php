@@ -18,7 +18,7 @@ class IndexStudents extends Command
      *
      * @var string
      */
-    protected $description = 'Command description';
+    protected $description = 'This command indexes student datas for meilisearch.';
 
     /**
      * Execute the console command.
@@ -52,91 +52,6 @@ class IndexStudents extends Command
                     "study_program_id:asc",
                     "status:asc",
                     "reg_year:asc"
-                ],
-                "pagination" => [
-                    "maxTotalHits" => 9999
-                ]
-            ]);
-
-
-        \App\Models\Personnel::removeAllFromSearch();
-        \App\Models\Personnel::makeAllSearchable();
-
-        (new \App\Models\Personnel)->searchableUsing()
-            ->index( (new \App\Models\Personnel)->searchableAs() )
-            ->updateSettings([
-                'filterableAttributes' => [
-                    'title',
-                    'employment_type',
-                ],
-                'rankingRules' => [
-                    "sort",
-                    "exactness",
-                    "first_name:asc",
-                    "last_name:asc",
-                    "employment_type:asc",
-                ],
-            ]);
-
-
-        \App\Models\Admission::removeAllFromSearch();
-        \App\Models\Admission::makeAllSearchable();
-
-        (new \App\Models\Admission)->searchableUsing()
-            ->index( (new \App\Models\Admission)->searchableAs() )
-            ->updateSettings([
-                'filterableAttributes' => [
-                    'study_program_id',
-                    'program_type',
-                    'status',
-                    'academic_year',
-                ],
-                'sortableAttributes' => [
-                    'first_name',
-                    'last_name',
-                    'academic_year',
-                ],
-                'rankingRules' => [
-                    "sort",
-                    "exactness",
-                    "first_name:asc",
-                    "last_name:asc",
-                    "study_program_id:asc",
-                    "status:asc",
-                    "academic_year:asc"
-                ],
-                "pagination" => [
-                    "maxTotalHits" => 9999
-                ]
-            ]);
-
-
-
-
-        \App\Models\AdmissionApplication::removeAllFromSearch();
-        \App\Models\AdmissionApplication::makeAllSearchable();
-
-        (new \App\Models\AdmissionApplication)->searchableUsing()
-            ->index( (new \App\Models\AdmissionApplication)->searchableAs() )
-            ->updateSettings([
-                'filterableAttributes' => [
-                    'status',
-                ],
-                'sortableAttributes' => [
-                    'name',
-                    'surname',
-                    'email',
-                    'city',
-                    'school',
-                ],
-                'rankingRules' => [
-                    "sort",
-                    "exactness",
-                    "name:asc",
-                    "surname:asc",
-                    "email:asc",
-                    "city:asc",
-                    "school:asc",
                 ],
                 "pagination" => [
                     "maxTotalHits" => 9999
