@@ -29,8 +29,11 @@ use App\Models\StudyProgram;
 use Illuminate\Support\Facades\Auth;
 use Intervention\Image\Facades\Image;
 use App\Services\GoogleService;
-use Google\Service\CustomSearchAPI\Search;
-use Laravel\Socialite\Facades\Socialite;
+
+
+Route::get('/debug-sentry', function () {
+  throw new Exception('My first Sentry error!');
+});
 
 
 Route::get('card/{student_no}', [StudentController::class, 'cardApplicationForm']);
