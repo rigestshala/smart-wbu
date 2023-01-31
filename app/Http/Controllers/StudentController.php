@@ -19,6 +19,21 @@ use DB;
 class StudentController extends Controller
 {
 
+    public function programCourses($id)
+    {
+        $student = Student::find($id);
+        
+        $student_reg_year = $student->reg_date->year;
+        
+        $studentCurriculumVersionYear =  $student->studyProgram->curriculums()->where('start_year', '<' , $student_reg_year)->max('start_year');
+
+        $curriculum = $student->studyProgram->curriculums()->where('start_year', $studentCurriculumVersionYear)->first();
+
+        $studentProgramCourses = $curriculum->courses;
+
+        return view('students.program_courses')->with(['studentProgramCourses' => $studentProgramCourses]);
+    }
+
     public function cardApplicationForm($student_no)
     {
         $studyPrograms=\App\Models\StudyProgram::select('id', 'name')->get();
@@ -258,7 +273,6 @@ class StudentController extends Controller
         return redirect()->route('student.show', $id)
             ->with('status', 'Student updated successfully!');
     }
-
 
     private function updateRelationship(Student $student, $data, string $relationshipName)
     {

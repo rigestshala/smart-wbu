@@ -15,7 +15,6 @@ use App\Models\StudentAdvisor;
 
 class PersonnelController extends Controller
 {
-
     public function index()
     {
         $query = request()->input('query');

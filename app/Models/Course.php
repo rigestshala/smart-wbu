@@ -63,12 +63,39 @@ class Course extends Model
         return $this->belongsTo(Department::class);
     }
 
+    public function courseVersion(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    {
+        return $this->belongsTo(CourseDefinitionVersion::class, 'version_id');
+    }
+
     /**
      * The personnel that belong to the course.
      */
     public function personnel()
     {
-        return $this->belongsToMany(Personnel::class);
+        return $this->belongsToMany(Personnel::class, 'personnel_courses')->withPivot('role_type');
+    }
+
+    public function getLecturerAttribute()
+    {
+        $lecturer = null;
+        foreach ($this->personnel as $personnel) {
+            if($personnel->pivot->role_type === 'lecturer'){
+                $lecturer = $personnel;
+            }
+        }
+        return $lecturer;
+    }
+
+    public function getAssistantAttribute()
+    {
+        $assistant = null;
+        foreach ($this->personnel as $personnel) {
+            if($personnel->pivot->role_type === 'assistant'){
+                $assistant = $personnel;
+            }
+        }
+        return $assistant;
     }
 
     public function syllabuses(): \Illuminate\Database\Eloquent\Relations\HasMany

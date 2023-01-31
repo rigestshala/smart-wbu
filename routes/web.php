@@ -25,7 +25,7 @@ use App\Http\Controllers\EvaluationController;
 use App\Http\Controllers\PrintController;
 use App\Http\Controllers\StudyProgramController;
 use App\Http\Controllers\SyllabusController;
-use App\Models\StudyProgram;
+use App\Http\Controllers\PersonnelCourseController;
 use Illuminate\Support\Facades\Auth;
 use Intervention\Image\Facades\Image;
 use App\Services\GoogleService;
@@ -62,10 +62,13 @@ Route::middleware(['auth'])->group(function () {
   Route::get('/student/register/{admission}', [StudentController::class, 'create'])->name('student.register');
   Route::post('/student/store/{admission}', [StudentController::class, 'store'])->name('student.store');
   Route::post('student', [StudentController::class, 'index'])->name('searchStudents');
+  Route::get('/student/{id}/program-courses', [StudentController::class, 'programCourses'])->name('student.program.courses');
 
   Route::resource('personnel', PersonnelController::class)
     ->only(['store', 'create', 'index', 'update', 'show']);
   Route::post('personnel', [PersonnelController::class, 'index'])->name('searchPersonnel');
+  Route::get('course_appointment', [PersonnelCourseController::class, 'course_appointment'])->name('personnel.course.appointment');
+
 
   Route::resource('admissions', AdmissionController::class)
     ->only(['index', 'show']);
