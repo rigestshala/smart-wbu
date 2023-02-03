@@ -10,7 +10,6 @@
 <body>
 <!-- This example requires Tailwind CSS v2.0+ -->
 <div x-data="load()" x-cloak class="relative bg-white">
-    {{-- <div x-text="JSON.stringify(data)"></div> --}}
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
         <div class="flex justify-between items-center border-b-2 border-gray-100 py-6 md:justify-start md:space-x-10">
             <div class="flex justify-start lg:w-0 lg:flex-1">
@@ -47,7 +46,7 @@
             </div>
         @endif
 
-        @if ($hasPermission)
+        @if (!$hasPermission)
             <div class="text-xl font-semibold my-10">
                 Apliko per karte studenti
             </div>
