@@ -95,7 +95,7 @@ class StudentController extends Controller
 
     public function cardApplications()
     {
-        $cardApplications = StudentCardApplication::with('student')->get();
+        $cardApplications = StudentCardApplication::with('student')->orderBy('id')->get();
 
         return view('students.card_applications', compact('cardApplications'));
     }
