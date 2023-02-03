@@ -1,22 +1,4 @@
-{{-- <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <title>Document</title>
-</head>
-<body> --}}
-    <!-- This example requires Tailwind CSS v2.0+ -->
 <div class="px-4 mt-10 sm:px-6 lg:px-8">
-  <div class="sm:flex sm:items-center">
-    <div class="sm:flex-auto">
-      {{-- <h1 class="text-xl font-semibold text-gray-900">Student card applicants</h1> --}}
-    </div>
-    {{-- <div class="mt-4 sm:mt-0 sm:ml-16 sm:flex-none">
-      <button type="button" class="inline-flex items-center justify-center rounded-md border border-transparent bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 sm:w-auto">Add user</button>
-    </div> --}}
-  </div>
   <div class="-mx-4 mt-8 overflow-hidden shadow ring-1 ring-black ring-opacity-5 sm:-mx-6 md:mx-0 md:rounded-lg">
     <table class="min-w-full divide-y divide-gray-300">
       <thead class="bg-gray-50">
@@ -27,6 +9,9 @@
             <th scope="col" class="hidden px-3 py-3.5 text-left text-sm font-semibold text-gray-900 sm:table-cell">Email</th>
             <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Reg. Year</th>
             <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Phone</th>
+            <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">City</th>
+            <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Municipality</th>
+            <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Street</th>
         </tr>
       </thead>
       <tbody class="divide-y divide-gray-200 bg-white">
@@ -40,13 +25,12 @@
             <td class="hidden px-3 py-4 text-sm text-gray-500 sm:table-cell">{{  $application->student->email }}</td>
             <td class="px-3 py-4 text-sm text-gray-500">{{ $application->student->reg_date->year }}</td>
             <td class="px-3 py-4 text-sm text-gray-500">{{  $application->student->phone }}</td>
+            <td class="px-3 py-4 text-sm text-gray-500">{{  $application->city }}</td>
+            <td class="px-3 py-4 text-sm text-gray-500">{{  $application->municipality_unit }}</td>
+            <td class="px-3 py-4 text-sm text-gray-500">{{  $application->street }}</td>
         </tr>
         @endforeach
       </tbody>
     </table>
   </div>
 </div>
-
-{{--     
-</body>
-</html> --}}

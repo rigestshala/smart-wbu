@@ -40,24 +40,59 @@ class StudentController extends Controller
         $student = \App\Models\Student::firstWhere('number', $student_no);
         if(!$student) abort(404);
 
-        return view('students.card_application_form')->with(['studyPrograms' => $studyPrograms, 'student' => $student ]);
+        $student_ids = StudentCardApplication::all()->pluck('student_id')->toArray();
+        
+        $hasPermission = false;
+
+        if(!in_array($student->id, $student_ids)){
+            $hasPermission = true;
+            session()->put('warning', true);
+        }
+
+        return view('students.card_application_form')->with(['studyPrograms' => $studyPrograms, 'student' => $student, 'hasPermission' => $hasPermission ]);
     }
-    public function cardStore($student_no)
+
+
+
+    public function cardStore(Request $request, $student_no)
     {
+        $request->validate([
+            'first_name' => 'required|min:1|max:100',
+            'last_name' => 'required|min:1|max:100',
+            'study_program' => 'required',
+            'city' => 'required|min:1|max:255',
+            'municipality_unit' => 'required|min:1|max:255',
+            'street' => 'required|min:1|max:255',
+        ]);
+        
         $student = Student::firstWhere('number', $student_no);
         if(!$student) abort(404);
 
         $student_ids = StudentCardApplication::all()->pluck('student_id')->toArray();
 
-        if(in_array($student->id, $student_ids)){
+        if(!in_array($student->id, $student_ids)){
             session()->put('warning', true);
             return redirect()->back()->with(['warning', true]);
         }
 
-        \DB::table('student_card_applications')->insert(['student_id' => $student->id, 'created_at' => now()]);
+        $city = $request->input('city');
+        $municipality_unit = $request->input('municipality_unit');
+        $street = $request->input('street');
+
+        \DB::table('student_card_applications')
+            ->where('student_id', $student->id)
+            ->update([
+                'city' => $city,
+                'municipality_unit' => $municipality_unit,
+                'street' => $street,
+            ]);
         session()->put('success', true);
         return redirect()->back()->with(['success', true]);
     }
+
+
+
+
     public function cardApplications()
     {
         $cardApplications = StudentCardApplication::with('student')->get();

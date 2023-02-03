@@ -25,7 +25,7 @@ return new class extends Migration
             $table->integer('seminar_hour_per_week')->default(0);
             $table->integer('lab_hour_per_week')->default(0);
             $table->decimal('credit', 5, 2)->default(0);
-            $table->integer('ects')->default(0);
+            $table->integer('ects')->default(0); //TODO: make ects numeric(5,2)
             $table->integer('midterm_count')->default(0);
             $table->integer('midterm_percent')->default(0);
             $table->integer('quiz_count')->default(0);

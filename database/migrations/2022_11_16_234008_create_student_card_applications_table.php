@@ -16,6 +16,9 @@ return new class extends Migration
         Schema::create('student_card_applications', function (Blueprint $table) {
             $table->id();
             $table->integer('student_id')->unsigned();
+            $table->string('city')->nullable();
+            $table->string('municipality_unit')->nullable();
+            $table->string('street')->nullable();
 
             $table->timestamps();
             if(env('WITH_FOREIGN_KEYS')){

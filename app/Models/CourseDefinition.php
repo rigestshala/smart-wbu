@@ -9,4 +9,9 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class CourseDefinition extends Model
 {
     use HasFactory, SoftDeletes;
+
+    public function lastVersion()
+    {
+        return $this->belongsTo(CourseDefinitionVersion::class, 'last', 'id');
+    }
 }

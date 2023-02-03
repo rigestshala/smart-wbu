@@ -9,6 +9,12 @@ class PersonnelCourse extends Model
 {
     use HasFactory;
 
+    protected $fillable = [
+        'course_id',
+        'personnel_id',
+        'role_type',
+    ];
+
     public function course(): \Illuminate\Database\Eloquent\Relations\BelongsTo
     {
         return $this->belongsTo(Course::class);
