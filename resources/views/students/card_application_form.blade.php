@@ -146,9 +146,7 @@
         function load(){
                 return {
                     init(){
-                    //   this.$watch('selectedCity', (v) => {
                         if(this.selectedCity === null) this.selectedCity = this.data[0].bashkia
-                    //   })  
                     },
                     selectedCity: null,
                     selectedUnit: null,

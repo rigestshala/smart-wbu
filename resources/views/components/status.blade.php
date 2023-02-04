@@ -4,9 +4,15 @@
     Swal.fire({
         position: 'top-end',
         icon: {{ Js::from(session('status')['type'] ?? 'success') }},
-        title: {{ Js::from(session('status')['message']) }},
+        title: {{ Js::from(session('status')['title']) }},
+        text: {{ Js::from(session('status')['text'] ?? '') }},
         showConfirmButton: false,
-        timer: 1500
+        timer: 3000,
+        timerProgressBar: true,
+        didOpen: (toast) => {
+            toast.addEventListener('mouseenter', Swal.stopTimer)
+            toast.addEventListener('mouseleave', Swal.resumeTimer)
+        }
       })
 </script>
     {{-- <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded relative mb-4" role="alert"

@@ -85,6 +85,16 @@ class PersonnelCourseController extends Controller
 
     public function destroy(Course $course)
     {
+        if($course->students->isNotEmpty()){
+            return redirect()->route('course.appointment')
+            ->with('status', [
+                'type' => 'error', 
+                'title' => 'Action not completed!', 
+                'text' => "This course has students registered!"
+            ]);
+        }
+
+        // TODO: Take into account students of course; show error if trying to delete course with students;
         $courses = Course::query()
             ->where('version_id', $course->version_id)
             ->where('section_order', '>', $course->section_order)
@@ -101,6 +111,6 @@ class PersonnelCourseController extends Controller
             $course->delete();
         });
 
-        return redirect()->route('course.appointment');
+        return redirect()->route('course.appointment')->with('status', ['title' => 'Deleted successfully']);
     }
 } 

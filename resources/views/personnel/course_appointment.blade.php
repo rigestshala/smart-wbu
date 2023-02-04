@@ -22,7 +22,8 @@
                                             @svg('icons/selector-solid', 'h-5 w-5 text-gray-400')
                                         </button>
 
-                                        <ul x-show="searching" 
+                                        <ul
+                                            x-show="$store.selectedCourse?.code !== search && searching" 
                                             x-transition:enter="transition ease-out duration-100"
                                             x-transition:enter-start="opacity-0 scale-90"
                                             x-transition:enter-end="opacity-100 scale-100"
@@ -266,9 +267,12 @@
                                                 @csrf
                                                 @method('delete')
 
-                                                <a x-on:click="showDeleteModal()" href="#" class="text-red-600 hover:text-red-900">
-                                                    @svg('icons/trash')
-                                                </a>
+                                                <div x-data="{ course_id: {{ $course->id }} }">
+                                                    <input type="hidden" x-model="course_id" name="course_id" x-bind:value="course_id">
+                                                    <button x-on:click="showDeleteModal()" type="button" class="text-red-600 hover:text-red-900">
+                                                        @svg('icons/trash')
+                                                    </button>
+                                                </div>
                                             </form>
                                             
                                             <a href="#" class="text-orange-600 hover:text-orange-900">
@@ -429,27 +433,23 @@
         }
         function loadCourseAppointments(){
             return{
-                course_id: {{ Js::from($course->id) }},
+                course_id: null,
                 showDeleteModal(){ 
                     Swal.fire({
-                    title: 'Delete course appointment?',
-                    html: "<span style='font-weight:500'>If you finalize</span>, <span style='color:red; font-weight: 500;'>you won't be able to update it again.</span><br></br> Please, make sure you have completed all required fields before you click finalize.",
-                    icon: 'warning',
-                    showCancelButton: true,
-                    showCloseButton: true,
-                    confirmButtonColor: '#d33',
-                    cancelButtonColor: '#3085d6',
-                    confirmButtonText: 'Delete!',
-                    allowOutsideClick: false,
-                    allowEscapeKey: false
-                    }).then((result) => {
-                    if (result.isConfirmed) {
-                        console.log(document.getElementById("delete-form"))
-                        document.getElementById("delete-form").setAttribute('action',"/course_appointment/"+this.course_id+"/");
-                        document.getElementById("delete-form").submit();
-                    }
+                        title: 'Are you sure?',
+                        text: "You won't be able to revert this!",
+                        icon: 'warning',
+                        showCancelButton: true,
+                        confirmButtonColor: '#3085d6',
+                        cancelButtonColor: '#d33',
+                        confirmButtonText: 'Yes, delete it!'
+                        }).then((result) => {
+                        if (result.isConfirmed) {
+                            document.getElementById("delete-form").setAttribute('action',"/course_appointment/"+this.course_id+"/");
+                            document.getElementById("delete-form").submit();
+                        }
                     })
-                },
+                }
             }
         }
     </script>

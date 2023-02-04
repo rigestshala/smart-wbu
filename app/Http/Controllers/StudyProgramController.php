@@ -29,13 +29,7 @@ class StudyProgramController extends Controller
     }
     public function showCourseVersions($id){
 
-        $courseCode = CourseDefinitionVersion::find($id)->code;
-        
-        $latestVersionIds = CourseDefinition::all()->pluck('last');
-
-        $courseVersion = CourseDefinitionVersion::where('code', $courseCode)->whereIn('id', $latestVersionIds)->pluck('id');
-
-        $courses = Course::whereIn('version_id', $courseVersion)->get();
+        $courses = Course::where('version_id', $id)->whereHas('students')->orderByDesc('id')->get();
 
         return view('curricula.course_versions', compact('courses'));
     }
