@@ -55,6 +55,7 @@ Route::middleware(['auth'])->group(function () {
     return view('home');
   })->name('home');
 
+  // StudentAffairs
   Route::resource('student', StudentController::class)
     ->only(['index', 'update', 'edit', 'show']);
   Route::get('/student/register/{admission}', [StudentController::class, 'create'])->name('student.register');
@@ -65,6 +66,7 @@ Route::middleware(['auth'])->group(function () {
 
   include( base_path('./routes/offices/human_resources.php') );
 
+  // Admissions
   Route::resource('admissions', AdmissionController::class)
     ->only(['index', 'show']);
   Route::post('admissions', [AdmissionController::class, 'index'])->name('searchAdmission');
@@ -76,7 +78,7 @@ Route::middleware(['auth'])->group(function () {
   Route::get('/admission/application/{id?}', [AdmissionController::class, 'show_application'])->name('application.show');
   Route::post('/admission/applications', [AdmissionController::class, 'applications'])->name('searchApplicant');
 
-
+  // Finance
   Route::resource('fees', FeeController::class)->only(['index', 'show']);
   Route::get('/fees/create/{academicYear}', [FeeController::class, 'create'])->name('fees.create');
   Route::post('/fees/store/{id}', [FeeController::class, 'store'])->name('fees.store');
@@ -103,6 +105,7 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/students/{student}', [CourseController::class, 'show'])->name('student.show');
   });
 
+  // IT
   Route::view('/advisors', 'it.advisors')->name('advisors');
 
   Route::view('/advisor/students', 'personnel.advisor.students')->name('advisor.students');
@@ -135,6 +138,7 @@ Route::get('google', function (GoogleService $googleService) {
   dd($service->users->get('rshala@beder.edu.al'));
 });
 
+// StudentAffairs
 Route::get('student-contract/{student}', [PrintController::class, 'studentContract'])->name('print.contract');
 Route::get('student/certificate/{student}/{lang}', [PrintController::class, 'studentCertificate'])
   ->where('lang', 'al|en')
@@ -147,11 +151,10 @@ Route::get('course/{course}/syllabus/{lang}', [PrintController::class, 'courseSy
   ->name('print.courseSyllabus');
 
 
-
 Route::get('study-programs',[StudyProgramController::class, 'showPrograms'])->name('programs');
 Route::get('/study-program/{id}',[StudyProgramController::class, 'showCourses'])->name("program.courses");
-Route::get('/study-program/course/{id}/versions',[StudyProgramController::class, 'showCourseVersions'])->name("course.versions");
-Route::get('/study-program/course/{course}/version/show',[StudyProgramController::class, 'showCourseVersion'])->name("course.version.show");
+Route::get('/study-program/{studyProgram}/course/{id}/versions',[StudyProgramController::class, 'showCourseHistory'])->name("course.versions");
+Route::get('/study-program/{studyProgram}/course/{course}/version/show',[StudyProgramController::class, 'showCourse'])->name("course.version.show");
 
 
 

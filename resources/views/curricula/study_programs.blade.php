@@ -26,7 +26,7 @@
                 <div class="hidden md:block">
                   <div class="lg:pl-10">
                     <p class="text-sm text-gray-900">
-                      Applied on Versions:
+                      Versions:
                       <time>{{ $program->curriculumVersions }}</time>
                     </p>
                     <p class="mt-2 flex items-center text-sm text-gray-500">

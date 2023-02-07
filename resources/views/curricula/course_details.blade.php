@@ -199,7 +199,7 @@
       
                       <div class="sm:col-span-1">
                       <dt class="text-sm font-medium text-gray-500">Semestri</dt>
-                      <dd class="mt-1 text-sm text-gray-900">{{ $course->semester_order }}</dd>
+                      <dd class="mt-1 text-sm text-gray-900">{{ $semester }}</dd>
                       </div>
       
                       <div class="sm:col-span-1">
