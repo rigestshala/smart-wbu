@@ -29,7 +29,7 @@ class BisSeeder extends Seeder
         \App\Connectors\FacultyConnector::run();
         \App\Connectors\DepartmentConnector::run();
         \App\Connectors\StudyProgramConnector::run();
-        \App\Connectors\StudentConnector::run();
+        \App\Connectors\StudentConnector::run(1000);
         \App\PersonnelConnector\PersonnelConnector::run();
         \App\Connectors\PersonnelAppointmentConnector::run();
         \App\Connectors\PersonnelContactConnector::run(); //TODO: check in details this connector bcs datas are not transfered correctly.
@@ -41,8 +41,10 @@ class BisSeeder extends Seeder
         \App\Connectors\CourseDefinitionVersionConnector::run();
         \App\Connectors\CurriculaDefinitionVersionConnector::run();
         \App\Connectors\CurriculaDefinitionVersionCourseConnector::run();
-        \App\Models\User::withTrashed()->with('person')->orderBy('id')->each(function ($u) {
-            if ($u->person) $u->update(['email' => $u->person->email, 'password' => \Hash::make('password')]);
+
+        $passHash = \Hash::make('password');
+        \App\Models\User::withTrashed()->with('person')->orderBy('id')->each(function ($u) use ($passHash) {
+            if ($u->person) $u->update(['email' => $u->person->email, 'password' => $passHash]);
         });
             
         \App\Connectors\AcademicYearConnector::run();
@@ -59,24 +61,22 @@ class BisSeeder extends Seeder
         \App\Connectors\UniversityFeeConnector::run();
         \App\Connectors\SemesterConnector::run(); 
         // creates a semster row with id 67
-            $semester = new \App\Models\Semester();
-            $semester->id = 67;
-            $semester->year_id = 11;
-            $semester->name = 'Pranverë';
-            $semester->name_en = 'Spring';
-            $semester->start_date = '2023-03-21';
-            $semester->end_date = '2024-12-21';
-            $semester->week_count = 16;
-            $semester->type = 'normal';
-            $semester->save();
-
-        \App\Connectors\CourseConnector::run();
+            // $semester = new \App\Models\Semester();
+            // $semester->id = 67;
+            // $semester->year_id = 11;
+            // $semester->name = 'Pranverë';
+            // $semester->name_en = 'Spring';
+            // $semester->start_date = '2023-03-21';
+            // $semester->end_date = '2024-12-21';
+            // $semester->week_count = 16;
+            // $semester->type = 'normal';
+            // $semester->save();
+        \App\Connectors\CourseConnector::run(1000);
         \App\Connectors\StudentCourseConnector::run();
         \App\Connectors\StudentAdvisorConnector::run();
         \App\Connectors\StudentAdvisorDefinedConnector::run();
-        \App\Connectors\CourseExamConnector::run();
         \App\Connectors\SyllabusConnector::run();
-        \App\Connectors\SyllabusOutlineConnector::run();
+        \App\Connectors\SyllabusOutlineConnector::run(3000);
         \App\Connectors\SyllabusOutcomeConnector::run();
         \App\Connectors\CourseTextbookConnector::run();
         \App\Connectors\CourseReferenceConnector::run();
@@ -87,7 +87,7 @@ class BisSeeder extends Seeder
         \App\Connectors\StudentCourseRegistrationMessageConnector::run();
         \App\Connectors\PersonnelCourseConnector::run();
         \App\Connectors\SemesterWeekConnector::run();
-        \App\Connectors\AdmissionConnector::run();
+        \App\Connectors\AdmissionConnector::run(1000);
         \App\Connectors\BookLendingConnector::run();
 
 
@@ -101,12 +101,14 @@ class BisSeeder extends Seeder
             $application->studyPrograms()->attach($program_ids);
         });
 
-
         \DB::connection('bis')->table('personnel')
             ->select('personnel_id', 'personnel_secondary_email')
             ->whereNotNull('personnel_secondary_email')
+            ->where('deletedflag', 0)
             ->orderBy('personnel_id')
-            ->each(function ($p) {\App\Models\Personnel::find($p->personnel_id)->contact()
-            ->update(['personal_email' => $p->personnel_secondary_email]);});
+            ->each(function ($p) {
+                \App\Models\Personnel::find($p->personnel_id)->contact()
+                    ->update(['personal_email' => $p->personnel_secondary_email]);
+            });
     }
 }

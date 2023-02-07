@@ -11,7 +11,7 @@ class Connector
     public $localTable;
     protected $remotePrimaryKey;
 
-    public static function run($batchSize = 20)
+    public static function run($batchSize = 2000)
     {
         $class = get_called_class();
         (new $class)->transfer($batchSize); // thërret funksionin transfer.
@@ -38,7 +38,7 @@ class Connector
         return (new $className)->getTable();
     }
 
-    private function transfer($batchSize = 20)
+    private function transfer($batchSize = 100)
     {
         $remoteTable = $this->remoteTable ?: $this->getTable();
         $localTable = $this->localTable ?: $this->getTable();
