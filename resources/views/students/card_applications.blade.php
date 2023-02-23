@@ -15,9 +15,9 @@
         </tr>
       </thead>
       <tbody class="divide-y divide-gray-200 bg-white">
-        @foreach ($cardApplications as $application )
+        @foreach ($cardApplications as $key => $application )
         <tr>
-            <td class="px-3 py-4 text-sm text-gray-500">{{  $application->id }}</td>
+            <td class="px-3 py-4 text-sm text-gray-500">{{ $key }}</td>
             <td class="w-full max-w-0 py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:w-auto sm:max-w-none sm:pl-6">
                 {{ $application->student->first_name }} {{  $application->student->father_name }} {{  $application->student->last_name }}
             </td>

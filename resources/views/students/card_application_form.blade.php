@@ -38,17 +38,16 @@
             <div class="bg-green-300 border border-green-500 p-4 rounded-md text-green-800">
                 Aplikimi u krye me sukses!
             </div>
-        @endif
-        @if(session()->get('warning'))
+        @elseif (session()->get('warning'))
             {{ session()->forget('warning') }}
             <div class="bg-yellow-300 border border-yellow-500 p-4 rounded-md text-yellow-800">
-                Koha per aplikimin e kartes se studentit ka perfunduar.
+                Ju keni aplikuar për kartën e studentit.
             </div>
         @endif
 
         @if (!$hasPermission)
             <div class="text-xl font-semibold my-10">
-                Apliko per karte studenti
+                Apliko per kartë studenti
             </div>
             <div class="mt-10 sm:mt-0">
                 <div class="md:grid md:grid-cols-2 md:gap-6">

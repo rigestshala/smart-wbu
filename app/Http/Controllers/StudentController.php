@@ -44,12 +44,12 @@ class StudentController extends Controller
         
         $hasPermission = false;
 
-        if(!in_array($student->id, $student_ids)){
+        if(in_array($student->id, $student_ids)){
             $hasPermission = true;
             session()->put('warning', true);
         }
 
-        return view('students.card_application_form')->with(['studyPrograms' => $studyPrograms, 'student' => $student, 'hasPermission' => $hasPermission ]);
+        return view('students.card_application_form', compact('studyPrograms', 'student', 'hasPermission'));
     }
 
 
@@ -70,7 +70,7 @@ class StudentController extends Controller
 
         $student_ids = StudentCardApplication::all()->pluck('student_id')->toArray();
 
-        if(!in_array($student->id, $student_ids)){
+        if(in_array($student->id, $student_ids)){
             session()->put('warning', true);
             return redirect()->back()->with(['warning', true]);
         }
@@ -79,26 +79,32 @@ class StudentController extends Controller
         $municipality_unit = $request->input('municipality_unit');
         $street = $request->input('street');
 
-        \DB::table('student_card_applications')
-            ->where('student_id', $student->id)
-            ->update([
-                'city' => $city,
-                'municipality_unit' => $municipality_unit,
-                'street' => $street,
-            ]);
+        // \DB::table('student_card_applications')
+        //     ->where('student_id', $student->id)
+        //     ->update([
+        //         'city' => $city,
+        //         'municipality_unit' => $municipality_unit,
+        //         'street' => $street,
+        //     ]);
+        StudentCardApplication::create([
+            'student_id' => $student->id,
+            'city' => $city,
+            'municipality_unit' => $municipality_unit,
+            'street' => $street,
+        ]);
         session()->put('success', true);
         return redirect()->back()->with(['success', true]);
     }
 
-
-
-
     public function cardApplications()
     {
-        $cardApplications = StudentCardApplication::with('student')->orderBy('id')->get();
+        $cardApplications = StudentCardApplication::with('student')->where('created_at', '>', '2023-02-03')->get();
 
         return view('students.card_applications', compact('cardApplications'));
     }
+
+
+
     public function index()
     {
         $query = request()->input('query');
