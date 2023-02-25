@@ -154,7 +154,14 @@ class Student extends Model
     
     public function getSemesterCountAttribute()
     {
-        return StudentCourseRegistration::where('student_id', $this->id)->where('approval_status', 'approved')->count();
+        $courseDefinitionVersionSemesters = $this->studyProgram->curricula->courses
+            ->mapWithKeys(fn($c) => [$c->id => $c->pivot->semester]);
+
+        $allAttendedSemesters = $this->courses->map(function($c) use ($courseDefinitionVersionSemesters){
+            return $courseDefinitionVersionSemesters[$c->version_id];
+        });
+
+        return $allAttendedSemesters->max();
     }
 
     public function getProgramLangsAttribute()
