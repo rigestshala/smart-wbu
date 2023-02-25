@@ -2,12 +2,12 @@
 
 namespace Database\Seeders;
 
-use App\Models\FeeCategory;
-use App\Models\Semester;
+use Illuminate\Filesystem\Filesystem;
 use Illuminate\Database\Seeder;
 
 class BisSeeder extends Seeder
 {
+
     /**
      * Seed the application's database.
      *
@@ -46,11 +46,11 @@ class BisSeeder extends Seeder
         \App\Models\User::withTrashed()->with('person')->orderBy('id')->each(function ($u) use ($passHash) {
             if ($u->person) $u->update(['email' => $u->person->email, 'password' => $passHash]);
         });
-            
+
         \App\Connectors\AcademicYearConnector::run();
 
         //create three rows at fee_categories table
-        $fee_categories_alb = ['shqipëtar', 'turk', 'indonezian'];
+        $fee_categories_alb = ['shqiptar', 'turk', 'indonezian'];
         $fee_categories_en = ['albanian', 'turk', 'indonesian'];
         foreach($fee_categories_alb as $key => $category){
             $fee_category = new \App\Models\FeeCategory();
@@ -59,18 +59,7 @@ class BisSeeder extends Seeder
             $fee_category->save();
         }
         \App\Connectors\UniversityFeeConnector::run();
-        \App\Connectors\SemesterConnector::run(); 
-        // creates a semster row with id 67
-            // $semester = new \App\Models\Semester();
-            // $semester->id = 67;
-            // $semester->year_id = 11;
-            // $semester->name = 'Pranverë';
-            // $semester->name_en = 'Spring';
-            // $semester->start_date = '2023-03-21';
-            // $semester->end_date = '2024-12-21';
-            // $semester->week_count = 16;
-            // $semester->type = 'normal';
-            // $semester->save();
+        \App\Connectors\SemesterConnector::run();
         \App\Connectors\CourseConnector::run(1000);
         \App\Connectors\StudentCourseConnector::run();
         \App\Connectors\StudentAdvisorConnector::run();
