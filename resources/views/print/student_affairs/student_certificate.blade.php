@@ -130,7 +130,7 @@
             </tr>
             <tr>
                 <th>{{  Str::ucfirst( trans('certificate.birthdate') ) }} {{  Str::ucfirst( trans('certificate.birthplace') ) }}</th>
-                <td>: {{ $student->birthdate->format('d.m.Y') }} - {{ $student->birthplace_city }} / {{ $student->birthplaceCountry->name }}</td>
+                <td>: {{ $student->birthdate->format('d.m.Y') }} - {{ $student->birthplace_city }} / {{ \App::getLocale() == 'al' ? $student->birthplaceCountry->name_sh : $student->birthplaceCountry->name }}</td>
             </tr>
             <tr>
                 <th>{{  Str::ucfirst( trans('certificate.passport_number') ) }}</th>
@@ -152,15 +152,7 @@
             </tr>
             <tr>
                 <th>{{  Str::ucfirst( trans('certificate.study_language') ) }}</th>
-                <td>:
-                    @foreach ($student->program_langs as $lang )
-                        @if (App::getLocale() === 'al') 
-                             {{ $lang->name_sh }}
-                        @else
-                             {{ $lang->name }}
-                        @endif
-                    @endforeach
-                </td>
+                <td>: {{ $student->program_langs->map(fn($l) => App::getLocale() == 'al' ? $l->name_sh : $l->name)->join(', ') }}</td>
             </tr>
             <tr>
                 <th>{{  Str::ucfirst( trans('certificate.semester') ) }}</th>

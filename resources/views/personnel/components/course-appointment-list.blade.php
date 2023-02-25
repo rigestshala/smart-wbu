@@ -1,0 +1,118 @@
+@php
+    $course = null;
+@endphp
+
+<div class="mt-2 flex flex-col">
+    <div class="-my-2 -mx-4 overflow-x-auto sm:-mx-6 lg:-mx-8">
+        <div class="inline-block min-w-full py-2 align-middle md:px-6 lg:px-8">
+        <div class="overflow-hidden shadow ring-1 ring-black ring-opacity-5 md:rounded-lg">
+            <table class="min-w-full divide-y divide-gray-300">
+                <thead class="bg-gray-50">
+                    <tr>
+                    <th scope="col" class="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-6"></th>
+                    <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Code</th>
+                    {{-- <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Role</th> --}}
+                    <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Section</th>
+                    <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Year</th>
+                    <th scope="col" class="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-6">Name</th>
+                    <th scope="col" class="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-6">Lecturer</th>
+                    <th scope="col" class="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-6">Assistant</th>
+                    <th scope="col" class="relative py-3.5 pl-3 pr-4 sm:pr-6">
+                        <span class="sr-only">Delete & Edit</span>
+                    </th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-200 bg-white">
+                    @if ($semesterCourses)
+
+                        <template x-for="(course, key) in courseAppointments">
+                            <tr >
+                                <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-900" x-text="key+1"></td>
+                                <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm sm:pl-6" x-text="course.code"></td>
+                            
+                                {{-- <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">Member</td> --}}
+                                <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm sm:pl-6" x-text="course.section_order"></td>
+                                <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
+                                    <span class="inline-flex rounded-full bg-green-100 px-2 text-xs font-semibold leading-5 text-green-800" x-text="course.course_version.start_year"></span>
+                                </td>
+                                <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm sm:pl-6">
+                                        <div class="font-medium text-gray-900" x-text="course.name"></div>
+                                </td>
+                            
+                                <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm sm:pl-6">
+                                    <div class="flex items-center">
+                                    <div class="h-10 w-10 flex-shrink-0">
+                                        <template x-if="course.lecturer?.photo">
+                                            <img x-bind:src="`https://bis.beder.edu.al/content/photos/personnel/thumb/${course.lecturer?.photo}`" clae s="h-10 w-8 rounded" alt="">    
+                                        </template>
+                                        <template x-if="!course.lecturer?.photo">
+                                            @svg('icons/avatar', 'h-10 w-8 rounded bg-gray-200 text-gray-400')
+                                        </template>
+                                    </div>
+                                    <div class="ml-4">
+                                        <div class="font-medium text-gray-900" x-text="course.lecturer?.fullName"></div>
+                                        <div class="text-gray-500" x-text="course.lecturer?.email"></div>
+                                    </div>
+                                    </div>
+                                </td>
+                                
+                                <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm sm:pl-6">
+                                    <div class="flex items-center">
+                                    <div class="h-10 w-10 flex-shrink-0">
+                                        <template x-if="course.assistant?.photo">
+                                            <img x-bind:src="`https://bis.beder.edu.al/content/photos/personnel/thumb/${course.assistant?.photo}`" clae s="h-10 w-8 rounded" alt="">    
+                                        </template>
+                                        <template x-if="!course.assistant?.photo">
+                                            @svg('icons/avatar', 'h-10 w-8 rounded bg-gray-200 text-gray-400')
+                                        </template>
+                                    </div>
+                                    <div class="ml-4">
+                                        <div class="font-medium text-gray-900" x-text="course.assistant ? course.assistant.fullName : '------- ----'"></div>
+                                        <div class="text-gray-500" x-text="course.assistant ? course.assistant.email : '--------------'"></div>
+                                    </div>
+                                    </div>
+                                </td>
+                                <td class="relative whitespace-nowrap py-4 pl-3 pr-4 text-right font-medium sm:pr-6">
+                                    <div class="flex items-baseline justify-end space-x-2">
+                                            <button x-on:click="showDeleteModal(course.id)" type="button" class="text-red-600 hover:text-red-900">
+                                                @svg('icons/trash')
+                                            </button>                                   
+
+                                            <button x-on:click="showEditModal(course)" type="button" class="text-orange-600 hover:text-orange-900">
+                                                @svg('icons/edit')
+                                            </button>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+
+                        </template>
+                        @foreach ($semesterCourses as $key => $course )
+                        @endforeach
+                    @endif
+                </tbody>
+            </table>
+            
+        </div>
+        <template x-if="courseAppointments.length == 0">
+            <div class="rounded-md bg-yellow-50 p-4 mt-2">
+                <div class="flex">
+                <div class="flex-shrink-0">
+                    <!-- Heroicon name: solid/exclamation -->
+                    <svg class="h-5 w-5 text-yellow-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
+                    </svg>
+                </div>
+                <div class="ml-3">
+                    <h3 class="text-sm font-medium text-yellow-800">Attention needed</h3>
+                    <div class="mt-2 text-sm text-yellow-700">
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Aliquid pariatur, ipsum similique veniam quo totam eius aperiam dolorum.</p>
+                    </div>
+                </div>
+                </div>
+            </div>
+        </template>
+        </div>
+    
+    </div>
+</div>

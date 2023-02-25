@@ -8,8 +8,10 @@ use Illuminate\Filesystem\Filesystem;
 class BootstrapDatabaseCommand extends Command
 {
     protected $tmpDirectoryName = 'tmp_dumps';
+    
+    protected $tablesToBackUp = ['study_program_languages', 'student_card_applications', 'book_lendings'];
 
-    protected $signature = 'bis:bootstrap-db';
+    protected $signature = 'newbis:sync-db';
 
     /**
      * The console command description.
@@ -26,16 +28,13 @@ class BootstrapDatabaseCommand extends Command
     public function handle()
     {
 
-        $tablesToBackUp = [];
-
-        $this->backUpTables($tablesToBackUp);
-
+        $this->backUpTables($this->tablesToBackUp);
         $this->call('migrate:fresh', [
             '--seed' => '',
             '--seeder' => 'BisSeeder',
         ]);
 
-        $this->restoreTables($tablesToBackUp);
+        $this->restoreTables($this->tablesToBackUp);
 
         return Command::SUCCESS;
     }

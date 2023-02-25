@@ -30,7 +30,7 @@ class BisSeeder extends Seeder
         \App\Connectors\DepartmentConnector::run();
         \App\Connectors\StudyProgramConnector::run();
         \App\Connectors\StudentConnector::run(1000);
-        \App\PersonnelConnector\PersonnelConnector::run();
+        \App\Connectors\PersonnelConnector::run();
         \App\Connectors\PersonnelAppointmentConnector::run();
         \App\Connectors\PersonnelContactConnector::run(); //TODO: check in details this connector bcs datas are not transfered correctly.
         \App\Connectors\PersonnelLanguageInfoConnector::run();
@@ -59,8 +59,8 @@ class BisSeeder extends Seeder
             $fee_category->save();
         }
         \App\Connectors\UniversityFeeConnector::run();
-        \App\Connectors\SemesterConnector::run();
-        \App\Connectors\CourseConnector::run(1000);
+        \App\Connectors\SemesterConnector::run(); 
+        \App\Connectors\CourseConnector::run(500);
         \App\Connectors\StudentCourseConnector::run();
         \App\Connectors\StudentAdvisorConnector::run();
         \App\Connectors\StudentAdvisorDefinedConnector::run();
@@ -68,7 +68,7 @@ class BisSeeder extends Seeder
         \App\Connectors\SyllabusOutlineConnector::run(3000);
         \App\Connectors\SyllabusOutcomeConnector::run();
         \App\Connectors\CourseTextbookConnector::run();
-        \App\Connectors\CourseReferenceConnector::run();
+        \App\Connectors\CourseReferenceConnector::run(200);
         \App\Connectors\AdmissionApplicationConnector::run();
         \App\Connectors\StudentSemesterRegistrationConnector::run();
         \App\Connectors\StudentCourseRegistrationConnector::run();
