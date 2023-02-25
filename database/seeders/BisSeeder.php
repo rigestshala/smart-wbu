@@ -50,7 +50,7 @@ class BisSeeder extends Seeder
         \App\Connectors\AcademicYearConnector::run();
 
         //create three rows at fee_categories table
-        $fee_categories_alb = ['shqipëtar', 'turk', 'indonezian'];
+        $fee_categories_alb = ['shqiptar', 'turk', 'indonezian'];
         $fee_categories_en = ['albanian', 'turk', 'indonesian'];
         foreach($fee_categories_alb as $key => $category){
             $fee_category = new \App\Models\FeeCategory();
@@ -60,18 +60,7 @@ class BisSeeder extends Seeder
         }
         \App\Connectors\UniversityFeeConnector::run();
         \App\Connectors\SemesterConnector::run(); 
-        // creates a semster row with id 67
-            // $semester = new \App\Models\Semester();
-            // $semester->id = 67;
-            // $semester->year_id = 11;
-            // $semester->name = 'Pranverë';
-            // $semester->name_en = 'Spring';
-            // $semester->start_date = '2023-03-21';
-            // $semester->end_date = '2024-12-21';
-            // $semester->week_count = 16;
-            // $semester->type = 'normal';
-            // $semester->save();
-        \App\Connectors\CourseConnector::run(1000);
+        \App\Connectors\CourseConnector::run(500);
         \App\Connectors\StudentCourseConnector::run();
         \App\Connectors\StudentAdvisorConnector::run();
         \App\Connectors\StudentAdvisorDefinedConnector::run();
@@ -79,7 +68,7 @@ class BisSeeder extends Seeder
         \App\Connectors\SyllabusOutlineConnector::run(3000);
         \App\Connectors\SyllabusOutcomeConnector::run();
         \App\Connectors\CourseTextbookConnector::run();
-        \App\Connectors\CourseReferenceConnector::run();
+        \App\Connectors\CourseReferenceConnector::run(200);
         \App\Connectors\AdmissionApplicationConnector::run();
         \App\Connectors\StudentSemesterRegistrationConnector::run();
         \App\Connectors\StudentCourseRegistrationConnector::run();
