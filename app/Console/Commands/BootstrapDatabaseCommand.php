@@ -9,7 +9,7 @@ class BootstrapDatabaseCommand extends Command
 {
     protected $tmpDirectoryName = 'tmp_dumps';
     
-    protected $tablesToBackUp = ['study_program_languages', 'student_card_applications', 'book_lendings'];
+    protected $tablesToBackUp = ['student_card_applications', 'study_program_languages', 'book_lendings'];
 
     protected $signature = 'newbis:sync-db';
 
@@ -87,15 +87,17 @@ class BootstrapDatabaseCommand extends Command
         $dataPath = storage_path("{$this->tmpDirectoryName}/{$table}.dump");
         \DB::connection()
             ->getPdo()
-            ->pgsqlCopyFromFile( $table, $dataPath);
-
-        unlink($dataPath);
-        $this->removeEmptyDirectory($this->tmpDirectoryName);
+            ->pgsqlCopyFromFile($table, $dataPath);
+        
+            
+            unlink($dataPath);
+        $this->removeEmptyDirectory(storage_path($this->tmpDirectoryName));
     }
 
     private function removeEmptyDirectory($dir)
     {
         $FileSystem = new Filesystem();
+      
         $isEmpty = empty($FileSystem->files($dir));
 
         if($isEmpty) rmdir($dir);
