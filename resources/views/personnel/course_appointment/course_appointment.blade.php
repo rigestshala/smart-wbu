@@ -1,5 +1,4 @@
 <x-layout title="Course Appointment">
-    
     @include('personnel.course_appointment.header')
     
     @if(true)
@@ -17,7 +16,7 @@
         
         
         <!-- Edit Modal -->
-        <template x-if="openModal">
+        {{-- <template x-if="openModal">
             <div class="fixed z-10 inset-0 overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
                 <div class="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
                     <div x-show="openModal"
@@ -57,7 +56,7 @@
                             </div>
                         </div>
 
-                            {{-- <span x-text="JSON.stringify(selectedLecturer)"></span> --}}
+                            <span x-text="JSON.stringify(selectedLecturer)"></span>
                             <div class="py-5">
                                 <div class="">
                                     <div class="">
@@ -108,17 +107,17 @@
                         </div>
                     </div>
                 </div>
-        </template>
+        </template> --}}
         <div id="course-appointments">
             @include('personnel.components.course-appointment-list')
         </div>
+    </div>
 @push('scripts')
 <script>
     function loadCourseAppointments(){
         return{
             openModal: false,
             editCourse: null,
-            courseAppointments: {{ Js::from($semesterCourses) }},
             showEditModal(course){
                 console.log('aha')
                 this.openModal = true;
@@ -159,16 +158,16 @@
                         axios.delete('course_appointment/'+courseId)
                         .then(response => {
                             Swal.fire(
-                            'Deleted!',
-                            'Your file has been deleted.',
-                            'success'
+                            response.data.title,
+                            response.data.text,
+                            response.data.type
                             )
-                            this.courseAppointments = this.courseAppointments.filter(c => c.id !== courseId);
+                            this.$store.courseAppointments =  response.data.appointments
                         })
                         .catch(error => {
                             Swal.fire(
                             'Action Not Completed!',
-                            'This course has students registered.',
+                            'Unhandled error. Contact IT Office.',
                             'error'
                             )
                         });

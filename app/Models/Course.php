@@ -51,6 +51,7 @@ class Course extends Model
         'ref_id',
         'version_id',
         'is_locked',
+        'section_order',
     ];
 
     public function semester(): \Illuminate\Database\Eloquent\Relations\BelongsTo
@@ -75,6 +76,22 @@ class Course extends Model
     {
         return $this->belongsToMany(Personnel::class, 'personnel_courses')->withPivot('role_type');
     }
+
+    // /**
+    //  * The lecture that belong to the course.
+    //  */
+    // public function lecturer()
+    // {
+    //     return $this->hasOne(Personnel::class, 'personnel_courses')->withPivot('role_type')->wherePivot('role_type', 'lecturer');
+    // }
+
+    // /**
+    //  * The lecture that belong to the course.
+    //  */
+    // public function assistant()
+    // {
+    //     return $this->hasOne(Personnel::class, 'personnel_courses')->withPivot('role_type')->wherePivot('role_type', 'lecturer');
+    // }
 
     public function getLecturerAttribute()
     {
@@ -122,11 +139,11 @@ class Course extends Model
     }
 
     /**
-     * The students that belong to the course.
+     * The students that belong to the course throught studentCourse.
      */
     public function students()
     {
-        return $this->belongsToMany(Student::class, 'student_courses',  'course_id', 'student_id');
+        return $this->hasManyThrough(Student::class, StudentCourse::class, 'course_id', 'id', 'id', 'student_id');
     }
 
     /**

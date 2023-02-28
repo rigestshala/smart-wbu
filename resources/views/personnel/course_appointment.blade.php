@@ -1,4 +1,5 @@
 <x-layout title="Course Appointment">
+    {{ dd("Jemi te blade i vjeter") }}
     <div class="bg-gray-200 shadow px-4 py-5 sm:rounded-lg sm:p-6">
         <div class="mt-5 md:mt-0 md:col-span-2">
                 <form action="{{ route('course.appointment.store') }}" method="POST" class="space-y-2">

@@ -14,11 +14,9 @@ use function PHPUnit\Framework\throwException;
 
 class PersonnelCourseController extends Controller
 {
-
-    private $currentSemester = 67;
     public function index()
     {
-        
+        // dd(app()->currentSemester->id);
         $courses = CourseDefinition::query()
             ->with('lastVersion')
             ->orderBy('code')
@@ -26,71 +24,114 @@ class PersonnelCourseController extends Controller
             ->map(fn($v) => $v->lastVersion);
 
         $courseVersions = CourseDefinitionVersion::select('id', 'code', 'start_year', 'name')->get();
-        
-        $semesterCourses = Semester::find(67)->courses;
+        // $semesterCourses = Semester::find(app()->currentSemester->id)->courses;
+        // $semesterCourses = Semester::find(app()->currentSemester->id)->courses->whereNotNull('created_at');
+
+        $semesterCourses = Semester::find(app()->currentSemester->id)
+            ->courses
+            ->map(fn($c) => $c->setAppends(['lecturer', 'assistant']));
+        // dd($semesterCourses);
 
         $lecturers = Personnel::all();
 
-        return view('personnel.course_appointment', compact('courses', 'semesterCourses', 'courseVersions', 'lecturers'));
+        return view('personnel.course_appointment.course_appointment', compact('courses', 'semesterCourses', 'courseVersions', 'lecturers'));
     }
 
+
+    /**
+     * Store a new Course in the database.
+     */
     public function store(Request $request)
     {
+        // dd($request->input());
+       
         $courseVersionId = $request->input('course_version_id');
         $lecturer_id = $request->input('lecturer_id');
         $assistant_id = $request->input('assistant_id');
 
+        $request->validate([
+            'course_version_id' => 'required',
+            'lecturer_id' => 'required',
+        ]);
+
         $course = $this->createNewCourse($courseVersionId);
 
+        // dd($courseVersionId);
+ 
         $data = [];
         $data[] = ['course_id' => $course->id, 'personnel_id' => $lecturer_id, 'role_type' => 'lecturer'];
 
         if($assistant_id)
         {
             $data[] = ['course_id' => $course->id, 'personnel_id' => $assistant_id, 'role_type' => 'assistant'];
-
         }
-        
-        PersonnelCourse::insert($data);
+        // dd($data);
+
+        // if (!empty($data)) {
        
-        return redirect()->back();
+        PersonnelCourse::insert($data);
+            // $test  = new PersonnelCourse();
+            // $test->course_id = $courseVersionId;
+            // $test->personnel_id = $lecturer_id;
+            // $test->role_type = 'lecturer';
+            // $test->save();
+
+
+        // }else{
+        //     return redirect()->back()->with('status', [
+        //         'type' => 'error', 
+        //         'title' => 'Action not completed!',
+        //         'text' => "Something went wrong with personnel course creation!",
+        //     ]);
+        // }
+        
+        return response()->json(['status' => 'success', 'title' => 'Added successfully', 'appointments' => $this->getSemesterCourses()]);//redirect()->route('course.appointment')->with('status', ['title' => 'Added successfully']);
+    }
+
+    private function getSemesterCourses()
+    {
+        return Semester::find(app()->currentSemester->id)
+            ->courses()
+            ->orderByDesc('id')
+            ->get()
+            ->map(fn($c) => $c->setAppends(['lecturer', 'assistant']));
     }
 
     private function createNewCourse($courseVersionId)
     {
         $sectionOrderCount = Course::select('version_id')
-            ->where('semester_id', $this->currentSemester)
+            ->where('semester_id', app()->currentSemester->id)
             ->where('version_id', $courseVersionId)
             ->max('section_order');
-        
-        $courseVersion = CourseDefinitionVersion::firstWhere('id', $courseVersionId);
+        // dd([ app()->currentSemester->id, $courseVersionId, $sectionOrderCount]);
+        $courseVersion = (CourseDefinitionVersion::firstWhere('id', $courseVersionId));
 
-        $course = new Course();
-        $course->semester_id = $this->currentSemester;
-        $course->department_id = $courseVersion->department_id;
-        $course->code = $courseVersion->code;
-        $course->name = $courseVersion->name;
-        $course->name_en = $courseVersion->name_en;
-        $course->lecture_hour_per_week = $courseVersion->lecture_hour_per_week;
-        $course->seminar_hour_per_week = $courseVersion->seminar_hour_per_week;
-        $course->lab_hour_per_week = $courseVersion->lab_hour_per_week;
-        $course->credit = $courseVersion->credit;
-        $course->ects = $courseVersion->ects;
-        $course->version_id = $courseVersion->id;
-        $course->section_order = $sectionOrderCount + 1;
-
-        $course->save();
+        $course = Course::create([
+            'semester_id' => app()->currentSemester->id,
+            'department_id' => $courseVersion->department_id,
+            'code' =>$courseVersion->code,
+            'name' =>$courseVersion->name,
+            'name_en' =>$courseVersion->name_en,
+            'lecture_hour_per_week' =>$courseVersion->lecture_hour_per_week,
+            'seminar_hour_per_week' =>$courseVersion->seminar_hour_per_week,
+            'lab_hour_per_week' =>$courseVersion->lab_hour_per_week,
+            'credit' =>$courseVersion->credit,
+            'ects' =>intval($courseVersion->ects),
+            'version_id' =>$courseVersionId,
+            'section_order' =>$sectionOrderCount + 1,
+        ]);
+           
         return $course;
     }
 
     public function destroy(Course $course)
     {
+
         if($course->students->isNotEmpty()){
-            return redirect()->route('course.appointment')
-            ->with('status', [
-                'type' => 'error', 
+            return response()->json([
+                'type' => 'error',
                 'title' => 'Action not completed!', 
-                'text' => "This course has students registered!"
+                'text' => "This course has students registered!",
             ]);
         }
 
@@ -99,7 +140,6 @@ class PersonnelCourseController extends Controller
             ->where('version_id', $course->version_id)
             ->where('section_order', '>', $course->section_order)
             ->get();
-
 
         \DB::transaction(function () use ($courses, $course) {
             foreach($courses as $c)
@@ -111,6 +151,11 @@ class PersonnelCourseController extends Controller
             $course->delete();
         });
 
-        return redirect()->route('course.appointment')->with('status', ['title' => 'Deleted successfully']);
+        $semesterCourses = Semester::find(app()->currentSemester->id)
+            ->courses
+            ->map(fn($c) => $c->setAppends(['lecturer', 'assistant']));
+
+        // return redirect()->route('course.appointment')->with('status', ['title' => 'Deleted successfully']);
+        return response()->json(['type' => 'success', 'title' => 'Deleted!', 'text' =>  'Your file has been deleted. haha', 'appointments' => $semesterCourses]);
     }
 } 

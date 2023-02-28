@@ -55,7 +55,8 @@
         @yield('login')
     @endif
 
-    @yield('scripts')
+    {{-- @yield('scripts') --}}
+    @stack('scripts')
     <script src="{{ asset('js/app.js') }}"></script> 
     @stack('fund')
 </body>

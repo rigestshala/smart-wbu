@@ -1,6 +1,6 @@
-@php
+{{-- @php
     $course = null;
-@endphp
+@endphp --}}
 
 <div class="mt-2 flex flex-col">
     <div class="-my-2 -mx-4 overflow-x-auto sm:-mx-6 lg:-mx-8">
@@ -25,7 +25,7 @@
                 <tbody class="divide-y divide-gray-200 bg-white">
                     @if ($semesterCourses)
 
-                        <template x-for="(course, key) in courseAppointments">
+                        <template x-for="(course, key) in $store.courseAppointments">
                             <tr >
                                 <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-900" x-text="key+1"></td>
                                 <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm sm:pl-6" x-text="course.code"></td>
@@ -33,7 +33,7 @@
                                 {{-- <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">Member</td> --}}
                                 <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm sm:pl-6" x-text="course.section_order"></td>
                                 <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
-                                    <span class="inline-flex rounded-full bg-green-100 px-2 text-xs font-semibold leading-5 text-green-800" x-text="course.course_version.start_year"></span>
+                                    <span class="inline-flex rounded-full bg-green-100 px-2 text-xs font-semibold leading-5 text-green-800" x-text="course.course_version"></span>
                                 </td>
                                 <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm sm:pl-6">
                                         <div class="font-medium text-gray-900" x-text="course.name"></div>
@@ -74,6 +74,7 @@
                                 </td>
                                 <td class="relative whitespace-nowrap py-4 pl-3 pr-4 text-right font-medium sm:pr-6">
                                     <div class="flex items-baseline justify-end space-x-2">
+                                            <span x-text="JSON.stringify(course.id)"></span>
                                             <button x-on:click="showDeleteModal(course.id)" type="button" class="text-red-600 hover:text-red-900">
                                                 @svg('icons/trash')
                                             </button>                                   
@@ -94,7 +95,7 @@
             </table>
             
         </div>
-        <template x-if="courseAppointments.length == 0">
+        <template x-if="$store.courseAppointments.length == 0">
             <div class="rounded-md bg-yellow-50 p-4 mt-2">
                 <div class="flex">
                 <div class="flex-shrink-0">
