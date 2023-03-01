@@ -38,8 +38,7 @@
     }
 }" x-model="options">
     <label for="label" class="block text-sm font-medium text-gray-700" x-text="_options.label"></label>
-    <div class="mt-1 relative">
-        {{-- <input type="hidden" name="assistant_id" x-bind:value="_options.selected?.id"> --}}
+    <div class="relative">
         <input 
             @click.away="() => searching = false;"
             @click="startSearch"

@@ -24,13 +24,8 @@ class PersonnelCourseController extends Controller
             ->map(fn($v) => $v->lastVersion);
 
         $courseVersions = CourseDefinitionVersion::select('id', 'code', 'start_year', 'name')->get();
-        // $semesterCourses = Semester::find(app()->currentSemester->id)->courses;
-        // $semesterCourses = Semester::find(app()->currentSemester->id)->courses->whereNotNull('created_at');
 
-        $semesterCourses = Semester::find(app()->currentSemester->id)
-            ->courses
-            ->map(fn($c) => $c->setAppends(['lecturer', 'assistant']));
-        // dd($semesterCourses);
+        $semesterCourses = $this->getSemesterCourses();
 
         $lecturers = Personnel::all();
 
@@ -43,8 +38,6 @@ class PersonnelCourseController extends Controller
      */
     public function store(Request $request)
     {
-        // dd($request->input());
-       
         $courseVersionId = $request->input('course_version_id');
         $lecturer_id = $request->input('lecturer_id');
         $assistant_id = $request->input('assistant_id');
@@ -55,8 +48,6 @@ class PersonnelCourseController extends Controller
         ]);
 
         $course = $this->createNewCourse($courseVersionId);
-
-        // dd($courseVersionId);
  
         $data = [];
         $data[] = ['course_id' => $course->id, 'personnel_id' => $lecturer_id, 'role_type' => 'lecturer'];
@@ -65,26 +56,9 @@ class PersonnelCourseController extends Controller
         {
             $data[] = ['course_id' => $course->id, 'personnel_id' => $assistant_id, 'role_type' => 'assistant'];
         }
-        // dd($data);
-
-        // if (!empty($data)) {
        
         PersonnelCourse::insert($data);
-            // $test  = new PersonnelCourse();
-            // $test->course_id = $courseVersionId;
-            // $test->personnel_id = $lecturer_id;
-            // $test->role_type = 'lecturer';
-            // $test->save();
-
-
-        // }else{
-        //     return redirect()->back()->with('status', [
-        //         'type' => 'error', 
-        //         'title' => 'Action not completed!',
-        //         'text' => "Something went wrong with personnel course creation!",
-        //     ]);
-        // }
-        
+       
         return response()->json(['status' => 'success', 'title' => 'Added successfully', 'appointments' => $this->getSemesterCourses()]);//redirect()->route('course.appointment')->with('status', ['title' => 'Added successfully']);
     }
 
@@ -92,6 +66,7 @@ class PersonnelCourseController extends Controller
     {
         return Semester::find(app()->currentSemester->id)
             ->courses()
+            ->with('courseVersion')
             ->orderByDesc('id')
             ->get()
             ->map(fn($c) => $c->setAppends(['lecturer', 'assistant']));
@@ -103,7 +78,7 @@ class PersonnelCourseController extends Controller
             ->where('semester_id', app()->currentSemester->id)
             ->where('version_id', $courseVersionId)
             ->max('section_order');
-        // dd([ app()->currentSemester->id, $courseVersionId, $sectionOrderCount]);
+        
         $courseVersion = (CourseDefinitionVersion::firstWhere('id', $courseVersionId));
 
         $course = Course::create([
@@ -132,6 +107,7 @@ class PersonnelCourseController extends Controller
                 'type' => 'error',
                 'title' => 'Action not completed!', 
                 'text' => "This course has students registered!",
+                'appointments' => $this->getSemesterCourses(),
             ]);
         }
 
@@ -151,11 +127,6 @@ class PersonnelCourseController extends Controller
             $course->delete();
         });
 
-        $semesterCourses = Semester::find(app()->currentSemester->id)
-            ->courses
-            ->map(fn($c) => $c->setAppends(['lecturer', 'assistant']));
-
-        // return redirect()->route('course.appointment')->with('status', ['title' => 'Deleted successfully']);
-        return response()->json(['type' => 'success', 'title' => 'Deleted!', 'text' =>  'Your file has been deleted. haha', 'appointments' => $semesterCourses]);
+        return response()->json(['type' => 'success', 'title' => 'Deleted!', 'text' =>  'Your file has been deleted.', 'appointments' => $this->getSemesterCourses()]);
     }
 } 

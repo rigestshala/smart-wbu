@@ -101,7 +101,7 @@ class Course extends Model
                 $lecturer = $personnel;
             }
         }
-        return $lecturer;
+        return $lecturer->setAppends(['fullname']);
     }
 
     public function getAssistantAttribute()
@@ -112,7 +112,7 @@ class Course extends Model
                 $assistant = $personnel;
             }
         }
-        return $assistant;
+        return $assistant?->setAppends(['fullname']);
     }
 
     public function syllabuses(): \Illuminate\Database\Eloquent\Relations\HasMany

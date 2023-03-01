@@ -1,9 +1,8 @@
 <x-layout title="Course Appointment">
     @include('personnel.course_appointment.header')
     
-    @if(true)
     <div x-data="loadCourseAppointments()" x-cloak class="mt-6">
-        <h1 class="text-base font-semibold text-gray-900 mb-1">Appointed Courses</h1>
+        {{-- <h1 class="text-base font-semibold text-gray-900 mb-1">Appointed Courses</h1> --}}
         <div class="flex items-center mb-3">
             <label for="simple-search" class="sr-only">Search</label>
             <div class="relative w-full">
@@ -11,12 +10,13 @@
                     @svg('icons/search-icon', 'w-4 h-4 text-gray-400 dark:text-gray-400')
                 </div>
                 {{-- <input type="text" x-model.debounce.500ms="query" x-bind:value="query" id="simple-search" name="index" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full pl-10 p-1.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Search appointment" required> --}}
+                <input type="text" id="simple-search" name="index" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full pl-10 p-1.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Search appointment" required>
             </div>
         </div>
         
         
         <!-- Edit Modal -->
-        {{-- <template x-if="openModal">
+        <template x-if="openModal">
             <div class="fixed z-10 inset-0 overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
                 <div class="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
                     <div x-show="openModal"
@@ -107,21 +107,35 @@
                         </div>
                     </div>
                 </div>
-        </template> --}}
+            </div>
+        </template>
+
+
+
         <div id="course-appointments">
             @include('personnel.components.course-appointment-list')
         </div>
     </div>
 @push('scripts')
 <script>
+    //  document.addEventListener('alpine:init', () => {
+    //     // Alpine.store('openModal', false)
+    //     // Alpine.store('selectedAssistant', new Object())
+    //     // Alpine.store('courseAppointments', {{ Js::from($semesterCourses) }})
+    //     // Alpine.store('selectedLecturer', new Object())
+
+    //     // Alpine.store('canSubmit', () => {
+    //     //     return Alpine.store('selected')?.id && Alpine.store('selectedLecturer')?.id;
+    //     // })
+    // })
     function loadCourseAppointments(){
         return{
             openModal: false,
             editCourse: null,
             showEditModal(course){
-                console.log('aha')
                 this.openModal = true;
                 this.editCourse = course;
+                console.log(this.editCourse)
                 this.$nextTick(() => {
                     this.searchingLecturers = false;
                     this.searchingAssistants = false;
@@ -178,6 +192,4 @@
     }
 </script>
 @endpush
-
-@endif
 </x-layout>
