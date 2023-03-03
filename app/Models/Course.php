@@ -5,11 +5,11 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use Illuminate\Database\Eloquent\Casts\Attribute;
+use Laravel\Scout\Searchable;
 
 class Course extends Model
 {
-    use HasFactory, SoftDeletes;
+    use HasFactory, SoftDeletes, Searchable;
 
     public $fillable = [
         'semester_id',
@@ -54,6 +54,14 @@ class Course extends Model
         'section_order',
     ];
 
+    protected static function booted()
+    {
+        static::disableSearchSyncing();
+        // static::created(function ($course){
+        //     $course->searchable();
+        // });
+    }
+
     public function semester(): \Illuminate\Database\Eloquent\Relations\BelongsTo
     {
         return $this->belongsTo(Semester::class);
@@ -74,46 +82,48 @@ class Course extends Model
      */
     public function personnel()
     {
-        return $this->belongsToMany(Personnel::class, 'personnel_courses')->withPivot('role_type');
+        return $this->hasManyThrough(Personnel::class, PersonnelCourse::class, 'course_id', 'id', 'id', 'personnel_id');
     }
 
-    // /**
-    //  * The lecture that belong to the course.
-    //  */
-    // public function lecturer()
+    public function lecturer()
+    {
+        return $this->hasOneThrough(Personnel::class, PersonnelCourse::class, 'course_id', 'id', 'id', 'personnel_id')
+            ->where('role_type', 'lecturer');
+    }
+
+    public function assistant()
+    {
+        return $this->hasOneThrough(Personnel::class, PersonnelCourse::class, 'course_id', 'id', 'id', 'personnel_id')
+            ->where('role_type', 'assistant');
+
+    }
+
+    public function getStartYearAttribute()
+    {
+        return $this->courseVersion?->start_year;
+    }
+
+    // public function getLecturerAttribute()
     // {
-    //     return $this->hasOne(Personnel::class, 'personnel_courses')->withPivot('role_type')->wherePivot('role_type', 'lecturer');
+    //     $lecturer = null;
+    //     foreach ($this->personnel as $personnel) {
+    //         if($personnel->pivot->role_type === 'lecturer'){
+    //             $lecturer = $personnel;
+    //         }
+    //     }
+    //     return $lecturer?->setAppends(['fullname']);
     // }
 
-    // /**
-    //  * The lecture that belong to the course.
-    //  */
-    // public function assistant()
+    // public function getAssistantAttribute()
     // {
-    //     return $this->hasOne(Personnel::class, 'personnel_courses')->withPivot('role_type')->wherePivot('role_type', 'lecturer');
+    //     $assistant = null;
+    //     foreach ($this->personnel as $personnel) {
+    //         if($personnel->pivot->role_type === 'assistant'){
+    //             $assistant = $personnel;
+    //         }
+    //     }
+    //     return $assistant?->setAppends(['fullname']);
     // }
-
-    public function getLecturerAttribute()
-    {
-        $lecturer = null;
-        foreach ($this->personnel as $personnel) {
-            if($personnel->pivot->role_type === 'lecturer'){
-                $lecturer = $personnel;
-            }
-        }
-        return $lecturer->setAppends(['fullname']);
-    }
-
-    public function getAssistantAttribute()
-    {
-        $assistant = null;
-        foreach ($this->personnel as $personnel) {
-            if($personnel->pivot->role_type === 'assistant'){
-                $assistant = $personnel;
-            }
-        }
-        return $assistant?->setAppends(['fullname']);
-    }
 
     public function syllabuses(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
@@ -184,4 +194,24 @@ class Course extends Model
             return $syllabus->is_locked;
         }
     }
+
+
+    public function toSearchableArray(): array
+    {
+        return array_merge($this->only('code', 'name', 'name_en', 'semester_id'),
+            ['lecturer' => $this->lecturer?->setAppends(['fullName'])->only(['id', 'photo', 'fullName', 'email'])],
+            ['assistant' => $this->assistant?->setAppends(['fullName'])->only(['id', 'photo', 'fullName', 'email'])],
+            ['startYear' => $this->startYear],
+        );
+    }
+
+
+
+    // /**
+    //  * Modify the query used to retrieve models when making all of the models searchable.
+    //  */
+    // protected function makeAllSearchableUsing(Builder $query): Builder
+    // {
+    //     return $query->with('courseVersion')->orderByDesc('id')->where('semester_id', app()->currentSemester->id);
+    // }
 }

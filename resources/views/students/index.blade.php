@@ -51,7 +51,7 @@
 </div>
   
 
-@section('scripts')
+@push('scripts')
 <script>
     function setupSearch(){
         return {
@@ -89,6 +89,6 @@
         }
     }
 </script>
-@endsection
+@endpush
 
 </x-layout>

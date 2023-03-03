@@ -34,14 +34,22 @@
             assistant_id: this.$store.selectedAssistant?.id,
             course_version_id: this.$store.selected?.id
         }).then(res => {
-            this.$store.selectedLecturer = new Object();
+            {{-- this.$store.selectedLecturer = new Object();
             this.$store.selectedAssistant = new Object();
-            this.$store['options.selected'] = new Object();
+            this.$store['options.selected'] = new Object(); --}}
             this.$store.courseAppointments = res.data.appointments;
-            Swal.fire({
+            {{-- Swal.fire({
+                toast: true,
+                position: 'top-right',
+                iconColor: 'white',
+                customClass: {
+                    popup: 'colored-toast'
+                },
+                showConfirmButton: false,
+                timer: 1500,
                 title: 'Added Successfully',
                 icon: 'success',
-            })
+            }) --}}
         }).catch(error => {
             Swal.fire(
                 'Action Not Completed!',

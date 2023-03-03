@@ -23,7 +23,7 @@ class PersonnelController extends Controller
         $filters = $filters->map(fn($v) => str_replace(':', '=', $v));
 
         $personnel = Personnel::search($query, function(\MeiliSearch\Endpoints\Indexes $index, $query, $options) use ($filters) {
-            $options['filter'] = $filters;;
+            $options['filter'] = $filters;
             return $index->rawSearch($query, $options);
         })
         ->paginate(20);

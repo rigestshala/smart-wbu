@@ -18,67 +18,64 @@
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-gray-200 bg-white">
-                        @if ($semesterCourses)
-                            <template x-for="(course, key) in $store.courseAppointments">
-                                <tr>
-                                    <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-900" x-text="key+1"></td>
-                                    <td class="whitespace-nowrap py-4 px-2 text-sm" x-text="course.code"></td>
-                                    <td class="whitespace-nowrap py-4 pl-5 pr-3 text-sm" x-text="course.section_order"></td>
-                                    <td class="whitespace-nowrap px-2 py-4 text-sm text-gray-500">
-                                        <span class="inline-flex rounded-full bg-green-100 px-2 text-xs font-semibold leading-5 text-green-800" x-text="course.course_version.start_year"></span>
-                                    </td>
-                                    <td class="whitespace-nowrap py-4 text-sm sm:pl-5">
-                                        <div class="font-medium text-gray-900" x-text="course.name"></div>
-                                    </td>
-                                
-                                    <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm sm:pl-6">
-                                        <div class="flex items-center">
-                                        <div class="h-10 w-10 flex-shrink-0">
-                                            <template x-if="course.lecturer?.photo">
-                                                <img x-bind:src="`https://bis.beder.edu.al/content/photos/personnel/thumb/${course.lecturer?.photo}`" class="h-10 w-8 rounded" alt="">    
-                                            </template>
-                                            <template x-if="!course.lecturer?.photo">
-                                                @svg('icons/avatar', 'h-10 w-8 rounded bg-gray-200 text-gray-400')
-                                            </template>
-                                        </div>
-                                        <div class="ml-4">
-                                            <div class="font-medium text-gray-900" x-text="course.lecturer?.fullname"></div>
-                                            <div class="text-gray-500" x-text="course.lecturer?.email"></div>
-                                        </div>
-                                        </div>
-                                    </td>
-                                    <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm sm:pl-6">
-                                        <div class="flex items-center">
-                                        <div class="h-10 w-10 flex-shrink-0">
-                                            <template x-if="course.assistant?.photo">
-                                                <img x-bind:src="`https://bis.beder.edu.al/content/photos/personnel/thumb/${course.assistant?.photo}`" class="h-10 w-8 rounded" alt="">    
-                                            </template>
-                                            <template x-if="!course.assistant?.photo">
-                                                @svg('icons/avatar', 'h-10 w-8 rounded bg-gray-200 text-gray-400')
-                                            </template>
-                                        </div>
-                                        <div class="ml-4">
-                                            <div class="font-medium text-gray-900" x-text="course.assistant ? course.assistant.fullname : '------- ----'"></div>
-                                            <div class="text-gray-500" x-text="course.assistant ? course.assistant.email : '--------------'"></div>
-                                        </div>
-                                        </div>
-                                    </td>
-                                    <td class="relative whitespace-nowrap py-4 pl-3 pr-4 text-right font-medium sm:pr-6">
-                                        <div class="flex items-baseline justify-end space-x-2">
-                                                {{-- <span x-text="JSON.stringify(course.id)"></span> --}}
-                                                <button x-on:click="showDeleteModal(course.id)" type="button" class="text-red-600 hover:text-red-900">
-                                                    @svg('icons/trash')
-                                                </button>                                   
+                        <template x-for="(course, key) in $store.courseAppointments">
+                            <tr>
+                                <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-900" x-text="key+1"></td>
+                                <td class="whitespace-nowrap py-4 px-2 text-sm" x-text="course.code"></td>
+                                <td class="whitespace-nowrap py-4 pl-5 pr-3 text-sm" x-text="course.section_order"></td>
+                                <td class="whitespace-nowrap px-2 py-4 text-sm text-gray-500">
+                                    <span class="inline-flex rounded-full bg-green-100 px-2 text-xs font-semibold leading-5 text-green-800" x-text="course.startYear"></span>
+                                </td>
+                                <td class="whitespace-nowrap py-4 text-sm sm:pl-5">
+                                    <div class="font-medium text-gray-900" x-text="course.name"></div>
+                                </td>
+                            
+                                <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm sm:pl-6">
+                                    <div class="flex items-center">
+                                    <div class="h-10 w-10 flex-shrink-0">
+                                        <template x-if="course.lecturer?.photo">
+                                            <img x-bind:src="`https://bis.beder.edu.al/content/photos/personnel/thumb/${course.lecturer?.photo}`" class="h-10 w-8 rounded" alt="">    
+                                        </template>
+                                        <template x-if="!course.lecturer?.photo">
+                                            @svg('icons/avatar', 'h-10 w-8 rounded bg-gray-200 text-gray-400')
+                                        </template>
+                                    </div>
+                                    <div class="ml-4">
+                                        <div class="font-medium text-gray-900" x-text="course.lecturer?.fullName"></div>
+                                        <div class="text-gray-500" x-text="course.lecturer?.email"></div>
+                                    </div>
+                                    </div>
+                                </td>
+                                <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm sm:pl-6">
+                                    <div class="flex items-center">
+                                    <div class="h-10 w-10 flex-shrink-0">
+                                        <template x-if="course.assistant?.photo">
+                                            <img x-bind:src="`https://bis.beder.edu.al/content/photos/personnel/thumb/${course.assistant?.photo}`" class="h-10 w-8 rounded" alt="">    
+                                        </template>
+                                        <template x-if="!course.assistant?.photo">
+                                            @svg('icons/avatar', 'h-10 w-8 rounded bg-gray-200 text-gray-400')
+                                        </template>
+                                    </div>
+                                    <div class="ml-4">
+                                        <div class="font-medium text-gray-900" x-text="course.assistant ? course.assistant.fullname : '------- ----'"></div>
+                                        <div class="text-gray-500" x-text="course.assistant ? course.assistant.email : '--------------'"></div>
+                                    </div>
+                                    </div>
+                                </td>
+                                <td class="relative whitespace-nowrap py-4 pl-3 pr-4 text-right font-medium sm:pr-6">
+                                    <div class="flex items-baseline justify-end space-x-2">
+                                            <button x-on:click="showDeleteModal(course.id)" type="button" class="text-red-600 hover:text-red-900">
+                                                @svg('icons/trash')
+                                            </button>                                   
 
-                                                <button x-on:click="showEditModal(course);" type="button" class="text-orange-600 hover:text-orange-900">
-                                                    @svg('icons/edit')
-                                                </button>
-                                            </div>
+                                            <button x-on:click="showEditModal(course);" type="button" class="text-orange-600 hover:text-orange-900">
+                                                @svg('icons/edit')
+                                            </button>
                                         </div>
-                                    </td>
-                                </tr>
-                            </template>
-                        @endif
+                                    </div>
+                                </td>
+                            </tr>
+                        </template>
                     </tbody>
                 </table>
             </div>

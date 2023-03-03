@@ -9,8 +9,8 @@
                 <div class="flex absolute inset-y-0 left-0 items-center pl-3 pointer-events-none">
                     @svg('icons/search-icon', 'w-4 h-4 text-gray-400 dark:text-gray-400')
                 </div>
-                {{-- <input type="text" x-model.debounce.500ms="query" x-bind:value="query" id="simple-search" name="index" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full pl-10 p-1.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Search appointment" required> --}}
-                <input type="text" id="simple-search" name="index" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full pl-10 p-1.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Search appointment" required>
+                <input type="text" x-model.debounce.200ms="query" x-bind:value="query" id="simple-search" name="query" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full pl-10 p-1.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Search appointment" required>
+                {{-- <input type="text" id="simple-search" name="index" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full pl-10 p-1.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Search appointment" required> --}}
             </div>
         </div>
         
@@ -112,7 +112,7 @@
 
 
 
-        <div id="course-appointments">
+        <div id="course_appointments">
             @include('personnel.components.course-appointment-list')
         </div>
     </div>
@@ -156,8 +156,27 @@
             searchingAssistants: false,
             selectedAssistant: null,
             assistants: {{ Js::from($lecturers) }},
-            course_id: null,
-            course_c: '',
+
+            query: "",
+            init() {
+                this.$watch('query', val => this.search())
+            },
+            search(){
+                axios.post('course_appointment', {
+                    query: this.query,
+                })
+                .then((response) => {
+                    this.$store.courseAppointments = response.data.appointments
+                })
+                .catch((error) => console.error(error.data.response.status));
+            },
+
+
+
+
+
+
+
             showDeleteModal(courseId){ 
                 Swal.fire({
                     title: 'Are you sure?',
@@ -189,6 +208,11 @@
                 })
             }
         }
+        function setupSearch(){
+        return {
+           
+        }
+    }
     }
 </script>
 @endpush

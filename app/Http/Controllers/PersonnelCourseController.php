@@ -9,14 +9,21 @@ use App\Models\Course;
 use App\Models\CourseDefinition;
 use App\Models\CourseDefinitionVersion;
 use App\Models\PersonnelCourse;
+use MeiliSearch\Client;
 
 use function PHPUnit\Framework\throwException;
 
 class PersonnelCourseController extends Controller
 {
+    private $searchQuery;
+
+    public function __construct()
+    {
+        $this->searchQuery = request()->input('query');
+    }
+
     public function index()
     {
-        // dd(app()->currentSemester->id);
         $courses = CourseDefinition::query()
             ->with('lastVersion')
             ->orderBy('code')
@@ -32,6 +39,10 @@ class PersonnelCourseController extends Controller
         return view('personnel.course_appointment.course_appointment', compact('courses', 'semesterCourses', 'courseVersions', 'lecturers'));
     }
 
+    public function search()
+    {
+        return response()->json(['appointments' => $this->getSemesterCourses()->toJson()]);
+    }
 
     /**
      * Store a new Course in the database.
@@ -58,18 +69,19 @@ class PersonnelCourseController extends Controller
         }
        
         PersonnelCourse::insert($data);
+        $course->searchable();
        
-        return response()->json(['status' => 'success', 'title' => 'Added successfully', 'appointments' => $this->getSemesterCourses()]);//redirect()->route('course.appointment')->with('status', ['title' => 'Added successfully']);
+        return response()->json(['status' => 'success', 'title' => 'Added successfully', 'appointments' => $this->getSemesterCourses()->toJson()]);//redirect()->route('course.appointment')->with('status', ['title' => 'Added successfully']);
     }
 
     private function getSemesterCourses()
     {
-        return Semester::find(app()->currentSemester->id)
-            ->courses()
-            ->with('courseVersion')
-            ->orderByDesc('id')
-            ->get()
-            ->map(fn($c) => $c->setAppends(['lecturer', 'assistant']));
+        return Course::search($this->searchQuery)
+            ->where('semester_id', app()->currentSemester->id)
+            ->orderBy('id')
+            ->take(9999)
+            ->raw()['hits'];
+            //->get(); //->map(fn($c) => $c->setAppends(['lecturer', 'assistant', 'startYear']));
     }
 
     private function createNewCourse($courseVersionId)
@@ -77,6 +89,7 @@ class PersonnelCourseController extends Controller
         $sectionOrderCount = Course::select('version_id')
             ->where('semester_id', app()->currentSemester->id)
             ->where('version_id', $courseVersionId)
+            ->whereNull('deleted_at')
             ->max('section_order');
         
         $courseVersion = (CourseDefinitionVersion::firstWhere('id', $courseVersionId));
@@ -98,6 +111,7 @@ class PersonnelCourseController extends Controller
            
         return $course;
     }
+
 
     public function destroy(Course $course)
     {
@@ -124,6 +138,7 @@ class PersonnelCourseController extends Controller
                 $c->save();
             }
             PersonnelCourse::where('course_id', $course->id)->delete();
+            $course->unsearchable();
             $course->delete();
         });
 
