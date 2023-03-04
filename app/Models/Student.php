@@ -107,7 +107,7 @@ class Student extends Model
      */
     public function courses()
     {
-        return $this->belongsToMany(Course::class, 'student_courses', 'student_id', 'course_id');
+        return $this->hasManyThrough(Course::class, StudentCourse::class, 'student_id', 'id', 'id', 'course_id');
     }
 
     /**
