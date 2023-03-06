@@ -8,7 +8,7 @@ use Laravel\Scout\Searchable;
 
 class PersonnelCourse extends Model
 {
-    use HasFactory, Searchable;
+    use HasFactory;
 
     protected $fillable = [
         'course_id',

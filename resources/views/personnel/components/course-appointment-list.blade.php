@@ -57,7 +57,7 @@
                                         </template>
                                     </div>
                                     <div class="ml-4">
-                                        <div class="font-medium text-gray-900" x-text="course.assistant ? course.assistant.fullname : '------- ----'"></div>
+                                        <div class="font-medium text-gray-900" x-text="course.assistant ? course.assistant.fullName : '------- ----'"></div>
                                         <div class="text-gray-500" x-text="course.assistant ? course.assistant.email : '--------------'"></div>
                                     </div>
                                     </div>

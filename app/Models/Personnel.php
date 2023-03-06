@@ -123,6 +123,15 @@ class Personnel extends Model
         return $this->morphOne(User::class, 'person');
     }
 
+    public function getHasActiveAppointmentAttribute()
+    {
+        $test = $this->appointments->filter(fn($a) => $a->isActive);
+        if (!$test->isEmpty()) {
+            return true;
+        }
+        return false;
+    }
+
     public function toSearchableArray()
     {
         return

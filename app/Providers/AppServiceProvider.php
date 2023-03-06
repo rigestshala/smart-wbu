@@ -21,6 +21,10 @@ class AppServiceProvider extends ServiceProvider
                 ->orderByDesc('id')
                 ->first();
         });
+
+        $this->app->singleton('currentAcademicYear', function () {
+            return \App\Models\AcademicYear::all()->last();
+        });
     }
 
     /**

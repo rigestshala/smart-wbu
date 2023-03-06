@@ -198,20 +198,10 @@ class Course extends Model
 
     public function toSearchableArray(): array
     {
-        return array_merge($this->only('code', 'name', 'name_en', 'semester_id'),
+        return array_merge($this->only('id', 'code', 'name', 'name_en', 'semester_id', 'section_order'),
             ['lecturer' => $this->lecturer?->setAppends(['fullName'])->only(['id', 'photo', 'fullName', 'email'])],
             ['assistant' => $this->assistant?->setAppends(['fullName'])->only(['id', 'photo', 'fullName', 'email'])],
             ['startYear' => $this->startYear],
         );
     }
-
-
-
-    // /**
-    //  * Modify the query used to retrieve models when making all of the models searchable.
-    //  */
-    // protected function makeAllSearchableUsing(Builder $query): Builder
-    // {
-    //     return $query->with('courseVersion')->orderByDesc('id')->where('semester_id', app()->currentSemester->id);
-    // }
 }

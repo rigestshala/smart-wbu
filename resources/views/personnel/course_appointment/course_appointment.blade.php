@@ -190,11 +190,15 @@
                     if (result.isConfirmed) {
                         axios.delete('course_appointment/'+courseId)
                         .then(response => {
-                            Swal.fire(
-                            response.data.title,
-                            response.data.text,
-                            response.data.type
-                            )
+                            Swal.fire({
+                                toast: true,
+                                position: 'top-end',
+                                timer: 2000,
+                                timerProgressBar: true,
+                                showConfirmButton: false,
+                                title: response.data.title,
+                                icon: response.data.type,
+                            })
                             this.$store.courseAppointments =  response.data.appointments
                         })
                         .catch(error => {
@@ -208,11 +212,6 @@
                 })
             }
         }
-        function setupSearch(){
-        return {
-           
-        }
-    }
     }
 </script>
 @endpush

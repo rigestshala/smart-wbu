@@ -21,7 +21,9 @@ class LecturerYearLoad extends Command
      *
      * @var string
      */
-    protected $description = 'Command description';
+    protected $description = 'This command takes as first param "id" of academic year and as second optional param filename.
+    If second param exists, it will generate a file with lecturer hours data for the given academic year,
+    otherwise it will generate a table in console.';
 
     /**
      * Execute the console command.

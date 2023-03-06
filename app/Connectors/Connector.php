@@ -14,7 +14,9 @@ class Connector
     public static function run($batchSize = 2000)
     {
         $class = get_called_class();
-        (new $class)->transfer($batchSize); // thërret funksionin transfer.
+
+        (new $class)->transfer($batchSize); // call transfer function.
+        
 
         echo "$class has finished running.\n";
     }
@@ -47,16 +49,22 @@ class Connector
 
         $columns = collect($this->columnMap())->filter()->keys();
 
+        $updatedColumns = [];        
+        foreach ($columns as $column) {
+            $column = str_replace('_1','', $column);
+            $updatedColumns[] = $column;
+        }
+
         $query = $connection
-            ->select(...$columns)
-            ->orderBy($this->remotePrimaryKey ?: $columns[0]);
+            ->select(...$updatedColumns)
+            ->orderBy($this->remotePrimaryKey ?: $updatedColumns[0]);
 
         $query = $this->modifyQuery($query) ?: $query;
 
         $query->chunk($batchSize, function ($rows) use ($remoteTable, $localTable) {
             $translatedRows = array_map([$this, 'translate'], $rows->toArray());
             \DB::table($localTable)->insert($translatedRows);
-        });
+        });  
 
         $nextId = \DB::table($localTable)->max('id') + 1;
 
@@ -79,8 +87,9 @@ class Connector
     {
         $output = [];
         $columns = collect($this->columnMap())->filter();
-
+       
         foreach ($columns as $old => $new) {
+            $old = str_replace('_1','', $old);
             $value = $row->{$old};
             $newColumn = $new;
             if (is_array($new)) {
@@ -179,5 +188,11 @@ class Connector
     protected function oneIsWaiting($column)
     {
         return [$column, fn ($status) => $status == 1 ? 'waiting' : 'registered'];
+    }
+
+
+    protected function test($column1, $column2)
+    {
+        return $column;
     }
 }

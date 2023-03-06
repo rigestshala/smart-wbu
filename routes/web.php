@@ -25,6 +25,7 @@ use App\Http\Controllers\EvaluationController;
 use App\Http\Controllers\PrintController;
 use App\Http\Controllers\StudyProgramController;
 use App\Http\Controllers\SyllabusController;
+use App\Http\Controllers\SemesterController;
 use Illuminate\Support\Facades\Auth;
 use Intervention\Image\Facades\Image;
 use App\Services\GoogleService;
@@ -111,6 +112,9 @@ Route::middleware(['auth'])->group(function () {
   Route::view('/advisor/students', 'personnel.advisor.students')->name('advisor.students');
   Route::get('advisor-students', [PersonnelController::class, 'getAdvisorStudents']);
   Route::get('advisor/student/{student}', [PersonnelController::class, 'studentDetails'])->name('advisor.student.details');
+
+  Route::get('semesters', [SemesterController::class, 'index'])->name('semester.index');
+  Route::post('semesters', [SemesterController::class, 'store'])->name('semester.store');
 
 
   Route::get('/photo/{accountType}/{image}.{dim}', function ($accountType, $image, $dim) {

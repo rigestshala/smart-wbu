@@ -35,13 +35,24 @@ class PersonnelCourseController extends Controller
         $semesterCourses = $this->getSemesterCourses();
 
         $lecturers = Personnel::all();
+        // $lecturers = Personnel::all()->map(function ($pesonnel){
+        //     if($pesonnel->hasActiveAppointment){
+        //         return $pesonnel;
+        //     }
+        // });
+    //     $lecturers = Personnel::with(['appointments' => function ($query) {
+    //         $query->where('is_active', true);
+    //     }]
+    // )->get();
+
+        // dd($lecturers);
 
         return view('personnel.course_appointment.course_appointment', compact('courses', 'semesterCourses', 'courseVersions', 'lecturers'));
     }
 
     public function search()
     {
-        return response()->json(['appointments' => $this->getSemesterCourses()->toJson()]);
+        return response()->json(['appointments' => $this->getSemesterCourses()]);
     }
 
     /**
@@ -70,15 +81,22 @@ class PersonnelCourseController extends Controller
        
         PersonnelCourse::insert($data);
         $course->searchable();
-       
-        return response()->json(['status' => 'success', 'title' => 'Added successfully', 'appointments' => $this->getSemesterCourses()->toJson()]);//redirect()->route('course.appointment')->with('status', ['title' => 'Added successfully']);
+
+        return response()->json(['status' => 'success', 'title' => 'Added successfully', 'appointments' => $this->getSemesterCourses()]);
     }
 
     private function getSemesterCourses()
     {
+        if($this->searchQuery == ''){
+            return Course::where('semester_id', app()->currentSemester->id)
+                ->orderByDesc('id')
+                ->get()
+                ->map(fn($c) => $c->toSearchableArray());
+        }
+
         return Course::search($this->searchQuery)
             ->where('semester_id', app()->currentSemester->id)
-            ->orderBy('id')
+            ->orderBy('id', 'desc')
             ->take(9999)
             ->raw()['hits'];
             //->get(); //->map(fn($c) => $c->setAppends(['lecturer', 'assistant', 'startYear']));
@@ -120,7 +138,7 @@ class PersonnelCourseController extends Controller
             return response()->json([
                 'type' => 'error',
                 'title' => 'Action not completed!', 
-                'text' => "This course has students registered!",
+                'text' => "Has students registered!",
                 'appointments' => $this->getSemesterCourses(),
             ]);
         }
@@ -136,6 +154,7 @@ class PersonnelCourseController extends Controller
             {
                 $c->section_order -= 1;
                 $c->save();
+                $c->searchable();
             }
             PersonnelCourse::where('course_id', $course->id)->delete();
             $course->unsearchable();

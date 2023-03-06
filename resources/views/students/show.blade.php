@@ -379,11 +379,7 @@
         </div>
     </div>
 
-
-    
-
-
-    @section('scripts')
+@push('scripts')
     <script>
         function load(){
             return {
@@ -399,5 +395,5 @@
             }
         }
     </script>
-@endsection
+@endpush
 </x-layout>

@@ -2,6 +2,7 @@
 @push('fund')
 <script defer>
     Swal.fire({
+        toast: true,
         position: 'top-end',
         icon: {{ Js::from(session('status')['type'] ?? 'success') }},
         title: {{ Js::from(session('status')['title']) }},
