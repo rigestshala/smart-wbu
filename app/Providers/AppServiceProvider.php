@@ -16,8 +16,8 @@ class AppServiceProvider extends ServiceProvider
     {
         $this->app->singleton('currentSemester', function () {
             return \App\Models\Semester::query()
-                ->where('start_date', '<', now())
-                ->where('end_date', '>', now())
+                ->where('start_date_bachelor', '<', now())
+                ->where('end_date_bachelor', '>', now())
                 ->orderByDesc('id')
                 ->first();
         });
