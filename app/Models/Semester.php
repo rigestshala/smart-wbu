@@ -10,18 +10,20 @@ class Semester extends Model
 {
     use HasFactory, SoftDeletes;
 
+    public static $week_count = [1 => 'other', 7 => 'summer', 16 => 'normal'];
+
     protected $fillable = [
         'year_id',
         'name',
         'name_en',
+        'number',
         'week_count',
-        'start_date',
-        'end_date',
+        'start_date_bachelor',
+        'end_date_bachelor',
+        'start_date_master',
+        'end_date_master',
         'type'
     ];
-
-    public static $names = ['Female', 'Male'];
-    public static $names_en = ['Fall', 'Spring', 'Summer', 'Additional Exams', 'Resit Exams/Additional Exams'];
 
     public function academicYear(): \Illuminate\Database\Eloquent\Relations\BelongsTo
     {

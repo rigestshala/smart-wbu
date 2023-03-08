@@ -190,9 +190,14 @@ class Connector
         return [$column, fn ($status) => $status == 1 ? 'waiting' : 'registered'];
     }
 
-
-    protected function test($column1, $column2)
+    //this function is for semesters table, to generate a number for different semester names.
+    protected function nameToNumber($column)
     {
-        return $column;
+        return [$column, fn ($name_en) => $name_en === 'Fall' ? 1 
+        : ($name_en === 'Spring' ? 2 
+        : ($name_en === 'Summer' ? 3 
+        : ($name_en === 'Additional Exams' ? 4 
+        : ($name_en === 'Resit Exams / Additional Exams' ? 5 
+        : ($name_en === 'Resit Exams/Additional Exams' ? 5 : 0)))))];
     }
 }

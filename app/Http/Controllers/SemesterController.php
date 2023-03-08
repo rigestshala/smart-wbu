@@ -6,25 +6,21 @@ use App\Models\AcademicYear;
 use Illuminate\Http\Request;
 use App\Models\Semester;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Validation\Rule;
 
 class SemesterController extends Controller
 {
     public function index(){
 
-        $academicYearSemesters = AcademicYear::with('semesters')->get()->sortByDesc('id');
+        $academicYearSemesters = AcademicYear::with(['semesters' => function ($query) {
+            return $query->orderBy('id','DESC');
+        }])->get()->sortByDesc('id');
 
-        $semesterNames = Semester::$names_en;
+        $currentYearSemesterNumbers = app()->currentAcademicYear->semesters->map(fn($s) => $s->number )->toArray();
 
-        $currentYearSemesterNames = app()->currentAcademicYear->semesters->map(fn($s) => $s->name_en )->toArray();
+        $previousYearID = app()->currentAcademicYear->id - 1;
 
-        $availableSemesters = AcademicYear::find(app()->currentAcademicYear->id - 1)->semesters->whereNotIn('name_en', $currentYearSemesterNames)->toArray();
-
-        // $currentYearSemesters = app()->currentAcademicYear->semesters->toArray();
-
-
-
-        // $availableSemesters = array_diff($semesterNames,$currentYearSemesterNames);
-        // dd($availableSemesters);
+        $availableSemesters = AcademicYear::find($previousYearID)->semesters->whereNotIn('number', $currentYearSemesterNumbers)->toArray();
 
         return view('it.semesters.index', compact('academicYearSemesters', 'availableSemesters'));
     }
@@ -35,25 +31,55 @@ class SemesterController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $request->validate([
-            'name_en' => 'required|max:255',
-            'type' => 'required',
-            'week_count' => 'required|numeric',
-            'start_date' => 'required|date|date_format:Y-m-d',
-            'end_date' => 'required|date|date_format:Y-m-d',
+            'number' => 'required|numeric',
+            'type' => ['required', Rule::in(Semester::$week_count)],
+            'week_count' => ['required', Rule::in(array_keys(Semester::$week_count))],
+            'start_date_bachelor' => 'required|date|date_format:Y-m-d',
+            'end_date_bachelor' => 'required|date|date_format:Y-m-d',
+            'start_date_master' => 'required|date|date_format:Y-m-d',
+            'end_date_master' => 'required|date|date_format:Y-m-d',
         ]);
-        // dd($request->input());
-        // Validate the request...
+
+        $semesterName = '';
+        $semesterNameEn = '';
+        $semesterNumber = intval($request->input('number'));
+
+        switch ($semesterNumber) {
+            case 1:
+                $semesterName = 'Vjeshtë';
+                $semesterNameEn = 'Fall';
+              break;
+            case 2:
+                $semesterName = 'Pranverë';
+                $semesterNameEn = 'Spring';
+              break;
+            case 3:
+                $semesterName = 'Verë';
+                $semesterNameEn = 'Summer';
+              break;
+            case 4:
+                $semesterName = 'Provime Shtesë';
+                $semesterNameEn = 'Additional Exams';
+              break;
+            case 5:
+                $semesterName = 'Riprovime/Përmirësime/Provime Shtesë';
+                $semesterNameEn = 'Resit Exams/Additional Exams';
+              break;
+        }
 
         Semester::create([
             'year_id' => app()->currentAcademicYear->id,
-            'name' => app()->currentAcademicYear->id,
-            'name_en' => $request->input('name_en'),
+            'name' => $semesterName,
+            'name_en' => $semesterNameEn,
+            'number' => $semesterNumber,
             'type' => $request->input('type'),
             'week_count' => $request->input('week_count'),
-            'start_date' => $request->input('start_date'),
-            'end_date' => $request->input('end_date'),
+            'start_date_bachelor' => $request->input('start_date_bachelor'),
+            'end_date_bachelor' => $request->input('end_date_bachelor'),
+            'start_date_master' => $request->input('start_date_master'),
+            'end_date_master' => $request->input('end_date_master'),
         ]);
  
-        return redirect()->route('semester.store')->with('status', ['type' => 'success', 'title' => 'Added successfully!']);;
+        return redirect()->route('semester.store')->with('status', ['type' => 'success', 'title' => 'Added successfully!']);
     }
 }
