@@ -66,7 +66,7 @@
                                                     this.options.selected = this.options.items.find(i => i.id = this.editCourse.lecturer.id)
                                                     console.log(this.options)
                                                 },
-                                                options: {
+                                                _options: {
                                                     label: 'Lecturer',
                                                     placeholder: 'Select Lecturer',
                                                     lecturers: {{ Js::from($lecturers) }},

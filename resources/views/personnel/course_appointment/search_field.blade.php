@@ -4,6 +4,14 @@
         }
 </script>
 <div class="" x-modelable="_options" x-data="{
+    init(){
+        this.$watch('selected?.id', (val) => {
+            if(typeof val == 'undefined'){
+                this.searching = false;
+                this.search = '';
+            }
+        } )
+    },
     _options: {
         label: null,
         placeholder: '',
@@ -23,7 +31,6 @@
     },
     select(item){
         Alpine.store(this._options.selectedId, item);
-        {{-- this.$store[_options.selectedId]= item; --}}
         this.searching = false;
         this.search = item.label;
     },
