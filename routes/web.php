@@ -22,11 +22,14 @@ use App\Http\Controllers\CourseController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\FeeController;
 use App\Http\Controllers\EvaluationController;
-use App\Http\Controllers\MjeshterllikController;
 use App\Http\Controllers\PrintController;
 use App\Http\Controllers\StudyProgramController;
 use App\Http\Controllers\SyllabusController;
 use App\Http\Controllers\SemesterController;
+use App\Http\Controllers\Student\Index as StudentIndex;
+use App\Http\Controllers\Personnel\StudentAffairs\Student\Edit as StudentEdit;
+use App\Http\Controllers\Personnel\StudentAffairs\Student\Show as StudentShow;
+use App\Http\Controllers\Personnel\StudentAffairs\Student\Update as StudentUpdate;
 use Illuminate\Support\Facades\Auth;
 use Intervention\Image\Facades\Image;
 use App\Services\GoogleService;
@@ -58,15 +61,15 @@ Route::middleware(['auth'])->group(function () {
   })->name('home');
 
   // StudentAffairs
-  Route::resource('student', StudentController::class)
-    ->only(['index', 'update', 'edit', 'show']);
+  Route::get('student', StudentIndex::class)->name('student.index');
+  Route::post('student', StudentIndex::class)->name('searchStudents');
+  Route::get('student/{id}/edit', StudentEdit::class)->name('student.edit');
+  Route::patch('student/{id}/update', StudentUpdate::class)->name('student.update');
+  Route::get('student/{student}', StudentShow::class)->name('student.show');
 
-  // Route::get('student', [MjeshterllikController::class, 'Student\index'])->name('student.index');
-
-  Route::get('/student/register/{admission}', [StudentController::class, 'create'])->name('student.register');
   Route::get('/student/register/{admission}', [StudentController::class, 'create'])->name('student.register');
   Route::post('/student/store/{admission}', [StudentController::class, 'store'])->name('student.store');
-  Route::post('student', [StudentController::class, 'index'])->name('searchStudents');
+  // Route::post('student', [StudentController::class, 'index'])->name('searchStudents');
   Route::get('/student/{id}/program-courses', [StudentController::class, 'programCourses'])->name('student.program.courses');
 
   include( base_path('./routes/offices/human_resources.php') );
