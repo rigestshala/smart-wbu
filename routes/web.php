@@ -22,6 +22,7 @@ use App\Http\Controllers\CourseController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\FeeController;
 use App\Http\Controllers\EvaluationController;
+use App\Http\Controllers\MjeshterllikController;
 use App\Http\Controllers\PrintController;
 use App\Http\Controllers\StudyProgramController;
 use App\Http\Controllers\SyllabusController;
@@ -59,6 +60,9 @@ Route::middleware(['auth'])->group(function () {
   // StudentAffairs
   Route::resource('student', StudentController::class)
     ->only(['index', 'update', 'edit', 'show']);
+
+  // Route::get('student', [MjeshterllikController::class, 'Student\index'])->name('student.index');
+
   Route::get('/student/register/{admission}', [StudentController::class, 'create'])->name('student.register');
   Route::get('/student/register/{admission}', [StudentController::class, 'create'])->name('student.register');
   Route::post('/student/store/{admission}', [StudentController::class, 'store'])->name('student.store');
@@ -97,7 +101,7 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/syllabus/edit/{course}', [SyllabusController::class, 'edit'])->name('syllabus.edit');
     Route::post('/syllabus/store/{course}', [SyllabusController::class, 'store'])->name('syllabus.store');
 
-    Route::get('/{course}/attendance', [AttendanceController::class, 'index'])->name('attendance.index');
+    Route::get('/attendance/{course}', [AttendanceController::class, 'index'])->name('attendance.index');
     Route::get('/{course}/attendance/show', [AttendanceController::class, 'show'])->name('attendance.show');
     Route::post('/attendance/store', [AttendanceController::class, 'store'])->name('attendance.store');
 

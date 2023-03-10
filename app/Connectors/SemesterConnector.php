@@ -4,7 +4,10 @@ namespace App\Connectors;
 
 class SemesterConnector extends Connector
 {
-
+    protected function modifyQuery($query)
+    {
+        return $query->whereIn('semester_type', [1, 2]);
+    }
     public function columnMap()
     {
         return [
@@ -16,10 +19,9 @@ class SemesterConnector extends Connector
             'semester_end_date_1' => 'end_date_master',
             'semester_name' => 'name',
             'semester_name_en' => 'name_en',
-            'semester_name_en_1' => $this->nameToNumber('number'),
             'deletedflag' => $this->trueIsNow('deleted_at'),
             'semester_week_count' => 'week_count',
-            'semester_type' => ['type', fn($type) => $type == 1 ? 'normal' : ( $type == 2 ? 'summer' : 'other')],
+            'semester_type' => ['type', fn($type) => $type == 1 ? 'normal' : 'summer'],
         ];
     }
 }

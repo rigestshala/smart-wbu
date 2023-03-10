@@ -18,13 +18,12 @@ return new class extends Migration
             $table->integer('year_id')->unsigned();
             $table->string('name');
             $table->string('name_en');
-            $table->smallInteger('number');
             $table->date('start_date_bachelor');
             $table->date('end_date_bachelor');
             $table->date('start_date_master');
             $table->date('end_date_master');
             $table->integer('week_count')->unsigned();
-            $table->enum('type', ['normal', 'summer', 'other']);
+            $table->enum('type', ['normal', 'summer']);
 
             $table->softDeletes();
             $table->timestamps();

@@ -12,17 +12,17 @@
                 <tr>
                   <th scope="col" class="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-6">Name</th>
                   <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Type</th>
-                  <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Week Count</th>
-                  <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Start Date - Bachelor</th>
-                  <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">End Date - Bachelor</th>
-                  <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Start Date - Master</th>
-                  <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">End Date - Master</th>
+                  <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Week count</th>
+                  <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Start date - bachelor</th>
+                  <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">End date - bachelor</th>
+                  <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Start date - master</th>
+                  <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">End date - master</th>
                 </tr>
               </thead>
               <template x-for="(year, index) in Object.values(academicYears).reverse()">
                 <tbody class="bg-white">
                   <tr class="border-t-2 border-white">
-                      <th  @click="expandedYear === index ? expandedYear = 0 : expandedYear = index" colspan="7" scope="colgroup" class="bg-gray-200 hover:cursor-pointer hover:bg-gray-300 px-4 py-2 text-left text-sm font-semibold text-gray-900 sm:px-6" x-text="year.name"></th>
+                      <th @click="expandedYear === index ? expandedYear = 0 : expandedYear = index" colspan="7" scope="colgroup" class="bg-gray-200 hover:cursor-pointer hover:bg-gray-300 px-4 py-2 text-left text-sm font-semibold text-gray-900 sm:px-6" x-text="year.name"></th>
                   </tr>
                   <template x-if="year.semesters.length == 0">
                     <tr>

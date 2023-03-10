@@ -78,6 +78,9 @@ class BisSeeder extends Seeder
         \App\Connectors\SemesterWeekConnector::run();
         \App\Connectors\AdmissionConnector::run(1000);
         \App\Connectors\BookLendingConnector::run();
+        \App\Connectors\ExamSessionConnector::run();
+        \App\Connectors\CourseExamSessionConnector::run();
+    
 
 
         \DB::connection('bis')->table('admission_form')->select('admission_form_id', 'interested_program_ids')->orderBy('admission_form_id')->each(function ($a) {

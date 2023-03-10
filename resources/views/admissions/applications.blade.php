@@ -74,7 +74,7 @@
 
 
 <div x-data="setup()" x-cloak>
-    <div x-text="JSON.stringify(query)"></div>
+    {{-- <div x-text="JSON.stringify(query)"></div> --}}
     <div class="flex flex-col sm:flex-row justify-between items-center mb-2 mt-4">
         <div class="w-full sm:w-1/4 mb-2 sm:mb-0">
           <form class="flex items-center">
@@ -102,7 +102,7 @@
     </div>
 </div>
 
-@section('scripts')
+@push('scripts')
 <script>
     function setup(){
         return {
@@ -164,6 +164,6 @@
         }
     }
 </script>
-@endsection
+@endpush
 
 </x-layout>

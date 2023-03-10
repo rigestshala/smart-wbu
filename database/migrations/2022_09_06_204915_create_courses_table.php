@@ -15,8 +15,8 @@ return new class extends Migration
     {
         Schema::create('courses', function (Blueprint $table) {
             $table->id();
-            $table->integer('semester_id')->unsigned()->default(0);
             $table->integer('department_id')->unsigned()->default(0);
+            $table->integer('semester_id')->unsigned()->default(0);
             $table->string('code', 20)->nullable();
             $table->string('name', 200)->nullable();
             $table->char('type')->nullable();
@@ -60,8 +60,8 @@ return new class extends Migration
             $table->softDeletes();
 
             if(env('WITH_FOREIGN_KEYS')){
-                $table->foreign('semester_id')->references('id')->on('semesters')->onDelete('set null');
                 $table->foreign('department_id')->references('id')->on('departments')->onDelete('set null');
+                $table->foreign('semester_id')->references('id')->on('semesters')->onDelete('set null');
             }
         });
     }

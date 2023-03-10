@@ -105,12 +105,17 @@ class Personnel extends Model
         return $query->where('courses.semester_id', app()->make('currentSemester')->id);
     }
 
-    /**
-     * The courses that belong to the personnel.
-     */
+    // /**
+    //  * The courses that belong to the personnel.
+    //  */
+    // public function courses()
+    // {
+    //     return $this->hasMany(PersonnelCourse::class)->where('courses.grades_finalized', 0);
+    // }
+
     public function courses()
     {
-        return $this->belongsToMany(Course::class, 'personnel_courses')->where('courses.semester_id', app()->make('currentSemester')->id);
+        return $this->hasManyThrough(Course::class, PersonnelCourse::class, 'personnel_id', 'id', 'id', 'course_id')->where('courses.grades_finalized', 0);
     }
 
     public function studentAdvisors(): \Illuminate\Database\Eloquent\Relations\HasMany

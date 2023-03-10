@@ -85,6 +85,11 @@ class Course extends Model
         return $this->hasManyThrough(Personnel::class, PersonnelCourse::class, 'course_id', 'id', 'id', 'personnel_id');
     }
 
+    public function sessions()
+    {
+        return $this->hasManyThrough(ExamSession::class, CourseExamSession::class, 'course_id', 'id', 'id', 'exam_session_id');
+    }
+
     public function lecturer()
     {
         return $this->hasOneThrough(Personnel::class, PersonnelCourse::class, 'course_id', 'id', 'id', 'personnel_id')

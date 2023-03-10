@@ -1,4 +1,4 @@
-<div x-data="load()">
+<div>
   @if ($errors->any())
       <div x-data="{
           open:{{ $errors->any() }},
@@ -30,24 +30,21 @@
   <div class="bg-gray-200 shadow-lg rounded-lg px-4 py-6">
     <form action="{{ route('semester.index') }}" method="POST">
       @csrf
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <select name="number" x-model="selectedSemesterNumber" class="mt-1 block w-full py-1.5 md:py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-lg">
-              <template x-if="!selectedSemesterNumber">
-                <option selected disabled>Semester Name</option>
-              </template>
-              <template x-for="semester in availableSemesters">
-                <option x-text="semester.name_en" x-bind:value="semester.number"></option>
-              </template>
-          </select>
-
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
           <div>
-            <input type="hidden" name="type" x-bind:value="semesterType">
-            <input type="text" x-bind:value="semesterType" name="type" placeholder="Semester Type" disabled class="mt-1 hover:cursor-not-allowed block w-full py-1.5 md:py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-lg">
+            <input type="text" name="name" value="{{ old('name') }}" placeholder="Semester name" autocomplete="off" class="mt-1 block w-full py-1.5 md:py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-lg">
           </div>
 
           <div>
-            <input type="hidden" name="week_count" x-bind:value="weekCount">
-            <input type="number" x-bind:value="weekCount" name="week_count" placeholder="Week Count" disabled class="mt-1 hover:cursor-not-allowed block w-full py-1.5 md:py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-lg">
+            <input type="text" name="name_en" value="{{ old('name_en') }}" placeholder="Semester name english" autocomplete="off" class="mt-1 block w-full py-1.5 md:py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-lg">
+          </div>
+
+          <div>
+            <input type="text" name="type" value="{{ old('type') }}" placeholder="Semester type (normal, summer, other)" autocomplete="off" class="mt-1 block w-full py-1.5 md:py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-lg">
+          </div>
+
+          <div>
+            <input type="number" name="week_count" value="16" placeholder="Week count" autocomplete="off" class="mt-1 block w-full py-1.5 md:py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-lg">
           </div>
         </div>
         
@@ -57,7 +54,7 @@
                     <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
                       @svg('icons/calendar-icon', 'w-5 h-5 text-gray-500 dark:text-gray-400')
                     </div>
-                    <input datepicker datepicker-autohide datepicker-format="yyyy-mm-dd" name="start_date_bachelor" type="text" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full pl-10 p-2 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Start Date Bachelor">
+                    <input datepicker datepicker-autohide datepicker-format="yyyy-mm-dd" name="start_date_bachelor" value="{{ old('start_date_bachelor') }}" type="text" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full pl-10 p-2 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Start date bachelor">
                 </div>
             </div>
             <div class="sm:col-span-5 lg:col-span-2">
@@ -65,7 +62,7 @@
                   <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
                     @svg('icons/calendar-icon', 'w-5 h-5 text-gray-500 dark:text-gray-400')
                   </div>
-                  <input datepicker datepicker-autohide datepicker-format="yyyy-mm-dd" name="end_date_bachelor" type="text" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full pl-10 p-2 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="End Date Bachelor">
+                  <input datepicker datepicker-autohide datepicker-format="yyyy-mm-dd" name="end_date_bachelor" value="{{ old('end_date_bachelor') }}" type="text" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full pl-10 p-2 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="End date bachelor">
               </div>
             </div>
             <div class="sm:col-span-5 lg:col-span-2">
@@ -73,7 +70,7 @@
                   <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
                     @svg('icons/calendar-icon', 'w-5 h-5 text-gray-500 dark:text-gray-400')
                   </div>
-                  <input datepicker datepicker-autohide datepicker-format="yyyy-mm-dd" name="start_date_master" type="text" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full pl-10 p-2 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Start Date Master">
+                  <input datepicker datepicker-autohide datepicker-format="yyyy-mm-dd" name="start_date_master" value="{{ old('start_date_master') }}" type="text" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full pl-10 p-2 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Start date master">
                 </div>
             </div>
             <div class="sm:col-span-5 lg:col-span-2">
@@ -81,7 +78,7 @@
                 <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
                   @svg('icons/calendar-icon', 'w-5 h-5 text-gray-500 dark:text-gray-400')
                 </div>
-                <input datepicker datepicker-autohide datepicker-format="yyyy-mm-dd" name="end_date_master" type="text" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full pl-10 p-2 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="End Date Master">
+                <input datepicker datepicker-autohide datepicker-format="yyyy-mm-dd" name="end_date_master" value="{{ old('end_date_master') }}" type="text" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full pl-10 p-2 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="End date master">
               </div>
             </div>
             <div class="sm:col-span-10 lg:col-span-2">
@@ -91,42 +88,3 @@
     </form>
   </div>
 </div>
-@push('scripts')
-<script>
-  function load(){
-    return {
-      availableSemesters: {{ Js::from($availableSemesters) }},
-      selectedSemesterNumber: null,
-      selectedSemesterType: null,
-      fallNumber: 1,
-      springNumber: 2,
-      summerNumber: 3,
-      additionalExamsNumber: 4,
-      resitExamsNumber: 5,
-      expanded: false,
-      semesterType(){
-        if (this.selectedSemesterNumber == this.fallNumber || this.selectedSemesterNumber == this.springNumber) {
-            return 'normal';
-        }else if (this.selectedSemesterNumber == this.summerNumber) {
-            return 'summer';
-        }else if (this.selectedSemesterNumber == this.additionalExamsNumber || this.selectedSemesterNumber == this.resitExamsNumber){
-            return 'other';
-        }else{
-          return null;
-        }
-      },
-      weekCount(){
-        if (this.selectedSemesterNumber == this.fallNumber || this.selectedSemesterNumber == this.springNumber) {
-            return 16;
-        }else if (this.selectedSemesterNumber == this.summerNumber) {
-            return 7;
-        }else if (this.selectedSemesterNumber == this.additionalExamsNumber || this.selectedSemesterNumber == this.resitExamsNumber){
-            return 1;
-        }else{
-          return null;
-        }
-      }
-    }
-  }
-</script>
-@endpush

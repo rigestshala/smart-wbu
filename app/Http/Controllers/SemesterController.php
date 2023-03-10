@@ -16,13 +16,15 @@ class SemesterController extends Controller
             return $query->orderBy('id','DESC');
         }])->get()->sortByDesc('id');
 
-        $currentYearSemesterNumbers = app()->currentAcademicYear->semesters->map(fn($s) => $s->number )->toArray();
+        // dd(app()->currentSemester->id);
 
-        $previousYearID = app()->currentAcademicYear->id - 1;
+        // $currentYearSemesterNumbers = app()->currentAcademicYear->semesters->map(fn($s) => $s->number )->toArray();
 
-        $availableSemesters = AcademicYear::find($previousYearID)->semesters->whereNotIn('number', $currentYearSemesterNumbers)->toArray();
+        // $previousYearID = app()->currentAcademicYear->id - 1;
 
-        return view('it.semesters.index', compact('academicYearSemesters', 'availableSemesters'));
+        // $availableSemesters = AcademicYear::find($previousYearID)->semesters->whereNotIn('number', $currentYearSemesterNumbers)->toArray();
+
+        return view('it.semesters.index', compact('academicYearSemesters'));
     }
 
     /**
@@ -31,47 +33,20 @@ class SemesterController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $request->validate([
-            'number' => 'required|numeric',
+            'name' => 'required|max:100',
+            'name_en' => 'required|max:100',
             'type' => ['required', Rule::in(Semester::$week_count)],
             'week_count' => ['required', Rule::in(array_keys(Semester::$week_count))],
             'start_date_bachelor' => 'required|date|date_format:Y-m-d',
-            'end_date_bachelor' => 'required|date|date_format:Y-m-d',
+            'end_date_bachelor' => 'required|date|after:today|after:start_date_bachelor|date_format:Y-m-d',
             'start_date_master' => 'required|date|date_format:Y-m-d',
-            'end_date_master' => 'required|date|date_format:Y-m-d',
+            'end_date_master' => 'required|date|after:today|after:start_date_master|date_format:Y-m-d',
         ]);
-
-        $semesterName = '';
-        $semesterNameEn = '';
-        $semesterNumber = intval($request->input('number'));
-
-        switch ($semesterNumber) {
-            case 1:
-                $semesterName = 'Vjeshtë';
-                $semesterNameEn = 'Fall';
-              break;
-            case 2:
-                $semesterName = 'Pranverë';
-                $semesterNameEn = 'Spring';
-              break;
-            case 3:
-                $semesterName = 'Verë';
-                $semesterNameEn = 'Summer';
-              break;
-            case 4:
-                $semesterName = 'Provime Shtesë';
-                $semesterNameEn = 'Additional Exams';
-              break;
-            case 5:
-                $semesterName = 'Riprovime/Përmirësime/Provime Shtesë';
-                $semesterNameEn = 'Resit Exams/Additional Exams';
-              break;
-        }
 
         Semester::create([
             'year_id' => app()->currentAcademicYear->id,
-            'name' => $semesterName,
-            'name_en' => $semesterNameEn,
-            'number' => $semesterNumber,
+            'name' =>  $request->input('name'),
+            'name_en' =>  $request->input('name_en'),
             'type' => $request->input('type'),
             'week_count' => $request->input('week_count'),
             'start_date_bachelor' => $request->input('start_date_bachelor'),

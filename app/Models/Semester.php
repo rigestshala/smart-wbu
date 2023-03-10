@@ -10,13 +10,12 @@ class Semester extends Model
 {
     use HasFactory, SoftDeletes;
 
-    public static $week_count = [1 => 'other', 7 => 'summer', 16 => 'normal'];
+    public static $week_count = [7 => 'summer', 16 => 'normal'];
 
     protected $fillable = [
         'year_id',
         'name',
         'name_en',
-        'number',
         'week_count',
         'start_date_bachelor',
         'end_date_bachelor',

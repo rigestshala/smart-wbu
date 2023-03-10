@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Course;
+use App\Models\ExamSession;
 use App\Models\Student;
 use App\Models\StudentCourse;
 
@@ -10,10 +11,12 @@ class CourseController extends Controller
 {
     public function index()
     {
-        $lecturer = auth()->user()->person;
-        $semester = app()->make('currentSemester');
+        $authUser = auth()->user()->person;
 
-        $courses = $lecturer->courses;
+        $courses =  $authUser->courses()->with('students')->get();
+
+        // dd($courses);
+        // $courses = $authUser->courses()->with('sessions')->get();
 
         return view('courses.index', compact('courses'));
     }
