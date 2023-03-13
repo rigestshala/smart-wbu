@@ -65,7 +65,7 @@
 
   <!-- This example requires Tailwind CSS v2.0+ -->
 <div x-data="{
-  colors: ['#db2777', '#9333ea', '#eab308', '#22c55e', '#06b6d4', '#e11d48'],
+  colors: ['#db2777', '#9333ea', '#eab308', '#22c55e', '#06b6d4', '#e11d48', '#9333ea', '#db2777'],
   courses: {{ Js::from($courses) }},
   dropdownIndex: null,
   toggleDropdown(index) {
@@ -77,11 +77,11 @@
   }
 }">
   {{-- <h2 class="text-gray-500 text-xs font-medium uppercase tracking-wide">Hello</h2> --}}
-  <ul role="list" class="mt-3 grid grid-cols-1 gap-5 sm:gap-6 sm:grid-cols-2 xl:grid-cols-3">
+  <ul role="list" class="mt-3 grid grid-cols-1 gap-5 sm:gap-6 xl:grid-cols-2">
     <template x-for="(course, index) in courses">
       <li class="col-span-1 flex shadow-sm rounded-md">
         <div x-bind:style="'background-color: '+colors[index]" class="flex-shrink-0 flex items-center justify-center w-20 text-white text-sm font-medium rounded-l-md" x-text="course.code"></div>
-        <div class="flex-1 flex items-center justify-between border-t border-r border-b border-gray-200 bg-white rounded-r-md overflow-visible truncate">
+        <div class="flex-1 flex items-center justify-between border-t border-r border-b border-gray-200 bg-white rounded-r-md overflow-visible">
           <div class="flex-1 px-4 py-2 text-sm overflow-visible truncate">
             <a href="#" class="text-gray-900 font-medium hover:text-gray-600" x-text="course.name"></a>
             <p class="text-gray-500" x-text="course.students.length +' Students'"></p>
@@ -102,7 +102,7 @@
                     x-transition:leave="transition ease-in duration-75"
                     x-transition:leave-start="transform opacity-100 scale-100"
                     x-transition:leave-end="transform opacity-0 scale-95"
-                    class="truncate-none origin-top-right absolute z-20 right-0 mt-2 w-56 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 focus:outline-none" role="menu" aria-orientation="vertical" aria-labelledby="menu-button" tabindex="-1">
+                    class="origin-top-right absolute z-20 right-0 mt-2 w-56 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 focus:outline-none" role="menu" aria-orientation="vertical" aria-labelledby="menu-button" tabindex="-1">
                 <div class="py-1" role="none">
                   <a :href="`/course/syllabus/${course.id}`" class="text-gray-700 hover:cursor-pointer hover:bg-gray-100 hover:text-gray-900 block px-4 py-2 text-sm" role="menuitem" tabindex="-1" id="menu-item-0">Syllabus</a>
                   <a :href="`/course/evaluation/${course.id}`" class="text-gray-700 hover:cursor-pointer hover:bg-gray-100 hover:text-gray-900 block px-4 py-2 text-sm" role="menuitem" tabindex="-1" id="menu-item-1">Evaluation</a>

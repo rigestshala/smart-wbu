@@ -19,28 +19,12 @@
         <template x-if="openModal">
             <div class="fixed z-10 inset-0 overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
                 <div class="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
-                    <div x-show="openModal"
-                        x-transition:enter="transition ease-out duration-300"
-                        x-transition:enter-start="opacity-0"
-                        x-transition:enter-end="opacity-100"
-                        x-transition:leave="transition ease-in duration-200"
-                        x-transition:leave-start="opacity-100"
-                        x-transition:leave-end="opacity-0" 
-                        class="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity" aria-hidden="true"
-                        x-on:click="runCloseModal()">
-                    </div>
+                    <div x-show="openModal" class="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity" aria-hidden="true" x-on:click="runCloseModal()"></div>
                 
                     <!-- This element is to trick the browser into centering the modal contents. -->
                     <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
-                    
-                    <div x-show="openModal" 
-                        x-transition:enter="transition ease-out duration-300"
-                        x-transition:enter-start="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
-                        x-transition:enter-end="opacity-100 translate-y-0 sm:scale-100"
-                        x-transition:leave="transition ease-in duration-300"
-                        x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100"
-                        x-transition:leave-end="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95" 
-                        class="relative inline-block align-bottom bg-white rounded-lg px-4 pt-5 pb-4 text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full sm:p-6">
+
+                    <div x-show="openModal" class="relative inline-block align-bottom bg-white rounded-lg px-4 pt-5 pb-4 text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full sm:p-6">
                         <div class="sm:flex sm:items-start">
                             <div class="mx-auto flex-shrink-0 flex items-center justify-center h-12 w-12 rounded-full bg-red-100 sm:mx-0 sm:h-10 sm:w-10">
                                 <!-- Heroicon name: outline/exclamation -->
@@ -56,51 +40,30 @@
                             </div>
                         </div>
 
-                            <span x-text="JSON.stringify(selectedLecturer)"></span>
-                            <div class="py-5">
-                                <div class="">
-                                    <div class="">
-                                        <div class="mb-4">
-                                            <div x-data="{
-                                                init(){
-                                                    this.options.selected = this.options.items.find(i => i.id = this.editCourse.lecturer.id)
-                                                    console.log(this.options)
-                                                },
-                                                _options: {
-                                                    label: 'Lecturer',
-                                                    placeholder: 'Select Lecturer',
-                                                    lecturers: {{ Js::from($lecturers) }},
-                                                    selected: null,
-                                                    get items(){
-                                                        return this.lecturers.map(l => ({label: `${l.first_name} ${l.last_name}`, id: l.id}))
-                                                    }
-                                                }
-                                            }">
-                                            <div>
-                                                @include('personnel.course_appointment.search_field')
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="">
-                                        <div x-data="{
-                                            options: {
-                                                label: 'Assistant',
-                                                placeholder: 'Select Assistant',
-                                                lecturers: {{ Js::from($lecturers) }},
-                                                selected: null,
-                                                get items(){
-                                                    return this.lecturers.map(l => ({label: `${l.first_name} ${l.last_name}`, id: l.id}))
-                                                }
-                                            }
-                                        }">
-                                        <div>
-                                            @include('personnel.course_appointment.search_field')
-                                        </div>
-                                    </div>
+
+                        <div class="mt-4 mb-20">
+                            <span x-text="$store.editCourse.lecturer.id"></span>
+                            <div x-data="{
+                                options: {
+                                    label: 'Lecturer',
+                                    placeholder: 'Select lecturer',
+                                    lecturers: {{ Js::from($lecturers) }},
+                                    selectedId: '$store.editCourse.lecturer.id',
+                                    get items(){
+                                        return this.lecturers.map(l => ({label: `${l.first_name} ${l.last_name}`, id: l.id}))
+                                    }
+                                }
+                            }">
+                                <div>
+                                    @include('personnel.course_appointment.search_field')
                                 </div>
                             </div>
-                            </div>
                         </div>
+
+
+
+
+
                         <div class="mt-5 sm:mt-4 sm:flex sm:flex-row-reverse">
                             <button type="button" class="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-lime-500 text-base font-medium text-white hover:bg-lime-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-lime-400 sm:ml-3 sm:w-auto sm:text-sm">Update</button>
                             <button @click="runCloseModal" type="button" class="mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 sm:mt-0 sm:w-auto sm:text-sm">Cancel</button>
@@ -115,27 +78,57 @@
         <div id="course_appointments">
             @include('personnel.components.course-appointment-list')
         </div>
+
+
+
+
+
+        {{-- <div>
+            <!-- Button to open the modal -->
+            <button @click="isOpen = true">Open Modal</button>
+          
+            <!-- Modal backdrop -->
+            <div x-show="isOpen" class="fixed inset-0 bg-gray-500 opacity-75"></div>
+          
+            <!-- Modal dialog -->
+            <div x-show="isOpen" class="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-white rounded-lg p-6">
+              <!-- Modal header -->
+              <div class="flex justify-between items-center mb-3">
+                <h2 class="text-lg font-medium">Modal Title</h2>
+                <button @click="isOpen = false" class="text-gray-500 hover:text-gray-600 focus:outline-none">
+                  <svg class="h-6 w-6 fill-current" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                    <title>Close</title>
+                    <path d="M14.348 14.849c-.585.585-1.536.585-2.121 0L10 12.121l-2.828 2.828c-.585.585-1.536.585-2.121 0-.586-.585-.586-1.536 0-2.121L7.879 10 5.051 7.172c-.586-.585-.586-1.536 0-2.121.585-.585 1.536-.585 2.121 0L10 7.879l2.828-2.828c.585-.585 1.536-.585 2.121 0 .585.585.585 1.536 0 2.121L12.121 10l2.828 2.828c.585.585.585 1.536 0 2.121z"/>
+                  </svg>
+                </button>
+              </div>
+              <!-- Modal body -->
+              <p>Modal content goes here.</p>
+            </div>
+          </div> --}}
+
     </div>
 @push('scripts')
 <script>
-    //  document.addEventListener('alpine:init', () => {
-    //     // Alpine.store('openModal', false)
-    //     // Alpine.store('selectedAssistant', new Object())
-    //     // Alpine.store('courseAppointments', {{ Js::from($semesterCourses) }})
-    //     // Alpine.store('selectedLecturer', new Object())
+    document.addEventListener('alpine:init', () => {
+        Alpine.store('editCourse', new Object())
+        // Alpine.store('selected', new Object())
+        // Alpine.store('selectedAssistant', new Object())
+        // Alpine.store('courseAppointments', {{ Js::from($semesterCourses) }})
+        // Alpine.store('selectedLecturer', new Object())
+        // Alpine.store('loading', true)
 
-    //     // Alpine.store('canSubmit', () => {
-    //     //     return Alpine.store('selected')?.id && Alpine.store('selectedLecturer')?.id;
-    //     // })
-    // })
+        // Alpine.store('canSubmit', () => {
+        //     return Alpine.store('selected')?.id && Alpine.store('selectedLecturer')?.id;
+        // })
+    })
     function loadCourseAppointments(){
         return{
             openModal: false,
-            editCourse: null,
             showEditModal(course){
                 this.openModal = true;
-                this.editCourse = course;
-                console.log(this.editCourse)
+                this.$store.editCourse = course;
+                console.log(this.$store.editCourse)
                 this.$nextTick(() => {
                     this.searchingLecturers = false;
                     this.searchingAssistants = false;

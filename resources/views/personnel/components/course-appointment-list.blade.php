@@ -68,7 +68,7 @@
                                                 @svg('icons/trash')
                                             </button>                                   
 
-                                            <button x-on:click="showEditModal(course);" type="button" class="text-orange-600 hover:text-orange-900">
+                                            <button x-on:click="showEditModal(course)" type="button" class="text-orange-600 hover:text-orange-900">
                                                 @svg('icons/edit')
                                             </button>
                                         </div>
