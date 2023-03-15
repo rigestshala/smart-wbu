@@ -20,6 +20,7 @@ use App\Http\Controllers\AdmissionController;
 use App\Http\Controllers\AttendanceController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\CourseRegistrationController;
 use App\Http\Controllers\FeeController;
 use App\Http\Controllers\EvaluationController;
 use App\Http\Controllers\PrintController;
@@ -135,6 +136,15 @@ Route::middleware(['auth'])->group(function () {
     'image' => '[a-zA-z0-9]+',
     'dim' => 'thumb|mid|detail|big|orig'
   ]);
+
+
+
+  Route::middleware(['student'])->group(function () {
+    Route::get('course_registration', [CourseRegistrationController::class, 'index'])->name('course.registration.index');
+    Route::post('course_registration/store', [CourseRegistrationController::class, 'store'])->name('course.registration.store');
+    Route::delete('course_registration/{course}',[CourseRegistrationController::class, 'destroy'])->name('course.registration.destroy');
+  
+  });
 });
 
 Auth::routes(['register' => false]);
@@ -168,5 +178,4 @@ Route::get('/study-program/{studyProgram}/course/{id}/versions',[StudyProgramCon
 Route::get('/study-program/{studyProgram}/course/{course}/version/show',[StudyProgramController::class, 'showCourse'])->name("course.version.show");
 
 
-
-
+//Course registrations

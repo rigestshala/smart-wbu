@@ -164,6 +164,10 @@ class Student extends Model
         return $allAttendedSemesters->max();
     }
 
+    public function getIsNewAttribute(){
+        return $this->semester_count < 2;
+    }
+
     public function getProgramLangsAttribute()
     {
         //returns the closest start year of program lang to the student's registration year

@@ -1,6 +1,6 @@
 <x-layout>
+  {{-- {{ Js::from( app('courseRegistration') ) }} --}}
 @can('personnel')
-{{-- {{ dd(env('WITH_FOREIGN_KEYS')) }} --}}
 <div x-data="{ modalOpen: false, selected: 'personal' }" x-cloak>
   <div class="h-full flex">
       <div class="flex flex-col min-w-0 flex-1 overflow-hidden">

@@ -143,7 +143,6 @@ class PersonnelCourseController extends Controller
             ]);
         }
 
-        // TODO: Take into account students of course; show error if trying to delete course with students;
         $courses = Course::query()
             ->where('version_id', $course->version_id)
             ->where('section_order', '>', $course->section_order)
