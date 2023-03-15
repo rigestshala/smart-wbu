@@ -141,10 +141,15 @@ Route::middleware(['auth'])->group(function () {
 
   Route::middleware(['student'])->group(function () {
     Route::get('course_registration', [CourseRegistrationController::class, 'index'])->name('course.registration.index');
-    Route::post('course_registration/store', [CourseRegistrationController::class, 'store'])->name('course.registration.store');
-    Route::delete('course_registration/{course}',[CourseRegistrationController::class, 'destroy'])->name('course.registration.destroy');
-  
+    Route::post('course_registration/store_course', [CourseRegistrationController::class, 'storeCourse']);
+    Route::delete('course_registration/{course}',[CourseRegistrationController::class, 'destroy']);
+
+    Route::post('course_registration/store_registration', [CourseRegistrationController::class, 'storeCourseRegistration'])->name('course.registration.store');
   });
+
+  Route::get('advisor/course_registration', [CourseRegistrationController::class, 'index'])->name('advisor.course.registration.index');
+  Route::post('advisor/course_registration/store', [CourseRegistrationController::class, 'store']);
+  Route::delete('advisor/course_registration/{course}',[CourseRegistrationController::class, 'destroy']);  
 });
 
 Auth::routes(['register' => false]);

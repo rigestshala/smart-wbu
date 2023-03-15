@@ -10,8 +10,22 @@ class StudentCourseRegistration extends Model
 {
     use HasFactory, SoftDeletes;
 
+    protected $fillable = [
+        'student_id',
+        'semester_id',
+        'study_program_id',
+        'approval_status',
+        'updated_by',
+        'course_list_status',
+    ];
+
     public function semester(): \Illuminate\Database\Eloquent\Relations\BelongsTo
     {
         return $this->belongsTo(Semester::class);
+    }
+
+    public function messages(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(StudentCourseRegistrationMessage::class, 'student_course_reg_id');
     }
 }

@@ -1,6 +1,5 @@
 <x-layout title="Course Registration">
 <div x-data="main()">
-    <span x-text="JSON.stringify(selectedCourse)"></span>
     <div class="sm:flex sm:items-center">
       <div class="sm:flex-auto">
             <select x-on:change="addCourse()" name="location" x-model="selectedCourseId" class="mt-1 xl:max-w-xl block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md">
@@ -13,7 +12,7 @@
             </select>
         </div>
       <div class="mt-4 sm:mt-0 sm:ml-16 sm:flex-none">
-        <button type="button" class="inline-flex items-center justify-center rounded-md border border-transparent bg-lime-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-lime-700 focus:outline-none focus:ring-2 focus:ring-lime-500 focus:ring-offset-2 sm:w-auto">
+        <button x-on:click="sendToAdvisor()" type="button" class="inline-flex items-center justify-center rounded-md border border-transparent bg-lime-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-lime-700 focus:outline-none focus:ring-2 focus:ring-lime-500 focus:ring-offset-2 sm:w-auto">
             <span>@svg('icons/airplane', 'h5 w-5 mr-1')</span>
             Send to Advisor
         </button>
@@ -42,8 +41,8 @@
                     <td class="hidden px-3 py-4 text-sm text-gray-500 lg:table-cell" x-text="course.ects"></td>
                     <td class="hidden px-3 py-4 text-sm text-gray-500 lg:table-cell" x-text="course.credit"></td>
                     <td class="py-4 pl-3 pr-4 text-right text-sm font-medium">
-                        <button x-on:click="deleteCourse(course.id)" class="text-red-600 hover:text-red-700">
-                            @svg('icons/trash', 'h5 w-5')
+                        <button x-on:click="deleteCourse(course.id)" class="text-red-600 p-0.5 rounded-md hover:bg-red-600 hover:text-white">
+                            @svg('icons/trash', 'h-5 w-5')
                         </button>
                     </td>
                 </tr>
@@ -74,7 +73,7 @@ function main(){
                     icon: 'error',
                 })
             } else {
-                axios.post('course_registration/store', {
+                axios.post('course_registration/store_course', {
                     course_id: this.selectedCourseId
                 })
                 .then(response => {
@@ -114,6 +113,41 @@ function main(){
                 console.error(error);
             });
         },
+        async sendToAdvisor() {
+            const { value: text } = await Swal.fire({
+                input: 'textarea',
+                title: 'Send to Advisor!',
+                html: "<div style='text-align:left; font-size:0.7rem; background-color:#fde68a; padding:10px; margin-bottom:2px;'>After sending your course list to your advisor, your advisor will review your course list. <br> If he/she approves it, <span style='font-weight:bold;'> you won't be able to change it again.</span></div>" +
+                    "<div style='text-align:left; font-size:0.7rem; background-color:#fde68a; padding:10px;'>You have to get approval of your advisor before the course registration period ends. <br> <span style='font-weight:bold;'> So, please follow your e-mail notifications.</span></div>",
+                inputPlaceholder: 'Type your message to advisor here...',
+                inputAttributes: {
+                    'required': true,
+                },
+                showCancelButton: true,
+                inputValidator: (value) => {
+                    if (!value) {
+                        return 'Please enter a message.';
+                    }
+                }
+            })
+            if (text != null) {
+                axios.post("{{ route('course.registration.store') }}", {
+                        message: text
+                })
+                .then(response => {
+                    Swal.fire({
+                        position: 'center',
+                        timer: 2000,
+                        showConfirmButton: false,
+                        title: response.data.title,
+                        icon: response.data.type,
+                    })
+                })
+                .catch(error => {
+                    console.error(error);
+                });
+            }
+        }
     }
 }
 </script>
