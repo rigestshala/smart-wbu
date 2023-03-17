@@ -36,11 +36,24 @@ class CourseRegistrationController extends Controller
         $studentCourses = $this->getStudentCourses();
 
         $hasPermission = $this->checkForPermission();
+
         $courseRegistrationStatus = $this->getCourseRegistrationStatus();
 
-        // ->where('version_id', $version)->get()->map(fn($c) => "{$c->code} - {$c->section_order} / {$c->name}"))
+        $registration = StudentCourseRegistration::where([
+            'student_id' => $this->student->id,
+            'semester_id' => app('currentSemester')->id,
+            'study_program_id' => $this->student->studyProgram->id,
+            'updated_by' => 'advisor',
+        ])
+        ->whereIn('approval_status', ['approved', 'rejected'])
+        ->first();
 
-        return view('students.course_registrations.index', compact('courses', 'studentCourses', 'hasPermission', 'courseRegistrationStatus'));
+        $advisorMessage = null;
+        if($registration){
+            $advisorMessage = $registration->messages->where('message_from', 'advisor')->last();
+        }
+
+        return view('students.course_registrations.index', compact('courses', 'studentCourses', 'hasPermission', 'courseRegistrationStatus', 'advisorMessage'));
 
     }
 
@@ -92,7 +105,9 @@ class CourseRegistrationController extends Controller
                     'updated_by' => 'student',
                 ]);
 
-            $registration->messages()->update([
+            $registration->messages()->create([
+                'student_course_reg_id' => $registration->id,
+                'message_from' => 'student',
                 'message' => $request->input('message'),
                 'message_date' => Carbon::now(),
                 'message_status' => 'waiting',

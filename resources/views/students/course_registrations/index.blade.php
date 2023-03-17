@@ -1,6 +1,6 @@
 <x-layout title="Course Registration">
 <div x-data="main()">
-    {{-- <span x-text="JSON.stringify(hasPermission)"></span> --}}
+    {{-- <span x-text="JSON.stringify(advisorMessage != null)"></span> --}}
     <template x-if="courseRegistrationStatus == 'waiting'">
         <div class="flex p-4 mb-1 text-sm text-yellow-800 border border-yellow-300 rounded-lg bg-yellow-50 dark:bg-gray-800 dark:text-yellow-300 dark:border-yellow-800" role="alert">
             <svg aria-hidden="true" class="flex-shrink-0 inline w-5 h-5 mr-3" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
@@ -11,7 +11,7 @@
         </div>
     </template>
     <template x-if="courseRegistrationStatus == 'approved'">
-        <div class="flex p-4 mb-1 text-sm text-green-800 border border-green-300 rounded-lg bg-green-50 dark:bg-gray-800 dark:text-green-400 dark:border-green-800" role="alert">
+        <div class="flex p-4 mb-3 text-sm text-green-800 border border-green-300 rounded-lg bg-green-50 dark:bg-gray-800 dark:text-green-400 dark:border-green-800" role="alert">
             @svg('icons/check-solid-circle', 'h-5 w-5 text-green-400 mr-2')
             <span class="sr-only">Info</span>
             <div>
@@ -25,6 +25,18 @@
             <span class="sr-only">Info</span>
             <div>
               <span class="font-medium">Danger alert!</span> Your advisor has rejected your course list. Change a few things up and try submitting again.
+            </div>
+        </div>
+    </template>
+    <template x-if="advisorMessage">
+        <div class="flex p-4 mb-3 text-sm text-blue-800 border border-blue-300 rounded-lg bg-blue-50 dark:bg-gray-800 dark:text-blue-400 dark:border-blue-800" role="alert">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5 mr-2">
+                <path fill-rule="evenodd" d="M12 2.25c-2.429 0-4.817.178-7.152.521C2.87 3.061 1.5 4.795 1.5 6.741v6.018c0 1.946 1.37 3.68 3.348 3.97.877.129 1.761.234 2.652.316V21a.75.75 0 001.28.53l4.184-4.183a.39.39 0 01.266-.112c2.006-.05 3.982-.22 5.922-.506 1.978-.29 3.348-2.023 3.348-3.97V6.741c0-1.947-1.37-3.68-3.348-3.97A49.145 49.145 0 0012 2.25zM8.25 8.625a1.125 1.125 0 100 2.25 1.125 1.125 0 000-2.25zm2.625 1.125a1.125 1.125 0 112.25 0 1.125 1.125 0 01-2.25 0zm4.875-1.125a1.125 1.125 0 100 2.25 1.125 1.125 0 000-2.25z" clip-rule="evenodd" />
+            </svg>                   
+            <div>
+            <span>Message from advisor:</span> 
+            <span class="relative mx-3 text-sm font-medium bg-white py-2 px-4 shadow rounded-xl" x-text="advisorMessage.message"></span>
+            <span class="text-xs" x-text="diffForHumans(advisorMessage.created_at)"></span>
             </div>
         </div>
     </template>
@@ -98,7 +110,13 @@ function main(){
        studentCourses: {{ Js::from($studentCourses) }},
        hasPermission: {{ Js::from($hasPermission) }},
        courseRegistrationStatus: {{ Js::from($courseRegistrationStatus) }},
+       advisorMessage: {{ Js::from($advisorMessage) }},
        selectedCourseId: null,
+       diffForHumans(date) {
+            const dateObj = moment(date);
+            const relativeTimeString = dateObj.fromNow();
+            return relativeTimeString;
+        },
        get selectedCourse(){
             return this.courses.find(course => course.id == this.selectedCourseId);
        },
@@ -178,6 +196,7 @@ function main(){
                 .then(response => {
                     this.hasPermission = false,
                     this.courseRegistrationStatus = 'waiting';
+                    this.advisorMessage = null;
                     Swal.fire({
                         position: 'center',
                         timer: 2000,

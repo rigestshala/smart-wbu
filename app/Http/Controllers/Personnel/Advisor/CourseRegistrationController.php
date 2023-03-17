@@ -36,12 +36,26 @@ class CourseRegistrationController extends Controller
         $studentCourses = $this->getStudentCourses($student);
 
         $courseRegistrationStatus = $this->getCourseRegistrationStatus($student);
+
         $hasPermission = $this->checkForPermission($student);
 
+        $registration = StudentCourseRegistration::where([
+            'student_id' => $student->id,
+            'semester_id' => app('currentSemester')->id,
+            'study_program_id' => $student->studyProgram->id,
+            'approval_status'=> 'waiting',
+            'updated_by' => 'student',
+        ])
+        ->first();
 
-        // ->where('version_id', $version)->get()->map(fn($c) => "{$c->code} - {$c->section_order} / {$c->name}"))
+       
 
-        return view('personnel.advisor.course_registrations.show', compact('courses', 'studentCourses', 'hasPermission', 'student', 'courseRegistrationStatus'));
+        $studentMessage = null;
+        if($registration){
+            $studentMessage = $registration->messages->where('message_from', 'student')->last();
+        }
+
+        return view('personnel.advisor.course_registrations.show', compact('courses', 'studentCourses', 'hasPermission', 'student', 'courseRegistrationStatus', 'studentMessage'));
 
     }
 
