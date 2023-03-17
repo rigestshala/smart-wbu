@@ -1,8 +1,37 @@
 <x-layout title="Course Registration">
 <div x-data="main()">
+    {{-- <span x-text="JSON.stringify(hasPermission)"></span> --}}
+    <template x-if="courseRegistrationStatus == 'waiting'">
+        <div class="flex p-4 mb-1 text-sm text-yellow-800 border border-yellow-300 rounded-lg bg-yellow-50 dark:bg-gray-800 dark:text-yellow-300 dark:border-yellow-800" role="alert">
+            <svg aria-hidden="true" class="flex-shrink-0 inline w-5 h-5 mr-3" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
+            <span class="sr-only">Info</span>
+            <div>
+              <span class="font-medium">Warning alert!</span> You have sent your course list to advisor. Wait for your advisor response.
+            </div>
+        </div>
+    </template>
+    <template x-if="courseRegistrationStatus == 'approved'">
+        <div class="flex p-4 mb-1 text-sm text-green-800 border border-green-300 rounded-lg bg-green-50 dark:bg-gray-800 dark:text-green-400 dark:border-green-800" role="alert">
+            @svg('icons/check-solid-circle', 'h-5 w-5 text-green-400 mr-2')
+            <span class="sr-only">Info</span>
+            <div>
+                <span class="font-medium">Success alert!</span> Your advisor has approved your course list. Course registration is successful.
+            </div>
+        </div>
+    </template>
+    <template x-if="courseRegistrationStatus == 'rejected'">
+        <div class="flex p-4 mb-4 text-sm text-red-800 border border-red-300 rounded-lg bg-red-50 dark:bg-gray-800 dark:text-red-400 dark:border-red-800" role="alert">
+            <svg aria-hidden="true" class="flex-shrink-0 inline w-5 h-5 mr-3" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
+            <span class="sr-only">Info</span>
+            <div>
+              <span class="font-medium">Danger alert!</span> Your advisor has rejected your course list. Change a few things up and try submitting again.
+            </div>
+        </div>
+    </template>
     <div class="sm:flex sm:items-center">
       <div class="sm:flex-auto">
-            <select x-on:change="addCourse()" name="location" x-model="selectedCourseId" class="mt-1 xl:max-w-xl block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md">
+        <template x-if="hasPermission">
+            <select x-on:change="addCourse()" name="location" x-model="selectedCourseId" class="mt-1 xl:max-w-xl block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md">
               <template x-if="!selectedCourseId">
                 <option selected disabled>Select Course</option>
               </template>
@@ -10,15 +39,18 @@
                 <option x-bind:value="course.id" x-text="course.code+'-'+course.section_order+' / '+course.name"></option>
               </template>
             </select>
-        </div>
+        </template>
+       </div>
       <div class="mt-4 sm:mt-0 sm:ml-16 sm:flex-none">
-        <button x-on:click="sendToAdvisor()" type="button" class="inline-flex items-center justify-center rounded-md border border-transparent bg-lime-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-lime-700 focus:outline-none focus:ring-2 focus:ring-lime-500 focus:ring-offset-2 sm:w-auto">
-            <span>@svg('icons/airplane', 'h5 w-5 mr-1')</span>
-            Send to Advisor
-        </button>
+        <template x-if="hasPermission">
+            <button x-on:click="sendToAdvisor()" type="button" class="inline-flex items-center justify-center rounded-md border border-transparent bg-lime-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-lime-700 focus:outline-none focus:ring-2 focus:ring-lime-500 focus:ring-offset-2 sm:w-auto">
+                <span>@svg('icons/airplane', 'h-5 w-5 mr-1')</span>
+                Send to Advisor
+            </button>
+        </template>
       </div>
     </div>
-    <div class="-mx-4 mt-8 overflow-hidden shadow ring-1 ring-black ring-opacity-5 sm:-mx-6 md:mx-0 md:rounded-lg">
+    <div class="-mx-4 mt-4 overflow-hidden shadow ring-1 ring-black ring-opacity-5 sm:-mx-6 md:mx-0 md:rounded-lg">
       <table class="min-w-full divide-y divide-gray-300">
         <thead class="bg-gray-50">
           <tr>
@@ -41,9 +73,16 @@
                     <td class="hidden px-3 py-4 text-sm text-gray-500 lg:table-cell" x-text="course.ects"></td>
                     <td class="hidden px-3 py-4 text-sm text-gray-500 lg:table-cell" x-text="course.credit"></td>
                     <td class="py-4 pl-3 pr-4 text-right text-sm font-medium">
-                        <button x-on:click="deleteCourse(course.id)" class="text-red-600 p-0.5 rounded-md hover:bg-red-600 hover:text-white">
-                            @svg('icons/trash', 'h-5 w-5')
-                        </button>
+                        <template x-if="!hasPermission">
+                            <button disabled class="text-gray-400 p-0.5">
+                                @svg('icons/trash', 'h-5 w-5')
+                            </button>
+                        </template>
+                        <template x-if="hasPermission">
+                            <button x-on:click="deleteCourse(course.id)" type="button" class="text-red-600 p-0.5 rounded-md hover:bg-red-600 hover:text-white">
+                                @svg('icons/trash', 'h-5 w-5')
+                            </button>
+                        </template>
                     </td>
                 </tr>
             </template>
@@ -57,6 +96,8 @@ function main(){
     return{
        courses: {{ Js::from($courses) }},
        studentCourses: {{ Js::from($studentCourses) }},
+       hasPermission: {{ Js::from($hasPermission) }},
+       courseRegistrationStatus: {{ Js::from($courseRegistrationStatus) }},
        selectedCourseId: null,
        get selectedCourse(){
             return this.courses.find(course => course.id == this.selectedCourseId);
@@ -73,7 +114,7 @@ function main(){
                     icon: 'error',
                 })
             } else {
-                axios.post('course_registration/store_course', {
+                axios.post("{{ route('course.registration.storeCourse') }}", {
                     course_id: this.selectedCourseId
                 })
                 .then(response => {
@@ -135,6 +176,8 @@ function main(){
                         message: text
                 })
                 .then(response => {
+                    this.hasPermission = false,
+                    this.courseRegistrationStatus = 'waiting';
                     Swal.fire({
                         position: 'center',
                         timer: 2000,

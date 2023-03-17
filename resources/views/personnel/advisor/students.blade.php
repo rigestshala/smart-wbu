@@ -11,30 +11,10 @@
                         <th scope="col" class="py-1.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-6">Name & Email</th>
                         <th scope="col" class="px-3 py-1.5 text-left text-sm font-semibold text-gray-900">Student No.</th>
                         <th scope="col" class="px-3 py-1.5 text-left text-sm font-semibold text-gray-900">Program</th>
-                        <th scope="col" class="px-3 py-1.5 text-left text-sm font-semibold text-gray-900">
-                            Status
-                            <select id="status" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-0.5">
-                                <option selected value="all">filter</option>
-                                <option value="US">option</option>
-                                <option value="US">option</option>
-                                <option value="US">option</option>
-                                <option value="US">option</option>
-                            </select>
-                        </th>
-                        <th scope="col" class="px-3 py-1.5 text-left text-sm font-semibold text-gray-900">
-                           
-                            <div class="pl-0.5 pb-0.5 shrink-0">Reg. Year </div> 
-                            <select id="years" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-0.5"
-                            x-model="selectedFilterYear">
-                                <option selected value="all">all years</option>
-                                <template x-for="year in availableYears">
-                                    <option x-bind:value="year" x-text="year"></option>
-                                </template>
-                            </select>
-                        </th>
-                        <th scope="col" class="relative py-1.5 pl-3 pr-4 sm:pr-6">
-                            <span class="sr-only">Edit</span>
-                        </th>
+                        <th scope="col" class="px-3 py-1.5 text-left text-sm font-semibold text-gray-900">Status</th>
+                        <th scope="col" class="px-3 py-1.5 text-left text-sm font-semibold text-gray-900">Reg. Year</th>
+                        <th scope="col" class="px-3 py-1.5 text-left text-sm font-semibold text-gray-900">Details</th>
+                        <th scope="col" class="px-3 py-1.5 text-left text-sm font-semibold text-gray-900">Reg Status</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-gray-200 bg-white">
@@ -65,6 +45,9 @@
                             <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500" x-text="new Date(student.reg_date).getFullYear()"></td>
                             <td class="relative whitespace-nowrap py-4 pl-3 pr-4 text-right text-sm font-medium sm:pr-6">
                                 <a x-on:click="window.location='/advisor/student/' +student.id" class="hover:cursor-pointer text-indigo-600 hover:text-indigo-900">Details<span class="sr-only">, Lindsay Walton</span></a>
+                            </td>
+                            <td>
+                                <a x-bind:href="`/advisor/course_registration/${student.number}`">Course Registration</a>
                             </td>
                         </tr>
                     </template>
