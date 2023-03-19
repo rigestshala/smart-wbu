@@ -22,14 +22,11 @@ class StudentCourseRegistrationConnector extends Connector
             'student_course_reg_id' => 'id',
             'student_id' => 'student_id',
             'semester_id' => 'semester_id',
-            'program_rel_id' => 'study_program_id',
-            'approval_status' => $this->oneIsApproved('approval_status'),
-            'updated_by' => $this->oneIsStudent('updated_by'),
+            'approval_status' => $this->oneIsApproved('course_reg_status'),
+            'updated_by' => $this->oneIsStudent('course_reg_updated_by'),
+            'add_drop' => $this->oneIsApprovedAddDrop('add_drop_status'),
+            'add_drop_status' => $this->zeroIsAdvisor('add_drop_updated_by'),
             'deletedflag' => $this->trueIsNow('deleted_at'),
-            'course_list_status' => $this->zeroIsInactive('course_list_status'),
-            'add_drop' => 'add_drop',
-            'add_drop_status' => 'add_drop_status',
-            'add_drop_update_date' => $this->isDate('add_drop_update_date'),
         ];
     }
 }

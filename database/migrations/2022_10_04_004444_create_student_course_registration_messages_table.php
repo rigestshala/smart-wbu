@@ -17,10 +17,9 @@ return new class extends Migration
         Schema::create('student_course_registration_messages', function (Blueprint $table) {
             $table->id();
             $table->integer('student_course_reg_id');
-            $table->string('message_from');
+            $table->enum('message_from', ['student', 'advisor']);
             $table->text('message')->nullable();
-            $table->date('message_date')->default(Carbon::now());
-            $table->string('message_status')->nullable();
+            $table->enum('message_status', ['approved', 'waiting', 'rejected']);
 
             $table->timestamps();
             $table->softDeletes();

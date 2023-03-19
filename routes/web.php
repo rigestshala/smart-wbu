@@ -145,12 +145,24 @@ Route::middleware(['auth'])->group(function () {
     Route::delete('course_registration/{course}',[App\Http\Controllers\Student\CourseRegistrationController::class, 'destroy'])->name('course.registration.delete');
 
     Route::post('course_registration/store_registration', [App\Http\Controllers\Student\CourseRegistrationController::class, 'storeCourseRegistration'])->name('course.registration.store');
+
+
+    Route::get('course_add_drop', [App\Http\Controllers\Student\CourseAddDropController::class, 'index'])->name('course.addDrop.index');
+    Route::post('course_add_drop/store_course', [App\Http\Controllers\Student\CourseAddDropController::class, 'storeCourse'])->name('course.addDrop.storeCourse');
+    Route::delete('course_add_drop/{course}',[App\Http\Controllers\Student\CourseAddDropController::class, 'destroy'])->name('course.addDrop.delete');
+
+    Route::post('course_add_drop/store_registration', [App\Http\Controllers\Student\CourseAddDropController::class, 'storeCourseRegistration'])->name('course.addDrop.store');
   });
 
   Route::get('advisor/course_registration/{student:number}', [App\Http\Controllers\Personnel\Advisor\CourseRegistrationController::class, 'show'])->name('advisor.course.registration.show');
   Route::post('advisor/course_registration/{student:number}/store_course', [App\Http\Controllers\Personnel\Advisor\CourseRegistrationController::class, 'storeCourse'])->name('advisor.course.registration.storeCourse');
   Route::post('advisor/course_registration/{student:number}/store', [App\Http\Controllers\Personnel\Advisor\CourseRegistrationController::class, 'storeCourseRegistration']);
   Route::delete('advisor/course_registration/{student:number}/{course}',[App\Http\Controllers\Personnel\Advisor\CourseRegistrationController::class, 'destroy'])->name('advisor.course.registration.delete');;  
+ 
+  Route::get('advisor/course_add_drop/{student:number}', [App\Http\Controllers\Personnel\Advisor\CourseAddDropController::class, 'show'])->name('advisor.course.addDrop.show');
+  Route::post('advisor/course_add_drop/{student:number}/store_course', [App\Http\Controllers\Personnel\Advisor\CourseAddDropController::class, 'storeCourse'])->name('advisor.course.addDrop.storeCourse');
+  Route::post('advisor/course_add_drop/{student:number}/store', [App\Http\Controllers\Personnel\Advisor\CourseAddDropController::class, 'storeCourseRegistration']);
+  Route::delete('advisor/course_add_drop/{student:number}/{course}',[App\Http\Controllers\Personnel\Advisor\CourseAddDropController::class, 'destroy'])->name('advisor.course.addDrop.delete');;  
 });
 
 Auth::routes(['register' => false]);

@@ -19,7 +19,6 @@ class StudentCourseRegistrationMessageConnector extends Connector
             'student_course_reg_id' => 'student_course_reg_id',
             'message_from' => $this->oneIsStudent('message_from'),
             'message' => 'message',
-            'message_date' => 'message_date',
             'message_status' => $this->oneIsApproved('message_status'),
             'deletedflag' => $this->trueIsNow('deleted_at'),
         ];

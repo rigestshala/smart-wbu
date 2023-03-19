@@ -16,14 +16,11 @@ return new class extends Migration
         Schema::create('student_course_registrations', function (Blueprint $table) {
             $table->id();
             $table->integer('student_id')->unsigned();
-            $table->integer('semester_id')->unsigned();
-            $table->integer('study_program_id')->unsigned();
-            $table->string('approval_status')->default('waiting');
-            $table->string('updated_by')->default('student');
-            $table->string('course_list_status')->default('inactive');
-            $table->string('add_drop')->default(0);
-            $table->string('add_drop_status')->default(0);
-            $table->date('add_drop_update_date')->nullable()->default(null);
+            $table->tinyInteger('semester_id')->unsigned();
+            $table->enum('course_reg_status', ['approved', 'waiting', 'rejected']);
+            $table->enum('course_reg_updated_by', ['advisor', 'student']);
+            $table->enum('add_drop_status', ['approved', 'waiting', 'rejected'])->nullable()->default(null);
+            $table->enum('add_drop_updated_by', ['advisor', 'student'])->nullable()->default(null);
 
             $table->timestamps();
             $table->softDeletes();
@@ -31,7 +28,6 @@ return new class extends Migration
             if(env('WITH_FOREIGN_KEYS')){
                 $table->foreign('student_id')->references('id')->on('students')->onDelete('set null');
                 $table->foreign('semester_id')->references('id')->on('semesters')->onDelete('set null');
-                $table->foreign('study_program_id')->references('id')->on('study_programs')->onDelete('set null');
             }
         });
     }

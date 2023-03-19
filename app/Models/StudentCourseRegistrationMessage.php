@@ -14,7 +14,6 @@ class StudentCourseRegistrationMessage extends Model
         'student_course_reg_id',
         'message_from',
         'message',
-        'message_date',
         'message_status',
     ];
 

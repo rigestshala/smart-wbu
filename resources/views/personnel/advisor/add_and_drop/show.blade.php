@@ -1,9 +1,39 @@
-<x-layout title="Course Registration">
+<x-layout :title="'Course Registration for ' . $student->fullName ">
 <div x-data="main()">
     {{-- <span x-text="JSON.stringify(hasPermission)"></span> --}}
+    <template x-if="addDropStatus == 'approved'">
+        <div class="flex p-4 mb-1 text-sm text-green-800 border border-green-300 rounded-lg bg-green-50 dark:bg-gray-800 dark:text-green-400 dark:border-green-800" role="alert">
+            @svg('icons/check-solid-circle', 'h-5 w-5 text-green-400 mr-2')
+            <span class="sr-only">Info</span>
+            <div>
+                <span class="font-medium">Success alert!</span> You have already approved the course list of this student. Course registration is successful.
+            </div>
+        </div>
+    </template>
+    <template x-if="addDropStatus == 'rejected'">
+        <div class="flex p-4 mb-1 text-sm text-yellow-800 border border-yellow-300 rounded-lg bg-yellow-50 dark:bg-gray-800 dark:text-yellow-300 dark:border-yellow-800" role="alert">
+            <svg aria-hidden="true" class="flex-shrink-0 inline w-5 h-5 mr-3" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
+            <span class="sr-only">Info</span>
+            <div>
+              <span class="font-medium">Warning alert!</span> You have rejected course list for this student. Wait until student sends updated course list again.
+            </div>
+        </div>
+    </template>
+    <template x-if="studentMessage">
+        <div class="flex p-4 mb-3 text-sm text-blue-800 border border-blue-300 rounded-lg bg-blue-50 dark:bg-gray-800 dark:text-blue-400 dark:border-blue-800" role="alert">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5 mr-2">
+                <path fill-rule="evenodd" d="M12 2.25c-2.429 0-4.817.178-7.152.521C2.87 3.061 1.5 4.795 1.5 6.741v6.018c0 1.946 1.37 3.68 3.348 3.97.877.129 1.761.234 2.652.316V21a.75.75 0 001.28.53l4.184-4.183a.39.39 0 01.266-.112c2.006-.05 3.982-.22 5.922-.506 1.978-.29 3.348-2.023 3.348-3.97V6.741c0-1.947-1.37-3.68-3.348-3.97A49.145 49.145 0 0012 2.25zM8.25 8.625a1.125 1.125 0 100 2.25 1.125 1.125 0 000-2.25zm2.625 1.125a1.125 1.125 0 112.25 0 1.125 1.125 0 01-2.25 0zm4.875-1.125a1.125 1.125 0 100 2.25 1.125 1.125 0 000-2.25z" clip-rule="evenodd" />
+            </svg>                   
+            <div>
+            <span>Message from student:</span> 
+            <span class="relative mx-3 text-sm font-medium bg-white py-2 px-4 shadow rounded-xl" x-text="studentMessage.message"></span>
+            <span class="text-xs" x-text="diffForHumans(studentMessage.created_at)"></span>
+            </div>
+        </div>
+    </template>
     <div class="sm:flex sm:items-center">
       <div class="sm:flex-auto">
-        <template x-if="!hasPermission">
+        <template x-if="addDropStatus == 'waiting'">
             <select x-on:change="addCourse()" name="location" x-model="selectedCourseId" class="mt-1 xl:max-w-xl block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md">
               <template x-if="!selectedCourseId">
                 <option selected disabled>Select Course</option>
@@ -15,17 +45,17 @@
         </template>
        </div>
       <div class="mt-4 sm:mt-0 sm:ml-16 sm:flex-none">
-        <template x-if="hasPermission">
-            <button type="button" disabled class="inline-flex items-center justify-center rounded-md border border-transparent bg-amber-500 px-4 py-2 text-sm font-medium text-white shadow-sm sm:w-auto">
-                <span>@svg('icons/clock', 'h-5 w-5 mr-1')</span>
-                Waiting Approval
-            </button>
-        </template>
-        <template x-if="!hasPermission">
-            <button x-on:click="sendToAdvisor()" type="button" class="inline-flex items-center justify-center rounded-md border border-transparent bg-lime-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-lime-700 focus:outline-none focus:ring-2 focus:ring-lime-500 focus:ring-offset-2 sm:w-auto">
-                <span>@svg('icons/airplane', 'h-5 w-5 mr-1')</span>
-                Send to Advisor
-            </button>
+        <template x-if="addDropStatus == 'waiting'">
+            <div class="flex gap-3">
+                <button x-on:click="updateStatus('approved')" type="button" class="inline-flex items-center justify-center rounded-md border border-transparent bg-lime-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-lime-700 focus:outline-none focus:ring-2 focus:ring-lime-500 focus:ring-offset-2 sm:w-auto">
+                    <span>@svg('icons/check-solid', 'h-5 w-5 mr-1')</span>
+                    Approve
+                </button>
+                <button x-on:click="updateStatus('rejected')" type="button" class="inline-flex items-center justify-center rounded-md border border-transparent bg-red-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 sm:w-auto">
+                    <span>@svg('icons/cross', 'h-5 w-5 mr-1')</span>
+                    Reject
+                </button>
+            </div>
         </template>
       </div>
     </div>
@@ -52,12 +82,12 @@
                     <td class="hidden px-3 py-4 text-sm text-gray-500 lg:table-cell" x-text="course.ects"></td>
                     <td class="hidden px-3 py-4 text-sm text-gray-500 lg:table-cell" x-text="course.credit"></td>
                     <td class="py-4 pl-3 pr-4 text-right text-sm font-medium">
-                        <template x-if="hasPermission">
+                        <template x-if="addDropStatus != 'waiting'">
                             <button disabled class="text-gray-400 p-0.5">
                                 @svg('icons/trash', 'h-5 w-5')
                             </button>
                         </template>
-                        <template x-if="!hasPermission">
+                        <template x-if="addDropStatus == 'waiting'">
                             <button x-on:click="deleteCourse(course.id)" type="button" class="text-red-600 p-0.5 rounded-md hover:bg-red-600 hover:text-white">
                                 @svg('icons/trash', 'h-5 w-5')
                             </button>
@@ -76,7 +106,14 @@ function main(){
        courses: {{ Js::from($courses) }},
        studentCourses: {{ Js::from($studentCourses) }},
        hasPermission: {{ Js::from($hasPermission) }},
+       addDropStatus: {{ Js::from($addDropStatus) }},
+       studentMessage: {{ Js::from($studentMessage) }},
        selectedCourseId: null,
+       diffForHumans(date) {
+            const dateObj = moment(date);
+            const relativeTimeString = dateObj.fromNow();
+            return relativeTimeString;
+        },
        get selectedCourse(){
             return this.courses.find(course => course.id == this.selectedCourseId);
        },
@@ -92,7 +129,7 @@ function main(){
                     icon: 'error',
                 })
             } else {
-                axios.post('course_registration/store_course', {
+                axios.post("/advisor/course_add_drop/{{ $student->number }}/store_course", {
                     course_id: this.selectedCourseId
                 })
                 .then(response => {
@@ -115,7 +152,7 @@ function main(){
             this.selectedCourseId = null;
         },
         deleteCourse(id) {
-            axios.delete(`course_registration/${id}`)
+            axios.delete(`/advisor/course_add_drop/{{ $student->number }}/${id}`)
             .then(response => {
                 this.studentCourses = response.data.studentCourses,
                 Swal.fire({
@@ -132,13 +169,13 @@ function main(){
                 console.error(error);
             });
         },
-        async sendToAdvisor() {
+        async updateStatus(status) {
             const { value: text } = await Swal.fire({
+                icon: `${status === 'approved' ? 'warning' : 'error'}`,
+                title: `${status === 'approved' ? 'Are you sure to approve?' : 'Are you sure to REJECT?'}`,
+                html: `${status === 'approved' ? "<small>After your approval, you and student won't be able to change courses and attendance period of the student will start by your approval. If you want to approve click <strong>'OK'</strong>, to cancel approval click <strong>'CANCEL'</strong>.</small>" : "<small>After you reject, your student must change the list of courses and send it again.</small>"}`,
                 input: 'textarea',
-                title: 'Send to Advisor!',
-                html: "<div style='text-align:left; font-size:0.7rem; background-color:#fde68a; padding:10px; margin-bottom:2px;'>After sending your course list to your advisor, your advisor will review your course list. <br> If he/she approves it, <span style='font-weight:bold;'> you won't be able to change it again.</span></div>" +
-                    "<div style='text-align:left; font-size:0.7rem; background-color:#fde68a; padding:10px;'>You have to get approval of your advisor before the course registration period ends. <br> <span style='font-weight:bold;'> So, please follow your e-mail notifications.</span></div>",
-                inputPlaceholder: 'Type your message to advisor here...',
+                inputPlaceholder: 'Type your message to student here...',
                 inputAttributes: {
                     'required': true,
                 },
@@ -150,11 +187,14 @@ function main(){
                 }
             })
             if (text != null) {
-                axios.post("{{ route('course.registration.store') }}", {
-                        message: text
+                axios.post("/advisor/course_add_drop/{{ $student->number }}/store", {
+                        message: text,
+                        newStatus: status
                 })
                 .then(response => {
                     this.hasPermission = true,
+                    this.addDropStatus = status;
+                    this.studentMessage = null;
                     Swal.fire({
                         position: 'center',
                         timer: 2000,

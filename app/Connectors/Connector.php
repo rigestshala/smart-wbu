@@ -150,7 +150,7 @@ class Connector
     //this function is for student_course_registrations, approval_status column.
     protected function oneIsApproved($column)
     {
-        return [$column, fn ($status) => $status == 1 ? 'approved' : ($status == 2 ? 'waiting' : 'rejected')];
+        return [$column, fn ($status) => $status == 1 ? 'approved' : ($status == 2 || $status == 0 ? 'waiting' : 'rejected')];
     }
 
     //this function is for student_course_registrations, approval_status column.
@@ -168,7 +168,7 @@ class Connector
     //this function is for semester_course_registrations, type column.
     protected function type($column)
     {
-        return [$column, fn ($type) => $type == 1 ? 'registration' : 'add drop'];
+        return [$column, fn ($type) => $type == 1 ? 'registration' : 'add_drop'];
     }
 
 
@@ -188,5 +188,16 @@ class Connector
     protected function oneIsWaiting($column)
     {
         return [$column, fn ($status) => $status == 1 ? 'waiting' : 'registered'];
+    }
+
+    //this function is for student_course_registrations, add_drop_status column.
+    protected function oneIsApprovedAddDrop($column)
+    {
+        return [$column, fn ($status) => $status == 1 ? 'approved' : null];
+    }
+    //this function is for student_course_registrations, add_drop_status column.
+    protected function zeroIsAdvisor($column)
+    {
+        return [$column, fn ($status) => $status == 1 ? 'advisor' : null];
     }
 }

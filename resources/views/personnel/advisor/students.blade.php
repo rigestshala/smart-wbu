@@ -7,7 +7,7 @@
                 <table class="min-w-full divide-y divide-gray-300">
                 <thead class="bg-gray-50">
                     <tr>
-                        <th scope="col" class="px-3 py-1.5 text-left text-sm font-semibold text-gray-900">No</th>
+                        <th scope="col" class="px-3 py-3 text-left text-sm font-semibold text-gray-900">No</th>
                         <th scope="col" class="py-1.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-6">Name & Email</th>
                         <th scope="col" class="px-3 py-1.5 text-left text-sm font-semibold text-gray-900">Student No.</th>
                         <th scope="col" class="px-3 py-1.5 text-left text-sm font-semibold text-gray-900">Program</th>
@@ -37,17 +37,18 @@
                             <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500" x-text="student.number"></td>
                             <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
                                 <div class="text-gray-900" x-text="student.study_program_name"></div>
-                                <div class="text-gray-500">Optimization</div>
+                                {{-- <div class="text-gray-500">Optimization</div> --}}
                             </td>
                             <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
                                 <span class="inline-flex rounded-full bg-green-100 px-2 text-xs font-semibold leading-5 text-green-800" x-text="student.status"></span>
                             </td>
                             <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500" x-text="new Date(student.reg_date).getFullYear()"></td>
-                            <td class="relative whitespace-nowrap py-4 pl-3 pr-4 text-right text-sm font-medium sm:pr-6">
-                                <a x-on:click="window.location='/advisor/student/' +student.id" class="hover:cursor-pointer text-indigo-600 hover:text-indigo-900">Details<span class="sr-only">, Lindsay Walton</span></a>
+                            <td class="whitespace-nowrap px-3 py-4 text-sm">
+                                <a x-on:click="window.location='/advisor/student/'+student.id" class="hover:cursor-pointer text-indigo-600 font-medium hover:text-indigo-900">Details<span class="sr-only">, Lindsay Walton</span></a>
                             </td>
-                            <td>
-                                <a x-bind:href="`/advisor/course_registration/${student.number}`">Course Registration</a>
+                            <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
+                                <a x-bind:href="`/advisor/course_registration/${student.number}`" class="hover:cursor-pointer text-red-600 font-medium hover:text-red-900">Registration</a>
+                                <a x-bind:href="`/advisor/course_add_drop/${student.number}`" class="hover:cursor-pointer text-green-600 font-medium hover:text-green-900">Add & Drop</a>
                             </td>
                         </tr>
                     </template>

@@ -171,11 +171,11 @@ function main(){
         },
         async updateStatus(status) {
             const { value: text } = await Swal.fire({
+                icon: `${status === 'approved' ? 'warning' : 'error'}`,
+                title: `${status === 'approved' ? 'Are you sure to approve?' : 'Are you sure to REJECT?'}`,
+                html: `${status === 'approved' ? "<small>After your approval, you and student won't be able to change courses and attendance period of the student will start by your approval. If you want to approve click <strong>'OK'</strong>, to cancel approval click <strong>'CANCEL'</strong>.</small>" : "<small>After you reject, your student must change the list of courses and send it again.</small>"}`,
                 input: 'textarea',
-                title: `${status === 'approved' ? 'Approve' : 'Reject'} Course List`,
-                html: "<div style='text-align:left; font-size:0.7rem; background-color:#fde68a; padding:10px; margin-bottom:2px;'>After sending your course list to your advisor, your advisor will review your course list. <br> If he/she approves it, <span style='font-weight:bold;'> you won't be able to change it again.</span></div>" +
-                    "<div style='text-align:left; font-size:0.7rem; background-color:#fde68a; padding:10px;'>You have to get approval of your advisor before the course registration period ends. <br> <span style='font-weight:bold;'> So, please follow your e-mail notifications.</span></div>",
-                inputPlaceholder: 'Type your message to advisor here...',
+                inputPlaceholder: 'Type your message to student here...',
                 inputAttributes: {
                     'required': true,
                 },

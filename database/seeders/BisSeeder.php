@@ -72,6 +72,7 @@ class BisSeeder extends Seeder
         \App\Connectors\AdmissionApplicationConnector::run();
         \App\Connectors\StudentSemesterRegistrationConnector::run();
         \App\Connectors\StudentCourseRegistrationConnector::run();
+        \App\Models\StudentCourseRegistration::where('add_drop_status', 'approved')->update(['add_drop_updated_by'=> 'advisor']);
         \App\Connectors\SemesterCourseRegistrationConnector::run();
         \App\Connectors\StudentCourseRegistrationMessageConnector::run();
         \App\Connectors\PersonnelCourseConnector::run();

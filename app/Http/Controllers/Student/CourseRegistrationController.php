@@ -33,24 +33,25 @@ class CourseRegistrationController extends Controller
                 ->where('version_id', $version)->get())
             ->flatten();
 
+            
         $studentCourses = $this->getStudentCourses();
 
         $hasPermission = $this->checkForPermission();
 
         $courseRegistrationStatus = $this->getCourseRegistrationStatus();
 
-        $registration = StudentCourseRegistration::where([
+        $courseRregistration = StudentCourseRegistration::where([
             'student_id' => $this->student->id,
             'semester_id' => app('currentSemester')->id,
-            'study_program_id' => $this->student->studyProgram->id,
-            'updated_by' => 'advisor',
+            'course_reg_updated_by' => 'advisor',
         ])
-        ->whereIn('approval_status', ['approved', 'rejected'])
+        ->whereIn('course_reg_status', ['approved', 'rejected'])
         ->first();
 
         $advisorMessage = null;
-        if($registration){
-            $advisorMessage = $registration->messages->where('message_from', 'advisor')->last();
+
+        if($courseRregistration){
+            $advisorMessage = $courseRregistration->messages->where('message_from', 'advisor')->last();
         }
 
         return view('students.course_registrations.index', compact('courses', 'studentCourses', 'hasPermission', 'courseRegistrationStatus', 'advisorMessage'));
@@ -91,42 +92,42 @@ class CourseRegistrationController extends Controller
         $courseRegistrationStatus = $this->getCourseRegistrationStatus();
 
         if($courseRegistrationStatus === 'rejected'){
-            $registration = StudentCourseRegistration::where([
+            $courseRegistration = StudentCourseRegistration::where([
                     'student_id' => $this->student->id,
                     'semester_id' => app('currentSemester')->id,
-                    'study_program_id' => $this->student->studyProgram->id,
-                    'approval_status' => 'rejected',
-                    'updated_by' => 'advisor',
+                    'course_reg_status' => 'rejected',
+                    'course_reg_updated_by' => 'advisor',
                 ])
                 ->first();
             
-            $registration->update([
-                    'approval_status' => 'waiting',
-                    'updated_by' => 'student',
+            if ($courseRegistration) {
+                $courseRegistration->update([
+                    'course_reg_status' => 'waiting',
+                    'course_reg_updated_by' => 'student',
                 ]);
 
-            $registration->messages()->create([
-                'student_course_reg_id' => $registration->id,
-                'message_from' => 'student',
-                'message' => $request->input('message'),
-                'message_date' => Carbon::now(),
-                'message_status' => 'waiting',
-            ]);
+                $courseRegistration->messages()->create([
+                    'student_course_reg_id' => $courseRegistration->id,
+                    'message_from' => 'student',
+                    'message' => $request->input('message'),
+                    'message_status' => 'waiting',
+                ]);
+            } else {
+                return response()->json(['type' => 'error', 'title' => 'Course registration not found!']);
+            }
 
             return response()->json(['type' => 'success', 'title' => 'Successfully updated!']);
         }
 
-        $registration = StudentCourseRegistration::create([
+        $courseRegistration = StudentCourseRegistration::create([
             'student_id' => $this->student->id,
             'semester_id' => app('currentSemester')->id,
-            'study_program_id' => $this->student->studyProgram->id,
-            'approval_status' => 'waiting',
-            'updated_by' => 'student',
-            'course_list_status' => 'processed even once',
+            'course_reg_status' => 'waiting',
+            'course_reg_updated_by' => 'student',
         ]);
 
-        $registration->messages()->create([
-            'student_course_reg_id' => $registration->id,
+        $courseRegistration->messages()->create([
+            'student_course_reg_id' => $courseRegistration->id,
             'message_from' => 'student',
             'message' => $request->input('message'),
             'message_date' => Carbon::now(),
@@ -162,7 +163,8 @@ class CourseRegistrationController extends Controller
     {
         $check = StudentCourseRegistration::query()
             ->where(['student_id' => $this->student->id, 'semester_id' => app('currentSemester')->id])
-            ->whereIn('approval_status', ['waiting', 'approved'])
+            ->whereIn('course_reg_status', ['waiting', 'approved'])
+            ->orderByDesc('id')
             ->first();
     
         $hasPermission = false;
@@ -181,6 +183,6 @@ class CourseRegistrationController extends Controller
             ->orderByDesc('id')
             ->first();
 
-        return $courseRegistration->approval_status ?: null;
+        return $courseRegistration?->course_reg_status ?: null;
     }
 }

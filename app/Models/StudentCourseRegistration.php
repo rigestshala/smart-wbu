@@ -14,9 +14,10 @@ class StudentCourseRegistration extends Model
         'student_id',
         'semester_id',
         'study_program_id',
-        'approval_status',
-        'updated_by',
-        'course_list_status',
+        'course_reg_status',
+        'course_reg_updated_by',
+        'add_drop_status',
+        'add_drop_updated_by',
     ];
 
     public function semester(): \Illuminate\Database\Eloquent\Relations\BelongsTo

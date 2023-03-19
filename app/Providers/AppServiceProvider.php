@@ -26,7 +26,7 @@ class AppServiceProvider extends ServiceProvider
 
             $user = auth()->user();
 
-            if($user->person_type == 'App\Models\Personnel')
+            if($user->is_personnel)
             {
                 return \App\Models\SemesterCourseRegistration::query()
                     ->where('user_type', $user->person_type)
@@ -35,8 +35,7 @@ class AppServiceProvider extends ServiceProvider
                     ->pluck('type')
                     ->unique();
             }
-            else if ($user->person_type === 'App\Models\Student') {
-                return ['registration'];
+            else if ($user->is_student) {
 
                 $is_new = $user->person->is_new;
 
@@ -50,7 +49,7 @@ class AppServiceProvider extends ServiceProvider
                     ->unique();
 
                     // TODO: fix
-                    $data = $data->count() > 1 ?  collect(['registration']) : $data;
+                    $data = $data->count() > 1 ? collect(['registration']) : $data;
 
                return $data;
             }
