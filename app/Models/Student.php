@@ -123,6 +123,11 @@ class Student extends Model
         return $this->hasMany(StudentAdvisor::class);
     }
 
+    public function financeStatus(): \Illuminate\Database\Eloquent\Relations\hasOne
+    {
+        return $this->hasOne(StudentFinanceStatus::class);
+    }
+
     public function nationality()
     {
         // TODO: should be citizenship, but only after migration is updated to have citizenship_id
