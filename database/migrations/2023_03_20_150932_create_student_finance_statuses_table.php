@@ -19,6 +19,10 @@ return new class extends Migration
             $table->boolean('status')->default(false);
 
             $table->timestamps();
+
+            if(env('WITH_FOREIGN_KEYS')){
+                $table->foreign('student_id')->references('id')->on('students')->onDelete('SET NULL');
+            }
         });
     }
 

@@ -16,15 +16,18 @@ return new class extends Migration
         Schema::create('student_documents', function (Blueprint $table) {
             $table->id();
             $table->integer('student_id')->unsigned();
-            $table->integer('document_type_id')->unsigned();
+            $table->tinyInteger('document_type_id')->unsigned();
             $table->boolean('is_required')->default(false);
             $table->boolean('is_available')->default(false);
+            $table->date('valid_until')->nullable();
+
+            $table->timestamps();
+            $table->softDeletes();
 
             if(env('WITH_FOREIGN_KEYS')){
                 $table->foreign('document_type_id')->references('id')->on('student_document_types')->restrictOnDelete();
                 $table->foreign('student_id')->references('id')->on('students')->restrictOnDelete();
             }
-            $table->timestamps();
         });
     }
 

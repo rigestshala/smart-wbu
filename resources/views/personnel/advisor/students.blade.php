@@ -47,8 +47,16 @@
                                 <a x-on:click="window.location='/advisor/student/'+student.id" class="hover:cursor-pointer text-indigo-600 font-medium hover:text-indigo-900">Details<span class="sr-only">, Lindsay Walton</span></a>
                             </td>
                             <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
-                                <a x-bind:href="`/advisor/course_registration/${student.number}`" class="hover:cursor-pointer text-red-600 font-medium hover:text-red-900">Registration</a>
-                                <a x-bind:href="`/advisor/course_add_drop/${student.number}`" class="hover:cursor-pointer text-green-600 font-medium hover:text-green-900">Add & Drop</a>
+                                <template x-if="student.course_reg_status.length != 0">
+                                    <button type="button" disabled class="inline-flex w-full justify-center items-center px-2.5 py-1.5 border border-transparent text-xs font-medium rounded shadow-sm text-white bg-red-600" x-text="student.course_reg_status.shortMessage"></button>
+                                </template>
+                                <template x-if="student.course_reg_status.length == 0">
+                                    <div>
+                                        <button type="button" disabled class="inline-flex w-full justify-center items-center px-2.5 py-1.5 border border-transparent text-xs font-medium rounded shadow-sm text-white bg-blue-600">can register</button>
+                                        {{-- <a x-bind:href="`/advisor/course_registration/${student.number}`" class="hover:cursor-pointer text-red-600 font-medium hover:text-red-900">Registration</a>
+                                        <a x-bind:href="`/advisor/course_add_drop/${student.number}`" class="hover:cursor-pointer text-green-600 font-medium hover:text-green-900">Add & Drop</a> --}}
+                                    </div>
+                                </template>
                             </td>
                         </tr>
                     </template>

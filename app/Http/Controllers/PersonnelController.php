@@ -190,7 +190,7 @@ class PersonnelController extends Controller
             ->sortBy(['student.first_name', 'student.last_name'])
             ->map(fn ($s) => $s->student)->filter()
             ->map(fn ($s) => collect($s->only('id', 'number', 'fullname', 'email', 'reg_date', 'photo', 'status'))
-                ->put('study_program_name', $s->studyProgram->name));
+                ->put('study_program_name', $s->studyProgram->name)->put('course_reg_status', $s->registrationBlocks));
     }
 
 

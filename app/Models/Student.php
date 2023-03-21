@@ -156,6 +156,44 @@ class Student extends Model
     {
         return $this->semesters()->orderBy('id', 'desc')->first()->academicYear->name;
     }
+
+    /**
+     * The documents and financial status for student course registration.
+     */
+    public function getRegistrationBlocksAttribute()
+    {
+        $documentStatus = $this->documents->where('is_required', true)->where('is_available', false)->isEmpty();
+
+        $financeStatus = $this->financeStatus->status === true;
+
+        $blocks = [];
+        
+        if($documentStatus && $financeStatus){
+            return $blocks;
+        }elseif (!$documentStatus && !$financeStatus) {
+            $blocks = [
+                'message' => 'You have problem with finance and documents', 
+                'shortMessage' => 'payment & docs problem'
+            ];
+        }elseif ($documentStatus && !$financeStatus) {
+            $blocks = [
+                'message' => 'You have problem with finance', 
+                'shortMessage' => 'payment problem'
+            ];
+        }elseif (!$documentStatus && $financeStatus) {
+            $blocks = [
+                'message' => 'You have problem with documents', 
+                'shortMessage' => 'documents problem'
+            ];
+        }
+
+        return $blocks;
+    }
+
+    public function getCanRegisterAttribute()
+    {
+        return empty($this->registrationBlocks);
+    }
     
     public function getSemesterCountAttribute()
     {

@@ -25,6 +25,16 @@ class CourseRegistrationController extends Controller
     }
 
     public function index(){
+
+        $alertMessage = null;
+
+        if(!$this->student->canRegister){
+
+            $alertMessage = $this->student->registration_blocks['message'];
+
+            return view('students.course_registrations.index')->with('alertMessage', $alertMessage);
+        }
+
         
         $courses = $this->student->studyProgram->curricula->courses
             ->filter(fn($c) => in_array($c->pivot->semester, [2, 0]))
@@ -55,12 +65,15 @@ class CourseRegistrationController extends Controller
         }
 
         return view('students.course_registrations.index', compact('courses', 'studentCourses', 'hasPermission', 'courseRegistrationStatus', 'advisorMessage'));
-
     }
 
    public function storeCourse(Request $request)
    {
         // TODO: make required validation for creation of the course
+
+        if(!$this->student->canRegister){
+            abort(403);
+        }
 
         $hasPermission = $this->checkForPermission();
 
@@ -82,7 +95,11 @@ class CourseRegistrationController extends Controller
 
    public function storeCourseRegistration(Request $request)
    {
-    
+
+        if(!$this->student->canRegister){
+            abort(403);
+        }
+
         $hasPermission = $this->checkForPermission();
 
         if(!$hasPermission){
@@ -142,6 +159,10 @@ class CourseRegistrationController extends Controller
    public function destroy(Course $course)
    {
         // TODO: make required validation for deletion of the course
+
+        if(!$this->student->canRegister){
+            abort(403);
+        }
 
         $hasPermission = $this->checkForPermission();
 
