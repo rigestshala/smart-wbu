@@ -87,6 +87,8 @@ Route::middleware(['auth'])->group(function () {
   Route::get('/admission/application/{id?}', [AdmissionController::class, 'show_application'])->name('application.show');
   Route::post('/admission/applications', [AdmissionController::class, 'applications'])->name('searchApplicant');
 
+
+  
   // Finance
   Route::resource('fees', FeeController::class)->only(['index', 'show']);
   Route::get('/fees/create/{academicYear}', [FeeController::class, 'create'])->name('fees.create');
@@ -95,6 +97,9 @@ Route::middleware(['auth'])->group(function () {
   Route::post('/fees/update/{academicYear}', [FeeController::class, 'update'])->name('fees.update');
   Route::get('fee/category/create', [FeeController::class, 'createCategory'])->name('fee.category.create');
   Route::post('fee/category/store', [FeeController::class, 'storeCategory'])->name('fee.store.category');
+
+
+
 
   Route::prefix('course')->name('course.')->group(function () {
     Route::get('/evaluation/{course}', [EvaluationController::class, 'show'])->name('evaluation.show');

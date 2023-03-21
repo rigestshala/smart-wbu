@@ -3185,6 +3185,9 @@ select{
 .-ml-px{
   margin-left: -1px;
 }
+.ml-8{
+  margin-left: 2rem;
+}
 .block{
   display: block;
 }

@@ -48,7 +48,16 @@
                             </td>
                             <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
                                 <template x-if="student.course_reg_status.length != 0">
-                                    <button type="button" disabled class="inline-flex w-full justify-center items-center px-2.5 py-1.5 border border-transparent text-xs font-medium rounded shadow-sm text-white bg-red-600" x-text="student.course_reg_status.shortMessage"></button>
+                                    <button type="button" disabled class="inline-flex w-full justify-center items-center px-2.5 py-1.5 border border-transparent text-xs font-medium rounded shadow-sm text-white bg-red-600">
+                                        <template x-if="student.course_reg_status.length > 1">
+                                            <span>payment & docs prob</span>
+                                        </template>
+                                        <template x-if="student.course_reg_status.length < 2">
+                                            <template x-for="status in student.course_reg_status">
+                                                <span x-text="status[1]"></span>
+                                            </template>
+                                        </template>
+                                    </button>
                                 </template>
                                 <template x-if="student.course_reg_status.length == 0">
                                     <div>

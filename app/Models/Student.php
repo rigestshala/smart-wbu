@@ -168,23 +168,11 @@ class Student extends Model
 
         $blocks = [];
         
-        if($documentStatus && $financeStatus){
-            return $blocks;
-        }elseif (!$documentStatus && !$financeStatus) {
-            $blocks = [
-                'message' => 'You have problem with finance and documents', 
-                'shortMessage' => 'payment & docs problem'
-            ];
-        }elseif ($documentStatus && !$financeStatus) {
-            $blocks = [
-                'message' => 'You have problem with finance', 
-                'shortMessage' => 'payment problem'
-            ];
-        }elseif (!$documentStatus && $financeStatus) {
-            $blocks = [
-                'message' => 'You have problem with documents', 
-                'shortMessage' => 'documents problem'
-            ];
+        if(!$financeStatus){
+            $blocks[] = ["You have problem with finance.", "payment problem"];
+        }
+        if (!$documentStatus) {
+            $blocks[] = ["You have problem with documents.", "documents problem"];
         }
 
         return $blocks;

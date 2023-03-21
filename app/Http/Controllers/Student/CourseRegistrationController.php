@@ -30,9 +30,9 @@ class CourseRegistrationController extends Controller
 
         if(!$this->student->canRegister){
 
-            $alertMessage = $this->student->registration_blocks['message'];
+            $alertMessages = collect($this->student->registration_blocks);
 
-            return view('students.course_registrations.index')->with('alertMessage', $alertMessage);
+            return view('students.course_registrations.index', compact('alertMessages'));
         }
 
         
