@@ -64,7 +64,7 @@ Route::middleware(['auth'])->group(function () {
 
   // StudentAffairs
   Route::get('student', StudentIndex::class)->name('student.index');
-  Route::post('student', StudentIndex::class)->name('searchStudents');
+  Route::post('student', StudentIndex::class)->name('search.students');
   Route::get('student/{id}/edit', StudentEdit::class)->name('student.edit');
   Route::patch('student/{id}/update', StudentUpdate::class)->name('student.update');
   Route::get('student/{student}', StudentShow::class)->name('student.show');
@@ -101,6 +101,7 @@ Route::middleware(['auth'])->group(function () {
 
   Route::get('finance/students', [FinanceController::class, 'students'])->name('finance.students');
   Route::post('finance-status/{student}/update', [FinanceController::class, 'updateStatus'])->name('finance.status.update');
+  Route::post('finance/students', [FinanceController::class, 'students'])->name('finance.search.students');
 
 
 

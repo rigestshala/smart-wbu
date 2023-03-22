@@ -4187,6 +4187,12 @@ select{
 .fill-blue-600{
   fill: #2563eb;
 }
+.fill-red-600{
+  fill: #dc2626;
+}
+.fill-green-500{
+  fill: #22c55e;
+}
 .object-cover{
   -o-object-fit: cover;
      object-fit: cover;
