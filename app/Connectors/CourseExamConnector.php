@@ -10,7 +10,7 @@ class CourseExamConnector extends Connector
             'exam_id' => 'id',
             'course_id' => 'course_id',
             'semester_id' => 'semester_id',
-            'exam_type' => 'type',
+            'exam_type' => $this->courseExamType('type'),
             'exam_order' => 'order',
             'exam_date' => 'date',
             'exam_percent' => 'percent',

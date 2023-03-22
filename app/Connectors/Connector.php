@@ -200,4 +200,14 @@ class Connector
     {
         return [$column, fn ($status) => $status == 1 ? 'advisor' : null];
     }
+
+    protected function courseExamType($column)
+    {
+        return [$column, fn ($type) => $type == 1 ? 'midterm': 
+            ($type == 2 ? 'quiz': 
+            ($type == 3 ? 'project':
+            ($type == 4 ? 'term': 
+            ($type == 5 ? 'lab':
+            ($type == 6 ? 'final':'attendance')))))];
+    }
 }

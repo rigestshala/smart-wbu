@@ -16,7 +16,7 @@ return new class extends Migration
         Schema::create('student_course_registrations', function (Blueprint $table) {
             $table->id();
             $table->integer('student_id')->unsigned();
-            $table->tinyInteger('semester_id')->unsigned();
+            $table->smallInteger('semester_id')->unsigned();
             $table->enum('course_reg_status', ['approved', 'waiting', 'rejected']);
             $table->enum('course_reg_updated_by', ['advisor', 'student']);
             $table->enum('add_drop_status', ['approved', 'waiting', 'rejected'])->nullable()->default(null);

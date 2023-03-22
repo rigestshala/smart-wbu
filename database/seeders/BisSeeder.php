@@ -82,6 +82,7 @@ class BisSeeder extends Seeder
         \App\Connectors\BookLendingConnector::run();
         \App\Connectors\ExamSessionConnector::run();
         \App\Connectors\CourseExamSessionConnector::run();
+        \App\Connectors\CourseExamConnector::run();
         \App\Connectors\StudentFinanceStatusConnector::run();
     
 

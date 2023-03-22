@@ -16,16 +16,18 @@ return new class extends Migration
         Schema::create('course_exams', function (Blueprint $table) {
             $table->id();
             $table->integer('course_id')->unsigned();
-            $table->integer('semester_id')->unsigned();
-            $table->integer('type')->default(0);
-            $table->integer('order')->default(0);
+            $table->smallInteger('semester_id')->unsigned();
+            $table->enum('type', ['midterm', 'quiz', 'project', 'term', 'lab', 'final', 'attendance'])->default('final');
+            $table->tinyInteger('order')->default(0);
             $table->date('date')->nullable();
-            $table->integer('percent')->default(0);
-            $table->integer('over_point')->default(0);
-            $table->boolean('is_locked')->default(0);
+            $table->tinyInteger('percent')->default(0);
+            $table->boolean('eval_method')->default(true); //true => normal, false => bell curve
+            $table->string('curve_params')->nullable();
+            $table->smallInteger('over_point')->default(0);
+            $table->boolean('is_locked')->default(false);
             $table->time('time')->nullable();
-            $table->string('place')->nullable();
-            $table->integer('observer')->nullable();
+            $table->string('place', 100)->nullable()->default(null);
+            $table->smallInteger('observer')->default(0);
 
             $table->timestamps();
             $table->softDeletes();
