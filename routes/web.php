@@ -23,6 +23,7 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\CourseRegistrationController;
 use App\Http\Controllers\FeeController;
 use App\Http\Controllers\EvaluationController;
+use App\Http\Controllers\FinanceController;
 use App\Http\Controllers\PrintController;
 use App\Http\Controllers\StudyProgramController;
 use App\Http\Controllers\SyllabusController;
@@ -97,6 +98,9 @@ Route::middleware(['auth'])->group(function () {
   Route::post('/fees/update/{academicYear}', [FeeController::class, 'update'])->name('fees.update');
   Route::get('fee/category/create', [FeeController::class, 'createCategory'])->name('fee.category.create');
   Route::post('fee/category/store', [FeeController::class, 'storeCategory'])->name('fee.store.category');
+
+  Route::get('finance/students', [FinanceController::class, 'students'])->name('finance.students');
+  Route::post('finance-status/{student}/update', [FinanceController::class, 'updateStatus'])->name('finance.status.update');
 
 
 

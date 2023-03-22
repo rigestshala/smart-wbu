@@ -102,4 +102,7 @@ class User extends Authenticatable
     public function getBisStudentAffairsAttribute(){
         return $this->hasRoles(['bis_student_affairs']);
     }
+    public function getBisFinanceAttribute(){
+        return $this->hasRoles(['bis_finance']);
+    }
 }

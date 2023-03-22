@@ -9,6 +9,11 @@ class StudentFinanceStatus extends Model
 {
     use HasFactory;
 
+    public $fillable = [
+        'student_id',
+        'status',
+    ];
+
     public function student(): \Illuminate\Database\Eloquent\Relations\BelongsTo
     {
         return $this->BelongsTo(Student::class);

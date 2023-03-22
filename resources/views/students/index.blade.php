@@ -85,7 +85,7 @@
                     document.getElementById('students').innerHTML = response.data;
                 })
                 .catch((error) => console.error(error.data.response.status));
-            },
+            }
         }
     }
 </script>
