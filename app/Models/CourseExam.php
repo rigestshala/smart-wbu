@@ -5,8 +5,33 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class CourseExam extends Model
 {
     use HasFactory, SoftDeletes;
+
+    public $fillable = [
+        'course_id',
+        'classroom_id',
+        'type',
+        'order',
+        'date',
+        'percent',
+        'eval_method',
+        'curve_params',
+        'over_point',
+        'is_locked',
+        'time',
+        'place',
+        'observer',
+    ];
+
+    /**
+     * Get the course that owns the exam.
+     */
+    public function course(): BelongsTo
+    {
+        return $this->belongsTo(Course::class);
+    }
 }

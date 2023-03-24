@@ -47,7 +47,7 @@ class EvaluationController extends Controller
 
         $totalWorkloadOverHours = intval(round($total / 25));
 
-        if (!($totalWorkloadOverHours === $course->ects)) abort(403);
+        if (!($totalWorkloadOverHours == $course->ects)) abort(403);
 
 
         $data = $request->input();
@@ -55,19 +55,53 @@ class EvaluationController extends Controller
         $course->final_percent = $finalExamPercent;
         $course->save();
         return redirect()->route('course.evaluation.show', $course->id)
-            ->with('status', ['type' => 'success', 'message' => 'Evaluation created successfully!']);
+            ->with('status', ['type' => 'success', 'title' => 'created successfully!']);
     }
 
     public function finalize(CourseEvaluationPostRequest $request, Course $course)
     {
 
         $this->update($request, $course);
-
         // lock evaluation
         $course->is_locked = true;
         $course->save();
 
+        $examTypes = [
+            'midterm' => 'midterm_count', 
+            'quiz' => 'quiz_count', 
+            'project' => 'project_count', 
+            'term' => 'term_count',
+            'lab' => 'lab_count',
+            'attendance' => 'attendance_count',
+            'final' => 'is_always_one',
+        ];
+
+        $exams = [];
+
+        foreach ($examTypes as $examName => $examCount) {
+            if($course->{$examCount} > 0){
+                for ($i = 0; $i < $course->{$examCount}; $i++) {
+                    $exams[] = [
+                        'course_id' => $course->id,
+                        'type' => $examName,
+                        'order' => $i+1,
+                        'percent' => $course->{$examName . '_percent'},
+                    ];
+                }
+            }
+            if($examName === 'final'){
+                $exams[] = [
+                    'course_id' => $course->id,
+                    'type' => $examName,
+                    'order' => 1,
+                    'percent' => $course->final_percent,
+                ];
+            }
+        }
+
+        $course->exams()->createMany($exams);
+
         return redirect()->route('course.evaluation.show', $course->id)
-            ->with('status', ['type' => 'success', 'message' => 'Evaluation finalized successfully!']);
+            ->with('status', ['type' => 'success', 'title' => 'finalized successfully!']);
     }
 }

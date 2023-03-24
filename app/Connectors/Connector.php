@@ -210,4 +210,9 @@ class Connector
             ($type == 5 ? 'lab':
             ($type == 6 ? 'final':'attendance')))))];
     }
+
+    protected function convertToDecimal($column)
+    {
+        return [$column, fn ($ects) => number_format($ects, 2, '.', '')];
+    }
 }

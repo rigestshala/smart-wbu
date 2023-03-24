@@ -84,6 +84,26 @@ class BisSeeder extends Seeder
         \App\Connectors\CourseExamSessionConnector::run();
         \App\Connectors\CourseExamConnector::run();
         \App\Connectors\StudentFinanceStatusConnector::run();
+
+        \App\Models\Classroom::insert([
+            ['name' => 'A201', 'type' => true, 'capacity'=> 35],
+            ['name' => 'A203', 'type' => true, 'capacity'=> 35],
+            ['name' => 'A301', 'type' => true, 'capacity'=> 35],
+            ['name' => 'A303', 'type' => true, 'capacity'=> 20],
+            ['name' => 'A304', 'type' => true, 'capacity'=> 20],
+            ['name' => 'B102', 'type' => true, 'capacity'=> 22],
+            ['name' => 'B103', 'type' => true, 'capacity'=> 22],
+            ['name' => 'B105', 'type' => true, 'capacity'=> 45],
+            ['name' => 'B107', 'type' => false, 'capacity'=> 26],
+            ['name' => 'B201', 'type' => false, 'capacity'=> 24],
+            ['name' => 'B202', 'type' => true, 'capacity'=> 22],
+            ['name' => 'B203', 'type' => true, 'capacity'=> 22],
+            ['name' => 'B205', 'type' => true, 'capacity'=> 45],
+            ['name' => 'B206', 'type' => true, 'capacity'=> 22],
+            ['name' => 'B207', 'type' => true, 'capacity'=> 22],
+            ['name' => 'B208', 'type' => true, 'capacity'=> 22],
+            ['name' => 'B109', 'type' => false, 'capacity'=> 12],
+        ]);
     
 
 

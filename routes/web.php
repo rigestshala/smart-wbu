@@ -20,6 +20,7 @@ use App\Http\Controllers\AdmissionController;
 use App\Http\Controllers\AttendanceController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\CourseExamController;
 use App\Http\Controllers\CourseRegistrationController;
 use App\Http\Controllers\FeeController;
 use App\Http\Controllers\EvaluationController;
@@ -107,7 +108,7 @@ Route::middleware(['auth'])->group(function () {
 
 
   Route::prefix('course')->name('course.')->group(function () {
-    Route::get('/evaluation/{course}', [EvaluationController::class, 'show'])->name('evaluation.show');
+    Route::get('/{course}/evaluation', [EvaluationController::class, 'show'])->name('evaluation.show');
     Route::post('/evaluation/update/{course}', [EvaluationController::class, 'update'])->name('evaluation.update');
     Route::post('/evaluation/finalize/{course}', [EvaluationController::class, 'finalize'])->name('evaluation.finalize');
 
@@ -118,6 +119,9 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/attendance/{course}', [AttendanceController::class, 'index'])->name('attendance.index');
     Route::get('/{course}/attendance/show', [AttendanceController::class, 'show'])->name('attendance.show');
     Route::post('/attendance/store', [AttendanceController::class, 'store'])->name('attendance.store');
+
+    Route::get('/{course}/exams', [CourseExamController::class, 'index'])->name('exam.index');
+    Route::patch('/{course}/exams/update', [CourseExamController::class, 'update'])->name('exam.update');
 
     Route::get('/', [CourseController::class, 'index'])->name('index');
     Route::get('/{course}/students', [CourseController::class, 'students'])->name('students');

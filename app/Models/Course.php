@@ -54,14 +54,6 @@ class Course extends Model
         'section_order',
     ];
 
-    protected static function booted()
-    {
-        static::disableSearchSyncing();
-        // static::created(function ($course){
-        //     $course->searchable();
-        // });
-    }
-
     public function semester(): \Illuminate\Database\Eloquent\Relations\BelongsTo
     {
         return $this->belongsTo(Semester::class);
@@ -103,32 +95,15 @@ class Course extends Model
 
     }
 
+    public function exams(): \Illuminate\Database\Eloquent\Relations\hasMany
+    {
+        return $this->hasMany(CourseExam::class);
+    }
+
     public function getStartYearAttribute()
     {
         return $this->courseVersion?->start_year;
     }
-
-    // public function getLecturerAttribute()
-    // {
-    //     $lecturer = null;
-    //     foreach ($this->personnel as $personnel) {
-    //         if($personnel->pivot->role_type === 'lecturer'){
-    //             $lecturer = $personnel;
-    //         }
-    //     }
-    //     return $lecturer?->setAppends(['fullname']);
-    // }
-
-    // public function getAssistantAttribute()
-    // {
-    //     $assistant = null;
-    //     foreach ($this->personnel as $personnel) {
-    //         if($personnel->pivot->role_type === 'assistant'){
-    //             $assistant = $personnel;
-    //         }
-    //     }
-    //     return $assistant?->setAppends(['fullname']);
-    // }
 
     public function syllabuses(): \Illuminate\Database\Eloquent\Relations\HasMany
     {

@@ -16,7 +16,7 @@ return new class extends Migration
         Schema::create('course_exams', function (Blueprint $table) {
             $table->id();
             $table->integer('course_id')->unsigned();
-            $table->smallInteger('semester_id')->unsigned();
+            $table->tinyInteger('classroom_id')->unsigned()->nullable();
             $table->enum('type', ['midterm', 'quiz', 'project', 'term', 'lab', 'final', 'attendance'])->default('final');
             $table->tinyInteger('order')->default(0);
             $table->date('date')->nullable();
@@ -26,7 +26,6 @@ return new class extends Migration
             $table->smallInteger('over_point')->default(0);
             $table->boolean('is_locked')->default(false);
             $table->time('time')->nullable();
-            $table->string('place', 100)->nullable()->default(null);
             $table->smallInteger('observer')->default(0);
 
             $table->timestamps();
@@ -34,7 +33,7 @@ return new class extends Migration
 
             if(env('WITH_FOREIGN_KEYS')){
                 $table->foreign('course_id')->references('id')->on('courses')->onDelete('set null');
-                $table->foreign('semester_id')->references('id')->on('semesters')->onDelete('set null');
+                $table->foreign('classroom_id')->references('id')->on('classrooms')->onDelete('set null');
             }
         });
     }

@@ -19,7 +19,7 @@ class CourseConnector extends Connector
             'seminar_hour_per_week' => 'seminar_hour_per_week',
             'lab_hour_per_week' => 'lab_hour_per_week',
             'credit' => 'credit',
-            'ects' => 'ects',
+            'ects' => $this->convertToDecimal('ects'),
             'midterm_count' => 'midterm_count',
             'quiz_count' => 'quiz_count',
             'project_count' => 'project_count',
