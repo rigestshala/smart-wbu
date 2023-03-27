@@ -65,7 +65,7 @@
 
   <!-- This example requires Tailwind CSS v2.0+ -->
 <div x-data="{
-  colors: ['#db2777', '#9333ea', '#eab308', '#22c55e', '#06b6d4', '#e11d48', '#9333ea', '#db2777'],
+  colors: ['#db2777', '#9333ea', '#eab308', '#22c55e', '#06b6d4', '#e11d48', '#9333ea', '#db2777', '#84cc16'],
   courses: {{ Js::from($courses) }},
   dropdownIndex: null,
   toggleDropdown(index) {
@@ -77,13 +77,13 @@
   }
 }">
   {{-- <h2 class="text-gray-500 text-xs font-medium uppercase tracking-wide">Hello</h2> --}}
-  <ul role="list" class="mt-3 grid grid-cols-1 gap-5 sm:gap-6 xl:grid-cols-2">
+  <ul role="list" class="mt-3 grid grid-cols-1 gap-5 sm:gap-6 lg:grid-cols-2 xl:grid-cols-3">
     <template x-for="(course, index) in courses">
-      <li class="col-span-1 flex shadow-sm rounded-md">
+      <li class="col-span-1 flex shadow rounded-md">
         <div x-bind:style="'background-color: '+colors[index]" class="flex-shrink-0 flex items-center justify-center w-20 text-white text-sm font-medium rounded-l-md" x-text="course.code"></div>
         <div class="flex-1 flex items-center justify-between border-t border-r border-b border-gray-200 bg-white rounded-r-md overflow-visible">
           <div class="flex-1 px-4 py-2 text-sm overflow-visible truncate">
-            <a href="#" class="text-gray-900 font-medium hover:text-gray-600" x-text="course.name"></a>
+            <a href="#" class="text-gray-900 font-medium hover:text-gray-600" x-text="course.name.length > 20 ? course.name.substr(0, 20) + '...' : course.name"></a>
             <p class="text-gray-500" x-text="course.students.length +' Students'"></p>
           </div>
           <div class="flex-shrink-0 pr-2">
@@ -104,12 +104,12 @@
                     x-transition:leave-end="transform opacity-0 scale-95"
                     class="origin-top-right absolute z-20 right-0 mt-2 w-56 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 focus:outline-none" role="menu" aria-orientation="vertical" aria-labelledby="menu-button" tabindex="-1">
                 <div class="py-1" role="none">
-                  <a :href="`/course/syllabus/${course.id}`" class="text-gray-700 hover:cursor-pointer hover:bg-gray-100 hover:text-gray-900 block px-4 py-2 text-sm" role="menuitem" tabindex="-1" id="menu-item-0">Syllabus</a>
+                  <a :href="`/course/${course.id}/syllabus`" class="text-gray-700 hover:cursor-pointer hover:bg-gray-100 hover:text-gray-900 block px-4 py-2 text-sm" role="menuitem" tabindex="-1" id="menu-item-0">Syllabus</a>
                   <a :href="`/course/${course.id}/evaluation`" class="text-gray-700 hover:cursor-pointer hover:bg-gray-100 hover:text-gray-900 block px-4 py-2 text-sm" role="menuitem" tabindex="-1" id="menu-item-1">Evaluation</a>
-                  <a href="#" class="text-gray-700 hover:cursor-pointer hover:bg-gray-100 hover:text-gray-900 block px-4 py-2 text-sm" role="menuitem" tabindex="-1" id="menu-item-2">Students</a>
-                  <a :href="`/course/attendance/${course.id}`" class="text-gray-700 hover:cursor-pointer hover:bg-gray-100 hover:text-gray-900 block px-4 py-2 text-sm" role="menuitem" tabindex="-1" id="menu-item-0">Attendance</a>
+                  <a :href="`/course/${course.id}/students`" class="text-gray-700 hover:cursor-pointer hover:bg-gray-100 hover:text-gray-900 block px-4 py-2 text-sm" role="menuitem" tabindex="-1" id="menu-item-2">Students</a>
+                  <a :href="`/course/${course.id}/attendance`" class="text-gray-700 hover:cursor-pointer hover:bg-gray-100 hover:text-gray-900 block px-4 py-2 text-sm" role="menuitem" tabindex="-1" id="menu-item-0">Attendance</a>
                   <a :href="`/course/${course.id}/exams`" class="text-gray-700 hover:cursor-pointer hover:bg-gray-100 hover:text-gray-900 block px-4 py-2 text-sm" role="menuitem" tabindex="-1" id="menu-item-1">Exams</a>
-                  <a href="#" class="text-gray-700 hover:cursor-pointer hover:bg-gray-100 hover:text-gray-900 block px-4 py-2 text-sm" role="menuitem" tabindex="-1" id="menu-item-2">Grades</a>
+                  <a :href="`/course/${course.id}/grades`" class="text-gray-700 hover:cursor-pointer hover:bg-gray-100 hover:text-gray-900 block px-4 py-2 text-sm" role="menuitem" tabindex="-1" id="menu-item-2">Grades</a>
                 </div>
               </div>
           </div>

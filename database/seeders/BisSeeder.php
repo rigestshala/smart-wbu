@@ -84,6 +84,7 @@ class BisSeeder extends Seeder
         \App\Connectors\CourseExamSessionConnector::run();
         \App\Connectors\CourseExamConnector::run();
         \App\Connectors\StudentFinanceStatusConnector::run();
+        \App\Connectors\StudentExamGradeConnector::run();
 
         \App\Models\Classroom::insert([
             ['name' => 'A201', 'type' => true, 'capacity'=> 35],

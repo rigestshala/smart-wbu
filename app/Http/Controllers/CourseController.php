@@ -29,8 +29,8 @@ class CourseController extends Controller
             ->with('student')
             ->where('course_id', $course->id)
             ->get()
-            ->sortBy(['student.first_name', 'student.last_name'])
-            ->map(fn ($s) => $s->student);
+            ->map(fn ($s) => $s->student)
+            ->sortBy('fullname');
 
         return view('courses.students.students')->with(['students' => $students]);
     }

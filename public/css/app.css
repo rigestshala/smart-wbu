@@ -4257,6 +4257,9 @@ select{
 .p-10{
   padding: 2.5rem;
 }
+.p-\[-1\]{
+  padding: -1;
+}
 .px-4{
   padding-left: 1rem;
   padding-right: 1rem;
@@ -4466,6 +4469,15 @@ select{
 }
 .pt-\[0\.37rem\]{
   padding-top: 0.37rem;
+}
+.pr-5{
+  padding-right: 1.25rem;
+}
+.pr-6{
+  padding-right: 1.5rem;
+}
+.pr-8{
+  padding-right: 2rem;
 }
 .text-left{
   text-align: left;
@@ -4706,6 +4718,18 @@ select{
 .text-blue-500{
   --tw-text-opacity: 1;
   color: rgb(59 130 246 / var(--tw-text-opacity));
+}
+.text-lime-500{
+  --tw-text-opacity: 1;
+  color: rgb(132 204 22 / var(--tw-text-opacity));
+}
+.text-lime-700{
+  --tw-text-opacity: 1;
+  color: rgb(77 124 15 / var(--tw-text-opacity));
+}
+.text-blue-900{
+  --tw-text-opacity: 1;
+  color: rgb(30 58 138 / var(--tw-text-opacity));
 }
 .underline{
   -webkit-text-decoration-line: underline;
@@ -6548,6 +6572,10 @@ select{
 
   .xl\:grid-cols-2{
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .xl\:grid-cols-3{
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .xl\:px-24{

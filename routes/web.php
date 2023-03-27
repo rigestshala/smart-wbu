@@ -21,7 +21,6 @@ use App\Http\Controllers\AttendanceController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\CourseExamController;
-use App\Http\Controllers\CourseRegistrationController;
 use App\Http\Controllers\FeeController;
 use App\Http\Controllers\EvaluationController;
 use App\Http\Controllers\FinanceController;
@@ -33,6 +32,7 @@ use App\Http\Controllers\Student\Index as StudentIndex;
 use App\Http\Controllers\Personnel\StudentAffairs\Student\Edit as StudentEdit;
 use App\Http\Controllers\Personnel\StudentAffairs\Student\Show as StudentShow;
 use App\Http\Controllers\Personnel\StudentAffairs\Student\Update as StudentUpdate;
+use App\Http\Controllers\StudentExamGradeController;
 use Illuminate\Support\Facades\Auth;
 use Intervention\Image\Facades\Image;
 use App\Services\GoogleService;
@@ -112,16 +112,20 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/evaluation/update/{course}', [EvaluationController::class, 'update'])->name('evaluation.update');
     Route::post('/evaluation/finalize/{course}', [EvaluationController::class, 'finalize'])->name('evaluation.finalize');
 
-    Route::get('/syllabus/{course}', [SyllabusController::class, 'show'])->name('syllabus.show');
+    Route::get('/{course}/syllabus', [SyllabusController::class, 'show'])->name('syllabus.show');
     Route::get('/syllabus/edit/{course}', [SyllabusController::class, 'edit'])->name('syllabus.edit');
     Route::post('/syllabus/store/{course}', [SyllabusController::class, 'store'])->name('syllabus.store');
 
-    Route::get('/attendance/{course}', [AttendanceController::class, 'index'])->name('attendance.index');
+    Route::get('/{course}/attendance', [AttendanceController::class, 'index'])->name('attendance.index');
     Route::get('/{course}/attendance/show', [AttendanceController::class, 'show'])->name('attendance.show');
     Route::post('/attendance/store', [AttendanceController::class, 'store'])->name('attendance.store');
 
     Route::get('/{course}/exams', [CourseExamController::class, 'index'])->name('exam.index');
     Route::patch('/{course}/exams/update', [CourseExamController::class, 'update'])->name('exam.update');
+
+    Route::get('/{course}/grades', [StudentExamGradeController::class, 'index'])->name('grade.index');
+    Route::get('/{course}/exam/{exam}/grades', [StudentExamGradeController::class, 'show'])->name('grade.show');
+    Route::patch('/{course}/exam/{exam}/grades/update', [StudentExamGradeController::class, 'update'])->name('grade.update');
 
     Route::get('/', [CourseController::class, 'index'])->name('index');
     Route::get('/{course}/students', [CourseController::class, 'students'])->name('students');
