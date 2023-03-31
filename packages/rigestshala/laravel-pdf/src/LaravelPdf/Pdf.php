@@ -40,6 +40,8 @@ class Pdf {
 
 		$this->mpdf = new Mpdf\Mpdf($mpdf_config);
 
+		$this->mpdf->shrink_tables_to_fit=0;
+
 		// If you want to change your document title,
 		// please use the <title> tag.
 		$this->mpdf->SetTitle('Document');

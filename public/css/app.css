@@ -2966,6 +2966,9 @@ select{
 .left-3{
   left: 0.75rem;
 }
+.top-full{
+  top: 100%;
+}
 .z-0{
   z-index: 0;
 }
@@ -3067,6 +3070,10 @@ select{
 .my-2\.5{
   margin-top: 0.625rem;
   margin-bottom: 0.625rem;
+}
+.my-5{
+  margin-top: 1.25rem;
+  margin-bottom: 1.25rem;
 }
 .-mt-12{
   margin-top: -3rem;
@@ -3190,6 +3197,15 @@ select{
 }
 .ml-8{
   margin-left: 2rem;
+}
+.mr-10{
+  margin-right: 2.5rem;
+}
+.mt-0\.5{
+  margin-top: 0.125rem;
+}
+.mt-0{
+  margin-top: 0px;
 }
 .block{
   display: block;
@@ -4478,6 +4494,12 @@ select{
 }
 .pr-8{
   padding-right: 2rem;
+}
+.pr-16{
+  padding-right: 4rem;
+}
+.pl-6{
+  padding-left: 1.5rem;
 }
 .text-left{
   text-align: left;
@@ -6201,6 +6223,10 @@ select{
     padding-right: 0.5rem;
   }
 
+  .sm\:pt-5{
+    padding-top: 1.25rem;
+  }
+
   .sm\:text-left{
     text-align: left;
   }
@@ -6407,6 +6433,14 @@ select{
 
   .md\:pl-64{
     padding-left: 16rem;
+  }
+
+  .md\:pl-0{
+    padding-left: 0px;
+  }
+
+  .md\:pr-0{
+    padding-right: 0px;
   }
 
   .md\:text-3xl{

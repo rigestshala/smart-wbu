@@ -178,6 +178,11 @@ class Connector
         return [$column, fn ($role) => $role == 1 ? 'lecturer' : ($role == 2 ? 'assistant' : 'guest')];
     }
 
+    protected function finalGradeCourseType($column)
+    {
+        return [$column, fn ($type) => $type == 1 ? 'normal' : ($type == 2 ? 'deficiency' : 'additional_exam')];
+    }
+
     //this function is for borrowed_books table, status column.
     protected function oneIsTaken($column)
     {
@@ -214,5 +219,10 @@ class Connector
     protected function convertToDecimal($column)
     {
         return [$column, fn ($ects) => number_format($ects, 2, '.', '')];
+    }
+
+    protected function convertToInteger($column)
+    {
+        return [$column, fn ($semester) => intval($semester)];
     }
 }

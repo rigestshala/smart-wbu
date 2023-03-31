@@ -1,5 +1,5 @@
 <x-layout title="Evaluation">
-    <div class="flex p-4 mb-4 w-full lg:w-3/5 text-xs sm:text-sm text-blue-700 bg-blue-100 rounded-lg dark:bg-blue-200 dark:text-blue-800" role="alert">
+    <div class="hidden sm:flex p-4 mb-4 w-full lg:w-4/5 text-xs sm:text-sm text-blue-700 bg-blue-100 rounded-lg dark:bg-blue-200 dark:text-blue-800" role="alert">
         <svg aria-hidden="true" class="flex-shrink-0 inline w-5 h-5 mr-3" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
         <span class="sr-only">Info</span>
         <div>
@@ -7,7 +7,7 @@
         </div>
     </div>
     <div class="flex flex-col lg:flex-row">
-        <div x-data="load()" x-init="init($data)"
+        <div x-data="load()" x-cloak x-init="init($data)"
             class="flex flex-col-reverse lg:flex-row w-full gap-5">
     
             <div class="table-container w-full lg:w-4/5">

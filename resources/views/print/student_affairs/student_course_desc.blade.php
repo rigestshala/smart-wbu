@@ -1,76 +1,83 @@
-<html>
+ <html>
 <style type="text/css">
-    body {
-        margin:0;
-        padding:0;
-        font-family:arial;
-        margin:0%;
-    }
-    
-    .content {
-        width:98%;
-        margin:0 auto;
-    }
-    
-    table {
-        border-collapse:collapse;
-        font-size:8pt;
-        line-height:1.5em;
-        margin-bottom:15pt;
-        width:100%;
-        page-break-inside: avoid;
-    }
-    
-    td, th {
-        padding:2pt;
-        border:1px solid #eee;
-    }
-    
-    .leftmain .info table {
-        width:100%;
-    }
-    
-    .leftmain .info td.th {
-        width:25%;
-        font-weight:bold;
-    }
-    
-    td.desc  {
-        padding:4px;
-        text-align:justify;
-    }
-    
-    table th.header {
-        background-color:#eee;
-    }
-    
-    h3 {
-        margin:5pt 0;
-    }
-    
-    .sign-container {
-        margin-top:40px;
-        margin-bottom:40px;
-    }
-    
-    div.sign {
-        width:50%;
-        float:left;
-        font-size:12px;
-    }
-    
-    div.date {
-        width:45%;
-        float:right;
-        text-align:right;
-        font-size:12px;
-    }
+
+body {
+    margin:0;
+    padding:0;
+    font-family:arial;
+    margin:0%;
+}
+
+.content {
+    width:98%;
+    margin:0 auto;
+}
+
+table {
+    border-collapse:collapse;
+    font-size:8pt;
+    line-height:1.5em;
+    margin-bottom:15pt;
+    width:100%;
+    page-break-inside:avoid;
+}
+
+td, th {
+    padding:2pt;
+    border:1px solid #eee;
+}
+
+.leftmain .info table {
+    width:100%;
+}
+
+.leftmain .info td {
+
+}
+
+.leftmain .info td.th {
+    width:25%;
+    font-weight:bold;
+}
+
+td.desc  {
+    padding:4px;
+    text-align:justify;
+}
+
+table th.header {
+    background-color:#eee;
+}
+
+h3 {
+    margin:5pt 0;
+}
+
+.sign-container {
+    margin-top:40px;
+    margin-bottom:40px;
+}
+
+div.sign {
+    width:50%;
+    float:left;
+    font-size:12px;
+}
+
+div.date {
+    width:45%;
+    float:right;
+    text-align:right;
+    font-size:12px;
+}
+
 </style>
-<div class="content">
+<body>
+    <div class="content">
     <h3>{{  Str::upper( trans('course_descriptions.title') ) }}</h3>
     <div class="leftmain">
         <div class="info">
-            <table border="0" cellspacing="0" cellpadding="0" >
+            <table border="0" cellspacing="0" cellpadding="0">
                 <tr>
                     <td align="left" valign="top" class="th">{{  Str::ucfirst( trans('course_descriptions.name') ) }} - {{  Str::ucfirst( trans('course_descriptions.surname') ) }}</td>
                     <td>{{ $student->fullname }}</td>
@@ -131,15 +138,15 @@
                 </tr>
 
                 @if ($student->studyProgram->type === 'bachelor')
-                <tr>
-                    <td align="left" valign="top" class="th">{{  Str::ucfirst( trans('course_descriptions.minor') ) }}</td>
-                    <td>-</td>
-                </tr>
+                    <tr>
+                        <td align="left" valign="top" class="th">{{  Str::ucfirst( trans('course_descriptions.minor') ) }}</td>
+                        <td>-</td>
+                    </tr>
                 @else
-                <tr>
-                    <td align="left" valign="top" class="th">Drejtimi</td>
-                    <td>-</td>
-                </tr>
+                    <tr>
+                        <td align="left" valign="top" class="th">Drejtimi</td>
+                        <td>-</td>
+                    </tr>
                 @endif
 
                 <tr>
@@ -176,7 +183,6 @@
             </table>
         </div>
     </div>
-
     <div class="rightmain">
         @foreach ($courses as $course)
         <table cellspacing="0">
@@ -201,7 +207,7 @@
             </tr>
             <tr>
                 <td align="center" width="14%">{{ $course->type }}</td>
-                <td align="center" width="14%">{{ $course->semester_order }}</td>
+                <td align="center" width="14%">{{ $course->pivot->semester }}</td>
                 <td align="center" width="15%">{{ $course->lecture_hour_per_week }}</td>
                 <td width="15%" align="center">{{ $course->seminar_hour_per_week }}</td>
                 <td width="15%" align="center">{{ $course->lab_hour_per_week }}</td>
@@ -237,6 +243,4 @@
     </div>
 </div>
 </html>
-
-   
 

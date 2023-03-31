@@ -55,7 +55,7 @@ class EvaluationController extends Controller
         $course->final_percent = $finalExamPercent;
         $course->save();
         return redirect()->route('course.evaluation.show', $course->id)
-            ->with('status', ['type' => 'success', 'title' => 'created successfully!']);
+            ->with('status', ['type' => 'success', 'title' => 'successfull action!']);
     }
 
     public function finalize(CourseEvaluationPostRequest $request, Course $course)

@@ -1,12 +1,12 @@
 <x-card>
     <div class="px-4 pt-4">
-        <div class="flex p-4 mb-4 w-full lg:w-4/5 text-xs sm:text-sm text-blue-700 bg-blue-100 rounded-lg dark:bg-blue-200 dark:text-blue-800" role="alert">
+        <div class="flex p-4 mb-4 w-full text-xs sm:text-sm text-blue-700 bg-blue-100 rounded-lg dark:bg-blue-200 dark:text-blue-800" role="alert">
             <svg aria-hidden="true" class="flex-shrink-0 inline w-5 h-5 mr-3" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
             <span class="sr-only">Info</span>
             <div>
               <span class="font-medium">Këtu mund të përcaktoni sasinë e provimeve, projekteve, e aktiviteteve të tjera që do të zhvillohen nga studentët sëbashku me mënyrën vlerësimit të lëndës.</span>
             </div>
-          </div>
+        </div>
         <div class="flex flex-row justify-between items-center border-b border-gray-200 w-full pb-2">
             <div class="w-4/12"><p class="text-gray-800 font-semibold text-xs sm:text-sm w-full">In-term Studies</p></div>
             <div class="w-2/12"><p class="text-gray-800 font-semibold text-xs sm:text-sm w-full">Quantity</p></div>
@@ -21,9 +21,6 @@
                         <option x-bind:value="i-1" x-bind:selected="i-1 == evaluation.midterm.quantity" x-text="i-1"></option>
                     </template>
                 </select>
-                {{-- <div class="bg-yellow-200 rounded-lg p-1 ml-1">
-                    @svg('icons/lock-closed', 'w-5 h-4')
-                </div> --}}
             </div>
             <div class="w-2/12">
                 <select x-model="evaluation.midterm.percentage" name="midterm_percent" class="bg-gray-50 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5">
@@ -36,7 +33,9 @@
         </div>
 
         <div class="flex flex-row justify-between items-center w-full mb-2 mt-3">
-            <div class="w-4/12"><p class="text-gray-600 font-normal text-xs sm:text-sm w-full">Quizzes</p></div>
+            <div class="w-4/12">
+                <p class="text-gray-600 font-normal text-xs sm:text-sm w-full">Quizzes</p>
+            </div>
             <div class="w-2/12">
                 <select x-model="evaluation.quiz.quantity" name="quiz_count" class="bg-gray-50 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5">
                     <template x-for="i in 11">
@@ -58,14 +57,14 @@
             <div class="w-2/12">
                 <select x-model="evaluation.project.quantity" name="project_count" class="bg-gray-50 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5">
                     <template x-for="i in 11">
-                        <option x-bind:value="i-1" x-text="i-1"></option>
+                        <option x-bind:value="i-1" x-bind:selected="i-1 == evaluation.project.quantity" x-text="i-1"></option>
                     </template>
                 </select>
             </div>
             <div class="w-2/12">
                 <select x-model="evaluation.project.percentage" name="project_percent" class="bg-gray-50 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5">
                     <template x-for="i in 101">
-                        <option x-bind:value="i-1" x-text="i-1 +'%'"></option>
+                        <option x-bind:value="i-1" x-bind:selected="i-1 == evaluation.project.percentage" x-text="i-1 +'%'"></option>
                     </template>
                 </select>
             </div>
@@ -76,14 +75,14 @@
             <div class="w-2/12">
                 <select x-model="evaluation.term_project.quantity" name="term_project_count" class="bg-gray-50 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5">
                     <template x-for="i in 11"> 
-                        <option x-bind:value="i-1" x-text="i-1"></option>
+                        <option x-bind:value="i-1" x-bind:selected="i-1 == evaluation.term_project.quantity" x-text="i-1"></option>
                     </template>
                 </select>
             </div>
             <div class="w-2/12">
                 <select x-model="evaluation.term_project.percentage" name="term_project_percent" class="bg-gray-50 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5">
                     <template x-for="i in 101">
-                        <option x-bind:value="i-1" x-text="i-1 +'%'"></option>
+                        <option x-bind:value="i-1" x-bind:selected="i-1 == evaluation.term_project.percentage" x-text="i-1 +'%'"></option>
                     </template>
                 </select>
             </div>
@@ -94,14 +93,14 @@
             <div class="w-2/12">
                 <select x-model="evaluation.lab.quantity" name="lab_count" class="bg-gray-50 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5">
                     <template x-for="i in 11">
-                        <option x-bind:value="i-1" x-text="i-1"></option>
+                        <option x-bind:value="i-1" x-bind:selected="i-1 == evaluation.lab.quantity" x-text="i-1"></option>
                     </template>
                 </select>
             </div>
             <div class="w-2/12">
                 <select x-model="evaluation.lab.percentage" name="lab_percent" class="bg-gray-50 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5">
                     <template x-for="i in 101">
-                        <option x-bind:value="i-1" x-text="i-1 +'%'"></option>
+                        <option x-bind:value="i-1" x-bind:selected="i-1 == evaluation.lab.percentage" x-text="i-1 +'%'"></option>
                     </template>
                 </select>
             </div>
@@ -164,4 +163,7 @@
             </div>
         </div>
     </div>
+
+
+  
 </x-card>

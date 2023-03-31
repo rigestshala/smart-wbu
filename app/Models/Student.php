@@ -123,6 +123,11 @@ class Student extends Model
         return $this->hasMany(StudentAdvisor::class);
     }
 
+    public function graduation(): \Illuminate\Database\Eloquent\Relations\HasOne
+    {
+        return $this->hasOne(StudentGraduation::class);
+    }
+
     public function examGrades(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
         return $this->hasMany(StudentExamGrade::class);

@@ -118,6 +118,20 @@ class Course extends Model
         return $this->hasOne(Syllabus::class)->where('lang_id', 2);
     }
 
+    public function getSyllabusEnAttribute()
+    {
+        $desc = $this->syllabusEn()->first()->course_desc;
+        if($desc && strlen($desc) > 0) return $this->syllabusEn()->first();
+
+        foreach(Course::where('version_id', $this->version_id)->get() as $c)
+        {
+            $s = $c->syllabusEn()->first();
+            $desc = $s ? $s->course_desc : '';
+            if(strlen($desc) > 0) return $c->syllabusEn()->first();
+        }
+        return $this->syllabusEn()->first();
+    }
+
     public function getDescriptionAlbAttribute()
     {
         return collect(Syllabus::where('course_id', $this->id)->where('lang_id', 1)->pluck('course_desc'))->first();
@@ -126,6 +140,16 @@ class Course extends Model
     public function getDescriptionEnAttribute()
     {
         return collect(Syllabus::where('course_id', $this->id)->where('lang_id', 2)->pluck('course_desc'))->first();
+    }
+
+    public function getObjectiveAlbAttribute()
+    {
+        return collect(Syllabus::where('course_id', $this->id)->where('lang_id', 1)->pluck('course_objective'))->first();
+    }
+
+    public function getObjectiveEnAttribute()
+    {
+        return collect(Syllabus::where('course_id', $this->id)->where('lang_id', 2)->pluck('course_objective'))->first();
     }
 
     /**

@@ -28,9 +28,13 @@ class PrintController extends Controller
     {
         \App::setLocale($locale);
 
-        $courses = $student->courses()->orderBy('code')->get();
-        
-        $mpdf = Pdf::loadView('print.student_affairs.student_course_desc', compact('student', 'courses'));
+        // $courses = $student->courses()->orderBy('semester_order')->get();
+
+        $semesterCourses = $student->courses->groupBy('code')
+            ->map(fn($cList) => $cList->sortBy('semester_id')->first())
+            ->groupBy('semester_id');
+
+        $mpdf = Pdf::loadView('print.student_affairs.student_course_desc_new', compact('student', 'semesterCourses'));
 
         return $mpdf->stream();
     }
