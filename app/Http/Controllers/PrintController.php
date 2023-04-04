@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Jobs\GenerateStudentCourseDescPDF;
 use App\Models\Course;
 use App\Models\Student;
 use \rigestshala\LaravelPdf\Facades\Pdf;
@@ -26,6 +27,11 @@ class PrintController extends Controller
 
     public function studentCourseDesc(Student $student, $locale = 'en')
     {
+        // GenerateStudentCourseDescPDF::dispatch($student, $locale)->onQueue('pdf');
+
+        // return redirect()->route('student.show', $student->id)
+        // ->with('status', ['type' => 'success', 'title' => 'PDF generation started!']);
+
         \App::setLocale($locale);
 
         // $courses = $student->courses()->orderBy('semester_order')->get();

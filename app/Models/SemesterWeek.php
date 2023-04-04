@@ -10,6 +10,8 @@ class SemesterWeek extends Model
 {
     use HasFactory, SoftDeletes;
 
+    protected $dates = ['start_date', 'end_date'];
+
 
     /**
      * Get the semester that owns the week.

@@ -28,7 +28,7 @@
                         <tr>
                             <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $week->order }}</td>
                             <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm sm:pl-6">
-                                <div class="font-medium text-gray-900">{{ $week->start_date }} {{ $week->start_date }}</div>
+                                <div class="font-medium text-gray-900">{{ $week->start_date->format('d.m.Y') }} - {{ $week->end_date->format('d.m.Y') }}</div>
                             </td>
                             @if ($course->lecture_hour_per_week > 0) 
                                 <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
@@ -46,7 +46,7 @@
                                 </td>
                             @endif
                             <td class="relative whitespace-nowrap py-4 pl-3 pr-4 text-right text-sm font-medium sm:pr-6">
-                                <a href="{{ route('course.attendance.show', $course->id, $week->id) }}" class="text-indigo-600 hover:text-indigo-900">Enter Attendance</a>
+                                <a href="{{ route('course.attendance.show', [$course->id, $week->id]) }}" class="text-indigo-600 hover:text-indigo-900">Enter Attendance</a>
                             </td>
                         </tr>
                     @endforeach

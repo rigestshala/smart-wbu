@@ -52,6 +52,9 @@ table {
     border-collapse: collapse;
     font-family:arial;
     font-size:12px;
+    width:100%;
+    page-break-inside:avoid;
+    overflow: wrap;
 }
 table th {
     border-width: 1px;
@@ -156,9 +159,9 @@ table td {
                 <th colspan="4" align="right">{{  Str::ucfirst( trans('course_descriptions.course_lang') ) }}</th>
                 <td colspan="5">
                     @if (App::getLocale() === 'al') 
-                        Shqip
+                        Anglisht
                     @else
-                        Albanian
+                        English
                     @endif
                 </td>
             </tr>
@@ -204,19 +207,23 @@ table td {
             <tr><th class="darker2" style="width:30px;">{{  Str::ucfirst( trans('course_descriptions.week') ) }}</th><th colspan="8" class="darker2">{{  Str::ucfirst( trans('course_descriptions.topic') ) }}</th></tr>
 
             @if (App::getLocale() === 'al') 
-                @foreach ($course->syllabusAlb?->outlines as $key => $outline)
-                    <tr>
-                        <th>{{ $key+1 }}</th>
-                        <td colspan="8">{{ $outline->text }}</td>
-                    </tr>
-                @endforeach
+                @if ($course->syllabusAlb)
+                    @foreach ($course->syllabusAlb?->outlines as $key => $outline)
+                        <tr>
+                            <th>{{ $key+1 }}</th>
+                            <td colspan="8">{{ $outline->text }}</td>
+                        </tr>
+                    @endforeach
+                @endif
             @else
-                @foreach ($course->syllabusEn?->outlines as $key => $outline)
-                    <tr>
-                        <th>{{ $key+1 }}</th>
-                        <td colspan="8">{{ $outline->text }}</td>
-                    </tr>
-                @endforeach
+                @if ($course->syllabusEn)
+                    @foreach ($course->syllabusEn?->outlines as $key => $outline)
+                        <tr>
+                            <th>{{ $key+1 }}</th>
+                            <td colspan="8">{{ $outline->text }}</td>
+                        </tr>
+                    @endforeach
+                @endif
             @endif
 
            
@@ -274,19 +281,23 @@ table td {
             </tr>
 
             @if (App::getLocale() === 'al') 
-                @foreach ($course->syllabusAlb?->outcomes as $key => $outcome)
-                    <tr>
-                        <th>{{ $key+1 }}</th>
-                        <td colspan="8">{{ $outcome->text }}</td>
-                    </tr>
-                @endforeach
+                @if ($course->syllabusAlb)
+                    @foreach ($course->syllabusAlb?->outcomes as $key => $outcome)
+                        <tr>
+                            <th>{{ $key+1 }}</th>
+                            <td colspan="8">{{ $outcome->text }}</td>
+                        </tr>
+                    @endforeach
+                @endif
             @else
-                @foreach ($course->syllabusEn?->outcomes as $key => $outcome)
-                    <tr>
-                        <th>{{ $key+1 }}</th>
-                        <td colspan="8">{{ $outcome->text }}</td>
-                    </tr>
-                @endforeach
+                @if ($course->syllabusEn)
+                    @foreach ($course->syllabusEn?->outcomes as $key => $outcome)
+                        <tr>
+                            <th>{{ $key+1 }}</th>
+                            <td colspan="8">{{ $outcome->text }}</td>
+                        </tr>
+                    @endforeach
+                @endif
             @endif
 
             <!-- Course Evaluation Methods -->
@@ -361,9 +372,9 @@ table td {
         </tbody>
     </table>
 
-   
-    <pagebreak>
- 
+    @if (!$loop->parent->last)
+        <pagebreak>
+    @endif
     
     @endforeach
 @endforeach
