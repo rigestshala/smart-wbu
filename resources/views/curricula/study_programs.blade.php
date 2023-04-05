@@ -1,5 +1,6 @@
-<x-layout>
-<div class="bg-white shadow overflow-hidden sm:rounded-md">
+@php $externalUse = Request::segment(1) == 'curriculums'; @endphp
+<x-layout :hideMenu="$externalUse">
+  <div class="bg-white shadow overflow-hidden sm:rounded-md @if($externalUse) w-2/3 justify-center mx-auto @endif">
     <ul role="list" class="divide-y divide-gray-200">
     @foreach ($study_programs as $program)
       <li>

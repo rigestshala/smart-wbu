@@ -1,10 +1,9 @@
-<x-layout :hideMenu="true">
+@php $externalUse = Request::segment(1) == 'curriculums'; @endphp
+
+<x-layout :hideMenu="$externalUse">
 <!-- This example requires Tailwind CSS v2.0+ -->
-<div>
-  <div>
-    <h3 class="text-lg leading-6 font-medium text-gray-900 mb-2">{{ $course->name }}</h3>
-    {{-- <p class="mt-1 max-w-2xl text-sm text-gray-500">Personal details and application.</p> --}}
-  </div>
+<div class="@if($externalUse) w-2/3 justify-center mx-auto @endif">
+  <h1 class="text-base font-semibold leading-7 text-gray-900 sm:text-2xl sm:truncate mb-2">{{  $course->name  }}</h1>
   <div class="h-full flex bg-white shadow rounded-lg"  x-data="{ selected: 'general' }" x-cloak>
     <div class="flex flex-col min-w-0 flex-1 overflow-hidden">
       <div class="flex-1 relative z-0 flex overflow-hidden">

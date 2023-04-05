@@ -1,5 +1,5 @@
-@props(['hideMenu' => true])
-    <!DOCTYPE html>
+@props(['hideMenu' => false, 'title'])
+<!DOCTYPE html>
 <html lang="{{ app()->getLocale() }}" class="h-full bg-gray-100">
 <head>
     <meta charset="UTF-8">

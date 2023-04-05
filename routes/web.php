@@ -214,7 +214,7 @@ Route::get('/study-program/{id}',[StudyProgramController::class, 'showCourses'])
 Route::get('/study-program/{studyProgram}/course/{id}/versions',[StudyProgramController::class, 'showCourseHistory'])->name("course.versions");
 Route::get('/study-program/{studyProgram}/course/{course}/version/show',[StudyProgramController::class, 'showCourse'])->name("course.version.show");
 
-Route::prefix('curriculas')->group(function(){
+Route::prefix('curriculums')->group(function(){
     Route::get('',[StudyProgramController::class, 'showPrograms'])->name('programs');
     Route::get('/{id}',[StudyProgramController::class, 'showCourses'])->name("program.courses");
     Route::get('/{studyProgram}/course/{id}/versions',[StudyProgramController::class, 'showCourseHistory'])->name("course.versions");
