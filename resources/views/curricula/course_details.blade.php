@@ -1,4 +1,4 @@
-<x-layout>
+<x-layout :hideMenu="true">
 <!-- This example requires Tailwind CSS v2.0+ -->
 <div>
     {{-- <div>
@@ -6,9 +6,9 @@
       <p class="mt-1 max-w-2xl text-sm text-gray-500">Personal details and application.</p>
     </div> --}}
 
- 
- 
- 
+
+
+
     <!-- This example requires Tailwind CSS v2.0+ -->
 {{-- <div class="">
     <div class="mt-4 flex flex-col">
@@ -41,7 +41,7 @@
                   <td class="whitespace-nowrap px-2 py-2 text-sm text-gray-500">{{ $course->credit }}</td>
                   <td class="whitespace-nowrap px-2 py-2 text-sm text-gray-500">{{ $course->ects }}</td>
                 </tr>
-  
+
                 <!-- More transactions... -->
               </tbody>
             </table>
@@ -51,13 +51,13 @@
     </div>
   </div> --}}
 
-  
 
 
 
 
 
-   
+
+
     <!-- This example requires Tailwind CSS v2.0+ -->
 {{-- <div>
     <div class="mt-4 mx-2">
@@ -135,7 +135,7 @@
                 </div>
               </div>
             </div> --}}
-  
+
             <!-- Tabs -->
             <div class="mt-6 sm:mt-2 2xl:mt-5">
               <div class="border-b border-gray-200">
@@ -144,32 +144,32 @@
                     <a href="#" x-on:click="selected = 'general'"
                         x-bind:class="selected === 'general' ? 'border-red-500 text-gray-900 whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm' :
                         'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm'"
-                        aria-current="page"> 
-                     General 
+                        aria-current="page">
+                     General
                     </a>
-  
-                    <a href="#" x-on:click="selected = 'program'" 
+
+                    <a href="#" x-on:click="selected = 'program'"
                         x-bind:class="selected === 'program' ? 'border-red-500 text-gray-900 whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm' :
                         'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm'"
                         aria-current="page">
                         Program
                     </a>
-                    
-                    <a href="#" x-on:click="selected = 'outcome'" 
+
+                    <a href="#" x-on:click="selected = 'outcome'"
                         x-bind:class="selected === 'outcome' ? 'border-red-500 text-gray-900 whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm' :
                         'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm'"
                         aria-current="page">
                         Outcome
                     </a>
 
-                    <a href="#" x-on:click="selected = 'evaluation'" 
+                    <a href="#" x-on:click="selected = 'evaluation'"
                         x-bind:class="selected === 'evaluation' ? 'border-red-500 text-gray-900 whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm' :
                         'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm'"
                         aria-current="page">
                         Evaluation
                     </a>
 
-                    <a href="#" x-on:click="selected = 'workload'" 
+                    <a href="#" x-on:click="selected = 'workload'"
                         x-bind:class="selected === 'workload' ? 'border-red-500 text-gray-900 whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm' :
                         'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm'"
                         aria-current="page">
@@ -179,9 +179,9 @@
                 </div>
               </div>
             </div>
-  
+
             <!-- Description list -->
-            <div x-show="selected === 'general'" 
+            <div x-show="selected === 'general'"
             x-transition:enter="transition ease-out duration-300"
             x-transition:enter-start="opacity-0 scale-90"
             x-transition:enter-end="opacity-100 scale-100">
@@ -191,42 +191,42 @@
                       <dt class="text-sm font-medium text-gray-500">Kodi</dt>
                       <dd class="mt-1 text-sm text-gray-900">{{ $course->code }}</dd>
                       </div>
-      
+
                       <div class="sm:col-span-1">
                       <dt class="text-sm font-medium text-gray-500">Emri</dt>
                       <dd class="mt-1 text-sm text-gray-900">{{ $course->name }}</dd>
                       </div>
-      
+
                       <div class="sm:col-span-1">
                       <dt class="text-sm font-medium text-gray-500">Semestri</dt>
                       <dd class="mt-1 text-sm text-gray-900">{{ $semester }}</dd>
                       </div>
-      
+
                       <div class="sm:col-span-1">
                       <dt class="text-sm font-medium text-gray-500">Leksione</dt>
                       <dd class="mt-1 text-sm text-gray-900">{{ $course->lecture_hour_per_week }}</dd>
                       </div>
-      
+
                       <div class="sm:col-span-1">
                       <dt class="text-sm font-medium text-gray-500">Seminare</dt>
                       <dd class="mt-1 text-sm text-gray-900">{{ $course->seminar_hour_per_week }}</dd>
                       </div>
-      
+
                       <div class="sm:col-span-1">
                       <dt class="text-sm font-medium text-gray-500">Lab</dt>
                       <dd class="mt-1 text-sm text-gray-900">{{ $course->lab_hour_per_week }}</dd>
                       </div>
-      
+
                       <div class="sm:col-span-1">
                       <dt class="text-sm font-medium text-gray-500">Kredite</dt>
                       <dd class="mt-1 text-sm text-gray-900">{{ $course->credit }}</dd>
                       </div>
-      
+
                       <div class="sm:col-span-1">
                       <dt class="text-sm font-medium text-gray-500">ECTS</dt>
                       <dd class="mt-1 text-sm text-gray-900">{{ $course->ects }}</dd>
                       </div>
-      
+
                       <div class="sm:col-span-2">
                       <dt class="text-sm font-medium text-gray-500">Përshkrimi</dt>
                       <dd class="mt-1 text-sm text-gray-900 bg-blue-100 rounded-lg p-3 space-y-5">
@@ -243,7 +243,7 @@
                 </div>
             </div>
 
-            <div x-show="selected === 'program'" 
+            <div x-show="selected === 'program'"
               x-transition:enter="transition ease-out duration-300"
               x-transition:enter-start="opacity-0 scale-90"
               x-transition:enter-end="opacity-100 scale-100">
@@ -266,7 +266,7 @@
                   </div>
                 </div>
             </div>
-            <div x-show="selected === 'outcome'" 
+            <div x-show="selected === 'outcome'"
               x-transition:enter="transition ease-out duration-300"
               x-transition:enter-start="opacity-0 scale-90"
               x-transition:enter-end="opacity-100 scale-100">
@@ -285,7 +285,7 @@
                   </div>
                 </div>
             </div>
-            <div x-show="selected === 'evaluation'" 
+            <div x-show="selected === 'evaluation'"
               x-transition:enter="transition ease-out duration-300"
               x-transition:enter-start="opacity-0 scale-90"
               x-transition:enter-end="opacity-100 scale-100">
@@ -397,7 +397,7 @@
                 </div>
             </div>
 
-            <div x-show="selected === 'workload'" 
+            <div x-show="selected === 'workload'"
               x-transition:enter="transition ease-out duration-300"
               x-transition:enter-start="opacity-0 scale-90"
               x-transition:enter-end="opacity-100 scale-100">
@@ -510,9 +510,9 @@
             </div>
           </article>
         </main>
-        
+
       </div>
     </div>
   </div>
-  
+
 </x-layout>

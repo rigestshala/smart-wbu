@@ -25,6 +25,7 @@ class AppServiceProvider extends ServiceProvider
         $this->app->singleton('courseRegistration', function () {
 
             $user = auth()->user();
+            if(!$user) return [];
 
             if($user->is_personnel)
             {

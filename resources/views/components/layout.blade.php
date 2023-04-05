@@ -1,4 +1,5 @@
-<!DOCTYPE html>
+@props(['hideMenu' => true])
+    <!DOCTYPE html>
 <html lang="{{ app()->getLocale() }}" class="h-full bg-gray-100">
 <head>
     <meta charset="UTF-8">
@@ -10,18 +11,21 @@
 
 </head>
 <body class="h-full">
-    @if( true || Auth::user() )
+@if( true || Auth::user() )
     <div x-data="{mobileMenuOpen: false, profileDropdownOpen: false}">
-       <x-new-menu></x-new-menu>
-        <div class="md:pl-64 flex flex-col min-h-full">
-            <x-new-top></x-new-top>
-      
+        @if(!$hideMenu)
+            <x-new-menu></x-new-menu>
+        @endif
+        <div class="@if(!$hideMenu) md:pl-64 @endif flex flex-col min-h-full">
+            @if(!$hideMenu)
+                <x-new-top></x-new-top>
+            @endif
             <main class="flex-1">
                 {{-- <x-breadcrumbs :title="$title"></x-breadcrumbs> --}}
                 <div class="py-5">
                     <x-status></x-status>
                     <div class="mx-auto px-4 sm:px-6 md:px-8 mb-2">
-                       <!-- This example requires Tailwind CSS v2.0+ -->
+                        <!-- This example requires Tailwind CSS v2.0+ -->
                         <div class="flex items-center justify-between">
                             @if(isset($title))
                                 <div class="flex-1 min-w-0">
@@ -34,7 +38,7 @@
                                 </div>
                             @endif
                         </div>
-  
+
                         {{-- @if(isset($title))
                             <h2 class="text-2xl font-semibold text-gray-900">{{ $title }}</h2>
                         @endif
@@ -51,13 +55,13 @@
             </main>
         </div>
     </div>
-    @else
-        @yield('login')
-    @endif
+@else
+    @yield('login')
+@endif
 
-    @yield('scripts')
-    @stack('scripts')
-    <script src="{{ asset('js/app.js') }}"></script> 
-    @stack('fund')
+@yield('scripts')
+@stack('scripts')
+<script src="{{ asset('js/app.js') }}"></script>
+@stack('fund')
 </body>
 </html>
