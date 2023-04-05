@@ -1,98 +1,11 @@
 <x-layout :hideMenu="true">
 <!-- This example requires Tailwind CSS v2.0+ -->
 <div>
-    {{-- <div>
-      <h3 class="text-lg leading-6 font-medium text-gray-900">{{ $course->name }}</h3>
-      <p class="mt-1 max-w-2xl text-sm text-gray-500">Personal details and application.</p>
-    </div> --}}
-
-
-
-
-    <!-- This example requires Tailwind CSS v2.0+ -->
-{{-- <div class="">
-    <div class="mt-4 flex flex-col">
-      <div class="-my-2 -mx-4 overflow-x-auto sm:-mx-6 lg:-mx-8">
-        <div class="inline-block min-w-full py-2 align-middle md:px-6 lg:px-8">
-          <div class="overflow-hidden shadow ring-1 ring-black ring-opacity-5 md:rounded-lg">
-            <table class="min-w-full divide-y divide-gray-300">
-              <thead class="bg-gray-50">
-                <tr>
-                  <th scope="col" class="whitespace-nowrap py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-6">Emri i Lëndës</th>
-                  <th scope="col" class="whitespace-nowrap px-2 py-3.5 text-left text-sm font-semibold text-gray-900">Kodi</th>
-                  <th scope="col" class="whitespace-nowrap px-2 py-3.5 text-left text-sm font-semibold text-gray-900">Tipi</th>
-                  <th scope="col" class="whitespace-nowrap px-2 py-3.5 text-left text-sm font-semibold text-gray-900">Semestri</th>
-                  <th scope="col" class="whitespace-nowrap px-2 py-3.5 text-left text-sm font-semibold text-gray-900">Leksione</th>
-                  <th scope="col" class="whitespace-nowrap px-2 py-3.5 text-left text-sm font-semibold text-gray-900">Seminare</th>
-                  <th scope="col" class="whitespace-nowrap px-2 py-3.5 text-left text-sm font-semibold text-gray-900">Lab</th>
-                  <th scope="col" class="whitespace-nowrap px-2 py-3.5 text-left text-sm font-semibold text-gray-900">Kredite</th>
-                  <th scope="col" class="whitespace-nowrap px-2 py-3.5 text-left text-sm font-semibold text-gray-900">ECTS</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-gray-200 bg-white">
-                <tr>
-                  <td class="whitespace-nowrap py-2 pl-4 pr-3 text-sm text-gray-500 sm:pl-6">{{ $course->name }}</td>
-                  <td class="whitespace-nowrap px-2 py-2 text-sm font-medium text-gray-900">{{ $course->code }}</td>
-                  <td class="whitespace-nowrap px-2 py-2 text-sm text-gray-900">{{ $course->type }}</td>
-                  <td class="whitespace-nowrap px-2 py-2 text-sm text-gray-500">{{ $course->semester_order }}</td>
-                  <td class="whitespace-nowrap px-2 py-2 text-sm text-gray-500">{{ $course->lecture_hour_per_week }}</td>
-                  <td class="whitespace-nowrap px-2 py-2 text-sm text-gray-500">{{ $course->seminar_hour_per_week }}</td>
-                  <td class="whitespace-nowrap px-2 py-2 text-sm text-gray-500">{{ $course->lab_hour_per_week }}</td>
-                  <td class="whitespace-nowrap px-2 py-2 text-sm text-gray-500">{{ $course->credit }}</td>
-                  <td class="whitespace-nowrap px-2 py-2 text-sm text-gray-500">{{ $course->ects }}</td>
-                </tr>
-
-                <!-- More transactions... -->
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div> --}}
-
-
-
-
-
-
-
-
-    <!-- This example requires Tailwind CSS v2.0+ -->
-{{-- <div>
-    <div class="mt-4 mx-2">
-      <dl class="sm:divide-y sm:divide-gray-200">
-        <div class="py-4 sm:py-5 sm:grid sm:grid-cols-3 sm:gap-4">
-          <dt class="text-sm font-medium text-gray-500">Lektori dhe orari i konsultimeve</dt>
-          <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">Denard Veshi, PhD</dd>
-        </div>
-        <div class="py-4 sm:py-5 sm:grid sm:grid-cols-3 sm:gap-4">
-          <dt class="text-sm font-medium text-gray-500">Asistenti dhe orari i konsultimeve</dt>
-          <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">Backend Developer</dd>
-        </div>
-        <div class="py-4 sm:py-5 sm:grid sm:grid-cols-3 sm:gap-4">
-          <dt class="text-sm font-medium text-gray-500">Gjuha e kursit</dt>
-          <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">margotfoster@example.com</dd>
-        </div>
-        <div class="py-4 sm:py-5 sm:grid sm:grid-cols-3 sm:gap-4">
-          <dt class="text-sm font-medium text-gray-500">Niveli i lëndës</dt>
-          <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">2</dd>
-        </div>
-        <div class="py-4 sm:py-5 sm:grid sm:grid-cols-3 sm:gap-4">
-          <dt class="text-sm font-medium text-gray-500">Përshkrimi</dt>
-          <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">{{ $course->syllabusAlb->course_desc }}</dd>
-        </div>
-        <div class="py-4 sm:py-5 sm:grid sm:grid-cols-3 sm:gap-4">
-          <dt class="text-sm font-medium text-gray-500">Objektivat</dt>
-          <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">{{ $course->syllabusAlb->course_objective }}</dd>
-        </div>
-      </dl>
-    </div>
+  <div>
+    <h3 class="text-lg leading-6 font-medium text-gray-900 mb-2">{{ $course->name }}</h3>
+    {{-- <p class="mt-1 max-w-2xl text-sm text-gray-500">Personal details and application.</p> --}}
   </div>
-</div> --}}
-
-
-<div class="h-full flex bg-white shadow rounded-lg"  x-data="{ selected: 'general' }" x-cloak>
+  <div class="h-full flex bg-white shadow rounded-lg"  x-data="{ selected: 'general' }" x-cloak>
     <div class="flex flex-col min-w-0 flex-1 overflow-hidden">
       <div class="flex-1 relative z-0 flex overflow-hidden">
         <main class="flex-1 relative z-0 overflow-y-auto focus:outline-none xl:order-last">
@@ -510,9 +423,8 @@
             </div>
           </article>
         </main>
-
       </div>
     </div>
   </div>
-
+</div>
 </x-layout>
