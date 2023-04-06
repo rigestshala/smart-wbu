@@ -132,9 +132,24 @@ class Connector
     {
         return [$column, fn ($d) => $d == 1 ? 'bachelor' : 'master'];
     }
-    protected function zeroIsFemale($column)
+
+    protected function studentEducationType($column)
     {
-        return [$column, fn ($g) => $g == 1 ? 0 : 1];
+        return [$column, fn ($type) => $type == 1 ? 'high school' : ($type == 2 ? 'bachelor' : 'master')];
+    }
+    protected function studentSchoolType($column)
+    {
+        return [$column, fn ($type) => $type == 1 ? 'public' : 'private'];
+    }
+
+    protected function twoIsPassport($column)
+    {
+        return [$column, fn ($d) => $d == 2 ? 'passport' : 'id'];
+    }
+
+    protected function oneIsSingle($column)
+    {
+        return [$column, fn ($s) => $s == 1 ? false : true];
     }
 
     protected function zeroIsThree($column)
@@ -152,6 +167,7 @@ class Connector
     {
         return [$column, fn ($status) => $status == 1 ? 'approved' : ($status == 2 || $status == 0 ? 'waiting' : 'rejected')];
     }
+    
 
     //this function is for student_course_registrations, approval_status column.
     protected function zeroIsInactive($column)

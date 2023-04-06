@@ -51,6 +51,7 @@ class StudentPostRequest extends FormRequest
             'high_school.matriculation_no' => 'matricullation number',
 
             'university.school_name' => 'university name',
+            'university.school_type' => 'university type',
             'university.school_city' => 'city',
             'university.school_country_id' => 'country',
             'university.graduation_date' => 'graduation date',
@@ -101,14 +102,14 @@ class StudentPostRequest extends FormRequest
             'address_municipality' => 'required|string|min:2|max:100',
             'address_country_id' => 'required|exists:countries,id',
 
-            //TODO: make validation for student language
+            //TODO: fix validation for student language
 
-            'language.*.language_id' => 'nullable',
-            'language.*.is_native' => 'nullable|required_with:language.*.language_id|boolean',
-            'language.*.level' => ['nullable|required_with:language.*.language_id', Rule::in(StudentLanguageInfo::$level)],
-            'language.*.exam_type' => 'nullable|required_with:language.*.language_id|string',
-            'language.*.exam_date' => 'nullable|required_with:language.*.language_id|date',
-            'language.*.score' => 'nullable|required_with:language.*.language_id|numeric',
+            // 'language.*.language_id' => 'nullable',
+            // 'language.*.is_native' => 'nullable|required_with:language.*.language_id|boolean',
+            // 'language.*.level' => ['nullable|required_with:language.*.language_id', Rule::in(StudentLanguageInfo::$level)],
+            // 'language.*.exam_type' => 'nullable|required_with:language.*.language_id|string',
+            // 'language.*.exam_date' => 'nullable|required_with:language.*.language_id|date',
+            // 'language.*.score' => 'nullable|required_with:language.*.language_id|numeric',
 
             'family_address' => 'required|string|min:1|max:100',
             'family_address_city' => 'required|string|min:1|max:100',
@@ -117,17 +118,18 @@ class StudentPostRequest extends FormRequest
             'family_address_country_id' => 'required|exists:countries,id',
 
             'high_school.school_name' => 'required|string|min:2|max:100',
-            'high_school.school_type' => ['required', Rule::in(array_keys(StudentPreviousEducation::$school_types))],
+            'high_school.school_type' => ['required', Rule::in(StudentPreviousEducation::$school_types)],
             'high_school.school_city' => 'required|string|min:2|max:100',
             'high_school.school_country_id' => 'required|exists:countries,id',
             'high_school.graduation_date' => 'nullable|date',
             'high_school.average' => 'required|numeric|min:0',
-            'high_school.average_vkm' => 'required|numeric|min:0',
+            'high_school.average_vkm' => 'nullable|numeric|min:0',
             'high_school.study_language_id' => 'required|exists:student_languages,id',
             'high_school.diploma_no' => 'required|string|min:2|max:100',
             'high_school.matriculation_no' => 'required|string|min:2|max:20',
 
             'university.school_name' => 'nullable|string|min:2|max:100',
+            'university.school_type' => ['required_with:university.school_name', Rule::in(StudentPreviousEducation::$school_types)],
             'university.school_city' => 'nullable|required_with:university.school_name|string|min:2|max:100',
             'university.school_country_id' => 'nullable|required_with:university.school_name|exists:countries,id',
             'university.graduation_date' => 'nullable|date',

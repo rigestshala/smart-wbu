@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Services\PhotoSaverService;
 use App\Models\Student;
 use App\Http\Requests\StudentPostRequest;
+use App\Models\StudentPreviousEducation;
 use Illuminate\Support\Arr;
 
 class Update extends Controller
@@ -62,14 +63,20 @@ class Update extends Controller
 
         $studentData    = $request->except(['high_school', 'university']);
         $highSchoolData = $request->input('high_school');
+        $highSchoolData['education_type'] = 'high school';
+
         $universityData = $request->input('university');
         $languageData = $request->input('language');
+
         $student->update($studentData);
         $student->highSchool->update($highSchoolData);
-
+        
         if ($student->previousUniversity) {
             $student->previousUniversity->update($universityData);
-        } else {
+        } elseif( isset($universityData['school_name']) ){
+            // TODO: IMPLEMENT MASTER AS WELL
+            $universityData['education_type'] = 'bachelor';
+
             $student->previousUniversity()->create($universityData);
         }
 

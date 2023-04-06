@@ -16,7 +16,7 @@
     </x-students-inputs::text-input>
 
     @php
-        $genderOptions = collect(App\Models\Student::$gender)->map( fn($o, $k) => ['key' =>$k, 'label' => $o])
+        $genderOptions = collect(App\Models\Student::$gender)->map( fn($o, $k) => ['key' =>$k, 'label' => ucwords($o)])
     @endphp
     <x-students-inputs::select-input
         label="Gender" key="gender"
@@ -87,7 +87,7 @@
                     <div class="w-1/2 mr-4 flex">
                         <span class="text-red-500 font-bold mr-2">*</span>
                         <div class="w-full">
-                            <x-select  :options="$documentTypeOptions" placeholder="Select document type" name="id_document_type" :value="$student ? $student->id_document_type: '' "></x-select>
+                            <x-select  :options="$documentTypeOptions" placeholder="Select document type" name="id_document_type" :value="$student->id_document_type"></x-select>
                         </div>
                     </div>
                     <div class="w-1/2">
@@ -107,7 +107,7 @@
     </div>
 
     @php
-        $statusOptions = collect(App\Models\Student::$marital_status)->map( fn($o, $k) => ['key' =>$k, 'label' => $o])
+        $statusOptions = collect(App\Models\Student::$marital_status)->map( fn($o, $k) => ['key' =>$k, 'label' => ucwords($o)])
     @endphp
     <x-students-inputs::select-input
         label="Marital Status" key="marital_status"

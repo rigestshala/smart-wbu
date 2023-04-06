@@ -14,28 +14,28 @@ class CreateStudentsTable extends Migration
     public function up()
     {
         Schema::create('students', function (Blueprint $table) {
-            $table->increments('id');
+            $table->id();
             $table->string('number', 100)->nullable();
             $table->string('matricullation_number', 100)->nullable();
             $table->string('first_name', 100);
             $table->string('last_name', 100);
             $table->string('email');
-            $table->string('father_name')->nullable();
-            $table->boolean('gender');
+            $table->string('father_name', 100)->nullable();
+            $table->boolean('gender'); // true=male, false=female
             $table->string('photo')->nullable();
             $table->date('birthdate');
-            $table->string('birthplace_district')->nullable();
-            $table->string('birthplace_municipality')->nullable();
-            $table->string('birthplace_city')->nullable();
-            $table->integer('birthplace_country_id')->unsigned();
-            $table->string('id_document_type');
+            $table->string('birthplace_district', 100)->nullable();
+            $table->string('birthplace_municipality', 100)->nullable();
+            $table->string('birthplace_city', 100)->nullable();
+            $table->smallInteger('birthplace_country_id')->unsigned();
+            $table->enum('id_document_type', ['id', 'passport']);
             $table->string('id_personal_number')->nullable();
-            $table->string('marital_status');
-            $table->string('blood')->nullable();
-            $table->integer('citizenship')->unsigned();
-            $table->integer('second_citizenship')->unsigned()->nullable();
-            $table->string('personal_email')->nullable();
-            $table->string('phone')->nullable();
+            $table->boolean('marital_status'); // true=married, false=single
+            $table->enum('blood', ['A Rh+', 'A Rh-', 'B Rh+', 'B Rh-', 'AB Rh+', 'AB Rh-', '0 Rh+', '0 Rh-'])->nullable();
+            $table->smallInteger('citizenship')->unsigned();
+            $table->smallInteger('second_citizenship')->unsigned()->nullable();
+            $table->string('personal_email', 100)->nullable();
+            $table->string('phone', 30)->nullable();
 
             $table->string('father_profession', 100)->nullable();
             $table->string('father_phone', 30)->nullable();
@@ -49,13 +49,13 @@ class CreateStudentsTable extends Migration
             $table->string('address_city', 100)->nullable();
             $table->string('address_district', 100)->nullable();
             $table->string('address_municipality', 100)->nullable();
-            $table->integer('address_country_id')->unsigned()->nullable();
+            $table->smallInteger('address_country_id')->unsigned()->nullable();
 
             $table->string('family_address', 100)->nullable();
             $table->string('family_address_city', 100)->nullable();
             $table->string('family_address_district', 100)->nullable();
             $table->string('family_address_municipality', 100)->nullable();
-            $table->integer('family_address_country_id')->unsigned()->nullable();
+            $table->smallInteger('family_address_country_id')->unsigned()->nullable();
 
             $table->integer('study_program_id')->unsigned();
             $table->date('reg_date');

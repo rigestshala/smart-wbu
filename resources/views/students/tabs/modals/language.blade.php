@@ -79,7 +79,7 @@
     <div class="flex flex-col md:flex-row md:items-center pb-1">
         <div class="w-1/5 font-semibold text-sm h-6 text-gray-600">Score</div>
         <div class="w-4/5">
-            <x-input type="number" placeholder="type score number" x-model="lang.score" x-bind:name="'language['+index+'][score]'"></x-input>
+            <x-input type="text" placeholder="type score number" x-model="lang.score" x-bind:name="'language['+index+'][score]'"></x-input>
             <template x-for="error of getLanguageError(index,'score')">
                 <small class="font-bold text-xs text-red-500" x-text="error"></small>
             </template>

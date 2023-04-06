@@ -24,6 +24,7 @@ class BisSeeder extends Seeder
         \App\Connectors\SchoolUnitConnector::run();
         \App\Connectors\CountryConnector::run();
         \App\Connectors\StudentLanguageConnector::run();
+        \App\Connectors\StudentLanguageInfoConnector::run();
         \App\Connectors\StudentDocumentConnector::run();
         \App\Connectors\StudentDocumentTypeConnector::run();
         \App\Connectors\FacultyConnector::run();

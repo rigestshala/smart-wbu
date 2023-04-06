@@ -1,7 +1,7 @@
 <x-layout title="Student">
     <div class="flex flex-col lg:flex-row">
         <div
-            x-data="{ tab: window.location.hash ? window.location.hash.substring(1) : 'general_info' }"
+            x-data="{ tab: window.location.hash ? window.location.hash.substring(1) : 'general_info' }" x-cloak
             class="flex flex-col-reverse lg:flex-row w-full gap-5">
 
             <div class="table-container w-full lg:w-4/5">

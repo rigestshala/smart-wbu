@@ -18,15 +18,13 @@ class Student extends Model
 {
     use HasFactory, SoftDeletes, HasFullName, Searchable, StringGender;
 
-    public static $gender = ['Female', 'Male'];
+    public static $gender = ['male', 'female'];
 
-    public static $marital_status = ['Single', 'Married'];
+    public static $marital_status = [true => 'married', false => 'single'];
 
-    public static $document = ['Passport', 'ID Card'];
+    public static $document = ['passport' => 'Passport', 'id' => 'ID Card'];
 
     public static $blood = ['A Rh+', 'A Rh-', 'B Rh+', 'B Rh-', 'AB Rh+', 'AB Rh-', '0 Rh+', '0 Rh-'];
-
-    public static $reg_reasons = ['Admission Exam', 'GPA', 'OSYM', 'SAT'];
 
     protected $fillable = [
         'first_name',
@@ -242,18 +240,14 @@ class Student extends Model
 
     public function highSchool()
     {
-        $highSchoolKey = array_search('high school', StudentPreviousEducation::$education_types);
-
         return $this->hasOne(StudentPreviousEducation::class)
-            ->where('education_type', $highSchoolKey);
+            ->where('education_type', 'high school');
     }
 
     public function previousUniversity()
     {
-        $highSchoolKey = array_search('high school', StudentPreviousEducation::$education_types);
-
         return $this->hasOne(StudentPreviousEducation::class)
-            ->whereNot('education_type', $highSchoolKey);
+            ->whereNot('education_type', 'high school');
     }
 
     public function languageInfo(): \Illuminate\Database\Eloquent\Relations\HasMany

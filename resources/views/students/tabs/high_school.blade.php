@@ -1,6 +1,8 @@
 <x-card title="High School">
-    <x-students-inputs::text-input label="High School Name" key="high_school[school_name]"
-                                   :value="optional($student->highSchool)->school_name"></x-students-inputs::text-input>
+    <x-students-inputs::text-input 
+        label="High School Name" key="high_school[school_name]"
+        :value="optional($student->highSchool)->school_name">
+    </x-students-inputs::text-input>
 
     <div class="flex flex-col md:flex-row border-b border-gray-200 py-1 my-1 px-2">
         <div class="w-1/4 font-semibold text-sm mx-2 mt-3 text-gray-600">High School Type</div>
@@ -18,10 +20,8 @@
                                 @foreach(App\Models\StudentPreviousEducation::$school_types as $key => $label)
                                     <div class="flex items-center">
                                         <input name="high_school[school_type]" type="radio"
-                                                value="{{ $key }}"
-                                                @if( $key == $schoolType )
-                                                checked
-                                                @endif
+                                                value="{{ $label }}"
+                                                @if($label == $student->highSchool->school_type) checked @endif
                                                 class="focus:ring-red-700 h-4 w-4 text-red-800 border-gray-300">
                                         <label class="ml-1 block text-sm font-medium text-gray-700 mr-5">{{ ucwords($label) }}</label>
                                     </div>

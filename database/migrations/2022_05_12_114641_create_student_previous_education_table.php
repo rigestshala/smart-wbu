@@ -16,21 +16,23 @@ return new class extends Migration
         Schema::create('student_previous_education', function (Blueprint $table) {
             $table->id();
             $table->integer('student_id')->unsigned();
-            $table->tinyInteger('education_type');
+            $table->enum('education_type', ['high school', 'bachelor', 'master']);
             $table->string('school_name', 100)->nullable();
-            $table->string('school_type', 30)->nullable();
+            $table->enum('school_type', ['public', 'private']);
             $table->string('school_city', 100)->nullable();
-            $table->integer('school_country_id')->unsigned();
+            $table->smallInteger('school_country_id')->unsigned();
             $table->date('graduation_date')->nullable();
             $table->float('average', 6, 2)->nullable();
             $table->float('average_vkm', 4, 2)->nullable();
-            $table->integer('study_language_id')->unsigned()->nullable();
+            $table->tinyInteger('study_language_id')->unsigned()->nullable();
             $table->string('diploma_no', 100)->nullable();
             $table->string('faculty', 100)->nullable();
             $table->string('department', 100)->nullable();
             $table->string('program', 100)->nullable();
             $table->string('matriculation_no', 20)->nullable();
+
             $table->timestamps();
+            $table->softDeletes();
 
             if(env('WITH_FOREIGN_KEYS')){
                 $table->foreign('student_id')->references('id')->on('students')->restrictOnDelete();

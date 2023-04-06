@@ -1,0 +1,28 @@
+<?php
+
+namespace App\Connectors;
+
+class StudentPreviousEducationConnector extends Connector
+{
+    public function columnMap()
+    {
+        return [
+            'student_id' => 'student_id',
+            'school_type' => $this->studentEducationType('education_type'),
+            'school_name' => 'school_name',
+            'school_status' => $this->studentSchoolType('school_type'),
+            'school_city' => 'school_city',
+            'school_country_id' => 'school_country_id',
+            'graduation_date' => 'graduation_date',
+            'average' => 'average',
+            'average_vkm' => 'average_vkm',
+            'study_lang_id' => 'study_language_id',
+            'diploma_no' => 'diploma_no',
+            'faculty' => 'faculty',
+            'department' => 'department',
+            'program' => 'program',
+            'matricullation_no' => 'matriculation_no',
+            'deletedflag' => $this->trueIsNow('deleted_at'),
+        ];
+    }
+}
