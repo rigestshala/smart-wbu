@@ -3,7 +3,10 @@
 <x-layout :hideMenu="$externalUse">
 <!-- This example requires Tailwind CSS v2.0+ -->
 <div class="@if($externalUse) w-2/3 justify-center mx-auto @endif">
-  <h1 class="text-base font-semibold leading-7 text-gray-900 sm:text-2xl sm:truncate mb-2">{{  $course->name  }}</h1>
+  <div class="flex justify-between">
+    <h1 class="text-base font-semibold leading-7 text-gray-900 sm:text-2xl sm:truncate mb-2">{{ $course->name }}</h1>
+    <h1 class="text-base font-semibold leading-7 text-gray-900 sm:text-2xl sm:truncate mb-2">{{ $course->lecturer->fullname }}, {{ $course->lecturer->title }}</h1>
+  </div>
   <div class="h-full flex bg-white shadow rounded-lg"  x-data="{ selected: 'general' }" x-cloak>
     <div class="flex flex-col min-w-0 flex-1 overflow-hidden">
       <div class="flex-1 relative z-0 flex overflow-hidden">

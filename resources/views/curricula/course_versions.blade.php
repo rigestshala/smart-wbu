@@ -33,7 +33,7 @@
                     </td>
                     <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $course->name }}</td>
                     <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $course->semester->academicYear->name }} / {{ $course->semester->name }}</td>
-                    <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500"></td>
+                    <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $course->lecturer->fullname }}, {{ $course->lecturer->title }}</td>
                 </tr>
                 @endforeach
               </tbody>
