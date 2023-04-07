@@ -190,12 +190,15 @@
         </div>
     </div>
 
-    <x-students-inputs::text-input type="email" label="Personal E-mail" key="personal_email"
-                                   placeholder="Email"
-                                   :value="$student->personal_email"></x-students-inputs::text-input>
+    <x-students-inputs::text-input 
+        type="email" label="Personal E-mail" key="personal_email"
+        placeholder="Email"
+        :value="$student->personal_email">
+    </x-students-inputs::text-input>
 
-    <x-students-inputs::text-input type="tel" label="Phone Number" key="phone"
-                                   value="{{ $student->phone ?? old('phone') }}">
+    <x-students-inputs::text-input 
+        type="tel" label="Phone Number" key="phone"
+        value="{{ $student->phone ?? old('phone') }}">
     </x-students-inputs::text-input>
 
 </x-card>

@@ -12,7 +12,7 @@
                 ->map( fn($l) => ['key'=>$l->id, 'label' => $l->name] );
         @endphp
         <div class="w-4/5">
-            <x-select :options="$languageOptions" placeholder="select language" x-model="lang.id" x-bind:name="'language['+index+'][language_id]'"></x-select>
+            <x-select :options="$languageOptions" placeholder="select language" x-model="lang.language_id" x-bind:name="'language['+index+'][language_id]'"></x-select>
             <template x-for="error of getLanguageError(index,'language_id')">
                 <small class="font-bold text-xs text-red-500" x-text="error"></small>
             </template>
@@ -87,8 +87,8 @@
     </div>
 
     <div class="flex flex-col md:flex-row justify-end md:items-center pb-1">
-        <x-danger-button class="flex gap-2 items-center" type="button" @click="removeLanguage(lang)">
-            @svg('icons/trash', 'h-6 w-6') Remove
-        </x-danger-button>
+        <button type="button" @click="removeLanguage(lang)" class="inline-flex items-center gap-1 px-2.5 py-1.5 border border-transparent text-xs font-medium rounded shadow-sm text-white bg-red-500 hover:bg-red-600">
+            @svg('icons/trash', 'h-4 w-4') Remove
+        </button>
     </div>
 </div>

@@ -77,7 +77,7 @@
         </x-students-inputs::text-input>
 
         <div class="flex flex-col md:flex-row items-center border-b border-gray-200 py-1 my-1 px-2">
-            <div class="w-1/4 font-semibold text-sm h-6 ml-5 mr-2 my-2.5 text-gray-600">Note from admission</div>
+            <div class="w-1/4 font-semibold text-sm h-6 mx-2 my-2.5 text-gray-600">Note from admission</div>
             <div class="flex-1 flex flex-col text-sm space-x-5 md:flex-row w-3/4 ml-4">
                 {{ $student->note }}
             </div>

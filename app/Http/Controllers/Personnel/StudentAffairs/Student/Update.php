@@ -83,7 +83,7 @@ class Update extends Controller
 
         $this->updateRelationship($student, $languageData, 'languageInfo');
 
-        return redirect()->route('student.show', $id)->with('status', ['type' => 'success', 'title' => 'Updated successfully!']);
+        return redirect()->route('student.edit', $id)->with('status', ['type' => 'success', 'title' => 'Updated successfully!']);
     }
 
     private function updateRelationship(Student $student, $data, string $relationshipName)

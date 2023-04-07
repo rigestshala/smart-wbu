@@ -104,12 +104,12 @@ class StudentPostRequest extends FormRequest
 
             //TODO: fix validation for student language
 
-            // 'language.*.language_id' => 'nullable',
-            // 'language.*.is_native' => 'nullable|required_with:language.*.language_id|boolean',
-            // 'language.*.level' => ['nullable|required_with:language.*.language_id', Rule::in(StudentLanguageInfo::$level)],
-            // 'language.*.exam_type' => 'nullable|required_with:language.*.language_id|string',
-            // 'language.*.exam_date' => 'nullable|required_with:language.*.language_id|date',
-            // 'language.*.score' => 'nullable|required_with:language.*.language_id|numeric',
+            'language.*.language_id' => 'required',
+            'language.*.is_native' => 'nullable|required_with:language.*.language_id|boolean',
+            'language.*.level' => ['nullable', 'required_with:language.*.language_id', Rule::in(StudentLanguageInfo::$level)],
+            'language.*.exam_type' => 'nullable|string',
+            'language.*.exam_date' => 'nullable',
+            'language.*.score' => 'nullable',
 
             'family_address' => 'required|string|min:1|max:100',
             'family_address_city' => 'required|string|min:1|max:100',
