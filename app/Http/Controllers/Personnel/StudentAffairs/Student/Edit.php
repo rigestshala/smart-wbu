@@ -21,9 +21,14 @@ class Edit extends Controller
         $student = Student::findOrFail($id);
         $countries = Country::all();
         $studyPrograms = StudyProgram::all();
-        $studentLanguages =  DB::table('student_languages')->select('id', 'name')->get();
-        $documentTypes = \DB::table('student_document_types')->select('id', 'name')->whereNull('match_code')->get();
-
+        $studentLanguages = DB::table('student_languages')->select('id', 'name')->get();
+        $documentTypes = null;
+        if ($student->studyProgram->type === 'bachelor') {
+            $documentTypes = \DB::table('student_document_types')->select('id', 'name')->where('program_type_id', 1)->orderBy('name')->get();
+        }else if ($student->studyProgram->type === 'master'){
+            $documentTypes = \DB::table('student_document_types')->select('id', 'name')->where('program_type_id', 2)->orderBy('name')->get();
+        }
+        
         return view('students.edit', compact('student', 'countries', 'studyPrograms', 'studentLanguages', 'documentTypes'));
     }
 }
