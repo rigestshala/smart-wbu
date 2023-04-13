@@ -21,7 +21,7 @@
                                     <div class="flex items-center">
                                         <input name="high_school[school_type]" type="radio"
                                                 value="{{ $label }}"
-                                                @if($label == $student->highSchool->school_type) checked @endif
+                                                @if($label == $student->highSchool?->school_type) checked @endif
                                                 class="focus:ring-red-700 h-4 w-4 text-red-800 border-gray-300">
                                         <label class="ml-1 block text-sm font-medium text-gray-700 mr-5">{{ ucwords($label) }}</label>
                                     </div>

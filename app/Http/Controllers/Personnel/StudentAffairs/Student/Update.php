@@ -26,9 +26,9 @@ class Update extends Controller
         $this->updateStudentPhoto($request, $photoSaverService, $student);
 
         if ($student->studyProgram->type === 'bachelor') {
-            $this->updateDocuments($student, $request, 1);
+            $this->updateDocuments($student, $request, 'bachelor');
         } else if ($student->studyProgram->type === 'master') {
-            $this->updateDocuments($student, $request, 2);
+            $this->updateDocuments($student, $request, 'master');
         }
 
         $this->updateStudentHighSchool($request, $student);
@@ -102,8 +102,8 @@ class Update extends Controller
         }
     }
 
-    private function updateDocuments(Student $student, $request, $program_type_id) {
-        $documentTypes = \DB::table('student_document_types')->select('id', 'name')->where('program_type_id', $program_type_id)->get();
+    private function updateDocuments(Student $student, $request, $program_type) {
+        $documentTypes = \DB::table('student_document_types')->select('id', 'name')->where('program_type', $program_type)->get();
     
         foreach ($documentTypes as $key => $documentType) {
             $student->documents()->where('document_type_id', $documentType->id)->update(['is_required' => false, 'is_available' => false]);

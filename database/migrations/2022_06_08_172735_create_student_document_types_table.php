@@ -14,14 +14,14 @@ return new class extends Migration
     public function up()
     {
         Schema::create('student_document_types', function (Blueprint $table) {
-            $table->id();
-            $table->string('name');
-            $table->integer('is_required');
-            $table->integer('program_type_id');
+            $table->tinyIncrements('id');
+            $table->string('name', 100);
+            $table->boolean('is_required'); //true for all, false for special cases
+            $table->enum('program_type', ['bachelor', 'master']); 
             $table->date('valid_from');
             $table->date('valid_to');
-            $table->integer('check_valid_date');
-            $table->string('match_code')->nullable();
+            $table->boolean('check_valid_date');
+            $table->string('match_code', 30)->nullable();
             $table->timestamps();
         });
     }

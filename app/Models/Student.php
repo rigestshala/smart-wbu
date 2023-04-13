@@ -18,11 +18,13 @@ class Student extends Model
 {
     use HasFactory, SoftDeletes, HasFullName, Searchable, StringGender;
 
-    public static $gender = ['male', 'female'];
+    public static $gender = ['female', 'male'];
 
-    public static $marital_status = [true => 'married', false => 'single'];
+    public static $marital_status = ['single', 'married'];
 
     public static $document = ['passport' => 'Passport', 'id' => 'ID Card'];
+
+    public static $status = ['ongoing', 'terminated', 'on exchange', 'graduated'];
 
     public static $blood = ['A Rh+', 'A Rh-', 'B Rh+', 'B Rh-', 'AB Rh+', 'AB Rh-', '0 Rh+', '0 Rh-'];
 

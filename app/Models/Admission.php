@@ -11,11 +11,13 @@ class Admission extends Model
 {
     use HasFactory, SoftDeletes, Searchable;
 
-    public static $gender = ['Male', 'Female'];
+    public static $gender = ['female', 'male'];
 
-    public static $marital_status = ['Single', 'Married'];
+    public static $marital_status = ['single', 'married'];
 
-    public static $document = ['Passport', 'ID Card'];
+    public static $status = ['waiting', 'registered'];
+
+    public static $document = ['passport' => 'Passport', 'id' => 'ID Card'];
 
     public static $blood = ['A Rh+', 'A Rh-', 'B Rh+', 'B Rh-', 'AB Rh+', 'AB Rh-', '0 Rh+', '0 Rh-'];
 
@@ -74,25 +76,21 @@ class Admission extends Model
         return $this->hasMany(AdmissionLanguage::class);
     }
 
-    public function study_program(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    public function studyProgram(): \Illuminate\Database\Eloquent\Relations\BelongsTo
     {
         return $this->belongsTo(StudyProgram::class);
     }
 
     public function highSchool()
     {
-        $highSchoolKey = array_search('high school', AdmissionPreviousEducation::$education_types);
-
         return $this->hasOne(AdmissionPreviousEducation::class)
-            ->where('education_type', $highSchoolKey);
+            ->where('education_type', 'high school');
     }
 
     public function previousUniversity()
     {
-        $highSchoolKey = array_search('high school', AdmissionPreviousEducation::$education_types);
-
         return $this->hasOne(AdmissionPreviousEducation::class)
-            ->whereNot('education_type', $highSchoolKey);
+            ->whereNot('education_type', 'high school');
     }
 
 
@@ -101,7 +99,7 @@ class Admission extends Model
         return
         array_merge(
             $this->only('first_name', 'last_name', 'study_program_id', 'status'),
-            ['program_type' => $this->study_program->type],
+            ['program_type' => $this->studyProgram->type],
             ['academic_year' => $this->created_at->year],
 
         );

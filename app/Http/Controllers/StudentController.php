@@ -2,9 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\StudentPreviousEducation;
 use App\Services\PhotoSaverService;
-use Illuminate\Support\Arr;
 use Illuminate\Http\Request;
 use App\Models\Student;
 use App\Models\Admission;
@@ -13,7 +11,6 @@ use App\Models\StudyProgram;
 use App\Http\Requests\StudentPostRequest;
 use App\Models\StudentCardApplication;
 use Carbon\Carbon;
-use Illuminate\Support\Str;
 use DB;
 
 class StudentController extends Controller
@@ -114,23 +111,66 @@ class StudentController extends Controller
         $student->study_program_id = $admission->study_program_id;
         $student->email = $student->generate_email(Carbon::now()->year);
         $student->note = $admission->note;
-        return view('students.create', [
-            'student' => $student,
-            'admission' => $admission,
-            'countries' => Country::all(),
-            'studyPrograms' => StudyProgram::all(),
-            'studentLanguages' =>  \DB::table('student_languages')->select('id', 'name')->get(),
-            'documentTypes' => \DB::table('student_document_types')->select('id', 'name')->whereNull('match_code')->get(),
-        ]);
+
+        $countries = Country::all();
+        $studyPrograms = StudyProgram::all();
+        $studentLanguages =  \DB::table('student_languages')->select('id', 'name')->get();
+
+        $documentTypes = null;
+
+        if ($admission->studyProgram->type === 'bachelor') {
+            $documentTypes = \DB::table('student_document_types')->select('id', 'name', 'is_required')->where('program_type', 'bachelor')->orderBy('name')->get();
+        } else if ($student->studyProgram->type === 'master') {
+            $documentTypes = \DB::table('student_document_types')->select('id', 'name', 'is_required')->where('program_type', 'master')->orderBy('name')->get();
+        }
+
+        return view('students.create', compact('student', 'admission', 'countries', 'studyPrograms', 'studentLanguages', 'documentTypes'));
     }
 
     public function store(StudentPostRequest $request, PhotoSaverService $photoSaverService, Admission $admission)
     {
-        // dd($request->input());
-        // $this->validateStudent();
+        $student = null;
 
+        try {
+            DB::transaction(function () use ($request, $photoSaverService, $admission, &$student) {
+                $student = $this->createStudentDetails($request, $admission);
+                $this->createStudentPhoto($request, $photoSaverService);
+    
+                if ($admission->studyProgram->type === 'bachelor') {
+                    $this->createDocuments($student, $request, 'bachelor');
+                } else if ($admission->studyProgram->type === 'master') {
+                    $this->createDocuments($student, $request, 'master');
+                }
+    
+                $this->createStudentHighSchool($request, $student);
+    
+                $this->createStudentUniversity($request, $student);
+    
+                $this->createStudentLanguage($request, $student);
+    
+                $admission->status = 'registered';
+                $admission->save();
+            });
+        } catch (\Exception $e) {
+            return redirect()->back()->with('status', ['type' => 'error', 'title' => 'Error! Please contact IT']);
+        }
 
+        return redirect()->route('student.index')->with('status', ['type' => 'success', 'title' => 'Created successfully!']);
+    }
+
+    private function createStudentDetails(StudentPostRequest $request, Admission $admission)
+    {
         $studentData = $request->input();
+
+        $studentData['study_program_id'] = $admission->study_program_id;
+
+        $student = Student::create($studentData);
+
+        return $student;
+    }
+
+    private function createStudentPhoto(StudentPostRequest $request, PhotoSaverService $photoSaverService)
+    {
         $photo = $request->file('photo');
 
         if (!is_null($photo)) {
@@ -139,75 +179,64 @@ class StudentController extends Controller
                 ->save();
             $studentData['photo'] = $photoSaverService->getPhotoName();
         }
+    }
 
-        $studentData['study_program_id'] = $admission->study_program_id;
+    private function createDocuments(Student $student, $request, $program_type) {
 
-        $student = Student::create($studentData);
-
-
-
-        $documentTypes = \DB::table('student_document_types')->select('id', 'name')->whereNull('match_code')->get();
+        $documentTypes = \DB::table('student_document_types')->select('id', 'name')->where('program_type', $program_type)->get();
 
         foreach ($documentTypes as $key => $documentType) {
             $student->documents()->create(['document_type_id' => $documentType->id]);
         }
-
+    
         $required_docs = $request->input('is_required');
+    
         if ($required_docs) {
             foreach ($required_docs as $key => $value) {
                 $student->documents()->where('document_type_id', $key)->update(['is_required' => true]);
             }
         }
-
-
-
+    
         $available_docs = $request->input('is_available');
         if ($available_docs) {
             foreach ($available_docs as $key => $value) {
                 $student->documents()->where('document_type_id', $key)->update(['is_available' => true]);
             }
         }
-
-
-        $highSchoolData = $request->input('high_school');
-        $universityData = $request->input('university');
-        $languageData = $request->input('language');
-
-        $highSchoolData['education_type'] = array_search('high school', StudentPreviousEducation::$education_types);
-        $student->highSchool()->create($highSchoolData);
-        if (
-            count(array_filter($universityData, function ($element) {
-                return $element !== null;
-            })) !== 0
-        ) {
-            $universityData['education_type'] = array_search('bachelor', StudentPreviousEducation::$education_types);
-            $student->previousUniversity()->create($universityData);
+    
+        $doc_validity_dates = $request->input('valid_until');
+        if ($doc_validity_dates) {
+            foreach ($doc_validity_dates as $docId => $date) {
+                $student->documents()->where('document_type_id', $docId)->update(['valid_until' => $date]);
+            }
         }
+    }
+
+    private function createStudentHighSchool(StudentPostRequest $request, Student $student)
+    {
+        $highSchoolData = $request->input('high_school');
+        $highSchoolData['education_type'] = 'high school';
+
+        $student->highSchool()->create($highSchoolData);
+    }
+
+    private function createStudentUniversity(StudentPostRequest $request, Student $student)
+    {
+        $universityData = $request->input('university');
+        
+        if (isset($universityData['school_name'])) {
+             // TODO: IMPLEMENT MASTER AS WELL
+            $universityData['education_type'] = 'bachelor';
+            $student->previousUniversity()->create($universityData);
+        } 
+    }
+
+    private function createStudentLanguage(StudentPostRequest $request, Student $student)
+    {
+        $languageData = $request->input('language');
 
         if ($languageData) {
             $student->languageInfo()->createMany($languageData);
-        }
-        // dd(1);
-
-        $admission->status = 'registered';
-        $admission->save();
-
-        return redirect()->route('student.index')
-            ->with('status', 'Student created successfully!');
-    }
-
-    private function updateRelationship(Student $student, $data, string $relationshipName)
-    {
-        $relationshipData = $data ?? [];
-
-        $itemsInDb = $student->{$relationshipName}()->pluck('id');
-        $itemsToUpdate = collect($relationshipData)->pluck('id');
-        $itemsToDelete = $itemsInDb->diff($itemsToUpdate);
-
-        $student->{$relationshipName}()->whereIn('id', $itemsToDelete)->delete();
-
-        foreach ($relationshipData as $rel) {
-            $student->{$relationshipName}()->updateOrCreate(Arr::only($rel, 'id'), $rel);
         }
     }
 }

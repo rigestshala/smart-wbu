@@ -18,7 +18,7 @@
                                 @endphp
 
                                 <span class="text-red-500 font-bold mr-2">*</span>
-                                @foreach(App\Models\StudentPreviousEducation::$school_types as $key => $label)
+                                @foreach(App\Models\AdmissionPreviousEducation::$school_types as $key => $label)
                                     <div class="flex items-center">
                                         <input name="high_school[school_type]" type="radio"
                                                value="{{ $key }}"

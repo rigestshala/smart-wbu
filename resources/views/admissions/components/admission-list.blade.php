@@ -19,12 +19,12 @@
                 <dt class="sr-only">Title</dt>
                 <dd class="mt-1 truncate text-gray-700">{{ $admission->first_name }} {{ $admission->last_name }}</dd>
                 <dt class="sr-only sm:hidden">Email</dt>
-                <dd class="mt-1 truncate text-gray-500 sm:hidden">{{ $admission->study_program->name }}</dd>
+                <dd class="mt-1 truncate text-gray-500 sm:hidden">{{ $admission->studyProgram->name }}</dd>
                 </dl>
             </td>
             <td class="hidden px-3 py-4 text-sm text-gray-500 lg:table-cell">{{ $admission->first_name }} {{ $admission->last_name }}</td>
-            <td class="hidden px-3 py-4 text-sm text-gray-500 sm:table-cell">{{ $admission->study_program->name }}</td>
-            <td class="px-3 py-4 text-sm text-gray-500 hidden sm:block">{{ ucwords($admission->study_program->type) }}</td>
+            <td class="hidden px-3 py-4 text-sm text-gray-500 sm:table-cell">{{ $admission->studyProgram->name }}</td>
+            <td class="px-3 py-4 text-sm text-gray-500 hidden sm:block">{{ ucwords($admission->studyProgram->type) }}</td>
             <td class="px-3 py-4 text-sm text-gray-500">{{ $admission->created_at->format('d.m.Y') }}</td>
                 @if (Auth::user()->hasRoles(['bis_admission']))
                     <td class="py-4 pl-3 pr-4 text-right text-sm font-medium sm:pr-6"> 
@@ -35,11 +35,11 @@
                 @elseif (Auth::user()->hasRoles(['bis_student_affairs']))
                     <td class="py-4 pl-3 pr-4 text-right text-sm font-medium sm:pr-6"> 
                         <div class="flex items-center space-x-1">
-                            <span class="@if ($admission->status == 'waiting') bg-blue-100 text-blue-800 @else bg-green-100 text-green-800 @endif inline-flex rounded-full px-2 text-xs font-semibold leading-5">
+                            <span class="@if ($admission->status == 'waiting') bg-yellow-100 text-yellow-800 @else bg-green-100 text-green-800 @endif inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium">
                                 {{ ucwords($admission->status)  }} 
                             </span> 
-                            @if ($admission->status == 1) 
-                                <button class="bg-lime-500 text-sm hover:bg-lime-600 px-2 py-0.5 rounded text-gray-50 font-semibold" onclick="window.location.href = '{{ route('student.register', $admission->id) }}'">Register</button> 
+                            @if ($admission->status == 'waiting') 
+                                <a href="{{ route('student.register', $admission->id) }}" class="inline-flex items-center px-1.5 py-0.5 border border-transparent text-xs font-medium rounded text-blue-800 bg-blue-100 hover:bg-blue-200 focus:outline-none focus:ring-1 focus:ring-offset-2 focus:ring-blue-500">Register</a>
                             @endif
                         </div>
                     </td>

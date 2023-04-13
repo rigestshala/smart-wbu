@@ -4,10 +4,11 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class AdmissionPreviousEducation extends Model
 {
-    use HasFactory;
+    use HasFactory, SoftDeletes;
     
     public static $education_types = [1 => 'high school', 2 => 'bachelor', 3 => 'master'];
 

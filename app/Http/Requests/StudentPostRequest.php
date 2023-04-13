@@ -126,7 +126,7 @@ class StudentPostRequest extends FormRequest
             'high_school.average_vkm' => 'nullable|numeric|min:0',
             'high_school.study_language_id' => 'required|exists:student_languages,id',
             'high_school.diploma_no' => 'required|string|min:2|max:100',
-            'high_school.matriculation_no' => 'required|string|min:2|max:20',
+            'high_school.matriculation_no' => 'nullable|string|min:2|max:20',
 
             'university.school_name' => 'nullable|string|min:2|max:100',
             'university.school_type' => ['required_with:university.school_name', Rule::in(StudentPreviousEducation::$school_types)],

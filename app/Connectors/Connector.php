@@ -128,6 +128,11 @@ class Connector
         return [$column, fn ($d) => $d == 1 ? true : false];
     }
 
+    protected function studentGender($column)
+    {
+        return [$column, fn ($g) => $g == 1 ? false : true];
+    }
+
     protected function oneIsBachelor($column)
     {
         return [$column, fn ($d) => $d == 1 ? 'bachelor' : 'master'];

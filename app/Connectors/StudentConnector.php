@@ -14,7 +14,7 @@ class StudentConnector extends Connector
             'student_matricullation_no' => 'matricullation_number',
             'student_name' => 'first_name',
             'student_surname' => 'last_name',
-            'student_gender' => $this->zeroIsFalse('gender'),
+            'student_gender' => $this->studentGender('gender'),
             'student_email' => 'email',
             'student_birthdate' => 'birthdate',
             'student_reg_date' => 'reg_date',
@@ -74,7 +74,7 @@ class StudentConnector extends Connector
             'status' => ['status', function ($status) {
                 if ($status == 1) return 'ongoing';
                 else if ($status == 2) return 'terminated';
-                else if ($status == 3) return 'exchange';
+                else if ($status == 3) return 'on exchange';
                 else if ($status == 4) return 'graduated';
             }]
         ];

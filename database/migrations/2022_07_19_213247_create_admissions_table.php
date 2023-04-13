@@ -19,20 +19,20 @@ return new class extends Migration
             $table->string('first_name', 100);
             $table->string('last_name', 100);
             $table->string('father_name', 100)->nullable();
-            $table->boolean('gender');
+            $table->boolean('gender'); // true=male, false=female
             $table->date('birthdate');
-            $table->string('birthplace_district')->nullable();
-            $table->string('birthplace_municipality')->nullable();
-            $table->string('birthplace_city')->nullable();
+            $table->string('birthplace_district', 100)->nullable();
+            $table->string('birthplace_municipality', 100)->nullable();
+            $table->string('birthplace_city', 100)->nullable();
             $table->integer('birthplace_country_id')->unsigned();
-            $table->string('id_document_type');
+            $table->enum('id_document_type', ['id', 'passport']);
             $table->string('id_personal_number')->nullable();
-            $table->string('marital_status');
-            $table->string('blood')->nullable();
+            $table->boolean('marital_status'); // true=married, false=single
+            $table->enum('blood', ['A Rh+', 'A Rh-', 'B Rh+', 'B Rh-', 'AB Rh+', 'AB Rh-', '0 Rh+', '0 Rh-'])->nullable();
             $table->integer('citizenship')->unsigned();
             $table->integer('second_citizenship')->unsigned()->nullable();
-            $table->string('personal_email')->nullable();
-            $table->string('phone')->nullable();
+            $table->string('personal_email', 100)->nullable();
+            $table->string('phone', 30)->nullable();
 
             $table->string('father_profession', 100)->nullable();
             $table->string('father_phone', 30)->nullable();
@@ -66,7 +66,7 @@ return new class extends Migration
             $table->decimal('calculated_fee', 10, 2)->nullable();
             $table->decimal('actual_fee', 10, 2)->nullable();
 
-            $table->string('status')->default('waiting');
+            $table->enum('status', ['waiting', 'registered'])->default('waiting');
 
             $table->timestamps();
             $table->softDeletes();

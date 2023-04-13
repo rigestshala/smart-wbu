@@ -5,7 +5,7 @@
 
     <div class="sm:flex sm:items-center lg:w-4/5">
         <div class="sm:flex-auto">
-          <h1 class="text-xl font-semibold text-gray-900">{{ $student->fullname }}</h1>
+          <a href="{{ route('student.show', $student->id) }}" class="text-xl font-semibold text-blue-600 hover:underline hover:text-blue-500">{{ $student->fullname }}</a>
           <p class="mb-1.5 mt-0.5 text-sm text-gray-700">Here you can update student info. Make sure you click <strong>save</strong> button after making changes.</p>
         </div>
         <div class="mb-2 sm:mt-0 sm:ml-16 sm:flex-none pr-8">

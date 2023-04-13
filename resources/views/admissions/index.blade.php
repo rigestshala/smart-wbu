@@ -28,14 +28,14 @@
         <div>
             <select id="status" name="status" x-model="filters.status" class="bg-gray-50 block w-full pl-3 pr-10 py-1.5 text-xs border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md">
                 <option value="all">Status ( All )</option>
-                <option value="1">Waiting</option>
-                <option value="2">Registered</option>
+                <option value="waiting">Waiting</option>
+                <option value="registered">Registered</option>
             </select>
         </div>
         <div>
             <select id="academic_year" name="academic_year" x-model="filters.academic_year" class="bg-gray-50 block w-full pl-3 pr-10 py-1.5 text-xs border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md">
                 <option value="all">Academic year ( All )</option>
-                @for ($i = 2011; $i < \Carbon\Carbon::now()->year+1; $i++)
+                @for ($i = \Carbon\Carbon::now()->year; $i > 2014; $i--)
                     <option value="{{ $i }}">{{ $i }} - {{ $i+1 }}</option>
                 @endfor
             </select>
