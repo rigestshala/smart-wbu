@@ -170,7 +170,7 @@
                             <dt class="text-sm font-medium text-gray-500">Java</dt>
                             <dd class="mt-1 text-sm text-center text-gray-900 sm:mt-0 sm:col-span-3">Tema</dd>
                         </div>
-                        @foreach ($course->syllabusAlb?->outlines ?: [] as $key => $outline)
+                        @foreach ($course->syllabusAlb?->outlines->sortBy('id') ?: [] as $key => $outline)
                         <div class="py-2 sm:py-3 sm:grid sm:grid-cols-4 sm:gap-4">
                           <dt class="text-sm font-medium text-gray-500 bg-slate-200 rounded-lg shadow p-4">{{ $key+1 }}</dt>
                           <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-3 bg-blue-100 rounded-lg shadow p-4">{{ $outline->text }}</dd>
