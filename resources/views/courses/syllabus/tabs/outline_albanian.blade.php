@@ -24,10 +24,12 @@
             label="{{ $index+1 }}."
             :value="$outlines ? $outlines[$index] : null">
         </x-syllabus-inputs::textarea-input>
+        <input type="hidden" value="{{ $index+1 }}" name="outlinesAlb[{{$index}}][order]">
     @endfor
 
     <input type="hidden" value="" name="outlinesAlb[15][id]">
     <input type="hidden" value="Provim Final" name="outlinesAlb[15][text]">
+    <input type="hidden" value="16" name="outlinesAlb[{{$index}}][order]">
         
     <div class="flex flex-col md:flex-row border-b border-gray-200 py-1 my-1 px-2">
         <div class="w-1/5 text-sm font-semibold mx-2 mt-3 text-gray-500">16</div>

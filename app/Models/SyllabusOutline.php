@@ -13,6 +13,7 @@ class SyllabusOutline extends Model
     public $fillable = [
         'syllabus_id',
         'text',
+        'order',
     ];
 
 

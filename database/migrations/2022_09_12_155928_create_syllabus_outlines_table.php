@@ -17,6 +17,7 @@ return new class extends Migration
             $table->id();
             $table->integer('syllabus_id')->unsigned();
             $table->text('text')->nullable();
+            $table->tinyInteger('order');
 
             $table->timestamps();
             $table->softDeletes();

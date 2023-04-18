@@ -23,6 +23,7 @@ class SyllabusOutlineConnector extends Connector
             'outline_id' => 'id',
             'syllabus_id' => 'syllabus_id',
             'outline_text' => 'text',
+            'outline_order' => 'order',
             'deletedflag' => $this->trueIsNow('deleted_at'),
         ];
     }

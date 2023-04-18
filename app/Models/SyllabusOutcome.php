@@ -13,6 +13,7 @@ class SyllabusOutcome extends Model
     public $fillable = [
         'syllabus_id',
         'text',
+        'order',
     ];
 
     public function syllabus(): \Illuminate\Database\Eloquent\Relations\BelongsTo

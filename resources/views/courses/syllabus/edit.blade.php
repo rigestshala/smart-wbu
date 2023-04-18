@@ -62,25 +62,26 @@
                     syllabusLocked: {{ Js::from($course->syllabusLocked) }},
                     showFinalizeModal(){ 
                         Swal.fire({
-                        title: 'Finalize and lock syllabus?',
-                        html: "<span style='font-weight:500'>If you finalize</span>, <span style='color:red; font-weight: 500;'>you won't be able to update it again.</span><br></br> Please, make sure you have completed all required fields before you click finalize.",
-                        icon: 'warning',
-                        showCancelButton: true,
-                        showCloseButton: true,
-                        confirmButtonColor: '#3085d6',
-                        cancelButtonColor: '#d33',
-                        confirmButtonText: 'Finalize!',
-                        allowOutsideClick: false,
-                        allowEscapeKey: false
+                            title: 'Finalize and lock syllabus?',
+                            html: "<span style='font-weight:500'>If you finalize</span>, <span style='color:red; font-weight: 500;'>you won't be able to update it again.</span><br></br> Please, make sure you have completed all required fields before you click finalize.",
+                            icon: 'warning',
+                            showCancelButton: true,
+                            showCloseButton: true,
+                            confirmButtonColor: '#3085d6',
+                            cancelButtonColor: '#d33',
+                            confirmButtonText: 'Finalize!',
+                            allowOutsideClick: false,
+                            allowEscapeKey: false
                         }).then((result) => {
-                        if (result.isConfirmed) {
-                            document.getElementById("form").setAttribute('action',"/course/syllabus/finalize/"+this.course_id+"/");
-                            document.getElementById("form").submit();
-                        }
-                        })
+                            if (result.isConfirmed) {
+                                document.getElementById("form").setAttribute('action',"/course/syllabus/finalize/"+this.course_id+"/");
+                                document.getElementById("form").submit();
+                            }
+                        });
                     },
                     init()
                     {
+                        console.log(this.syllabusLocked);
                         if(this.syllabusLocked){
                             this.$nextTick(() => {
                                 const inputs = document.getElementById('form').querySelectorAll('input');
