@@ -39,7 +39,7 @@
                         <div class="float-right flex py-4">
                             <template x-if="!syllabusLocked">
                                 <div>
-                                    <a href="{{ route('print.courseSyllabus', [$course->id, 'al']) }}" target="blank" class="duration-300  font-bold py-2.5 px-4 rounded-lg bg-blue-500 hover:bg-blue-600 text-gray-50">Pdf</a>
+                                    {{-- <a href="{{ route('print.courseSyllabus', [$course->id, 'al']) }}" target="blank" class="duration-300  font-bold py-2.5 px-4 rounded-lg bg-blue-500 hover:bg-blue-600 text-gray-50">Pdf</a> --}}
                                     <x-success-button type="submit">Save draft</x-success-button>
                                     <a href="#" x-on:click="showFinalizeModal()" class="duration-300  font-bold py-2.5 px-4 rounded-lg bg-blue-500 hover:bg-blue-600 text-gray-50">Finalize</a>
                                 </div>

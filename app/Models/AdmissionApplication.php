@@ -23,9 +23,25 @@ class AdmissionApplication extends Model
         'visit',
     ];
 
+    // public function studyPrograms()
+    // {
+    //     return $this->belongsToMany(StudyProgram::class, 'admission_study_programs', 'admission_application_id', 'program_id');
+    // }
+
+    /**
+     * Study programs that belong to the admission application.
+     */
     public function studyPrograms()
     {
-        return $this->belongsToMany(StudyProgram::class, 'admission_study_programs', 'admission_application_id', 'program_id');
+        return $this->hasManyThrough(StudyProgram::class, AdmissionStudyProgram::class, 'admission_application_id', 'id', 'id', 'program_id');
+    }
+
+    /**
+     * Scholarships that belong to the admission application.
+     */
+    public function scholarships()
+    {
+        return $this->hasManyThrough(AdmissionScholarshipType::class, AdmissionStudyProgram::class, 'admission_application_id', 'id', 'id', 'scholarship_id');
     }
 
     public function admissionScholarshipTypes()

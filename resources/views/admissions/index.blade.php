@@ -28,16 +28,16 @@
         <div>
             <select id="status" name="status" x-model="filters.status" class="bg-gray-50 block w-full pl-3 pr-10 py-1.5 text-xs border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md">
                 <option value="all">Status ( All )</option>
-                <option value="waiting">Waiting</option>
+                <option value="waiting"> @if (Auth::user()->hasRoles(['bis_admission'])) Admitted @else Waiting @endif</option>
                 <option value="registered">Registered</option>
             </select>
         </div>
         <div>
-            <select id="academic_year" name="academic_year" x-model="filters.academic_year" class="bg-gray-50 block w-full pl-3 pr-10 py-1.5 text-xs border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md">
+            <select id="academic_year" name="academic_year" x-model="filters.academic_year" x-init="filters.academic_year = currentYear-1" class="bg-gray-50 block w-full pl-3 pr-10 py-1.5 text-xs border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md">
                 <option value="all">Academic year ( All )</option>
-                @for ($i = \Carbon\Carbon::now()->year; $i > 2014; $i--)
-                    <option value="{{ $i }}">{{ $i }} - {{ $i+1 }}</option>
-                @endfor
+                <template x-for="year in academicYears">
+                    <option x-bind:value="year.name.split('-')[0]" x-bind:selected="year.name.split('-')[0] == currentYear-1" x-text="year.name"></option>
+                </template>
             </select>
         </div>
     </div>
@@ -52,6 +52,7 @@
     function setupSearch(){
         return {
             studyPrograms: {{ Js::from(\App\Models\StudyProgram::select('id', 'name')->get()) }},
+            academicYears: {{ Js::from(\App\Models\AcademicYear::select('id', 'name')->orderBy('id', 'desc')->get()) }},
             query: {{ Js::from($query) }} ??  "",
             filters: {{ Js::from($filters) }} ?? {'study_program_id': null, 'program_type': null, 'status': null, 'academic_year': null},
             init() {
@@ -76,6 +77,11 @@
                 })
                 .catch((error) => console.error(error.data.response.status));
             },
+            get currentYear(){
+                const now = new Date();
+                const currentYear = now.getFullYear();
+                return currentYear;
+            }
         }
     }
 </script>

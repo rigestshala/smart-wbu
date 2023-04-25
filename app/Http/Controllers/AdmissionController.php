@@ -79,20 +79,6 @@ class AdmissionController extends Controller
         return view('admissions.applications', compact('applications'));
     }
 
-    public function show($id)
-    {
-        return view('admissions.show', [
-            'aplicant' => AdmissionApplication::findOrFail($id)
-        ]);
-    }
-
-    public function show_application($id)
-    {
-        return view('admissions.show', [
-            'application' => AdmissionApplication::findOrFail($id)
-        ]);
-    }
-
     public function create($id)
     {
         $order_b = [33, 27, 28, 22, 15, 26, 18, 7, 35, 36, 34, 43];

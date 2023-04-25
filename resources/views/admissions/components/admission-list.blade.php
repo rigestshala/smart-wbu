@@ -27,11 +27,17 @@
             <td class="px-3 py-4 text-sm text-gray-500 hidden sm:block">{{ ucwords($admission->studyProgram->type) }}</td>
             <td class="px-3 py-4 text-sm text-gray-500">{{ $admission->created_at->format('d.m.Y') }}</td>
                 @if (Auth::user()->hasRoles(['bis_admission']))
-                    <td class="py-4 pl-3 pr-4 text-right text-sm font-medium sm:pr-6"> 
-                        <span class="bg-green-100 text-green-800 inline-flex rounded-full px-2 text-xs font-semibold leading-5">
-                            {{ $admission->status == 'waiting' ? 'Admitted' : ucwords($admission->status) }}
+                <td class="py-4 pl-3 pr-4 text-right text-sm font-medium sm:pr-6"> 
+                    @if($admission->status === 'waiting')
+                        <span class="bg-yellow-100 text-yellow-800 inline-flex rounded-full px-2 text-xs font-semibold leading-5">
+                            Admitted
                         </span>
-                    </td>
+                    @else
+                        <span class="bg-green-100 text-green-800 inline-flex rounded-full px-2 text-xs font-semibold leading-5">
+                            {{ ucwords($admission->status) }}
+                        </span>
+                    @endif
+                </td>
                 @elseif (Auth::user()->hasRoles(['bis_student_affairs']))
                     <td class="py-4 pl-3 pr-4 text-right text-sm font-medium sm:pr-6"> 
                         <div class="flex items-center space-x-1">
