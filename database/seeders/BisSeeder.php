@@ -121,7 +121,7 @@ class BisSeeder extends Seeder
             $application = \App\Models\AdmissionApplication::find($a->admission_form_id);
             if (!$application) return;
 
-            $application->studyPrograms()->attach($program_ids);
+            $application->admissionStudyPrograms()->attach($program_ids);
         });
 
         \DB::connection('bis')->table('personnel')

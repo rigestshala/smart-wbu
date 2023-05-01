@@ -23,10 +23,10 @@ class AdmissionApplication extends Model
         'visit',
     ];
 
-    // public function studyPrograms()
-    // {
-    //     return $this->belongsToMany(StudyProgram::class, 'admission_study_programs', 'admission_application_id', 'program_id');
-    // }
+    public function admissionStudyPrograms()
+    {
+        return $this->belongsToMany(StudyProgram::class, 'admission_study_programs', 'admission_application_id', 'program_id');
+    }
 
     /**
      * Study programs that belong to the admission application.
