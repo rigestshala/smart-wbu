@@ -30,7 +30,11 @@
                         <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm sm:pl-6">
                             <div class="flex items-center">
                             <div class="h-10 w-10 flex-shrink-0">
+                              @if ($student->photo)
                                 <img class="rounded" src="https://bis.beder.edu.al/content/photos/students/thumb/{{ $student->photo }}" alt="">
+                              @else
+                                @svg('icons/avatar', 'h-12 w-10 rounded text-gray-50 bg-blue-200')
+                              @endif
                             </div>
                             <div class="ml-4">
                                 <div class="font-medium text-gray-900">{{ $student->first_name }} {{ $student->last_name }}</div>

@@ -5,14 +5,14 @@
         :value="optional($application->highSchool)->school_name">
     </x-admissions-inputs::text-input>
 
-    <div class="flex flex-col md:flex-row border-b border-gray-200 py-1 my-1 px-2">
-        <div class="w-1/4 font-semibold text-sm mx-2 mt-3 text-gray-600">High School Type</div>
+    <div class="flex flex-col items-center md:flex-row border-b border-gray-200 py-2 my-1 px-2">
+        <div class="w-1/4 font-semibold text-sm mx-2 text-gray-600">High School Type</div>
         <div class="flex-1 flex flex-col md:flex-row w-3/4">
-            <div class="flex-1 mx-2">
+            <div class="flex-1 mx-1">
                 <div class="p-1 bg-white flex flex-col">
                     <div>
-                        <fieldset class="mt-4">
-                            <div class="space-y-4 sm:flex sm:items-center sm:space-y-0 sm:space-x-8">
+                        <fieldset class="">
+                            <div class="space-y-4 sm:flex sm:items-center sm:space-y-0">
                                 @php
                                     $schoolType = old('high_school.school_type') !== null ? old('high_school.school_type') : optional($application->highSchool)->school_type;
                                 @endphp
@@ -20,13 +20,11 @@
                                 <span class="text-red-500 font-bold mr-2">*</span>
                                 @foreach(App\Models\AdmissionPreviousEducation::$school_types as $key => $label)
                                     <div class="flex items-center">
-                                        <input name="high_school[school_type]" type="radio"
-                                               value="{{ $key }}"
-                                               @if( $key == $schoolType )
-                                                checked
-                                               @endif
-                                               class="focus:ring-red-700 h-4 w-4 text-red-800 border-gray-300">
-                                        <label class="ml-3 block text-sm font-medium text-gray-700">{{ ucwords($label) }}</label>
+                                        <input name="high_school[school_type]" id="{{ $key }}" type="radio"
+                                                value="{{ $label }}"
+                                                @if( $label == $schoolType ) checked @endif
+                                                class="hover:cursor-pointer focus:ring-red-700 h-4 w-4 text-red-800 border-gray-300">
+                                        <label for="{{ $key }}" class="ml-2 block text-sm font-medium text-gray-700 mr-4 hover:cursor-pointer">{{ ucwords($label) }}</label>
                                     </div>
                                 @endforeach
                             </div>

@@ -1,5 +1,4 @@
 <x-card title="Documents">
-<div>
     <div class="flex flex-col">
       <div class="-my-2 -mx-4 overflow-x-auto sm:-mx-6 lg:-mx-8">
         <div class="inline-block min-w-full py-2 align-middle md:px-6 lg:px-8">
@@ -19,8 +18,8 @@
                         <td class="whitespace-nowrap py-2 pl-4 pr-4 text-sm font-medium text-gray-900 sm:pl-6">{{ $document->name }}</td>
                         <td class="whitespace-nowrap px-4 py-2 text-sm text-gray-500">
                           <input name="is_required[{{ $document->id }}]"
-                              @if (old('is_required.'.$document->id, $student->documents()->where('document_type_id', $document->id)->first()->is_required ?? $document->is_required))
-                                  checked
+                              @if (old('is_required.'.$document->id, optional($student->documents()->where('document_type_id', $document->id)->first())->is_required ?? $document->is_required))
+                                checked
                               @endif 
                               class="form-check-input appearance-none h-4 w-4 border border-gray-300 rounded-sm bg-white checked:bg-blue-600 checked:border-blue-600 focus:outline-none transition duration-200 mt-1 align-top bg-no-repeat bg-center bg-contain float-left mr-2 cursor-pointer"       
                               type="checkbox" value="1"
@@ -61,6 +60,5 @@
           </div>
         </div>
       </div>
-    </div>
-</div>
+    </div> 
 </x-card>

@@ -44,7 +44,7 @@
         <div>
             <select id="reg_year" name="reg_year" x-model="filters.reg_year" class="bg-gray-50 block w-full pl-3 pr-10 py-1.5 text-xs border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md">
                 <option value="all">Reg. year ( All )</option>
-                @for ( $i = 2011; $i < \Carbon\Carbon::now()->year+1; $i++)
+                @for ( $i = \Carbon\Carbon::now()->year; $i > 2010; $i--)
                     <option value="{{ $i }}">{{ $i }}</option>
                 @endfor
             </select>

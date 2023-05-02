@@ -6,7 +6,7 @@
             <div class="flex absolute inset-y-0 left-0 items-center pl-3 pointer-events-none">
                 @svg('icons/search-icon', 'w-4 h-4 text-gray-400 dark:text-gray-400')
             </div>
-            <input type="text" x-model.debounce.500ms="query" x-bind:value="query" id="simple-search" name="index" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full pl-10 p-1.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Search" required>
+            <input type="text" x-model.debounce.500ms="query" x-bind:value="query" id="simple-search" name="index" autocomplete="off" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full pl-10 p-1.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Search" required>
         </div>
     </form>
     <div class="grid grid-cols-3 xl:grid-cols-6 gap-2 mb-3">
@@ -33,10 +33,10 @@
             </select>
         </div>
         <div>
-            <select id="academic_year" name="academic_year" x-model="filters.academic_year" x-init="filters.academic_year = currentYear-1" class="bg-gray-50 block w-full pl-3 pr-10 py-1.5 text-xs border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md">
+            <select id="academic_year" name="academic_year" x-model="filters.academic_year" class="bg-gray-50 block w-full pl-3 pr-10 py-1.5 text-xs border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md">
                 <option value="all">Academic year ( All )</option>
                 <template x-for="year in academicYears">
-                    <option x-bind:value="year.name.split('-')[0]" x-bind:selected="year.name.split('-')[0] == currentYear-1" x-text="year.name"></option>
+                    <option x-bind:value="year.name.split('-')[0]" x-text="year.name"></option>
                 </template>
             </select>
         </div>

@@ -88,8 +88,8 @@
     </div>
 
     <div class="flex flex-col md:flex-row justify-end md:items-center pb-1">
-        <x-danger-button class="flex gap-2 items-center" type="button" @click="removeLanguage(lang)">
+        <button type="button" @click="removeLanguage(lang)" class="inline-flex items-center gap-1 px-2.5 py-1.5 border border-transparent text-xs font-medium rounded shadow-sm text-white bg-red-500 hover:bg-red-600">
             @svg('icons/trash', 'h-4 w-4') Remove
-        </x-danger-button>
+        </button>
     </div>
 </div>

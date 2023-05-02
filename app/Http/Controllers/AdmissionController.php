@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Models\AdmissionApplication;
-use App\Models\AdmissionPreviousEducation;
 use App\Models\Admission;
 use App\Models\Country;
 use App\Models\StudyProgram;
@@ -20,7 +19,6 @@ class AdmissionController extends Controller
 
         $filters = Str::of(request()->input('filters'))->explode('|');
         $filters = $filters->map(fn($v) => str_replace(':', '=', $v));
-        // dd(1);
 
         $admissions = Admission::search($query, function(\MeiliSearch\Endpoints\Indexes $index, $query, $options) use ($filters) {
             $options['filter'] = $filters;
@@ -58,19 +56,6 @@ class AdmissionController extends Controller
         })
         ->paginate(20);
         $applications = $applications->appends(request()->except('page'));
-        // dd($filters);
-
-        // $applications = AdmissionApplication::with('studyPrograms')->limit(5)->get();
-        // foreach ($applications as $key => $value) {
-        //     foreach ($value->studyPrograms as $key => $value) {
-        //         dd($value);
-        //     }
-        // }
-        // dd(1);
-
-        // $applications = AdmissionApplication::with('studyPrograms')->where('status', 'waiting')->orderBy('id', 'DESC')->paginate(20);
-        // $applications = AdmissionApplication::where('status', 'waiting')->orderBy('id', 'DESC')->paginate(20);
-
 
         if(request()->getMethod() == 'POST'){
             return view('admissions.components.application-list')->with(['applications' => $applications]);
@@ -103,48 +88,68 @@ class AdmissionController extends Controller
         return response()->json("Application by {$admissionApplication->name} {$admissionApplication->surname} was successfully deleted");
     }
 
-    public function store(AdmissionPostRequest $request, $id, $count = 0)
+    public function store(AdmissionPostRequest $request, AdmissionApplication $application)
     {
+        try {
+            \DB::transaction(function () use ($request, $application) {
+                $admission = $this->createAdmissionDetails($request);
+    
+                $this->createAdmissionLanguage($request, $admission);
+    
+                $this->createAdmissionHighSchool($request, $admission);
+    
+                $this->createAdmissionUniversity($request, $admission);
+    
+                $admission->update(['status', 'waiting']);
+    
+                $application->status = 'admitted';
+                $application->save();
+            });
+    
+            return redirect()->route('admissions.index')
+                ->with('status', ['type' => 'success', 'title' => 'Created successfully!']);
 
-        // dd($request->input());
-        // $this->validateAdmission();
+        } catch (\Exception $e) {
+            return redirect()->back()
+                ->with('status', ['type' => 'error', 'title' => 'Error! Please contact IT']);
+        }
+    }
+
+
+    private function createAdmissionDetails(AdmissionPostRequest $request)
+    {
         $applicantData = $request->input();
-        $language = $request->input('language');
-        $highSchoolData = $request->input('high_school');
-        $universityData = $request->input('university');
 
         $admission = Admission::create($applicantData);
 
-        if ($language) {
-            foreach ($language as $lang) {
-                foreach ($lang as $key => $l) {
-                    if ($key == 'admission_id') continue;
-                    if ($l == null) $count++;
-                }
-            }
-            if ($count == 0) {
-                $admission->languages()->createMany($language);
-            }
-        }
+        return $admission;
+    }
 
-        $highSchoolData['education_type'] = array_search('high school', AdmissionPreviousEducation::$education_types);
+    private function createAdmissionLanguage(AdmissionPostRequest $request, Admission $admission)
+    {
+        $languageData = $request->input('language');
+
+        if ($languageData) {
+            $admission->languages()->createMany($languageData);
+        }
+    }
+
+    private function createAdmissionHighSchool(AdmissionPostRequest $request, Admission $admission)
+    {
+        $highSchoolData = $request->input('high_school');
+        $highSchoolData['education_type'] = 'high school';
+
         $admission->highSchool()->create($highSchoolData);
-        if (
-            count(array_filter($universityData, function ($element) {
-                return $element !== null;
-            })) !== 0
-        ) {
-            $universityData['education_type'] = array_search('bachelor', AdmissionPreviousEducation::$education_types);
+    }
+
+    private function createAdmissionUniversity(AdmissionPostRequest $request, Admission $admission)
+    {
+        $universityData = $request->input('university');
+        
+        if (isset($universityData['school_name'])) {
+             // TODO: IMPLEMENT MASTER AS WELL
+            $universityData['education_type'] = 'bachelor';
             $admission->previousUniversity()->create($universityData);
-        }
-
-
-
-        $application = AdmissionApplication::findOrFail($id);
-        $application->status = 'admitted';
-        $application->save();
-
-        return redirect()->route('admissions.index')
-            ->with('status', ['type' => 'success', 'title' => 'Created successfully!']);
+        } 
     }
 }

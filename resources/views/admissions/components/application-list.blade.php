@@ -5,22 +5,26 @@
                 <div class="overflow-hidden shadow ring-1 ring-black ring-opacity-5 md:rounded-lg">
                     <table class="min-w-full divide-y divide-gray-300">
                         <thead class="bg-gray-50">
-                        <tr>
-                            <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Id</th>
-                            <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Name & Email</th>
-                            <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">School</th>
-                            <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Average</th>
-                            <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Status</th>
-                            <th scope="col" class="relative py-3.5 pl-3 pr-4 sm:pr-6">
-                            <span class="sr-only">Edit</span>
-                            </th>
-                        </tr>
+                            <tr>
+                                <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Id</th>
+                                <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Name & Email</th>
+                                <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">School</th>
+                                <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Average</th>
+                                <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Status</th>
+                                <th scope="col" class="relative py-3.5 pl-3 pr-4 sm:pr-6">
+                                    <span class="sr-only">Edit</span>
+                                </th>
+                            </tr>
                         </thead>
                         <tbody class="divide-y divide-gray-200 bg-white">
                             @foreach ($applications as $application)
                                 <tr>
                                     <td class="whitespace-nowrap px-3 py-4 text-sm">
-                                       <button @click="showModal = true; applicant = {{ json_encode($application) }}; interestedPrograms = {{ json_encode($application->studyPrograms) }}" class="text-blue-600 hover:text-blue-500 hover:underline">{{ $application->id }}</button> 
+                                        @if ($application->status === 'waiting')
+                                            <button @click="showModal = true; applicant = {{ json_encode($application) }}; interestedPrograms = {{ json_encode($application->studyPrograms) }}" class="text-blue-600 hover:text-blue-500 hover:underline">{{ $application->id }}</button> 
+                                        @else
+                                            <div class="text-gray-900">{{ $application->id }}</div>
+                                        @endif
                                     </td>
                                     <td class="whitespace-nowrap px-3 py-4 text-sm ">
                                         <div class="flex items-center">
@@ -31,15 +35,35 @@
                                         </div>
                                     </td>
                                     <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
-                                    <div class="text-gray-900">{{ $application->school }}</div>
-                                    <div class="text-gray-500">{{ $application->city }}</div>
+                                    <div class="text-gray-900">
+                                        @if (strlen($application->school) > 40)
+                                            {{ substr($application->school, 0, 40) . '...' }}
+                                        @else
+                                            {{ $application->school }}
+                                        @endif
+                                    </div>
+                                    <div class="text-gray-500"> 
+                                        @if (strlen($application->city) > 40)
+                                            {{ substr($application->city, 0, 40) . '...' }}
+                                        @else
+                                            {{ $application->city }}
+                                        @endif
+                                    </div>
                                     </td>
                                     <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $application->average }}</td>
                                     <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
-                                        <span class="inline-flex rounded-full bg-yellow-100 px-2 text-xs font-semibold leading-5 text-yellow-800">{{ $application->status }}</span>
+                                        @if ($application->status === 'waiting')
+                                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800"> {{ ucfirst($application->status) }} </span>
+                                        @else
+                                            <span class="inline-flex rounded-full bg-yellow-100 px-2 text-xs font-semibold leading-5 text-yellow-800">{{ ucfirst($application->status) }}</span>
+                                        @endif
                                     </td>
                                     <td class="relative whitespace-nowrap py-4 pl-3 pr-4 text-right text-sm font-medium sm:pr-6">
-                                        <a href="{{ route('admission.create', $application->id) }}" type="button" class="inline-flex items-center px-2.5 py-1 border border-transparent text-xs font-medium rounded shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">Send to admission</a>
+                                        @if ($application->status === 'waiting')
+                                            <a href="{{ route('admission.create', $application->id) }}" type="button" class="inline-flex items-center px-2.5 py-1 border border-transparent text-xs font-medium rounded shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">Send to admission</a>
+                                        @else
+                                            <button disabled type="button" class="inline-flex items-center px-2.5 py-1 border border-transparent text-xs font-medium rounded shadow-sm text-white bg-blue-300 hover:cursor-not-allowed">Send to admission</button>
+                                        @endif
                                     </td>
                                 </tr>
                             @endforeach

@@ -82,8 +82,8 @@ Route::middleware(['auth'])->group(function () {
     ->only(['index', 'show']);
   Route::post('admissions', [AdmissionController::class, 'index'])->name('searchAdmission');
 
-  Route::post('/admission/store/{id}', [AdmissionController::class, 'store'])->name('admissions.store');
-  Route::get('/admission/application/create/{id}', [AdmissionController::class, 'create'])->name('admission.create');
+  Route::post('/admission/{application}/store/', [AdmissionController::class, 'store'])->name('admissions.store');
+  Route::get('/admission/application/{id}/create', [AdmissionController::class, 'create'])->name('admission.create');
   Route::delete('/admission/application', [AdmissionController::class, 'destroy'])->name('admission.destroy');
   Route::get('/admission/applications', [AdmissionController::class, 'applications'])->name('applications.index');
   Route::post('/admission/applications', [AdmissionController::class, 'applications'])->name('searchApplicant');

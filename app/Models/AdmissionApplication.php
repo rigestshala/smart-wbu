@@ -20,6 +20,7 @@ class AdmissionApplication extends Model
         'average',
         'phone',
         'email',
+        'status',
         'visit',
     ];
 

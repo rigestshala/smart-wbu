@@ -197,10 +197,9 @@
 
     <x-admissions-inputs::text-input type="email" label="Personal E-mail" key="personal_email"
                                    placeholder="Email"
-                                   :value="$application->personal_email"></x-admissions-inputs::text-input>
+                                   :value="$application->email"></x-admissions-inputs::text-input>
 
     <x-admissions-inputs::text-input type="tel" label="Phone Number" key="phone"
                                    value="{{ $application->phone ?? old('phone') }}">
     </x-admissions-inputs::text-input> 
-
 </x-card>
