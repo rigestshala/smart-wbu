@@ -57,11 +57,20 @@ class AdmissionController extends Controller
         ->paginate(20);
         $applications = $applications->appends(request()->except('page'));
 
+        //Makes an asoc array with query filters.
+        $filters_array = Arr::collapse($filters->map(fn($f) => Str::of($f)->explode('=')->toArray()));
+
+        //Makes new array with odd elemets as keys and even elements as values.  
+        $filters = array();
+        for ($i = 0, $lim = sizeof($filters_array); $i < $lim; $i += 2) {
+            $filters[$filters_array[$i]] = isset($filters_array[$i + 1]) ? $filters_array[$i + 1]: null;
+        }
+
         if(request()->getMethod() == 'POST'){
             return view('admissions.components.application-list')->with(['applications' => $applications]);
         }
 
-        return view('admissions.applications', compact('applications'));
+        return view('admissions.applications', compact('applications', 'query', 'filters'));
     }
 
     public function create($id)

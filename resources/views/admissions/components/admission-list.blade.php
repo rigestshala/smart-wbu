@@ -5,9 +5,9 @@
                 <th scope="col" class="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-6">ID</th>
                 <th scope="col" class="hidden px-3 py-3.5 text-left text-sm font-semibold text-gray-900 lg:table-cell">Name - Surname</th>
                 <th scope="col" class="hidden px-3 py-3.5 text-left text-sm font-semibold text-gray-900 sm:table-cell">Program</th>
-                <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900 hidden sm:block">Program Type</th>
+                <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900 hidden lg:table-cell">Program Type</th>
                 <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900"><span class="hidden sm:inline">Accepted</span> Date</th>
-                <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Status</th>
+                <th scope="col" class="pl-6 sm:pl-8 py-3.5 text-left text-sm font-semibold text-gray-900">Status</th>
             </tr>
         </thead>
         <tbody class="divide-y divide-gray-200 bg-white">
@@ -24,7 +24,7 @@
             </td>
             <td class="hidden px-3 py-4 text-sm text-gray-500 lg:table-cell">{{ $admission->first_name }} {{ $admission->last_name }}</td>
             <td class="hidden px-3 py-4 text-sm text-gray-500 sm:table-cell">{{ $admission->studyProgram->name }}</td>
-            <td class="px-3 py-4 text-sm text-gray-500 hidden sm:block">{{ ucwords($admission->studyProgram->type) }}</td>
+            <td class="px-3 py-4 text-sm text-gray-500 hidden lg:table-cell">{{ ucwords($admission->studyProgram->type) }}</td>
             <td class="px-3 py-4 text-sm text-gray-500">{{ $admission->created_at->format('d.m.Y') }}</td>
                 @if (Auth::user()->hasRoles(['bis_admission']))
                 <td class="py-4 pl-3 pr-4 text-right text-sm font-medium sm:pr-6"> 
@@ -64,7 +64,7 @@
         </div>
     @endif
     @if($admissions->total() > 20)
-        <div class="p-5">
+        <div class="p-5 block sm:hidden xl:block">
             {{ $admissions->links() }}
         </div>
     @endif
