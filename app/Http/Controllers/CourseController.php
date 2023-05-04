@@ -3,9 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Models\Course;
-use App\Models\ExamSession;
-use App\Models\Student;
-use App\Models\StudentCourse;
 
 class CourseController extends Controller
 {
@@ -15,22 +12,28 @@ class CourseController extends Controller
 
         $courses =  $authUser->courses()->with('students')->get();
 
-        // dd($courses);
-        // $courses = $authUser->courses()->with('sessions')->get();
-
         return view('courses.index', compact('courses'));
     }
 
     public function students(Course $course)
     {
+        $students = $course->students->sortBy('fullname');
 
-        $students = StudentCourse::query()
-            ->has('student')
-            ->with('student')
-            ->where('course_id', $course->id)
-            ->get()
-            ->map(fn ($s) => $s->student)
-            ->sortBy('fullname');
+        $maxPossibleAttendance = ($course->lecture_hour_per_week + $course->seminar_hour_per_week + $course->lab_hour_per_week) * 13;
+
+        foreach ($students as $student) {
+
+            $attendances = $student->attendances->where('course_id', $course->id);
+
+            $currentStudentAttendance = 0;
+            foreach ($attendances as $attendance) {
+               $currentStudentAttendance += $attendance->lecture_hours + $attendance->seminar_hours + $attendance->lab_hours;
+            }
+
+            $attendancePercent = round(($currentStudentAttendance / $maxPossibleAttendance) * 100, 2);
+
+            $student->setAttribute('attendance_percent', $attendancePercent);
+        }
 
         return view('courses.students.index')->with(['students' => $students]);
     }
