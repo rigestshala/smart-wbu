@@ -130,7 +130,6 @@ Route::middleware(['auth'])->group(function () {
 
     Route::get('/', [CourseController::class, 'index'])->name('index');
     Route::get('/{course}/students', [CourseController::class, 'students'])->name('students');
-    Route::get('/students/{student}', [CourseController::class, 'show'])->name('student.show');
   });
 
   // IT

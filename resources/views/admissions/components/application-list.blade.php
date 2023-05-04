@@ -92,57 +92,57 @@
 
 
 
-    <!-- This example requires Tailwind CSS v2.0+ -->
-<div x-show="showModal" class="fixed z-10 inset-0 overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
-    <div class="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
-      <div x-show="showModal"
-        x-transition:enter="transition ease-out duration-300"
-        x-transition:enter-start="opacity-0"
-        x-transition:enter-end="opacity-100"
-        x-transition:leave="transition ease-in duration-200"
-        x-transition:leave-start="opacity-100"
-        x-transition:leave-end="opacity-0"
-        class="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity" aria-hidden="true"></div>
+    <!-- Modal-->
+    <div x-show="showModal" class="fixed z-10 inset-0 overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <div class="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+        <div x-show="showModal"
+            x-transition:enter="transition ease-out duration-300"
+            x-transition:enter-start="opacity-0"
+            x-transition:enter-end="opacity-100"
+            x-transition:leave="transition ease-in duration-200"
+            x-transition:leave-start="opacity-100"
+            x-transition:leave-end="opacity-0"
+            class="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity" aria-hidden="true"></div>
 
-      <!-- This element is to trick the browser into centering the modal contents. -->
-      <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
-      <div x-show="showModal"
-        @click.away ="showModal = false" 
-        x-transition:enter="transition ease-out duration-300"
-        x-transition:enter-start="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
-        x-transition:enter-end="opacity-100 translate-y-0 sm:scale-100"
-        x-transition:leave="transition ease-in duration-200"
-        x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100"
-        x-transition:leave-end="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
-        class="relative inline-block align-bottom bg-white rounded-lg px-4 pt-5 pb-4 text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full sm:p-6">
-        {{-- <div  class="inline-block align-bottom bg-white rounded-lg text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full" role="dialog" aria-modal="true" aria-labelledby="modal-headline"> --}}
-        <div>
-            <div class="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-green-200">
-              @svg('icons/avatar', 'h-6 w-6')
-            </div>
-            <div class="mt-3 text-left sm:mt-5">
-              <h3 class="text-lg text-center leading-6 font-medium text-gray-900" id="modal-title" x-text="applicant.name +' '+ applicant.surname"></h3>
-                <div class="mt-5">
-                    <p class="text-sm text-gray-500 mt-4"><strong>Interested Programs:</strong></p>
-                    <template x-for="program in interestedPrograms">
+        <!-- This element is to trick the browser into centering the modal contents. -->
+        <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+        <div x-show="showModal"
+            @click.away ="showModal = false" 
+            x-transition:enter="transition ease-out duration-300"
+            x-transition:enter-start="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
+            x-transition:enter-end="opacity-100 translate-y-0 sm:scale-100"
+            x-transition:leave="transition ease-in duration-200"
+            x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100"
+            x-transition:leave-end="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
+            class="relative inline-block align-bottom bg-white rounded-lg px-4 pt-5 pb-4 text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full sm:p-6">
+            {{-- <div  class="inline-block align-bottom bg-white rounded-lg text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full" role="dialog" aria-modal="true" aria-labelledby="modal-headline"> --}}
+            <div>
+                <div class="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-green-200">
+                @svg('icons/avatar', 'h-6 w-6')
+                </div>
+                <div class="mt-3 text-left sm:mt-5">
+                <h3 class="text-lg text-center leading-6 font-medium text-gray-900" id="modal-title" x-text="applicant.name +' '+ applicant.surname"></h3>
+                    <div class="mt-5">
+                        <p class="text-sm text-gray-500 mt-4"><strong>Interested Programs:</strong></p>
+                        <template x-for="program in interestedPrograms">
+                            <ul class="list-disc text-xs text-gray-500 font-medium ml-4">
+                                <li x-text="program.name"></li>
+                            </ul>
+                        </template>
+
+                        <p class="text-sm text-gray-500 mt-4"><strong>Interested Scholarships:</strong></p>
                         <ul class="list-disc text-xs text-gray-500 font-medium ml-4">
-                            <li x-text="program.name"></li>
+                            <li>TODO</li>
                         </ul>
-                    </template>
-
-                    <p class="text-sm text-gray-500 mt-4"><strong>Interested Scholarships:</strong></p>
-                    <ul class="list-disc text-xs text-gray-500 font-medium ml-4">
-                        <li>TODO</li>
-                    </ul>
+                    </div>
                 </div>
             </div>
-          </div>
-        <div class="mt-5 sm:mt-6">
-            <a x-bind:href="`/admission/application/create/${applicant.id}`" type="button" class="inline-flex justify-center w-full rounded-md border border-transparent shadow-sm px-4 py-2 bg-blue-600 text-base font-medium text-white hover:bg-blue-700 sm:text-sm">Send to admission</a>
+            <div class="mt-5 sm:mt-6">
+                <a x-bind:href="`/admission/application/create/${applicant.id}`" type="button" class="inline-flex justify-center w-full rounded-md border border-transparent shadow-sm px-4 py-2 bg-blue-600 text-base font-medium text-white hover:bg-blue-700 sm:text-sm">Send to admission</a>
+            </div>
         </div>
-      </div>
+        </div>
     </div>
-  </div>
 </div>
 
 

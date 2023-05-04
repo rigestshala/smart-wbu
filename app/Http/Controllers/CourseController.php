@@ -32,11 +32,7 @@ class CourseController extends Controller
             ->map(fn ($s) => $s->student)
             ->sortBy('fullname');
 
-        return view('courses.students.students')->with(['students' => $students]);
+        return view('courses.students.index')->with(['students' => $students]);
     }
 
-    public function show(Student $student)
-    {
-        return view('courses.students.show')->with(['student' => $student]);
-    }
 }
