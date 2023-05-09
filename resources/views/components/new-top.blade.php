@@ -37,10 +37,18 @@
                     <button type="button" x-on:click="profileDropdownOpen=!profileDropdownOpen" class="max-w-xs bg-white flex items-center text-sm rounded-full focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" id="user-menu-button" aria-expanded="false" aria-haspopup="true">
                         <span class="sr-only">Open user menu</span>
                         @can('personnel') 
-                            <img src="https://bis.beder.edu.al/content/photos/personnel/orig/{{ Auth::user()->person->photo }}" class="h-8 w-8 rounded-full" alt="">
+                            @if (Auth::user()->person->photo)
+                                <img src="https://bis.beder.edu.al/content/photos/personnel/orig/{{ Auth::user()->person->photo }}" class="h-8 w-8 rounded-full" alt="photo">
+                            @else
+                                @svg('icons/avatar', 'h-8 w-8 rounded-full text-gray-100 bg-blue-300')
+                            @endif
                         @endcan
                         @can('student')
-                            <img src="https://bis.beder.edu.al/content/photos/students/orig/{{ Auth::user()->person->photo }}" class="h-8 w-8 rounded-full" alt="">
+                            @if (Auth::user()->person->photo)
+                                <img src="https://bis.beder.edu.al/content/photos/students/orig/{{ Auth::user()->person->photo }}" class="h-8 w-8 rounded-full" alt="photo">
+                            @else
+                                @svg('icons/avatar', 'h-8 w-8 rounded-full text-gray-100 bg-blue-300')
+                            @endif
                         @endcan
                     </button>
                 </div>

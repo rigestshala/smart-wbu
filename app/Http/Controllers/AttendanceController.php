@@ -6,22 +6,44 @@ use Illuminate\Http\Request;
 use App\Models\Course;
 use App\Models\CourseAttendance;
 use App\Models\SemesterWeek;
-use App\Models\StudentCourse;
+use Carbon\Carbon;
 
 class AttendanceController extends Controller
 {
     public function index(Course $course)
     {
         $semeseter = app()->make('currentSemester');
-        $weeks = $semeseter->weeks;
+        $courseLevel = $course->courseVersion->curriculaVersions->first()->studyProgram->type;
 
-        return view('courses.attendance.index', compact('weeks'))->with(['course' => $course]);
+        $weeks = $semeseter->weeks->where('type', 'bachelor');
+
+        if($courseLevel === 'master'){
+            $weeks = $semeseter->weeks->where('type', 'master');
+        }
+
+        $currentDate = Carbon::now();
+
+        return view('courses.attendance.index', compact('weeks', 'currentDate'))->with(['course' => $course]);
     }
 
     public function show(Course $course, SemesterWeek $week)
     {
-        $students = $course->students()->orderBy('first_name')->orderBy('last_name')->get()->append('fullname');
+        $students = $course->students()
+            ->whereHas('courseRegistrations', function ($query) use ($week)  {
+                $query->where('semester_id', app()->make('currentSemester')->id)
+                    ->where('created_at', '<=', $week->start_date);
+            })
+            ->orderBy('first_name')
+            ->orderBy('last_name')
+            ->get()
+            ->append('fullname');
 
+            // $test = $course->attendances()
+            //     ->where('week_id', $week->id)
+            //     ->whereHas('details')
+            //     ->get();
+            // dd($test);
+        
         return view('courses.attendance.show', compact('course', 'students', 'week'));
     }
 

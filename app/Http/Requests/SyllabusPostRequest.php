@@ -44,6 +44,8 @@ class SyllabusPostRequest extends FormRequest
             'courseObjectivesEn.course_objective' => 'english course objectives',
             'coreConceptsAlb.basic_concepts' => 'albanian core concepts',
             'coreConceptsEn.basic_concepts' => 'english core concepts',
+            'additionalNotesAlb.lecturer_notes' => 'albanian additional notes',
+            'additionalNotesEn.lecturer_notes' => 'english additional notes',
         ];
     }
 
@@ -67,6 +69,8 @@ class SyllabusPostRequest extends FormRequest
             'outlinesEn.*.text' => 'required|min:2',
             'outcomeAlb.*.text' => 'required|min:2',
             'outcomeEn.*.text' => 'required|min:2',
+            'additionalNotesAlb.lecturer_notes' => 'nullable|required_with:additionalNotesEn.lecturer_notes',
+            'additionalNotesEn.lecturer_notes' => 'nullable|required_with:additionalNotesAlb.lecturer_notes',
         ];
     }
 }

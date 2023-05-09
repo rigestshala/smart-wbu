@@ -112,7 +112,7 @@
                   </button>
                 </form>
             </div>
-            <div class="absolute inset-x-0 bottom-0 bg-red-900 py-6">
+            <div class="absolute hidden xl:block inset-x-0 bottom-0 bg-red-900 py-6">
                 <p class="mx-auto text-gray-50 text-center text-sm">Copyright © University College Bedër 2011-<span id="year"></span></p>
             </div>
           </div>

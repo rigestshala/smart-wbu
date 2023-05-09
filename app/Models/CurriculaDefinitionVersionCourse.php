@@ -17,4 +17,9 @@ class CurriculaDefinitionVersionCourse extends Model
     {
         return $this->belongsTo(CourseDefinitionVersion::class);
     }
+
+    public function curriculum()
+    {
+        return $this->belongsTo(CurriculaDefinitionVersion::class, 'curricula_definition_version_id');
+    }
 }

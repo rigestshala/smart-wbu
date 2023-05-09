@@ -25,7 +25,7 @@
                   </thead>
                   <tbody class="divide-y divide-gray-200 bg-white">
                     @foreach($weeks as $week)
-                        <tr>
+                        <tr class="@if($currentDate > $week->start_date && $currentDate < $week->end_date ) bg-lime-100 @endif">
                             <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $week->order }}</td>
                             <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm sm:pl-6">
                                 <div class="font-medium text-gray-900">{{ $week->start_date->format('d.m.Y') }} - {{ $week->end_date->format('d.m.Y') }}</div>

@@ -22,17 +22,17 @@
                     @foreach($students as $key => $student)
                         <tr>
                             <td class="whitespace-nowrap pl-3 py-4 text-sm text-gray-500">
-                                <span class="inline-flex text-xs font-semibold leading-5 text-gray-800">{{ $key+1 }}</span>
+                                <span class="inline-flex text-xs font-semibold leading-5 text-gray-800">{{ $loop->iteration }}</span>
                             </td>
                             <td class="whitespace-nowrap py-4 pl-1 pr-3 text-sm sm:pl-2">
                                 <div class="flex items-center">
-                                <div class="h-10 w-10 flex-shrink-0">
-                                    <img class="rounded" src="https://bis.beder.edu.al/content/photos/students/thumb/{{ $student->photo }}" alt="">
-                                </div>
-                                <div class="ml-4">
-                                    <div class="font-medium text-gray-900"> {{ $student->first_name }} {{ $student->last_name }}</div>
-                                    <div class="text-gray-500">{{ $student->email }}</div>
-                                </div>
+                                    <div class="h-10 w-10 flex-shrink-0">
+                                        <img class="rounded" src="https://bis.beder.edu.al/content/photos/students/thumb/{{ $student->photo }}" alt="">
+                                    </div>
+                                    <div class="ml-4">
+                                        <div class="font-medium text-gray-900"> {{ $student->first_name }} {{ $student->last_name }}</div>
+                                        <div class="text-gray-500">{{ $student->email }}</div>
+                                    </div>
                                 </div>
                             </td>
                             <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $student->number }}</td>

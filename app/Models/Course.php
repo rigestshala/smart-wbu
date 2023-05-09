@@ -173,6 +173,11 @@ class Course extends Model
         return $this->belongsToMany(Semester::class, 'student_courses',  'course_id', 'semester_id');
     }
 
+    public function attendances()
+    {
+        return $this->hasMany(CourseAttendance::class);
+    }
+
     public function textbooks(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
         return $this->hasMany(CourseTextbook::class);

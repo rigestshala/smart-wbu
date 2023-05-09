@@ -20,6 +20,7 @@ class SemesterWeekConnector extends Connector
             'start_date' => 'start_date',
             'end_date' => 'end_date',
             'week_order' => 'order',
+            'type' => 'type',
             'deletedflag' => $this->trueIsNow('deleted_at'),
         ];
     }

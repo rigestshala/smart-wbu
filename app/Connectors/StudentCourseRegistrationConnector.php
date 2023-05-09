@@ -23,6 +23,7 @@ class StudentCourseRegistrationConnector extends Connector
             'student_id' => 'student_id',
             'semester_id' => 'semester_id',
             'approval_status' => $this->oneIsApproved('course_reg_status'),
+            'update_date' => 'created_at',
             'updated_by' => $this->oneIsStudent('course_reg_updated_by'),
             'add_drop' => $this->oneIsApprovedAddDrop('add_drop_status'),
             'add_drop_status' => $this->zeroIsAdvisor('add_drop_updated_by'),

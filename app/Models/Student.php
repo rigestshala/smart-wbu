@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Custom\HasFullName;
 use App\Custom\StringGender;
+use App\Http\Controllers\Personnel\Advisor\CourseRegistrationController;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Carbon\Carbon;
@@ -270,6 +271,36 @@ class Student extends Model
     public function user()
     {
         return $this->morphOne(User::class, 'person');
+    }
+
+    public function courseRegistrations(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(StudentCourseRegistration::class);
+    }
+
+    public function generateAttendancePercent($course)
+    {
+        $currentSemester = app('currentSemester'); 
+
+        $courseRegDate = $this->courseRegistrations()->where('semester_id', $currentSemester->id)->first()->created_at;
+
+        // $courseRegDate = $courseRegDate->updated_at ?? $courseRegDate->created_at;
+
+        $weekCount = $currentSemester->weeks()->where('type', $this->studyProgram->type)->where('start_date', '>=', $courseRegDate)->count();
+
+        $maxPossibleAttendance = ($course->lecture_hour_per_week + $course->seminar_hour_per_week + $course->lab_hour_per_week) * $weekCount;
+
+        $attendances = $this->attendances->where('course_id', $course->id);
+
+        $currentStudentAttendance = 0;
+        foreach ($attendances as $attendance) {
+            $currentStudentAttendance += $attendance->lecture_hours + $attendance->seminar_hours + $attendance->lab_hours;
+        }
+     
+        $attendancePercent = round(($currentStudentAttendance / $maxPossibleAttendance) * 100, 2);
+
+        // if($this->id == 4634) dd([$weekCount, $currentStudentAttendance, $maxPossibleAttendance]);
+        return $attendancePercent;
     }
 
     public function generate_email($year_orig, $count = 1)

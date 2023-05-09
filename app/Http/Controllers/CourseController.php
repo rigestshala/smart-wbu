@@ -19,18 +19,9 @@ class CourseController extends Controller
     {
         $students = $course->students->sortBy('fullname');
 
-        $maxPossibleAttendance = ($course->lecture_hour_per_week + $course->seminar_hour_per_week + $course->lab_hour_per_week) * 13;
-
         foreach ($students as $student) {
 
-            $attendances = $student->attendances->where('course_id', $course->id);
-
-            $currentStudentAttendance = 0;
-            foreach ($attendances as $attendance) {
-               $currentStudentAttendance += $attendance->lecture_hours + $attendance->seminar_hours + $attendance->lab_hours;
-            }
-
-            $attendancePercent = round(($currentStudentAttendance / $maxPossibleAttendance) * 100, 2);
+            $attendancePercent = $student->generateAttendancePercent($course);
 
             $student->setAttribute('attendance_percent', $attendancePercent);
         }

@@ -27,4 +27,9 @@ class CurriculaDefinitionVersion extends Model
             ->withPivot('semester', 'type')
             ->orderByPivot('semester');
     }
+
+    public function studyProgram()
+    {
+        return $this->belongsTo(StudyProgram::class);
+    }
 }

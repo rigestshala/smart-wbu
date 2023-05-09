@@ -10,24 +10,11 @@ use App\Http\Requests\SyllabusPostRequest;
 
 class SyllabusController extends Controller
 {
-    public function index()
-    {
-
-        $courses = Course::where('department_id', 7)->orderBy('id', 'DESC')->paginate(20);
-
-        return view('courses.syllabus.index', compact('courses'));
-    }
-
     public function show(Course $course)
-    {
-        return view('courses.syllabus.show')->with(['course' => $course]);
-    }
-
-    public function edit(Course $course)
     {
         $syllabus = Syllabus::where('course_id', $course->id)->get();
 
-        return view('courses.syllabus.edit')->with(['course' => $course, 'syllabus' => $syllabus]);
+        return view('courses.syllabus.show')->with(['course' => $course, 'syllabus' => $syllabus]);
     }
 
     public function store(Request $request, Course $course)
@@ -155,7 +142,7 @@ class SyllabusController extends Controller
 
         $this->updateSyllabusRelationship($course->syllabusEn, $outlinesEnData, 'outlines');
 
-        return redirect()->route('course.syllabus.edit', $course->id)
+        return redirect()->route('course.syllabus.show', $course->id)
         ->with('status', ['type' => 'success', 'title' => 'successfull action!']);
     }
 
@@ -164,12 +151,10 @@ class SyllabusController extends Controller
         $this->store($request, $course);
 
         // lock the syllabus
-        $course->syllabusAlb->is_locked = true;
-        $course->syllabusEn->is_locked = true;
-        $course->syllabusAlb->save();
-        $course->syllabusEn->save();
+        $course->syllabusAlb->update(['is_locked' => true]);
+        $course->syllabusEn->update(['is_locked' => true]);
 
-        return redirect()->route('course.syllabus.edit', $course->id)
+        return redirect()->route('course.syllabus.show', $course->id)
             ->with('status', ['type' => 'success', 'title' => 'successfull action!']);
     }
 

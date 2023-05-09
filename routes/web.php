@@ -112,9 +112,8 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/evaluation/finalize/{course}', [EvaluationController::class, 'finalize'])->name('evaluation.finalize');
 
     Route::get('/{course}/syllabus', [SyllabusController::class, 'show'])->name('syllabus.show');
-    Route::get('/syllabus/edit/{course}', [SyllabusController::class, 'edit'])->name('syllabus.edit');
-    Route::post('/syllabus/store/{course}', [SyllabusController::class, 'store'])->name('syllabus.store');
-    Route::post('/syllabus/finalize/{course}', [SyllabusController::class, 'finalize'])->name('syllabus.finalize');
+    Route::post('/{course}/syllabus/store', [SyllabusController::class, 'store'])->name('syllabus.store');
+    Route::post('/{course}/syllabus/finalize', [SyllabusController::class, 'finalize'])->name('syllabus.finalize');
 
     Route::get('/{course}/attendance', [AttendanceController::class, 'index'])->name('attendance.index');
     Route::get('/{course}/week/{week}/attendance/show', [AttendanceController::class, 'show'])->name('attendance.show');

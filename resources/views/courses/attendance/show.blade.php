@@ -85,14 +85,14 @@
                             <template x-if="lectureHoursPerWeek > 0">
                               <template x-for="(hour, order) in lectureHoursPerWeek">
                                 <td @click="selectedHours['lecture'][hour][student.id] = !selectedHours['lecture'][hour][student.id]" class="text-center whitespace-nowrap px-3 py-4 text-sm text-gray-500 hover:cursor-pointer" x-bind:class="{'bg-blue-100 border border-white': selectedHours['lecture'][hour][student.id]}">  
-                                  <input type="checkbox" x-model="selectedHours['lecture'][hour][student.id]" x-bind:name=`data[${student.id}][lecture][${order+1}]` class="test w-4 h-4 text-blue-600 bg-gray-100 rounded border-gray-300 focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600">
+                                  <input type="checkbox" x-model="selectedHours['lecture'][hour][student.id]" x-bind:name=`data[${student.id}][lecture][${order+1}]` class="w-4 h-4 text-blue-600 bg-gray-100 rounded border-gray-300 focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600">
                                 </td>
                               </template>
                             </template>
                             <template x-if="seminarHoursPerWeek > 0">
                               <template x-for="(hour, order) in seminarHoursPerWeek">
                                 <td @click="selectedHours['seminar'][hour][student.id] = !selectedHours['seminar'][hour][student.id]" class="text-center whitespace-nowrap px-3 py-4 text-sm text-gray-500 hover:cursor-pointer" x-bind:class="{'bg-red-100 border border-white': selectedHours['seminar'][hour][student.id]}">  
-                                  <input type="checkbox" checked x-model="selectedHours['seminar'][hour][student.id]" x-bind:name=`data[${student.id}][seminar][${order+1}]` class="w-4 h-4 text-blue-600 bg-gray-100 rounded border-gray-300 focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600">
+                                  <input type="checkbox" x-model="selectedHours['seminar'][hour][student.id]" x-bind:name=`data[${student.id}][seminar][${order+1}]` class="w-4 h-4 text-blue-600 bg-gray-100 rounded border-gray-300 focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600">
                                 </td>
                               </template>
                             </template>

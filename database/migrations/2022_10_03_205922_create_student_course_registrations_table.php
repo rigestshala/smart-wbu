@@ -19,8 +19,8 @@ return new class extends Migration
             $table->smallInteger('semester_id')->unsigned();
             $table->enum('course_reg_status', ['approved', 'waiting', 'rejected']);
             $table->enum('course_reg_updated_by', ['advisor', 'student']);
-            $table->enum('add_drop_status', ['approved', 'waiting', 'rejected'])->nullable()->default(null);
-            $table->enum('add_drop_updated_by', ['advisor', 'student'])->nullable()->default(null);
+            $table->enum('add_drop_status', ['approved', 'waiting', 'rejected'])->nullable();
+            $table->enum('add_drop_updated_by', ['advisor', 'student'])->nullable();
 
             $table->timestamps();
             $table->softDeletes();

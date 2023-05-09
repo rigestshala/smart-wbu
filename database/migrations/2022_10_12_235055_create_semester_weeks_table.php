@@ -18,8 +18,8 @@ return new class extends Migration
             $table->integer('semester_id')->unsigned();
             $table->date('start_date')->nullable();
             $table->date('end_date')->nullable();
-            $table->smallInteger('order');
-            $table->string('type')->nullable()->default(null);
+            $table->tinyInteger('order');
+            $table->enum('type', ['bachelor', 'master'])->nullable();
 
             $table->timestamps();
             $table->softDeletes();

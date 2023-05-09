@@ -57,8 +57,8 @@ $elements = [
         'label' => 'Additional Notes',
         'icon' => 'pencil-square',
         'fields' => [
-            'study_program_id',
-            'graduated_from_beder',
+            'additionalNotesAlb.lecturer_notes',
+            'additionalNotesEn.lecturer_notes',
         ]
     ],
 ];
