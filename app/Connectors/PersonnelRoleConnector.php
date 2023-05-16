@@ -13,9 +13,8 @@ class PersonnelRoleConnector extends Connector
         return [
             'prole_id' => 'id',
             'prole_name' => 'name',
-            'prole_type' => 'type',
+            'prole_type' => $this->unitType('type'),
             'bis_role_key' => 'bis_role_key',
-            'deletedflag' => '',
         ];
     }
 }

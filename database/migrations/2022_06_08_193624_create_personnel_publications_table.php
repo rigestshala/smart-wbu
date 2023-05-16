@@ -16,14 +16,16 @@ return new class extends Migration
         Schema::create('personnel_publications', function (Blueprint $table) {
             $table->id();
             $table->integer('personnel_id')->unsigned();
-            $table->string('code');
-            $table->text('citation');
-            $table->integer('author_count');
+            $table->integer('pub_type_id')->unsigned();
+            $table->text('citation')->nullable();
+            $table->tinyInteger('author_count')->nullable();
 
             if(env('WITH_FOREIGN_KEYS')){
                 $table->foreign('personnel_id')->references('id')->on('personnel')->restrictOnDelete();
+                $table->foreign('pub_type_id')->references('id')->on('publication_types')->restrictOnDelete();
             }
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

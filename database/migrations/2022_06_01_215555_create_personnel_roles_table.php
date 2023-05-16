@@ -16,8 +16,8 @@ return new class extends Migration
         Schema::create('personnel_roles', function (Blueprint $table) {
             $table->id();
             $table->string('name');
-            $table->integer('type');
-            $table->string('bis_role_key')->nullable();
+            $table->enum('type', ['administrative', 'academic', 'council']);
+            $table->string('bis_role_key', 100)->nullable();
             $table->timestamps();
         });
     }

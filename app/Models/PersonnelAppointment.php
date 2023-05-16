@@ -5,20 +5,17 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Carbon\Carbon;
 
 class PersonnelAppointment extends Model
 {
     use HasFactory;
 
-    public static $role_type = ['Administrative', 'Academic', 'Council'];
+    public static $role_type = ['administrative', 'academic', 'council'];
 
-    public static $appointment_type = ['Appointed', 'Acting', 'Ex Officio'];
+    public static $appointment_type = ['appointed', 'acting', 'ex_officio'];
 
-    protected $casts = [
-        'is_main' => 'integer',
-        'start_date' => 'date',
-        'end_date' => 'date',
-    ];
+    protected $dates = ['start_date', 'end_date'];
 
     public $fillable = [
         'personnel_role_id',
@@ -29,7 +26,7 @@ class PersonnelAppointment extends Model
         'end_date',
     ];
 
-    protected $appends = ['role_type', 'is_active'];
+    protected $appends = ['role_type', 'is_active', 'is_end_date_approaching'];
 
     protected static function booted()
     {
@@ -59,21 +56,25 @@ class PersonnelAppointment extends Model
 
         if ($role === null) return new Attribute(get: fn () => null);
 
-        $role_type = $role->type;
-
-        return new Attribute(
-            get: function () use ($role_type) {
-                if ($role_type == 1) return 'Administrative';
-                elseif ($role_type == 2) return 'Academic';
-                return 'Council';
-            }
-        );
+        return new Attribute(get: fn () => $role->type);
     }
 
-    protected function isActive(): Attribute
+    protected function getIsActiveAttribute(): bool
     {
+        return ($this->start_date < now() || $this->start_date < now()) && $this->end_date > now();
+    }
+
+    public function scopeActive($query)
+    {
+        return $query->where('start_date', '<=', now())->where('end_date', '>', now());
+    }
+
+    protected function isEndDateApproaching(): Attribute
+    {
+        $endDate = Carbon::parse($this->end_date);
+
         return new Attribute(
-            get: fn () => $this->start_date < now() && $this->end_date->addMonth(1) > now()
+            get: fn () => $endDate->diffInDays(Carbon::now()) <= 7
         );
     }
 }

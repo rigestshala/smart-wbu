@@ -55,16 +55,37 @@ class PersonnelController extends Controller
 
     public function create()
     {
-        return view('personnel.create', [
-            'countries' => Country::all(),
-            'languages' => DB::table('personnel_languages')->select('id', 'name')->get(),
-            'documentTypes' => DB::table('personnel_document_types')->select('id', 'name')->get(),
-        ]);
+
+
+        $countries = DB::table('countries')->select('id', 'name')->get();
+        $nationalities = DB::table('countries')->select('id', 'nationality')->whereNotNull('nationality')->get();
+        $personnelLanguages = DB::table('personnel_languages')->select('id', 'name')->get();
+        $titleOptions = Personnel::$title;
+
+        $documentTypes = DB::table('personnel_document_types')->select('id', 'name')->get();
+
+        $pubTypes = DB::table('publication_types')->select('id', 'type')->get();
+
+        $education = [];
+        $trainings = [];
+        $languages = [];
+        $publications = [];
+        $appointments = [];
+
+        $personnelPositions = \DB::table('personnel_roles')->get()->groupBy('type');
+
+        $schoolUnits = \DB::table('school_units')->get()->groupBy('type');  
+
+        return view('personnel.create', compact(
+            'countries', 'nationalities', 'titleOptions', 'documentTypes', 'education', 'trainings', 'languages',
+            'personnelLanguages', 'publications', 'pubTypes', 'personnelPositions', 'schoolUnits', 'appointments'));
     }
 
     public function store(PersonnelPostRequest $request, PhotoSaverService $photoSaverService)
     {
         // $this->validatePersonnel();
+
+        dd($request->input());
 
         $personnelData = $request->input();
         $photo = $request->file('photo');
@@ -111,35 +132,64 @@ class PersonnelController extends Controller
 
     public function show($id)
     {
-        return view('personnel.show', [
-            'personnel' => Personnel::findOrFail($id),
-            'countries' => Country::all(),
-            'documentTypes' => DB::table('personnel_document_types')->select('id', 'name')->get(),
-        ]);
+        $personnel = Personnel::findOrFail($id);
+        
+        $countries = DB::table('countries')->select('id', 'name')->get();
+        $nationalities = DB::table('countries')->select('id', 'nationality')->whereNotNull('nationality')->get();
+        $personnelLanguages = DB::table('personnel_languages')->select('id', 'name')->get();
+        $titleOptions = Personnel::$title;
+
+        $documentTypes = DB::table('personnel_document_types')->select('id', 'name')->get();
+
+        $education = $personnel->education()->whereNull('deleted_at')->orderByDesc('year_completed')->get();
+
+        $trainings = $personnel->trainings()->whereNull('deleted_at')->orderByDesc('year_completed')->get();
+
+        $languages = $personnel->languages()->whereNull('deleted_at')->orderByDesc('created_at')->get();
+
+        $publications = $personnel->publications()->whereNull('deleted_at')->orderByDesc('created_at')->get();
+
+        $pubTypes = DB::table('publication_types')->select('id', 'type')->get();
+
+        $appointments = $personnel->appointments()->active()->whereNull('deleted_at')->orderByDesc('id')->get();
+        // dd($appointments);
+
+        $personnelPositions = \DB::table('personnel_roles')->get()->groupBy('type');
+
+        $schoolUnits = \DB::table('school_units')->get()->groupBy('type');  
+
+
+        // dd($personnel->appointments);
+
+        // dd($personnelPositions);
+
+        return view('personnel.show', compact(
+            'personnel', 'countries', 'nationalities', 
+            'titleOptions', 'documentTypes', 'education', 
+            'trainings', 'languages', 'personnelLanguages',
+            'publications', 'pubTypes', 'personnelPositions', 
+            'schoolUnits', 'appointments')
+        );
     }
 
     public function update(PersonnelPostRequest $request, PhotoSaverService $photoSaverService, $id)
     {
         // $this->validatePersonnel($id);
+        // dd($request->except(['education', 'training', 'language', 'appointment', 'publications', 'contact']));
 
         $personnel = Personnel::findOrFail($id);
 
         $documents = $request->input('document');
 
-        $documentTypes = \DB::table('personnel_documents')->pluck('document_type_id');
-
-        foreach ($documentTypes as $key => $documentType) {
-            $personnel->documents()->where('document_type_id', $documentType)->update(['exists' => false]);
-        }
-
         if ($documents) {
-            foreach ($documents as $key => $value) {
-                $personnel->documents()->where('document_type_id', $key)->update(['exists' => true]);
+            foreach ($documents as $documentId => $document) {
+                $personnel->documents()->where('document_type_id', $documentId)->update(['exists' => true]);
             }
         }
 
         $photo = $request->file('photo');
-        $personnelData = $request->input();
+
+        $personnelData = $request->except(['education', 'training', 'language', 'appointment', 'publications', 'contact']);
 
         if ($photo !== null) {
             $photoSaverService
@@ -158,14 +208,15 @@ class PersonnelController extends Controller
 
         //trainings tab update
         $data = $request->input('training');
-        $this->updateRelationship($personnel, $data, 'training_info');
+        $this->updateRelationship($personnel, $data, 'trainings');
 
         //language tab update
         $data = $request->input('language');
-        $this->updateRelationship($personnel, $data, 'language_info');
+        $this->updateRelationship($personnel, $data, 'languages');
 
         //appointment tab update
         $data = $request->input('appointment');
+        // dd($data);
         $this->updateRelationship($personnel, $data, 'appointments');
 
         //publications tab update
@@ -176,7 +227,7 @@ class PersonnelController extends Controller
         $personnel->contact()->update($contactData);
 
         return redirect()->route('personnel.show', $id)
-            ->with('status', 'Personnel updated successfully!');
+            ->with('status', ['type' => 'success', 'title' => 'Updated successfully!']);
     }
 
     public function getAdvisorStudents()

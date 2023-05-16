@@ -16,14 +16,14 @@ return new class extends Migration
         Schema::create('personnel_education_info', function (Blueprint $table) {
             $table->id();
             $table->integer('personnel_id')->unsigned();
-            $table->string('degree')->nullable();
+            $table->enum('degree', ['bachelor', 'master', 'phd'])->nullable();
             $table->boolean('is_ongoing');
-            $table->string('year_completed', 4)->nullable();
+            $table->smallInteger('year_completed')->nullable();
             $table->string('university')->nullable();
             $table->string('faculty')->nullable();
             $table->string('department')->nullable();
             $table->string('program')->nullable();
-            $table->integer('country_id')->unsigned();
+            $table->smallInteger('country_id')->unsigned();
 
             $table->timestamps();
             $table->softDeletes();

@@ -35,9 +35,12 @@ class BisSeeder extends Seeder
         \App\Connectors\PersonnelConnector::run();
         \App\Connectors\PersonnelAppointmentConnector::run();
         \App\Connectors\PersonnelContactConnector::run();
+        \App\Connectors\PublicationTypeConnector::run();
+        \App\Connectors\PersonnelPublicationConnector::run();
         \App\Connectors\PersonnelLanguageInfoConnector::run();
         \App\Connectors\PersonnelTrainingInfoConnector::run();
         \App\Connectors\PersonnelEducationInfoConnector::run();
+        \App\Connectors\PersonnelDocumentConnector::run();
         \App\Connectors\StudyProgramLanguageConnector::run();
         \App\Connectors\CourseDefinitionConnector::run();
         \App\Connectors\CourseDefinitionVersionConnector::run();

@@ -3,8 +3,9 @@ use App\Http\Controllers\PersonnelCourseController;
 use App\Http\Controllers\PersonnelController;
 
 Route::resource('personnel', PersonnelController::class)
-    ->only(['store', 'create', 'index', 'update', 'show']);
+    ->only(['create', 'index', 'update', 'show']);
 Route::post('personnel', [PersonnelController::class, 'index'])->name('searchPersonnel');
+Route::post('personnel/store', [PersonnelController::class, 'store'])->name('personnel.store');
 
 Route::get('course_appointment', [PersonnelCourseController::class, 'index'])->name('course.appointment');
 Route::post('course_appointment', [PersonnelCourseController::class, 'search'])->name('searchCourseAppointments');

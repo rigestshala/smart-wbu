@@ -15,10 +15,10 @@ class AttendanceController extends Controller
         $semeseter = app()->make('currentSemester');
         $courseLevel = $course->courseVersion->curriculaVersions->first()->studyProgram->type;
 
-        $weeks = $semeseter->weeks->where('type', 'bachelor');
+        $weeks = $semeseter->weeks()->where('type', 'bachelor')->get();
 
         if($courseLevel === 'master'){
-            $weeks = $semeseter->weeks->where('type', 'master');
+            $weeks = $semeseter->weeks()->where('type', 'master')->get();
         }
 
         $currentDate = Carbon::now();
@@ -28,6 +28,7 @@ class AttendanceController extends Controller
 
     public function show(Course $course, SemesterWeek $week)
     {
+
         $students = $course->students()
             ->whereHas('courseRegistrations', function ($query) use ($week)  {
                 $query->where('semester_id', app()->make('currentSemester')->id)
@@ -38,97 +39,78 @@ class AttendanceController extends Controller
             ->get()
             ->append('fullname');
 
-            // $test = $course->attendances()
-            //     ->where('week_id', $week->id)
-            //     ->whereHas('details')
-            //     ->get();
-            // dd($test);
+            $attendances = $course->attendances()
+                ->where('week_id', $week->id)
+                ->whereHas('details')
+                ->get();
+
+            $semeseter = app()->make('currentSemester');
+            $courseLevel = $course->courseVersion->curriculaVersions->first()->studyProgram->type;
+    
+            $weekIds = $semeseter->weeks()->where('type', 'bachelor')->get()->pluck('id')->toArray();
+    
+            if($courseLevel === 'master'){
+                $weekIds = $semeseter->weeks()->where('type', 'master')->get()->pluck('id')->toArray();
+            }
+            // dd( $weekIds);
+
         
-        return view('courses.attendance.show', compact('course', 'students', 'week'));
+        return view('courses.attendance.show', compact('course', 'students', 'week', 'attendances', 'weekIds'));
     }
 
     public function store(Request $request, Course $course, SemesterWeek $week)
     {
-        $data = $request->input('data');
+        $data = collect($request->input('data'));
 
-        if (!$data) {
-            $students = $course->students;
-            foreach ($students as $student) {
-                $attendance = CourseAttendance::updateOrCreate([
-                    "student_id" => $student->id,
+        foreach ($data as $d) {
+
+            //check if lecture array is empty and put 0, otherwise count all true values of array.
+            $lectureHours = empty($d['attendance']['lecture']) ? 0 : count(array_filter($d['attendance']['lecture'], function($val) {
+                return $val === true;
+            }));
+
+            $seminarHours = empty($d['attendance']['seminar']) ? 0 : count(array_filter($d['attendance']['seminar'], function($val) {
+                return $val === true;
+            }));
+
+            $labHours = empty($d['attendance']['lab']) ? 0 : count(array_filter($d['attendance']['lab'], function($val) {
+                return $val === true;
+            }));
+
+            $attendance =  CourseAttendance::updateOrCreate([
+                    "student_id" => $d['id'],
                     "course_id" => $course->id,
                     "week_id" => $week->id,
                     "semester_id" => app('currentSemester')->id
                 ],
                 [
-                    "student_id" => $student->id,
+                    "student_id" => $d['id'],
                     "course_id" => $course->id,
                     "week_id" => $week->id,
                     "semester_id" => app('currentSemester')->id,
-                    "lecture_hours" => 0,
-                    "seminar_hours" => 0,
-                    "lab_hours" => 0
-                ]);
-                $attendance->details()->delete();
-            }
-        }else {
-            foreach ($data as $studentId => $hourTypes) {
-                $attendance =  CourseAttendance::updateOrCreate([
-                        "student_id" => $studentId,
-                        "course_id" => $course->id,
-                        "week_id" => $week->id,
-                        "semester_id" => app('currentSemester')->id
-                    ],
-                    [
-                        "student_id" => $studentId,
-                        "course_id" => $course->id,
-                        "week_id" => $week->id,
-                        "semester_id" => app('currentSemester')->id,
-                        "lecture_hours" => array_key_exists('lecture', $hourTypes) ? count($hourTypes['lecture']) : 0,
-                        "seminar_hours" => array_key_exists('seminar', $hourTypes) ? count($hourTypes['seminar']) : 0,
-                        "lab_hours" => array_key_exists('lab', $hourTypes) ? count($hourTypes['lab']) : 0
-                    ]
-                );
+                    "lecture_hours" =>  $lectureHours,
+                    "seminar_hours" => $seminarHours,
+                    "lab_hours" => $labHours
+                ]
+            );
 
-                $attendance->details()->delete();
+            // dd($attendance);
 
-                foreach($hourTypes as $type => $hourType) {
-                    foreach ($hourType as $order => $value) {
+            $attendance->details()->delete();
+
+            foreach($d['attendance'] as $type => $hourOrder) {
+                foreach ($hourOrder as $order => $value) {
+                    if ($value === true) {
                         $attendance->details()->create([
                             'attendance_id' => $attendance->id,
                             'hour_order' => $order,
                             'hour_type' => $type === 'lecture' ? 1 : ($type === 'seminar' ? 2 : 3)
                         ]);
-                    } 
-                }
+                    }
+                } 
             }
         }
 
-        return redirect()->route('course.attendance.show', [$course->id, $week->id])
-                ->with('status', ['type' => 'success', 'title' => 'Successfull action!']);
+        return response()->json(['success' => true, 'message' => 'Successfully saved!']);
     }
-
-
-
-/**
- * Add courseAttendance details.
- *
- * @param CourseAttendance $attendance
- */
-private function addAttendanceDetails(CourseAttendance $attendance)
-{
-    $hourOrder = 1;
-    foreach(['lecture', 'seminar', 'lab'] as $hourType) {
-        if ($attendance->{$hourType.'_hours'} > 0) {
-            for($i = 1; $i <= $attendance->{$hourType.'_hours'}; $i++) {
-                $attendance->details()->create([
-                    'attendance_id' => $attendance->id,
-                    'hour_order' => $hourOrder,
-                    'hour_type' => $hourType
-                ]);
-                $hourOrder++;
-            }
-        }
-    }
-}
 }

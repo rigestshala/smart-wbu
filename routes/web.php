@@ -117,8 +117,8 @@ Route::middleware(['auth'])->group(function () {
 
     Route::get('/{course}/attendance', [AttendanceController::class, 'index'])->name('attendance.index');
     Route::get('/{course}/week/{week}/attendance/show', [AttendanceController::class, 'show'])->name('attendance.show');
-    Route::post('/attendance/store', [AttendanceController::class, 'store'])->name('attendance.store');
-    Route::patch('/{course}/week/{week}/attendance/store', [AttendanceController::class, 'store'])->name('attendance.store');
+    // Route::post('/attendance/store', [AttendanceController::class, 'store'])->name('attendance.store');
+    Route::post('/{course}/week/{week}/attendance/store', [AttendanceController::class, 'store'])->name('attendance.store');
 
     Route::get('/{course}/exams', [CourseExamController::class, 'index'])->name('exam.index');
     Route::patch('/{course}/exams/update', [CourseExamController::class, 'update'])->name('exam.update');

@@ -20,6 +20,8 @@ class CourseAttendance extends Model
         "lab_hours"
     ];
 
+    protected $with = ['details'];
+
     public function details(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
         return $this->hasMany(CourseAttendanceDetail::class, 'attendance_id');

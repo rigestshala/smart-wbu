@@ -1,4 +1,4 @@
-<x-layout title="Students">
+{{-- <x-layout title="Students">
     <div class="">
         <div class="flex flex-col">
         <div class="-my-2 -mx-4 overflow-x-auto sm:-mx-6 lg:-mx-8">
@@ -56,4 +56,4 @@
         </div>
         </div>
     </div>
-</x-layout>
+</x-layout> --}}

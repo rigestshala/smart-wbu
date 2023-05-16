@@ -16,7 +16,7 @@ class PersonnelAppointmentConnector extends Connector
             'personnel_id' => 'personnel_id',
             'prole_id' => 'personnel_role_id',
             'unit_id' => 'school_unit_id',
-            'is_vice' => ['appointment_type', fn($d) => $d === 0 ? 'Appointed' : ($d === 1 ? 'Acting' : 'Ex-Officio' )],
+            'is_vice' => ['appointment_type', fn($d) => $d === 0 ? 'appointed' : ($d === 1 ? 'acting' : 'ex_officio' )],
             'start_date' => 'start_date',
             'end_date' => 'end_date',
             'status' => '',

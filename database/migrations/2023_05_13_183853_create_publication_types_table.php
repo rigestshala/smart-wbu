@@ -1,0 +1,34 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     *
+     * @return void
+     */
+    public function up()
+    {
+        Schema::create('publication_types', function (Blueprint $table) {
+            $table->tinyIncrements('id');
+            $table->string('type', 100)->nullable();
+            $table->text('activity')->nullable();
+            $table->string('code', 10)->nullable();
+            $table->smallInteger('point');
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     *
+     * @return void
+     */
+    public function down()
+    {
+        Schema::dropIfExists('publication_types');
+    }
+};

@@ -13,13 +13,13 @@ class Personnel extends Model
 {
     use HasFactory, HasFullName, SoftDeletes, Searchable, StringEmploymentType;
 
-    public static $title = [0 => 'Mr', 1 => 'Mrs', 2 => 'PhD', 3 => 'Msc', 4 => 'MA', 5 => 'BA'];
+    public static $title = ['Mr.', 'Ms.', 'Msc', 'PhD', 'MA', 'LLM', 'PhD Candidate', 'Prof. Dr', 'Prof. Asoc. Dr.'];
 
     public static $gender = ['Male', 'Female'];
 
-    public static $document = ['Passport', 'ID Card'];
+    public static $document = ['id', 'passport'];
 
-    public static $employment_type = [0 => 'Full-Time', 1 => 'Part-Time'];
+    public static $employment_type = [0 => 'Part time', 1 => 'Full time'];
 
     protected $table = 'personnel';
 
@@ -64,12 +64,12 @@ class Personnel extends Model
         return $this->hasMany(PersonnelEducationInfo::class);
     }
 
-    public function training_info(): \Illuminate\Database\Eloquent\Relations\HasMany
+    public function trainings(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
         return $this->hasMany(PersonnelTrainingInfo::class);
     }
 
-    public function language_info(): \Illuminate\Database\Eloquent\Relations\HasMany
+    public function languages(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
         return $this->hasMany(PersonnelLanguageInfo::class);
     }

@@ -216,6 +216,11 @@ class Connector
         return [$column, fn ($status) => $status == 1 ? 'waiting' : 'registered'];
     }
 
+    protected function unitType($column)
+    {
+        return [$column, fn ($type) => $type == 1 ? 'administrative' : ($type == 2 ? 'academic' : 'council')];
+    }
+
     //this function is for student_course_registrations, add_drop_status column.
     protected function oneIsApprovedAddDrop($column)
     {

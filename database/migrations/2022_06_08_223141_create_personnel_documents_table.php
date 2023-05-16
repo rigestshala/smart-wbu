@@ -24,6 +24,7 @@ return new class extends Migration
                 $table->foreign('personnel_id')->references('id')->on('personnel')->restrictOnDelete();
             }
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

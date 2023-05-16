@@ -13,10 +13,8 @@ class SchoolUnitConnector extends Connector
         return [
             'unit_id' => 'id',
             'unit_name' => 'name',
-            'unit_upid' => 'upid',
-            'status' => 'status',
-            'unit_type_id' => 'type_id',
-            'unit_is_department' => 'is_department',
+            'unit_type_id' => $this->unitType('type'),
+            'unit_is_department' => $this->zeroIsFalse('is_department'),
             'department_id' => 'department_id',
         ];
     }

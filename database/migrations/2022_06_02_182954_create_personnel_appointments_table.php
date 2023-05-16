@@ -18,7 +18,7 @@ return new class extends Migration
             $table->integer('personnel_id')->unsigned();
             $table->integer('personnel_role_id')->unsigned();
             $table->integer('school_unit_id')->unsigned();
-            $table->string('appointment_type');
+            $table->enum('appointment_type', ['appointed', 'acting', 'ex_officio']);
             $table->boolean('is_main');
             $table->date('start_date');
             $table->date('end_date');

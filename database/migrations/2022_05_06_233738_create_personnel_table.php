@@ -15,32 +15,30 @@ return new class extends Migration
     {
         Schema::create('personnel', function (Blueprint $table) {
             $table->id();
-            $table->string('title');
-            $table->string('first_name');
-            $table->string('last_name');
-            $table->string('father_name')->nullable();
+            $table->string('title', 100);
+            $table->string('first_name', 100);
+            $table->string('last_name', 100);
+            $table->string('email', 100);
+            $table->string('father_name', 100)->nullable();
             $table->date('birthdate');
-            $table->string('birthplace_city')->nullable();
-            $table->integer('birthplace_country_id')->unsigned()->nullable();
+            $table->string('birthplace_city', 100)->nullable();
+            $table->smallInteger('birthplace_country_id')->unsigned();
             $table->boolean('gender');
             $table->string('photo')->nullable();
-            $table->string('id_document_type');
-            $table->string('id_personal_number')->nullable();
-            $table->string('security_number')->nullable();
-            $table->boolean('employment_type');
-            $table->string('internal_phone')->nullable();
-            $table->string('email');
-            $table->string('office_number')->nullable(); // TODO: make offices it's own table
-            $table->integer('citizenship')->unsigned()->nullable();
-            $table->integer('second_citizenship')->unsigned()->nullable();
+            $table->enum('id_document_type', ['id', 'passport']);
+            $table->string('id_personal_number', 100)->nullable();
+            $table->string('security_number', 100)->nullable();
+            $table->boolean('employment_type')->default(true); //true => full time, false => part time
+            $table->string('internal_phone', 30)->nullable();
+            $table->string('personal_email', 100)->nullable();
+            $table->string('office_number', 20)->nullable(); // TODO: make offices it's own table
+            $table->smallInteger('citizenship')->unsigned();
+            $table->smallInteger('second_citizenship')->unsigned()->nullable();
 
             if(env('WITH_FOREIGN_KEYS')){
-                $table->foreign('birthplace_country_id')
-                    ->references('id')->on('countries')->restrictOnDelete();
-                $table->foreign('citizenship')
-                    ->references('id')->on('countries')->restrictOnDelete();
-                $table->foreign('second_citizenship')
-                    ->references('id')->on('countries')->onDelete('SET NULL');
+                $table->foreign('birthplace_country_id')->references('id')->on('countries')->restrictOnDelete();
+                $table->foreign('citizenship')->references('id')->on('countries')->restrictOnDelete();
+                $table->foreign('second_citizenship')->references('id')->on('countries')->onDelete('SET NULL');
             }
 
             $table->timestamps();

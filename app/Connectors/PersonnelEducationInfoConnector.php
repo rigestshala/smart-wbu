@@ -18,7 +18,7 @@ class PersonnelEducationInfoConnector extends Connector
         return [
             'education_id' => 'id',
             'personnel_id' => 'personnel_id',
-            'degree_id' => ['degree', fn($d) => $d === 1 ? 'BA - Bachelor' : ($d === 2 ? 'MA - Master' : 'PhD - Doctorate')],
+            'degree_id' => ['degree', fn($d) => $d === 1 ? 'bachelor' : ($d === 2 ? 'master' : 'phd')],
             'year_completed' => 'year_completed',
             'university' => 'university',
             'department' => 'department',

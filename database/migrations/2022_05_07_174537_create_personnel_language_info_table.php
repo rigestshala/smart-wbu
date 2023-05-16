@@ -16,11 +16,11 @@ return new class extends Migration
         Schema::create('personnel_language_info', function (Blueprint $table) {
             $table->id();
             $table->integer('personnel_id')->unsigned();
-            $table->integer('language_id')->unsigned();
+            $table->tinyInteger('language_id')->unsigned();
             $table->boolean('is_main')->default(false);
-            $table->string('level')->nullable();
-            $table->string('exam_type')->nullable();
-            $table->string('score')->nullable();
+            $table->string('level', 50)->nullable();
+            $table->string('exam_type', 100)->nullable();
+            $table->string('score', 50)->nullable();
 
             $table->timestamps();
             $table->softDeletes();
