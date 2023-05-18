@@ -36,6 +36,7 @@ class IndexPersonnel extends Command
                 'filterableAttributes' => [
                     'title',
                     'employment_type',
+                    'has_active_appointment',
                 ],
                 'rankingRules' => [
                     "sort",

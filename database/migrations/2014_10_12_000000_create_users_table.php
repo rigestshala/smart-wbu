@@ -15,10 +15,10 @@ return new class extends Migration
     {
         Schema::create('users', function (Blueprint $table) {
             $table->id();
-            $table->string('email')->nullable();//->unique();
+            $table->string('email')->nullable();//TODO: ->unique()
             $table->string('password');
             $table->integer('person_id');
-            $table->string('person_type');
+            $table->string('person_type', 30);
             $table->timestamp('last_login');
             $table->boolean('notified_email');
             $table->boolean('active')->default(true);

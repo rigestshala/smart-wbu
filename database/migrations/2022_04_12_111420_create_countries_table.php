@@ -14,13 +14,13 @@ class CreateCountriesTable extends Migration
     public function up()
     {
         Schema::create('countries', function (Blueprint $table) {
-            $table->id();
-            $table->string('name')->nullable();
-            $table->string('name_sh')->nullable();
-            $table->string('nationality')->nullable();
-            $table->string('nationality_male_sh')->nullable();
-            $table->string('nationality_female_sh')->nullable();
-            $table->string('nationality_sh')->nullable();
+            $table->smallIncrements('id');
+            $table->string('name', 100)->nullable();
+            $table->string('name_sh' , 100)->nullable();
+            $table->string('nationality', 100)->nullable();
+            $table->string('nationality_male_sh', 100)->nullable();
+            $table->string('nationality_female_sh', 100)->nullable();
+            $table->string('nationality_sh', 100)->nullable();
         });
     }
 

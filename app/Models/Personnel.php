@@ -23,6 +23,9 @@ class Personnel extends Model
 
     protected $table = 'personnel';
 
+    protected $appends = ['hasActiveAppointment'];
+
+
     protected $fillable = [
         'title',
         'first_name',
@@ -130,8 +133,9 @@ class Personnel extends Model
 
     public function getHasActiveAppointmentAttribute()
     {
-        $test = $this->appointments->filter(fn($a) => $a->isActive);
-        if (!$test->isEmpty()) {
+        $activeAppointments = $this->appointments()->active()->get();
+
+        if (!$activeAppointments->isEmpty()) {
             return true;
         }
         return false;
@@ -141,7 +145,8 @@ class Personnel extends Model
     {
         return
         array_merge(
-            $this->only('title', 'first_name', 'last_name', 'employment_type'),
+            $this->only('title', 'first_name', 'last_name', 'employment_type'), 
+            ['has_active_appointment' => $this->hasActiveAppointment],
         );
     }
 }

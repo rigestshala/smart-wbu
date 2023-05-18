@@ -5,14 +5,14 @@
     <div class="sm:flex sm:items-center">
       <div class="sm:flex-auto">
         <h1 class="text-xl font-semibold text-gray-900">{{ $course->name }} - {{ $exam->order }}. {{ ucfirst($exam->type) }}</h1>
-        {{-- <p class="mt-2 text-sm text-gray-700">A list of all the users in your account including their name, title, email and role.</p> --}}
+        <p class="text-sm hidden sm:block text-gray-700">Here you can add and update student grade points.</p>
       </div>
-      <div class="mt-4 sm:mt-0 sm:ml-16 sm:flex-none flex items-center gap-3">
+      <div class="mt-2 sm:mt-0 sm:ml-16 sm:flex-none flex items-center gap-3">
         <button type="button" class="inline-flex items-center justify-center rounded-md border border-transparent bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 sm:w-auto">List of Points</button>
         <button type="submit" class="inline-flex items-center justify-center rounded-md border border-transparent bg-lime-500 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-lime-600 focus:outline-none focus:ring-2 focus:ring-lime-400 focus:ring-offset-2 sm:w-auto">Save All</button>
       </div>
     </div>
-    <div class="mt-4 flex flex-col">
+    <div class="mt-2 flex flex-col">
       <div class="-my-2 -mx-4 overflow-x-auto sm:-mx-6 lg:-mx-8">
           <div class="inline-block min-w-full py-2 align-middle md:px-6 lg:px-8">
             <div class="overflow-hidden shadow ring-1 ring-black ring-opacity-5 md:rounded-lg">
@@ -31,7 +31,7 @@
                       @foreach($course->students->sortBy('fullname') as $key => $student)
                           <tr>
                               <td class="whitespace-nowrap pl-3 py-4 text-sm text-gray-500">
-                                  <span class="inline-flex text-xs font-semibold leading-5 text-gray-800">{{ $key+1 }}</span>
+                                  <span class="inline-flex text-xs font-semibold leading-5 text-gray-800">{{ $loop->iteration }}</span>
                               </td>
                               <td class="whitespace-nowrap py-4 pl-1 pr-3 text-sm sm:pl-6">
                                   <div class="flex items-center">
@@ -51,25 +51,37 @@
                               </td>
                               <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">normal</td>
                               <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
+                                
                                 @php
-                                  $existingStudentExam = $student->examGrades->where('exam_id', $exam->id)->where('course_id', $course->id)->first()
+                                  $existingStudentExam = $student->examGrades->where('exam_id', $exam->id)->where('course_id', $course->id)->first();
+                                  $studentAttendancePercent = $student->generateAttendancePercent($course);
                                 @endphp
-                                <div class="flex items-center">
-                                  <select name="data[{{ $student->id }}]" class="mt-1 mr-1 block pr-8 py-1 text-sm border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 rounded-md">
-                                    <option selected disabled>select</option>
-                                    <option value="-1" @if ($existingStudentExam?->student_attended === false) selected @endif>NA</option>
 
-                                      @for ($points = $exam->over_point; $points > -1; $points--) 
-                                        <option value="{{ $points }}" @if ($existingStudentExam?->grade_point == $points && $existingStudentExam?->student_attended === true) selected @endif>
-                                          {{ $points }}
-                                        </option>
-                                      @endfor
-
-                                  </select>
-                                  <div>
-                                    /{{ $exam->over_point }}
+                                @if ($studentAttendancePercent < config('app.min_participation_percent') && $exam->type === 'final')
+                                  <input type="text" hidden value="-1" name="data[{{ $student->id }}]">
+                                  <span class="inline-flex items-center gap-x-1.5 rounded-md bg-red-100 px-1.5 py-0.5 text-xs font-medium text-red-700">
+                                    <svg class="h-1.5 w-1.5 fill-red-500" viewBox="0 0 6 6" aria-hidden="true">
+                                      <circle cx="3" cy="3" r="3" />
+                                    </svg>
+                                    NA (Attendance: {{ $studentAttendancePercent }}%)
+                                  </span>
+                                @else
+                                  <div class="flex items-center">
+                                    <select name="data[{{ $student->id }}]" class="mt-1 mr-1 block pr-8 py-1 text-sm border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 rounded-md">
+                                      <option selected disabled>select</option>
+                                      <option value="-1" @if ($existingStudentExam?->student_attended === false) selected @endif>NA</option>
+                                        @for ($points = $exam->over_point; $points > -1; $points--) 
+                                          <option value="{{ $points }}" @if ($existingStudentExam?->grade_point == $points && $existingStudentExam?->student_attended === true) selected @endif>
+                                            {{ $points }}
+                                          </option>
+                                        @endfor
+                                    </select>
+                                    <div>
+                                      /{{ $exam->over_point }}
+                                    </div>
                                   </div>
-                                </div>
+                                @endif
+                                
                               </td>
                           </tr>
                       @endforeach

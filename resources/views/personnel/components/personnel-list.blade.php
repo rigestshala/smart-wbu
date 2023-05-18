@@ -8,7 +8,7 @@
                 <tr>
                     <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Title</th>
                   <th scope="col" class="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-6">Name</th>
-                  <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Phone</th>
+                  <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Appointment</th>
                   <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Employment type</th>
                   <th scope="col" class="relative py-3.5 pl-3 pr-4 sm:pr-6">
                     <span class="sr-only">Edit</span>
@@ -23,11 +23,9 @@
                           <div class="flex items-center">
                           <div class="h-10 w-10 flex-shrink-0">
                               @if ( $p->photo)
-                              <img src="https://bis.beder.edu.al/content/photos/personnel/mid/{{ $p->photo }}" class="h-10 w-10 rounded-full" alt="">  
+                                <img src="https://bis.beder.edu.al/content/photos/personnel/thumb/{{ $p->photo }}" class="rounded h-12 w-10" alt="photo">  
                               @else
-                                  <span class="inline-block h-10 w-10 rounded-full overflow-hidden bg-gray-100">
-                                    @svg('icons/avatar','h-full w-full text-blue-300')
-                                  </span>
+                                    @svg('icons/avatar', 'h-11 w-10 rounded text-gray-50 bg-blue-200')
                               @endif
                           </div>
                           <div class="ml-4">
@@ -37,13 +35,17 @@
                           </div>
                       </td>
                       <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
-                          <div class="text-gray-900">+355 698 986 152</div>
+                          @if ($p->hasActiveAppointment)
+                              <span class="inline-flex rounded-full bg-green-100 px-2 text-xs font-semibold leading-5 text-green-800">Active</span>
+                          @else
+                              <span class="inline-flex rounded-full bg-red-100 px-2 text-xs font-semibold leading-5 text-red-800">Inactive</span>
+                          @endif
                       </td>
                       <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
                           @if ($p->employment_type)
-                              <span class="inline-flex rounded-full bg-green-100 px-2 text-xs font-semibold leading-5 text-green-800">full time</span>
+                              <span class="inline-flex rounded-full bg-green-100 px-2 text-xs font-semibold leading-5 text-green-800">Full time</span>
                           @else
-                              <span class="inline-flex rounded-full bg-yellow-100 px-2 text-xs font-semibold leading-5 text-yellow-800">part time</span>
+                              <span class="inline-flex rounded-full bg-yellow-100 px-2 text-xs font-semibold leading-5 text-yellow-800">Part time</span>
                           @endif
                       </td>
                       <td class="relative whitespace-nowrap py-4 pl-3 pr-4 text-right text-sm font-medium sm:pr-6">

@@ -112,6 +112,19 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Minimum Student Class Participation for Course
+    |--------------------------------------------------------------------------
+    |
+    | This value represents the minimum percentage of class participation required
+    | for students in a course. Students must attend at least 66.6% of the
+    | course lectures to meet the participation requirement.
+    |
+    */
+
+    'min_participation_percent' => 66.6,
+
+    /*
+    |--------------------------------------------------------------------------
     | Encryption Key
     |--------------------------------------------------------------------------
     |

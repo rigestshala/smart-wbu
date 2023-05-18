@@ -1,19 +1,19 @@
 <x-layout>
-<div class="">
+<div>
     @if ($course->exams->isNotEmpty())
     <form action="{{ route('course.exam.update', $course->id) }}" method="post">
         @csrf
         @method('patch')
         <div class="sm:flex sm:items-center">
             <div class="sm:flex-auto">
-            <h1 class="text-xl font-semibold text-gray-900">Exams for {{ $course->name }}</h1>
-            {{-- <p class="mt-2 text-xs text-gray-700">A list of all the users in your account including their name, title, email and role.</p> --}}
+                <h1 class="text-xl font-semibold text-gray-900">Exams for {{ $course->name }}</h1>
+                <p class="hidden sm:block text-sm text-gray-700">A list of all your where you can add and update required fields.</p>
             </div>
             <div class="mt-4 sm:mt-0 sm:ml-16 sm:flex-none">
-            <button type="submit" class="inline-flex items-center justify-center rounded-md border border-transparent bg-lime-500 px-4 py-2 text-xs font-medium text-white shadow-sm hover:bg-lime-600 focus:outline-none focus:ring-2 focus:ring-lime-600 focus:ring-offset-2 sm:w-auto">Save All</button>
+                <button type="submit" class="inline-flex items-center justify-center rounded-md border border-transparent bg-lime-500 px-4 py-2 text-xs font-medium text-white shadow-sm hover:bg-lime-600 focus:outline-none focus:ring-2 focus:ring-lime-600 focus:ring-offset-2 sm:w-auto">Save All</button>
             </div>
         </div>
-        <div class="mt-5 flex flex-col">
+        <div class="mt-3 flex flex-col">
             <div class="-my-2 -mx-4 overflow-x-auto sm:-mx-6 lg:-mx-8">
             <div class="inline-block min-w-full py-2 align-middle md:px-6 lg:px-8">
                 <div class="overflow-hidden shadow ring-1 ring-black ring-opacity-5 md:rounded-lg">
@@ -50,7 +50,7 @@
                                            <span>----------</span>
                                         </div>
                                         @else
-                                        <div class="relative w-1/2">
+                                        <div class="relative">
                                             <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
                                             @svg('icons/calendar-icon', 'w-4 h-4 text-gray-500 dark:text-gray-400')
                                             </div>
@@ -151,7 +151,7 @@
         <div class="flex-shrink-0">
             <!-- Heroicon name: solid/exclamation -->
             <svg class="h-5 w-5 text-yellow-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-            <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
+                <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
             </svg>
         </div>
         <div class="ml-3">

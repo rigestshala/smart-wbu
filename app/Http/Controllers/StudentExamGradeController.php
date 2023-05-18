@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Course;
 use App\Models\CourseExam;
+use App\Models\Student;
 use App\Models\StudentExamGrade;
 use Illuminate\Http\Request;
 
@@ -24,18 +25,30 @@ class StudentExamGradeController extends Controller
         return view('courses.grade.show', compact('course', 'exam'));
     }
 
-    public function update(Course $course, CourseExam $exam, Request $request){
-    
+    public function update(Course $course, CourseExam $exam, Request $request)
+    {
         $data = $request->input('data');
 
         if ($data) {
             foreach ($data as $studentID => $gradePoint) {
+                $student = Student::find($studentID);
+                $studentAttendancePercent = $student->generateAttendancePercent($course);
+
+                if ($studentAttendancePercent < config('app.min_participation_percent') && $gradePoint != -1) {
+                    return redirect()->route('course.grade.show', [$course->id, $exam->id])
+                        ->with('status', [
+                            'type' => 'error',
+                            'title' => 'Unauthorized action!',
+                        ]);
+                }
+
                 $student_attended = ($gradePoint != -1);
                 StudentExamGrade::updateOrCreate(
                     [
-                        'student_id' => $studentID, 
-                        'course_id' => $course->id, 
-                        'exam_id' => $exam->id],
+                        'student_id' => $studentID,
+                        'course_id' => $course->id,
+                        'exam_id' => $exam->id
+                    ],
                     [
                         'student_id' => $studentID,
                         'course_id' => $course->id,
@@ -45,12 +58,19 @@ class StudentExamGradeController extends Controller
                     ]
                 );
             }
-        }else {
+        } else {
             return redirect()->route('course.grade.show', [$course->id, $exam->id])
-                    ->with('status', ['type' => 'error', 'title' => 'No grade points selected!']);
+                ->with('status', [
+                    'type' => 'error',
+                    'title' => 'No grade points selected!'
+                ]);
         }
 
         return redirect()->route('course.grade.show', [$course->id, $exam->id])
-                ->with('status', ['type' => 'success', 'title' => 'Successfull action!']);
+            ->with('status', [
+                'type' => 'success',
+                'title' => 'Successful action!'
+            ]);
     }
+
 }

@@ -31,7 +31,7 @@
                             <div class="flex items-center">
                             <div class="h-10 w-10 flex-shrink-0">
                               @if ($student->photo)
-                                <img class="rounded" src="https://bis.beder.edu.al/content/photos/students/thumb/{{ $student->photo }}" alt="">
+                                <img class="rounded" src="https://bis.beder.edu.al/content/photos/students/thumb/{{ $student->photo }}" alt="photo">
                               @else
                                 @svg('icons/avatar', 'h-12 w-10 rounded text-gray-50 bg-blue-200')
                               @endif

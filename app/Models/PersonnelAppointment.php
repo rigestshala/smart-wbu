@@ -61,7 +61,7 @@ class PersonnelAppointment extends Model
 
     protected function getIsActiveAttribute(): bool
     {
-        return ($this->start_date < now() || $this->start_date < now()) && $this->end_date > now();
+        return ($this->start_date < now() || $this->start_date = now()) && $this->end_date > now();
     }
 
     public function scopeActive($query)

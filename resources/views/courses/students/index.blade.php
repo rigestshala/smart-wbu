@@ -42,9 +42,9 @@
                             </td>
                             <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
                                 <span class="inline-flex rounded-full px-2 text-xs font-semibold leading-5 
-                                    @if($student->attendance_percent >= 70) 
+                                    @if($student->attendance_percent >= config('app.min_participation_percent')) 
                                         bg-green-100 text-green-800 
-                                    @elseif($student->attendance_percent >= 50 && $student->attendance_percent < 70)
+                                    @elseif($student->attendance_percent >= 50 && $student->attendance_percent < config('app.min_participation_percent'))
                                         bg-yellow-100 text-yellow-800
                                     @else
                                         bg-red-100 text-red-800

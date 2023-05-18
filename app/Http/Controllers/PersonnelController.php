@@ -55,8 +55,6 @@ class PersonnelController extends Controller
 
     public function create()
     {
-
-
         $countries = DB::table('countries')->select('id', 'name')->get();
         $nationalities = DB::table('countries')->select('id', 'nationality')->whereNotNull('nationality')->get();
         $personnelLanguages = DB::table('personnel_languages')->select('id', 'name')->get();
