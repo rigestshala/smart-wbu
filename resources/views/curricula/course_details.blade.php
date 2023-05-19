@@ -1,4 +1,4 @@
-@php $externalUse = Request::segment(1) == 'curriculums'; @endphp
+@php $externalUse = Request::segment(2) == 'curriculums'; @endphp
 
 <x-layout :hideMenu="$externalUse">
 <!-- This example requires Tailwind CSS v2.0+ -->
@@ -145,13 +145,13 @@
                       <div class="sm:col-span-2">
                       <dt class="text-sm font-medium text-gray-500">Përshkrimi</dt>
                       <dd class="mt-1 text-sm text-gray-900 bg-blue-100 rounded-lg p-3 space-y-5">
-                        <p>{{ optional($course->syllabusAlb)->course_desc }}</p>
+                        <p>{{ optional($course->syllabus)->course_desc }}</p>
                       </dd>
                       </div>
                       <div class="sm:col-span-2">
                       <dt class="text-sm font-medium text-gray-500">Objektivat</dt>
                       <dd class="mt-1 text-sm text-gray-900 bg-blue-100 rounded-lg p-3 space-y-5">
-                              <p>{{ optional($course->syllabusAlb)->course_objective }}</p>
+                              <p>{{ optional($course->syllabus)->course_objective }}</p>
                       </dd>
                       </div>
                   </dl>
@@ -170,7 +170,7 @@
                             <dt class="text-sm font-medium text-gray-500">Java</dt>
                             <dd class="mt-1 text-sm text-center text-gray-900 sm:mt-0 sm:col-span-3">Tema</dd>
                         </div>
-                        @foreach ($course->syllabusAlb?->outlines->sortBy('order') ?: [] as $key => $outline)
+                        @foreach ($course->syllabus?->outlines->sortBy('order') ?: [] as $key => $outline)
                         <div class="py-2 sm:py-3 sm:grid sm:grid-cols-4 sm:gap-4">
                           <dt class="text-sm font-medium text-gray-500 bg-slate-200 rounded-lg shadow p-4">{{ $outline->order }}</dt>
                           <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-3 bg-blue-100 rounded-lg shadow p-4">{{ $outline->text }}</dd>
@@ -189,7 +189,7 @@
                   <div>
                     <div class="mt-5 mb-6 border-gray-200">
                       <dl class="sm:divide-y sm:divide-gray-200">
-                        @foreach ($course->syllabusAlb?->outcomes->sortBy('order') ?: [] as $key => $outcome)
+                        @foreach ($course->syllabus?->outcomes->sortBy('order') ?: [] as $key => $outcome)
                         <div class="py-2 sm:py-3 sm:grid sm:grid-cols-4 sm:gap-4">
                           <dt class="text-sm font-medium text-gray-500 bg-slate-200 rounded-lg shadow p-4">{{ $outcome->order }}</dt>
                           <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-3 bg-blue-100 rounded-lg shadow p-4">{{ $outcome->text }}</dd>

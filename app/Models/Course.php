@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -53,6 +54,22 @@ class Course extends Model
         'is_locked',
         'section_order',
     ];
+
+    protected function name() :Attribute
+    {
+        $locale = \App::getLocale();
+        return Attribute::make(
+            get: fn (string $value) => $this->attributes[ $locale == 'en' ? 'name_en' : 'name' ]
+        );
+    }
+
+    protected function syllabus() :Attribute
+    {
+        $locale = \App::getLocale();
+        return Attribute::make(
+            get: fn ($value) => $locale == 'en' ? $this->syllabusEn : $this->syllabusAlb
+        );
+    }
 
     public function semester(): \Illuminate\Database\Eloquent\Relations\BelongsTo
     {
@@ -124,10 +141,10 @@ class Course extends Model
         {
             $syllabusEn =  $this->syllabusEn()->first();
             $desc = $syllabusEn?->course_desc;
-    
+
             if($desc && strlen($desc) > 0) return $this->syllabusEn()->first();
         }
-        
+
         foreach(Course::where('version_id', $this->version_id)->orderByDesc('semester_id')->get() as $c)
         {
             $s = $c->syllabusEn()->first();
@@ -135,7 +152,7 @@ class Course extends Model
             if($desc && strlen($desc) > 0) return $c->syllabusEn()->first();
         }
         return $this->syllabusEn()->first();
-    } 
+    }
 
     public function getDescriptionAlbAttribute()
     {
@@ -194,8 +211,8 @@ class Course extends Model
     }
     public function getTotalWorkloadAttribute()
     {
-        return (16 * $this->duration_hours) 
-                + ($this->off_classrom_study_count * $this->off_classrom_study_hour) 
+        return (16 * $this->duration_hours)
+                + ($this->off_classrom_study_count * $this->off_classrom_study_hour)
                 + ($this->assignment_count * $this->assignment_hour)
                 + ($this->midterm_count * $this->midterm_hour)
                 + $this->final_hour

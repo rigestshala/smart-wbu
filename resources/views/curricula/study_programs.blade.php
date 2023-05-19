@@ -1,10 +1,10 @@
-@php $externalUse = Request::segment(1) == 'curriculums'; @endphp
+@php $externalUse = Request::segment(2) == 'curriculums'; @endphp
 <x-layout :hideMenu="$externalUse">
   <div class="bg-white shadow overflow-hidden sm:rounded-md @if($externalUse) w-2/3 justify-center mx-auto @endif">
     <ul role="list" class="divide-y divide-gray-200">
     @foreach ($study_programs as $program)
       <li>
-        <a href="{{ route('program.courses', $program->id) }}" class="block hover:bg-lime-200">
+        <a href="{{ route('program.courses', ['lang' => app()->getLocale(), 'studyProgram' => $program]) }}" class="block hover:bg-lime-200">
           <div class="flex items-center px-4 py-4 sm:px-6">
             <div class="min-w-0 flex-1 flex items-center">
               <div class="flex-shrink-0 rounded-full bg-gray-300 p-3">
@@ -53,5 +53,5 @@
     @endforeach
     </ul>
   </div>
-  
+
 </x-layout>

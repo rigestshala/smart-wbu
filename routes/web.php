@@ -89,7 +89,7 @@ Route::middleware(['auth'])->group(function () {
   Route::post('/admission/applications', [AdmissionController::class, 'applications'])->name('searchApplicant');
 
 
-  
+
   // Finance
   Route::resource('fees', FeeController::class)->only(['index', 'show']);
   Route::get('/fees/create/{academicYear}', [FeeController::class, 'create'])->name('fees.create');
@@ -174,12 +174,12 @@ Route::middleware(['auth'])->group(function () {
   Route::get('advisor/course_registration/{student:number}', [App\Http\Controllers\Personnel\Advisor\CourseRegistrationController::class, 'show'])->name('advisor.course.registration.show');
   Route::post('advisor/course_registration/{student:number}/store_course', [App\Http\Controllers\Personnel\Advisor\CourseRegistrationController::class, 'storeCourse'])->name('advisor.course.registration.storeCourse');
   Route::post('advisor/course_registration/{student:number}/store', [App\Http\Controllers\Personnel\Advisor\CourseRegistrationController::class, 'storeCourseRegistration']);
-  Route::delete('advisor/course_registration/{student:number}/{course}',[App\Http\Controllers\Personnel\Advisor\CourseRegistrationController::class, 'destroy'])->name('advisor.course.registration.delete');;  
- 
+  Route::delete('advisor/course_registration/{student:number}/{course}',[App\Http\Controllers\Personnel\Advisor\CourseRegistrationController::class, 'destroy'])->name('advisor.course.registration.delete');;
+
   Route::get('advisor/course_add_drop/{student:number}', [App\Http\Controllers\Personnel\Advisor\CourseAddDropController::class, 'show'])->name('advisor.course.addDrop.show');
   Route::post('advisor/course_add_drop/{student:number}/store_course', [App\Http\Controllers\Personnel\Advisor\CourseAddDropController::class, 'storeCourse'])->name('advisor.course.addDrop.storeCourse');
   Route::post('advisor/course_add_drop/{student:number}/store', [App\Http\Controllers\Personnel\Advisor\CourseAddDropController::class, 'storeCourseRegistration']);
-  Route::delete('advisor/course_add_drop/{student:number}/{course}',[App\Http\Controllers\Personnel\Advisor\CourseAddDropController::class, 'destroy'])->name('advisor.course.addDrop.delete');;  
+  Route::delete('advisor/course_add_drop/{student:number}/{course}',[App\Http\Controllers\Personnel\Advisor\CourseAddDropController::class, 'destroy'])->name('advisor.course.addDrop.delete');;
 });
 
 Auth::routes(['register' => false]);
@@ -212,12 +212,12 @@ Route::get('/study-program/{id}',[StudyProgramController::class, 'showCourses'])
 Route::get('/study-program/{studyProgram}/course/{id}/versions',[StudyProgramController::class, 'showCourseHistory'])->name("course.versions");
 Route::get('/study-program/{studyProgram}/course/{course}/version/show',[StudyProgramController::class, 'showCourse'])->name("course.version.show");
 
-Route::prefix('curriculums')->group(function(){
+Route::prefix('{lang}/curriculums')->group(function(){
     Route::get('',[StudyProgramController::class, 'showPrograms'])->name('programs');
-    Route::get('/{id}',[StudyProgramController::class, 'showCourses'])->name("program.courses");
-    Route::get('/{studyProgram}/course/{id}/versions',[StudyProgramController::class, 'showCourseHistory'])->name("course.versions");
+    Route::get('/{studyProgram}',[StudyProgramController::class, 'showCourses'])->name("program.courses");
+    Route::get('/{studyProgram}/course/{courseVersion}/versions',[StudyProgramController::class, 'showCourseHistory'])->name("course.versions");
     Route::get('/{studyProgram}/course/{course}/version/show',[StudyProgramController::class, 'showCourse'])->name("course.version.show");
-});
+})->whereIn('lang', ['en', 'sq']);
 
 
 //Course registrations

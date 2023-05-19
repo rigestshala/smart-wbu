@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -14,6 +15,13 @@ class StudyProgram extends Model
 
     protected $visible = ['id', 'name', 'type'];
 
+    protected function name() :Attribute
+    {
+        $locale = \App::getLocale();
+        return Attribute::make(
+            get: fn (string $value) => $this->attributes[ $locale == 'en' ? 'name_en' : 'name' ]
+        );
+    }
     public function department(): \Illuminate\Database\Eloquent\Relations\BelongsTo
     {
         return $this->belongsTo(Department::class);

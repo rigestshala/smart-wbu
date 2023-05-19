@@ -1,5 +1,5 @@
 {
-    "name": "rigestshala/laravel-pdf",
+    "name": "niklasravnsborg/laravel-pdf",
     "description": "Generate PDFs in Laravel with this mPDF wrapper.",
     "keywords": ["mpdf", "pdf", "laravel"],
     "license": "MIT",
@@ -12,21 +12,21 @@
     },
     "autoload": {
         "psr-4": {
-            "rigestshala\\LaravelPdf\\": "src/LaravelPdf"
+            "niklasravnsborg\\LaravelPdf\\": "src/LaravelPdf"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "rigestshala\\LaravelPdf\\Test\\": "tests/"
+            "niklasravnsborg\\LaravelPdf\\Test\\": "tests/"
         }
     },
     "extra": {
         "laravel": {
             "providers": [
-                "rigestshala\\LaravelPdf\\PdfServiceProvider"
+                "niklasravnsborg\\LaravelPdf\\PdfServiceProvider"
             ],
             "aliases": {
-                "PDF": "rigestshala\\LaravelPdf\\Facades\\Pdf"
+                "PDF": "niklasravnsborg\\LaravelPdf\\Facades\\Pdf"
             }
         }
     },

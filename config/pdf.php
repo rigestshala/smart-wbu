@@ -10,15 +10,7 @@ return [
     'display_mode'          => 'fullpage',
     'tempDir'               => storage_path('pdf'),
 
-    'margin_left'           => '20',
-    'margin_right'          => '20',
-    'margin_top'            => '45',
-    'margin_bottom'         => '45',
-    'margin_header'         => '5',
-    'margin_footer'         => '15',
-    'orientation'           => 'portrait',
-  
-    'font_path' => resource_path('fonts/transcripts'),
+  'font_path' => resource_path('fonts/transcripts'),
   'font_data' => [
     'hcondensed' => [
       'R' => 'HENDCON.TTF',

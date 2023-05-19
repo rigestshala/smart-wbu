@@ -31,14 +31,14 @@
                                 <tr>
                                     <td class="whitespace-nowrap pl-2 py-2 text-sm text-gray-900">{{ $course->id }} {{ $course->type }}</td>
                                     <td class="whitespace-nowrap pl-2 py-2 text-sm text-gray-900 sm:pl-6">
-                                        <a href="{{ route('course.versions', $course->id) }}" class="text-blue-700 font-medium hover:underline">{{ $course->code }}</a> 
+                                        <a href="{{ route('course.versions', $course->id) }}" class="text-blue-700 font-medium hover:underline">{{ $course->code }}</a>
                                     </td>
                                     <td class="whitespace-nowrap px-2 py-2 text-sm text-gray-900">Chase &amp; Co.</td>
                                     <td class="whitespace-nowrap py-2 pl-4 pr-3 text-sm text-gray-500 sm:pl-6">{{ $course->name }}</td>
                                     <td class="whitespace-nowrap px-2 py-2 text-sm text-gray-500">pivot</td>
                                     <td class="whitespace-nowrap px-2 py-2 text-sm text-gray-500">{{ $course->credit }}</td>
                                     <td class="whitespace-nowrap px-2 py-2 text-sm text-gray-500">{{ $course->ects }}</td>
-                                </tr>   
+                                </tr>
                             @endforeach
                         </tbody class="mb-6">
                         {{-- @endforeach --}}

@@ -1,4 +1,4 @@
-@php $externalUse = Request::segment(1) == 'curriculums'; @endphp
+@php $externalUse = Request::segment(2) == 'curriculums'; @endphp
 
 <x-layout :hideMenu="$externalUse">
 <!-- This example requires Tailwind CSS v2.0+ -->
@@ -29,7 +29,7 @@
                 @foreach ($courses as $course)
                 <tr>
                     <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-6">
-                        <a href="{{ route('course.version.show', ['studyProgram' => $studyProgram,'course' => $course->id]) }}" class="text-blue-700 font-medium hover:underline">{{ $course->code }}</a> 
+                        <a href="{{ route('course.version.show', ['lang' => app()->getLocale(), 'studyProgram' => $studyProgram,'course' => $course]) }}" class="text-blue-700 font-medium hover:underline">{{ $course->code }}</a>
                     </td>
                     <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $course->name }}</td>
                     <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $course->semester->academicYear->name }} / {{ $course->semester->name }}</td>

@@ -1,4 +1,4 @@
-@php $externalUse = Request::segment(1) == 'curriculums'; @endphp
+@php $externalUse = Request::segment(2) == 'curriculums'; @endphp
 
 <x-layout :hideMenu="$externalUse">
 <div class="">
@@ -29,9 +29,9 @@
                                 <tr>
                                     <td class="w-8 whitespace-nowrap pl-2 py-2 text-sm text-gray-900">{{ $count++ }}</td>
                                     <td class="whitespace-nowrap pl-2 py-2 text-sm text-gray-900 sm:pl-6 text-center">
-                                        <a 
-                                            href="{{ route('course.versions', ['studyProgram' => $studyProgram->id, 'id' => $course->id]) }}"
-                                            class="text-blue-700 font-medium hover:underline">{{ $course->code }}</a> 
+                                        <a
+                                            href="{{ route('course.versions', ['lang' => app()->getLocale(), 'studyProgram' => $studyProgram->id, 'courseVersion' => $course]) }}"
+                                            class="text-blue-700 font-medium hover:underline">{{ $course->code }}</a>
                                     </td>
                                     <td class="whitespace-nowrap py-2 pl-4 pr-3 text-sm text-gray-500 sm:pl-6">{{ $course->name }}</td>
                                     <td class="whitespace-nowrap px-2 py-2 text-sm text-gray-500">{{ $course->pivot->type }}</td>
@@ -48,13 +48,13 @@
                                 <tr>
                                     <td class="w-8 whitespace-nowrap pl-2 py-2 text-sm text-gray-900">{{ $count++ }}</td>
                                     <td class="whitespace-nowrap pl-2 py-2 text-sm text-gray-900 sm:pl-6 text-center">
-                                        <a href="#" class="text-blue-700 font-medium hover:underline ">-</a> 
+                                        <a href="#" class="text-blue-700 font-medium hover:underline ">-</a>
                                     </td>
                                     <td class="whitespace-nowrap py-2 pl-4 pr-3 text-sm text-gray-500 sm:pl-6">Elective Course</td>
                                     <td class="whitespace-nowrap px-2 py-2 text-sm text-gray-500">{{ $course->type }}</td>
                                     <td class="whitespace-nowrap px-2 py-2 text-sm text-gray-500">-</td>
                                     <td class="whitespace-nowrap px-2 py-2 text-sm text-gray-500">-</td>
-                                </tr>   
+                                </tr>
                             @endforeach
                         @endif
                     </tbody class="mb-6">
