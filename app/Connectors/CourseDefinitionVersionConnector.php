@@ -11,7 +11,7 @@ class CourseDefinitionVersionConnector extends Connector
             'code' => 'code',
             'name' => 'name',
             'name_en' => 'name_en',
-            'level' => 'level',
+            'level' => ['level', fn($l) => $l == 1 ? 'bachelor' : 'master'],
             'department_id' => 'department_id',
             'lecture_hour_per_week' => 'lecture_hour_per_week',
             'seminar_hour_per_week' => 'seminar_hour_per_week',

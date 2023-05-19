@@ -206,6 +206,12 @@ Route::get('course/{course}/syllabus/{lang}', [PrintController::class, 'courseSy
   ->where('lang', 'al|en')
   ->name('print.courseSyllabus');
 
+Route::get('/{course}/{docType}/attendance-list', [PrintController::class, 'courseAttendanceList'])
+  ->name('print.courseAttendanceList');
+
+Route::get('course/{course}/exam/{exam}/attendance-list', [PrintController::class, 'examAttendanceList'])
+  ->name('print.examAttendanceList');
+
 
 Route::get('study-programs',[StudyProgramController::class, 'showPrograms'])->name('programs');
 Route::get('/study-program/{id}',[StudyProgramController::class, 'showCourses'])->name("program.courses");

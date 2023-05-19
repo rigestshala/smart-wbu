@@ -18,7 +18,7 @@ return new class extends Migration
             $table->string('code', 10);
             $table->string('name');
             $table->string('name_en');
-            $table->smallInteger('level');
+            $table->enum('level', ['bachelor', 'master']);
             $table->smallInteger('department_id');
             $table->smallInteger('lecture_hour_per_week');
             $table->smallInteger('seminar_hour_per_week');

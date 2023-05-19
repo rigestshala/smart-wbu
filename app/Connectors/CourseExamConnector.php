@@ -16,7 +16,7 @@ class CourseExamConnector extends Connector
             'exam_over_point' => 'over_point',
             'is_locked' => $this->zeroIsFalse('is_locked'),
             'exam_time' => 'time',
-            'exam_observer' => 'observer',
+            'exam_observer' => 'observer_id',
             'deletedflag' => $this->trueIsNow('deleted_at'),
         ];
     }
