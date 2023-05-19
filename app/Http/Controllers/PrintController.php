@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Jobs\GenerateStudentCourseDescPDF;
 use App\Models\Course;
+use App\Models\CourseExam;
+use App\Models\SemesterWeek;
 use App\Models\Student;
 use \rigestshala\LaravelPdf\Facades\Pdf;
 class PrintController extends Controller
@@ -48,16 +50,52 @@ class PrintController extends Controller
     public function courseSyllabus(Course $course, $locale = 'en')
     {
         \App::setLocale($locale);
-
-        // Output the generated PDF to Browser
-        // $dompdf->stream();
-        
-       
         $pdf = Pdf::loadView('print.courses.syllabus', compact('course'));
-        // $pdf->set_option('defaultFont', 'Helvetica');
-        // $pdf->setOption(['defaultFont' => 'Courier']);
-        // $pdf->setOption('defaultFont', 'Courier');
 
         return $pdf->stream();
+    }
+
+
+    public function courseAttendanceList(Course $course, $docType)
+    {
+        $department = $course->courseVersion->curriculaVersions()->first()->studyProgram->department;
+
+        $facultyName = $department->faculty->name;
+
+        $departmentName = $department->name;
+
+        $semester = app('currentSemester');
+
+        $semesterName = $semester->name;
+
+        $academicYear = $semester->academicYear->name;
+
+        $hourCount = ($docType === 'seminar') ? $course->seminar_hour_per_week : (($docType === 'lab') ? $course->lab_hour_per_week : $course->lecture_hour_per_week);
+
+        $mpdf = Pdf::loadView('print.courses.attendance_list', compact('course', 'facultyName', 'departmentName', 'semesterName', 'academicYear', 'docType', 'hourCount'));
+        
+        return $mpdf->stream();
+    }
+
+    public function examAttendanceList(Course $course, CourseExam $exam)
+    {
+        // dd('hello');
+        $studyProgram = $course->courseVersion->curriculaVersions()->first()->studyProgram;
+
+        $facultyName = $studyProgram->department->faculty->name;
+
+        $departmentName =  $studyProgram->department->name;
+
+        $semester = app('currentSemester');
+
+        $semesterName = $semester->name;
+
+        $academicYear = $semester->academicYear->name;
+
+        // $hourCount = ($docType === 'seminar') ? $course->seminar_hour_per_week : (($docType === 'lab') ? $course->lab_hour_per_week : $course->lecture_hour_per_week);
+
+        $mpdf = Pdf::loadView('print.courses.exam_attendance_list', compact('course', 'exam', 'facultyName', 'departmentName', 'semesterName', 'academicYear'));
+        
+        return $mpdf->stream();
     }
 }

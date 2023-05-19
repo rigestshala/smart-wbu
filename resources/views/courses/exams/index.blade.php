@@ -98,10 +98,10 @@
                                         </div>
                                         @else
                                         <div>
-                                            <select name="data[{{ $exam->id }}][observer]" class="block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-xs rounded-md">
+                                            <select name="data[{{ $exam->id }}][observer_id]" class="block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-xs rounded-md">
                                                 <option selected disabled>Select</option>
                                                 @foreach ($activePersonnel as $personnel)
-                                                    <option value="{{ $personnel->id }}" @if ($exam->observer == $personnel->id) selected @endif>{{ $personnel->fullname }}</option>
+                                                    <option value="{{ $personnel->id }}" @if ($exam->observer_id == $personnel->id) selected @endif>{{ $personnel->fullname }}</option>
                                                 @endforeach
                                             </select>
                                         </div>
@@ -133,7 +133,7 @@
                                     <td class="whitespace-nowrap py-4 pl-4 pr-1 text-xs text-gray-500">
                                         <div class="flex items-center">
                                             @svg('icons/pdf', 'h-4 w-4 hover:cursor-pointer')
-                                            <a href="#" class="text-blue-700">Presence</a>
+                                        <a href="{{ route('print.examAttendanceList', [$course->id, $exam->id]) }}" class="text-blue-700">Presence</a>
                                         </div>
                                     </td>
                                 </tr>

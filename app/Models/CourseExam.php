@@ -24,7 +24,7 @@ class CourseExam extends Model
         'is_locked',
         'time',
         'place',
-        'observer',
+        'observer_id',
     ];
 
     /**
@@ -33,5 +33,13 @@ class CourseExam extends Model
     public function course(): BelongsTo
     {
         return $this->belongsTo(Course::class);
+    }
+
+    /**
+     * Get the course that owns the exam.
+     */
+    public function observer(): BelongsTo
+    {
+        return $this->belongsTo(Personnel::class, 'observer_id');
     }
 }

@@ -17,6 +17,7 @@ return new class extends Migration
             $table->id();
             $table->integer('course_id')->unsigned();
             $table->tinyInteger('classroom_id')->unsigned()->nullable();
+            $table->smallInteger('observer_id')->default(0);
             $table->enum('type', ['midterm', 'quiz', 'project', 'term', 'lab', 'final', 'attendance'])->default('final');
             $table->tinyInteger('order')->default(0);
             $table->date('date')->nullable();
@@ -26,7 +27,6 @@ return new class extends Migration
             $table->smallInteger('over_point')->default(0);
             $table->boolean('is_locked')->default(false);
             $table->time('time')->nullable();
-            $table->smallInteger('observer')->default(0);
 
             $table->timestamps();
             $table->softDeletes();
@@ -34,6 +34,7 @@ return new class extends Migration
             if(env('WITH_FOREIGN_KEYS')){
                 $table->foreign('course_id')->references('id')->on('courses')->onDelete('set null');
                 $table->foreign('classroom_id')->references('id')->on('classrooms')->onDelete('set null');
+                $table->foreign('observer_id')->references('id')->on('personnel')->onDelete('set null');
             }
         });
     }
