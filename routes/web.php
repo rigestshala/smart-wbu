@@ -200,7 +200,7 @@ Route::get('google', function (GoogleService $googleService) {
 // StudentAffairs
 Route::get('student-contract/{student}', [PrintController::class, 'studentContract'])->name('print.contract');
 Route::get('student/certificate/{student}/{lang}', [PrintController::class, 'studentCertificate'])
-  ->where('lang', 'sq|en')
+  ->where('lang', 'al|en')
   ->name('print.certificate');
 Route::get('student/course/descriptions/{student}/{lang}', [PrintController::class, 'studentCourseDesc'])
   ->where('lang', 'sq|en')

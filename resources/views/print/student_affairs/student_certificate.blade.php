@@ -130,7 +130,7 @@
             </tr>
             <tr>
                 <th>{{  Str::ucfirst( trans('certificate.birthdate') ) }} {{  Str::ucfirst( trans('certificate.birthplace') ) }}</th>
-                <td>: {{ $student->birthdate->format('d.m.Y') }} - {{ $student->birthplace_city }} / {{ \App::isLocale('sq') ? $student->birthplaceCountry->name_sh : $student->birthplaceCountry->name }}</td>
+                <td>: {{ $student->birthdate->format('d.m.Y') }} - {{ $student->birthplace_city }} / {{ \App::isLocale('al') ? $student->birthplaceCountry->name_sh : $student->birthplaceCountry->name }}</td>
             </tr>
             <tr>
                 <th>{{  Str::ucfirst( trans('certificate.passport_number') ) }}</th>
@@ -139,7 +139,7 @@
             <tr>
                 <th>{{  Str::ucfirst( trans('certificate.citizenship') ) }}</th>
                 <td>
-                    @if (\App::isLocale('sq'))
+                    @if (\App::isLocale('al'))
                         @if ($student->gender)
                             : {{ $student->nationality->nationality_male_sh }}
                         @else
@@ -152,7 +152,7 @@
             </tr>
             <tr>
                 <th>{{  Str::ucfirst( trans('certificate.study_language') ) }}</th>
-                <td>: {{ $student->program_langs->map(fn($l) => App::isLocale('sq') ? $l->name_sh : $l->name)->join(', ') }}</td>
+                <td>: {{ $student->program_langs->map(fn($l) => App::isLocale('al') ? $l->name_sh : $l->name)->join(', ') }}</td>
             </tr>
             <tr>
                 <th>{{  Str::ucfirst( trans('certificate.semester') ) }}</th>
@@ -161,7 +161,7 @@
             <tr>
                 <th>{{  Str::ucfirst( trans('certificate.study_level') ) }}</th>
                 <td>
-                    @if (\App::isLocale('sq')) 
+                    @if (\App::isLocale('al')) 
                         @if ($student->studyProgram->type === 'bachelor')
                             : Cikli i parë / Bachelor
                         @else

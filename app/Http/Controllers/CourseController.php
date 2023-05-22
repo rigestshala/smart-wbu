@@ -9,11 +9,20 @@ class CourseController extends Controller
     public function index()
     {
         $authUser = auth()->user()->person;
-
-        $courses =  $authUser->courses()->with('students')->get();
-
-        return view('courses.index', compact('courses'));
-    }
+    
+        if (auth()->user()->isStudent) {
+            $currentSemester = app('currentSemester');
+            $courses = $authUser->courses()
+                ->where('semester_id', $currentSemester->id)
+                ->with('students')
+                ->get();
+        } else {
+            $courses = $authUser->courses()->with('students')->get();
+        }
+    
+    return view('courses.index', compact('courses'));
+    
+}
 
     public function students(Course $course)
     {

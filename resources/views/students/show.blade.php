@@ -81,7 +81,7 @@
                                       @if ($student->status === 'graduated' || $student->status === 'terminated')
                                         x-on:click="showModal()" 
                                       @else
-                                        href="{{ route('print.certificate', [$student->id, 'sq']) }}"
+                                        href="{{ route('print.certificate', [$student->id, 'al']) }}"
                                       @endif  
                                     >
                                       Student Certificate - Shqip
@@ -113,7 +113,7 @@
                                       @if ($student->status === 'graduated' || $student->status === 'terminated')
                                         x-on:click="showModal()" 
                                       @else
-                                        href="{{ route('print.certificate', [$student->id, 'sq']) }}"
+                                        href="{{ route('print.certificate', [$student->id, 'al']) }}"
                                       @endif
                                     >
                                       Student Certificate - English
