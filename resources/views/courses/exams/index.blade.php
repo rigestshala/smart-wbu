@@ -132,8 +132,12 @@
                                     </td>
                                     <td class="whitespace-nowrap py-4 pl-4 pr-1 text-xs text-gray-500">
                                         <div class="flex items-center">
-                                            @svg('icons/pdf', 'h-4 w-4 hover:cursor-pointer')
-                                        <a href="{{ route('print.examAttendanceList', [$course->id, $exam->id]) }}" class="text-blue-700">Presence</a>
+                                            <a href="{{ route('print.examAttendanceList', [$course->id, $exam->id]) }}" target="blank" class="inline-flex items-center justify-center rounded-md border border-transparent bg-slate-500 px-3 py-1.5 text-xs font-medium text-white shadow-sm hover:bg-slate-600 sm:w-auto">
+                                                @svg('icons/pdf', 'h-4 w-4 mr-1')
+                                                Presence
+                                            </a>
+                                            {{-- @svg('icons/pdf', 'h-4 w-4 hover:cursor-pointer')
+                                            <a href="{{ route('print.examAttendanceList', [$course->id, $exam->id]) }}" target="blank" class="text-blue-700">Presence</a> --}}
                                         </div>
                                     </td>
                                 </tr>

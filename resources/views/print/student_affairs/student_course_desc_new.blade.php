@@ -119,7 +119,7 @@ table td {
         <tr>
             <th colspan="9" class="tal big darker" align="left">
                 <strong>{{  Str::ucfirst( trans('course_descriptions.course_name') ) }} : </strong>
-                @if (App::getLocale() === 'al') 
+                @if (App::getLocale() === 'sq') 
                     {{ $course->name }}
                 @else
                     {{ $course->name_en }}
@@ -158,7 +158,7 @@ table td {
             <tr>
                 <th colspan="4" align="right">{{  Str::ucfirst( trans('course_descriptions.course_lang') ) }}</th>
                 <td colspan="5">
-                    @if (App::getLocale() === 'al') 
+                    @if (App::getLocale() === 'sq') 
                         Anglisht
                     @else
                         English
@@ -182,7 +182,7 @@ table td {
             <tr>
                 <th colspan="4" align="right">{{  Str::ucfirst( trans('course_descriptions.course_desc') ) }}</th>
                 <td colspan="5">
-                    @if (App::getLocale() === 'al') 
+                    @if (App::getLocale() === 'sq') 
                         {{ $course->description_alb }}
                     @else
                         {{ $course->description_en }}
@@ -192,7 +192,7 @@ table td {
             <tr>
                 <th colspan="4" align="right">{{  Str::ucfirst( trans('course_descriptions.course_objectives') ) }} </th>
                 <td colspan="5">
-                @if (App::getLocale() === 'al') 
+                @if (App::getLocale() === 'sq') 
                     {{ $course->objective_alb }}
                 @else
                     {{ $course->objective_en }}
@@ -206,7 +206,7 @@ table td {
             </tr>
             <tr><th class="darker2" style="width:30px;">{{  Str::ucfirst( trans('course_descriptions.week') ) }}</th><th colspan="8" class="darker2">{{  Str::ucfirst( trans('course_descriptions.topic') ) }}</th></tr>
 
-            @if (App::getLocale() === 'al') 
+            @if (App::getLocale() === 'sq') 
                 @if ($course->syllabusAlb)
                     @foreach ($course->syllabusAlb?->outlines as $key => $outline)
                         <tr>
@@ -280,7 +280,7 @@ table td {
                 <th colspan="9" class="darker" align="left">{{  Str::ucfirst( trans('course_descriptions.course_outcome') ) }}</th>
             </tr>
 
-            @if (App::getLocale() === 'al') 
+            @if (App::getLocale() === 'sq') 
                 @if ($course->syllabusAlb)
                     @foreach ($course->syllabusAlb?->outcomes as $key => $outcome)
                         <tr>

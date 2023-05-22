@@ -13,7 +13,7 @@ class AttendanceController extends Controller
     public function index(Course $course)
     {
         $semeseter = app()->make('currentSemester');
-        $courseLevel = $course->courseVersion->curriculaVersions->first()->studyProgram->type;
+        $courseLevel = $course->version->curriculaVersions->first()->studyProgram->type;
 
         $weeks = $semeseter->weeks()->where('type', 'bachelor')->get();
 
@@ -45,7 +45,7 @@ class AttendanceController extends Controller
                 ->get();
 
             $semeseter = app()->make('currentSemester');
-            $courseLevel = $course->courseVersion->curriculaVersions->first()->studyProgram->type;
+            $courseLevel = $course->version->curriculaVersions->first()->studyProgram->type;
     
             $weekIds = $semeseter->weeks()->where('type', 'bachelor')->get()->pluck('id')->toArray();
     

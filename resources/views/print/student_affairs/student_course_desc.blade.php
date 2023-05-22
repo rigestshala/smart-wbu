@@ -101,7 +101,7 @@ div.date {
                 <tr>
                     <td align="left" valign="top" class="th">{{  Str::ucfirst( trans('course_descriptions.study_level') ) }}</td>
                     <td>
-                        @if (App::getLocale() === 'al') 
+                        @if (App::getLocale() === 'sq') 
                             @if ($student->studyProgram->type === 'bachelor')
                                 Cikli i parë
                             @else
@@ -119,7 +119,7 @@ div.date {
                 <tr>
                     <td align="left" valign="top" class="th">{{  Str::ucfirst( trans('course_descriptions.program') ) }}</td>
                     <td>
-                        @if (App::getLocale() === 'al') 
+                        @if (App::getLocale() === 'sq') 
                             {{ $student->studyProgram->name }}
                         @else
                             {{ $student->studyProgram->name_en }}
@@ -129,7 +129,7 @@ div.date {
                 <tr>
                     <td align="left" valign="top" class="th">{{  Str::ucfirst( trans('course_descriptions.department') ) }}</td>
                     <td>
-                        @if (App::getLocale() === 'al') 
+                        @if (App::getLocale() === 'sq') 
                             {{ $student->studyProgram->department->name }}
                         @else
                             {{ $student->studyProgram->department->name_en }}
@@ -153,7 +153,7 @@ div.date {
                     <td align="left" valign="top" class="th">{{  Str::ucfirst( trans('course_descriptions.status') ) }}</td>
                     <td>
                         
-                        @if (App::getLocale() === 'al') 
+                        @if (App::getLocale() === 'sq') 
                             @if ($student->status === 'ongoing')
                                 Në vijim
                             @elseif ($student->status === 'graduated')
@@ -188,7 +188,7 @@ div.date {
         <table cellspacing="0">
             <tr>
                 <th align="left" colspan="7" class="header">
-                    @if (App::getLocale() === 'al') 
+                    @if (App::getLocale() === 'sq') 
                         {{ $course->code }} - {{ $course->name }}
                     @else
                         {{ $course->code }} - {{ $course->name_en }}
@@ -216,7 +216,7 @@ div.date {
             </tr>
             <tr>
                 <td align="justify" colspan="7" class="desc">
-                    @if (App::getLocale() === 'al') 
+                    @if (App::getLocale() === 'sq') 
                         {{ $course->description_alb }}
                     @else
                         {{ $course->description_en }}

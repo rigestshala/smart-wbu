@@ -18,7 +18,7 @@ return new class extends Migration
             $table->string('email')->nullable();//TODO: ->unique()
             $table->string('password');
             $table->integer('person_id');
-            $table->string('person_type', 30);
+            $table->enum('person_type', ['App\Models\Student', 'App\Models\Personnel']);
             $table->timestamp('last_login');
             $table->boolean('notified_email');
             $table->boolean('active')->default(true);

@@ -11,6 +11,7 @@ class CourseDefinitionVersion extends Model
 {
     use HasFactory, SoftDeletes;
 
+    
     protected function name() :Attribute
     {
         $locale = \App::getLocale();

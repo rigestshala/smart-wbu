@@ -65,7 +65,7 @@
                                   class="pt-4">
                                 <div class="flex items-center space-x-2 mb-2.5">
                                     <div>@svg('icons/pdf', 'h-6 w-6')</div>
-                                    <a href="{{ route('print.courseDesc',[$student->id, 'al']) }}" target="blank" class="text-gray-600 font-normal text-sm hover:text-blue-500">Course Description List - Shqip</a>
+                                    <a href="{{ route('print.courseDesc',[$student->id, 'sq']) }}" target="blank" class="text-gray-600 font-normal text-sm hover:text-blue-500">Course Description List - Shqip</a>
                                 </div>
                                 <div class="flex items-center space-x-2 mb-2.5">
                                     <div>@svg('icons/pdf', 'h-6 w-6')</div>
@@ -81,7 +81,7 @@
                                       @if ($student->status === 'graduated' || $student->status === 'terminated')
                                         x-on:click="showModal()" 
                                       @else
-                                        href="{{ route('print.certificate', [$student->id, 'al']) }}"
+                                        href="{{ route('print.certificate', [$student->id, 'sq']) }}"
                                       @endif  
                                     >
                                       Student Certificate - Shqip
@@ -113,7 +113,7 @@
                                       @if ($student->status === 'graduated' || $student->status === 'terminated')
                                         x-on:click="showModal()" 
                                       @else
-                                        href="{{ route('print.certificate', [$student->id, 'al']) }}"
+                                        href="{{ route('print.certificate', [$student->id, 'sq']) }}"
                                       @endif
                                     >
                                       Student Certificate - English

@@ -13,7 +13,7 @@ class Personnel extends Model
 {
     use HasFactory, HasFullName, SoftDeletes, Searchable, StringEmploymentType;
 
-    public static $title = ['Mr.', 'Ms.', 'Msc', 'PhD', 'MA', 'LLM', 'PhD Candidate', 'Prof. Dr', 'Prof. Asoc. Dr.'];
+    public static $title = ['Mr.', 'Ms.', 'Msc', 'PhD', 'MA', 'LLM', 'PhD Candidate', 'Assist. Prof. Dr.', 'Prof. Dr', 'Prof. Asoc. Dr.'];
 
     public static $gender = ['Male', 'Female'];
 

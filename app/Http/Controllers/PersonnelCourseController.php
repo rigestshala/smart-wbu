@@ -30,22 +30,11 @@ class PersonnelCourseController extends Controller
             ->get()
             ->map(fn($v) => $v->lastVersion);
 
-        $courseVersions = CourseDefinitionVersion::select('id', 'code', 'start_year', 'name')->get();
+        $courseVersions = CourseDefinitionVersion::select('id', 'code', 'start_year', 'name_en', 'name')->get();
 
         $semesterCourses = $this->getSemesterCourses();
 
         $lecturers = Personnel::all();
-        // $lecturers = Personnel::all()->map(function ($pesonnel){
-        //     if($pesonnel->hasActiveAppointment){
-        //         return $pesonnel;
-        //     }
-        // });
-    //     $lecturers = Personnel::with(['appointments' => function ($query) {
-    //         $query->where('is_active', true);
-    //     }]
-    // )->get();
-
-        // dd($lecturers);
 
         return view('personnel.course_appointment.course_appointment', compact('courses', 'semesterCourses', 'courseVersions', 'lecturers'));
     }

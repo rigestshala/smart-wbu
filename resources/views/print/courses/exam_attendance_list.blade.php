@@ -10,8 +10,9 @@ body {
 }
 
 .container {
-    width:1240px;
+    width:100%;
     margin:0 auto;
+    padding-top: -30; 
     /*padding:0 60px;*/
 }
 
@@ -125,11 +126,16 @@ table.list tr.strikeout{
 </style>
 </head>
 <body>
+
 <htmlpageheader name="header">
     @include('print.courses.exam_header')
 </htmlpageheader>
+<sethtmlpageheader name="header" value="on" show-this-page="1" />
 
-
+<htmlpagefooter name="footer">
+    @include('print.courses.exam_footer')
+</htmlpagefooter>
+<sethtmlpagefooter name="footer" value="on" />
 
 <div class="container">
 
@@ -145,7 +151,7 @@ table.list tr.strikeout{
         </tr>
         <tr>
             <th>Cikli i studimit</th>
-            <td>{{ Str::ucfirst($course->courseVersion->level) }}</td>
+            <td>{{ Str::ucfirst($course->version->level) }}</td>
         </tr>
         <tr>
             <th>Viti Akademik</th>
@@ -165,7 +171,7 @@ table.list tr.strikeout{
         </tr>
         <tr>
             <th>Lloji i provimit</th>
-            <td>{{ Str::ucfirst($exam->type) }}</td>
+            <td>{{ Str::ucfirst($exam->type_al) }}</td>
         </tr>
         <tr>
             <th>Data</th>
@@ -199,7 +205,8 @@ table.list tr.strikeout{
 
         @php $count = 1; @endphp
         @foreach($course->students->sortBy('fullname') as $student)
-            @if ($exam->type == 'final' && $student->generateAttendancePercent($course) < config('app.min_participation_percent'))
+            {{-- TODO: check if student has repeated status for this course, also if course is thsesis. See old bis code. --}}
+            @if ($exam->type == 'final' && $student->generateAttendancePercent($course) < config('app.min_participation_percent'))  
              
             @elseif ($exam->type == 'final' && $student->generateAttendancePercent($course) < config('app.min_participation_percent'))
                 
@@ -222,10 +229,6 @@ table.list tr.strikeout{
     </table>
 
 
-
-
-
-
     <div class="sign">
         <div class="left">
             Vëzhguesi: {{ $exam->observer?->title }} {{ $exam->observer?->fullname }}<br /><br />
@@ -240,20 +243,6 @@ table.list tr.strikeout{
 
 
 </div>
-
-
-
-
-
-
-
-
-<htmlpagefooter name="footer">
-    @include('print.courses.exam_footer')
-</htmlpagefooter>
-
-<sethtmlpageheader name="header" value="on" show-this-page="1" />
-<sethtmlpagefooter name="footer" value="on" />
 
 </body>
 </html>

@@ -24,8 +24,6 @@ class UserConnector extends Connector
             'internal_id' => 'person_id',
             'user_variety' => ['person_type', fn($d) => $d === 'student' ? 'App\Models\Student' : 'App\Models\Personnel'],
             'email_status' => ['notified_email', fn($d) => $d === 'OK'],
-            'lecturer_email_status' => '',
-            'remember_token' => '',
         ];
     }
 }

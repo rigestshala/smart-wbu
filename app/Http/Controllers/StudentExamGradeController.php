@@ -34,7 +34,7 @@ class StudentExamGradeController extends Controller
                 $student = Student::find($studentID);
                 $studentAttendancePercent = $student->generateAttendancePercent($course);
 
-                if ($studentAttendancePercent < config('app.min_participation_percent') && $gradePoint != -1) {
+                if ($exam->type === 'final' && $studentAttendancePercent < config('app.min_participation_percent') && $gradePoint != -1) {
                     return redirect()->route('course.grade.show', [$course->id, $exam->id])
                         ->with('status', [
                             'type' => 'error',

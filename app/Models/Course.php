@@ -81,7 +81,7 @@ class Course extends Model
         return $this->belongsTo(Department::class);
     }
 
-    public function courseVersion(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    public function version(): \Illuminate\Database\Eloquent\Relations\BelongsTo
     {
         return $this->belongsTo(CourseDefinitionVersion::class, 'version_id');
     }
@@ -119,7 +119,7 @@ class Course extends Model
 
     public function getStartYearAttribute()
     {
-        return $this->courseVersion?->start_year;
+        return $this->version?->start_year;
     }
 
     public function syllabuses(): \Illuminate\Database\Eloquent\Relations\HasMany

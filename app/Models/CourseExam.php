@@ -36,10 +36,36 @@ class CourseExam extends Model
     }
 
     /**
-     * Get the course that owns the exam.
+     * Get the observer that owns the exam.
      */
     public function observer(): BelongsTo
     {
         return $this->belongsTo(Personnel::class, 'observer_id');
+    }
+
+    /**
+     * Get the classroom that owns the exam.
+     */
+    public function classroom(): BelongsTo
+    {
+        return $this->belongsTo(Classroom::class);
+    }
+
+
+    public function getTypeAlAttribute()
+    {
+        $type = $this->type;
+
+        $translations = [
+            'midterm' => 'gjysmë finale',
+            'quiz' => 'kuiz',    
+            'project' => 'projekt',  
+            'term' => 'detyra', 
+            'lab' => 'laborator',
+            'final' => 'provimi final', 
+            'attendance' => 'pjesëmarrja në mësim'
+        ];
+
+        return $translations[$type] ?? '';
     }
 }

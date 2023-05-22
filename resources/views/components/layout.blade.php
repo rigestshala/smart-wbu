@@ -12,7 +12,7 @@
 </head>
 <body class="h-full">
 @if( true || Auth::user() )
-    <div x-data="{mobileMenuOpen: false, profileDropdownOpen: false}">
+    <div x-data="{mobileMenuOpen: false, profileDropdownOpen: false , langDropdownOpen: false}">
         @if(!$hideMenu)
             <x-new-menu></x-new-menu>
         @endif

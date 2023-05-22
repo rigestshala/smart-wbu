@@ -24,6 +24,7 @@ use App\Http\Controllers\CourseExamController;
 use App\Http\Controllers\FeeController;
 use App\Http\Controllers\EvaluationController;
 use App\Http\Controllers\FinanceController;
+use App\Http\Controllers\LanguageController;
 use App\Http\Controllers\PrintController;
 use App\Http\Controllers\StudyProgramController;
 use App\Http\Controllers\SyllabusController;
@@ -43,6 +44,10 @@ Route::get('/debug-sentry', function () {
 });
 
 
+Route::get('switch-locale/{locale}', [LanguageController::class, 'switchLocale'])->name('switch.locale');
+
+
+
 Route::get('card/{student_no}', [StudentController::class, 'cardApplicationForm']);
 Route::post('card/{student_no}', [StudentController::class, 'cardStore'])->name('card.store');
 Route::get('card-applications', [StudentController::class, 'cardApplications'])->name('card.applications');
@@ -59,9 +64,7 @@ Route::get('/callback', [LoginController::class, 'googleCallback'])->name('googl
 
 
 Route::middleware(['auth'])->group(function () {
-  Route::get('/', function () {
-    return view('home');
-  })->name('home');
+  Route::get('/', function () { return view('home'); })->name('home');
 
   // StudentAffairs
   Route::get('student', StudentIndex::class)->name('student.index');
@@ -197,13 +200,13 @@ Route::get('google', function (GoogleService $googleService) {
 // StudentAffairs
 Route::get('student-contract/{student}', [PrintController::class, 'studentContract'])->name('print.contract');
 Route::get('student/certificate/{student}/{lang}', [PrintController::class, 'studentCertificate'])
-  ->where('lang', 'al|en')
+  ->where('lang', 'sq|en')
   ->name('print.certificate');
 Route::get('student/course/descriptions/{student}/{lang}', [PrintController::class, 'studentCourseDesc'])
-  ->where('lang', 'al|en')
+  ->where('lang', 'sq|en')
   ->name('print.courseDesc');
 Route::get('course/{course}/syllabus/{lang}', [PrintController::class, 'courseSyllabus'])
-  ->where('lang', 'al|en')
+  ->where('lang', 'sq|en')
   ->name('print.courseSyllabus');
 
 Route::get('/{course}/{docType}/attendance-list', [PrintController::class, 'courseAttendanceList'])
@@ -211,6 +214,9 @@ Route::get('/{course}/{docType}/attendance-list', [PrintController::class, 'cour
 
 Route::get('course/{course}/exam/{exam}/attendance-list', [PrintController::class, 'examAttendanceList'])
   ->name('print.examAttendanceList');
+
+Route::get('course/{course}/exam/{exam}/points-list', [PrintController::class, 'gradesListPoints'])
+  ->name('print.gradesListPoints');
 
 
 Route::get('study-programs',[StudyProgramController::class, 'showPrograms'])->name('programs');
@@ -224,6 +230,3 @@ Route::prefix('{lang}/curriculums')->group(function(){
     Route::get('/{studyProgram}/course/{courseVersion}/versions',[StudyProgramController::class, 'showCourseHistory'])->name("course.versions");
     Route::get('/{studyProgram}/course/{course}/version/show',[StudyProgramController::class, 'showCourse'])->name("course.version.show");
 })->whereIn('lang', ['en', 'sq']);
-
-
-//Course registrations

@@ -21,20 +21,68 @@
             </div>
             </form> --}}
         </div>
-        <div class="ml-4 flex items-center md:ml-6">
-            <button type="button" class="bg-white p-1 rounded-full text-gray-400 hover:text-gray-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
-            <span class="sr-only">View notifications</span>
-            <!-- Heroicon name: outline/bell -->
-            <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
-            </svg>
-            </button>
+        <div class="flex items-center gap-x-4 lg:gap-x-6">
+            <div class="relative">
+                <button type="button" x-on:click="langDropdownOpen=!langDropdownOpen" class="py-1.5 text-gray-400 hover:text-gray-500">
+                    <span class="sr-only">Change language</span>
+                    @svg('icons/albanian-flag', 'h-6 w-7 rounded-md')
+                </button>
+                <div x-show="langDropdownOpen" x-cloak x-on:click.away="langDropdownOpen=false"
+                    x-transition:enter="transition ease-out duration-100"
+                    x-transition:enter-start="transform opacity-0 scale-95"
+                    x-transition:enter-end="transform opacity-100 scale-100"
+                    x-transition:leave="transition ease-in duration-75"
+                    x-transition:leave-start="transform opacity-100 scale-100"
+                    x-transition:leave-end="transform opacity-0 scale-95" 
+                    class="absolute right-0 z-10 mt-2.5 w-32 origin-top-right rounded-md bg-white py-2 shadow-lg ring-1 ring-gray-900/5 focus:outline-none" role="menu" aria-orientation="vertical" aria-labelledby="user-menu-button" tabindex="-1">
+                    <!-- Active: "bg-gray-50", Not Active: "" -->
+                    
+                    <a href="{{ route('switch.locale', ['locale' => 'sq']) }}" class="block px-3 py-1 flex items-center text-sm hover:bg-gray-100 leading-6 text-gray-900" role="menuitem" tabindex="-1" id="user-menu-item-0">
+                        @svg('icons/albanian-flag', 'mr-3 h-5 w-6 rounded-md')
+                        Shqip
+                    </a>
+                    <a href="{{ route('switch.locale', ['locale' => 'en']) }}" class="block px-3 py-1 flex items-center text-sm hover:bg-gray-100 leading-6 text-gray-900" role="menuitem" tabindex="-1" id="user-menu-item-1">
+                        @svg('icons/uk-flag', 'mr-3 h-5 w-6 rounded-md')
+                        English
+                    </a>
+                </div>
+            </div>
             
-  
+            <!-- Separator -->
+            <div class="hidden lg:block lg:h-6 lg:w-px lg:bg-gray-900/10" aria-hidden="true"></div>
             <!-- Profile dropdown -->
-            <div class="ml-3 relative">
+            <div class="relative">
                 <div>
-                    <button type="button" x-on:click="profileDropdownOpen=!profileDropdownOpen" class="max-w-xs bg-white flex items-center text-sm rounded-full focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" id="user-menu-button" aria-expanded="false" aria-haspopup="true">
+                    <button type="button" x-on:click="profileDropdownOpen=!profileDropdownOpen" class="-m-1.5 flex items-center p-1.5" id="user-menu-button" aria-expanded="false" aria-haspopup="true">
+                        <span class="sr-only">Open user menu</span>
+                        @can('personnel') 
+                            @if (Auth::user()->person->photo)
+                            <img class="h-8 w-8 rounded-full bg-gray-50" src="https://bis.beder.edu.al/content/photos/personnel/orig/{{ Auth::user()->person->photo }}" alt="photo">
+                            @else
+                                @svg('icons/avatar', 'h-8 w-8 rounded-full text-gray-100 bg-blue-300')
+                            @endif
+                            <span class="hidden lg:flex lg:items-center">
+                                <span class="ml-4 text-sm font-semibold leading-6 text-gray-900" aria-hidden="true">{{ Auth::user()->person->fullname }}</span>
+                                <svg class="ml-2 h-5 w-5 text-gray-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                    <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+                                </svg>
+                            </span>
+                        @endcan
+                        @can('student')
+                            @if (Auth::user()->person->photo)
+                                <img class="h-8 w-8 rounded-full bg-gray-50" src="https://bis.beder.edu.al/content/photos/students/orig/{{ Auth::user()->person->photo }}" alt="photo">
+                            @else
+                                @svg('icons/avatar', 'h-8 w-8 rounded-full text-gray-100 bg-blue-300')
+                            @endif
+                            <span class="hidden lg:flex lg:items-center">
+                                <span class="ml-4 text-sm font-semibold leading-6 text-gray-900" aria-hidden="true">{{ Auth::user()->person->fullname }}</span>
+                                <svg class="ml-2 h-5 w-5 text-gray-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                    <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+                                </svg>
+                            </span>
+                        @endcan
+                    </button>
+                    {{-- <button type="button" x-on:click="profileDropdownOpen=!profileDropdownOpen" class="max-w-xs bg-white flex items-center text-sm rounded-full focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" id="user-menu-button" aria-expanded="false" aria-haspopup="true">
                         <span class="sr-only">Open user menu</span>
                         @can('personnel') 
                             @if (Auth::user()->person->photo)
@@ -50,7 +98,7 @@
                                 @svg('icons/avatar', 'h-8 w-8 rounded-full text-gray-100 bg-blue-300')
                             @endif
                         @endcan
-                    </button>
+                    </button> --}}
                 </div>
                 <div x-show="profileDropdownOpen" x-cloak x-on:click.away="profileDropdownOpen=false"
                     x-transition:enter="transition ease-out duration-100"

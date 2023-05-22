@@ -33,7 +33,7 @@
                         @if ($course->lecture_hour_per_week > 0) 
                           <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
                             <div class="hover:cursor-pointer">
-                              <a href="{{ route('print.courseAttendanceList', [$course->id, 'lecture']) }}">
+                              <a href="{{ route('print.courseAttendanceList', [$course->id, 'lecture']) }}" target="blank">
                                 @svg('icons/pdf', 'h-6 w-6')
                               </a>
                             </div>
@@ -42,7 +42,7 @@
                         @if ($course->seminar_hour_per_week > 0) 
                           <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
                             <div class="hover:cursor-pointer">
-                              <a href="{{ route('print.courseAttendanceList', [$course->id, 'seminar']) }}">
+                              <a href="{{ route('print.courseAttendanceList', [$course->id, 'seminar']) }}" target="blank">
                                 @svg('icons/pdf', 'h-6 w-6')
                               </a>
                             </div>
@@ -51,7 +51,7 @@
                         @if ($course->lab_hour_per_week > 0) 
                           <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
                             <div class="hover:cursor-pointer">
-                              <a href="{{ route('print.courseAttendanceList', [$course->id, 'lab']) }}">
+                              <a href="{{ route('print.courseAttendanceList', [$course->id, 'lab']) }}" target="blank">
                                 @svg('icons/pdf', 'h-6 w-6')
                               </a>
                             </div>

@@ -130,7 +130,7 @@
             </tr>
             <tr>
                 <th>{{  Str::ucfirst( trans('certificate.birthdate') ) }} {{  Str::ucfirst( trans('certificate.birthplace') ) }}</th>
-                <td>: {{ $student->birthdate->format('d.m.Y') }} - {{ $student->birthplace_city }} / {{ \App::getLocale() == 'al' ? $student->birthplaceCountry->name_sh : $student->birthplaceCountry->name }}</td>
+                <td>: {{ $student->birthdate->format('d.m.Y') }} - {{ $student->birthplace_city }} / {{ \App::isLocale('sq') ? $student->birthplaceCountry->name_sh : $student->birthplaceCountry->name }}</td>
             </tr>
             <tr>
                 <th>{{  Str::ucfirst( trans('certificate.passport_number') ) }}</th>
@@ -139,7 +139,7 @@
             <tr>
                 <th>{{  Str::ucfirst( trans('certificate.citizenship') ) }}</th>
                 <td>
-                    @if (App::getLocale() === 'al')
+                    @if (\App::isLocale('sq'))
                         @if ($student->gender)
                             : {{ $student->nationality->nationality_male_sh }}
                         @else
@@ -152,7 +152,7 @@
             </tr>
             <tr>
                 <th>{{  Str::ucfirst( trans('certificate.study_language') ) }}</th>
-                <td>: {{ $student->program_langs->map(fn($l) => App::getLocale() == 'al' ? $l->name_sh : $l->name)->join(', ') }}</td>
+                <td>: {{ $student->program_langs->map(fn($l) => App::isLocale('sq') ? $l->name_sh : $l->name)->join(', ') }}</td>
             </tr>
             <tr>
                 <th>{{  Str::ucfirst( trans('certificate.semester') ) }}</th>
@@ -161,7 +161,7 @@
             <tr>
                 <th>{{  Str::ucfirst( trans('certificate.study_level') ) }}</th>
                 <td>
-                    @if (App::getLocale() === 'al') 
+                    @if (\App::isLocale('sq')) 
                         @if ($student->studyProgram->type === 'bachelor')
                             : Cikli i parë / Bachelor
                         @else
@@ -185,9 +185,9 @@
         {!! trans('certificate.text', [
             'student_name' => $student->fullname,
             'student_reg_date' => $student->reg_date->format('d.m.Y'),
-            'faculty' => \App::getLocale() === 'en' ? $faculty_name_en : $faculty_name,
-            'department' =>\App::getLocale() === 'en' ? $student->studyProgram->department->name_en : $student->studyProgram->department->name ,
-            'study_program' => \App::getLocale() === 'en' ? $student->studyProgram->name_en : $student->studyProgram->name,
+            'faculty' => \App::isLocale('en') ? $faculty_name_en : $faculty_name,
+            'department' =>\App::isLocale('en') ? $student->studyProgram->department->name_en : $student->studyProgram->department->name ,
+            'study_program' => \App::isLocale('en') ? $student->studyProgram->name_en : $student->studyProgram->name,
             'study_program_ects' => $student->studyProgram->ects_total,
             'academic_year' => $student->actual_academic_year,
         ]) !!}
