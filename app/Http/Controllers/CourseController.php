@@ -12,8 +12,9 @@ class CourseController extends Controller
     
         if (auth()->user()->isStudent) {
             $currentSemester = app('currentSemester');
+            // dd( $currentSemester->id);
             $courses = $authUser->courses()
-                ->where('semester_id', $currentSemester->id)
+                ->where('courses.semester_id', $currentSemester->id)
                 ->with('students')
                 ->get();
         } else {
