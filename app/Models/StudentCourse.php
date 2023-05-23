@@ -35,4 +35,24 @@ class StudentCourse extends Model
     {
         return $this->belongsTo(Semester::class);
     }
+
+    /**
+     * Determines if the course is a repeat for the student.
+     */
+    public function getIsRepeatAttribute()
+    {
+        $course = $this->course;
+        $courses = $this->student->courses()
+            ->where('courses.version_id', $course->version_id)
+            ->where('courses.id', '<>', $course->id)
+            ->pluck('courses.id');
+       
+        if (count($courses) === 0) {
+            return false;
+        }
+    
+        return $this->student->allCourseRegistrations()
+            ->where('created_at', '<', $this->created_at)
+            ->count() > 0;
+    }
 }

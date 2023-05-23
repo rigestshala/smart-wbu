@@ -31,8 +31,9 @@
                       </tr>
                   </thead>
                   <tbody class="divide-y divide-gray-200 bg-white">
-                      @foreach($course->students->sortBy('fullname') as $key => $student)
-                          <tr>
+                    @foreach ($course->studentRegistrations()->with('student')->get()->sortBy('student.fullname') as $key => $courseRegistration)
+                      @php $student =$courseRegistration->student; @endphp
+                            <tr>
                               <td class="whitespace-nowrap pl-3 py-4 text-sm text-gray-500">
                                   <span class="inline-flex text-xs font-semibold leading-5 text-gray-800">{{ $loop->iteration }}</span>
                               </td>
@@ -52,7 +53,13 @@
                                   <div class="text-gray-900">{{ $student->studyProgram->name }}</div>
                                   <div class="text-gray-500">{{ $student->studyProgram->department->name }}</div>
                               </td>
-                              <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $student->findRepeatStatus($course) ? 'Repeated' : 'Normal' }}</td>
+                              <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
+                                @if ($courseRegistration->isRepeat)
+                                  <span class="inline-flex items-center rounded-md bg-yellow-100 px-2 py-1 text-xs font-medium text-yellow-800">Repeated</span>
+                                @else
+                                  <span class="inline-flex items-center rounded-md bg-green-100 px-2 py-1 text-xs font-medium text-green-700">Normal</span>
+                                @endif  
+                              </td>
                               <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
                                 
                                 @php
@@ -74,7 +81,7 @@
                                       <option selected disabled>select</option>
                                       <option value="-1" @if ($existingStudentExam?->student_attended === false) selected @endif>NA</option>
                                         @for ($points = $exam->over_point; $points > -1; $points--) 
-                                          <option value="{{ $points }}" @if ($existingStudentExam?->grade_point == $points && $existingStudentExam?->student_attended === true) selected @endif>
+                                          <option value="{{ $points }}" @if ($existingStudentExam?->grade_point == $points && $existingStudentExam?->student_attended) selected @endif>
                                             {{ $points }}
                                           </option>
                                         @endfor

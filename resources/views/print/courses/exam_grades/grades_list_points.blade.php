@@ -209,9 +209,10 @@ div.sign .emptysign {
         </tr>
     
         @php $count = 1; @endphp
-        @foreach ($course->students->sortBy('fullname') as $student)
+        @foreach ($course->studentRegistrations()->with('student')->get()->sortBy('student.fullname') as $courseRegistration)
+            @php $student =$courseRegistration->student; @endphp
             {{-- TODO: check if student has repeated status for this course, also if course is thsesis. See old bis code. --}}
-            @if ($exam->type == 'final' && $student->generateAttendancePercent($course) < config('app.min_participation_percent') && $student->findRepeatStatus($course) == false)
+            @if ($exam->type == 'final' && $student->generateAttendancePercent($course) < config('app.min_participation_percent') && !$courseRegistration->isRepeat)
                 @continue
             @else
                 @php

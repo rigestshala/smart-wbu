@@ -112,9 +112,9 @@ class Student extends Model
     }
 
     /**
-     * The courses that belong to the student.
+     * All course registrations that belong to the student.
      */
-    public function studentCourses()
+    public function allCourseRegistrations()
     {
         return $this->hasMany(StudentCourse::class);
     }
@@ -292,8 +292,6 @@ class Student extends Model
 
         $courseRegDate = $this->courseRegistrations()->where('semester_id', $currentSemester->id)->first()->created_at;
 
-        // $courseRegDate = $courseRegDate->updated_at ?? $courseRegDate->created_at;
-
         $weekCount = $currentSemester->weeks()->where('type', $this->studyProgram->type)->where('start_date', '>=', $courseRegDate)->count();
 
         $maxPossibleAttendance = ($course->lecture_hour_per_week + $course->seminar_hour_per_week + $course->lab_hour_per_week) * $weekCount;
@@ -307,25 +305,8 @@ class Student extends Model
      
         $attendancePercent = round(($currentStudentAttendance / $maxPossibleAttendance) * 100, 2);
 
-        // if($this->id == 4634) dd([$weekCount, $currentStudentAttendance, $maxPossibleAttendance]);
         return $attendancePercent;
     }
-
-    public function findRepeatStatus($course)
-    {
-        $courses = $this->courses->where('version_id', $course->version_id)->pluck('id');
-
-        if (count($courses) > 1) {
-            
-            $studentCourses = $this->studentCourses()->whereIn('course_id', $courses)->orderBy('created_at')->get();
-    
-            if ($course->id !== $studentCourses->first()->course_id) {
-               return true;
-            }
-        }
-        return false;
-    }
-
 
 
     public function generate_email($year_orig, $count = 1)

@@ -6274,6 +6274,10 @@ select{
     padding-top: 1.25rem;
   }
 
+  .sm\:pl-4{
+    padding-left: 1rem;
+  }
+
   .sm\:text-left{
     text-align: left;
   }
@@ -6341,6 +6345,10 @@ select{
 
   .md\:ml-0{
     margin-left: 0px;
+  }
+
+  .md\:ml-6{
+    margin-left: 1.5rem;
   }
 
   .md\:block{

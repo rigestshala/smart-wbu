@@ -1,8 +1,11 @@
-@php $externalUse = Request::segment(2) == 'curriculums'; @endphp
+@php
+    $externalUse = Request::segment(2) == 'curriculums';
+    $guestUser = auth()->guest();
+@endphp
 
-<x-layout :hideMenu="$externalUse">
+<x-layout :hideMenu="$externalUse && $guestUser">
 <!-- This example requires Tailwind CSS v2.0+ -->
-<div class="@if($externalUse) w-2/3 justify-center mx-auto @endif">
+<div class="@if($externalUse && $guestUser) w-2/3 justify-center mx-auto @endif">
     <div class="sm:flex sm:items-center">
       <div class="sm:flex-auto">
         <h1 class="text-base font-semibold leading-7 text-gray-900 sm:text-2xl sm:truncate mb-2">{{ $courseVersion->code }} - {{ $courseVersion->name }}</h1>
@@ -19,10 +22,10 @@
             <table class="min-w-full divide-y divide-gray-300">
               <thead class="bg-gray-50">
                 <tr>
-                  <th scope="col" class="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-6">Code</th>
-                  <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Name</th>
-                  <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Semester</th>
-                  <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Lecturer</th>
+                  <th scope="col" class="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-6">{{ ucfirst(__('course.code')) }}</th>
+                  <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">{{ ucfirst(__('course.name')) }}</th>
+                  <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">{{ ucfirst(__('course.semester')) }}</th>
+                  <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">{{ ucfirst(__('course.lecturer')) }}</th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-gray-200 bg-white">

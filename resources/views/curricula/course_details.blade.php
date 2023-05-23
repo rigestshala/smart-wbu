@@ -1,8 +1,10 @@
-@php $externalUse = Request::segment(2) == 'curriculums'; @endphp
-
-<x-layout :hideMenu="$externalUse">
+@php
+    $externalUse = Request::segment(2) == 'curriculums';
+    $guestUser = auth()->guest();
+@endphp
+<x-layout :hideMenu="$externalUse && $guestUser">
 <!-- This example requires Tailwind CSS v2.0+ -->
-<div class="@if($externalUse) w-2/3 justify-center mx-auto @endif">
+<div class="@if($externalUse && $guestUser) w-2/3 justify-center mx-auto @endif">
   <div class="flex justify-between">
     <h1 class="text-base font-semibold leading-7 text-gray-900 sm:text-2xl sm:truncate mb-2">{{ $course->name }}</h1>
     <h1 class="text-base font-semibold leading-7 text-gray-900 sm:text-2xl sm:truncate mb-2">{{ $course->lecturer->fullname }}, {{ $course->lecturer->title }}</h1>
@@ -60,35 +62,35 @@
                         x-bind:class="selected === 'general' ? 'border-red-500 text-gray-900 whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm' :
                         'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm'"
                         aria-current="page">
-                     General
+                        {{ ucfirst(__('course.general')) }}
                     </a>
 
                     <a href="#" x-on:click="selected = 'program'"
                         x-bind:class="selected === 'program' ? 'border-red-500 text-gray-900 whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm' :
                         'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm'"
                         aria-current="page">
-                        Program
+                        {{ ucfirst(__('course.outlines')) }}
                     </a>
 
                     <a href="#" x-on:click="selected = 'outcome'"
                         x-bind:class="selected === 'outcome' ? 'border-red-500 text-gray-900 whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm' :
                         'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm'"
                         aria-current="page">
-                        Outcome
+                        {{ ucfirst(__('course.outcomes')) }}
                     </a>
 
                     <a href="#" x-on:click="selected = 'evaluation'"
                         x-bind:class="selected === 'evaluation' ? 'border-red-500 text-gray-900 whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm' :
                         'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm'"
                         aria-current="page">
-                        Evaluation
+                        {{ ucfirst(__('course.evaluation')) }}
                     </a>
 
                     <a href="#" x-on:click="selected = 'workload'"
                         x-bind:class="selected === 'workload' ? 'border-red-500 text-gray-900 whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm' :
                         'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm'"
                         aria-current="page">
-                        Workload
+                        {{ ucfirst(__('course.workload')) }}
                     </a>
                   </nav>
                 </div>
@@ -103,37 +105,37 @@
                 <div class="mt-6 pb-10 max-w-7xl mx-auto px-4">
                   <dl class="grid grid-cols-1 gap-x-4 gap-y-8 sm:grid-cols-2">
                       <div class="sm:col-span-1">
-                      <dt class="text-sm font-medium text-gray-500">Kodi</dt>
+                      <dt class="text-sm font-medium text-gray-500">{{ ucfirst(__('course.code')) }}</dt>
                       <dd class="mt-1 text-sm text-gray-900">{{ $course->code }}</dd>
                       </div>
 
                       <div class="sm:col-span-1">
-                      <dt class="text-sm font-medium text-gray-500">Emri</dt>
+                      <dt class="text-sm font-medium text-gray-500">{{ ucfirst(__('course.name')) }}</dt>
                       <dd class="mt-1 text-sm text-gray-900">{{ $course->name }}</dd>
                       </div>
 
                       <div class="sm:col-span-1">
-                      <dt class="text-sm font-medium text-gray-500">Semestri</dt>
+                      <dt class="text-sm font-medium text-gray-500">{{ ucfirst(__('course.semester')) }}</dt>
                       <dd class="mt-1 text-sm text-gray-900">{{ $semester }}</dd>
                       </div>
 
                       <div class="sm:col-span-1">
-                      <dt class="text-sm font-medium text-gray-500">Leksione</dt>
+                      <dt class="text-sm font-medium text-gray-500">{{ ucfirst(__('course.lectureHours')) }}</dt>
                       <dd class="mt-1 text-sm text-gray-900">{{ $course->lecture_hour_per_week }}</dd>
                       </div>
 
                       <div class="sm:col-span-1">
-                      <dt class="text-sm font-medium text-gray-500">Seminare</dt>
+                      <dt class="text-sm font-medium text-gray-500">{{ ucfirst(__('course.seminarHours')) }}</dt>
                       <dd class="mt-1 text-sm text-gray-900">{{ $course->seminar_hour_per_week }}</dd>
                       </div>
 
                       <div class="sm:col-span-1">
-                      <dt class="text-sm font-medium text-gray-500">Lab</dt>
+                      <dt class="text-sm font-medium text-gray-500">{{ ucfirst(__('course.labHours')) }}</dt>
                       <dd class="mt-1 text-sm text-gray-900">{{ $course->lab_hour_per_week }}</dd>
                       </div>
 
                       <div class="sm:col-span-1">
-                      <dt class="text-sm font-medium text-gray-500">Kredite</dt>
+                      <dt class="text-sm font-medium text-gray-500">{{ ucfirst(__('course.credit')) }}</dt>
                       <dd class="mt-1 text-sm text-gray-900">{{ $course->credit }}</dd>
                       </div>
 
@@ -143,13 +145,13 @@
                       </div>
 
                       <div class="sm:col-span-2">
-                      <dt class="text-sm font-medium text-gray-500">Përshkrimi</dt>
+                      <dt class="text-sm font-medium text-gray-500">{{ ucfirst(__('course.description')) }}</dt>
                       <dd class="mt-1 text-sm text-gray-900 bg-blue-100 rounded-lg p-3 space-y-5">
                         <p>{{ optional($course->syllabus)->course_desc }}</p>
                       </dd>
                       </div>
                       <div class="sm:col-span-2">
-                      <dt class="text-sm font-medium text-gray-500">Objektivat</dt>
+                      <dt class="text-sm font-medium text-gray-500">{{ ucfirst(__('course.objectives')) }}</dt>
                       <dd class="mt-1 text-sm text-gray-900 bg-blue-100 rounded-lg p-3 space-y-5">
                               <p>{{ optional($course->syllabus)->course_objective }}</p>
                       </dd>
@@ -210,15 +212,15 @@
                       <div class="py-4 sm:py-5 sm:grid sm:grid-cols-3 sm:gap-4">
                         <dt class="text-sm font-medium text-gray-500"></dt>
                         <dd class="mt-1 flex text-sm  text-gray-900 sm:mt-0 sm:col-span-2">
-                          <span class="flex-grow text-sm font-medium text-gray-500">Quantity</span>
-                          <span class="flex-grow text-sm font-medium text-gray-500">Percentage</span>
+                          <span class="flex-grow text-sm font-medium text-gray-500">{{ ucfirst(__('course.quantity')) }}</span>
+                          <span class="flex-grow text-sm font-medium text-gray-500">{{ ucfirst(__('course.percentage')) }}</span>
                           <span class="ml-4 flex-shrink-0 text-sm font-medium text-gray-500">
-                            Tot. Percent.
+                            {{ ucfirst(__('course.totPercent')) }}
                           </span>
                         </dd>
                       </div>
                       <div class="py-4 sm:py-5 sm:grid sm:grid-cols-3 sm:gap-4">
-                        <dt class="text-sm font-medium text-gray-500">Midterms</dt>
+                        <dt class="text-sm font-medium text-gray-500">{{ ucfirst(__('course.midterms')) }}</dt>
                         <dd class="mt-1 flex text-sm text-gray-900 sm:mt-0 sm:col-span-2">
                           <span class="flex-grow">{{ $course->midterm_count }}</span>
                           <span class="flex-grow">{{ $course->midterm_percent }}%</span>
@@ -228,7 +230,7 @@
                         </dd>
                       </div>
                       <div class="py-4 sm:grid sm:py-5 sm:grid-cols-3 sm:gap-4">
-                        <dt class="text-sm font-medium text-gray-500">Quizzes</dt>
+                        <dt class="text-sm font-medium text-gray-500">{{ ucfirst(__('course.quizzes')) }}</dt>
                         <dd class="mt-1 flex text-sm text-gray-900 sm:mt-0 sm:col-span-2">
                           <span class="flex-grow">{{ $course->quiz_count }}</span>
                           <span class="flex-grow">{{ $course->quiz_percent }}%</span>
@@ -238,7 +240,7 @@
                         </dd>
                       </div>
                       <div class="py-4 sm:grid sm:py-5 sm:grid-cols-3 sm:gap-4">
-                        <dt class="text-sm font-medium text-gray-500">Projects</dt>
+                        <dt class="text-sm font-medium text-gray-500">{{ ucfirst(__('course.projects')) }}</dt>
                         <dd class="mt-1 flex text-sm text-gray-900 sm:mt-0 sm:col-span-2">
                           <span class="flex-grow">{{ $course->project_count }}</span>
                           <span class="flex-grow">{{ $course->project_percent }}%</span>
@@ -248,7 +250,7 @@
                         </dd>
                       </div>
                       <div class="py-4 sm:grid sm:py-5 sm:grid-cols-3 sm:gap-4">
-                        <dt class="text-sm font-medium text-gray-500">Term Projects</dt>
+                        <dt class="text-sm font-medium text-gray-500">{{ ucfirst(__('course.termProjects')) }}</dt>
                         <dd class="mt-1 flex text-sm text-gray-900 sm:mt-0 sm:col-span-2">
                           <span class="flex-grow">{{ $course->term_project_count }}</span>
                           <span class="flex-grow">{{ $course->term_project_percent }}%</span>
@@ -258,7 +260,7 @@
                         </dd>
                       </div>
                       <div class="py-4 sm:grid sm:py-5 sm:grid-cols-3 sm:gap-4">
-                        <dt class="text-sm font-medium text-gray-500">Laboratory</dt>
+                        <dt class="text-sm font-medium text-gray-500">{{ ucfirst(__('course.laboratories')) }}</dt>
                         <dd class="mt-1 flex text-sm text-gray-900 sm:mt-0 sm:col-span-2">
                           <span class="flex-grow">{{ $course->lab_count }}</span>
                           <span class="flex-grow">{{ $course->lab_percent }}%</span>
@@ -268,7 +270,7 @@
                         </dd>
                       </div>
                       <div class="py-4 sm:grid sm:py-5 sm:grid-cols-3 sm:gap-4">
-                        <dt class="text-sm font-medium text-gray-500">Class Participation</dt>
+                        <dt class="text-sm font-medium text-gray-500">{{ ucfirst(__('course.classParticipation')) }}</dt>
                         <dd class="mt-1 flex text-sm text-gray-900 sm:mt-0 sm:col-span-2">
                           <span class="flex-grow">{{ $course->attendance_count }}</span>
                           <span class="flex-grow">{{ $course->attendance_percent }}%</span>
@@ -278,7 +280,7 @@
                         </dd>
                       </div>
                       <div class="py-4 sm:grid sm:py-5 sm:grid-cols-3 sm:gap-4 bg-blue-100 rounded-lg px-2 mb-2">
-                        <dt class="text-sm font-medium text-gray-500">Total in-term evaluation percent</dt>
+                        <dt class="text-sm font-medium text-gray-500">{{ ucfirst(__('course.totalTermEvaluationPercent')) }}</dt>
                         <dd class="mt-1 flex text-sm text-gray-900 sm:mt-0 sm:col-span-2">
                           <span class="flex-grow"></span>
                           <span class="flex-grow"></span>
@@ -288,7 +290,7 @@
                         </dd>
                       </div>
                       <div class="py-4 sm:grid sm:py-5 sm:grid-cols-3 sm:gap-4 bg-red-100 rounded-lg px-2 mb-2">
-                        <dt class="text-sm font-medium text-gray-500">Final exam percent</dt>
+                        <dt class="text-sm font-medium text-gray-500">{{ ucfirst(__('course.finalExamPercent')) }}</dt>
                         <dd class="mt-1 flex text-sm text-gray-900 sm:mt-0 sm:col-span-2">
                           <span class="flex-grow"></span>
                           <span class="flex-grow"></span>
@@ -298,7 +300,7 @@
                         </dd>
                       </div>
                       <div class="py-4 sm:grid sm:py-5 sm:grid-cols-3 sm:gap-4 bg-lime-100 rounded-lg px-2">
-                        <dt class="text-sm font-medium text-gray-500">Total in-term evaluation percent</dt>
+                        <dt class="text-sm font-medium text-gray-500">{{ ucfirst(__('course.totalEvaluationPercent')) }}</dt>
                         <dd class="mt-1 flex text-sm text-gray-900 sm:mt-0 sm:col-span-2">
                           <span class="flex-grow"></span>
                           <span class="flex-grow"></span>
@@ -322,15 +324,13 @@
                       <div class="py-4 sm:py-5 sm:grid sm:grid-cols-3 sm:gap-4">
                         <dt class="text-sm font-medium text-gray-500"></dt>
                         <dd class="mt-1 flex text-sm  text-gray-900 sm:mt-0 sm:col-span-2">
-                          <span class="flex-grow text-sm font-medium text-gray-500">Quantity</span>
-                          <span class="flex-grow text-sm font-medium text-gray-500">Duration (hours)</span>
-                          <span class="ml-4 flex-shrink-0 text-sm font-medium text-gray-500">
-                            Total (hours)
-                          </span>
+                          <span class="flex-grow text-sm font-medium text-gray-500">{{ ucfirst(__('course.quantity')) }}</span>
+                          <span class="flex-grow text-sm font-medium text-gray-500">{{ ucfirst(__('course.durationHours')) }}</span>
+                          <span class="ml-4 flex-shrink-0 text-sm font-medium text-gray-500">{{ ucfirst(__('course.totalHours')) }}</span>
                         </dd>
                       </div>
                       <div class="py-4 sm:py-5 sm:grid sm:grid-cols-3 sm:gap-4">
-                        <dt class="text-sm font-medium text-gray-500">Course Duration (Including the exam weeks)</dt>
+                        <dt class="text-sm font-medium text-gray-500">{{ ucfirst(__('course.durationWithExamWeeks')) }}</dt>
                         <dd class="mt-1 flex text-sm text-gray-900 sm:mt-0 sm:col-span-2">
                           <span class="flex-grow">16</span>
                           <span class="flex-grow">{{ $course->duration_hours }}</span>
@@ -340,7 +340,7 @@
                         </dd>
                       </div>
                       <div class="py-4 sm:grid sm:py-5 sm:grid-cols-3 sm:gap-4">
-                        <dt class="text-sm font-medium text-gray-500">Hours for off-the-classroom study</dt>
+                        <dt class="text-sm font-medium text-gray-500">{{ ucfirst(__('course.offClassStudyHours')) }}</dt>
                         <dd class="mt-1 flex text-sm text-gray-900 sm:mt-0 sm:col-span-2">
                           <span class="flex-grow">{{ $course->off_classrom_study_count }}</span>
                           <span class="flex-grow">{{ $course->off_classrom_study_hour }}</span>
@@ -350,7 +350,7 @@
                         </dd>
                       </div>
                       <div class="py-4 sm:grid sm:py-5 sm:grid-cols-3 sm:gap-4">
-                        <dt class="text-sm font-medium text-gray-500">Duties - Assignments</dt>
+                        <dt class="text-sm font-medium text-gray-500">{{ ucfirst(__('course.duties')) }}</dt>
                         <dd class="mt-1 flex text-sm text-gray-900 sm:mt-0 sm:col-span-2">
                           <span class="flex-grow">{{ $course->assignment_count }}</span>
                           <span class="flex-grow">{{ $course->assignment_hour }}</span>
@@ -360,7 +360,7 @@
                         </dd>
                       </div>
                       <div class="py-4 sm:grid sm:py-5 sm:grid-cols-3 sm:gap-4">
-                        <dt class="text-sm font-medium text-gray-500">Midterms</dt>
+                        <dt class="text-sm font-medium text-gray-500">{{ ucfirst(__('course.midterms')) }}</dt>
                         <dd class="mt-1 flex text-sm text-gray-900 sm:mt-0 sm:col-span-2">
                           <span class="flex-grow">{{ $course->midterm_count }}</span>
                           <span class="flex-grow">{{ $course->midterm_hour }}</span>
@@ -370,7 +370,7 @@
                         </dd>
                       </div>
                       <div class="py-4 sm:grid sm:py-5 sm:grid-cols-3 sm:gap-4">
-                        <dt class="text-sm font-medium text-gray-500">Final examination</dt>
+                        <dt class="text-sm font-medium text-gray-500">{{ ucfirst(__('course.finalExamination')) }}</dt>
                         <dd class="mt-1 flex text-sm text-gray-900 sm:mt-0 sm:col-span-2">
                           <span class="flex-grow">1</span>
                           <span class="flex-grow">{{ $course->final_hour }}</span>
@@ -380,7 +380,7 @@
                         </dd>
                       </div>
                       <div class="py-4 sm:grid sm:py-5 sm:grid-cols-3 sm:gap-4">
-                        <dt class="text-sm font-medium text-gray-500">Other</dt>
+                        <dt class="text-sm font-medium text-gray-500">{{ ucfirst(__('course.other')) }}</dt>
                         <dd class="mt-1 flex text-sm text-gray-900 sm:mt-0 sm:col-span-2">
                           <span class="flex-grow">{{ $course->other_count }}</span>
                           <span class="flex-grow">{{ $course->other_hour }}</span>
@@ -390,7 +390,7 @@
                         </dd>
                       </div>
                       <div class="py-4 sm:grid sm:py-5 sm:grid-cols-3 sm:gap-4 bg-blue-100 rounded-lg px-2 mb-2">
-                        <dt class="text-sm font-medium text-gray-500">Total Work Load</dt>
+                        <dt class="text-sm font-medium text-gray-500">{{ ucfirst(__('course.totalWorkLoad')) }}</dt>
                         <dd class="mt-1 flex text-sm text-gray-900 sm:mt-0 sm:col-span-2">
                           <span class="flex-grow"></span>
                           <span class="flex-grow"></span>
@@ -400,7 +400,7 @@
                         </dd>
                       </div>
                       <div class="py-4 sm:grid sm:py-5 sm:grid-cols-3 sm:gap-4 bg-red-100 rounded-lg px-2 mb-2">
-                        <dt class="text-sm font-medium text-gray-500">Total Work Load / 25(hours)</dt>
+                        <dt class="text-sm font-medium text-gray-500">{{ ucfirst(__('course.totalWorkLoadOverTwentyFive')) }}</dt>
                         <dd class="mt-1 flex text-sm text-gray-900 sm:mt-0 sm:col-span-2">
                           <span class="flex-grow"></span>
                           <span class="flex-grow"></span>

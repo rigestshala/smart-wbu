@@ -1,8 +1,11 @@
-@php $externalUse = Request::segment(2) == 'curriculums'; @endphp
+@php
+    $externalUse = Request::segment(2) == 'curriculums';
+    $guestUser = auth()->guest();
+@endphp
 
-<x-layout :hideMenu="$externalUse">
+<x-layout :hideMenu="$externalUse && $guestUser">
 <div class="">
-    <div class="mt-4 flex flex-col @if($externalUse) w-2/3 justify-center mx-auto @endif">
+    <div class="mt-4 flex flex-col @if($externalUse && $guestUser) w-2/3 justify-center mx-auto @endif">
         <h1 class="text-base font-semibold leading-7 text-gray-900 sm:text-2xl sm:truncate mb-2">{{  $studyProgram->name  }}</h1>
         <div class="-my-2 -mx-4 overflow-x-auto sm:-mx-6 lg:-mx-8">
             <div class="inline-block min-w-full py-2 align-middle md:px-6 lg:px-8">
@@ -11,11 +14,11 @@
                   @foreach($semesters as $semesterId)
                     <thead class="bg-gray-200">
                     <tr>
-                        <th scope="col" class="w-8 whitespace-nowrap pl-2 py-3.5 text-left text-sm font-semibold text-gray-900">@if($semesterId == 0 ) Elective Sem @else Semester {{ $semesterId }} @endif</th>
-                        <th scope="col" class="whitespace-nowrap pl-2 py-3.5 text-left text-sm font-semibold text-gray-900 sm:pl-6 text-center">Code</th>
-                        <th scope="col" class="whitespace-nowrap py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-6">Name</th>
-                        <th scope="col" class="whitespace-nowrap px-2 py-3.5 text-left text-sm font-semibold text-gray-900">Group</th>
-                        <th scope="col" class="whitespace-nowrap px-2 py-3.5 text-left text-sm font-semibold text-gray-900">Credit</th>
+                        <th scope="col" class="w-8 whitespace-nowrap pl-2 py-3.5 text-left text-sm font-semibold text-gray-900">@if($semesterId == 0 ) {{ ucfirst(__('course.electiveSemester')) }} @else {{ ucfirst(__('course.semester')) }} {{ $semesterId }} @endif</th>
+                        <th scope="col" class="whitespace-nowrap pl-2 py-3.5 text-left text-sm font-semibold text-gray-900 sm:pl-6 text-center">{{ ucfirst(__('course.code')) }}</th>
+                        <th scope="col" class="whitespace-nowrap py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-6">{{ ucfirst(__('course.name')) }}</th>
+                        <th scope="col" class="whitespace-nowrap px-2 py-3.5 text-left text-sm font-semibold text-gray-900">{{ ucfirst(__('course.type')) }}</th>
+                        <th scope="col" class="whitespace-nowrap px-2 py-3.5 text-left text-sm font-semibold text-gray-900">{{ ucfirst(__('course.credit')) }}</th>
                         <th scope="col" class="whitespace-nowrap px-2 py-3.5 text-left text-sm font-semibold text-gray-900">ECTS</th>
                     </tr>
                     </thead>

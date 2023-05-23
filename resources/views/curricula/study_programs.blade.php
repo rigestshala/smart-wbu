@@ -1,6 +1,9 @@
-@php $externalUse = Request::segment(2) == 'curriculums'; @endphp
-<x-layout :hideMenu="$externalUse">
-  <div class="bg-white shadow overflow-hidden sm:rounded-md @if($externalUse) w-2/3 justify-center mx-auto @endif">
+@php
+    $externalUse = Request::segment(2) == 'curriculums';
+    $guestUser = auth()->guest();
+@endphp
+<x-layout :hideMenu="$externalUse && $guestUser">
+  <div class="bg-white shadow overflow-hidden sm:rounded-md @if($externalUse && $guestUser) w-2/3 justify-center mx-auto @endif">
     <ul role="list" class="divide-y divide-gray-200">
     @foreach ($study_programs as $program)
       <li>

@@ -182,6 +182,11 @@ class Course extends Model
         return $this->hasManyThrough(Student::class, StudentCourse::class, 'course_id', 'id', 'id', 'student_id');
     }
 
+    public function studentRegistrations()
+    {
+        return $this->hasMany(StudentCourse::class);
+    }
+
     /**
      * The semesters that belong to the course.
      */
