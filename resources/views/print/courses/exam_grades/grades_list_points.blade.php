@@ -210,14 +210,15 @@ div.sign .emptysign {
     
         @php $count = 1; @endphp
         @foreach ($course->studentRegistrations()->with('student')->get()->sortBy('student.fullname') as $courseRegistration)
-            @php $student =$courseRegistration->student; @endphp
-            {{-- TODO: check if student has repeated status for this course, also if course is thsesis. See old bis code. --}}
-            @if ($exam->type == 'final' && $student->generateAttendancePercent($course) < config('app.min_participation_percent') && !$courseRegistration->isRepeat)
+            @php 
+                $student = $courseRegistration->student; 
+                $existingStudentExam = $student->examGrades->where('exam_id', $exam->id)->where('course_id', $course->id)->first();
+            @endphp
+            @if ( $exam->type === 'final' && $student->generateAttendancePercent($course) < config('app.min_participation_percent') && 
+                    ( !$courseRegistration->isRepeat || ( $courseRegistration->isRepeat && !$existingStudentExam?->student_attended )) && 
+                    !$course->version->is_thesis)
                 @continue
             @else
-                @php
-                    $existingStudentExam = $student->examGrades->where('exam_id', $exam->id)->where('course_id', $course->id)->first();
-                @endphp
                 <tr>
                     <td>{{ $count }}.</td>
                     <td>{{ $student->number }}</td>

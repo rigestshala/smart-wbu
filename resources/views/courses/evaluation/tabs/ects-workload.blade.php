@@ -31,10 +31,10 @@
        <div class="flex flex-row justify-between items-center w-full mb-2 mt-3">
            <div class="w-4/12"><p class="text-gray-600 font-normal text-xs sm:text-sm w-full">Hours for off-the-classroom study</p></div>
            <div class="w-2/12">
-            <input type="number" x-model="workload.class_study.quantity" x-bind:value="workload.class_study.quantity" name="off_classrom_study_count" disabled class="bg-gray-200 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5 cursor-not-allowed">
+            <input type="number" x-model="workload.class_study.quantity" x-bind:value="workload.class_study.quantity" name="off_classroom_study_count" disabled class="bg-gray-200 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5 cursor-not-allowed">
            </div>
            <div class="w-2/12">
-               <select x-model="workload.class_study.duration" name="off_classrom_study_hour" class="bg-gray-50 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5">
+               <select x-model="workload.class_study.duration" name="off_classroom_study_hour" class="bg-gray-50 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5">
                    <template x-for="i in 51">
                        <option x-bind:value="i-1" x-bind:selected="i-1 == workload.class_study.duration" x-text="i-1"></option>
                    </template>

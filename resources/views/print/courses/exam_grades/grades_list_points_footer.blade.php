@@ -1,7 +1,6 @@
 <div style="font-size:11px;">
     <div style="width:45%;float:left;text-align:center;">
-        {{-- TODO: find department secretary --}}
-        Sekretari i departamentit : ----- TODO ------<br /><br /> 
+        Sekretari i departamentit : {{ $secretaryName }}<br /><br /> 
         <span style="font-size:12px;line-height:30px;letter-spacing:0.4em;"></span>
     </div>
     <div style="width:45%;float:right;text-align:center;">

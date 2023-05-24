@@ -39,8 +39,8 @@ return new class extends Migration
             $table->tinyInteger('attendance_count')->default(0);
             $table->tinyInteger('attendance_percent')->default(0);
             $table->integer('final_percent')->default(0);
-            $table->tinyInteger('off_classrom_study_count')->default(0);
-            $table->tinyInteger('off_classrom_study_hour')->default(0);
+            $table->tinyInteger('off_classroom_study_count')->default(0);
+            $table->tinyInteger('off_classroom_study_hour')->default(0);
             $table->tinyInteger('assignment_count')->default(0);
             $table->tinyInteger('assignment_hour')->default(0);
             $table->tinyInteger('midterm_hour')->default(0);

@@ -19,6 +19,7 @@ class CourseDefinitionVersionConnector extends Connector
             'credit' => 'credit',
             'ects' => 'ects',
             'start_year' => 'start_year',
+            'is_thesis' => 'is_thesis',
             'created_at' => 'created_at',
             'updated_at' => 'updated_at',
             'deleted_at' => $this->trueIsNow('deleted_at'),

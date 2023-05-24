@@ -337,7 +337,7 @@ table td {
             </tr>
             <tr class="tac">
                 <td colspan="5">{{  Str::ucfirst( trans('course_descriptions.off_class_study_hours') ) }}</td>
-                <td>{{ $course->off_classrom_study_count }}</td><td>{{ $course->off_classrom_study_hour }}</td><td colspan="2">{{ $course->off_classrom_study_count * $course->off_classrom_study_hour }}</td>
+                <td>{{ $course->off_classroom_study_count }}</td><td>{{ $course->off_classroom_study_hour }}</td><td colspan="2">{{ $course->off_classroom_study_count * $course->off_classroom_study_hour }}</td>
             </tr>
             <tr class="tac">
                 <td colspan="5">{{  Str::ucfirst( trans('course_descriptions.duties') ) }}</td>

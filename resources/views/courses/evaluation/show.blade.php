@@ -116,7 +116,7 @@
                 constructor( course )
                 {
                     this.course = new WorkloadItem(16),
-                    this.class_study = new WorkloadItem(14, course.off_classrom_study_hour ),
+                    this.class_study = new WorkloadItem(14, course.off_classroom_study_hour ),
                     this.duty = new WorkloadItem(course.assignment_count, course.assignment_hour),
                     this.midterm = new WorkloadItem(course.midterm_count, course.midterm_hour),
                     this.final_examination = new WorkloadItem(1, course.final_hour),
@@ -215,8 +215,8 @@
                         ];
 
                         $workloadDataColumns = [
-                            'off_classrom_study_count',
-                            'off_classrom_study_hour',
+                            'off_classroom_study_count',
+                            'off_classroom_study_hour',
                             'assignment_count',
                             'assignment_hour',
                             'midterm_hour',

@@ -37,8 +37,8 @@ class Course extends Model
         'term_project_percent',
         'lab_percent',
         'final_percent',
-        'off_classrom_study_count',
-        'off_classrom_study_hour',
+        'off_classroom_study_count',
+        'off_classroom_study_hour',
         'assignment_count',
         'assignment_hour',
         'midterm_hour',
@@ -217,7 +217,7 @@ class Course extends Model
     public function getTotalWorkloadAttribute()
     {
         return (16 * $this->duration_hours)
-                + ($this->off_classrom_study_count * $this->off_classrom_study_hour)
+                + ($this->off_classroom_study_count * $this->off_classroom_study_hour)
                 + ($this->assignment_count * $this->assignment_hour)
                 + ($this->midterm_count * $this->midterm_hour)
                 + $this->final_hour

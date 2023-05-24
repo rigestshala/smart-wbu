@@ -26,6 +26,7 @@ return new class extends Migration
             $table->decimal('credit', 5, 2);
             $table->decimal('ects', 5, 2);
             $table->smallInteger('start_year');
+            $table->boolean('is_thesis')->default(false);
 
             $table->timestamps();
             $table->softDeletes();

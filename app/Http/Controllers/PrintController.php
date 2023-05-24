@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Course;
 use App\Models\CourseExam;
+use App\Models\PersonnelAppointment;
 use App\Models\Student;
 use \rigestshala\LaravelPdf\Facades\Pdf;
 class PrintController extends Controller
@@ -72,7 +73,18 @@ class PrintController extends Controller
 
         $hourCount = ($docType === 'seminar') ? $course->seminar_hour_per_week : (($docType === 'lab') ? $course->lab_hour_per_week : $course->lecture_hour_per_week);
 
-        $mpdf = Pdf::loadView('print.courses.attendance_list', compact('course', 'facultyName', 'departmentName', 'semesterName', 'academicYear', 'docType', 'hourCount'));
+        $mpdf = Pdf::loadView(
+            'print.courses.attendance_list', 
+            compact(
+                'course', 
+                'facultyName', 
+                'departmentName', 
+                'semesterName', 
+                'academicYear', 
+                'docType', 
+                'hourCount'
+            )
+        );
 
         return $mpdf->stream();
     }
@@ -93,7 +105,17 @@ class PrintController extends Controller
 
         $academicYear = $semester->academicYear->name;
 
-        $mpdf = Pdf::loadView('print.courses.exam_attendance_list', compact('course', 'exam', 'facultyName', 'departmentName', 'semesterName', 'academicYear'));
+        $mpdf = Pdf::loadView(
+            'print.courses.exam_attendance_list', 
+            compact(
+                'course', 
+                'exam', 
+                'facultyName', 
+                'departmentName', 
+                'semesterName', 
+                'academicYear'
+            )
+        );
         
         return $mpdf->stream();
     }
@@ -115,9 +137,30 @@ class PrintController extends Controller
 
         $academicYear = $semester->academicYear->name;
 
-        $studentAttendedStatus = 
+        $secretaryRoleId = \DB::table('personnel_roles')->select('id')
+            ->where('name', 'Department Secretary')
+            ->where('type', 'administrative')
+            ->where('bis_role_key', 'bis_department_secretary')
+            ->first()?->id;
 
-        $mpdf = Pdf::loadView('print.courses.exam_grades.grades_list_points', compact('course', 'exam', 'facultyName', 'departmentName', 'semesterName', 'academicYear'));
+        $secretary = PersonnelAppointment::active()
+            ->where('school_unit_id', $studyProgram->department->schoolUnit->id)
+            ->where('personnel_role_id', $secretaryRoleId)
+            ->first();
+        $secretaryName = $secretary->personnel->fullname;
+
+        $mpdf = Pdf::loadView(
+            'print.courses.exam_grades.grades_list_points',
+            compact(
+                'course',
+                'exam',
+                'facultyName',
+                'departmentName',
+                'semesterName',
+                'academicYear',
+                'secretaryName'
+            )
+        );
         
         return $mpdf->stream();
     }

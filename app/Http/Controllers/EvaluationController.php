@@ -37,7 +37,7 @@ class EvaluationController extends Controller
         $assignment_count = $request->get('project_count') + $request->get('term_project_count');
 
         $total = 16 * $course->duration_hours +
-            14 * $request->get('off_classrom_study_hour') +
+            14 * $request->get('off_classroom_study_hour') +
             $assignment_count * $request->get('assignment_hour') +
             $request->get('midterm_count') * $request->get('midterm_hour') +
             $request->get('final_hour') +

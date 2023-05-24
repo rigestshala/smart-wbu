@@ -36,7 +36,7 @@ class CourseEvaluationPostRequest extends FormRequest
             'lab_percent' => 'required|min:0|max:100',
             'attendance_count' => 'required|min:0',
             'attendance_percent' => 'required|min:0|max:100',
-            'off_classrom_study_hour' => 'required|min:0',
+            'off_classroom_study_hour' => 'required|min:0',
             'assignment_hour' => 'required|min:0',
             'midterm_hour' => 'required|min:0',
             'final_hour' => 'required|min:0',

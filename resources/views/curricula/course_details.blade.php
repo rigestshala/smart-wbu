@@ -342,10 +342,10 @@
                       <div class="py-4 sm:grid sm:py-5 sm:grid-cols-3 sm:gap-4">
                         <dt class="text-sm font-medium text-gray-500">{{ ucfirst(__('course.offClassStudyHours')) }}</dt>
                         <dd class="mt-1 flex text-sm text-gray-900 sm:mt-0 sm:col-span-2">
-                          <span class="flex-grow">{{ $course->off_classrom_study_count }}</span>
-                          <span class="flex-grow">{{ $course->off_classrom_study_hour }}</span>
+                          <span class="flex-grow">{{ $course->off_classroom_study_count }}</span>
+                          <span class="flex-grow">{{ $course->off_classroom_study_hour }}</span>
                           <span class="ml-4 flex-shrink-0">
-                            {{ $course->off_classrom_study_count * $course->off_classrom_study_hour }}
+                            {{ $course->off_classroom_study_count * $course->off_classroom_study_hour }}
                           </span>
                         </dd>
                       </div>
