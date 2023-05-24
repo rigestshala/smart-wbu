@@ -51,8 +51,6 @@ class StudentCourse extends Model
             return false;
         }
     
-        return $this->student->allCourseRegistrations()
-            ->where('created_at', '<', $this->created_at)
-            ->count() > 0;
+        return $this->student->allCourseRegistrations()->where('created_at', '<', $this->created_at)->count() > 0;
     }
 }

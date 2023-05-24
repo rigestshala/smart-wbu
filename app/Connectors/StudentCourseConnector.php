@@ -17,6 +17,7 @@ class StudentCourseConnector extends Connector
             'semester_id' => 'semester_id',
             'course_id' => 'course_id',
             'is_editable' => $this->zeroIsFalse('is_editable'),
+            'is_editable_1' => ['created_at', fn($d) => $d == 1 ? \Carbon\Carbon::now() : \Carbon\Carbon::now()],
             'deletedflag' => $this->trueIsNow('deleted_at'),
         ];
     }
