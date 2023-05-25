@@ -48,6 +48,11 @@ class PersonnelAppointment extends Model
         return $this->belongsTo(Personnel::class);
     }
 
+    public function role(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    {
+        return $this->belongsTo(PersonnelRole::class, 'personnel_role_id');
+    }
+
     protected function roleType(): Attribute
     {
         $role = \DB::table('personnel_roles')

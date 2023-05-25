@@ -138,8 +138,6 @@ class PrintController extends Controller
         $academicYear = $semester->academicYear->name;
 
         $secretaryRoleId = \DB::table('personnel_roles')->select('id')
-            ->where('name', 'Department Secretary')
-            ->where('type', 'administrative')
             ->where('bis_role_key', 'bis_department_secretary')
             ->first()?->id;
 
