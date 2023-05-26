@@ -130,7 +130,9 @@
                        <div class="border-b border-gray-300 text-gray-500 font-medium text-sm mb-4">Registration Documents</div>
                         <div class="flex items-center space-x-2 mb-2.5">
                             <div>@svg('icons/pdf', 'h-6 w-6')</div>
-                            <a href="{{ route('print.contract', $student->id) }}" class="text-gray-600 font-normal text-sm hover:text-blue-500">Registration Contract - Shqip</a>
+                            <a href="{{ route('print.contract', [$student->id, 'programType' => ($student->studyProgram->type === 'bachelor') ? 'bachelor' : ($student->studyProgram->master_type === 'science' ? 'master_sci' : 'master_pro')]) }}" target="_blank" class="text-gray-600 font-normal text-sm hover:text-blue-500">
+                              Registration Contract - Shqip
+                            </a>
                         </div>
                     </div>
                 </div>

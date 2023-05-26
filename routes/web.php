@@ -198,7 +198,7 @@ Route::get('google', function (GoogleService $googleService) {
 });
 
 // StudentAffairs
-Route::get('student-contract/{student}', [PrintController::class, 'studentContract'])->name('print.contract');
+Route::get('student/{student}/{programType}/contract/', [PrintController::class, 'studentContract'])->name('print.contract');
 Route::get('student/certificate/{student}/{lang}', [PrintController::class, 'studentCertificate'])
   ->where('lang', 'sq|en')
   ->name('print.certificate');

@@ -9,10 +9,20 @@ use App\Models\Student;
 use \rigestshala\LaravelPdf\Facades\Pdf;
 class PrintController extends Controller
 {
-    public function studentContract(Student $student)
+    public function studentContract(Student $student, $programType)
     {
-        $pdf = Pdf::loadView('print.contracts.2022.bachelor', compact('student'));
-        return $pdf->stream();
+        if ($programType === 'bachelor') {
+            $view = 'print.contracts.2023.bachelor';
+        } elseif ($programType === 'master_sci') {
+            $view = 'print.contracts.2023.master_sci';
+        } elseif ($programType === 'master_pro') {
+            $view = 'print.contracts.2023.master_pro';
+        }else {
+            return response('Invalid program type.', 400);
+        }
+
+        $mpdf = Pdf::loadView($view, compact('student'));
+        return  $mpdf->stream();
     }
 
     public function studentCertificate(Student $student, $locale = 'en')
