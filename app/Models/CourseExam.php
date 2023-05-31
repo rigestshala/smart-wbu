@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class CourseExam extends Model
 {
@@ -50,6 +51,59 @@ class CourseExam extends Model
     {
         return $this->belongsTo(Classroom::class);
     }
+
+    /**
+     * Get the grades that belongs to the exam.
+     */
+    public function grades(): HasMany
+    {
+        return $this->HasMany(StudentExamGrade::class, 'exam_id');
+    }
+
+    /**
+     * Get the result for a specific exam.
+     *
+     * If the grade point value is zero and the student did not attend, return 'NA' (Not Attended).
+     *
+     * @param  \App\Models\Course  $course
+     * @param  \App\Models\Student  $student
+     * @return string|integer  Result or 'NA'
+     */
+    public function getResult($course, $student)
+    {
+        $result = $this->grades()
+                    ->where('course_id', $course->id)
+                    ->where('student_id', $student->id)
+                    ->value('grade_point');
+
+        if ($this->type === 'final' || $result === 0 && !$student->student_attended) {
+            return 'NA';
+        }
+
+        return $result;
+    }
+
+
+    /**
+     * Get the effect of the result over the exam's over_points.
+     *
+     * @param  \App\Models\Course  $course
+     * @param  \App\Models\Student  $student
+     * @return float  The effect of the result
+     */
+    public function getResultEffect($course, $student)
+    {
+        $result = $this->getResult($course, $student);
+
+        if ($result === 'NA' || $result === 0 || $this->over_point === 0) {
+            return number_format(0.00, 2);
+        }
+
+        $effect = ($result / $this->over_point) * $this->percent;
+        return number_format($effect, 1);
+    }
+
+
 
 
     public function getTypeAlAttribute()

@@ -2966,6 +2966,9 @@ select{
 .left-1\/2{
   left: 50%;
 }
+.isolate{
+  isolation: isolate;
+}
 .z-0{
   z-index: 0;
 }
@@ -3084,6 +3087,10 @@ select{
 .my-6{
   margin-top: 1.5rem;
   margin-bottom: 1.5rem;
+}
+.my-5{
+  margin-top: 1.25rem;
+  margin-bottom: 1.25rem;
 }
 .-mt-12{
   margin-top: -3rem;
@@ -3229,6 +3236,15 @@ select{
 .-ml-px{
   margin-left: -1px;
 }
+.-mr-4{
+  margin-right: -1rem;
+}
+.mb-10{
+  margin-bottom: 2.5rem;
+}
+.mb-5{
+  margin-bottom: 1.25rem;
+}
 .block{
   display: block;
 }
@@ -3318,6 +3334,15 @@ select{
 }
 .h-auto{
   height: auto;
+}
+.h-0\.5{
+  height: 0.125rem;
+}
+.h-1\/2{
+  height: 50%;
+}
+.h-64{
+  height: 16rem;
 }
 .max-h-60{
   max-height: 15rem;
@@ -3662,6 +3687,9 @@ select{
 .grid-cols-7{
   grid-template-columns: repeat(7, minmax(0, 1fr));
 }
+.grid-cols-2{
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
 .flex-row{
   flex-direction: row;
 }
@@ -3823,6 +3851,10 @@ select{
 .divide-gray-300 > :not([hidden]) ~ :not([hidden]){
   --tw-divide-opacity: 1;
   border-color: rgb(212 212 212 / var(--tw-divide-opacity));
+}
+.divide-gray-100 > :not([hidden]) ~ :not([hidden]){
+  --tw-divide-opacity: 1;
+  border-color: rgb(245 245 245 / var(--tw-divide-opacity));
 }
 .overflow-auto{
   overflow: auto;
@@ -4033,6 +4065,22 @@ select{
 .border-red-100{
   --tw-border-opacity: 1;
   border-color: rgb(254 226 226 / var(--tw-border-opacity));
+}
+.border-lime-700{
+  --tw-border-opacity: 1;
+  border-color: rgb(77 124 15 / var(--tw-border-opacity));
+}
+.border-lime-200{
+  --tw-border-opacity: 1;
+  border-color: rgb(217 249 157 / var(--tw-border-opacity));
+}
+.border-lime-400{
+  --tw-border-opacity: 1;
+  border-color: rgb(163 230 53 / var(--tw-border-opacity));
+}
+.border-lime-500{
+  --tw-border-opacity: 1;
+  border-color: rgb(132 204 22 / var(--tw-border-opacity));
 }
 .bg-blue-200{
   --tw-bg-opacity: 1;
@@ -4260,6 +4308,18 @@ select{
   --tw-bg-opacity: 1;
   background-color: rgb(241 245 249 / var(--tw-bg-opacity));
 }
+.bg-yellow-200{
+  --tw-bg-opacity: 1;
+  background-color: rgb(254 240 138 / var(--tw-bg-opacity));
+}
+.bg-indigo-500{
+  --tw-bg-opacity: 1;
+  background-color: rgb(99 102 241 / var(--tw-bg-opacity));
+}
+.bg-slate-400{
+  --tw-bg-opacity: 1;
+  background-color: rgb(148 163 184 / var(--tw-bg-opacity));
+}
 .bg-opacity-75{
   --tw-bg-opacity: 0.75;
 }
@@ -4302,6 +4362,9 @@ select{
 }
 .fill-current{
   fill: currentColor;
+}
+.fill-yellow-500{
+  fill: #eab308;
 }
 .object-cover{
   -o-object-fit: cover;
@@ -4437,6 +4500,10 @@ select{
   padding-top: 2.5rem;
   padding-bottom: 2.5rem;
 }
+.px-12{
+  padding-left: 3rem;
+  padding-right: 3rem;
+}
 .pb-12{
   padding-bottom: 3rem;
 }
@@ -4529,6 +4596,9 @@ select{
 }
 .pl-11{
   padding-left: 2.75rem;
+}
+.pr-5{
+  padding-right: 1.25rem;
 }
 .text-left{
   text-align: left;
@@ -4755,6 +4825,10 @@ select{
 .text-green-600{
   --tw-text-opacity: 1;
   color: rgb(22 163 74 / var(--tw-text-opacity));
+}
+.text-blue-500{
+  --tw-text-opacity: 1;
+  color: rgb(59 130 246 / var(--tw-text-opacity));
 }
 .underline{
   -webkit-text-decoration-line: underline;
@@ -5290,6 +5364,11 @@ select{
   background-color: rgb(30 64 175 / var(--tw-bg-opacity));
 }
 
+.hover\:bg-indigo-500:hover{
+  --tw-bg-opacity: 1;
+  background-color: rgb(99 102 241 / var(--tw-bg-opacity));
+}
+
 .hover\:text-gray-700:hover{
   --tw-text-opacity: 1;
   color: rgb(64 64 64 / var(--tw-text-opacity));
@@ -5605,6 +5684,10 @@ select{
 
 .focus-visible\:outline-red-600:focus-visible{
   outline-color: #dc2626;
+}
+
+.focus-visible\:outline-indigo-600:focus-visible{
+  outline-color: #4f46e5;
 }
 
 .active\:bg-slate-800:active{
@@ -5934,6 +6017,11 @@ select{
   .sm\:mx-0{
     margin-left: 0px;
     margin-right: 0px;
+  }
+
+  .sm\:-mx-0{
+    margin-left: -0px;
+    margin-right: -0px;
   }
 
   .sm\:-mt-16{
@@ -6284,6 +6372,11 @@ select{
     padding-right: 0px;
   }
 
+  .sm\:px-10{
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
+  }
+
   .sm\:pb-1{
     padding-bottom: 0.25rem;
   }
@@ -6322,6 +6415,18 @@ select{
 
   .sm\:pt-5{
     padding-top: 1.25rem;
+  }
+
+  .sm\:pl-0{
+    padding-left: 0px;
+  }
+
+  .sm\:pr-0{
+    padding-right: 0px;
+  }
+
+  .sm\:pl-10{
+    padding-left: 2.5rem;
   }
 
   .sm\:text-left{

@@ -25,11 +25,21 @@ use App\Http\Controllers\FeeController;
 use App\Http\Controllers\EvaluationController;
 use App\Http\Controllers\FinanceController;
 use App\Http\Controllers\LanguageController;
+use App\Http\Controllers\Personnel\Lecturer\Courses;
 use App\Http\Controllers\PrintController;
 use App\Http\Controllers\StudyProgramController;
 use App\Http\Controllers\SyllabusController;
 use App\Http\Controllers\SemesterController;
 use App\Http\Controllers\Student\Index as StudentIndex;
+
+
+use App\Http\Controllers\Student\Courses\Index as StudentCourses;
+use App\Http\Controllers\Student\Courses\Syllabus as StudentCourseSyllabus;
+use App\Http\Controllers\Student\Courses\Attendance as StudentCourseAttendance;
+use App\Http\Controllers\Student\Courses\Exams as StudentCourseExams;
+use App\Http\Controllers\Student\Courses\Grades as StudentCourseGrades;
+
+
 use App\Http\Controllers\Personnel\StudentAffairs\Student\Edit as StudentEdit;
 use App\Http\Controllers\Personnel\StudentAffairs\Student\Show as StudentShow;
 use App\Http\Controllers\Personnel\StudentAffairs\Student\Update as StudentUpdate;
@@ -130,7 +140,10 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/{course}/exam/{exam}/grades', [StudentExamGradeController::class, 'show'])->name('grade.show');
     Route::patch('/{course}/exam/{exam}/grades/update', [StudentExamGradeController::class, 'update'])->name('grade.update');
 
-    Route::get('/', [CourseController::class, 'index'])->name('index');
+    // Route::get('/', [CourseController::class, 'index'])->name('index');
+
+    Route::get('/', Courses::class)->name('index');
+
     Route::get('/{course}/students', [CourseController::class, 'students'])->name('students');
   });
 
@@ -230,3 +243,13 @@ Route::prefix('{lang}/curriculums')->group(function(){
     Route::get('/{studyProgram}/course/{courseVersion}/versions',[StudyProgramController::class, 'showCourseHistory'])->name("course.versions");
     Route::get('/{studyProgram}/course/{course}/version/show',[StudyProgramController::class, 'showCourse'])->name("course.version.show");
 })->whereIn('lang', ['en', 'sq']);
+
+
+
+Route::middleware(['student'])->name('student.')->group(function () {
+  Route::get('courses', StudentCourses::class)->name('courses');
+  Route::get('student/course/{course}/syllabus', StudentCourseSyllabus::class)->name('course.syllabus');
+  Route::get('student/course/{course}/attendance', StudentCourseAttendance::class)->name('course.attendance');
+  Route::get('student/course/{course}/exams', StudentCourseExams::class)->name('course.exams');
+  Route::get('student/course/{course}/grades', StudentCourseGrades::class)->name('course.grades');
+});

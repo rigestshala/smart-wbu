@@ -10,16 +10,16 @@ class CourseController extends Controller
     {
         $authUser = auth()->user()->person;
     
-        if (auth()->user()->isStudent) {
-            $currentSemester = app('currentSemester');
-            // dd( $currentSemester->id);
-            $courses = $authUser->courses()
-                ->where('courses.semester_id', $currentSemester->id)
-                ->with('students')
-                ->get();
-        } else {
-            $courses = $authUser->courses()->with('students')->get();
-        }
+        // if (auth()->user()->isStudent) {
+        //     $currentSemester = app('currentSemester');
+        //     // dd( $currentSemester->id);
+        //     $courses = $authUser->courses()
+        //         ->where('courses.semester_id', $currentSemester->id)
+        //         ->with('students')
+        //         ->get();
+        // } else {
+        $courses = $authUser->courses()->with('students')->get();
+        // }
     
     return view('courses.index', compact('courses'));
     

@@ -152,9 +152,9 @@ class PrintController extends Controller
             ->first()?->id;
 
         $secretary = PersonnelAppointment::active()
-            ->where('school_unit_id', $studyProgram->department->schoolUnit->id)
             ->where('personnel_role_id', $secretaryRoleId)
             ->first();
+
         $secretaryName = $secretary->personnel->fullname;
 
         $mpdf = Pdf::loadView(

@@ -136,13 +136,24 @@
                 </div>
                {{-- @endcan --}}
 
-                <a href="{{ route('course.index') }}"
-                    class="{{ request()->routeIs('course*') ?
-                    'text-gray-300 bg-slate-800 hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-lg':
-                    'text-gray-300 bg-slate-900 hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-lg'}}">
-                    @svg('icons/book-open', 'text-gray-400 group-hover:text-gray-300 mr-4 flex-shrink-0 h-6 w-6')
-                    Courses
-                </a>
+                @can('personnel')
+                    <a href="{{ route('course.index') }}"
+                        class="{{ request()->routeIs('course*') ?
+                        'text-gray-300 bg-slate-800 hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-lg':
+                        'text-gray-300 bg-slate-900 hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-lg'}}">
+                        @svg('icons/book-open', 'text-gray-400 group-hover:text-gray-300 mr-4 flex-shrink-0 h-6 w-6')
+                        Courses
+                    </a>
+                @endcan
+                @can('student')
+                    <a href="{{ route('student.courses') }}"
+                        class="{{ request()->routeIs('student.courses*') ?
+                        'text-gray-300 bg-slate-800 hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-lg':
+                        'text-gray-300 bg-slate-900 hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-lg'}}">
+                        @svg('icons/book-open', 'text-gray-400 group-hover:text-gray-300 mr-4 flex-shrink-0 h-6 w-6')
+                        Courses
+                    </a>
+                @endcan
 
                 <a href="{{ route('personnel.index') }}"
                     class="{{ request()->routeIs('personnel*') ?
@@ -302,7 +313,7 @@
                 </div>
                 @endcan
 
-                {{-- @can('personnel') --}}
+                @can('personnel')
                     <a href="{{ route('course.index') }}"
                         class="{{ request()->routeIs('course*') ?
                         'text-white bg-slate-900 bg-slate-800 border border-transparent hover:cursor-pointer group flex items-center px-2 py-2 text-sm font-medium rounded-lg' :
@@ -310,7 +321,16 @@
                         @svg('icons/book-open', 'text-gray-400 group-hover:text-gray-300 mr-3 flex-shrink-0 h-6 w-6')
                         Courses
                     </a>
-                {{-- @endcan --}}
+                @endcan
+                @can('student')
+                    <a href="{{ route('student.courses') }}"
+                        class="{{ request()->routeIs('student.courses*') ?
+                        'text-white bg-slate-900 bg-slate-800 border border-transparent hover:cursor-pointer group flex items-center px-2 py-2 text-sm font-medium rounded-lg' :
+                        'text-gray-300 bg-slate-900 hover:bg-slate-800 hover:cursor-pointer hover:text-white group flex items-center px-2 py-2 text-sm font-medium rounded-lg' }}">
+                        @svg('icons/book-open', 'text-gray-400 group-hover:text-gray-300 mr-3 flex-shrink-0 h-6 w-6')
+                        Courses
+                    </a>
+                @endcan
 
                 @can('personnel')
                     <a href="{{ route('personnel.index') }}"

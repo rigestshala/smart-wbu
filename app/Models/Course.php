@@ -230,8 +230,7 @@ class Course extends Model
             return $syllabus->is_locked;
         }
     }
-
-
+    
     public function toSearchableArray(): array
     {
         return array_merge($this->only('id', 'code', 'name', 'name_en', 'semester_id', 'section_order'),
