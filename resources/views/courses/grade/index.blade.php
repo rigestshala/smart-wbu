@@ -85,7 +85,7 @@
                                     <td class="whitespace-nowrap p-4 text-sm text-gray-500 font-semibold">100</td>
                                     <td class="whitespace-nowrap p-4 text-sm text-gray-500">-</td>
                                     <td class="whitespace-nowrap py-4 text-sm text-gray-500 text-center">
-                                        <a href="#" class="text-red-700 hover:underline font-semibold">Semester Letter Grades</a>
+                                        <a href="{{ route('course.grade.overall', $course->id) }}" class="text-red-700 hover:underline font-semibold">Semester Letter Grades</a>
                                     </td>
                                 </tr>
                             </tbody>

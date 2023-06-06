@@ -158,7 +158,7 @@ class PrintController extends Controller
         $secretaryName = $secretary->personnel->fullname;
 
         $mpdf = Pdf::loadView(
-            'print.courses.exam_grades.grades_list_points',
+            'print.courses.grades.grades_list_points',
             compact(
                 'course',
                 'exam',
@@ -170,6 +170,67 @@ class PrintController extends Controller
             )
         );
         
+        return $mpdf->stream();
+    }
+
+
+    public function gradesFinalEvaluation(Course $course)
+    {
+        \App::setLocale('sq');
+
+        $studyProgram = $course->version->curriculaVersions()->first()->studyProgram;
+
+        $facultyName = $studyProgram->department->faculty->name;
+
+        $departmentName =  $studyProgram->department->name;
+
+        $semester = app('currentSemester');
+
+        $semesterName = $semester->name;
+
+        $academicYear = $semester->academicYear->name;
+
+        $secretaryRoleId = \DB::table('personnel_roles')->select('id')
+            ->where('bis_role_key', 'bis_department_secretary')
+            ->first()?->id;
+
+        $secretary = PersonnelAppointment::active()
+            ->where('personnel_role_id', $secretaryRoleId)
+            ->first();
+
+        $secretaryName = $secretary->personnel->fullname;
+
+
+        $students = $course->students->sortBy('fullname');
+        $exams = $course->exams->sortByDesc('type');
+        $examGrades = $exams->map(fn($e) => $e->grades()->with(['student', 'exam'])->get());
+    
+
+        $allGrades = $examGrades->flatten();
+        $studentGrades = $allGrades->groupBy('student.id');
+
+
+        $studentOverallPoints = $studentGrades->mapWithKeys(function($studentExamGrades){
+            $student = $studentExamGrades->first()->student;
+        
+            return [$student->id => $this->calculateOverallPoints($studentExamGrades)];
+        });
+
+        foreach ($students as $student) {
+
+            $attendancePercent = $student->generateAttendancePercent($course);
+
+            $student->setAttribute('attendance_percent', $attendancePercent);
+        }
+
+        $mpdf = Pdf::loadView(
+            'print.courses.final_evaluation_table.grades_final_evaluation_table',
+            [],
+            compact('course', 'exams', 'secretaryName', 'studyProgram', 'facultyName', 'departmentName', 
+            'semesterName', 'academicYear', 'students', 'examGrades', 'studentOverallPoints'),
+            ['format' => 'A4-L']
+        );
+
         return $mpdf->stream();
     }
 }

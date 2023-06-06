@@ -43,6 +43,7 @@ use App\Http\Controllers\Student\Courses\Grades as StudentCourseGrades;
 use App\Http\Controllers\Personnel\StudentAffairs\Student\Edit as StudentEdit;
 use App\Http\Controllers\Personnel\StudentAffairs\Student\Show as StudentShow;
 use App\Http\Controllers\Personnel\StudentAffairs\Student\Update as StudentUpdate;
+use App\Http\Controllers\Personnel\StudentAffairs\GradesFinalization as GradesFinalization;
 use App\Http\Controllers\StudentExamGradeController;
 use Illuminate\Support\Facades\Auth;
 use Intervention\Image\Facades\Image;
@@ -82,6 +83,7 @@ Route::middleware(['auth'])->group(function () {
   Route::get('student/{id}/edit', StudentEdit::class)->name('student.edit');
   Route::patch('student/{id}/update', StudentUpdate::class)->name('student.update');
   Route::get('student/{student}', StudentShow::class)->name('student.show');
+  Route::get('student_affairs/semester/grades', GradesFinalization::class)->name('grades.finalization');
 
   Route::get('/student/{admission}/register/', [StudentController::class, 'create'])->name('student.register');
   Route::post('/student/store/{admission}', [StudentController::class, 'store'])->name('student.store');
@@ -138,6 +140,7 @@ Route::middleware(['auth'])->group(function () {
 
     Route::get('/{course}/grades', [StudentExamGradeController::class, 'index'])->name('grade.index');
     Route::get('/{course}/exam/{exam}/grades', [StudentExamGradeController::class, 'show'])->name('grade.show');
+    Route::get('/{course}/exam/grades/overall', [StudentExamGradeController::class, 'overall'])->name('grade.overall');
     Route::patch('/{course}/exam/{exam}/grades/update', [StudentExamGradeController::class, 'update'])->name('grade.update');
 
     // Route::get('/', [CourseController::class, 'index'])->name('index');
@@ -230,6 +233,9 @@ Route::get('course/{course}/exam/{exam}/attendance-list', [PrintController::clas
 
 Route::get('course/{course}/exam/{exam}/points-list', [PrintController::class, 'gradesListPoints'])
   ->name('print.gradesListPoints');
+
+Route::get('course/{course}/grades-final-evaluation', [PrintController::class, 'gradesFinalEvaluation'])
+  ->name('print.gradesFinalEvaluation');
 
 
 Route::get('study-programs',[StudyProgramController::class, 'showPrograms'])->name('programs');

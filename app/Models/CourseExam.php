@@ -67,20 +67,25 @@ class CourseExam extends Model
      *
      * @param  \App\Models\Course  $course
      * @param  \App\Models\Student  $student
-     * @return string|integer  Result or 'NA'
+     * @return string|integer  Points or 'NA'
      */
-    public function getResult($course, $student)
+    public function getPoints($course, $student)
     {
-        $result = $this->grades()
+        $points = $this->grades()
                     ->where('course_id', $course->id)
                     ->where('student_id', $student->id)
                     ->value('grade_point');
 
-        if ($this->type === 'final' || $result === 0 && !$student->student_attended) {
+        $studentAttended = $this->grades()
+                    ->where('course_id', $course->id)
+                    ->where('student_id', $student->id)
+                    ->value('student_attended');
+
+        if ($this->type === 'final' && !$student->hasSufficientAttendance($course) || !$studentAttended || $points === 0 && !$student->hasSufficientAttendance($course)) {
             return 'NA';
         }
 
-        return $result;
+        return $points;
     }
 
 
@@ -89,18 +94,18 @@ class CourseExam extends Model
      *
      * @param  \App\Models\Course  $course
      * @param  \App\Models\Student  $student
-     * @return float  The effect of the result
+     * @return float  The effect of the points
      */
-    public function getResultEffect($course, $student)
+    public function getPointEffect($course, $student)
     {
-        $result = $this->getResult($course, $student);
+        $points = $this->getPoints($course, $student);
 
-        if ($result === 'NA' || $result === 0 || $this->over_point === 0) {
+        if ($points === 'NA' || $points === 0 || $this->over_point === 0) {
             return number_format(0.00, 2);
         }
 
-        $effect = ($result / $this->over_point) * $this->percent;
-        return number_format($effect, 1);
+        $pointEffect = ($points / $this->over_point) * $this->percent;
+        return number_format($pointEffect, 1);
     }
 
 

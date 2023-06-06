@@ -73,4 +73,45 @@ class StudentExamGradeController extends Controller
             ]);
     }
 
+    public function overall(Course $course){
+
+        $students = $course->students->sortBy('fullname');
+        $exams = $course->exams->sortByDesc('type');
+        $examGrades = $exams->map(fn($e) => $e->grades()->with(['student', 'exam'])->get());
+    
+
+        $allGrades = $examGrades->flatten();
+        $studentGrades = $allGrades->groupBy('student.id');
+
+
+        $studentOverallPoints = $studentGrades->mapWithKeys(function($studentExamGrades){
+            $student = $studentExamGrades->first()->student;
+        
+            return [$student->id => $this->calculateOverallPoints($studentExamGrades)];
+        });
+
+        foreach ($students as $student) {
+
+            $attendancePercent = $student->generateAttendancePercent($course);
+
+            $student->setAttribute('attendance_percent', $attendancePercent);
+        }
+
+        return view('courses.grade.overall')->with([
+            'course' => $course,
+            'students' => $students,
+            'exams' => $exams,
+            'examGrades' => $examGrades,
+            'sop' => $studentOverallPoints,
+        ]);
+    }
+
+    private function calculateOverallPoints($grades){
+        $overall = 0;
+        foreach($grades as $grade) {
+            $overall += $grade->grade_point / $grade->exam->over_point * $grade->exam->percent;
+        }
+        return $overall;
+    }
+
 }

@@ -159,15 +159,15 @@ table td {
                 <th colspan="4" align="right">{{  Str::ucfirst( trans('course_descriptions.course_lang') ) }}</th>
                 <td colspan="5">
                     @if (App::getLocale() === 'sq') 
-                        Anglisht
+                        Anglisht {{ $course->languages_alb }}
                     @else
-                        English
+                        English {{ $course->languages_en }}
                     @endif
                 </td>
             </tr>
             <tr>
                 <th colspan="4" align="right">{{  Str::ucfirst( trans('course_descriptions.course_level') ) }}</th>
-                <td colspan="5">Master</td>
+                <td colspan="5">{{ ucfirst($course->version->level) }}</td>
             </tr>
             <!--
             <tr>

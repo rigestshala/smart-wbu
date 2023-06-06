@@ -175,6 +175,41 @@ class Course extends Model
     }
 
     /**
+     * Get the languages of the course in Albanian names.
+     *
+     * @return string  The languages in Albanian names
+     */
+    public function getLanguagesAlbAttribute()
+    {
+        $studyProgram = $this->version->curriculaVersions->first()->studyProgram;
+        $languages = $studyProgram->languages;
+
+        if ($languages->count() > 1) {
+            return $languages->pluck('name_sh')->implode(', ');
+        }
+
+        return $languages->first()->name_sh;
+    }
+
+    /**
+     * Get the languages of the course in English names.
+     *
+     * @return string  The languages in English names
+     */
+    public function getLanguagesEnAttribute()
+    {
+        $studyProgram = $this->version->curriculaVersions->first()->studyProgram;
+        $languages = $studyProgram->languages;
+
+        if ($languages->count() > 1) {
+            return $languages->pluck('name')->implode(', ');
+        }
+
+        return $languages->first()->name;
+    }
+
+
+    /**
      * The students that belong to the course throught studentCourse.
      */
     public function students()
