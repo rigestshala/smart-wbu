@@ -108,7 +108,7 @@ table td {
     </div>
     <setpagefooter name="firstPageFooter"/>
     <pagebreak>
-    
+
 @foreach ($semesterCourses as $key => $semester )
     @php $currentSemester = $loop->iteration; @endphp
     @foreach ($semester as $course)
@@ -119,7 +119,7 @@ table td {
         <tr>
             <th colspan="9" class="tal big darker" align="left">
                 <strong>{{  Str::ucfirst( trans('course_descriptions.course_name') ) }} : </strong>
-                @if (App::getLocale() === 'sq') 
+                @if (App::getLocale() === 'sq')
                     {{ $course->name }}
                 @else
                     {{ $course->name_en }}
@@ -158,11 +158,7 @@ table td {
             <tr>
                 <th colspan="4" align="right">{{  Str::ucfirst( trans('course_descriptions.course_lang') ) }}</th>
                 <td colspan="5">
-                    @if (App::getLocale() === 'sq') 
-                        Anglisht
-                    @else
-                        English
-                    @endif
+                   {{ $course->languages->map->name->join(', ') }}
                 </td>
             </tr>
             <tr>
@@ -182,7 +178,7 @@ table td {
             <tr>
                 <th colspan="4" align="right">{{  Str::ucfirst( trans('course_descriptions.course_desc') ) }}</th>
                 <td colspan="5">
-                    @if (App::getLocale() === 'sq') 
+                    @if (App::getLocale() === 'sq')
                         {{ $course->description_alb }}
                     @else
                         {{ $course->description_en }}
@@ -192,7 +188,7 @@ table td {
             <tr>
                 <th colspan="4" align="right">{{  Str::ucfirst( trans('course_descriptions.course_objectives') ) }} </th>
                 <td colspan="5">
-                @if (App::getLocale() === 'sq') 
+                @if (App::getLocale() === 'sq')
                     {{ $course->objective_alb }}
                 @else
                     {{ $course->objective_en }}
@@ -206,7 +202,7 @@ table td {
             </tr>
             <tr><th class="darker2" style="width:30px;">{{  Str::ucfirst( trans('course_descriptions.week') ) }}</th><th colspan="8" class="darker2">{{  Str::ucfirst( trans('course_descriptions.topic') ) }}</th></tr>
 
-            @if (App::getLocale() === 'sq') 
+            @if (App::getLocale() === 'sq')
                 @if ($course->syllabusAlb)
                     @foreach ($course->syllabusAlb?->outlines as $key => $outline)
                         <tr>
@@ -226,7 +222,7 @@ table td {
                 @endif
             @endif
 
-           
+
             <!-- Prerequisites -->
             <tr>
                 <th colspan="4" align="right">{{  Str::ucfirst( trans('course_descriptions.prerequisites') ) }}</th>
@@ -280,7 +276,7 @@ table td {
                 <th colspan="9" class="darker" align="left">{{  Str::ucfirst( trans('course_descriptions.course_outcome') ) }}</th>
             </tr>
 
-            @if (App::getLocale() === 'sq') 
+            @if (App::getLocale() === 'sq')
                 @if ($course->syllabusAlb)
                     @foreach ($course->syllabusAlb?->outcomes as $key => $outcome)
                         <tr>
@@ -318,8 +314,8 @@ table td {
             <tr><th colspan="7">{{  Str::ucfirst( trans('course_descriptions.total_eval_percent') ) }}</th><th colspan="2">{{  $course->midterm_count*$course->midterm_percent+$course->quiz_count*$course->quiz_percent+$course->project_count*$course->project_percent+$course->term_project_count*$course->term_project_percent+$course->lab_count*$course->lab_percent+$course->attendance_count*$course->attendance_percent }}</th></tr>
             <tr><th colspan="7">{{  Str::ucfirst( trans('course_descriptions.total_final_percent') ) }}</th><th colspan="2">{{ $course->final_percent }}</th></tr>
             <tr><th colspan="7">Total</th><td colspan="2" class="tac">{{  $course->midterm_count*$course->midterm_percent+$course->quiz_count*$course->quiz_percent+$course->project_count*$course->project_percent+$course->term_project_count*$course->term_project_percent+$course->lab_count*$course->lab_percent+$course->attendance_count*$course->attendance_percent + $course->final_percent }}</td></tr>
-            
-        
+
+
 
             <!-- ECTS -->
             <tr>
@@ -367,15 +363,15 @@ table td {
                 <th colspan="7">ECTS</th>
                 <th colspan="2">{{ round((((16*($course->duration_hours)) + $course->total_workload)/25),0) }}</th>
             </tr>
-        
-        
+
+
         </tbody>
     </table>
 
     @if (!$loop->parent->last)
         <pagebreak>
     @endif
-    
+
     @endforeach
 @endforeach
 <htmlpagefooter name="footer">

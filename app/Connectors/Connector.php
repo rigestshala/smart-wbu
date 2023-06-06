@@ -16,7 +16,7 @@ class Connector
         $class = get_called_class();
 
         (new $class)->transfer($batchSize); // call transfer function.
-        
+
 
         echo "$class has finished running.\n";
     }
@@ -49,7 +49,7 @@ class Connector
 
         $columns = collect($this->columnMap())->filter()->keys();
 
-        $updatedColumns = [];        
+        $updatedColumns = [];
         foreach ($columns as $column) {
             $column = str_replace('_1','', $column);
             $updatedColumns[] = $column;
@@ -64,13 +64,16 @@ class Connector
         $query->chunk($batchSize, function ($rows) use ($remoteTable, $localTable) {
             $translatedRows = array_map([$this, 'translate'], $rows->toArray());
             \DB::table($localTable)->insert($translatedRows);
-        });  
+        });
 
-        $nextId = \DB::table($localTable)->max('id') + 1;
+        if($this->model?->primaryKey !== null){
+            $nextId = \DB::table($localTable)->max($this->model->primaryKey) + 1;
 
-        \DB::update(
-            \DB::raw("ALTER SEQUENCE {$localTable}_id_seq RESTART WITH {$nextId}")
-        );
+            \DB::update(
+                \DB::raw("ALTER SEQUENCE {$localTable}_id_seq RESTART WITH {$nextId}")
+            );
+
+        }
     }
 
     protected function modifyQuery($query)
@@ -87,7 +90,7 @@ class Connector
     {
         $output = [];
         $columns = collect($this->columnMap())->filter();
-       
+
         foreach ($columns as $old => $new) {
             $old = str_replace('_1','', $old);
             $value = $row->{$old};
@@ -172,7 +175,7 @@ class Connector
     {
         return [$column, fn ($status) => $status == 1 ? 'approved' : ($status == 2 || $status == 0 ? 'waiting' : 'rejected')];
     }
-    
+
 
     //this function is for student_course_registrations, approval_status column.
     protected function zeroIsInactive($column)
@@ -234,10 +237,10 @@ class Connector
 
     protected function courseExamType($column)
     {
-        return [$column, fn ($type) => $type == 1 ? 'midterm': 
-            ($type == 2 ? 'quiz': 
+        return [$column, fn ($type) => $type == 1 ? 'midterm':
+            ($type == 2 ? 'quiz':
             ($type == 3 ? 'project':
-            ($type == 4 ? 'term': 
+            ($type == 4 ? 'term':
             ($type == 5 ? 'lab':
             ($type == 6 ? 'final':'attendance')))))];
     }

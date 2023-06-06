@@ -28,11 +28,11 @@ class PrintController extends Controller
     public function studentCertificate(Student $student, $locale = 'en')
     {
         if($student->status === 'graduated' || $student->status === 'terminated') abort(403);
-        
+
         \App::setLocale($locale);
 
         $mpdf = Pdf::loadView('print.student_affairs.student_certificate', compact('student'));
-        
+
         return $mpdf->stream();
     }
 
@@ -70,7 +70,7 @@ class PrintController extends Controller
         \App::setLocale('sq');
 
         $department = $course->version->curriculaVersions()->first()->studyProgram->department;
-     
+
         $facultyName = $department->faculty->name;
 
         $departmentName = $department->name;
@@ -84,14 +84,14 @@ class PrintController extends Controller
         $hourCount = ($docType === 'seminar') ? $course->seminar_hour_per_week : (($docType === 'lab') ? $course->lab_hour_per_week : $course->lecture_hour_per_week);
 
         $mpdf = Pdf::loadView(
-            'print.courses.attendance_list', 
+            'print.courses.attendance_list',
             compact(
-                'course', 
-                'facultyName', 
-                'departmentName', 
-                'semesterName', 
-                'academicYear', 
-                'docType', 
+                'course',
+                'facultyName',
+                'departmentName',
+                'semesterName',
+                'academicYear',
+                'docType',
                 'hourCount'
             )
         );
@@ -102,7 +102,7 @@ class PrintController extends Controller
     public function examAttendanceList(Course $course, CourseExam $exam)
     {
         \App::setLocale('sq');
-        
+
         $studyProgram = $course->version->curriculaVersions()->first()->studyProgram;
 
         $facultyName = $studyProgram->department->faculty->name;
@@ -116,17 +116,17 @@ class PrintController extends Controller
         $academicYear = $semester->academicYear->name;
 
         $mpdf = Pdf::loadView(
-            'print.courses.exam_attendance_list', 
+            'print.courses.exam_attendance_list',
             compact(
-                'course', 
-                'exam', 
-                'facultyName', 
-                'departmentName', 
-                'semesterName', 
+                'course',
+                'exam',
+                'facultyName',
+                'departmentName',
+                'semesterName',
                 'academicYear'
             )
         );
-        
+
         return $mpdf->stream();
     }
 
@@ -169,7 +169,7 @@ class PrintController extends Controller
                 'secretaryName'
             )
         );
-        
+
         return $mpdf->stream();
     }
 }

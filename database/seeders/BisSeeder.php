@@ -64,7 +64,7 @@ class BisSeeder extends Seeder
             $fee_category->save();
         }
         \App\Connectors\UniversityFeeConnector::run();
-        \App\Connectors\SemesterConnector::run(); 
+        \App\Connectors\SemesterConnector::run();
         \App\Connectors\CourseConnector::run(500);
         \App\Connectors\StudentCourseConnector::run();
         \App\Connectors\StudentAdvisorConnector::run();
@@ -94,6 +94,7 @@ class BisSeeder extends Seeder
         \App\Connectors\StudentGraduationConnector::run();
         \App\Connectors\CourseAttendanceConnector::run();
         \App\Connectors\CourseAttendanceDetailConnector::run(3000);
+        \App\Connectors\CourseLanguagesConnector::run();
 
         \App\Models\Classroom::insert([
             ['name' => 'A201', 'type' => true, 'capacity'=> 35],
@@ -114,7 +115,7 @@ class BisSeeder extends Seeder
             ['name' => 'B208', 'type' => true, 'capacity'=> 22],
             ['name' => 'B109', 'type' => false, 'capacity'=> 12],
         ]);
-    
+
 
 
         \DB::connection('bis')->table('admission_form')->select('admission_form_id', 'interested_program_ids')->orderBy('admission_form_id')->each(function ($a) {

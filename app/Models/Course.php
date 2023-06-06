@@ -89,6 +89,12 @@ class Course extends Model
     /**
      * The personnel that belong to the course.
      */
+
+    public function languages(){
+        set_time_limit(1000);
+        return $this->hasMany(CourseLanguage::class);
+    }
+
     public function personnel()
     {
         return $this->hasManyThrough(Personnel::class, PersonnelCourse::class, 'course_id', 'id', 'id', 'personnel_id');
@@ -230,7 +236,7 @@ class Course extends Model
             return $syllabus->is_locked;
         }
     }
-    
+
     public function toSearchableArray(): array
     {
         return array_merge($this->only('id', 'code', 'name', 'name_en', 'semester_id', 'section_order'),
