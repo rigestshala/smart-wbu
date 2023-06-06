@@ -163,7 +163,7 @@ table td {
             </tr>
             <tr>
                 <th colspan="4" align="right">{{  Str::ucfirst( trans('course_descriptions.course_level') ) }}</th>
-                <td colspan="5">Master</td>
+                <td colspan="5">{{ ucfirst($course->version->level) }}</td>
             </tr>
             <!--
             <tr>

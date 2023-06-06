@@ -5,7 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
-
+use EvaluationSystem;
 
 
 
@@ -52,5 +52,30 @@ class StudentCourse extends Model
         }
     
         return $this->student->allCourseRegistrations()->where('created_at', '<', $this->created_at)->count() > 0;
+    }
+
+
+
+    public function calculateFinalGrade()
+    {
+        $exams = $this->course->exams;
+        $student = $this->student;
+        $overallPoints = 0;
+    
+        foreach ($exams as $exam) {
+            $points = $exam->getPointEffect($this->course, $student);
+            $overallPoints += $points;
+        }
+    
+        $letterGrade = EvaluationSystem::pointsToLetter($overallPoints, $student);
+    
+        return $letterGrade;
+    }
+
+
+
+    public function getFinalGradeAttribute()
+    {
+        return $this->calculateFinalGrade();
     }
 }

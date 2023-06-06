@@ -437,6 +437,12 @@
                         </a>
                     @endif
                 @endcan
+                @can('personnel')
+                    <a href="{{ route('grades.finalization') }}" class="text-gray-300 bg-slate-900 hover:bg-slate-800 hover:text-white group flex items-center px-2 py-2 text-sm font-medium rounded-lg">
+                        @svg('icons/book-open' , 'text-gray-400 group-hover:text-gray-300 mr-3 flex-shrink-0 h-6 w-6')
+                        Grades Finalization
+                    </a>
+                @endcan
             </nav>
         </div>
     </div>

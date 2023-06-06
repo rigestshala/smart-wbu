@@ -286,6 +286,14 @@ class Student extends Model
         return $this->hasMany(StudentCourseRegistration::class);
     }
 
+    public function getCurriculumAttribute()
+    {
+        return $this->studyProgram->curricula()
+            ->where('start_year', '<=', $this->reg_date->year)
+            ->orderBy('start_year', 'desc')
+            ->first();
+    }
+
     public function generateAttendancePercent($course)
     {
         $currentSemester = app('currentSemester'); 
@@ -306,6 +314,11 @@ class Student extends Model
         $attendancePercent = round(($currentStudentAttendance / $maxPossibleAttendance) * 100, 2);
 
         return $attendancePercent;
+    }
+
+    public function hasSufficientAttendance($course)
+    {
+        return $this->generateAttendancePercent($course) >= config('app.min_participation_percent');
     }
 
 

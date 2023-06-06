@@ -17,7 +17,7 @@ class Pdf {
 
 	public function __construct($html = '', $config = [])
 	{
-		// $this->config = $config;
+		$this->config = $config;
 
 		// @see https://mpdf.github.io/reference/mpdf-functions/construct.html
 		$mpdf_config = [

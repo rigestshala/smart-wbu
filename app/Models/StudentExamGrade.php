@@ -17,4 +17,14 @@ class StudentExamGrade extends Model
         'grade_point',
         'student_attended',
     ];
+
+    public function student()
+    {
+        return $this->belongsTo(Student::class);
+    }
+
+    public function exam()
+    {
+        return $this->belongsTo(CourseExam::class, 'exam_id');
+    }
 }

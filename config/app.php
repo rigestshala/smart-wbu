@@ -192,6 +192,8 @@ return [
         // App\Providers\BroadcastServiceProvider::class,
         App\Providers\EventServiceProvider::class,
         App\Providers\RouteServiceProvider::class,
+        App\Providers\EvaluationServiceProvider::class,
+
 
     ],
 
@@ -210,6 +212,7 @@ return [
         // 'ExampleClass' => App\Example\ExampleClass::class,
         'Image' => Intervention\Image\Facades\Image::class,
         'Socialite' => Laravel\Socialite\Facades\Socialite::class,
+        'EvaluationSystem' => App\Facades\EvaluationSystem::class,
     ])->toArray(),
 
 ];

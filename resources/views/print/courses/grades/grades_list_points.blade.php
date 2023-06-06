@@ -135,12 +135,12 @@ div.sign .emptysign {
 </head>
 <body>
     <htmlpageheader name="header">
-        @include('print.courses.exam_grades.grades_list_points_header')
+        @include('print.courses.grades.grades_list_points_header')
     </htmlpageheader>
     <sethtmlpageheader name="header" value="on" show-this-page="1" />
     
     <htmlpagefooter name="footer">
-        @include('print.courses.exam_grades.grades_list_points_footer')
+        @include('print.courses.grades.grades_list_points_footer')
     </htmlpagefooter>
     <sethtmlpagefooter name="footer" value="on" />
 
