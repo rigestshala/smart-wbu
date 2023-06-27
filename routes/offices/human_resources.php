@@ -1,6 +1,7 @@
 <?php
 use App\Http\Controllers\PersonnelCourseController;
 use App\Http\Controllers\PersonnelController;
+use Illuminate\Support\Facades\Route;
 
 Route::resource('personnel', PersonnelController::class)
     ->only(['create', 'index', 'update', 'show']);

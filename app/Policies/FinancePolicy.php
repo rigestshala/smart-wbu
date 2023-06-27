@@ -51,7 +51,7 @@ class FinancePolicy
      * @param  \App\Models\StudentFinanceStatus  $studentFinanceStatus
      * @return \Illuminate\Auth\Access\Response|bool
      */
-    public function updateStatus(User $user, StudentFinanceStatus $studentFinanceStatus)
+    public function updateStatus(User $user, ?StudentFinanceStatus $studentFinanceStatus = null)
     {
         return $user->hasRoles(['bis_finance']);
     }

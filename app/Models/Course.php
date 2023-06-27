@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Facades\DB;
 use Laravel\Scout\Searchable;
 
 class Course extends Model
@@ -180,6 +181,82 @@ class Course extends Model
         return $this->syllabusEn()->where('lang_id', 2)->pluck('course_objective')->first();
     }
 
+
+    /**
+     * Define a relationship between Course and StudentExamGrade models.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany
+     */
+    public function studentExamGrades()
+    {
+        return $this->hasMany(StudentExamGrade::class);
+    }
+
+
+    /**
+     * Get the percentage of grades entered for a specific exam.
+     *
+     * @param int $examId The ID of the exam
+     * @return float The percentage of students with grades entered
+     */
+    public function getExamGradeStatusPercent($examId)
+    {
+        $existingStudentExamGradeNr = $this->studentExamGrades()
+            ->where('exam_id', $examId)
+            ->count();
+
+        $studentTotalNr = $this->students()->count();
+
+        $statusPercent = $existingStudentExamGradeNr / $studentTotalNr * 100;
+
+        return number_format($statusPercent, 2);
+    }
+
+
+    /**
+     * Check if the lecturer has started putting grades but has not finished yet.
+     *
+     * @return bool True if the lecturer has started but not finished, false otherwise
+     */
+    public function getLecturerHasNotFinishedGradesAttribute()
+    {
+        $exams = $this->exams()->get();
+
+        foreach ($exams as $exam) {
+            $statusPercent = $this->getExamGradeStatusPercent($exam->id);
+
+            if ($statusPercent > 0.00 && $statusPercent < 100.00) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+
+    /**
+     * Check if the lecturer has not started yet to put grades.
+     *
+     * @return bool True if the lecturer has not started, false otherwise
+     */
+    public function getLecturerHasNotStartedGradesAttribute()
+    {
+        $exams = $this->exams()->get();
+
+        foreach ($exams as $exam) {
+            $statusPercent = $this->getExamGradeStatusPercent($exam->id);
+
+            if ($statusPercent != 0.00) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+
+
+
     /**
      * Get the languages of the course in Albanian names.
      *
@@ -250,6 +327,23 @@ class Course extends Model
     {
         return $this->hasMany(CourseReference::class);
     }
+
+
+    /**
+     * Determine if the course is locked for PDF generation.
+     *
+     * @return bool  Indicates if the course is locked for PDF generation
+     */
+    public function getIsBlockedAttribute()
+    {
+        $records = DB::table('pdf_generation')
+            ->where('course_id', $this->id)
+            ->whereNull('deleted_at')
+            ->get();
+
+        return $records->isNotEmpty();
+    }
+
 
     public function getDurationHoursAttribute()
     {

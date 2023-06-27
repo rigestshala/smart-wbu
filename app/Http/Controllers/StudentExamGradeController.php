@@ -1,5 +1,6 @@
 <?php
 
+
 namespace App\Http\Controllers;
 
 use App\Models\Course;
@@ -7,6 +8,7 @@ use App\Models\CourseExam;
 use App\Models\Student;
 use App\Models\StudentExamGrade;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class StudentExamGradeController extends Controller
 {
@@ -21,7 +23,9 @@ class StudentExamGradeController extends Controller
     }
 
     public function show(Course $course, CourseExam $exam){
-        
+        if($course->is_blocked){
+            abort(403);
+        }
         return view('courses.grade.show', compact('course', 'exam'));
     }
 
@@ -30,6 +34,7 @@ class StudentExamGradeController extends Controller
         $data = $request->input('data');
 
         if ($data) {
+            DB::statement("SELECT setval('student_exam_grades_id_seq', (SELECT MAX(id) FROM student_exam_grades))"); //TODO: fix this
             foreach ($data as $studentID => $gradePoint) {
                 $student = Student::find($studentID);
                 $studentAttendancePercent = $student->generateAttendancePercent($course);
@@ -74,7 +79,6 @@ class StudentExamGradeController extends Controller
     }
 
     public function overall(Course $course){
-
         $students = $course->students->sortBy('fullname');
         $exams = $course->exams->sortByDesc('type');
         $examGrades = $exams->map(fn($e) => $e->grades()->with(['student', 'exam'])->get());

@@ -118,7 +118,7 @@ class Personnel extends Model
 
     public function courses()
     {
-        return $this->hasManyThrough(Course::class, PersonnelCourse::class, 'personnel_id', 'id', 'id', 'course_id')->where('courses.grades_finalized', 0);
+        return $this->hasManyThrough(Course::class, PersonnelCourse::class, 'personnel_id', 'id', 'id', 'course_id')->where('courses.grades_finalized', false);
     }
 
     public function studentAdvisors(): \Illuminate\Database\Eloquent\Relations\HasMany

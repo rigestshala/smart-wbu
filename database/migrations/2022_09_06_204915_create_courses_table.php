@@ -51,7 +51,7 @@ return new class extends Migration
             $table->tinyInteger('section_order')->default(1);
             $table->string('name_en', 200)->nullable();
             $table->smallInteger('old_id')->default(0);
-            $table->tinyInteger('grades_finalized')->default(0);
+            $table->boolean('grades_finalized')->default(false);
             $table->smallInteger('ref_id')->nullable();
             $table->smallInteger('version_id')->nullable();
             $table->boolean('is_locked')->nullable()->default(false);

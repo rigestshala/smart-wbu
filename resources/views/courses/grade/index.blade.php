@@ -8,6 +8,17 @@
             <h1 class="text-xl font-semibold text-gray-900">{{ $course->name }} - Grades</h1>
             <p class="hidden sm:block text-sm text-gray-700">Here you can enter and update points foreach student in every exam.</p>
         </div>
+        @if ($course->is_blocked)
+            <div class="flex p-4 my-4 text-sm text-yellow-800 border border-yellow-300 rounded-lg bg-yellow-50 dark:bg-gray-800 dark:text-yellow-300 dark:border-yellow-800" role="alert">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="flex-shrink-0 inline w-5 h-5 mr-3">
+                    <path fill-rule="evenodd" d="M12 1.5a5.25 5.25 0 00-5.25 5.25v3a3 3 0 00-3 3v6.75a3 3 0 003 3h10.5a3 3 0 003-3v-6.75a3 3 0 00-3-3v-3c0-2.9-2.35-5.25-5.25-5.25zm3.75 8.25v-3a3.75 3.75 0 10-7.5 0v3h7.5z" clip-rule="evenodd" />
+                </svg>
+                <span class="sr-only">Info</span>
+                <div>
+                    You have already finalized the semester grades for this course. Please contact the registrar's office to make changes.
+                </div>
+            </div>
+        @endif
         <div class="mt-2 flex flex-col">
             <div class="-my-2 -mx-4 overflow-x-auto sm:-mx-6 lg:-mx-8">
                 <div class="inline-block min-w-full py-2 align-middle md:px-6 lg:px-8">
@@ -50,13 +61,7 @@
                                         <td class="whitespace-nowrap p-4 text-sm text-gray-500">{{ $exam->over_point }}</td>
                                         <td class="whitespace-nowrap p-4 text-sm text-gray-500">
                                             @php
-                                                $existingStudentExamGradeNr = \App\Models\StudentExamGrade::where('course_id', $course->id)->where('exam_id', $exam->id)->count();
-
-                                                $studentTotalNr = $course->students->count();
-
-                                                $statusPercent = $existingStudentExamGradeNr / $studentTotalNr * 100;
-
-                                                $statusPercent = number_format($statusPercent, 2); 
+                                                $statusPercent = $course->getExamGradeStatusPercent($exam->id);
                                             @endphp
                                             @if ($statusPercent >= 0.00 && $statusPercent <= 40.00)  
                                                 <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800"> {{ $statusPercent }} % entered </span>
@@ -65,13 +70,19 @@
                                             @elseif ($statusPercent = 100.00)
                                                 <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800"> {{ $statusPercent }} % entered </span>
                                             @endif
-                                        
                                         </td>
-                                        <td class="whitespace-nowrap py-4 text-sm text-gray-500 text-center">
-                                            @if (!$exam->over_point)
-                                                <a href="#" class="text-red-500 font-semibold">Eval. percent or scale cannot be zero!</a>  
+                                        <td class="whitespace-nowrap py-4 text-gray-500 text-center">
+                                            @if ($course->is_blocked)
+                                                <a href="{{ route('print.gradesListPoints', [$course->id, $exam->id]) }}" target="blank" class="inline-flex items-center gap-x-1.5 rounded-md bg-slate-600 px-2.5 py-1.5 text-xs font-semibold text-white shadow-sm hover:bg-slate-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-600">
+                                                    @svg('icons/pdf', '-ml-0.5 h-4 w-4')
+                                                    List of points
+                                                </a>
                                             @else
-                                                <a href="{{ route('course.grade.show', [$course->id, $exam->id]) }}" class="text-blue-700 hover:underline">Enter/Update Grades</a>
+                                                @if (!$exam->over_point)
+                                                    <a href="#" class="text-red-500 text-sm font-semibold">Eval. percent or scale cannot be zero!</a>  
+                                                @else
+                                                    <a href="{{ route('course.grade.show', [$course->id, $exam->id]) }}" class="text-blue-700 text-sm hover:underline">Enter/Update Grades</a>
+                                                @endif
                                             @endif
                                         </td>
                                     </tr>

@@ -66,14 +66,14 @@ class Connector
             \DB::table($localTable)->insert($translatedRows);
         });
 
-        if($this->model?->primaryKey !== null){
-            $nextId = \DB::table($localTable)->max($this->model->primaryKey) + 1;
+        // if($this->model?->primaryKey !== null){
+        //     $nextId = \DB::table($localTable)->max($this->model->primaryKey) + 1;
 
-            \DB::update(
-                \DB::raw("ALTER SEQUENCE {$localTable}_id_seq RESTART WITH {$nextId}")
-            );
+        //     \DB::update(
+        //         \DB::raw("ALTER SEQUENCE {$localTable}_id_seq RESTART WITH {$nextId}")
+        //     );
 
-        }
+        // }
     }
 
     protected function modifyQuery($query)

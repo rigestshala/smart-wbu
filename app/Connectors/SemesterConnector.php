@@ -4,10 +4,10 @@ namespace App\Connectors;
 
 class SemesterConnector extends Connector
 {
-    protected function modifyQuery($query)
-    {
-        return $query->whereIn('semester_type', [1, 2]);
-    }
+    // protected function modifyQuery($query)
+    // {
+    //     return $query->whereIn('semester_type', [1, 2]);
+    // }
     public function columnMap()
     {
         return [

@@ -2,14 +2,15 @@
 
 namespace App\Models;
 
-use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 use Illuminate\Database\Eloquent\Casts\Attribute;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
-
+use Illuminate\Support\Facades\DB;
 
 class User extends Authenticatable
 {
@@ -59,12 +60,12 @@ class User extends Authenticatable
             $roles = [];
         } else if (get_class($this->person) == Personnel::class) {
 
-            $positions = \DB::table('personnel_appointments')
+            $positions = DB::table('personnel_appointments')
                 ->where('personnel_id', $this->person->id)
                 ->where([['start_date', '<',  'now()'], ['end_date', '>', 'now()'],])
                 ->pluck('personnel_role_id')->toArray();
 
-            $roles = \DB::table('personnel_roles')->whereIn('id', $positions)->pluck('bis_role_key')->toArray();
+            $roles = DB::table('personnel_roles')->whereIn('id', $positions)->pluck('bis_role_key')->toArray();
         } else {
             $roles = ['student'];
         }
@@ -96,13 +97,29 @@ class User extends Authenticatable
     public function getIsStudentAttribute(){
         return $this->person_type === "App\Models\Student";
     }
-    public function getBisAdmissionAttribute(){
+    public function getIsLecturerAttribute(){
+        return $this->hasRoles(['bis_academic_lecturer']);
+    }
+    public function getIsAdmissionAttribute(){
         return $this->hasRoles(['bis_admission']);
     }
-    public function getBisStudentAffairsAttribute(){
+    public function getIsStudentAffairsAttribute(){
         return $this->hasRoles(['bis_student_affairs']);
     }
-    public function getBisFinanceAttribute(){
+    public function getIsFinanceAttribute(){
         return $this->hasRoles(['bis_finance']);
     }
+    public function getIsDepartmentHeadAttribute(){
+        return $this->hasRoles(['bis_department_head']);
+    }
+
+
+    /**
+     * Get the messages for the user suspended.
+     */
+    public function suspendedMessage(): HasOne
+    {
+        return $this->hasOne(StudentSuspendedMessage::class)->whereNull('deleted_at');
+    }
+    
 }

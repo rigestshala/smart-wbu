@@ -1,20 +1,30 @@
 <x-layout>
+<div x-data="main()" x-cloak>
+    {{-- <span x-text="JSON.stringify(isBlocked)"></span> --}}
     <div class="mx-4 sm:mx-0">
         <div class="sm:flex sm:items-center">
             <div class="sm:flex-auto">
                 <h1 class="text-xl font-semibold text-gray-900">{{ $course->code }} - Overall Semester Grades</h1>
-                <p class="mb-2 text-sm text-gray-700">A list of all the users in your account including their name, title, email and role.</p>
+                <p class="mb-2 text-sm text-gray-700">A list of all the students and their corresponding grades in <span class="font-semibold">{{ $course->name_en }}</span></p>
             </div>
             <div class="mt-4 sm:mt-0 sm:ml-16 sm:flex-none">
-                <a href="{{ route('print.gradesFinalEvaluation', $course->id) }}" target="blank" class="inline-flex items-center gap-x-1.5 rounded-md bg-slate-600 px-2.5 py-1.5 text-sm font-semibold text-white shadow-sm hover:bg-slate-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-600">
+                <a href="{{ route('print.gradesFinalEvaluation', $course->id) }}" target="blank" x-show="isBlocked" class="inline-flex items-center gap-x-1.5 rounded-md bg-slate-600 px-2.5 py-1.5 text-sm font-semibold text-white shadow-sm hover:bg-slate-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-600">
                     @svg('icons/pdf', '-ml-0.5 h-4 w-4')
                     Final Evaluation Table
                 </a>
-                @can('bis_student_affairs')
-                <button type="button" class="inline-flex items-center gap-x-1.5 rounded-md bg-blue-600 px-2.5 py-1.5 ml-1 text-sm font-semibold text-white shadow-sm hover:bg-blue-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600">
-                    @svg('icons/bookmark', '-ml-0.5 h-4 w-4')
-                    Finalize
-                </button>
+                @can('lecturer')
+                    <button x-on:click="finalizeGrades()" x-show="!isBlocked" class="inline-flex items-center gap-x-1.5 rounded-md bg-blue-600 px-2.5 py-1.5 ml-1 text-sm font-semibold text-white shadow-sm hover:bg-blue-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600">
+                        @svg('icons/bookmark', '-ml-0.5 h-4 w-4')
+                        Finalize grades
+                    </button>
+                @endcan
+                @can('student_affairs')
+                    @if (!$course->grades_finalized)
+                    <button type="button" class="inline-flex items-center gap-x-1.5 rounded-md bg-blue-600 px-2.5 py-1.5 ml-1 text-sm font-semibold text-white shadow-sm hover:bg-blue-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600">
+                        @svg('icons/bookmark', '-ml-0.5 h-4 w-4')
+                        Finalize
+                    </button>
+                    @endif
                 @endcan
             </div>
         </div>
@@ -92,11 +102,35 @@
             </div>
         </div>
     </div>
-
-
-
-
-
-  
-  
+<script>
+    function main() {
+        return {
+            courseId: {{ Js::from($course->id) }},
+            isBlocked: {{ Js::from($course->isBlocked) }},
+            loading: false,
+            finalizeGrades() {
+                this.loading = true;
+                axios.get("{{ url(route('course.finalize', ['course' => $course->id])) }}")
+                .then(response => {
+                    this.loading = false
+                    this.isBlocked = true
+                    Swal.fire({
+                        toast: true,
+                        icon: 'success',
+                        position: 'top-end',
+                        timer: 2000,
+                        timerProgressBar: true,
+                        showConfirmButton: false,
+                        title: response.data.message,
+                    })
+                })
+                .catch(error => {
+                    // Handle the error
+                    console.error(error);
+                });
+            }
+        };
+    }
+</script>
+</div>
 </x-layout>

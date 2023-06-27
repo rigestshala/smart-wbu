@@ -54,6 +54,26 @@ class StudentCourse extends Model
         return $this->student->allCourseRegistrations()->where('created_at', '<', $this->created_at)->count() > 0;
     }
 
+    /**
+     * Determines if the course is attended by the student or not.
+     * TODO: fix this function
+     */
+    public function getIsAttendedAttribute()
+    {
+        $course = $this->course;
+        $student = $this->student;
+
+        // Calculate the attendance percentage
+        $attendancePercent = $student->generateAttendancePercent($course);
+
+        // Check if the attendance percentage is over 70%
+        $isAttended = $attendancePercent >= 70;
+
+        return $isAttended;
+    }
+
+
+
 
 
     public function calculateFinalGrade()

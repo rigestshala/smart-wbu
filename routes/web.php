@@ -25,6 +25,7 @@ use App\Http\Controllers\FeeController;
 use App\Http\Controllers\EvaluationController;
 use App\Http\Controllers\FinanceController;
 use App\Http\Controllers\LanguageController;
+use App\Http\Controllers\Personnel\Lecturer\CourseFinalize as CourseFinalize;
 use App\Http\Controllers\Personnel\Lecturer\Courses;
 use App\Http\Controllers\PrintController;
 use App\Http\Controllers\StudyProgramController;
@@ -44,6 +45,7 @@ use App\Http\Controllers\Personnel\StudentAffairs\Student\Edit as StudentEdit;
 use App\Http\Controllers\Personnel\StudentAffairs\Student\Show as StudentShow;
 use App\Http\Controllers\Personnel\StudentAffairs\Student\Update as StudentUpdate;
 use App\Http\Controllers\Personnel\StudentAffairs\GradesFinalization as GradesFinalization;
+use App\Http\Controllers\Personnel\StudentAffairs\CourseUnblock as CourseUnblock;
 use App\Http\Controllers\StudentExamGradeController;
 use Illuminate\Support\Facades\Auth;
 use Intervention\Image\Facades\Image;
@@ -83,7 +85,8 @@ Route::middleware(['auth'])->group(function () {
   Route::get('student/{id}/edit', StudentEdit::class)->name('student.edit');
   Route::patch('student/{id}/update', StudentUpdate::class)->name('student.update');
   Route::get('student/{student}', StudentShow::class)->name('student.show');
-  Route::get('student_affairs/semester/grades', GradesFinalization::class)->name('grades.finalization');
+  Route::get('student_affairs/semester/{id}/grades', GradesFinalization::class)->name('grades.finalization');
+  Route::get('student_affairs/course/{id}/unblock', CourseUnblock::class)->name('course.unblock');
 
   Route::get('/student/{admission}/register/', [StudentController::class, 'create'])->name('student.register');
   Route::post('/student/store/{admission}', [StudentController::class, 'store'])->name('student.store');
@@ -91,6 +94,7 @@ Route::middleware(['auth'])->group(function () {
   Route::get('/student/{id}/program-courses', [StudentController::class, 'programCourses'])->name('student.program.courses');
 
   include( base_path('./routes/offices/human_resources.php') );
+  include( base_path('./routes/personnel/department_head.php') );
 
   // Admissions
   Route::resource('admissions', AdmissionController::class)
@@ -116,6 +120,8 @@ Route::middleware(['auth'])->group(function () {
 
   Route::get('finance/students', [FinanceController::class, 'students'])->name('finance.students');
   Route::post('finance-status/{student}/update', [FinanceController::class, 'updateStatus'])->name('finance.status.update');
+  Route::post('finance/students/update-multiple', [FinanceController::class, 'updateMultiple'])->name('students.update.multiple');
+  Route::post('finance/student/{student}/suspend', [FinanceController::class, 'suspendStudent'])->name('finance.student.suspend');
   Route::post('finance/students', [FinanceController::class, 'students'])->name('finance.search.students');
 
 
@@ -142,6 +148,7 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/{course}/exam/{exam}/grades', [StudentExamGradeController::class, 'show'])->name('grade.show');
     Route::get('/{course}/exam/grades/overall', [StudentExamGradeController::class, 'overall'])->name('grade.overall');
     Route::patch('/{course}/exam/{exam}/grades/update', [StudentExamGradeController::class, 'update'])->name('grade.update');
+    Route::get('/{course}', CourseFinalize::class)->name('finalize');
 
     // Route::get('/', [CourseController::class, 'index'])->name('index');
 

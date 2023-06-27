@@ -45,7 +45,7 @@ class CourseConnector extends Connector
             'course_classroom_hours' => 'classroom_hours',
             'course_name_en' => 'name_en',
             'old_id' => 'old_id',
-            'grades_finalized' => 'grades_finalized',
+            'grades_finalized' => $this->zeroIsFalse('grades_finalized'),
             'ref_id' => 'ref_id',
             'version_id' => 'version_id',
             'is_locked' => 'is_locked',

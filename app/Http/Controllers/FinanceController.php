@@ -58,4 +58,47 @@ class FinanceController extends Controller
         
         return response()->json(['type' => 'success', 'title' => 'Updated successfully']);
     }
+
+    public function updateMultiple(Request $request)
+    {
+        $studentIds = $request->input('studentIds');
+        $status = $request->input('status');
+
+        $this->authorize('status.update');
+
+        // Update the student finance statuses
+        StudentFinanceStatus::whereIn('student_id', $studentIds)->update(['status' => $status]);
+
+        // Return a response indicating success
+        return response()->json(['type' => 'success', 'title' => 'All updated successfully']);
+    }
+
+
+    public function suspendStudent(Request $request, $studentId)
+    {
+
+        $student = Student::findOrFail($studentId);
+        $user = $student->user;
+        $suspensionMessage = $request->input('suspensionMessage');
+
+        if (!$user->is_student || $student->status !== 'ongoing') {
+            return response()->json(['type' => 'error', 'title' => 'Unauthorized action']);
+        }
+
+        if ($suspensionMessage != null){
+            $user->active = false;
+            $user->suspendedMessage()->create([
+                'user_id' => $user->id,
+                'text'    => $suspensionMessage
+            ]);
+        } else {
+            $user->active = true;
+            $user->suspendedMessage()->delete();
+        }
+
+        $user->save();
+
+        // Return a response indicating success
+        return response()->json(['type' => 'success', 'title' => 'Updated successfully']);
+    }
 }

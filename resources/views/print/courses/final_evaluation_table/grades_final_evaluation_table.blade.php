@@ -208,68 +208,48 @@ div.sign .emptysign {
             <th>Nota shkronjë</th>
         </tr>
         </thead>
-    </table>
-
-    <table class="list">
         
         @php $count = 1 @endphp
-        @foreach ($students as $student)
+
+        @foreach ($students as $index => $student)
             <tr>
                 <td>{{ $count }}</td>
                 <td>{{ $student->number }}</td>
                 <td>{{ $student->fullname }}</td>
-                @foreach ($exams as $exam)
+                @foreach ($examGrades as $grades)
                     @php
                         $grade = '';
                         $class = '';
-                        if ($student['grades']['exam_'.$exam['exam_id']]['grade'] === null) {
+                        $studentGrade = $grades->where('student_id', $student->id)->first();
+    
+                        if ($studentGrade === null || $studentGrade->grade_point === null) {
                             $grade = '?';
                             $class = 'empty';
-                        } elseif ($student['grades']['exam_'.$exam['exam_id']]['grade_type'] == 2) {
-                            $grade = $student['grades']['exam_'.$exam['exam_id']]['grade_letter'];
+                        } elseif ($studentGrade->grade_type === false) {
+                            $grade = $studentGrade->grade_point;
                             $class = 'warn';
                         } else {
-                            $grade = $student['grades']['exam_'.$exam['exam_id']]['grade'];
+                            $grade = $studentGrade->grade_point;
                             $class = 'ok';
                         }
                     @endphp
                     <td class="{{ $class }}">{{ $grade }}</td>
                 @endforeach
-
                 <td class="sp">
-                    @if ($student['overall']['grade_type'] == 1)
-                        @if ($student['overall']['grade'] !== null)
-                            {{ number_format($student['overall']['grade'], 2) }}
-                        @else
-                            ?
-                        @endif
-                    @elseif ($student['overall']['grade_type'] == 2)
-                        @if ($student['overall']['grade_letter'] !== null)
-                            -
-                        @else
-                            ?
-                        @endif
+                    @if ($studentOverallPoints[$student->id])  
+                        {{ number_format($studentOverallPoints[$student->id], 2) }}
+                    @else
+                    ?
                     @endif
                 </td>
                 <td class="sp">
-                    @if ($student['overall']['grade_type'] == 1)
-                        @if ($student['overall']['grade'] !== null)
-                            {{ $student['overall']['grade_letter'] }}
-                        @else
-                            ?
-                        @endif
-                    @elseif ($student['overall']['grade_type'] == 2)
-                        @if ($student['overall']['grade_letter'] !== null)
-                            {{ $student['overall']['grade_letter'] }}
-                        @else
-                            ?
-                        @endif
-                    @endif
-                    @if ($student['is_repeat'] == true) (R)@endif
+                    TODO
+                    @if ($student->isRepeat) (R)@endif
                 </td>
             </tr>
             @php $count++; @endphp
         @endforeach
+        
 
     </table>
 

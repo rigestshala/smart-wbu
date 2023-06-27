@@ -238,7 +238,7 @@
                     Dashboard
                 </a>
 
-                @can('bis_student_affairs')
+                @can('student_affairs')
                 <div x-data="{
                     open: true,
                     studentUri: {{ Js::from(request()->routeIs('student*')) }},
@@ -285,7 +285,7 @@
                 </div>
                 @endcan
 
-                @can('bis_admission')
+                @can('admission')
                 <div x-data="{open:false}" class="block" x-cloak>
                     <div class="text-gray-300 bg-slate-900 hover:bg-slate-800 hover:cursor-pointer hover:text-white group flex items-center px-2 text-sm font-medium rounded-lg">
                         <button x-on:click="open=!open" class="flex flex-grow items-center justify-between py-2">
@@ -313,6 +313,15 @@
                 </div>
                 @endcan
 
+                @can('finance')
+                    <a href="{{ route('finance.students') }}"
+                        class="{{ request()->routeIs('finance.students*') ?
+                        'text-white bg-slate-900 bg-slate-800 border border-transparent hover:cursor-pointer group flex items-center px-2 py-2 text-sm font-medium rounded-lg' :
+                        'text-gray-300 bg-slate-900 hover:bg-slate-800 hover:cursor-pointer hover:text-white group flex items-center px-2 py-2 text-sm font-medium rounded-lg' }}">
+                        @svg('icons/users', 'text-gray-400 group-hover:text-gray-300 mr-3 flex-shrink-0 h-6 w-6')
+                        Students
+                    </a>
+                @endcan
                 @can('personnel')
                     <a href="{{ route('course.index') }}"
                         class="{{ request()->routeIs('course*') ?
@@ -342,7 +351,7 @@
                     </a>
                 @endcan
 
-                @can('bis_student_affairs')
+                @can('student_affairs')
                     <a href="{{ route('semester.index') }}"
                         class="{{ request()->routeIs('personnel*') ?
                         'text-white bg-slate-900 bg-slate-800 border border-transparent hover:cursor-pointer group flex items-center px-2 py-2 text-sm font-medium rounded-lg my-1' :
@@ -437,8 +446,14 @@
                         </a>
                     @endif
                 @endcan
-                @can('personnel')
-                    <a href="{{ route('grades.finalization') }}" class="text-gray-300 bg-slate-900 hover:bg-slate-800 hover:text-white group flex items-center px-2 py-2 text-sm font-medium rounded-lg">
+                @can('student_affairs')
+                    <a href="{{ route('grades.finalization', app('currentSemester')->id) }}" class="text-gray-300 bg-slate-900 hover:bg-slate-800 hover:text-white group flex items-center px-2 py-2 text-sm font-medium rounded-lg">
+                        @svg('icons/book-open' , 'text-gray-400 group-hover:text-gray-300 mr-3 flex-shrink-0 h-6 w-6')
+                        Grades Finalization
+                    </a>
+                @endcan
+                @can('department_head')
+                    <a href="{{ route('dep_head.grades.finalization') }}" class="text-gray-300 bg-slate-900 hover:bg-slate-800 hover:text-white group flex items-center px-2 py-2 text-sm font-medium rounded-lg">
                         @svg('icons/book-open' , 'text-gray-400 group-hover:text-gray-300 mr-3 flex-shrink-0 h-6 w-6')
                         Grades Finalization
                     </a>
