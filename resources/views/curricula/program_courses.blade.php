@@ -43,7 +43,7 @@
                                 </tr>
                             @endforeach
                         @endif
-                        @php
+                        {{-- @php
                             $courses = $electiveCourses->get($semesterId) ?: [];
                         @endphp
                         @if (!is_null($courses))
@@ -59,7 +59,7 @@
                                     <td class="whitespace-nowrap px-2 py-2 text-sm text-gray-500">-</td>
                                 </tr>
                             @endforeach
-                        @endif
+                        @endif --}}
                     </tbody class="mb-6">
                     @endforeach
                 </table>

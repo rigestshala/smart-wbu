@@ -51,7 +51,7 @@
         </div>
     </div>
     
-    <div id="students">
+    <div id="students" class="mx-4 sm:mx-0">
         @include('finance.students.student-list')
     </div>
 

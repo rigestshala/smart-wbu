@@ -182,7 +182,7 @@ Route::middleware(['auth'])->group(function () {
 
 
 
-  Route::middleware(['student'])->group(function () {
+  Route::middleware(['student', 'student.account.status'])->group(function () {
     Route::get('course_registration', [App\Http\Controllers\Student\CourseRegistrationController::class, 'index'])->name('course.registration.index');
     Route::post('course_registration/store_course', [App\Http\Controllers\Student\CourseRegistrationController::class, 'storeCourse'])->name('course.registration.storeCourse');
     Route::delete('course_registration/{course}',[App\Http\Controllers\Student\CourseRegistrationController::class, 'destroy'])->name('course.registration.delete');
@@ -259,7 +259,7 @@ Route::prefix('{lang}/curriculums')->group(function(){
 
 
 
-Route::middleware(['student'])->name('student.')->group(function () {
+Route::middleware(['student', 'student.account.status'])->name('student.')->group(function () {
   Route::get('courses', StudentCourses::class)->name('courses');
   Route::get('student/course/{course}/syllabus', StudentCourseSyllabus::class)->name('course.syllabus');
   Route::get('student/course/{course}/attendance', StudentCourseAttendance::class)->name('course.attendance');

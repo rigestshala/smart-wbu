@@ -349,6 +349,7 @@ class Course extends Model
     {
         return $this->lecture_hour_per_week + $this->seminar_hour_per_week + $this->lab_hour_per_week;
     }
+
     public function getTotalWorkloadAttribute()
     {
         return (16 * $this->duration_hours)
@@ -359,11 +360,9 @@ class Course extends Model
                 + ($this->other_count * $this->other_hour);
     }
 
-    public function getSyllabusLockedAttribute()
+    public function getTotalLectureHoursAttribute()
     {
-        foreach ($this->syllabuses as $syllabus) {
-            return $syllabus->is_locked;
-        }
+        return 16 * $this->lecture_hour_per_week;
     }
 
     public function toSearchableArray(): array

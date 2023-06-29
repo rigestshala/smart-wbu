@@ -30,15 +30,16 @@ class StudyProgramController extends Controller
         $semesters = range(1, $semester_count);
         $semesters[] = 0;
 
-        $semesterCourses = $studyProgram->curricula->courses->groupBy('pivot.semester')->sortBy('created_at');
+        $semesterCourses = $studyProgram->curricula->courses->sortBy('code')->groupBy('pivot.semester');
         // dd($semesterCourses);
-        $electiveCourses = CurriculaDefinitionVersionCourse::query()
-            ->where('curricula_definition_version_id', $studyProgram->curricula->id)
-            ->whereNull('course_definition_version_id')
-            ->get()
-            ->groupBy('semester');
+        // $electiveCourses = CurriculaDefinitionVersionCourse::query()
+        //     ->where('curricula_definition_version_id', $studyProgram->curricula->id)
+        //     ->whereNull('course_definition_version_id')
+        //     ->get()
+        //     ->groupBy('semester');
+
         return view('curricula.program_courses',
-            compact('semester_count', 'semesterCourses', 'semesters', 'studyProgram', 'electiveCourses'));
+            compact('semester_count', 'semesterCourses', 'semesters', 'studyProgram'));
     }
     public function showCourseHistory($lang, StudyProgram $studyProgram, CourseDefinitionVersion $courseVersion){
 

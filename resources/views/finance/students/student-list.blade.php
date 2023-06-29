@@ -34,7 +34,7 @@
                               selectedStudent = {{ Js::from($student->load('nationality')) }}; 
                               selectedStudentNationality = {{ Js::from($student->nationality) }}; 
                               selectedStudentAdvisor = {{ Js::from($student->advisor->personnel) }};
-                              selectedStudentAccountStatus = {{ Js::from($student->user->active) }};"
+                              selectedStudentAccountStatus = {{ Js::from($student->user?->active) }};"
                               class="text-blue-700 hover:underline">
                               {{ $student->number }}
                       </button> 
