@@ -86,7 +86,7 @@
                                     <td class="whitespace-nowrap px-2 sm:px-0 py-4 text-center text-sm text-gray-600">{{  $grades->where('student_id', $student->id)->first()?->grade_point ?? "?" }}</td>
                                 @endforeach
 
-                                <td class="whitespace-nowrap px-2 sm:px-0 py-4 text-center font-medium text-sm text-gray-800 bg-yellow-100 border-x border-gray-200">{{  $sop[$student->id] ?? 'null' }} / 100</td>
+                                <td class="whitespace-nowrap px-2 sm:px-0 py-4 text-center font-medium text-sm text-gray-800 bg-yellow-100 border-x border-gray-200">{{ number_format($sop[$student->id], 2) ?? 'null' }} / 100</td>
                                 {{-- @php $points = $sop[$student->id] ?? throw new \Exception('Error 10111 - Contact IT Office') @endphp --}}
                                 @php
                                     $studentCourse = \App\Models\StudentCourse::where('student_id', $student->id)->where('course_id', $course->id)->first();

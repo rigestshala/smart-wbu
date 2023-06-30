@@ -321,6 +321,17 @@ class Student extends Model
         return $this->generateAttendancePercent($course) >= config('app.min_participation_percent');
     }
 
+    function getFinalGrades($course) {
+        $student = $this;
+        return $this->courses
+            ->groupBy('version_id')
+            ->get($course->version_id) 
+            ->map(  function($c) use ($student) {
+                return StudentFinalGrade::where(['student_id' => $student->id, 'course_id' => $c->id])->get(); 
+            })
+            ->flatteN()
+            ->sortByDesc('course_id');
+    }
 
     public function generate_email($year_orig, $count = 1)
     {

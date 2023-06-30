@@ -13,7 +13,7 @@ class StudentExamGradeConnector extends Connector
             'exam_id' => 'exam_id',
             'grade_point' => 'grade_point',
             'grade_type' => $this->zeroIsFalse('grade_type'),
-            'grade_letter' => 'grade_letter',
+            'grade_letter' => ['grade_letter', fn($g) => ($g === 'I' || $g === 'P') ? $g : null],
             'student_attended' => $this->zeroIsFalse('student_attended'),
             'deletedflag' => $this->trueIsNow('deleted_at'),
         ];

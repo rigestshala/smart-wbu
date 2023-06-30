@@ -20,7 +20,7 @@ return new class extends Migration
             $table->integer('exam_id')->unsigned();
             $table->tinyInteger('grade_point')->default(0);
             $table->boolean('grade_type')->default(true); //true => normal, false => special
-            $table->string('grade_letter', 4)->nullable(); 
+            $table->char('grade_letter', 1)->nullable();
             $table->boolean('student_attended')->default(true); //true => attended, false => not attended
 
             $table->timestamps();
