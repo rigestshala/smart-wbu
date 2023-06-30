@@ -10,7 +10,7 @@
 
 </head>
 <body class="h-full">
-  <section class="h-screen">
+  {{-- <section class="h-screen">
     <div class="w-full h-full">
       <div class="flex justify-center items-center flex-wrap h-full text-gray-800 bg-gray-50">
         <div class="md:w-6/12 lg:w-8/12">
@@ -119,85 +119,122 @@
         </div>
       </div>
     </div>
-  </section>
+  </section> --}}
 
-
-{{-- <div class="min-h-full flex relative">
-  <div class="flex-1 flex flex-col justify-center py-12 px-4 sm:px-6 lg:flex-none lg:px-20 xl:px-24">
+<div class="flex min-h-full">
+  <div class="flex flex-1 flex-col justify-center px-4 py-12 sm:px-6 lg:flex-none lg:px-20 xl:px-24">
     <div class="mx-auto w-full max-w-sm lg:w-96">
       <div>
-        <img src="{{ asset('logo-beder.png') }}" class="h-12 w-auto" alt="logo">
-        <h2 class="mt-6 text-3xl font-extrabold text-gray-900">Sign in to your account</h2>
-        <p class="mt-2 text-sm text-gray-600">
-          Or
-          <a href="#" class="font-medium text-indigo-600 hover:text-indigo-500"> start your 14-day free trial </a>
-        </p>
+        @svg('icons/logo-h', 'h-12 w-auto text-red-900')
+        <h2 class="mt-8 text-2xl font-bold leading-9 tracking-tight text-gray-900">Bedër Information System</h2>
+        {{-- <p class="mt-2 text-sm leading-6 text-gray-500">
+          Not a member?
+          <a href="#" class="font-semibold text-indigo-600 hover:text-indigo-500">Start a 14 day free trial</a>
+        </p> --}}
       </div>
 
-      <div class="mt-8">
-        <div>
-          <div>
-            <p class="text-sm font-medium text-gray-700">Sign in with</p>
-
-            <div class="mt-1">
-              <button type="submit" class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-red-900 hover:bg-red-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-600">Sign in with Bedër mail</button>
-            </div>
+      <div class="mt-10">
+        <a href="{{ route('redirectGoogleAuth') }}" class="flex w-full shadow-md items-center justify-center gap-3 rounded-md bg-red-800 hover:bg-red-700 px-3 py-1.5 text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D9BF0]">
+          @svg('icons/google', 'h-5 w-5')
+          <span class="text-sm font-semibold leading-6">Continue with Bedër mail</span>
+        </a>
+        <div class="relative mt-10">
+          <div class="absolute inset-0 flex items-center" aria-hidden="true">
+            <div class="w-full border-t border-gray-200"></div>
           </div>
-
-          <div class="mt-6 relative">
-            <div class="absolute inset-0 flex items-center" aria-hidden="true">
-              <div class="w-full border-t border-gray-300"></div>
-            </div>
-            <div class="relative flex justify-center text-sm">
-              <span class="px-2 bg-white text-gray-500"> Or continue with </span>
-            </div>
+          <div class="relative flex justify-center text-sm font-medium leading-6">
+            <span class="bg-white px-6 text-gray-900">Or continue with</span>
           </div>
         </div>
+      </div>
 
-        <div class="mt-6">
-          <form action="#" method="POST" class="space-y-6">
+      @if(session()->has('error'))
+        <div class="flex justify-between p-4 border border-red-500 bg-red-300 rounded-lg text-red-700 font-medium mt-4"
+            x-data="{show: true}"
+            x-init="setTimeout( ()=> {show = false}, 10000)"
+            x-transition.leave.fade
+            x-transition.enter.fade
+            x-show="show">
             <div>
-              <label for="email" class="block text-sm font-medium text-gray-700"> Email address </label>
-              <div class="mt-1">
-                <input id="email" name="email" type="email" autocomplete="email" required class="appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
-              </div>
+                <small>{{ Session::get('error') }}</small>
             </div>
-
-            <div class="space-y-1">
-              <label for="password" class="block text-sm font-medium text-gray-700"> Password </label>
-              <div class="mt-1">
-                <input id="password" name="password" type="password" autocomplete="current-password" required class="appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
-              </div>
+            <div @click="() => show = false">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 cursor-pointer" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
             </div>
-
-            <div class="flex items-center justify-between">
-              <div class="flex items-center">
-                <input id="remember-me" name="remember-me" type="checkbox" class="h-4 w-4 text-slate-900 focus:ring-slate-800 border-gray-300 rounded">
-                <label for="remember-me" class="ml-2 block text-sm text-gray-900"> Remember me </label>
+        </div>
+      @endif
+      <div class="mt-5">
+        <div>
+          <form action="{{ route('login') }}" method="POST" class="space-y-6">
+            @csrf
+            <div>
+              <label for="email" class="block text-sm font-medium leading-6 text-gray-900">Email address</label>
+              <div class="mt-2">
+                <input id="email" name="email" type="email" autocomplete="email" value="{{ old('email') }}" required class="block w-full rounded-md border-0 py-1.5 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6">
+                @error('email')
+                  <small class="font-bold text-red-500">
+                    {{ $message }}
+                  </small>
+                @enderror
               </div>
-              <div></div>
             </div>
 
             <div>
-              <button type="submit" class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-slate-900 hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-slate-500">Sign in</button>
+              <label for="password" class="block text-sm font-medium leading-6 text-gray-900">Password</label>
+              <div class="mt-2">
+                <input id="password" name="password" type="password" autocomplete="current-password" required class="block w-full rounded-md border-0 py-1.5 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6">
+                @error('password')
+                  <small class="font-bold text-red-500">
+                    {{ $message }}
+                  </small>
+                @enderror
+              </div>
+            </div>
+
+            <div  x-data="{show: false}"  x-cloak>
+              <div class="flex items-center justify-between">
+                <div class="flex items-center">
+                  <input id="remember-me" name="remember" {{ old('remember') ? 'checked' : '' }} type="checkbox" class="h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-600">
+                  <label for="remember-me" class="ml-3 block text-sm leading-6 text-gray-700">Remember me</label>
+                </div>
+
+                <div class="text-sm leading-6">
+                  <button type="button" x-on:click="show=true" class="font-semibold text-indigo-600 hover:text-indigo-500">Forgot password?</button>
+                </div>
+              </div>
+              <div x-init="setTimeout( ()=> {show = false}, 10000)"
+                x-transition.leave.fade
+                x-transition.enter.fade
+                x-show="show" class="flex p-4 my-4 text-sm text-yellow-800 border border-yellow-300 rounded-lg bg-yellow-50 dark:bg-gray-800 dark:text-yellow-300 dark:border-yellow-800" role="alert">
+                <ul class="list-disc pl-2.5">
+                  <li>Please sign in with your <span class="font-medium">Bedër email</span> and reset the password.</li>
+                  <li>If you have forgotten your Bedër email password, please contact the IT office.</li>
+                </ul>
+              </div>
+            </div>
+            <div>
+              <button type="submit" class="flex w-full shadow-md justify-center rounded-md bg-slate-900 px-3 py-1.5 text-sm font-semibold leading-6 text-white shadow-sm hover:bg-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-800">Sign in</button>
             </div>
           </form>
         </div>
       </div>
     </div>
-    <div class="mt-12 border-t border-gray-200 py-8 absolute inset-x-0 bottom-0">
-      <p class="text-sm sm:text-base text-gray-400 text-left pl-16 sm:pl-6 lg:pl-20 xl:pl-24">Copyright &copy; University College Bedër 2011-<span id="year"></span>.</p>
-    </div>
+    <footer class="flex justify-center text-xs leading-6 rounded-md bg-gray-100 py-2 mt-10">
+      <p class="text-gray-500">&copy; Bedër University College 2011-<span id="year"></span>.</p>
+    </footer>
   </div>
-  <div class="hidden lg:block relative w-0 flex-1">
-    <img class="absolute inset-0 h-full w-full object-cover" src="https://images.unsplash.com/photo-1505904267569-f02eaeb45a4c?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=1908&q=80" alt="">
+  <div class="relative hidden w-0 flex-1 lg:block">
+    {{-- <img class="absolute inset-0 h-full w-full object-cover" src="https://images.unsplash.com/photo-1496917756835-20cb06e75b4e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=1908&q=80" alt=""> --}}
+    <img class="absolute inset-0 h-full w-full object-cover" src="{{ asset('beder.jpg') }}" alt="">
   </div>
-</div>  --}}
+</div>
 
 
-  <script src="{{ asset('js/app.js') }}"></script>
-  <script>
-    document.getElementById("year").innerHTML = new Date().getFullYear();
-  </script>
+<script src="{{ asset('js/app.js') }}"></script>
+<script>
+  document.getElementById("year").innerHTML = new Date().getFullYear();
+</script>
 </body>
 </html>

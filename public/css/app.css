@@ -3360,6 +3360,9 @@ select{
 .h-9{
   height: 2.25rem;
 }
+.h-40{
+  height: 10rem;
+}
 .max-h-60{
   max-height: 15rem;
 }
@@ -3677,6 +3680,9 @@ select{
 .resize{
   resize: both;
 }
+.list-inside{
+  list-style-position: inside;
+}
 .list-none{
   list-style-type: none;
 }
@@ -3705,6 +3711,9 @@ select{
 }
 .grid-cols-7{
   grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+.grid-cols-2{
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 .flex-row{
   flex-direction: row;
@@ -4316,6 +4325,14 @@ select{
   --tw-bg-opacity: 1;
   background-color: rgb(29 78 216 / var(--tw-bg-opacity));
 }
+.bg-\[\#1D9BF0\]{
+  --tw-bg-opacity: 1;
+  background-color: rgb(29 155 240 / var(--tw-bg-opacity));
+}
+.bg-\[\#24292F\]{
+  --tw-bg-opacity: 1;
+  background-color: rgb(36 41 47 / var(--tw-bg-opacity));
+}
 .bg-opacity-75{
   --tw-bg-opacity: 0.75;
 }
@@ -4605,6 +4622,9 @@ select{
 .pl-11{
   padding-left: 2.75rem;
 }
+.pl-2\.5{
+  padding-left: 0.625rem;
+}
 .text-left{
   text-align: left;
 }
@@ -4702,6 +4722,9 @@ select{
 }
 .leading-9{
   line-height: 2.25rem;
+}
+.tracking-tight{
+  letter-spacing: -0.025em;
 }
 .text-gray-100{
   --tw-text-opacity: 1;
@@ -5383,6 +5406,11 @@ select{
   background-color: rgb(30 64 175 / var(--tw-bg-opacity));
 }
 
+.hover\:bg-indigo-500:hover{
+  --tw-bg-opacity: 1;
+  background-color: rgb(99 102 241 / var(--tw-bg-opacity));
+}
+
 .hover\:text-gray-700:hover{
   --tw-text-opacity: 1;
   color: rgb(64 64 64 / var(--tw-text-opacity));
@@ -5702,6 +5730,30 @@ select{
 
 .focus-visible\:outline-red-600:focus-visible{
   outline-color: #dc2626;
+}
+
+.focus-visible\:outline-indigo-600:focus-visible{
+  outline-color: #4f46e5;
+}
+
+.focus-visible\:outline-\[\#1D9BF0\]:focus-visible{
+  outline-color: #1D9BF0;
+}
+
+.focus-visible\:outline-\[\#24292F\]:focus-visible{
+  outline-color: #24292F;
+}
+
+.focus-visible\:outline-slate-500:focus-visible{
+  outline-color: #64748b;
+}
+
+.focus-visible\:outline-slate-700:focus-visible{
+  outline-color: #334155;
+}
+
+.focus-visible\:outline-slate-800:focus-visible{
+  outline-color: #1e293b;
 }
 
 .active\:bg-slate-800:active{
