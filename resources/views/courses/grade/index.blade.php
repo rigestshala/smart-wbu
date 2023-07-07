@@ -96,7 +96,11 @@
                                     <td class="whitespace-nowrap p-4 text-sm text-gray-500 font-semibold">100</td>
                                     <td class="whitespace-nowrap p-4 text-sm text-gray-500">-</td>
                                     <td class="whitespace-nowrap py-4 text-sm text-gray-500 text-center">
-                                        <a href="{{ route('course.grade.overall', $course->id) }}" class="text-red-700 hover:underline font-semibold">Semester Letter Grades</a>
+                                        @if ($course->lecturerHasNotFinishedGrades)
+                                            <p class="text-red-600 font-semibold">Missing grades !!!</p>
+                                        @else 
+                                            <a href="{{ route('course.grade.overall', $course->id) }}" class="text-red-700 hover:underline font-semibold">Semester Letter Grades</a>
+                                        @endif
                                     </td>
                                 </tr>
                             </tbody>

@@ -36,18 +36,24 @@ class StudentCourse extends Model
         return $this->belongsTo(Semester::class);
     }
 
+
     /**
      * Determines if the course is a repeat for the student.
      */
-    public function getIsRepeatAttribute()
+    public function getPreviousCourseRegistrationsAttribute()
     {
         $course = $this->course;
-        $courses = $this->student->courses()
+        return $this->student->courses()
             ->where('courses.version_id', $course->version_id)
             ->where('courses.id', '<>', $course->id)
-            ->pluck('courses.id');
-       
-        if (count($courses) === 0) {
+            ->orderByDesc('courses.id')
+            ->get();
+    }
+
+    public function getIsRepeatAttribute()
+    {
+        
+        if (count($this->previousCourseRegistrations) === 0) {
             return false;
         }
     
@@ -55,26 +61,60 @@ class StudentCourse extends Model
     }
 
 
-    public function calculateFinalGrade()
-    {
-        $exams = $this->course->exams;
-        $student = $this->student;
-        $overallPoints = 0;
+    // public function calculateFinalGrade()
+    // {
+    //     $exams = $this->course->exams;
+    //     $student = $this->student;
+    //     $overallPoints = 0;
     
-        foreach ($exams as $exam) {
-            $points = $exam->getPointEffect($this->course, $student);
-            $overallPoints += $points;
+    //     foreach ($exams as $exam) {
+    //         $points = $exam->getPointEffect($this->course, $student);
+    //         $overallPoints += $points;
+    //     }
+    
+    //     $letterGrade = EvaluationSystem::pointsToLetter($overallPoints, $student);
+    
+    //     return $letterGrade;
+    // }
+
+    public function getHasBeenAttendedAttribute()
+    {
+        if ($this->course->version->is_thesis || $this->isRepeat) {
+            return true;
         }
-    
-        $letterGrade = EvaluationSystem::pointsToLetter($overallPoints, $student);
-    
-        return $letterGrade;
+
+        if ($this->course->version->level === 'bachelor') {
+            return $this->attendancePercent >= config('app.attendance_required_percent_bachelor');
+        }
+        
+        return $this->attendancePercent >= config('app.attendance_required_percent_master');
     }
 
-
-
-    public function getFinalGradeAttribute()
+    public function getAttendancePercentAttribute()
     {
-        return $this->calculateFinalGrade();
+        $currentSemester = Semester::find($this->course->semester_id);
+        
+        $courseRegDate = $this->student->courseRegistrations()->where('semester_id', $currentSemester->id)->first()->created_at;
+
+        $weekCount = $currentSemester->weeks()->where('type', $this->student->studyProgram->type)->where('start_date', '>=', $courseRegDate)->count();
+
+        $maxPossibleAttendance = ($this->course->lecture_hour_per_week + $this->course->seminar_hour_per_week + $this->course->lab_hour_per_week) * $weekCount;
+
+        $attendances = $this->student->attendances()->where('course_id', $this->course->id)->get();
+
+        $currentStudentAttendance = 0;
+        foreach ($attendances as $attendance) {
+            $currentStudentAttendance += $attendance->lecture_hours + $attendance->seminar_hours + $attendance->lab_hours;
+        }
+     
+        $attendancePercent = round(($currentStudentAttendance / $maxPossibleAttendance) * 100, 2);
+
+        return $attendancePercent;
     }
+
+    // public function getFinalGradeAttribute()
+    // {
+    //     return $this->calculateFinalGrade();
+    // }
+
 }

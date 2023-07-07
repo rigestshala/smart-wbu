@@ -36,7 +36,7 @@
                     <thead class="bg-gray-50">
                         <tr class="divide-x divide-gray-200">
                             <th colspan="3" scope="col" class="whitespace-nowrap px-3 py-2 text-left text-sm text-gray-900"></th>
-                            @foreach($exams as $exam)
+                            @foreach($course->exams as $exam)
                                 <th scope="col" class="whitespace-nowrap px-2 sm:px-0 py-2 text-center text-sm font-normal text-gray-900">{{ $exam->order }}. {{ ucfirst($exam->type) }} (<span class="font-medium">{{  $exam->percent }}%</span>)</th>
                             @endforeach
                             <th colspan="2" class="whitespace-nowrap px-2 sm:px-0 py-2 text-center text-sm font-normal text-gray-900">Semester Grade</th>
@@ -45,16 +45,15 @@
                             <th scope="col" class="whitespace-nowrap px-3 py-2 text-left text-sm font-normal text-gray-900 border-t border-gray-200">No</th>
                             <th scope="col" class="whitespace-nowrap py-2 pl-2 text-left text-sm font-normal text-gray-900">Name & No</th>
                             <th scope="col" class="whitespace-nowrap px-3 py-2 text-left text-sm font-normal text-gray-900">Attendance</th>
-                            @foreach($exams as $exam)
+                            @foreach($course->exams as $exam)
                                 <th scope="col" class="whitespace-nowrap px-2 sm:px-0 py-2 text-center text-sm font-normal text-gray-900">Points/{{ $exam->over_point }}</th>
                             @endforeach
                             <th class="whitespace-nowrap px-2 sm:px-0 py-2 text-center text-sm font-medium text-gray-900">Point</th>
                             <th class="whitespace-nowrap px-2 py-2 text-center text-sm font-medium text-gray-900">Letter</th>
-
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-gray-200 bg-white">
-                        @foreach($students as $key => $student)
+                        @foreach($allData as $key => $student)
                             <tr>
                                 <td class="whitespace-nowrap pl-3 py-4 text-sm text-gray-500">
                                     <span class="inline-flex text-xs font-semibold leading-5 text-gray-800">{{ $loop->iteration }}</span>
@@ -62,37 +61,29 @@
                                 <td class="whitespace-nowrap py-4 pl-1 text-sm sm:pl-2">
                                     <div class="flex items-center">
                                         <div class="h-10 w-10 flex-shrink-0">
-                                            <img class="rounded" src="https://bis.beder.edu.al/content/photos/students/thumb/{{ $student->photo }}" alt="">
+                                            <img class="rounded" src="https://bis.beder.edu.al/content/photos/students/thumb/{{ $student['photo'] }}" alt="">
                                         </div>
                                         <div class="ml-4">
-                                            <div class="font-medium text-gray-900"> {{ $student->fullname }}</div>
-                                            <div class="text-gray-500">{{ $student->number }}</div>
+                                            <div class="font-medium text-gray-900"> {{ $student['first_name'] }} {{ $student['last_name'] }}</div>
+                                            <div class="text-gray-500">{{ $student['number'] }}</div>
                                         </div>
                                     </div>
                                 </td>
                                 <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
                                     <span class="inline-flex rounded-full px-2 text-xs font-semibold leading-5 
-                                        @if($student->attendance_percent >= config('app.min_participation_percent')) 
-                                            bg-green-100 text-green-800 
-                                        @elseif($student->attendance_percent >= 50 && $student->attendance_percent < config('app.min_participation_percent'))
-                                            bg-yellow-100 text-yellow-800
-                                        @else
-                                            bg-red-100 text-red-800
-                                        @endif">
-                                        {{ $student->attendance_percent }} %
+                                        @if($student['has_attended_course']) bg-green-100 text-green-800 @else bg-red-100 text-red-800 @endif">
+                                        {{ $student['attendance'] }} %
                                     </span>
                                 </td>
-                                @foreach($examGrades as $index => $grades)
-                                    <td class="whitespace-nowrap px-2 sm:px-0 py-4 text-center text-sm text-gray-600">{{  $grades->where('student_id', $student->id)->first()?->grade_point ?? "?" }}</td>
+                                @foreach($student['exams'] as $index => $exam)
+                                    @if ($exam->grades->first()->grade_letter === 'NA')
+                                        <td class="whitespace-nowrap px-2 sm:px-0 py-4 bg-red-100 border border-white text-center text-sm text-gray-600">NA</td>
+                                    @else
+                                        <td class="whitespace-nowrap px-2 sm:px-0 py-4 text-center text-sm text-gray-600">{{  $exam->grades->first()->grade_point }}</td>
+                                    @endif
                                 @endforeach
-
-                                <td class="whitespace-nowrap px-2 sm:px-0 py-4 text-center font-medium text-sm text-gray-800 bg-yellow-100 border-x border-gray-200">{{ number_format($sop[$student->id], 2) ?? 'null' }} / 100</td>
-                                {{-- @php $points = $sop[$student->id] ?? throw new \Exception('Error 10111 - Contact IT Office') @endphp --}}
-                                @php
-                                    $studentCourse = \App\Models\StudentCourse::where('student_id', $student->id)->where('course_id', $course->id)->first();
-                                @endphp
-                                {{-- <td class="whitespace-nowrap px-2 py-4 text-center font-medium text-sm text-gray-800 bg-yellow-100">{{  EvaluationSystem::pointsToLetter($points, $student) }}</td> --}}
-                                <td class="whitespace-nowrap px-2 py-4 text-center font-medium text-sm text-gray-800 bg-yellow-100">{{  $studentCourse->final_grade }}</td>
+                                <td class="whitespace-nowrap px-2 sm:px-0 py-4 text-center font-medium text-sm text-gray-800 bg-yellow-100 border-x border-gray-200">{{ $student['overall']['points'] }} / 100</td>
+                                <td class="whitespace-nowrap px-2 py-4 text-center font-medium text-sm text-gray-800 bg-yellow-100">{{  $student['overall']['grade_letter'] }}</td>
                             </tr>
                         @endforeach
                     </tbody>

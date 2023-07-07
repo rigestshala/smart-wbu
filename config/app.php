@@ -116,12 +116,14 @@ return [
     |--------------------------------------------------------------------------
     |
     | This value represents the minimum percentage of class participation required
-    | for students in a course. Students must attend at least 66.6% of the
-    | course lectures to meet the participation requirement.
+    | for students in a course. Students must attend at least 80% of the
+    | course lectures to meet the participation requirement for bachelor programs,
+    | and at least 70% for master programs.
     |
     */
 
-    'min_participation_percent' => 66.6,
+    'attendance_required_percent_bachelor' => 80.0,
+    'attendance_required_percent_master' => 70.0,
 
     /*
     |--------------------------------------------------------------------------

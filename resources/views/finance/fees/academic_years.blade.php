@@ -1,5 +1,5 @@
-<x-layout title="Fees">
-    <div class="relative overflow-x-auto shadow-md rounded-lg">
+<x-layout>
+    {{-- <div class="relative overflow-x-auto shadow-md rounded-lg">
         <table class="w-full text-sm text-left text-gray-50">
             <thead class="text-xs text-gray-100 uppercase bg-gray-500">
             <tr>
@@ -46,7 +46,7 @@
         <div class="p-5">
             {{ $academicYears->links() }}
         </div>
-    </div>
+    </div> --}}
 
     {{-- <div class="flex flex-col lg:flex-row">
         <div x-data="{ tab: window.location.hash ? window.location.hash.substring(1) : '2021-2022' }" 
@@ -95,4 +95,63 @@
             </div>
         </div>
     </div> --}}
+
+
+
+
+<!-- This example requires Tailwind CSS v2.0+ -->
+<div class="px-4 sm:px-0">
+    <div class="sm:flex sm:items-center">
+      <div class="sm:flex-auto">
+        <h1 class="text-xl font-semibold text-gray-900">Academic years</h1>
+        <p class="text-sm text-gray-700">A list of all the users in your account including their name, title, email and role.</p>
+      </div>
+      <div class="mt-4 sm:mt-0 sm:ml-16 sm:flex-none">
+        <button type="button" class="inline-flex items-center justify-center rounded-md border border-transparent bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 sm:w-auto">Add user</button>
+      </div>
+    </div>
+    <div class="-mx-4 mt-1 overflow-hidden shadow ring-1 ring-black ring-opacity-5 sm:-mx-6 md:mx-0 md:rounded-lg">
+      <table class="min-w-full divide-y divide-gray-300">
+        <thead class="bg-gray-50">
+          <tr>
+            <th scope="col" class="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-6">Name</th>
+            <th scope="col" class="hidden px-3 py-3.5 text-left text-sm font-semibold text-gray-900 lg:table-cell">Start date</th>
+            <th scope="col" class="hidden px-3 py-3.5 text-left text-sm font-semibold text-gray-900 sm:table-cell">End date</th>
+            <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Students</th>
+            <th scope="col" class="relative py-3.5 pl-3 pr-4 sm:pr-6">
+              <span class="sr-only">Edit</span>
+            </th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-200 bg-white">
+            @foreach($academicYears as $academicYear)
+                <tr>
+                    <td class="w-full max-w-0 py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:w-auto sm:max-w-none sm:pl-6">
+                    {{ $academicYear->name }}
+                    <dl class="font-normal lg:hidden">
+                        <dt class="sr-only">Start Date</dt>
+                        <dd class="mt-1 truncate text-gray-700">{{ $academicYear->start_date->format('d-m-Y') }}</dd>
+                        <dt class="sr-only sm:hidden">End date</dt>
+                        <dd class="mt-1 truncate text-gray-500 sm:hidden">{{ $academicYear->end_date->format('d-m-Y') }}</dd>
+                    </dl>
+                    </td>
+                    <td class="hidden px-3 py-4 text-sm text-gray-500 lg:table-cell">{{ $academicYear->start_date->format('d-m-Y') }}</td>
+                    <td class="hidden px-3 py-4 text-sm text-gray-500 sm:table-cell">{{ $academicYear->end_date->format('d-m-Y') }}</td>
+                    <td class="px-3 py-4 text-sm text-gray-500"><span class="inline-flex items-center rounded-md bg-green-100 px-2 py-1 text-xs font-medium text-green-700">{{ $academicYear->students->count() }}</span></td>
+                    <td class="py-4 pl-3 pr-4 text-right text-sm font-medium sm:pr-6">
+                        @if ( !($academicYear->fees())->exists() && $academicYear->students->count() == 0)
+                            <a href="{{ route('fees.create', $academicYear->id) }}" type="button" class="bg-blue-500 text-gray-50 rounded-lg py-1 px-3">Add fees</a>
+                        @else
+                            <a href="{{ route('fees.index', $academicYear->id) }}" class="text-indigo-600 hover:text-indigo-900">Fees<span class="sr-only">, Lindsay Walton</span></a>
+                        @endif
+                    </td>
+                </tr>
+            @endforeach
+        </tbody>
+      </table>
+      <div class="p-5">
+          {{ $academicYears->links() }}
+      </div>
+    </div>
+</div>
 </x-layout>

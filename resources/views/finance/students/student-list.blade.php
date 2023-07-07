@@ -33,7 +33,7 @@
                       <button @click="openRightSidebar=true; 
                               selectedStudent = {{ Js::from($student->load('nationality')) }}; 
                               selectedStudentNationality = {{ Js::from($student->nationality) }}; 
-                              selectedStudentAdvisor = {{ Js::from($student->advisor->personnel) }};
+                              selectedStudentAdvisor = {{ Js::from($student->advisor?->personnel) }};
                               selectedStudentAccountStatus = {{ Js::from($student->user?->active) }};"
                               class="text-blue-700 hover:underline">
                               {{ $student->number }}
@@ -68,7 +68,7 @@
                     <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $student->reg_date->year }}</td>
                       <td class="relative whitespace-nowrap py-4 pl-4 pr-4 text-right text-sm font-medium sm:pr-6">
                         @if ($student->status === 'ongoing' )
-                          <label x-data="{ checked: {{ Js::from($student->financeStatus->status) }} }" class="relative inline-flex items-center mr-5 cursor-pointer">
+                          <label x-data="{ checked: {{ Js::from($student->financeStatus?->status) }} }" class="relative inline-flex items-center mr-5 cursor-pointer">
                             <input type="checkbox" x-model="checked" @change="changeFinanceStatus($event, {{ $student->id }})" :data-student-id="{{ $student->id }}" class="sr-only peer">
                             <div class="w-11 h-6 bg-gray-200 rounded-full peer dark:bg-gray-700 peer-focus:ring-4 peer-focus:ring-green-300 dark:peer-focus:ring-green-800 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-green-600"></div>
                           </label>

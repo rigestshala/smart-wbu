@@ -27,7 +27,9 @@ public function calculate_overall_grades($course_id, $semester_id, $student_id=0
                                     '6'=>'final_percent',
                                     '7'=>'attendance_percent'
                                     );
-                $translation_map = array('1'=>'Gjysmë finale',
+                
+                // Duhet bërë tek resources/lang/
+                $translation_map = array('midterm'=>'Gjysmë finale',
                                     '2'=>'Kuize',
                                     '3'=>'Projekte',
                                     '4'=>'Projekte semestrale',
@@ -54,17 +56,21 @@ public function calculate_overall_grades($course_id, $semester_id, $student_id=0
 
                 $course = $this->db->query_one($sql, $hd);
 
+                // Master apo Bachelor?
                 $program_type_id = $this->get_course_program_type($course['course_code']);
 
+                // Këtë e ndryshojmë se kemi direkt tek course model
                 $thesis_courses = unserialize(THESIS_COURSES);
                 $course['is_thesis'] = false;
                 if (in_array(strtolower($course['course_code']), $thesis_courses)){
                     $course['program_type'] = 2;
                     $course['attendance_required'] = 0;
                     $course['is_thesis'] = true;
-                    $course['save_button'] = false;
+                    $course['save_button'] = false; // nuk e përdorim më. Përdorej për të ruajtur notën e tezës paraprakisht.
                 } else {
+                    
 
+                    // nuk e mbaj mend ku i ruajmë attendance requirements, po do sugjeroja tek conf/general ose diçka e ngjashme
                     if ($program_type_id==2){
                         $course['program_type'] = 2;
                         $course['attendance_required'] = ATTENDANCE_REQUIRED_PERCENT_MASTER;
@@ -74,6 +80,7 @@ public function calculate_overall_grades($course_id, $semester_id, $student_id=0
                     }
                 }
 
+                // nga studentcourse
                 $studentsdata   = $this->get_students($course_id, $semester_id, $student_id);
 
                 $student_obj    = new student();
@@ -85,8 +92,14 @@ public function calculate_overall_grades($course_id, $semester_id, $student_id=0
 
                     foreach($students_temp as $s){
 
+                        $s = [
+                            'grades'
+                            'attendance'
+                            'overall'
+                        ]
                         $se = array();
 
+                        // nuk ke pse i bën kështu, po si t'a shohësh ti të arsyeshme
                         foreach($exams as $k=>$e){
                             $se['exam_'.$e['exam_id']]['grade'] = null;
                             $se['exam_'.$e['exam_id']]['grade_letter'] = null;
@@ -104,6 +117,8 @@ public function calculate_overall_grades($course_id, $semester_id, $student_id=0
                         $s['attendance'] = $student_obj->get_course_attendance($course_id, $semester_id, $s['student_id']);
                         #$s['is_repeat'] = $student_obj->get_course_repeat_status($course_id, $semester_id, $s['student_id']);
 
+
+                        // initializimi bosh
                         $overall = array();
                         $overall['grade'] = null;
                         $overall['grade_letter'] = null;
@@ -130,7 +145,21 @@ public function calculate_overall_grades($course_id, $semester_id, $student_id=0
                                 $students[$g['student_id']]['is_repeat'] = $g['course_status']['is_repeat'];
                                 $students[$g['student_id']]['is_attended'] = $g['course_status']['attended'];
 
-                                if ($e['exam_type']==6 && $g['attendance']['percent']<$course['attendance_required'] && ($g['course_status']['is_repeat']==false || ($g['course_status']['is_repeat']==true && $g['course_status']['attended']==false))){
+                                if ($e['exam_type']==6 
+                                    && $g['attendance']['percent']<$course['attendance_required'] 
+                                    && ($g['course_status']['is_repeat']==false 
+                                    || ($g['course_status']['is_repeat']==true && $g['course_status']['attended']==false)) // ['attended'] është old attendance që bëmë dje
+                                ){
+
+                                    // NA ËSHTË TYPE 2 në student_final_grades:
+                                    // Përdor SQL mëposhtë për të parë të gjitha kombinimet e mundshme. 
+                                    // Mos mendo për notat U, S, EX, NI, T se disa nuk kanë më vlerë, disa vijnë më vonë.
+                                    // -- SQL --
+                                    // SELECT DISTINCT(grade_letter, grade_type) from student_final_grades where deletedflag = 0 group by (grade_letter, grade_type)
+                                    // -- END SQL --
+
+                                    // COMMENT: $s['overall']['all_na'] mbetet TRUE (jemi brenda një loop për të gjitha notat e studentit)
+
                                     $students[$g['student_id']]['overall']['grade'] = 0;
                                     $students[$g['student_id']]['overall']['grade_letter'] = 'NA';
                                     $students[$g['student_id']]['overall']['grade_type'] = 2;
@@ -138,16 +167,20 @@ public function calculate_overall_grades($course_id, $semester_id, $student_id=0
                                     $students[$g['student_id']]['grades']['exam_'.$e['exam_id']]['grade_type'] = 2;
                                     $students[$g['student_id']]['grades']['exam_'.$e['exam_id']]['grade_letter'] = 'NA';
                                 } else {
+                                    
                                     if ($g['grade']['student_attended']==='0' && $g['grade']['grade_point']!==null ) {
+                                       // COMMENT: $s['overall']['all_na'] mbetet TRUE 
                                         $students[$g['student_id']]['grades']['exam_'.$e['exam_id']]['grade'] = 0;
                                         $students[$g['student_id']]['grades']['exam_'.$e['exam_id']]['grade_type'] = 2;
                                         $students[$g['student_id']]['grades']['exam_'.$e['exam_id']]['grade_letter'] = 'NA';
                                     } elseif ($g['grade']['student_attended']===null && $g['grade']['grade_point']===null ) {
+                                        // COMMENT: $s['overall']['all_na'] BËHET FALSE!!! (edhe pse nota nuk ekziston)
                                         $students[$g['student_id']]['overall']['all_na'] = false; ##
                                         $students[$g['student_id']]['grades']['exam_'.$e['exam_id']]['grade'] = null;
                                         $students[$g['student_id']]['grades']['exam_'.$e['exam_id']]['grade_type'] = 1;
                                         $students[$g['student_id']]['grades']['exam_'.$e['exam_id']]['grade_letter'] = null;
-                                    } elseif ($g['grade']['grade_type']==2 && $g['grade']['grade_letter']!=null ) {
+                                    } elseif ($g['grade']['grade_type']==2 && $g['grade']['grade_letter']!=null ) { // I DHE P
+                                        // COMMENT: $s['overall']['all_na'] BËHET FALSE!!! (ka të paktën një notë JO NA)
                                         $students[$g['student_id']]['overall']['all_na'] = false; ##
                                         $students[$g['student_id']]['grades']['exam_'.$e['exam_id']]['grade'] = 0;
                                         $students[$g['student_id']]['grades']['exam_'.$e['exam_id']]['grade_type'] = 2;
@@ -155,7 +188,9 @@ public function calculate_overall_grades($course_id, $semester_id, $student_id=0
                                         $students[$g['student_id']]['overall']['grade'] = 0;
                                         $students[$g['student_id']]['overall']['grade_letter'] = $g['grade']['grade_letter'];
                                         $students[$g['student_id']]['overall']['grade_type'] = 2;
-                                    } else {
+                                    } else { // s'është as NA as I as P
+                                        // COMMENT: $s['overall']['all_na'] BËHET FALSE!!! (ka të paktën një notë JO NA)
+
 										#print_r($g);
                                         $students[$g['student_id']]['overall']['all_na'] = false; ##
                                         $students[$g['student_id']]['grades']['exam_'.$e['exam_id']]['grade'] = $g['grade']['grade_point'];
@@ -176,8 +211,12 @@ public function calculate_overall_grades($course_id, $semester_id, $student_id=0
                         }
                     }
 					foreach($students as $k=>$s){
-						if ($students[$s['student_id']]['overall']['all_na']==true) {
 
+                        // NËSE studenti i ka të gjitha notat e provimeve NA duhet të zgjedhim mes NA dhe F.
+                        // Nëse ka marrë pjesë në leksion herën e kaluar (është repeat) atëherë i vendosim F (ka ngelur provimet, po e ka frekuentuar)
+
+                        // KJO PJESA DUHET SQARUAR ME Administratën se ka paqartësi në si do sillemi në provime shtesë psh.
+						if ($students[$s['student_id']]['overall']['all_na']==true) {
                             if (($students[$s['student_id']]['is_repeat']==false || ($students[$s['student_id']]['is_repeat']==true && $students[$s['student_id']]['is_attended']==false))) {
                                 $students[$s['student_id']]['overall']['grade'] = 0;
                                 $students[$s['student_id']]['overall']['grade_letter'] = 'NA';
@@ -199,6 +238,8 @@ public function calculate_overall_grades($course_id, $semester_id, $student_id=0
                             $total_point = 0;
                             $has_grade = false;
 
+                            // LLOGARIT MESATAREN E PONDERUAR                            
+
                             foreach($s['grades'] as $y=>$g){
 
                                 if ($g['grade']!=null){
@@ -211,13 +252,14 @@ public function calculate_overall_grades($course_id, $semester_id, $student_id=0
                                 }
                             }
 
+                            // BËJ KONVERTIMIN e pikëve në notë. PËRDOR EvaluationSystem ;)
                             if ($has_grade && is_null($students[$x]['overall']['grade_letter'])){
                                 $students[$x]['overall']['grade'] = $total_point;
                                 $students[$x]['overall']['grade_letter'] = $this->point_to_grade($total_point, 'letter', $s['program_type_id'], $semester_id);
                                 $students[$x]['overall']['grade_over_four'] = $this->point_to_grade($total_point, 'number', $s['program_type_id'], $semester_id);
                             } else {
                                 if ($course['is_thesis']==true && !$has_grade && is_null($students[$x]['overall']['grade_letter'])){
-                                    $course['save_button'] = true;
+                                    $course['save_button'] = true; // nuk e përdorim më!
                                 }
                             }
 

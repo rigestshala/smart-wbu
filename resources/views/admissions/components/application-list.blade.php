@@ -138,7 +138,7 @@
                 </div>
             </div>
             <div class="mt-5 sm:mt-6">
-                <a x-bind:href="`/admission/application/create/${applicant.id}`" type="button" class="inline-flex justify-center w-full rounded-md border border-transparent shadow-sm px-4 py-2 bg-blue-600 text-base font-medium text-white hover:bg-blue-700 sm:text-sm">Send to admission</a>
+                <a x-bind:href="`/admission/application/${applicant.id}/create`" type="button" class="inline-flex justify-center w-full rounded-md border border-transparent shadow-sm px-4 py-2 bg-blue-600 text-base font-medium text-white hover:bg-blue-700 sm:text-sm">Send to admission</a>
             </div>
         </div>
         </div>

@@ -206,9 +206,9 @@ table.list tr.strikeout{
         @php $count = 1; @endphp
         @foreach($course->students->sortBy('fullname') as $student)
             {{-- TODO: check if student has repeated status for this course, also if course is thsesis. See old bis code. --}}
-            @if ($exam->type == 'final' && $student->generateAttendancePercent($course) < config('app.min_participation_percent'))  
+            @if ($exam->type == 'final' && $student->generateAttendancePercent($course) < config('app.attendance_required_percent_master'))  
              
-            @elseif ($exam->type == 'final' && $student->generateAttendancePercent($course) < config('app.min_participation_percent'))
+            @elseif ($exam->type == 'final' && $student->generateAttendancePercent($course) < config('app.attendance_required_percent_master'))
                 
             @else
                 @if ($student->financeStatus === true)

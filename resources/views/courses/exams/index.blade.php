@@ -122,12 +122,15 @@
                                            <span>----------</span>
                                         </div>
                                         @else
-                                        <select name="data[{{ $exam->id }}][over_point]" class="block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-xs rounded-md">
+                                        <select name="data[{{ $exam->id }}][over_point]" required class="block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-xs rounded-md">
                                             <option selected disabled>Select</option>
                                             @for ($maxPoints = 100; $maxPoints > 0; $maxPoints--) 
                                                 <option value="{{ $maxPoints }}" @if ($exam->over_point == $maxPoints) selected @endif>{{ $maxPoints }}</option>
                                             @endfor
                                         </select>
+                                        {{-- @error('data.over_point')
+                                            <div class="alert alert-danger">{{ $message }}</div>
+                                        @enderror --}}
                                         @endif
                                     </td>
                                     <td class="whitespace-nowrap py-4 pl-4 pr-1 text-xs text-gray-500">

@@ -11,7 +11,7 @@ use App\Models\StudyProgram;
 use App\Http\Requests\StudentPostRequest;
 use App\Models\StudentCardApplication;
 use Carbon\Carbon;
-use DB;
+use Illuminate\Support\Facades\DB;
 
 class StudentController extends Controller
 {
@@ -103,7 +103,6 @@ class StudentController extends Controller
 
     public function create(Admission $admission)
     {
-
         $student = new Student($admission->toArray());
         $student->languageInfo = $admission->languages;
         $student->highSchool = $admission->highSchool;
@@ -130,12 +129,11 @@ class StudentController extends Controller
     public function store(StudentPostRequest $request, PhotoSaverService $photoSaverService, Admission $admission)
     {
         $student = null;
-
         try {
-            DB::transaction(function () use ($request, $photoSaverService, $admission, &$student) {
+            \DB::transaction(function () use ($request, $photoSaverService, $admission, &$student) {
                 $student = $this->createStudentDetails($request, $admission);
                 $this->createStudentPhoto($request, $photoSaverService);
-    
+                
                 if ($admission->studyProgram->type === 'bachelor') {
                     $this->createDocuments($student, $request, 'bachelor');
                 } else if ($admission->studyProgram->type === 'master') {
@@ -185,10 +183,11 @@ class StudentController extends Controller
 
         $documentTypes = \DB::table('student_document_types')->select('id', 'name')->where('program_type', $program_type)->get();
 
+        DB::statement("SELECT setval('student_documents_id_seq', (SELECT MAX(id) FROM student_documents))");
         foreach ($documentTypes as $key => $documentType) {
             $student->documents()->create(['document_type_id' => $documentType->id]);
         }
-    
+
         $required_docs = $request->input('is_required');
     
         if ($required_docs) {

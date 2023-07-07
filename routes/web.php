@@ -95,6 +95,7 @@ Route::middleware(['auth'])->group(function () {
 
   include( base_path('./routes/offices/human_resources.php') );
   include( base_path('./routes/personnel/department_head.php') );
+  include( base_path('./routes/personnel/finance.php') );
 
   // Admissions
   Route::resource('admissions', AdmissionController::class)
@@ -110,7 +111,7 @@ Route::middleware(['auth'])->group(function () {
 
 
   // Finance
-  Route::resource('fees', FeeController::class)->only(['index', 'show']);
+  // Route::resource('fees', FeeController::class)->only(['index', 'show']);
   Route::get('/fees/create/{academicYear}', [FeeController::class, 'create'])->name('fees.create');
   Route::post('/fees/store/{id}', [FeeController::class, 'store'])->name('fees.store');
   Route::get('/fees/edit/{academicYear}', [FeeController::class, 'edit'])->name('fees.edit');
@@ -146,7 +147,7 @@ Route::middleware(['auth'])->group(function () {
 
     Route::get('/{course}/grades', [StudentExamGradeController::class, 'index'])->name('grade.index');
     Route::get('/{course}/exam/{exam}/grades', [StudentExamGradeController::class, 'show'])->name('grade.show');
-    Route::get('/{course}/exam/grades/overall', [StudentExamGradeController::class, 'overall'])->name('grade.overall');
+    Route::get('/{course}/exam/grades/overall', [StudentExamGradeController::class, 'calculateOverallGrades'])->name('grade.overall');
     Route::patch('/{course}/exam/{exam}/grades/update', [StudentExamGradeController::class, 'update'])->name('grade.update');
     Route::get('/{course}', CourseFinalize::class)->name('finalize');
 

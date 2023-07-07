@@ -36,6 +36,10 @@ class CourseExamController extends Controller
 
     public function update(Request $request, Course $course){
 
+        // $request->validate([
+        //     'data.over_point' => 'required|max:100',
+        // ]);
+
         $array = $request->input('data');
 
         foreach ($array as $examId => $data) {

@@ -288,7 +288,7 @@ class Student extends Model
 
     public function getCurriculumAttribute()
     {
-        return $this->studyProgram->curricula()
+        return $this->studyProgram->curriculums()
             ->where('start_year', '<=', $this->reg_date->year)
             ->orderBy('start_year', 'desc')
             ->first();
@@ -318,7 +318,10 @@ class Student extends Model
 
     public function hasSufficientAttendance($course)
     {
-        return $this->generateAttendancePercent($course) >= config('app.min_participation_percent');
+        if ($course->version->level === 'bachelor') {
+            return $this->generateAttendancePercent($course) >= config('app.attendance_required_percent_bachelor');
+        }
+        return $this->generateAttendancePercent($course) >= config('app.attendance_required_percent_master');
     }
 
     function getFinalGrades($course) {
@@ -329,7 +332,7 @@ class Student extends Model
             ->map(  function($c) use ($student) {
                 return StudentFinalGrade::where(['student_id' => $student->id, 'course_id' => $c->id])->get(); 
             })
-            ->flatteN()
+            ->flatten()
             ->sortByDesc('course_id');
     }
 

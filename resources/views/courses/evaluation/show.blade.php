@@ -178,6 +178,7 @@
                     course_id: {{ Js::from($course->id) }},
                     course_ects: {{ Js::from($course->ects) }},
                     courseIsLocked: {{ Js::from($course->is_locked) }},
+                    courseIsThesis: {{ Js::from($course->version->is_thesis) }},
                     showFinalizeModal(){ 
                         Swal.fire({
                         title: 'Finalize and lock evaluation?',

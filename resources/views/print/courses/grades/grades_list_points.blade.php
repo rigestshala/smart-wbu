@@ -214,7 +214,7 @@ div.sign .emptysign {
                 $student = $courseRegistration->student; 
                 $existingStudentExam = $student->examGrades->where('exam_id', $exam->id)->where('course_id', $course->id)->first();
             @endphp
-            @if ( $exam->type === 'final' && $student->generateAttendancePercent($course) < config('app.min_participation_percent') && 
+            @if ( $exam->type === 'final' && $student->generateAttendancePercent($course) < config('app.attendance_required_percent_master') && 
                     ( !$courseRegistration->isRepeat || ( $courseRegistration->isRepeat && !$existingStudentExam?->student_attended )) && 
                     !$course->version->is_thesis)
                 @continue
