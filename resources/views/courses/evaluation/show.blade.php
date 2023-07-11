@@ -56,12 +56,12 @@
             {
                 constructor(quantity = 0, percentage = 0)
                 {
-                    this.quantity = quantity
-                    this.percentage = percentage
+                    this.quantity = quantity;
+                    this.percentage = percentage;
                 }
 
                 get tot_percent(){
-                    return this.quantity * this.percentage 
+                    return this.quantity * this.percentage;
                 }
 
                 get tot_percent_text()
@@ -85,14 +85,14 @@
 
             class Evaluation
             {
-                constructor( course )
+                constructor( course, courseIsThesis )
                 {
-                    this.midterm = new EvaluationItem(course.midterm_count, course.midterm_percent)
-                    this.quiz = new EvaluationItem(course.quiz_count, course.quiz_percent)
-                    this.project = new EvaluationItem(course.project_count, course.project_percent)
-                    this.term_project = new EvaluationItem(course.term_project_count, course.term_project_percent)
-                    this.lab = new EvaluationItem(course.lab_count, course.lab_percent)
-                    this.class_participation = new EvaluationItem(course.attendance_count, course.attendance_percent)
+                    this.midterm = new EvaluationItem(course.midterm_count, course.midterm_percent);
+                    this.quiz = new EvaluationItem(course.quiz_count, course.quiz_percent);
+                    this.project = new EvaluationItem(course.project_count, course.project_percent);
+                    this.term_project = new EvaluationItem(course.term_project_count, course.term_project_percent);
+                    this.lab = new EvaluationItem(course.lab_count, course.lab_percent);
+                    this.class_participation = new EvaluationItem(course.attendance_count, course.attendance_percent);
                 }
 
                 get total()

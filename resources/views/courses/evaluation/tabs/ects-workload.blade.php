@@ -75,8 +75,8 @@
            </div>
            <div class="w-2/12">
                <select x-model="workload.final_examination.duration" name="final_hour" class="bg-gray-50 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5">
-                   <template x-for="i in 51">
-                       <option x-bind:value="i-1" x-bind:selected="i-1 == workload.final_examination.duration" x-text="i-1"></option>
+                   <template x-for="i in 50">
+                       <option x-bind:value="i" x-bind:selected="i == workload.final_examination.duration" x-text="i"></option>
                    </template>
                </select>
            </div>

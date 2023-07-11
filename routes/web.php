@@ -229,6 +229,10 @@ Route::get('student/certificate/{student}/{lang}', [PrintController::class, 'stu
 Route::get('student/course/descriptions/{student}/{lang}', [PrintController::class, 'studentCourseDesc'])
   ->where('lang', 'sq|en')
   ->name('print.courseDesc');
+
+Route::get('student/{student}/progress/report', [PrintController::class, 'progressReport'])
+  ->name('print.progressReport');
+  
 Route::get('course/{course}/syllabus/{lang}', [PrintController::class, 'courseSyllabus'])
   ->where('lang', 'sq|en')
   ->name('print.courseSyllabus');
@@ -244,6 +248,8 @@ Route::get('course/{course}/exam/{exam}/points-list', [PrintController::class, '
 
 Route::get('course/{course}/grades-final-evaluation', [PrintController::class, 'gradesFinalEvaluation'])
   ->name('print.gradesFinalEvaluation');
+
+
 
 
 Route::get('study-programs',[StudyProgramController::class, 'showPrograms'])->name('programs');

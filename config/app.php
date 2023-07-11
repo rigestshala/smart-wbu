@@ -122,7 +122,7 @@ return [
     |
     */
 
-    'attendance_required_percent_bachelor' => 80.0,
+    'attendance_required_percent_bachelor' => 70.0,
     'attendance_required_percent_master' => 70.0,
 
     /*

@@ -24,13 +24,15 @@ class EvaluationController extends Controller
 
     public function update(CourseEvaluationPostRequest $request, Course $course)
     {
-        // dd($request->input());
-        $sum = $request->get('midterm_count') * $request->get('midterm_percent') +
-            $request->get('quiz_count') * $request->get('quiz_percent') +
-            $request->get('project_count') * $request->get('project_percent') +
-            $request->get('term_project_count') * $request->get('term_project_percent') +
-            $request->get('lab_count') * $request->get('lab_percent') +
-            $request->get('attendance_count') * $request->get('attendance_percent');
+        $sum = 0;
+        if ( !$course->version->is_thesis ) {
+            $sum = $request->get('midterm_count') * $request->get('midterm_percent') +
+                $request->get('quiz_count') * $request->get('quiz_percent') +
+                $request->get('project_count') * $request->get('project_percent') +
+                $request->get('term_project_count') * $request->get('term_project_percent') +
+                $request->get('lab_count') * $request->get('lab_percent') +
+                $request->get('attendance_count') * $request->get('attendance_percent');
+        }
 
         if ($sum > 100) throw new \Exception('Total Evaluation Percent cannot be higher or equal to 100%!');
 

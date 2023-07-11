@@ -78,11 +78,20 @@
                                 @foreach($student['exams'] as $index => $exam)
                                     @if ($exam->grades->first()->grade_letter === 'NA')
                                         <td class="whitespace-nowrap px-2 sm:px-0 py-4 bg-red-100 border border-white text-center text-sm text-gray-600">NA</td>
+                                    @elseif ($exam->grades->first()->grade_letter === 'P' || $exam->grades->first()->grade_letter === 'I')
+                                        <td class="whitespace-nowrap px-2 sm:px-0 py-4 bg-blue-100 border border-white text-center text-sm text-gray-600">{{  $exam->grades->first()->grade_letter }}</td>
                                     @else
                                         <td class="whitespace-nowrap px-2 sm:px-0 py-4 text-center text-sm text-gray-600">{{  $exam->grades->first()->grade_point }}</td>
                                     @endif
                                 @endforeach
-                                <td class="whitespace-nowrap px-2 sm:px-0 py-4 text-center font-medium text-sm text-gray-800 bg-yellow-100 border-x border-gray-200">{{ $student['overall']['points'] }} / 100</td>
+                                <td class="whitespace-nowrap px-2 sm:px-0 py-4 text-center font-medium text-sm text-gray-800 bg-yellow-100 border-x border-gray-200">
+                                    {{-- {{ dd($exam->grades->first()) }} --}}
+                                    @if ($exam->grades->first()->grade_letter === 'P' || $exam->grades->first()->grade_letter === 'I' || ($exam->type === 'final' && !$exam->grades->first()->student_attended && !$student['has_attended_course']))
+                                        -----
+                                    @else
+                                        {{ $student['overall']['points'] }} / 100
+                                    @endif
+                                </td>
                                 <td class="whitespace-nowrap px-2 py-4 text-center font-medium text-sm text-gray-800 bg-yellow-100">{{  $student['overall']['grade_letter'] }}</td>
                             </tr>
                         @endforeach

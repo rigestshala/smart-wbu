@@ -44,7 +44,7 @@ class StudentExamGradeController extends Controller
                 foreach ($data as $studentID => $grade) {
                     $student = Student::find($studentID);
     
-                    if ($exam->type === 'final' && !$student->hasSufficientAttendance($course) && $grade != -1) {
+                    if ($exam->type === 'final' && !$student->hasSufficientAttendance($course) && $grade != -1 && !$course->version->is_thesis) {
                         throw new \Exception('Unauthorized action!');
                     }
     
@@ -178,6 +178,10 @@ class StudentExamGradeController extends Controller
     {
         $course = Course::with('version')->findOrFail($courseId);
 
+        if ($course->lecturerHasNotFinishedGrades){
+            return redirect()->back();
+        }
+
         $students = $course->students->sortBy(['first_name', 'last_name']);
 
         $allData = [];
@@ -216,7 +220,6 @@ class StudentExamGradeController extends Controller
                  * Check if it is a final exam, the student has not attended the course,
                  * and either they have not repeated the course or they have repeated it but have not attended
                  */
-                // dd($examGrade->student_attended);
                 if ($exam->type === 'final' && !$student['has_attended_course'] && ( !$student['has_repeated_course'] || ( $student['has_repeated_course'] && !$student['has_attended_course']))) {
                     // dd($student);
                     $student['overall']['points'] = 0;

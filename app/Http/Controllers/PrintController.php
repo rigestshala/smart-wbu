@@ -7,6 +7,7 @@ use App\Models\CourseExam;
 use App\Models\PersonnelAppointment;
 use App\Models\Student;
 use \rigestshala\LaravelPdf\Facades\Pdf;
+use GuzzleHttp\Client;
 class PrintController extends Controller
 {
     public function studentContract(Student $student, $programType)
@@ -52,6 +53,31 @@ class PrintController extends Controller
             ->groupBy('semester_id');
 
         $mpdf = Pdf::loadView('print.student_affairs.student_course_desc_new', compact('student', 'semesterCourses'));
+
+        return $mpdf->stream();
+    }
+
+
+    public function progressReport(Student $student)
+    {
+        $url = 'https://bis.beder.edu.al/transcript-info-json?code=12jkdfioay8199epdjdsnufvdoiafu8wehugbncoi91r0913uyr09jIDAKJSHFlksdfjias892u31j9eo2idisklhfo819uedqincohd&student_no=' . $student->number;
+
+        $client = new Client();
+        $response = $client->get($url);
+        $jsonData = $response->getBody();
+
+        $data = json_decode($jsonData, true);
+
+        $targetYear = '2022-2023';
+        $filteredSemesters = [];
+
+        foreach ($data['transcript']['semesters'] as $semester) {
+            if ($semester['year'] === $targetYear) {
+                $filteredSemesters[] = $semester;
+            }
+        }
+
+        $mpdf = Pdf::loadView('print.student_affairs.student_progress_report', compact('data', 'filteredSemesters'));
 
         return $mpdf->stream();
     }

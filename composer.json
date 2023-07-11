@@ -8,7 +8,7 @@
         "php": "^8.0.2",
         "dompdf/dompdf": "^2.0",
         "google/apiclient": "^2.12",
-        "guzzlehttp/guzzle": "^7.2",
+        "guzzlehttp/guzzle": "^7.7",
         "http-interop/http-factory-guzzle": "^1.2",
         "intervention/image": "^2.7",
         "laravel/framework": "^9.2",
@@ -19,7 +19,7 @@
         "laravel/ui": "^3.4",
         "meilisearch/meilisearch-php": "^0.25.0",
         "mpdf/mpdf": "^8.0",
-        "rigestshala/laravel-pdf": "dev-development",
+        "rigestshala/laravel-pdf": "@dev",
         "sentry/sentry-laravel": "^3.1"
     },
     "require-dev": {
