@@ -13,7 +13,6 @@ body {
 .container {
     width:100%;
     margin:0 auto;
-    padding-top: -70px;
     /*padding:0 60px;*/
 }
 
@@ -131,7 +130,9 @@ div.sign .emptysign {
     line-height:40px;
     letter-spacing:0.4em;
 }
+
 </style>
+<title>{{ $fileName }}</title>
 </head>
 <body>
     <htmlpageheader name="header">
@@ -143,9 +144,8 @@ div.sign .emptysign {
         @include('print.courses.final_evaluation_table.footer_grades_final_evaluation_table')
     </htmlpagefooter>
     <sethtmlpagefooter name="footer" value="on" />
+
 <div class="container">
-
-
     <table class="info">
         <tr>
             <th>Fakulteti</th>
@@ -185,14 +185,14 @@ div.sign .emptysign {
         <thead>
         <tr>
             <th width="39%" colspan="3">&nbsp;</th>
-            @foreach ($exams as $exam)
-                <th>{{ ucfirst($exam->type) }}</th>
+            @foreach($course->exams as $exam)
+                <th>{{ ucfirst($exam->type_al) }}</th>
             @endforeach
             <th width="15%" colspan="2" rowspan="2">&nbsp;</th>
         </tr>
         <tr class="desc">
             <th colspan="3" style="text-align:right;" align="right">Përqindjet e vlerësimit :</th>
-            @foreach ($exams as $exam)
+            @foreach($course->exams as $exam)
                 <th>{{ $exam->percent }}%</th>
             @endforeach
         </tr>
@@ -200,7 +200,7 @@ div.sign .emptysign {
             <th width="6%">Nr.</th>
             <th width="8%">ID e studentit</th>
             <th width="17%">Emër - Mbiemër</th>
-            @foreach ($exams as $exam)
+            @foreach($course->exams as $exam)
                 <th>Pikët/{{ $exam->over_point }}</th>
             @endforeach
 
@@ -211,48 +211,61 @@ div.sign .emptysign {
         
         @php $count = 1 @endphp
 
-        @foreach ($students as $index => $student)
+        @foreach ($allStudentsWithGrades as $student)
             <tr>
                 <td>{{ $count }}</td>
-                <td>{{ $student->number }}</td>
-                <td>{{ $student->fullname }}</td>
-                @foreach ($examGrades as $grades)
+                <td>{{ $student['number'] }}</td>
+                <td>{{ $student['first_name'] }} {{ $student['last_name'] }}</td>
+                @foreach ($student['exams'] as $index => $exam)
                     @php
                         $grade = '';
                         $class = '';
-                        $studentGrade = $grades->where('student_id', $student->id)->first();
-    
-                        if ($studentGrade === null || $studentGrade->grade_point === null) {
+                        $examGrade = $exam->grades->first();
+                        if ($examGrade === null || $examGrade->grade_point === null) {
                             $grade = '?';
                             $class = 'empty';
-                        } elseif ($studentGrade->grade_type === false) {
-                            $grade = $studentGrade->grade_point;
+                        } elseif ($examGrade->grade_type === false) {
+                            $grade = $examGrade->grade_point;
                             $class = 'warn';
                         } else {
-                            $grade = $studentGrade->grade_point;
+                            $grade = $examGrade->grade_point;
                             $class = 'ok';
                         }
                     @endphp
                     <td class="{{ $class }}">{{ $grade }}</td>
                 @endforeach
                 <td class="sp">
-                    @if ($studentOverallPoints[$student->id])  
-                        {{ number_format($studentOverallPoints[$student->id], 2) }}
-                    @else
-                    ?
+                    @if ($student['overall']['grade_type'] === true)
+                        {{ number_format($student['overall']['points'], 2) }}
+                    @elseif ($student['overall']['grade_type'] === false)
+                       @if ($student['overall']['grade_letter']!==null) 
+                            -
+                       @else 
+                            ?
+                       @endif
                     @endif
+                   
                 </td>
                 <td class="sp">
-                    TODO
-                    @if ($student->isRepeat) (R)@endif
+                    @if ($student['overall']['grade_type'] === true)
+                        @if ($student['overall']['points']!==null)
+                            {{ $student['overall']['grade_letter'] }}
+                        @else
+                            ?
+                        @endif
+                    @elseif ($student['overall']['grade_type'] === false) 
+                        @if ($student['overall']['grade_letter']!==null)
+                            {{ $student['overall']['grade_letter'] }}
+                        @else
+                            ?
+                        @endif
+                    @endif
+                    @if ($student['has_repeated_course']) (R)@endif
                 </td>
             </tr>
             @php $count++; @endphp
         @endforeach
-        
-
     </table>
-
 </div>
 </body>
 </html>

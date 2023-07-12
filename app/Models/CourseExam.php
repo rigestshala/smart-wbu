@@ -117,8 +117,8 @@ class CourseExam extends Model
 
         $translations = [
             'midterm' => 'gjysmë finale',
-            'quiz' => 'kuiz',    
-            'project' => 'projekt',  
+            'quiz' => 'kuize',    
+            'project' => 'projekte',  
             'term' => 'detyra', 
             'lab' => 'laborator',
             'final' => 'provimi final', 

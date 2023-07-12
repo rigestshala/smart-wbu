@@ -216,8 +216,6 @@ class PrintController extends Controller
 
         $academicYear = $semester->academicYear->name;
 
-        
-
         $secretaryRoleId = \DB::table('personnel_roles')->select('id')
             ->where('bis_role_key', 'bis_department_secretary')
             ->first()?->id;
@@ -228,48 +226,26 @@ class PrintController extends Controller
 
         $secretaryName = $secretary->personnel->fullname;
 
+        $fileName = strtolower($course->code . '_final_eval_table.pdf');
+        $fileName = str_replace(' ', '_', $fileName);
 
-        $students = $course->students->sortBy('fullname');
-        foreach ($students as $student) {
-            $registration = $course->studentRegistrations()->where('student_id', $student->id)->first();
-            $isRepeat = $registration ? $registration->isRepeat : null;
-            $student->isRepeat = $isRepeat;
-        }
-
-        $exams = $course->exams->sortByDesc('type');
-
-        $examGrades = $exams->map(fn($e) => $e->grades()->with(['student', 'exam'])->get());
-
-        
-        
-        // dd($examGrades);
-        $allGrades = $examGrades->flatten();
-        $studentGrades = $allGrades->groupBy('student.id');
-
-
-        $studentOverallPoints = $studentGrades->mapWithKeys(function($studentExamGrades){
-            $student = $studentExamGrades->first()->student;
-        
-            return [$student->id => $this->calculateOverallPoints($studentExamGrades)];
-        });
-
-        // dd($studentOverallPoints);
+        $gradeCalculator = app('gradeCalculator');
+        $allStudentsWithGrades = $gradeCalculator->calculateOverallGrades($course->id);
 
         $mpdf = Pdf::loadView(
             'print.courses.final_evaluation_table.grades_final_evaluation_table',[],
-            compact('course', 'exams', 'secretaryName', 'studyProgram',
-                    'facultyName', 'departmentName', 'semesterName', 'academicYear', 
-                    'students', 'examGrades', 'studentOverallPoints'),['format' => 'A4-L']
+            compact('course', 'secretaryName', 'studyProgram', 'fileName', 'facultyName', 
+            'departmentName', 'semesterName', 'academicYear', 'allStudentsWithGrades'),
+            [
+                'format' => 'A4-L',
+                'margin_top' => 25, //distance in mm from top of page to start of text (ignoring any headers)
+                'margin_left' => 15,
+                'margin_right' => 15, 
+                'margin_header' => 5, //distance in mm from top of page to start of header
+                'margin_footer' => 5, //distance in mm from bottom of page to bottom of footer
+            ]
         );
 
-        return $mpdf->stream();
-    }
-    
-    private function calculateOverallPoints($grades){
-        $overall = 0;
-        foreach($grades as $grade) {
-            $overall += $grade->grade_point / $grade->exam->over_point * $grade->exam->percent;
-        }
-        return $overall;
+        return $mpdf->stream($fileName);
     }
 }

@@ -344,6 +344,18 @@ class Course extends Model
         return $records->isNotEmpty();
     }
 
+    /**
+     * Determine if the course grades are finalized by student affairs office.
+     *
+     * @return bool  if the course grades are finalized by student affairs office.
+     */
+    public function getIsFinalizedAttribute()
+    {
+        $studentFinalGrades = StudentFinalGrade::where('course_id', $this->id)->get();
+
+        return $studentFinalGrades->isNotEmpty();
+    }
+
 
     public function getDurationHoursAttribute()
     {

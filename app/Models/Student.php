@@ -311,7 +311,7 @@ class Student extends Model
             $currentStudentAttendance += $attendance->lecture_hours + $attendance->seminar_hours + $attendance->lab_hours;
         }
      
-        $attendancePercent = round(($currentStudentAttendance / $maxPossibleAttendance) * 100, 2);
+        $attendancePercent = number_format(($currentStudentAttendance / $maxPossibleAttendance) * 100, 2);
 
         return $attendancePercent;
     }

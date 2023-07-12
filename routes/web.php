@@ -45,6 +45,7 @@ use App\Http\Controllers\Personnel\StudentAffairs\Student\Edit as StudentEdit;
 use App\Http\Controllers\Personnel\StudentAffairs\Student\Show as StudentShow;
 use App\Http\Controllers\Personnel\StudentAffairs\Student\Update as StudentUpdate;
 use App\Http\Controllers\Personnel\StudentAffairs\GradesFinalization as GradesFinalization;
+use App\Http\Controllers\Personnel\StudentAffairs\GradesFinalizationAction as GradesFinalizationAction;
 use App\Http\Controllers\Personnel\StudentAffairs\CourseUnblock as CourseUnblock;
 use App\Http\Controllers\StudentExamGradeController;
 use Illuminate\Support\Facades\Auth;
@@ -147,9 +148,10 @@ Route::middleware(['auth'])->group(function () {
 
     Route::get('/{course}/grades', [StudentExamGradeController::class, 'index'])->name('grade.index');
     Route::get('/{course}/exam/{exam}/grades', [StudentExamGradeController::class, 'show'])->name('grade.show');
-    Route::get('/{course}/exam/grades/overall', [StudentExamGradeController::class, 'calculateOverallGrades'])->name('grade.overall');
+    Route::get('/{course}/exam/grades/overall', [StudentExamGradeController::class, 'overall'])->name('grade.overall');
     Route::patch('/{course}/exam/{exam}/grades/update', [StudentExamGradeController::class, 'update'])->name('grade.update');
     Route::get('/{course}', CourseFinalize::class)->name('finalize');
+    Route::get('/{course}/grades/overall/finalize', GradesFinalizationAction::class)->name('grade.finalize');
 
     // Route::get('/', [CourseController::class, 'index'])->name('index');
 

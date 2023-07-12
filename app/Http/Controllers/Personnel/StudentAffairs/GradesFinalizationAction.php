@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Personnel\StudentAffairs;
 
 use App\Http\Controllers\Controller;
 use App\Models\Course;
+use App\Models\StudentFinalGrade;
 use Illuminate\Support\Facades\DB;
 
 class GradesFinalizationAction extends Controller
@@ -11,14 +12,46 @@ class GradesFinalizationAction extends Controller
     /**
      * Handle the incoming request.
      *
-     * @param  \Illuminate\Http\Request  $request
+     * @param  \App\Models\Course  $course
      * @return \Illuminate\Http\Response
      */
-    public function __invoke()
+    public function __invoke(Course $course)
     {
-       dd('TODO');
+        if ($course->is_finalized) {
+            return redirect()->back()->with('status', ['type' => 'error', 'title' => 'Course grades exist!']);
+        }
 
-        return redirect()->back()->with('status', ['type' => 'success', 'title' => 'Successfully unblocked!']);
+        try {
+            DB::beginTransaction();
+
+            $gradeCalculator = app('gradeCalculator');
+            $allStudentsWithGrades = $gradeCalculator->calculateOverallGrades($course->id);
+
+            foreach ($allStudentsWithGrades as $student) {
+                StudentFinalGrade::create([
+                    'student_id' => $student['id'],
+                    'course_id' => $course->id,
+                    'exam_session_id' => 69,
+                    'course_type' => 'normal',
+                    'grade_type' => $student['overall']['grade_type'],
+                    'grade_point' => $student['overall']['points'],
+                    'grade_letter' => $student['overall']['grade_letter'],
+                    'grade_over_four' => $student['overall']['grade_over_four'] ?? 0.00,
+                    'grade_over_ten' => 0.00,
+                    'is_na' => false,
+                ]);
+            }
+
+            $course->grades_finalized = true;
+            $course->save();
+
+            DB::commit();
+
+            return redirect()->back()->with('status', ['type' => 'success', 'title' => 'Successfully unblocked!']);
+        } catch (\Exception $e) {
+            DB::rollBack();
+
+            return redirect()->back()->with('status', ['type' => 'error', 'title' => 'Error, contact IT office']);
+        }
     }
-
 }

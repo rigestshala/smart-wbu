@@ -77,7 +77,7 @@ class StudentCourse extends Model
     //     return $letterGrade;
     // }
 
-    public function getHasBeenAttendedAttribute()
+    public function getIsAttendedAttribute()
     {
         if ($this->course->version->is_thesis || $this->isRepeat) {
             return true;
@@ -107,14 +107,8 @@ class StudentCourse extends Model
             $currentStudentAttendance += $attendance->lecture_hours + $attendance->seminar_hours + $attendance->lab_hours;
         }
      
-        $attendancePercent = round(($currentStudentAttendance / $maxPossibleAttendance) * 100, 2);
+        $attendancePercent = number_format(($currentStudentAttendance / $maxPossibleAttendance) * 100, 2);
 
         return $attendancePercent;
     }
-
-    // public function getFinalGradeAttribute()
-    // {
-    //     return $this->calculateFinalGrade();
-    // }
-
 }

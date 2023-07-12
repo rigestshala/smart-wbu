@@ -9,4 +9,17 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class StudentFinalGrade extends Model
 {
     use HasFactory, SoftDeletes;
+
+    public $fillable = [
+        'student_id',
+        'course_id',
+        'exam_session_id',
+        'course_type',
+        'grade_type',
+        'grade_point',
+        'grade_letter',
+        'grade_over_four',
+        'grade_over_ten',
+        'is_na',
+    ];
 }

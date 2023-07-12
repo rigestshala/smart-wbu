@@ -1,29 +1,37 @@
 <x-layout>
 <div x-data="main()" x-cloak>
-    {{-- <span x-text="JSON.stringify(isBlocked)"></span> --}}
     <div class="mx-4 sm:mx-0">
         <div class="sm:flex sm:items-center">
             <div class="sm:flex-auto">
                 <h1 class="text-xl font-semibold text-gray-900">{{ $course->code }} - Overall Semester Grades</h1>
                 <p class="mb-2 text-sm text-gray-700">A list of all the students and their corresponding grades in <span class="font-semibold">{{ $course->name_en }}</span></p>
             </div>
-            <div class="mt-4 sm:mt-0 sm:ml-16 sm:flex-none">
+            <div x-data="{ loading: false }" x-cloak class="mt-4 sm:mt-0 sm:ml-16 flex items-center">
                 <a href="{{ route('print.gradesFinalEvaluation', $course->id) }}" target="blank" x-show="isBlocked" class="inline-flex items-center gap-x-1.5 rounded-md bg-slate-600 px-2.5 py-1.5 text-sm font-semibold text-white shadow-sm hover:bg-slate-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-600">
                     @svg('icons/pdf', '-ml-0.5 h-4 w-4')
                     Final Evaluation Table
                 </a>
                 @can('lecturer')
-                    <button x-on:click="finalizeGrades()" x-show="!isBlocked" class="inline-flex items-center gap-x-1.5 rounded-md bg-blue-600 px-2.5 py-1.5 ml-1 text-sm font-semibold text-white shadow-sm hover:bg-blue-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600">
+                    <button type="button" x-on:click="finalizeGrades()" x-show="!isBlocked" class="inline-flex items-center gap-x-1.5 rounded-md bg-blue-600 px-2.5 py-1.5 ml-1 text-sm font-semibold text-white shadow-sm hover:bg-blue-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600">
                         @svg('icons/bookmark', '-ml-0.5 h-4 w-4')
                         Finalize grades
                     </button>
                 @endcan
                 @can('student_affairs')
-                    @if (!$course->grades_finalized)
-                    <button type="button" class="inline-flex items-center gap-x-1.5 rounded-md bg-blue-600 px-2.5 py-1.5 ml-1 text-sm font-semibold text-white shadow-sm hover:bg-blue-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600">
+                    @if (!$course->is_finalized)
+                    <a href="{{ route("course.grade.finalize", $course->id) }}" @click="loading=true" x-show="!loading" class="inline-flex items-center gap-x-1.5 rounded-md bg-blue-600 px-2.5 py-1.5 ml-1 text-sm font-semibold text-white shadow-sm hover:bg-blue-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600">
                         @svg('icons/bookmark', '-ml-0.5 h-4 w-4')
                         Finalize
-                    </button>
+                    </a>
+                    <template x-if="loading">
+                        <div class="flex items-center rounded-md border border-transparent bg-yellow-500 px-3 py-1.5 ml-1 text-sm font-medium text-white shadow-sm sm:w-auto">
+                          <svg aria-hidden="true" class="inline w-4 h-4 mr-2 text-gray-200 animate-spin dark:text-gray-600 fill-blue-600" viewBox="0 0 100 101" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M100 50.5908C100 78.2051 77.6142 100.591 50 100.591C22.3858 100.591 0 78.2051 0 50.5908C0 22.9766 22.3858 0.59082 50 0.59082C77.6142 0.59082 100 22.9766 100 50.5908ZM9.08144 50.5908C9.08144 73.1895 27.4013 91.5094 50 91.5094C72.5987 91.5094 90.9186 73.1895 90.9186 50.5908C90.9186 27.9921 72.5987 9.67226 50 9.67226C27.4013 9.67226 9.08144 27.9921 9.08144 50.5908Z" fill="currentColor"/>
+                            <path d="M93.9676 39.0409C96.393 38.4038 97.8624 35.9116 97.0079 33.5539C95.2932 28.8227 92.871 24.3692 89.8167 20.348C85.8452 15.1192 80.8826 10.7238 75.2124 7.41289C69.5422 4.10194 63.2754 1.94025 56.7698 1.05124C51.7666 0.367541 46.6976 0.446843 41.7345 1.27873C39.2613 1.69328 37.813 4.19778 38.4501 6.62326C39.0873 9.04874 41.5694 10.4717 44.0505 10.1071C47.8511 9.54855 51.7191 9.52689 55.5402 10.0491C60.8642 10.7766 65.9928 12.5457 70.6331 15.2552C75.2735 17.9648 79.3347 21.5619 82.5849 25.841C84.9175 28.9121 86.7997 32.2913 88.1811 35.8758C89.083 38.2158 91.5421 39.6781 93.9676 39.0409Z" fill="currentFill"/>
+                          </svg>
+                          Saving...
+                        </div>
+                      </template>
                     @endif
                 @endcan
             </div>
@@ -85,7 +93,6 @@
                                     @endif
                                 @endforeach
                                 <td class="whitespace-nowrap px-2 sm:px-0 py-4 text-center font-medium text-sm text-gray-800 bg-yellow-100 border-x border-gray-200">
-                                    {{-- {{ dd($exam->grades->first()) }} --}}
                                     @if ($exam->grades->first()->grade_letter === 'P' || $exam->grades->first()->grade_letter === 'I' || ($exam->type === 'final' && !$exam->grades->first()->student_attended && !$student['has_attended_course']))
                                         -----
                                     @else
@@ -125,7 +132,6 @@
                     })
                 })
                 .catch(error => {
-                    // Handle the error
                     console.error(error);
                 });
             }
