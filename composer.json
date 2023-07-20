@@ -19,6 +19,7 @@
         "laravel/ui": "^3.4",
         "meilisearch/meilisearch-php": "^0.25.0",
         "mpdf/mpdf": "^8.0",
+        "psr/http-factory": "^1.0",
         "rigestshala/laravel-pdf": "@dev",
         "sentry/sentry-laravel": "^3.1"
     },

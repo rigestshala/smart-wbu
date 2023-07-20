@@ -42,12 +42,12 @@ class GradesFinalizationAction extends Controller
                 ]);
             }
 
-            $course->grades_finalized = true;
+            $course->is_sealed = true;
             $course->save();
 
             DB::commit();
 
-            return redirect()->back()->with('status', ['type' => 'success', 'title' => 'Successfully unblocked!']);
+            return redirect()->back()->with('status', ['type' => 'success', 'title' => 'Successfully saved!']);
         } catch (\Exception $e) {
             DB::rollBack();
 

@@ -19,7 +19,8 @@ return new class extends Migration
             $table->smallInteger('semester_id')->unsigned()->default(0);
             $table->string('code', 20)->nullable();
             $table->string('name', 200)->nullable();
-            $table->char('type', 10)->nullable();
+            $table->string('name_en', 200)->nullable();
+            $table->char('type', 1)->nullable();
             $table->tinyInteger('semester_order')->default(0);
             $table->tinyInteger('lecture_hour_per_week')->default(0);
             $table->tinyInteger('seminar_hour_per_week')->default(0);
@@ -49,12 +50,12 @@ return new class extends Migration
             $table->tinyInteger('other_hour')->default(0);
             $table->text('classroom_hours')->nullable();
             $table->tinyInteger('section_order')->default(1);
-            $table->string('name_en', 200)->nullable();
             $table->smallInteger('old_id')->default(0);
-            $table->boolean('grades_finalized')->default(false);
+            $table->boolean('is_locked')->nullable()->default(false); // course evaluation is finished or not.
+            $table->boolean('grades_finalized')->default(false); // lecturer has finalized course semester grades or not.
+            $table->boolean('is_sealed')->default(false); // registrar office has sealed course or not.
             $table->smallInteger('ref_id')->nullable();
             $table->smallInteger('version_id')->nullable();
-            $table->boolean('is_locked')->nullable()->default(false);
 
             $table->timestamps();
             $table->softDeletes();

@@ -5,12 +5,10 @@ namespace App\Http\Controllers;
 
 use App\Models\Course;
 use App\Models\CourseExam;
-use App\Models\Student;
-use App\Models\StudentCourse;
+use App\Jobs\GenerateFinalGrades;
 use App\Models\StudentExamGrade;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use App\Services\GradeCalculatorService;
 
 class StudentExamGradeController extends Controller
 {
@@ -25,10 +23,23 @@ class StudentExamGradeController extends Controller
     }
 
     public function show(Course $course, CourseExam $exam){
-        if($course->is_blocked){
-            abort(403);
+        if($course->grades_finalized){
+            return redirect()->back()->with('status', [
+                'type' => 'error',
+                'title' => 'Course grades are finalized'
+            ]);
         }
         return view('courses.grade.show', compact('course', 'exam'));
+    }
+
+    public function getCourseCalculateGradeStatus(Course $course){
+        $finalGradeDataExists = !!$course->finalGradeData?->data;
+        $lecturerHasFinishedGrades = $course->lecturer_has_finished_grades; 
+        
+        return response()->json([
+            'finalGradeDataExists' => $finalGradeDataExists,
+            'lecturerHasFinishedGrades' => $lecturerHasFinishedGrades,
+        ]);
     }
 
     public function update(Course $course, CourseExam $exam, Request $request)
@@ -42,11 +53,11 @@ class StudentExamGradeController extends Controller
                 DB::statement("SELECT setval('student_exam_grades_id_seq', (SELECT MAX(id) FROM student_exam_grades))");
     
                 foreach ($data as $studentID => $grade) {
-                    $student = Student::find($studentID);
+                    // $student = Student::find($studentID);
     
-                    if ($exam->type === 'final' && !$student->hasSufficientAttendance($course) && $grade != -1 && !$course->version->is_thesis) {
-                        throw new \Exception('Unauthorized action!');
-                    }
+                    // if ($exam->type === 'final' && !$student->hasSufficientAttendance($course) && $grade != -1 && !$course->version->is_thesis) {
+                    //     throw new \Exception('Unauthorized action!');
+                    // }
     
                     if ($grade === "P" || $grade === "I") {
                         StudentExamGrade::updateOrCreate(
@@ -107,6 +118,23 @@ class StudentExamGradeController extends Controller
                 }
     
                 DB::commit();
+
+                if ($course->lecturer_has_finished_grades) {
+
+                    $course->finalGradeData()->delete();
+
+                    GenerateFinalGrades::dispatch($course);
+
+                    return redirect()->route('course.grade.index', $course->id)
+                    ->with('status', [
+                        'type' => 'success',
+                        'title' => 'Successful action!'
+                    ]);
+                }else{
+                    if ($course->finalGradeData) {
+                        $course->finalGradeData->delete(); // Delete the existing finalGradeData
+                    }
+                }
     
                 return redirect()->route('course.grade.show', [$course->id, $exam->id])
                     ->with('status', [
@@ -130,9 +158,29 @@ class StudentExamGradeController extends Controller
                 ]);
         }
     }
-    
 
-    // public function overall(Course $course){
+
+    public function overall(Course $course)
+    {
+
+        if ( !$course->lecturerHasFinishedGrades ){
+            return redirect()->back();
+        }
+
+        $allData = json_decode($course->finalGradeData->data, true);
+
+        // $gradeCalculator = app('gradeCalculator');
+        // $allData = $gradeCalculator->calculateOverallGrades($course->id);
+
+        // return $allData;
+        return view('courses.grade.overall', compact('allData', 'course'));
+    }
+
+
+
+
+
+        // public function overall(Course $course){
     //     $students = $course->students->sortBy('fullname');
     //     $exams = $course->exams->sortByDesc('type');
     //     $examGrades = $exams->map(fn($e) => $e->grades()->with(['student', 'exam'])->get());
@@ -171,20 +219,4 @@ class StudentExamGradeController extends Controller
     //     }
     //     return $overall;
     // }
-
-
-
-    public function overall(Course $course)
-    {
-
-        if ($course->lecturerHasNotFinishedGrades){
-            return redirect()->back();
-        }
-
-        $gradeCalculator = app('gradeCalculator');
-        $allData = $gradeCalculator->calculateOverallGrades($course->id);
-
-        
-        return view('courses.grade.overall', compact('allData', 'course'));
-    }
 }

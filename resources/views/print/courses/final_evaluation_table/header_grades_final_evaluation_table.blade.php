@@ -1,7 +1,7 @@
 
     <table style="border-width: 1px; border-spacing: 0px; border-style: none; border-collapse: collapse;border-collapse:collapse; width:100%; margin:0 auto; border:1px solid #aaa; color:#555; margin-bottom:2em; font-size:10px;">
         <tr>
-            <td rowspan="3" width="7%" align="center" style="border-width: 1px; padding: 5px; border-style: solid;border:1px solid #aaa; padding:0;"><img src="logo-beder.png" width="90" /></td>
+            <td rowspan="3" width="7%" align="center" style="border-width: 1px; padding: 5px; border-style: solid;border:1px solid #aaa; padding:0;"><img src="beder_doc_logo.png" width="99" /></td>
             <td colspan="5" width="93%" align="center" style="border-width: 1px; padding: 5px; border-style: solid;border:1px solid #aaa; padding:0;"><strong style="font-size:14px;">TABELA E VLERËSIMIT PËRFUNDIMTAR</strong></td>
         </tr>
         <tr>

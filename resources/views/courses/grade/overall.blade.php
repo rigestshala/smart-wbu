@@ -6,13 +6,23 @@
                 <h1 class="text-xl font-semibold text-gray-900">{{ $course->code }} - Overall Semester Grades</h1>
                 <p class="mb-2 text-sm text-gray-700">A list of all the students and their corresponding grades in <span class="font-semibold">{{ $course->name_en }}</span></p>
             </div>
-            <div x-data="{ loading: false }" x-cloak class="mt-4 sm:mt-0 sm:ml-16 flex items-center">
-                <a href="{{ route('print.gradesFinalEvaluation', $course->id) }}" target="blank" x-show="isBlocked" class="inline-flex items-center gap-x-1.5 rounded-md bg-slate-600 px-2.5 py-1.5 text-sm font-semibold text-white shadow-sm hover:bg-slate-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-600">
+            <div x-data="{ 
+                loading: false, 
+                requestFinalization(){ 
+                    axios.post('/api/lecturer/finalize_course_grades', {course_id: {{ $course->id }}})
+                    .then((res) => console.log(res.data)); 
+                }
+            }" x-cloak class="mt-4 sm:mt-0 sm:ml-16 flex items-center">
+                {{-- <button x-on:click="requestFinalization" x-show="gradesFinalized" class="inline-flex items-center gap-x-1.5 rounded-md bg-slate-600 px-2.5 py-1.5 text-sm font-semibold text-white shadow-sm hover:bg-slate-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-600">
+                    @svg('icons/pdf', '-ml-0.5 h-4 w-4')
+                    Final Evaluation Table
+                </button> --}}
+                <a href="{{ route('print.gradesFinalEvaluation', $course->id) }}" x-show="gradesFinalized" target="blank" class="inline-flex items-center gap-x-1.5 rounded-md bg-slate-600 px-2.5 py-1.5 text-sm font-semibold text-white shadow-sm hover:bg-slate-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-600">
                     @svg('icons/pdf', '-ml-0.5 h-4 w-4')
                     Final Evaluation Table
                 </a>
                 @can('lecturer')
-                    <button type="button" x-on:click="finalizeGrades()" x-show="!isBlocked" class="inline-flex items-center gap-x-1.5 rounded-md bg-blue-600 px-2.5 py-1.5 ml-1 text-sm font-semibold text-white shadow-sm hover:bg-blue-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600">
+                    <button type="button" x-on:click="finalizeGrades()" x-show="!gradesFinalized" class="inline-flex items-center gap-x-1.5 rounded-md bg-blue-600 px-2.5 py-1.5 ml-1 text-sm font-semibold text-white shadow-sm hover:bg-blue-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600">
                         @svg('icons/bookmark', '-ml-0.5 h-4 w-4')
                         Finalize grades
                     </button>
@@ -84,16 +94,16 @@
                                     </span>
                                 </td>
                                 @foreach($student['exams'] as $index => $exam)
-                                    @if ($exam->grades->first()->grade_letter === 'NA')
+                                    @if ($exam['grades'][0]['grade_letter'] === 'NA')
                                         <td class="whitespace-nowrap px-2 sm:px-0 py-4 bg-red-100 border border-white text-center text-sm text-gray-600">NA</td>
-                                    @elseif ($exam->grades->first()->grade_letter === 'P' || $exam->grades->first()->grade_letter === 'I')
-                                        <td class="whitespace-nowrap px-2 sm:px-0 py-4 bg-blue-100 border border-white text-center text-sm text-gray-600">{{  $exam->grades->first()->grade_letter }}</td>
+                                    @elseif ($exam['grades'][0]['grade_letter'] === 'P' || $exam['grades'][0]['grade_letter'] === 'I')
+                                        <td class="whitespace-nowrap px-2 sm:px-0 py-4 bg-blue-100 border border-white text-center text-sm text-gray-600">{{  $exam['grades'][0]['grade_letter'] }}</td>
                                     @else
-                                        <td class="whitespace-nowrap px-2 sm:px-0 py-4 text-center text-sm text-gray-600">{{  $exam->grades->first()->grade_point }}</td>
+                                        <td class="whitespace-nowrap px-2 sm:px-0 py-4 text-center text-sm text-gray-600">{{  $exam['grades'][0]['grade_point'] }}</td>
                                     @endif
                                 @endforeach
                                 <td class="whitespace-nowrap px-2 sm:px-0 py-4 text-center font-medium text-sm text-gray-800 bg-yellow-100 border-x border-gray-200">
-                                    @if ($exam->grades->first()->grade_letter === 'P' || $exam->grades->first()->grade_letter === 'I' || ($exam->type === 'final' && !$exam->grades->first()->student_attended && !$student['has_attended_course']))
+                                    @if ($exam['grades'][0]['grade_letter'] === 'P' || $exam['grades'][0]['grade_letter'] === 'I' || ($exam['type'] === 'final' && !$exam['grades'][0]['student_attended'] && !$student['has_attended_course']))
                                         -----
                                     @else
                                         {{ $student['overall']['points'] }} / 100
@@ -113,14 +123,14 @@
     function main() {
         return {
             courseId: {{ Js::from($course->id) }},
-            isBlocked: {{ Js::from($course->isBlocked) }},
+            gradesFinalized: {{ Js::from($course->grades_finalized) }},
             loading: false,
             finalizeGrades() {
                 this.loading = true;
                 axios.get("{{ url(route('course.finalize', ['course' => $course->id])) }}")
                 .then(response => {
                     this.loading = false
-                    this.isBlocked = true
+                    this.gradesFinalized = true
                     Swal.fire({
                         toast: true,
                         icon: 'success',

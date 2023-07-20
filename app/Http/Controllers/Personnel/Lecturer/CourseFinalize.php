@@ -17,13 +17,14 @@ class CourseFinalize extends Controller
      */
     public function __invoke(Course $course)
     {
-        DB::statement("SELECT setval('pdf_generation_id_seq', (SELECT MAX(id) FROM pdf_generation))"); //TODO:fix this
+        // DB::statement("SELECT setval('pdf_generation_id_seq', (SELECT MAX(id) FROM pdf_generation))"); //TODO:fix this
      
-        DB::table('pdf_generation')->insert([
-                    'course_id' => $course->id,
-                    'finished' => true,
-                    'created_at' => Carbon::now()
-                ]);
+        // DB::table('pdf_generation')->insert([
+        //             'course_id' => $course->id,
+        //             'finished' => true,
+        //             'created_at' => Carbon::now()
+        //         ]);
+        $course->update(['grades_finalized' => true]);
 
         // return redirect()->back()->with('status', ['type' => 'success', 'title' => 'Finalized successfully!']);
         return response()->json(['success' => true, 'message' => 'Finalized successfully!']);

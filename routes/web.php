@@ -87,7 +87,7 @@ Route::middleware(['auth'])->group(function () {
   Route::patch('student/{id}/update', StudentUpdate::class)->name('student.update');
   Route::get('student/{student}', StudentShow::class)->name('student.show');
   Route::get('student_affairs/semester/{id}/grades', GradesFinalization::class)->name('grades.finalization');
-  Route::get('student_affairs/course/{id}/unblock', CourseUnblock::class)->name('course.unblock');
+  Route::post('student_affairs/course/{course}/unblock', CourseUnblock::class)->name('course.unblock');
 
   Route::get('/student/{admission}/register/', [StudentController::class, 'create'])->name('student.register');
   Route::post('/student/store/{admission}', [StudentController::class, 'store'])->name('student.store');
@@ -152,6 +152,7 @@ Route::middleware(['auth'])->group(function () {
     Route::patch('/{course}/exam/{exam}/grades/update', [StudentExamGradeController::class, 'update'])->name('grade.update');
     Route::get('/{course}', CourseFinalize::class)->name('finalize');
     Route::get('/{course}/grades/overall/finalize', GradesFinalizationAction::class)->name('grade.finalize');
+    Route::get('/{course}/grades/overall/show-pdf', [PrintController::class, 'show_pdf'])->name('show.pdf');
 
     // Route::get('/', [CourseController::class, 'index'])->name('index');
 
@@ -275,3 +276,8 @@ Route::middleware(['student', 'student.account.status'])->name('student.')->grou
   Route::get('student/course/{course}/exams', StudentCourseExams::class)->name('course.exams');
   Route::get('student/course/{course}/grades', StudentCourseGrades::class)->name('course.grades');
 });
+
+
+Route::get('/forgot-password', function () {
+  return view('auth.passwords.email');
+})->middleware('guest')->name('password.request');

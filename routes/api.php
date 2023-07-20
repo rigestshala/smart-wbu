@@ -3,7 +3,10 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\AdmissionApplicationController;
 use App\Http\Controllers\Api\AdvisorController;
+use App\Http\Controllers\StudentExamGradeController;
+use App\Models\Course;
 use App\Models\StudyProgram;
+use Illuminate\Support\Facades\DB;
 
 /*
 |--------------------------------------------------------------------------
@@ -28,5 +31,23 @@ Route::get('study-programs', [AdvisorController::class, 'getPrograms']);
 Route::get('program-lecturers/{program}', [AdvisorController::class, 'getProgramLecturers']);
 
 Route::get('program-students/{program}', [AdvisorController::class, 'getProgramStudents']);
+
+Route::post('/lecturer/finalize_course_grades', function(){
+    $course_id = request()->input('course_id');
+    $course = App\Models\Course::findOrFail($course_id);
+    App\Jobs\GeneratePdf::dispatch($course)
+        ->delay(now()->addMinutes(1));
+
+    return ['status' => true];
+});
+
+Route::get('course/{course}/pdf-generations', function(Course $course){
+    $pdfGenerations = DB::table('pdfs_generation')
+        ->where('data', 'LIKE', '%course_id: ' . $course->id . '%')
+        ->get();
+    dd($pdfGenerations);
+});
+
+Route::get('course/{course}/calculate/grade/status', [StudentExamGradeController::class, 'getCourseCalculateGradeStatus'])->name('api.course.calculate.grade.status');
 
 Route::post('store', [AdvisorController::class, 'store']);

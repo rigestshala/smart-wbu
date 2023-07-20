@@ -50,6 +50,7 @@ class Course extends Model
         'name_en',
         'old_id',
         'grades_finalized',
+        'is_sealed',
         'ref_id',
         'version_id',
         'is_locked',
@@ -85,6 +86,12 @@ class Course extends Model
     public function version(): \Illuminate\Database\Eloquent\Relations\BelongsTo
     {
         return $this->belongsTo(CourseDefinitionVersion::class, 'version_id');
+    }
+
+
+    public function finalGradeData(): \Illuminate\Database\Eloquent\Relations\HasOne
+    {
+        return $this->hasOne(FinalGradeData::class);
     }
 
     /**
@@ -218,14 +225,35 @@ class Course extends Model
      *
      * @return bool True if the lecturer has started but not finished, false otherwise
      */
-    public function getLecturerHasNotFinishedGradesAttribute()
+    public function getLecturerHasFinishedGradesAttribute()
     {
         $exams = $this->exams()->get();
 
         foreach ($exams as $exam) {
             $statusPercent = $this->getExamGradeStatusPercent($exam->id);
 
-            if ($statusPercent > 0.00 && $statusPercent < 100.00) {
+            if ($statusPercent < 100.00) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+
+   /**
+     * Check if the lecturer has started to put grades.
+     *
+     * @return bool True if the lecturer has started, false otherwise
+     */
+    public function getLecturerHasStartedGradesAttribute()
+    {
+        $exams = $this->exams()->get();
+
+        foreach ($exams as $exam) {
+            $statusPercent = $this->getExamGradeStatusPercent($exam->id);
+
+            if ($statusPercent > 0.00) {
                 return true;
             }
         }
@@ -233,26 +261,6 @@ class Course extends Model
         return false;
     }
 
-
-    /**
-     * Check if the lecturer has not started yet to put grades.
-     *
-     * @return bool True if the lecturer has not started, false otherwise
-     */
-    public function getLecturerHasNotStartedGradesAttribute()
-    {
-        $exams = $this->exams()->get();
-
-        foreach ($exams as $exam) {
-            $statusPercent = $this->getExamGradeStatusPercent($exam->id);
-
-            if ($statusPercent != 0.00) {
-                return false;
-            }
-        }
-
-        return true;
-    }
 
 
 
@@ -326,22 +334,6 @@ class Course extends Model
     public function references(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
         return $this->hasMany(CourseReference::class);
-    }
-
-
-    /**
-     * Determine if the course is locked for PDF generation.
-     *
-     * @return bool  Indicates if the course is locked for PDF generation
-     */
-    public function getIsBlockedAttribute()
-    {
-        $records = DB::table('pdf_generation')
-            ->where('course_id', $this->id)
-            ->whereNull('deleted_at')
-            ->get();
-
-        return $records->isNotEmpty();
     }
 
     /**

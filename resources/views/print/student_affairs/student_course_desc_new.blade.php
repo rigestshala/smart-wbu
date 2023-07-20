@@ -99,7 +99,7 @@ table td {
         'department' =>\App::getLocale() === 'en' ? $student->studyProgram->department->name_en : $student->studyProgram->department->name ,
         'study_program' => \App::getLocale() === 'en' ? $student->studyProgram->name_en : $student->studyProgram->name,
         'study_program_ects' => $student->studyProgram->ects_total,
-        'study_period' => $student->status === 'ongoing' ? $student->reg_date->format('Y') . '-' . date('Y') : $student->reg_date->format('Y') . '-' . $student->graduation->graduation_date->format('Y'),
+        'study_period' => $student->status === 'ongoing' ? $student->reg_date->format('Y') . '-' . date('Y') : $student->reg_date->format('Y') . '-' . $student->graduation?->graduation_date->format('Y'),
     ]) !!}
 
     <div class="sign">

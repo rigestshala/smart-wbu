@@ -35,7 +35,7 @@
                     @foreach ($allSemesterCourses as $course)
                     <tr>
                         <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-6">
-                          @if ($course->lecturerHasNotFinishedGrades || $course->lecturerHasNotStartedGrades || !$course->is_blocked)
+                          @if (!$course->lecturerHasFinishedGrades || !$course->lecturerHasStartedGrades || !$course->grades_finalized)
                             <span class="text-gray-800">{{ $course->code }}-{{ $course->section_order }}</span>
                           @else
                             <a href="{{ route('course.grade.overall', $course->id) }}" class="text-indigo-600 hover:text-indigo-700 hover:underline">{{ $course->code }}-{{ $course->section_order }}</a>
@@ -45,36 +45,37 @@
                         <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $course->lecturer->fullname }}</td>
                         <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $course->students->count() }}</td>
                         <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
-                          @if ($course->is_blocked && !$course->grades_finalized)
-                              <a href="{{ route('course.unblock', $course->id) }}" class="rounded-full bg-slate-700 px-2.5 py-1 text-xs font-semibold text-white shadow-sm hover:bg-slate-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-600">Unblock</a>
+                          @if ($course->grades_finalized && !$course->is_sealed)
+                              {{-- <a href="{{ route('course.unblock', $course->id) }}" class="rounded-full bg-slate-700 px-2.5 py-1 text-xs font-semibold text-white shadow-sm hover:bg-slate-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-600">Unblock</a> --}}
+                              <button type="button" x-on:click="unblockCourse({{ $course->id }})" class="rounded-full bg-slate-700 px-2.5 py-1 text-xs font-semibold text-white shadow-sm hover:bg-slate-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-600">Unblock</a>
                           @else
                             ---
                           @endif
                         </td>
                         <td class="relative whitespace-nowrap py-4 pl-3 pr-4 text-right text-sm font-medium sm:pr-6">
-                          @if ($course->grades_finalized)
-                          <span class="inline-flex items-center gap-x-1.5 rounded-md bg-green-100 px-2 py-1 text-xs font-medium text-green-700">
-                            <svg class="h-1.5 w-1.5 fill-green-500" viewBox="0 0 6 6" aria-hidden="true">
-                              <circle cx="3" cy="3" r="3" />
-                            </svg>
-                            Sealed/OK
-                          </span>
+                          @if ($course->is_sealed)
+                            <span class="inline-flex items-center gap-x-1.5 rounded-md bg-green-100 px-2 py-1 text-xs font-medium text-green-700">
+                              <svg class="h-1.5 w-1.5 fill-green-500" viewBox="0 0 6 6" aria-hidden="true">
+                                <circle cx="3" cy="3" r="3" />
+                              </svg>
+                              Sealed/OK
+                            </span>
                           @else
-                            @if ($course->lecturerHasNotFinishedGrades)
+                            @if (!$course->lecturerHasFinishedGrades)
                               <span class="inline-flex items-center gap-x-1.5 rounded-md bg-red-100 px-2 py-1 text-xs font-medium text-red-700">
                                 <svg class="h-1.5 w-1.5 fill-red-500" viewBox="0 0 6 6" aria-hidden="true">
                                   <circle cx="3" cy="3" r="3" />
                                 </svg>
                                 missing grades!
                               </span>
-                            @elseif ($course->lecturerHasNotStartedGrades)
+                            @elseif (!$course->lecturerHasStartedGrades)
                               <span class="inline-flex items-center gap-x-1.5 rounded-md bg-red-100 px-2 py-1 text-xs font-medium text-red-700">
                                 <svg class="h-1.5 w-1.5 fill-red-500" viewBox="0 0 6 6" aria-hidden="true">
                                   <circle cx="3" cy="3" r="3" />
                                 </svg>
                                 no grades exists!
                               </span>
-                            @elseif (!$course->is_blocked)
+                            @elseif ($course->lecturerHasFinishedGrades && !$course->grades_finalized)
                               <span class="inline-flex items-center gap-x-1.5 rounded-md bg-yellow-100 px-2 py-1 text-xs font-medium text-yellow-800">
                                 <svg class="h-1.5 w-1.5 fill-yellow-500" viewBox="0 0 6 6" aria-hidden="true">
                                   <circle cx="3" cy="3" r="3" />
@@ -103,6 +104,24 @@
             const newUrl = `/student_affairs/semester/${this.semester}/grades`;
             window.location.href = newUrl;
           },
+          unblockCourse(courseId) {
+            axios.post(`/student_affairs/course/${courseId}/unblock`)
+              .then((response) => {
+                location.reload();
+                Swal.fire({
+                        toast: true,
+                        position: 'top-end',
+                        timer: 2000,
+                        timerProgressBar: true,
+                        showConfirmButton: false,
+                        title: response.data.title,
+                        icon: response.data.type,
+                    })
+              })
+              .catch((error) => {
+                console.error(error);
+              });
+          }, 
         };
       }
     </script>

@@ -8,6 +8,9 @@ use App\Models\PersonnelAppointment;
 use App\Models\Student;
 use \rigestshala\LaravelPdf\Facades\Pdf;
 use GuzzleHttp\Client;
+use Illuminate\Support\Facades\DB;
+use Carbon\Carbon;
+
 class PrintController extends Controller
 {
     public function studentContract(Student $student, $programType)
@@ -68,6 +71,8 @@ class PrintController extends Controller
 
         $data = json_decode($jsonData, true);
 
+        // return $data;
+
         $targetYear = '2022-2023';
         $filteredSemesters = [];
 
@@ -76,10 +81,18 @@ class PrintController extends Controller
                 $filteredSemesters[] = $semester;
             }
         }
+        $registrationDate = $student->reg_date;
 
-        $mpdf = Pdf::loadView('print.student_affairs.student_progress_report', compact('data', 'filteredSemesters'));
+        $registrationDate = Carbon::parse($registrationDate);
+        $currentDate = Carbon::now();
 
-        return $mpdf->stream();
+        $yearOfStudies = $currentDate->diffInYears($registrationDate) + 1;
+
+        $fileName = $student->fullname . '.pdf';
+
+        $mpdf = Pdf::loadView('print.student_affairs.student_progress_report', compact('data', 'filteredSemesters', 'student', 'yearOfStudies', 'fileName'));
+
+        return $mpdf->stream($fileName);
     }
 
     public function courseSyllabus(Course $course, $locale = 'en')
@@ -200,38 +213,40 @@ class PrintController extends Controller
     }
 
 
-    public function gradesFinalEvaluation(Course $course)
+    public function gradesFinalEvaluation(Course $course, $locale = 'en')
     {
         \App::setLocale('sq');
-
+        
         $studyProgram = $course->version->curriculaVersions()->first()->studyProgram;
-
+        
         $facultyName = $studyProgram->department->faculty->name;
-
+        
         $departmentName =  $studyProgram->department->name;
-
+        
         $semester = app('currentSemester');
-
+        
         $semesterName = $semester->name;
-
+        
         $academicYear = $semester->academicYear->name;
-
-        $secretaryRoleId = \DB::table('personnel_roles')->select('id')
+        
+        $secretaryRoleId = DB::table('personnel_roles')->select('id')
             ->where('bis_role_key', 'bis_department_secretary')
             ->first()?->id;
-
+        
         $secretary = PersonnelAppointment::active()
             ->where('personnel_role_id', $secretaryRoleId)
             ->first();
-
+        
         $secretaryName = $secretary->personnel->fullname;
-
+        
         $fileName = strtolower($course->code . '_final_eval_table.pdf');
         $fileName = str_replace(' ', '_', $fileName);
-
-        $gradeCalculator = app('gradeCalculator');
-        $allStudentsWithGrades = $gradeCalculator->calculateOverallGrades($course->id);
-
+        
+        // $gradeCalculator = app('gradeCalculator');
+        // $allStudentsWithGrades = $gradeCalculator->calculateOverallGrades($course->id);
+        
+        $allStudentsWithGrades = json_decode($course->finalGradeData->data, true);
+            
         $mpdf = Pdf::loadView(
             'print.courses.final_evaluation_table.grades_final_evaluation_table',[],
             compact('course', 'secretaryName', 'studyProgram', 'fileName', 'facultyName', 
@@ -245,7 +260,30 @@ class PrintController extends Controller
                 'margin_footer' => 5, //distance in mm from bottom of page to bottom of footer
             ]
         );
+      
 
-        return $mpdf->stream($fileName);
+        return $mpdf->stream();
+       
     }
+
+    // public function show_pdf(Course $course){
+    //     $fileName = strtolower('pdf/final_eval_table/' . $course->id . '_' . $course->code . '_final_eval_table.pdf');
+    //     $filePath = str_replace(' ', '_', $fileName);
+
+    //     // file not found
+    //     if( ! Storage::exists($filePath) ) {
+    //         abort(404);
+    //     }
+
+    //     $pdfContent = Storage::get($filePath);
+
+    //     // for pdf, it will be 'application/pdf'
+    //     $type       = 'application/pdf';
+    //     $fileName   = 'afl_102_final_eval_table';
+
+    //     return Response::make($pdfContent, 200, [
+    //     'Content-Type'        => $type,
+    //     'Content-Disposition' => 'inline; filename="'.$fileName.'"'
+    //     ]);
+    // }
 }

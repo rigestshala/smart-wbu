@@ -133,6 +133,7 @@ td {
 }
     
 </style>
+<title>{{ $fileName }}</title>
 </head>
 <body>
     <div class="container">
@@ -163,7 +164,17 @@ td {
             </tr>
             <tr>
                 <th width="30%" align="left">Year of studies</th>
-                <td colspan="6">Second</td>
+                <td colspan="6">
+                    @if ($yearOfStudies == 1)
+                        {{ $yearOfStudies }}<sup>st</sup>
+                    @elseif ($yearOfStudies == 2)
+                        {{ $yearOfStudies }}<sup>nd</sup>
+                    @elseif ($yearOfStudies == 3)
+                        {{ $yearOfStudies }}<sup>rd</sup>
+                    @else
+                        {{ $yearOfStudies }}<sup>th</sup>
+                    @endif
+                </td>
             </tr>
             <tr>
                 <th colspan="7" style="background-color: #FBD4B4;">&nbsp;</th>
@@ -203,48 +214,50 @@ td {
             <tr>
                 <td colspan="3" style="background-color: #FBD4B4; border-top: none; border-bottom: none;"></td>
                 <td>7.50</td>
-                <td>{{ $filteredSemesters[0]['general_total']['total_average_ten'] }}</td>
+                <td>{{ number_format($filteredSemesters[0]['total']['total_average_ten'], 2) }}</td>
                 <td>10.0</td>
                 <td colspan="1" style="background-color: #FBD4B4; border-top: none; border-bottom: none;"></td>
             </tr>
             <tr>
                 <td colspan="7" style="background-color: #FBD4B4; border-top: none;">&nbsp;</td>
             </tr>
-            <tr style="background-color: #FBD4B4;">
-                <th>SUMMER SEMESTER</th>
-                <th></th>
-                <th></th>
-                <th></th>
-                <th></th>
-                <th></th>
-                <th></th>
-            </tr>
-            @foreach ($filteredSemesters[1]['courses']['include_average'] as $course)
-                <tr>
-                    <td align="left"> <strong> {{ $loop->iteration }}. {{ $course['code'] }}</strong> - {{ $course['name'] }}</td>
-                    <td>{{ $course['credit'] }}</td>
-                    <td>100%</td>
-                    <td>{{ $course['grade_point'] }}</td>
-                    <td>{{ $course['grade_letter'] }}</td>
-                    <td>{{ $course['ects'] }}</td>
-                    <td></td>
+            @if (isset($filteredSemesters[1]))
+                <tr style="background-color: #FBD4B4;">
+                    <th>SUMMER SEMESTER</th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
                 </tr>
-            @endforeach
-            <tr>
-                <td colspan="4" style="background-color: #FBD4B4; border-top: none; border-bottom: none;"></td>
-                <td>GPA</td>
-                <td colspan="2" style="background-color: #FBD4B4; border-bottom: none;"></td>
-            </tr>
-            <tr>
-                <td colspan="3" style="background-color: #FBD4B4; border-top: none; border-bottom: none;"></td>
-                <td>7.50</td>
-                <td>{{ $filteredSemesters[1]['general_total']['total_average_ten'] }}</td>
-                <td>10.0</td>
-                <td colspan="1" style="background-color: #FBD4B4; border-top: none; border-bottom: none;"></td>
-            </tr>
-            <tr>
-                <td colspan="7" style="background-color: #FBD4B4; border-top: none;">&nbsp;</td>
-            </tr>
+                @foreach ($filteredSemesters[1]['courses']['include_average'] as $course)
+                    <tr>
+                        <td align="left"> <strong> {{ $loop->iteration }}. {{ $course['code'] }}</strong> - {{ $course['name'] }}</td>
+                        <td>{{ $course['credit'] }}</td>
+                        <td>100%</td>
+                        <td>{{ $course['grade_point'] }}</td>
+                        <td>{{ $course['grade_letter'] }}</td>
+                        <td>{{ $course['ects'] }}</td>
+                        <td></td>
+                    </tr>
+                @endforeach
+                <tr>
+                    <td colspan="4" style="background-color: #FBD4B4; border-top: none; border-bottom: none;"></td>
+                    <td>GPA</td>
+                    <td colspan="2" style="background-color: #FBD4B4; border-bottom: none;"></td>
+                </tr>
+                <tr>
+                    <td colspan="3" style="background-color: #FBD4B4; border-top: none; border-bottom: none;"></td>
+                    <td>7.50</td>
+                    <td>{{ number_format($filteredSemesters[1]['total']['total_average_ten'], 2) }}</td>
+                    <td>10.0</td>
+                    <td colspan="1" style="background-color: #FBD4B4; border-top: none; border-bottom: none;"></td>
+                </tr>
+                <tr>
+                    <td colspan="7" style="background-color: #FBD4B4; border-top: none;">&nbsp;</td>
+                </tr>
+            @endif
             <tr>
                 <td colspan="2" style="background-color: #dbe5f1;"></td>
                 <td>CGPA</td>
@@ -253,7 +266,7 @@ td {
             <tr>
                 <td colspan="1" style="background-color: #dbe5f1;"></td>
                 <td>7.50</td>
-                <td>{{ $data['transcript']['final']['average'] }}</td>
+                <td>{{ number_format($data['transcript']['final']['average_ten'], 2) }}</td>
                 <td>10.0</td>
                 <td colspan="3" style="background-color: #dbe5f1;"></td>
             </tr>

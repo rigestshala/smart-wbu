@@ -220,15 +220,15 @@ div.sign .emptysign {
                     @php
                         $grade = '';
                         $class = '';
-                        $examGrade = $exam->grades->first();
-                        if ($examGrade === null || $examGrade->grade_point === null) {
+                        $examGrade = $exam['grades'][0];
+                        if ($examGrade === null || $examGrade['grade_point'] === null) {
                             $grade = '?';
                             $class = 'empty';
-                        } elseif ($examGrade->grade_type === false) {
-                            $grade = $examGrade->grade_point;
+                        } elseif ($examGrade['grade_type'] === false) {
+                            $grade = $examGrade['grade_point'];
                             $class = 'warn';
                         } else {
-                            $grade = $examGrade->grade_point;
+                            $grade = $examGrade['grade_point'];
                             $class = 'ok';
                         }
                     @endphp

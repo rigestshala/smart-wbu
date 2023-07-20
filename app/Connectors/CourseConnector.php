@@ -45,10 +45,11 @@ class CourseConnector extends Connector
             'course_classroom_hours' => 'classroom_hours',
             'course_name_en' => 'name_en',
             'old_id' => 'old_id',
+            'is_locked' => 'is_locked',
             'grades_finalized' => $this->zeroIsFalse('grades_finalized'),
+            'grades_finalized_1' => $this->zeroIsFalse('is_sealed'),
             'ref_id' => 'ref_id',
             'version_id' => 'version_id',
-            'is_locked' => 'is_locked',
             'deletedflag' => $this->trueIsNow('deleted_at'),
         ];
     }

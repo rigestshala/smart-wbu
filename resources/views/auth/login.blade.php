@@ -201,7 +201,8 @@
                 </div>
 
                 <div class="text-sm leading-6">
-                  <button type="button" x-on:click="show=true" class="font-semibold text-indigo-600 hover:text-indigo-500">Forgot password?</button>
+                  {{-- <button type="button" x-on:click="show=true" class="font-semibold text-indigo-600 hover:text-indigo-500">Forgot password?</button> --}}
+                  <a href="{{ route('password.request') }}" class="font-semibold text-indigo-600 hover:text-indigo-500">Forgot password?</a>
                 </div>
               </div>
               <div x-init="setTimeout( ()=> {show = false}, 10000)"
