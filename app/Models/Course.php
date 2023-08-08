@@ -98,9 +98,13 @@ class Course extends Model
      * The personnel that belong to the course.
      */
 
+    // public function languages(){
+    //     // set_time_limit(1000);
+    //     return $this->hasMany(CourseLanguage::class);
+    // }
     public function languages(){
-        set_time_limit(1000);
-        return $this->hasMany(CourseLanguage::class);
+        // set_time_limit(1000);
+        return $this->hasManyThrough(Language::class, CourseLanguage::class, 'course_id', 'id', 'id', 'language_id');
     }
 
     public function personnel()

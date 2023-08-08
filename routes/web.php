@@ -235,10 +235,6 @@ Route::get('student/course/descriptions/{student}/{lang}', [PrintController::cla
 
 Route::get('student/{student}/progress/report', [PrintController::class, 'progressReport'])
   ->name('print.progressReport');
-  
-Route::get('course/{course}/syllabus/{lang}', [PrintController::class, 'courseSyllabus'])
-  ->where('lang', 'sq|en')
-  ->name('print.courseSyllabus');
 
 Route::get('/{course}/{docType}/attendance-list', [PrintController::class, 'courseAttendanceList'])
   ->name('print.courseAttendanceList');
@@ -265,7 +261,8 @@ Route::prefix('{lang}/curriculums')->group(function(){
     Route::get('/{studyProgram}',[StudyProgramController::class, 'showCourses'])->name("program.courses");
     Route::get('/{studyProgram}/course/{courseVersion}/versions',[StudyProgramController::class, 'showCourseHistory'])->name("course.versions");
     Route::get('/{studyProgram}/course/{course}/version/show',[StudyProgramController::class, 'showCourse'])->name("course.version.show");
-})->whereIn('lang', ['en', 'sq']);
+    Route::get('course/{course}/syllabus', [PrintController::class, 'courseSyllabus'])->name('print.courseSyllabus');
+  })->whereIn('lang', ['en', 'sq']);
 
 
 

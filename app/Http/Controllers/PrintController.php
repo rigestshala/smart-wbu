@@ -95,12 +95,15 @@ class PrintController extends Controller
         return $mpdf->stream($fileName);
     }
 
-    public function courseSyllabus(Course $course, $locale = 'en')
+    public function courseSyllabus($locale, Course $course)
     {
         \App::setLocale($locale);
-        $pdf = Pdf::loadView('print.courses.syllabus', compact('course'));
+        $fileName = strtolower($course->code . '_syllabus.pdf');
+        $fileName = str_replace(' ', '_', $fileName);
+        
+        $pdf = Pdf::loadView('print.courses.syllabus', compact('course', 'fileName'));
 
-        return $pdf->stream();
+        return $pdf->stream($fileName);
     }
 
 

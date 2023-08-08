@@ -5,13 +5,15 @@
   <div class="h-full flex">
       <div class="flex flex-col min-w-0 flex-1 overflow-hidden">
         <div class="flex-1 relative z-0 flex overflow-hidden">
-          <main class="flex-1 relative z-0 overflow-y-auto focus:outline-none xl:order-last">
+          <main class="flex-1 relative z-0 focus:outline-none xl:order-last">
             <article>
               <!-- Profile header -->
               <div>
+                
                 <div>
                   {{-- <img class="h-32 w-full rounded-t-lg object-cover lg:h-48" src="{{ asset('gray-bg.jpg') }}" alt=""> --}}
                   <div class="bg-gradient-to-r from-slate-300 to-slate-200 h-32 w-full rounded-t-lg object-cover lg:h-48"></div>
+                  {{-- <svg class="absolute h-96 sm:-inset-20 opacity-50 text-red-800 origin-bottom-left lg:origin-left scale-150" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" style="isolation:isolate" viewBox="0 0 252.6 58" width="100%" height="58px"> <g fill="currentColor"> <!-- Pjesa e djathtë e logos (B) --> <path d=" M 42.95 0.239 C 38.584 0.924 34.353 2.295 30.3 4.307 C 29.004 4.962 28.81 5.022 28.587 4.828 C 27.29 3.681 24.772 3.934 21.867 5.484 C 19.304 6.869 16.593 8.896 13.21 11.965 C 11.408 13.604 8.055 17.09 7.4 17.999 L 7.117 18.402 L 9.247 18.416 C 11.586 18.431 14.343 18.789 16.95 19.4 L 18.589 19.802 L 20.079 18.506 C 22.12 16.718 25.979 12.725 27.156 11.16 C 28.482 9.387 29.183 7.942 29.272 6.75 C 29.332 6.184 29.287 5.692 29.183 5.499 C 28.974 5.111 29.093 5.052 31.164 4.485 C 33.906 3.755 35.47 3.845 36.588 4.813 C 37.377 5.484 37.571 6.005 37.467 7.212 C 37.377 8.464 36.469 10.341 35.038 12.248 C 33.861 13.813 29.496 18.238 27.201 20.189 L 25.607 21.53 L 26.858 22.231 C 30.434 24.242 32.148 26.82 32.148 30.217 C 32.163 38.158 21.36 47.664 10.588 49.199 C 9.694 49.318 8.651 49.437 8.249 49.452 L 7.519 49.497 L 8.428 50.704 C 11.169 54.339 15.296 56.753 20.377 57.706 C 22.582 58.124 27.425 58.094 29.987 57.632 C 33.742 56.976 36.99 55.874 40.864 53.967 C 46.466 51.21 52.024 46.845 55.734 42.256 C 59.31 37.831 62.543 31.662 64.092 26.328 C 65.672 20.905 65.97 15.6 64.927 11.518 C 63.645 6.512 60.427 2.876 55.793 1.222 C 53.186 0.299 51.845 0.075 48.09 0.016 C 45.349 -0.029 44.41 0.016 42.95 0.239 Z " fill="currentColor"></path> <!-- Pjesa e majtë qendrore e logos (B) --> <path d=" M 6.446 20.175 C 5.88 20.234 5.791 20.294 5.224 21.232 C 4.882 21.784 4.33 22.797 3.988 23.467 C 3.407 24.659 2.051 27.848 2.051 28.042 C 2.051 28.295 5.701 27.207 8.025 26.254 C 10.946 25.062 14.298 23.244 16.19 21.814 C 16.98 21.232 16.995 21.203 16.637 21.083 C 14.835 20.398 9.351 19.906 6.446 20.175 Z " fill="currentColor"></path> <!-- Pjesa e majtë dhe poshtme e logos (B) --> <path d=" M 17.382 22.067 C 13.806 24.793 7.385 27.803 2.691 28.921 C 1.693 29.174 1.619 29.219 1.41 29.725 C 1.067 30.604 0.591 32.809 0.337 34.746 C -0.154 38.382 -0.095 44.654 0.427 45.176 C 0.516 45.265 1.261 45.31 2.17 45.295 C 7.921 45.161 13.643 42.628 17.919 38.322 C 23.893 32.273 24.653 25.24 19.647 22.305 C 18.232 21.486 18.142 21.471 17.382 22.067 Z " fill="currentColor"></path> </g> </svg> --}}
                 </div>
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                   <div class="-mt-12 sm:-mt-16 sm:flex sm:items-end sm:space-x-5">

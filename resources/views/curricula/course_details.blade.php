@@ -1,12 +1,19 @@
 @php
     $externalUse = Request::segment(2) == 'curriculums';
     $guestUser = auth()->guest();
+    $locale = \App::getLocale();
 @endphp
 <x-layout :hideMenu="$externalUse && $guestUser">
 <!-- This example requires Tailwind CSS v2.0+ -->
 <div class="@if($externalUse && $guestUser) w-2/3 justify-center mx-auto @endif">
   <div class="flex justify-between">
-    <h1 class="text-base font-semibold leading-7 text-gray-900 sm:text-2xl sm:truncate mb-2">{{ $course->name }}</h1>
+    <div class="flex items-baseline gap-4">
+      <h1 class="text-base font-semibold leading-7 text-gray-900 sm:text-2xl sm:truncate mb-2">{{ $course->name }}</h1>
+      <a href="{{ route('print.courseSyllabus', ['lang' => app()->getLocale(), 'course' => $course]) }}" class="inline-flex items-center gap-x-1.5 rounded-md bg-indigo-600 py-1 px-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500">
+        @svg('icons/pdf', '-ml-0.5 h-4 w-4')
+        Print
+      </a>
+    </div>
     <h1 class="text-base font-semibold leading-7 text-gray-900 sm:text-2xl sm:truncate mb-2">{{ $course->lecturer->fullname }}, {{ $course->lecturer->title }}</h1>
   </div>
   <div class="h-full flex bg-white shadow rounded-lg"  x-data="{ selected: 'general' }" x-cloak>

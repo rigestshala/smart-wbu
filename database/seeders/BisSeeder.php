@@ -84,7 +84,7 @@ class BisSeeder extends Seeder
         \App\Connectors\SemesterWeekConnector::run();
         \App\Connectors\AdmissionConnector::run(1000);
         \App\Connectors\AdmissionPreviousEducationConnector::run();
-        \App\Connectors\BookLendingConnector::run();
+        // \App\Connectors\BookLendingConnector::run();
         \App\Connectors\ExamSessionConnector::run();
         \App\Connectors\CourseExamSessionConnector::run();
         \App\Connectors\CourseExamConnector::run();
@@ -94,7 +94,7 @@ class BisSeeder extends Seeder
         \App\Connectors\StudentGraduationConnector::run();
         \App\Connectors\CourseAttendanceConnector::run();
         \App\Connectors\CourseAttendanceDetailConnector::run(3000);
-        \App\Connectors\CourseLanguagesConnector::run();
+        \App\Connectors\CourseLanguageConnector::run();
         \App\Connectors\PdfGenerationConnector::run();
         \App\Connectors\SurveyQuestionConnector::run();
         \App\Connectors\StudentSurveyConnector::run();

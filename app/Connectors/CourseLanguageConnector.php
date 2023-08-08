@@ -2,7 +2,7 @@
 
 namespace App\Connectors;
 
-class CourseLanguagesConnector extends Connector
+class CourseLanguageConnector extends Connector
 {
     public $remoteTable = 'course_langs';
     public $localTable = 'course_languages';
