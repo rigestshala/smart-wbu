@@ -9,4 +9,10 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class StudentSurveyResult extends Model
 {
     use HasFactory, SoftDeletes;
+
+    protected $fillable = [
+        'survey_id',
+        'question_id',
+        'answer',
+    ];
 }

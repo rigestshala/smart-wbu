@@ -16,7 +16,7 @@ return new class extends Migration
         Schema::create('student_surveys', function (Blueprint $table) {
             $table->id();
             $table->integer('student_id');
-            $table->date('termination_date');
+            $table->integer('course_id');
             $table->smallInteger('semester_id');
             $table->tinyInteger('status'); // 0=>not saved 1=>saved 2=>showed
             

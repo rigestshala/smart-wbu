@@ -120,6 +120,14 @@ class Student extends Model
     }
 
     /**
+     * All surveys that belong to the student.
+     */
+    public function surveys()
+    {
+        return $this->hasMany(StudentSurvey::class);
+    }
+
+    /**
      * The semesters that belong to the course.
      */
     public function semesters()

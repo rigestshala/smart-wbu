@@ -125,6 +125,22 @@ return [
     'attendance_required_percent_bachelor' => 70.0,
     'attendance_required_percent_master' => 70.0,
 
+
+    /*
+    |--------------------------------------------------------------------------
+    | Survey Start and End Dates
+    |--------------------------------------------------------------------------
+    |
+    | These values represent the start and end dates for the survey. The survey
+    | should be active for students to participate between the specified dates.
+    |
+    */
+
+    'survey' => [
+        'start_date' => '2023-08-01',
+        'end_date' => '2023-08-30',
+    ],
+
     /*
     |--------------------------------------------------------------------------
     | Encryption Key

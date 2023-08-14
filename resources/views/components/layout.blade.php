@@ -63,6 +63,6 @@
 @yield('scripts')
 @stack('scripts')
 <script src="{{ asset('js/app.js') }}"></script>
-@stack('fund')
+@stack('bottom')
 </body>
 </html>

@@ -48,6 +48,7 @@ use App\Http\Controllers\Personnel\StudentAffairs\GradesFinalization as GradesFi
 use App\Http\Controllers\Personnel\StudentAffairs\GradesFinalizationAction as GradesFinalizationAction;
 use App\Http\Controllers\Personnel\StudentAffairs\CourseUnblock as CourseUnblock;
 use App\Http\Controllers\StudentExamGradeController;
+use App\Http\Controllers\SurveyController;
 use Illuminate\Support\Facades\Auth;
 use Intervention\Image\Facades\Image;
 use App\Services\GoogleService;
@@ -186,7 +187,17 @@ Route::middleware(['auth'])->group(function () {
 
 
 
-  Route::middleware(['student', 'student.account.status'])->group(function () {
+  Route::middleware(['student', 'student.account.status', 'survey.active'])->group(function () {
+  
+    Route::name('student.')->group(function () {
+      Route::get('courses', StudentCourses::class)->name('courses');
+      Route::get('student/course/{course}/syllabus', StudentCourseSyllabus::class)->name('course.syllabus');
+      Route::get('student/course/{course}/attendance', StudentCourseAttendance::class)->name('course.attendance');
+      Route::get('student/course/{course}/exams', StudentCourseExams::class)->name('course.exams');
+      Route::get('student/course/{course}/grades', StudentCourseGrades::class)->name('course.grades');
+    });
+
+
     Route::get('course_registration', [App\Http\Controllers\Student\CourseRegistrationController::class, 'index'])->name('course.registration.index');
     Route::post('course_registration/store_course', [App\Http\Controllers\Student\CourseRegistrationController::class, 'storeCourse'])->name('course.registration.storeCourse');
     Route::delete('course_registration/{course}',[App\Http\Controllers\Student\CourseRegistrationController::class, 'destroy'])->name('course.registration.delete');
@@ -199,6 +210,15 @@ Route::middleware(['auth'])->group(function () {
     Route::delete('course_add_drop/{course}',[App\Http\Controllers\Student\CourseAddDropController::class, 'destroy'])->name('course.addDrop.delete');
 
     Route::post('course_add_drop/store_registration', [App\Http\Controllers\Student\CourseAddDropController::class, 'storeCourseRegistration'])->name('course.addDrop.store');
+  
+    //surveys routes
+    Route::prefix('{lang}/')->group(function(){
+      Route::get('surveys', [SurveyController::class, 'index'])->name('survey.index');
+      Route::get('course/{course}/survey/questions', [SurveyController::class, 'questions'])->name('survey.questions');
+      Route::post('course/{course}/survey/store', [SurveyController::class, 'store'])->name('survey.store');
+    })->where('lang', 'en|sq');
+
+  
   });
 
   Route::get('advisor/course_registration/{student:number}', [App\Http\Controllers\Personnel\Advisor\CourseRegistrationController::class, 'show'])->name('advisor.course.registration.show');
@@ -210,6 +230,9 @@ Route::middleware(['auth'])->group(function () {
   Route::post('advisor/course_add_drop/{student:number}/store_course', [App\Http\Controllers\Personnel\Advisor\CourseAddDropController::class, 'storeCourse'])->name('advisor.course.addDrop.storeCourse');
   Route::post('advisor/course_add_drop/{student:number}/store', [App\Http\Controllers\Personnel\Advisor\CourseAddDropController::class, 'storeCourseRegistration']);
   Route::delete('advisor/course_add_drop/{student:number}/{course}',[App\Http\Controllers\Personnel\Advisor\CourseAddDropController::class, 'destroy'])->name('advisor.course.addDrop.delete');;
+  
+  
+  
 });
 
 Auth::routes(['register' => false]);
@@ -262,18 +285,7 @@ Route::prefix('{lang}/curriculums')->group(function(){
     Route::get('/{studyProgram}/course/{courseVersion}/versions',[StudyProgramController::class, 'showCourseHistory'])->name("course.versions");
     Route::get('/{studyProgram}/course/{course}/version/show',[StudyProgramController::class, 'showCourse'])->name("course.version.show");
     Route::get('course/{course}/syllabus', [PrintController::class, 'courseSyllabus'])->name('print.courseSyllabus');
-  })->whereIn('lang', ['en', 'sq']);
-
-
-
-Route::middleware(['student', 'student.account.status'])->name('student.')->group(function () {
-  Route::get('courses', StudentCourses::class)->name('courses');
-  Route::get('student/course/{course}/syllabus', StudentCourseSyllabus::class)->name('course.syllabus');
-  Route::get('student/course/{course}/attendance', StudentCourseAttendance::class)->name('course.attendance');
-  Route::get('student/course/{course}/exams', StudentCourseExams::class)->name('course.exams');
-  Route::get('student/course/{course}/grades', StudentCourseGrades::class)->name('course.grades');
-});
-
+  })->where('lang', 'en|sq');
 
 Route::get('/forgot-password', function () {
   return view('auth.passwords.email');
