@@ -12,6 +12,7 @@ use Illuminate\Support\Str;
 use Illuminate\Support\Arr;
 use App\Http\Requests\PersonnelPostRequest;
 use App\Models\StudentAdvisor;
+use Illuminate\Support\Facades\Storage;
 
 class PersonnelController extends Controller
 {
@@ -83,9 +84,10 @@ class PersonnelController extends Controller
     {
         // $this->validatePersonnel();
 
-        dd($request->input());
+        // dd($request->input());
 
         $personnelData = $request->input();
+
         $photo = $request->file('photo');
 
         $photoSaverService->setAccountType('personnel')
@@ -117,15 +119,15 @@ class PersonnelController extends Controller
         $contact = $request->input('contact');
 
         $personnel->education()->createMany($education);
-        $personnel->training_info()->createMany($training);
-        $personnel->language_info()->createMany($language);
+        $personnel->trainings()->createMany($training);
+        $personnel->languages()->createMany($language);
         $personnel->appointments()->createMany($appointment);
         $personnel->publications()->createMany($publication);
         $personnel->contact()->create($contact);
 
 
         return redirect()->route('personnel.index')
-            ->with('status', 'Personnel created successfully!');
+            ->with('status', ['type' => 'success', 'title' => 'Created successfully!']);
     }
 
     public function show($id)
@@ -185,19 +187,33 @@ class PersonnelController extends Controller
             }
         }
 
-        $photo = $request->file('photo');
 
         $personnelData = $request->except(['education', 'training', 'language', 'appointment', 'publications', 'contact']);
 
-        if ($photo !== null) {
+        $hasFile = $request->hasFile('photo');
+        $photo = $request->file('photo');
+
+        if ($personnel->photo) {
+            // Delete the old photo if it exists
+            Storage::disk('local')->delete('photos/personnel/orig/' . $personnel->photo);
+        }
+        
+        if ($hasFile) {
+            // Validate that the uploaded file is an image
+            $request->validate([
+                'photo' => 'image|mimes:jpeg,png,jpg,gif|max:2048',
+            ]);
+        
+            // Save the new photo
             $photoSaverService
                 ->setAccountType('personnel')
                 ->setPhoto($photo)
                 ->save();
-
+        
+            // Update the personnel data with the new photo name
             $personnelData['photo'] = $photoSaverService->getPhotoName();
         }
-
+        
         $personnel->update($personnelData);
 
         //education tab update

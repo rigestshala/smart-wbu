@@ -2,8 +2,6 @@
 
 namespace App\Connectors;
 
-use Carbon\Carbon;
-
 class PersonnelConnector extends Connector
 {
     protected function modifyQuery($query)

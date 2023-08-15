@@ -170,7 +170,7 @@
         </div>  
     </div>
 
-
+    {{-- course outline --}}
     <div x-show="selected === 'courseOutline'"
         x-transition:enter="transition ease-out duration-300"
         x-transition:enter-start="opacity-0 scale-90"
@@ -179,58 +179,8 @@
             <div class="px-4 sm:px-10">
                 <div class="px-4 sm:px-0">
                     <h3 class="text-base font-semibold leading-7 text-gray-900">Course Outlines</h3>
-                    <p class="mt-1 max-w-2xl text-sm leading-6 text-gray-500">Overview of course content.</p>
+                    <p class="max-w-2xl text-sm leading-6 text-gray-500">Overview of course content.</p>
                 </div>
-                {{-- <div class="grid grid-cols-1 sm:grid-cols-2">
-                    <div class="mt-6 border-t border-gray-100">
-                        <dl class="divide-y divide-gray-100">
-                            <div class="px-4 py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0">
-                                <dt class="text-sm font-medium leading-6 text-gray-900">Course Level</dt>
-                                <dd class="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0">{{ ucfirst($course->version->level) }}</dd>
-                            </div>
-                            <div class="px-4 py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0">
-                                <dt class="text-sm font-medium leading-6 text-gray-900">Course Type</dt>
-                                <dd class="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0">{{ $course->type }}</dd>
-                            </div>
-                            <div class="px-4 py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0">
-                                <dt class="text-sm font-medium leading-6 text-gray-900">Lecture Hours</dt>
-                                <dd class="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0">{{ $course->lecture_hour_per_week }} hour(s) / week</dd>
-                            </div>
-                            <div class="px-4 py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0">
-                                <dt class="text-sm font-medium leading-6 text-gray-900">Seminar Hours</dt>
-                                <dd class="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0">{{ $course->seminar_hour_per_week }} hour(s) / week</dd>
-                            </div>
-                            <div class="px-4 py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0">
-                                <dt class="text-sm font-medium leading-6 text-gray-900">Lab. Hours</dt>
-                                <dd class="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0">{{ $course->lab_hour_per_week }} hour(s) / week</dd>
-                            </div>
-                        </dl>
-                    </div>
-                    <div class="mt-6 border-t border-gray-100">
-                        <dl class="divide-y divide-gray-100">
-                            <div class="px-4 py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0">
-                                <dt class="text-sm font-medium leading-6 text-gray-900">Credit</dt>
-                                <dd class="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0">{{ $course->credit }}</dd>
-                            </div>
-                            <div class="px-4 py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0">
-                                <dt class="text-sm font-medium leading-6 text-gray-900">ECTS</dt>
-                                <dd class="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0">{{ $course->ects }}</dd>
-                            </div>
-                            <div class="px-4 py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0">
-                                <dt class="text-sm font-medium leading-6 text-gray-900">Course Languages</dt>
-                                <dd class="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0">{{ $course->languages_alb }}</dd>
-                            </div>
-                            <div class="px-4 py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0">
-                                <dt class="text-sm font-medium leading-6 text-gray-900">Regular Semester</dt>
-                                <dd class="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0">{{ $course->semester_order }}</dd>
-                            </div>
-                            <div class="px-4 py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0">
-                                <dt class="text-sm font-medium leading-6 text-gray-900">Prerequisites</dt>
-                                <dd class="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0">TODO</dd>
-                            </div>
-                        </dl>
-                    </div>
-                </div> --}}
                 @foreach ($course->syllabusAlb->outlines->sortBy('order') as $outline)
                     @php
                         $suffix = '';
@@ -244,13 +194,71 @@
                             $suffix = 'th';
                         }
                     @endphp
-                    <div class="px-4 py-6 sm:grid sm:grid-cols-5 sm:gap-4 sm:px-0">
-                        <dt class="text-sm font-medium text-gray-900">{{ $outline->order }}<sup>{{ $suffix }}</sup> week</dt>
-                        <dd class="mt-1 text-sm leading-6 text-gray-700 sm:col-span-4 sm:mt-0">{{ $outline->text }}</dd>
+                    <div class="p-4 sm:grid sm:grid-cols-5 sm:gap-4 sm:px-0">
+                        <dt class="text-sm font-medium text-gray-900 bg-slate-200 p-2 rounded-lg shadow">{{ $outline->order }}<sup>{{ $suffix }}</sup> week</dt>
+                        <dd class="mt-1 text-sm leading-6 text-gray-700 bg-blue-100 p-2 rounded-lg shadow sm:col-span-4 sm:mt-0">{{ $outline->text }}</dd>
                     </div>
                 @endforeach
             </div>
         </div>  
     </div>
+   
+
+    {{-- course materials --}}
+    <div x-show="selected === 'courseMaterials'"
+        x-transition:enter="transition ease-out duration-300"
+        x-transition:enter-start="opacity-0 scale-90"
+        x-transition:enter-end="opacity-100 scale-100">
+        <div class="overflow-hidden bg-white shadow rounded-lg py-5">
+            <div class="px-4 sm:px-10">
+                <div class="px-4 sm:px-0">
+                    <h3 class="text-base font-semibold leading-7 text-gray-900">Course Materials</h3>
+                    <p class="max-w-2xl text-sm leading-6 text-gray-500">Overview of course materials.</p>
+                </div>
+                <div class="p-4 sm:grid sm:grid-cols-5 sm:gap-4 sm:px-0">
+                    <dt class="text-sm font-medium text-gray-900 bg-slate-200 p-2 rounded-lg shadow">Textbooks</dt>
+                    <dd class="mt-1 text-sm leading-6 text-gray-700 bg-blue-100 p-2 pl-6 rounded-lg shadow sm:col-span-4 sm:mt-0">
+                        <ul class="list-disc">
+                            @foreach ($course->textbooks as $textbook)
+                                <li>{{ $textbook->textbook }}</li>
+                            @endforeach
+                        </ul>
+                    </dd>
+                </div>
+                <div class="p-4 sm:grid sm:grid-cols-5 sm:gap-4 sm:px-0">
+                    <dt class="text-sm font-medium text-gray-900 bg-slate-200 p-2 rounded-lg shadow">References</dt>
+                    <dd class="mt-1 text-sm leading-6 text-gray-700 bg-blue-100 p-2 pl-6 rounded-lg shadow sm:col-span-4 sm:mt-0">
+                        <ul class="list-disc">
+                            @foreach ($course->references as $reference)
+                                <li>{{ $reference->reference }}</li>
+                            @endforeach
+                        </ul>
+                    </dd>
+                </div>
+            </div>
+        </div>  
+    </div>
+
+    {{-- course outcome --}}
+    <div x-show="selected === 'courseOutcome'"
+     x-transition:enter="transition ease-out duration-300"
+     x-transition:enter-start="opacity-0 scale-90"
+     x-transition:enter-end="opacity-100 scale-100">
+     <div class="overflow-hidden bg-white shadow rounded-lg py-5">
+         <div class="px-4 sm:px-10">
+             <div class="px-4 sm:px-0">
+                 <h3 class="text-base font-semibold leading-7 text-gray-900">Course Outlines</h3>
+                 <p class="max-w-2xl text-sm leading-6 text-gray-500">Overview of course content.</p>
+             </div>
+             @foreach ($course->syllabusAlb->outcomes->sortBy('order') as $outcome)
+                 <div class="p-4 sm:grid sm:grid-cols-5 sm:gap-4 sm:px-0">
+                     <dt class="text-sm font-medium text-gray-900 bg-slate-200 p-2 rounded-lg shadow">{{ $outcome->order }}</dt>
+                     <dd class="mt-1 text-sm leading-6 text-gray-700 bg-blue-100 p-2 rounded-lg shadow sm:col-span-4 sm:mt-0">{{ $outcome->text }}</dd>
+                 </div>
+             @endforeach
+         </div>
+     </div>  
+ </div>
+
 </div>
 </x-layout>

@@ -78,9 +78,6 @@ class SurveyController extends Controller
 
         $student = Auth::user()->person;
 
-        DB::statement("SELECT setval('student_surveys_id_seq', (SELECT MAX(id) FROM student_surveys))"); //TODO:fix this
-        DB::statement("SELECT setval('student_survey_results_id_seq', (SELECT MAX(id) FROM student_survey_results))"); //TODO:fix this
-
         DB::beginTransaction(); // Start a database transaction
 
         try {

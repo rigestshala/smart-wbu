@@ -74,6 +74,19 @@ class Connector
         //     );
 
         // }
+
+        if ($this->model && class_exists($this->model)) {
+            $modelInstance = new $this->model;
+            $primaryKey = $modelInstance->primaryKey;
+        
+            if ($primaryKey !== null) {
+                $nextId = \DB::table($localTable)->max($primaryKey) + 1;
+        
+                \DB::update(
+                    \DB::raw("ALTER SEQUENCE {$localTable}_id_seq RESTART WITH {$nextId}")
+                );
+            }
+        }
     }
 
     protected function modifyQuery($query)
