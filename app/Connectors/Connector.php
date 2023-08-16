@@ -32,9 +32,10 @@ class Connector
 
         $className = get_class($this);
         $className = \Str::of($className)
-            ->afterLast('\\')
-            ->before('Connector');
+        ->afterLast('\\')
+        ->before('Connector');
         $className = "App\Models\\{$className}";
+        if(!file_exists(app_path( \Str::after($className, 'App\\') . '.php'))) return;
         $this->setModel(get_class(new $className));
 
         return (new $className)->getTable();
@@ -44,6 +45,7 @@ class Connector
     {
         $remoteTable = $this->remoteTable ?: $this->getTable();
         $localTable = $this->localTable ?: $this->getTable();
+        $this->getTable();
 
         $connection = \DB::connection(env('CONNECTOR_CONNECTION'))->table($remoteTable);
 
@@ -66,27 +68,27 @@ class Connector
             \DB::table($localTable)->insert($translatedRows);
         });
 
-        // if($this->model?->primaryKey !== null){
-        //     $nextId = \DB::table($localTable)->max($this->model->primaryKey) + 1;
+        if($this->model && (new $this->model)?->primaryKey !== null){
+            $nextId = \DB::table($localTable)->max((new $this->model)?->primaryKey) + 1;
 
-        //     \DB::update(
-        //         \DB::raw("ALTER SEQUENCE {$localTable}_id_seq RESTART WITH {$nextId}")
-        //     );
-
-        // }
-
-        if ($this->model && class_exists($this->model)) {
-            $modelInstance = new $this->model;
-            $primaryKey = $modelInstance->primaryKey;
-        
-            if ($primaryKey !== null) {
-                $nextId = \DB::table($localTable)->max($primaryKey) + 1;
-        
-                \DB::update(
-                    \DB::raw("ALTER SEQUENCE {$localTable}_id_seq RESTART WITH {$nextId}")
-                );
-            }
+            \DB::update(
+                \DB::raw("ALTER SEQUENCE {$localTable}_id_seq RESTART WITH {$nextId}")
+            );
         }
+
+
+        // if ($this->model && class_exists($this->model)) {
+        //     $modelInstance = new $this->model;
+        //     $primaryKey = $modelInstance->primaryKey;
+        
+        //     if ($primaryKey !== null) {
+        //         $nextId = \DB::table($localTable)->max($primaryKey) + 1;
+        
+        //         \DB::update(
+        //             \DB::raw("ALTER SEQUENCE {$localTable}_id_seq RESTART WITH {$nextId}")
+        //         );
+        //     }
+        // }
     }
 
     protected function modifyQuery($query)
