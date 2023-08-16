@@ -271,6 +271,22 @@ Route::get('course/{course}/exam/{exam}/points-list', [PrintController::class, '
 Route::get('course/{course}/grades-final-evaluation', [PrintController::class, 'gradesFinalEvaluation'])
   ->name('print.gradesFinalEvaluation');
 
+Route::get('transcript/{student}/{lang}', function(App\Models\Student $student, $lang){
+  App::setLocale($lang);
+
+  $transcriptKey = app('oldBisHelper')->get_random_letters();
+  return view('print.transcripts.current.main',[
+    'key' => $transcriptKey,
+    'pages' => [new App\TranscriptWork\Page],
+    'student' => $student,
+    'qr' => app('transcriptManager')->getTranscriptQr($transcriptKey),
+    'date_issued' => \Carbon\Carbon::now(),
+    'control_number' => 'cntrl no.'
+  ]);
+})
+  ->where('lang', 'sq|en')
+  ->name('print.transcript');
+
 
 
 

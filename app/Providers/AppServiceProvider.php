@@ -3,7 +3,10 @@
 namespace App\Providers;
 
 use App\Custom\Blade\SvgDirective;
+use App\Services\Beder\TranscriptManager;
 use Illuminate\Support\ServiceProvider;
+use App\Services\OldBisHelper;
+
 class AppServiceProvider extends ServiceProvider
 {
     /**
@@ -13,6 +16,10 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register()
     {
+        $this->app->singleton('transcriptManager', TranscriptManager::class);
+
+        $this->app->singleton('oldBisHelper', OldBisHelper::class);
+
         $this->app->singleton('currentSemester', function () {
             return \App\Models\Semester::query()
                 ->where('start_date_bachelor', '<', now())
