@@ -109,7 +109,8 @@ class AdmissionController extends Controller
     
                 $this->createAdmissionUniversity($request, $admission);
     
-                $admission->update(['status', 'waiting']);
+                $admission->status = 'waiting';
+                $admission->save();
     
                 $application->status = 'admitted';
                 $application->save();

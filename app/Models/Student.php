@@ -83,9 +83,9 @@ class Student extends Model
     protected static function booted()
     {
         static::creating(function ($student) {
-            $student->email = $student->generate_email(Carbon::now()->year);
+            $student->email = 'testbyelsid1@beder.edu.al'; //$student->generate_email(Carbon::now()->year);
             $student->number = $student->generate_number();
-            if (app('env') == 'production') {
+            if (app('env') == 'production' || true) {
                 $student->addGoogleUser();
                 $student->addUserToOngoingGoogleGroup();
             }

@@ -74,7 +74,7 @@ class AdmissionApplicationController extends Controller
         Mail::to(...$emailsToNotify)->send(new AdmissionApplicationMail());
 
         $program_ids = $request->input('program_ids');
-        $application->studyPrograms()->attach($program_ids);
+        $application->admissionStudyPrograms()->attach($program_ids);
 
         $scholarship_ids = $request->input('scholarship_ids');
         $application->admissionScholarshipTypes()->attach($scholarship_ids);

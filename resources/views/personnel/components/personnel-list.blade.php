@@ -22,11 +22,9 @@
                       <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm sm:pl-6">
                           <div class="flex items-center">
                           <div class="h-10 w-10 flex-shrink-0">
-                              @if ( $p->photo)
-                                <img src="{{ asset('storage/photos/personnel/orig/' . $p->photo) }}" alt="Personnel Image">
-                                <img src="{{ Storage::url('photos/personnel/orig/' . $p->photo) }}" alt="Personnel Image">
-                                <img src="{{ storage_path('app/photos/personnel/orig/'. $p->photo) }}" alt="Personnel Image">
-                                {{-- <img src="https://bis.beder.edu.al/content/photos/personnel/thumb/{{ $p->photo }}" class="rounded h-12 w-10" alt="photo">   --}}
+                              @if ($p->photo)
+                                {{-- <img src="/photo/personnel/{{ $p->photo }}.mid" class="rounded h-12 w-10" alt="photo"> --}}
+                                <img src="https://bis.beder.edu.al/content/photos/personnel/thumb/{{ $p->photo }}" class="rounded h-12 w-10" alt="photo">  
                               @else
                                     @svg('icons/avatar', 'h-11 w-10 rounded text-gray-50 bg-blue-200')
                               @endif
