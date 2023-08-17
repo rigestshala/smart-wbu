@@ -35,7 +35,11 @@ class Connector
         ->afterLast('\\')
         ->before('Connector');
         $className = "App\Models\\{$className}";
-        if(!file_exists(app_path( \Str::after($className, 'App\\') . '.php'))) return;
+        $className = "App\Models\\{$className}";
+        $filePath = app_path( \Str::after($className, 'App\\') . '.php');
+        $filePath = str_replace('\\', DIRECTORY_SEPARATOR, $filePath);
+
+        if(!file_exists($filePath)) return;
         $this->setModel(get_class(new $className));
 
         return (new $className)->getTable();
