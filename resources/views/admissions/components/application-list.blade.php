@@ -1,4 +1,4 @@
-<div x-data="{ showModal: false, applicant: {}, interestedPrograms: {} }" class="px-4 sm:px-0">
+<div x-data="{ showModal: false, applicant: {}, interestedPrograms: {}, interestedScholarships: {} }" class="px-4 sm:px-0">
     <div class="-mx-4 sm:mt-2 overflow-hidden shadow ring-1 ring-black ring-opacity-5 sm:-mx-6 md:mx-0 rounded md:rounded-lg">
         <table class="min-w-full divide-y divide-gray-300">
             <thead class="bg-gray-50">
@@ -17,17 +17,13 @@
                 @foreach ($applications as $application)
                     <tr>
                         <td class="w-full max-w-0 py-4 px-3 text-sm text-gray-900 sm:w-auto sm:max-w-none">
-                            @if ($application->status === 'waiting')
-                                <button @click="showModal = true; applicant = {{ json_encode($application) }}; interestedPrograms = {{ json_encode($application->studyPrograms) }}" class="text-blue-600 hover:text-blue-500 hover:underline">{{ $application->id }}</button> 
-                            @else
-                                <div class="text-gray-900">{{ $application->id }}</div>
-                            @endif
-                        <dl class="font-normal lg:hidden">
-                            <dt class="sr-only">Name & Surname</dt>
-                            <dd class="mt-1 truncate text-gray-700">{{ $application->name }} {{ $application->surname }}</dd>
-                            <dt class="sr-only sm:hidden">Email</dt>
-                            <dd class="mt-1 truncate text-gray-500 sm:hidden">{{ $application->email }}</dd>
-                        </dl>
+                            <span class="font-medium">{{ $application->id }}</span>
+                            <dl class="font-normal lg:hidden">
+                                <dt class="sr-only">Name & Surname</dt>
+                                <dd class="mt-1 truncate text-gray-700">{{ $application->name }} {{ $application->surname }}</dd>
+                                <dt class="sr-only sm:hidden">Email</dt>
+                                <dd class="mt-1 truncate text-gray-500 sm:hidden">{{ $application->email }}</dd>
+                            </dl>
                         </td>
                         <td class="hidden whitespace-nowrap px-3 py-4 text-sm lg:table-cell">
                             <div class="flex items-center">
@@ -63,6 +59,7 @@
                         </td>
                         <td class="relative whitespace-nowrap py-4 pl-3 pr-4 text-right text-sm font-medium sm:pr-6">
                             @if ($application->status === 'waiting')
+                                <button @click="showModal = true; applicant = {{ json_encode($application) }}; interestedPrograms = {{ json_encode($application->studyPrograms) }}; interestedScholarships = {{ json_encode($application->scholarships) }}" class="px-2.5 py-1 border border-transparent text-xs font-medium rounded shadow-sm text-white bg-orange-500 hover:bg-orange-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-orange-400">Details</button>
                                 <a href="{{ route('admission.create', $application->id) }}" type="button" class="hidden sm:inline inline-flex items-center px-2.5 py-1 border border-transparent text-xs font-medium rounded shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">Send to admission</a>
                                 <a href="{{ route('admission.create', $application->id) }}" type="button" class="sm:hidden inline-flex items-center px-2.5 py-1 border border-transparent text-xs font-medium rounded shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">Send</a>
                             @else
@@ -131,9 +128,11 @@
                         </template>
 
                         <p class="text-sm text-gray-500 mt-4"><strong>Interested Scholarships:</strong></p>
-                        <ul class="list-disc text-xs text-gray-500 font-medium ml-4">
-                            <li>TODO</li>
-                        </ul>
+                        <template x-for="scholarship in interestedScholarships">
+                            <ul class="list-disc text-xs text-gray-500 font-medium ml-4">
+                                <li x-text="scholarship.name"></li>
+                            </ul>
+                        </template>
                     </div>
                 </div>
             </div>

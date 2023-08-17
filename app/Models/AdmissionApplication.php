@@ -42,10 +42,10 @@ class AdmissionApplication extends Model
      */
     public function scholarships()
     {
-        return $this->hasManyThrough(AdmissionScholarshipType::class, AdmissionStudyProgram::class, 'admission_application_id', 'id', 'id', 'scholarship_id');
+        return $this->hasManyThrough(AdmissionScholarshipType::class, AdmissionApplicationScholarship::class, 'admission_application_id', 'id', 'id', 'scholarship_id');
     }
 
-    public function admissionScholarshipTypes()
+    public function admissionScholarships()
     {
         return $this->belongsToMany(AdmissionScholarshipType::class, 'admission_application_scholarships', 'admission_application_id', 'scholarship_id');
     }

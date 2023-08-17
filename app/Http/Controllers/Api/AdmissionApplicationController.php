@@ -10,6 +10,9 @@ use App\Models\AdmissionApplication;
 use App\Models\AdmissionScholarshipType;
 use App\Models\StudyProgram;
 use Illuminate\Support\Facades\Mail;
+use App\Mail\RegistrationProcess\StudentVisitRequestMail;
+use App\Mail\RegistrationProcess\NewApplicationReceived;
+use App\Mail\RegistrationProcess\ScholarshipApplicationMail;
 
 class AdmissionApplicationController extends Controller
 {
@@ -68,16 +71,45 @@ class AdmissionApplicationController extends Controller
             return response()->json($errorMessage->toJson(), 400);
         }
 
-        $application = AdmissionApplication::create($request->input());
+        // Modify the name, surname, and city to have the first letter in uppercase
+        $name = ucfirst($request->input('name'));
+        $surname = ucfirst($request->input('surname'));
+        $city = ucfirst($request->input('city'));
 
-        $emailsToNotify = config('notify.create_application');
-        Mail::to(...$emailsToNotify)->send(new AdmissionApplicationMail());
+        $applicationData = $request->input();
+        $applicationData['name'] = $name;
+        $applicationData['surname'] = $surname;
+        $applicationData['city'] = $city;
+
+        $application = AdmissionApplication::create($applicationData);
+        $application->status = 'waiting'; //only for search index purpose
+        $application->save();
+
+        $emailsToNotify = config('notify.new_application_received');
+        // Mail::to(...$emailsToNotify)->send(new AdmissionApplicationMail());
+
+        // Send the new application received email
+        Mail::mailer('admission')->bcc($emailsToNotify)->send(new NewApplicationReceived($application));
+
+        if ($request->input('visit')) {
+            $emailToNotify = config('notify.student_visit_request');
+            
+            // Send the visit request email
+            // Mail::mailer('bis')->to($emailToNotify)->send(new StudentVisitRequestMail($application));
+        }
 
         $program_ids = $request->input('program_ids');
         $application->admissionStudyPrograms()->attach($program_ids);
 
         $scholarship_ids = $request->input('scholarship_ids');
-        $application->admissionScholarshipTypes()->attach($scholarship_ids);
+        $application->admissionScholarships()->attach($scholarship_ids);
+
+        if ($application->scholarships) {
+            $emailsToNotify = config('notify.scholarship_application');
+            
+            // Send the scholarship application email
+            // Mail::to(...$emailsToNotify)->send(new ScholarshipApplicationMail($application));
+        }
 
         return response()->json(['success' => 'Aplikimi u krye me sukses!']);
     }

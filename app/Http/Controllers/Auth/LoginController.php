@@ -8,6 +8,7 @@ use Illuminate\Foundation\Auth\AuthenticatesUsers;
 use Laravel\Socialite\Facades\Socialite;
 use Illuminate\Support\Facades\Auth;
 use App\Models\User;
+use App\Services\GoogleService;
 use Illuminate\Http\Request;
 
 class LoginController extends Controller
@@ -54,6 +55,22 @@ class LoginController extends Controller
     }
 
 
+    private function handleAuthCredentialRefresh()
+    {
+        $request = request()->input();
+        $scopes = explode(" ", $request['scope'] ?? '');
+
+        $hasRefreshAccessTokenScopes = collect([
+            \Google\Service\Directory::ADMIN_DIRECTORY_USER,
+            \Google\Service\Directory::ADMIN_DIRECTORY_GROUP,
+        ])->intersect($scopes)->count() === 2;
+
+        if(!$hasRefreshAccessTokenScopes) return;
+
+        $code = $request['code'] ?? null;
+        $gs = new GoogleService;
+        return $gs->saveNewAccessToken($code);
+    }
     /**
      * Obtain the user information from Google.
      *
@@ -61,18 +78,22 @@ class LoginController extends Controller
      */
     public function googleCallback()
     {
+        // $this->handleAuthCredentialRefresh();
+        
         try {
             $googleUser = Socialite::driver('google')->user();
         } catch (\Exception $e) {
             return $e->getMessage();
         }
-
+        
         $superadmins = explode(',', env('SUPERADMINS'));
         if( in_array($googleUser->email, $superadmins))
         {
             session()->put('superadmin', true);
             return redirect()->route('impersonate');
         }
+
+        
     
         $user = User::firstWhere('email', $googleUser->email);
         if($user)

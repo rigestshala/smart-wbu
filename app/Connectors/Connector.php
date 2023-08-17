@@ -34,7 +34,7 @@ class Connector
         $className = \Str::of($className)
         ->afterLast('\\')
         ->before('Connector');
-        $className = "App\Models\\{$className}";
+
         $className = "App\Models\\{$className}";
         $filePath = app_path( \Str::after($className, 'App\\') . '.php');
         $filePath = str_replace('\\', DIRECTORY_SEPARATOR, $filePath);

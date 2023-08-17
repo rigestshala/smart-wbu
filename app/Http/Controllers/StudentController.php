@@ -152,7 +152,8 @@ class StudentController extends Controller
                 $admission->save();
             });
         } catch (\Exception $e) {
-            return redirect()->back()->with('status', ['type' => 'error', 'title' => 'Error! Please contact IT']);
+            dd($e);
+            return redirect()->back()->with('status', ['type' => 'error', 'title' => 'Error 8764765! Please contact IT']);
         }
 
         return redirect()->route('student.index')->with('status', ['type' => 'success', 'title' => 'Created successfully!']);

@@ -6,6 +6,7 @@ use App\Custom\Blade\SvgDirective;
 use App\Services\Beder\TranscriptManager;
 use Illuminate\Support\ServiceProvider;
 use App\Services\OldBisHelper;
+use Illuminate\Support\Facades\Mail;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -71,6 +72,10 @@ class AppServiceProvider extends ServiceProvider
     public function boot()
     {
         SvgDirective::add();
+
+        // if (! app()->environment('production')) {
+        //     Mail::alwaysTo('emiraka@beder.edu.al');
+        // }
 
         \Blade::if('roles', function ($roles) {
             return \Auth::user()->hasRoles($roles);

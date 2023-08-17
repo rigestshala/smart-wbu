@@ -43,6 +43,24 @@ return [
             'password' => env('MAIL_PASSWORD'),
             'timeout' => null,
         ],
+        'admission' => [
+            'transport' => 'smtp',
+            'host' => env('ADMISSION_MAIL_HOST', 'smtp.mailgun.org'),
+            'port' => env('ADMISSION_MAIL_PORT', 587),
+            'encryption' => env('ADMISSION_MAIL_ENCRYPTION', 'tls'),
+            'username' => env('ADMISSION_MAIL_USERNAME'),
+            'password' => env('ADMISSION_MAIL_PASSWORD'),
+            'timeout' => null,
+        ],
+        'bis' => [
+            'transport' => 'smtp',
+            'host' => env('BIS_MAIL_HOST', 'smtp.mailgun.org'),
+            'port' => env('BIS_MAIL_PORT', 587),
+            'encryption' => env('BIS_MAIL_ENCRYPTION', 'tls'),
+            'username' => env('BIS_MAIL_USERNAME'),
+            'password' => env('BIS_MAIL_PASSWORD'),
+            'timeout' => null,
+        ],
 
         'ses' => [
             'transport' => 'ses',
