@@ -2,14 +2,17 @@
 
 namespace App\Console\Commands;
 
+use App\Models\BookLending;
 use Illuminate\Console\Command;
 use Illuminate\Filesystem\Filesystem;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\File;
 
 class BootstrapDatabaseCommand extends Command
 {
     protected $tmpDirectoryName = 'tmp_dumps';
     
-    protected $tablesToBackUp = ['student_card_applications', 'study_program_languages', 'book_lendings'];
+    protected $tablesToBackUp = ['student_card_applications', 'study_program_languages'];
 
     protected $signature = 'newbis:sync-db';
 
@@ -27,12 +30,17 @@ class BootstrapDatabaseCommand extends Command
      */
     public function handle()
     {
-
+        $bookLendings = BookLending::all()->toArray();
+       
         $this->backUpTables($this->tablesToBackUp);
         $this->call('migrate:fresh', [
             '--seed' => '',
             '--seeder' => 'BisSeeder',
         ]);
+
+        foreach ($bookLendings as $key => $bookLending) {
+            BookLending::create($bookLending);
+        }
 
         $this->restoreTables($this->tablesToBackUp);
 

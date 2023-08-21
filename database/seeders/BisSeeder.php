@@ -2,7 +2,9 @@
 
 namespace Database\Seeders;
 
+use App\Models\BookLending;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 
 class BisSeeder extends Seeder
 {
@@ -15,7 +17,7 @@ class BisSeeder extends Seeder
     public function run()
     {
         \DB::unprepared(file_get_contents(database_path('dumps/admission_scholarship_types.sql')));
-
+        
         \App\Connectors\UserConnector::run();
         \App\Connectors\LanguageConnector::run();
         \App\Connectors\PersonnelRoleConnector::run();
@@ -85,6 +87,8 @@ class BisSeeder extends Seeder
         \App\Connectors\AdmissionConnector::run(1000);
         \App\Connectors\AdmissionPreviousEducationConnector::run();
         // \App\Connectors\BookLendingConnector::run();
+       
+
         \App\Connectors\ExamSessionConnector::run();
         \App\Connectors\CourseExamSessionConnector::run();
         \App\Connectors\CourseExamConnector::run();
