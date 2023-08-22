@@ -40,6 +40,8 @@ class LoginController extends Controller
      */
     public function __construct()
     {
+        // dd(request());
+        $this->handleAuthCredentialRefresh();
         $this->middleware('guest')->except('logout');
     }
 
@@ -68,8 +70,7 @@ class LoginController extends Controller
         if(!$hasRefreshAccessTokenScopes) return;
 
         $code = $request['code'] ?? null;
-        $gs = new GoogleService;
-        return $gs->saveNewAccessToken($code);
+        return (new GoogleService(true))->saveNewAccessToken($code);
     }
     /**
      * Obtain the user information from Google.
@@ -77,9 +78,7 @@ class LoginController extends Controller
      * @return \Illuminate\Http\Response
      */
     public function googleCallback()
-    {
-        // $this->handleAuthCredentialRefresh();
-        
+    {        
         try {
             $googleUser = Socialite::driver('google')->user();
         } catch (\Exception $e) {

@@ -5,32 +5,42 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-use App\Mail\AdmissionApplicationMail;
 use App\Models\AdmissionApplication;
 use App\Models\AdmissionScholarshipType;
 use App\Models\StudyProgram;
-use Illuminate\Support\Facades\Mail;
-use App\Mail\RegistrationProcess\StudentVisitRequestMail;
-use App\Mail\RegistrationProcess\NewApplicationReceived;
-use App\Mail\RegistrationProcess\ScholarshipApplicationMail;
+use App\Jobs\RegistrationProcess\SendNewApplicationEmail;
+use App\Jobs\RegistrationProcess\SendStudentVisitRequestEmail;
+use App\Jobs\RegistrationProcess\SendScholarshipApplicationEmail;
+use App\Jobs\RegistrationProcess\SendAdmissionConfirmationEmail;
 
 class AdmissionApplicationController extends Controller
 {
     public function getPrograms()
     {
-        $order_b = [33, 27, 28, 22, 15, 26, 18, 7, 35, 36, 34, 43];
+        $order_b = [22, 27, 28, 33, 34, 44, 26, 7, 18, 35, 36];
         $order_m = [38, 30, 9, 41, 42, 5, 6, 17, 16, 31, 37, 39, 40];
 
         $order = array_merge($order_b, $order_m);
 
-        $studyPrograms = StudyProgram::active()->orderById($order)->get();
+        $activeStudyPrograms = StudyProgram::active()->orderById($order)->get();
+
+        // Define the IDs of study programs to exclude
+        $excludedStudyProgramIds = [4, 15];
+    
+        // Filter out the excluded study programs
+        $studyProgramsToShow = $activeStudyPrograms->filter(function ($sp) use ($excludedStudyProgramIds) {
+            return !in_array($sp->id, $excludedStudyProgramIds);
+        });
 
         $nameMap = [
-            22 => 'Drejtësi <em>(5 vite)</em>',
-            34 => 'Financë Kontabilitet <em>(Program i ri)</em>',
+            22 => 'Drejtësi <em>(5 vjecar)</em>',
+            34 => 'Financë Kontabilitet',
+            44 => 'Shkenca Komunikimi (Gazetari dhe Komunikim Multimedial)',
+            35 => 'Programim në Web <em>(2 vjecar)</em>',
+            36 => 'Multimedia dhe Dizajn Grafik <em>(2 vjecar)</em>',
         ];
 
-        $studyPrograms = $studyPrograms->map(function ($sp) use ($nameMap) {
+        $studyPrograms = $studyProgramsToShow->map(function ($sp) use ($nameMap) {
             $sp->setAttribute('name', $nameMap[$sp->id] ?? $sp->name);
             if ($sp->type == 'bachelor') $sp->setAttribute('name', \Str::after($sp->name, 'Bachelor në'));
             return $sp;
@@ -41,9 +51,9 @@ class AdmissionApplicationController extends Controller
 
     public function getScholarships()
     {
-        $student_scholarships = AdmissionScholarshipType::where('active', true)->get();
+        $studentScholarships = AdmissionScholarshipType::where('active', true)->get();
 
-        return \Response::json($student_scholarships->toJson());
+        return \Response::json($studentScholarships->toJson());
     }
 
 
@@ -64,7 +74,7 @@ class AdmissionApplicationController extends Controller
 
         if (!$validator->passes()) {
             $errorMessage = collect([
-                'message' => 'Aplikimi nuk u krye dot!',
+                'message' => 'Aplikimi nuk u krye!',
                 'errors' => $validator->errors()
             ]);
 
@@ -85,17 +95,11 @@ class AdmissionApplicationController extends Controller
         $application->status = 'waiting'; //only for search index purpose
         $application->save();
 
-        $emailsToNotify = config('notify.new_application_received');
-        // Mail::to(...$emailsToNotify)->send(new AdmissionApplicationMail());
-
-        // Send the new application received email
-        Mail::mailer('admission')->bcc($emailsToNotify)->send(new NewApplicationReceived($application));
+        // Dispatch the job to send the new application received email
+        SendNewApplicationEmail::dispatch($application);
 
         if ($request->input('visit')) {
-            $emailToNotify = config('notify.student_visit_request');
-            
-            // Send the visit request email
-            // Mail::mailer('bis')->to($emailToNotify)->send(new StudentVisitRequestMail($application));
+            SendStudentVisitRequestEmail::dispatch($application);
         }
 
         $program_ids = $request->input('program_ids');
@@ -105,11 +109,10 @@ class AdmissionApplicationController extends Controller
         $application->admissionScholarships()->attach($scholarship_ids);
 
         if ($application->scholarships) {
-            $emailsToNotify = config('notify.scholarship_application');
-            
-            // Send the scholarship application email
-            // Mail::to(...$emailsToNotify)->send(new ScholarshipApplicationMail($application));
+            SendScholarshipApplicationEmail::dispatch($application);
         }
+
+        SendAdmissionConfirmationEmail::dispatch($application, $application->studyPrograms, $application->scholarships);
 
         return response()->json(['success' => 'Aplikimi u krye me sukses!']);
     }

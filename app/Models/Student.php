@@ -13,6 +13,7 @@ use App\Services\GoogleService;
 use App\Http\Requests\StudentPostRequest;
 use Laravel\Scout\Searchable;
 use App\Models\StudentCourseRegistration;
+use Illuminate\Support\Facades\Hash;
 use Str;
 
 class Student extends Model
@@ -85,10 +86,20 @@ class Student extends Model
         static::creating(function ($student) {
             $student->email = 'testbyelsid1@beder.edu.al'; //$student->generate_email(Carbon::now()->year);
             $student->number = $student->generate_number();
-            if (app('env') == 'production' || true) {
+            if (app('env') == 'production') {
                 $student->addGoogleUser();
                 $student->addUserToOngoingGoogleGroup();
             }
+        });
+        static::created(function($student){
+            User::create([
+                'email' => $student->email,
+                'password' => Hash::make('password'),
+                'person_id' => $student->id,
+                'person_type' => 'App\Models\Student',
+                'last_login' => Carbon::now(),
+                'notified_email' => true,
+            ]);
         });
     }
 
