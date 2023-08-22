@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "f1e56ac3b5f4ab9307e14584363ad191",
+    "content-hash": "e61194b9c1a414c68027ea83bd819454",
     "packages": [
         {
             "name": "bacon/bacon-qr-code",
@@ -3004,6 +3004,46 @@
                 "source": "https://github.com/thephpleague/oauth1-client/tree/v1.10.1"
             },
             "time": "2022-04-15T14:02:14+00:00"
+        },
+        {
+            "name": "marcocesarato/sqlparser",
+            "version": "0.2.106",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/marcocesarato/PHP-Light-SQL-Parser.git",
+                "reference": "d374eef0ed196832d971fb6d6db0ba98d6d52404"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/marcocesarato/PHP-Light-SQL-Parser/zipball/d374eef0ed196832d971fb6d6db0ba98d6d52404",
+                "reference": "d374eef0ed196832d971fb6d6db0ba98d6d52404",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=4.0.0"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "marcocesarato\\sqlparser\\": "src"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "GPL-3.0-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "Marco Cesarato",
+                    "email": "cesarato.developer@gmail.com"
+                }
+            ],
+            "description": " This class can parse SQL to get query type, tables, field values, etc..  It takes an string with a SQL statements and parses it to extract its different components.  Currently the class can extract the SQL query method, the names of the tables involved in the query and the field values that are passed as parameters. This parser is pretty light respect phpsqlparser or others php sql parser.",
+            "support": {
+                "issues": "https://github.com/marcocesarato/PHP-Light-SQL-Parser/issues",
+                "source": "https://github.com/marcocesarato/PHP-Light-SQL-Parser/tree/0.2.106"
+            },
+            "time": "2021-01-29T07:39:47+00:00"
         },
         {
             "name": "masterminds/html5",
@@ -6136,7 +6176,7 @@
             "dist": {
                 "type": "path",
                 "url": "./packages/rigestshala/laravel-pdf",
-                "reference": "f11d45c526df26da31dfcede708b91c76127a261"
+                "reference": "121aafb4f7e3eda0afb836031ded23e4edf92f70"
             },
             "require": {
                 "mpdf/mpdf": "^8.0",

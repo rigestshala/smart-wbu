@@ -211,6 +211,7 @@ return [
         App\Providers\RouteServiceProvider::class,
         App\Providers\EvaluationServiceProvider::class,
         App\Providers\GradeCalculatorServiceProvider::class,
+        App\Providers\TransferDataToOldBisProvider::class,
 
 
     ],

@@ -32,18 +32,16 @@ class AppServiceProvider extends ServiceProvider
         $this->app->singleton('courseRegistration', function () {
 
             $user = auth()->user();
-            if(!$user) return [];
+            if (!$user) return [];
 
-            if($user->is_personnel)
-            {
+            if ($user->is_personnel) {
                 return \App\Models\SemesterCourseRegistration::query()
                     ->where('user_type', $user->person_type)
                     ->where('start_date', '<=', now())
                     ->where('end_date', '>', now())
                     ->pluck('type')
                     ->unique();
-            }
-            else if ($user->is_student) {
+            } else if ($user->is_student) {
 
                 $is_new = $user->person->is_new;
 
@@ -56,10 +54,10 @@ class AppServiceProvider extends ServiceProvider
                     ->pluck('type')
                     ->unique();
 
-                    // TODO: fix
-                    $data = $data->count() > 1 ? collect(['registration']) : $data;
+                // TODO: fix
+                $data = $data->count() > 1 ? collect(['registration']) : $data;
 
-               return $data;
+                return $data;
             }
         });
     }
