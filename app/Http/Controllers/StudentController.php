@@ -145,8 +145,6 @@ class StudentController extends Controller
                 $this->createStudentUniversity($request, $student);
     
                 $this->createStudentLanguage($request, $student);
-                
-                $student->save(); // for indexing?
     
                 $admission->status = 'registered';
                 $admission->save();
@@ -166,6 +164,9 @@ class StudentController extends Controller
         $studentData['study_program_id'] = $admission->study_program_id;
 
         $student = Student::create($studentData);
+
+        $student->status = 'ongoing';
+        $student->save(); // for indexing?
 
         return $student;
     }

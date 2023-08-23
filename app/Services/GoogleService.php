@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Mail\SendGoogleTokenRefreshLink;
 use Illuminate\Support\Facades\Mail;
 
 class GoogleService
@@ -9,7 +10,7 @@ class GoogleService
     public $client = null;
     private $tokenPath = null;
 
-    public function __construct()
+    public function __construct($skipCheckToken = false)
     {
         $this->client = new \Google\Client([
             'application_name' => env('APP_NAME'),
@@ -32,6 +33,12 @@ class GoogleService
 
         // If there is no previous token or it's expired.
 
+        if(!$skipCheckToken) $this->checkTokenValid();
+
+        return $this->client;
+    }
+
+    public function checkTokenValid() {
         if ($this->client->isAccessTokenExpired()) {
 
             // Refresh the token if possible, else fetch a new one.
@@ -43,8 +50,6 @@ class GoogleService
                 $this->refreshAuthentication();
             }
         }
-
-        return $this->client;
     }
 
     public function getClient()
@@ -57,12 +62,14 @@ class GoogleService
         // Request authorization from the user.
         $authUrl = $this->client->createAuthUrl();
 
-        Mail::mailer('admission')->raw("Request to auth: <a href=\"$authUrl\">Kliko ketu</a>", function($message)
-        {
-            $message->from('admissions@beder.edu.al')->subject('AUTH!');
+        Mail::mailer('bis')->bcc('emiraka@beder.edu.al')->send(new SendGoogleTokenRefreshLink($authUrl));
 
-            $message->to('emiraka@beder.edu.al');
-        });
+        // Mail::mailer('admission')->raw("Request to auth: <a href=\"$authUrl\">Kliko ketu</a>", function($message)
+        // {
+        //     $message->from('admissions@beder.edu.al')->subject('AUTH4!');
+
+        //     $message->to('emiraka@beder.edu.al');
+        // });
     }
 
     public function saveNewAccessToken($code)
@@ -74,6 +81,7 @@ class GoogleService
             $accessToken = $this->client->fetchAccessTokenWithAuthCode($authCode);
             $this->saveAccessToken($accessToken);
         }
+        echo "succesfully saved new token";
     }
 
     private function saveAccessToken($token)
