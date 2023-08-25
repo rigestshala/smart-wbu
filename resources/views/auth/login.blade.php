@@ -138,14 +138,14 @@
           @svg('icons/google', 'h-5 w-5')
           <span class="text-sm font-semibold leading-6">Continue with Bedër mail</span>
         </a>
-        <div class="relative mt-10">
+        {{-- <div class="relative mt-10">
           <div class="absolute inset-0 flex items-center" aria-hidden="true">
             <div class="w-full border-t border-gray-200"></div>
           </div>
           <div class="relative flex justify-center text-sm font-medium leading-6">
             <span class="bg-white px-6 text-gray-900">Or continue with</span>
           </div>
-        </div>
+        </div> --}}
       </div>
 
       @if(session()->has('error'))
@@ -165,6 +165,7 @@
             </div>
         </div>
       @endif
+      @if (false)
       <div class="mt-5">
         <div>
           <form action="{{ route('login') }}" method="POST" class="space-y-6">
@@ -221,6 +222,7 @@
           </form>
         </div>
       </div>
+      @endif
     </div>
     <footer class="flex justify-center text-xs leading-6 rounded-md bg-gray-100 py-2 mt-10">
       <p class="text-gray-500">&copy; Bedër University College 2011-<span id="year"></span>.</p>

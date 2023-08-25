@@ -146,12 +146,18 @@ strong {
 
     <p>Sot mё datё <strong>{{ $student->reg_date->format('d.m.Y') }}</strong> lidhet kjo kontratë studimi dypalëshe ndërmjet:</p>
 
-    <p>Kolegjit Universitar “Bedёr”, administruar nga Fondacioni “Hafiz Ali Korça”, me numër
+    {{-- <p>Kolegjit Universitar “Bedёr”, administruar nga Fondacioni “Hafiz Ali Korça”, me numër
       identifikimi të personit të tatueshëm L72003451N, e miratuar me VKM. nr. 286, datë
       06.04.2011 (i ndryshuar), i përfaqësuar nga znj. Bismiljana Demaj (me nr. ID J65314101D), me urdhër delegim kompetencash
       nr. prot. 220, datë 30.08.2022, i nënshkruar nga administratori i Kolegjit Universitar “Bedër”,
       me zotёsi tё plotё juridike dhe pёr tё vepruar, i cili kёtu e mё poshtё do tё
-      quhet Kolegji Universitar;</p>
+      quhet Kolegji Universitar;</p> --}}
+
+    <p> Kolegjit Universitar “Bedёr”, administruar nga Fondacioni “Hafiz Ali Korça”, me numër identifikimi të
+        personit të tatueshëm L72003451N, e miratuar me VKM. nr. 286, datë 06.04.2011 (i ndryshuar), i përfaqësuar nga
+        znj. Ornela KOLA, administrator i Kolegjit Universitar “Bedër” ose personi i autorizuar prej tij, znj. Bismiljana
+        Demaj (me nr. ID J65314101D), me shkresën nr. prot. 222, datë 23.08.2023, me zotёsi tё plotё juridike dhe pёr tё
+        vepruar, i cili kёtu e mё poshtё do tё quhet Kolegji Universitar; </p>
 
     <p>dhe</p>
 
@@ -196,7 +202,7 @@ strong {
 
     <h2>Neni 4 / Afati i kontratës</h2>
 
-    <p>Kjo kontratë lidhet në vitin akademik <strong>2022-2023</strong> dhe ka një kohëzgjatje <strong>normale</strong> prej 
+    <p>Kjo kontratë lidhet në vitin akademik <strong>{{ $student->academic_year->name }}</strong> dhe ka një kohëzgjatje <strong>normale</strong> prej 
         {{ (strpos($student->studyProgram->name, 'Program 2-Vjeçar') !== false || strpos($student->studyProgram->name, 'Profili Mësues') !== false) ? '2 (dy)' : ((strpos($student->studyProgram->name, 'Integruar')!==false) ? '5 (pesë)' : '3 (tre)') }}
       vite akademike. Në rast se studenti nuk i përfundon studimet brenda kohëzgjatjes normale të
       studimeve atëherë kjo kontratë zgjatet në mënyrë të heshtur nga palët për çdo vit shtesë
@@ -206,8 +212,6 @@ strong {
       e studentit ose kur realizohet një prej rasteve të përcaktuara në nenin 9. Mënyra e kryerjes së
       pagesës dhe afatet kryhen në bazë të kushteve të përcaktuara nga Bordi i Administrimit të
       Kolegjit Universitar.</p>
-
-    <pagebreak>
 
     <h2>Neni 5 / Kohëzgjatja e studimeve</h2>
 
@@ -238,20 +242,9 @@ strong {
         <strong>6.1</strong> Tarifa e plotë vjetore e studimeve është në vleftën prej
 
         @php
-            // $discount_percent = $si['finance']['discount_percent'];
-            // $scholarship_percent = $si['finance']['scholarship_percent'];
-            $discount_percent = 50;
-            $scholarship_percent = 80;
-            $scholarship_percent = $discount_percent > $scholarship_percent ? $discount_percent : $scholarship_percent;
-
-            // $euro_value =  $student['finance']['official_amount'];
-            $official_amount = \App\Models\UniversityFee::select('fee')
-                                    ->where('study_program_id', $student->studyProgram->id)
-                                    ->where('study_program_type', $student->studyProgram->type)
-                                    ->where('year_id', $student->AcademicYear->id)
-                                    ->first();
+            $official_amount = $student->studyProgram->fee->fee;
                                     
-            $euro_value =  $official_amount->fee;
+            $euro_value =  $official_amount;
             if ($euro_value == 1500) {
             $lek_value = 180000;
             } else if ($euro_value == 1750) {
@@ -262,23 +255,35 @@ strong {
             $lek_value = 264000;
             }
 
-            $final_euro_value = $euro_value * (100 - $scholarship_percent) / 100;
-            $final_lek_value = $lek_value * (100 - $scholarship_percent) / 100;
+            $final_euro_value = $euro_value * (100 - $student->scholarship_percent) / 100;
+            $final_lek_value = $lek_value * (100 - $student->scholarship_percent) / 100;
 
-            if($final_euro_value - 1000 < 10 && $final_euro_value - 1000 > 0) { $final_euro_value = 1000; }
+            if($final_euro_value - 1000 > 0 && $final_euro_value - 1000 < 10 ) { $final_euro_value = 1000; }
         
         @endphp
 
         <strong>{{ number_format($lek_value, 2) }}</strong> lekë ose <strong>{{ number_format($euro_value, 2) }}</strong> euro.<br>
         <strong>6.2</strong> Studenti, bazuar në rregulloren e Kolegjit Universitar “Për zbritjen e tarifës së studimit”
         dhe/ose marrëveshjes së bursës, ka përfituar zbritjen e tarifës vjetore të studimit në masën
-        <strong>{{ $scholarship_percent }}%</strong>
-        {{-- @php  
-            if( strpos($scholarship_name, '|') !== false) {
-                $scholarship_name = ltrim(substr($scholarship_name, strpos($scholarship_name, '|') +1));
-            }
-        @endphp
-        {{ ($scholarship_name != '') ? "({$scholarship_name})" : '' }}. --}}
+        <strong>{{ $student->scholarship_percent }}%</strong>
+        @if ($student->scholarship)
+          @php  
+              if (strpos($student->scholarship->name, '|') !== false) {
+                  // Remove "YYYY-YYYY | " from the beginning of the string
+                  $scholarshipName = preg_replace('/^\d{4}-\d{4} \| /', '', $student->scholarship->name);
+              
+                  // Remove "(x%)" from the end of the string
+                  $scholarshipName = preg_replace('/\s\(\d+%\) -/', ' -', $scholarshipName);
+              }elseif (strpos($student->scholarship->name, 'Bursë Institucionale') !== false)  {
+                // Remove repeated name in scholarship name
+                $scholarshipName = str_replace('Bursë Institucionale - ', '', $student->scholarship->name);
+                $scholarshipName = trim(preg_replace('/\s+/', ' ', $scholarshipName));
+              }else {
+                $scholarshipName = $student->scholarship->name;
+              }
+          @endphp
+          ({{ $scholarshipName }})
+        @endif
         <br>
         <strong>6.3</strong> Në momentin e regjistrimit në Kolegjin Universitar, studenti duhet të paguajë tarifën e
         regjistrimit, sipas aneksit 4, e cila paguhet vetëm një herë gjatë gjithë kohës së studimeve.<br>
@@ -529,11 +534,14 @@ strong {
 
             <br />
 
-            <p text-align="justify"><strong>Kolegji Universitar “Bedër”</strong> përfaqësuar nga znj. Bismiljana Demaj me autorizim të posaçëm nga
-              Administratori i Institucionit:</p><br>
+            {{-- <p text-align="justify"><strong>Kolegji Universitar “Bedër”</strong> përfaqësuar nga znj. Bismiljana Demaj me autorizim të posaçëm nga
+              Administratori i Institucionit:</p><br> --}}
 
-            <p>................................................................ (Emër, Mbiemër, Firmë)</p>
-            <br><br>
+            <p text-align="justify"><strong>Kolegji Universitar “Bedër”</strong> përfaqësuar nga Administratori i Kolegjit Universitar “Bedër” ose personi i autorizuar
+              prej tij.</p><br><br>
+
+            <p>....................................................................................................... (Emër, Mbiemër, Firmë)</p>
+            <br>
             <p text-align="justify"><strong>Studenti:</strong>
               Deklaroj që nuk jam regjistruar dhe nuk ndjek asnjë program tjetër studimi njëkohësisht, në
               institucione të tjera të arsimit të lartë.
@@ -542,9 +550,9 @@ strong {
               përgjegjësitë e mia, si dhe rregullat e ndërprerjes së kontratës dhe të rimbursimit më janë
               shpjeguar më së miri.
               Gjithashtu, deklaroj që marr përsipër të ruaj konfidencialitetin e kontratës.
-            </p><br>
+            </p><br><br>
 
-            <p>................................................................ (Emër, Mbiemër, Firmë, Data)</p>
+            <p>....................................................................................................... (Emër, Mbiemër, Firmë, Data)</p>
 
 
   </div>

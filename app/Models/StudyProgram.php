@@ -52,6 +52,26 @@ class StudyProgram extends Model
     }
 
     /**
+     * Get the fees for all years.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany
+     */
+    public function fees()
+    {
+        return $this->hasMany(UniversityFee::class);
+    }
+
+    /**
+     * Get fee for the current year.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasOne
+     */
+    public function fee()
+    {
+        return $this->hasOne(UniversityFee::class)->latest('year_id');
+    }
+
+    /**
      * Get the curriculum versions to string seperated by comma for the study program.
      */
     public function getCurriculumVersionsAttribute()

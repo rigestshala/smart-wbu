@@ -40,7 +40,6 @@ class LoginController extends Controller
      */
     public function __construct()
     {
-        // dd(request());
         $this->handleAuthCredentialRefresh();
         $this->middleware('guest')->except('logout');
     }
@@ -84,27 +83,45 @@ class LoginController extends Controller
         } catch (\Exception $e) {
             return $e->getMessage();
         }
+
+        //only for registration process
+        $allowedEmails = [
+            'bdemaj@beder.edu.al',
+            'gkaba@beder.edu.al',
+            'okola@beder.edu.al',
+            'ehoxhaj@beder.edu.al',
+            'sshimaj@beder.edu.al',
+            'emiraka@beder.edu.al',
+            'rshala@beder.edu.al',
+        ];
+
+        if (in_array($googleUser->email, $allowedEmails)) { //only for registration process
         
-        $superadmins = explode(',', env('SUPERADMINS'));
-        if( in_array($googleUser->email, $superadmins))
-        {
-            session()->put('superadmin', true);
-            return redirect()->route('impersonate');
-        }
+            $superadmins = explode(',', env('SUPERADMINS'));
+            if( in_array($googleUser->email, $superadmins))
+            {
+                session()->put('superadmin', true);
+                return redirect()->route('impersonate');
+            }
 
+            
         
-    
-        $user = User::firstWhere('email', $googleUser->email);
-        if($user)
-        {
-            Auth::login($user);
-            return redirect()->route('home');
+            $user = User::firstWhere('email', $googleUser->email);
+            if($user)
+            {
+                Auth::login($user);
+                return redirect()->route('home');
+            }
+
+
+            return redirect()->route('login')->with([
+                'error' => "This google account was not recognized by system. Please try another account!",
+            ]);
+        } else { //only for registration process
+            return redirect()->route('login')->with([
+                'error' => "You are not authorized to access this application.",
+            ]);
         }
-
-
-        return redirect()->route('login')->with([
-            'error' => "This google account was not recognized by system. Please try another account!",
-        ]);
        
     }
 }

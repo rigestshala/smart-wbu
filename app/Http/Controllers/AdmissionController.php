@@ -25,6 +25,7 @@ class AdmissionController extends Controller
             return $index->rawSearch($query, $options);
         })
         ->paginate(20);
+        
         $admissions = $admissions->appends(request()->except('page'));
 
         //Makes an asoc array with query filters.

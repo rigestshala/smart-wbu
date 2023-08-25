@@ -14,7 +14,7 @@
         ]) }}>
 
         @if( isset($placeholder) )
-            <option selected disabled value>{{ $placeholder }}</option>
+            <option value="">{{ $placeholder }}</option>
         @endif
 
         @php

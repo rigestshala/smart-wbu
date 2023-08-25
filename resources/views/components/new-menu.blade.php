@@ -136,7 +136,7 @@
                     </div>
                 @endcan
 
-                @can('finance')
+                @can('_finance')
                     <a href="{{ url('finance/students?query=&filters=status:ongoing') }}"
                         class="{{ request()->routeIs('finance.students*') ?
                         'text-gray-300 bg-slate-800 hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-lg':
@@ -146,7 +146,7 @@
                     </a>
                 @endcan
                 
-                @can('personnel')
+                 @can('_finance')
                     @if (\Auth::user()->person->courses->isNotEmpty())
                         <a href="{{ route('course.index') }}"
                             class="{{ request()->routeIs('course*') ?
@@ -167,6 +167,7 @@
                     </a>
                 @endcan
 
+                @can('_finance')
                 <a href="{{ route('personnel.index') }}"
                     class="{{ request()->routeIs('personnel*') ?
                     'text-gray-300 bg-slate-800 hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-lg':
@@ -217,7 +218,7 @@
                     Add and Drop
                 </a>
                 @endif
-
+                @endcan
 
                 @can('department_head')
                     <a href="{{ route('dep_head.grades.finalization') }}" class="text-gray-300 bg-slate-900 hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-lg">
@@ -278,7 +279,7 @@
                     Dashboard
                 </a>
 
-                @can('student_affairs')
+                @canany(['student_affairs', 'finance'])
                 <div x-data="{
                     open: true,
                     studentUri: {{ Js::from(request()->routeIs('student*')) }},
@@ -323,7 +324,7 @@
                         </div>
                     </div>
                 </div>
-                @endcan
+                @endcanany
 
                 @can('admission')
                 <div x-data="{open:false}" class="block" x-cloak>
@@ -353,7 +354,7 @@
                 </div>
                 @endcan
 
-                @can('finance')
+                @can('_finance')
                     <a href="{{ url('finance/students?query=&filters=status:ongoing') }} "
                         class="{{ request()->routeIs('finance.students*') ?
                         'text-white bg-slate-900 bg-slate-800 border border-transparent hover:cursor-pointer group flex items-center px-2 py-2 text-sm font-medium rounded-lg' :
@@ -362,7 +363,7 @@
                         Students
                     </a>
                 @endcan
-                @can('personnel')
+                @can('_finance')
                     @if (\Auth::user()->person->courses->isNotEmpty())
                         <a href="{{ route('course.index') }}"
                             class="{{ request()->routeIs('course*') ?
@@ -383,7 +384,7 @@
                     </a>
                 @endcan
 
-                @can('personnel')
+                 @can('_finance')
                     <a href="{{ route('personnel.index') }}"
                         class="{{ request()->routeIs('personnel*') ?
                         'text-white bg-slate-900 bg-slate-800 border border-transparent hover:cursor-pointer group flex items-center px-2 py-2 text-sm font-medium rounded-lg my-1' :
@@ -393,7 +394,7 @@
                     </a>
                 @endcan
 
-                @can('student_affairs')
+                @can('_finance')
                     <a href="{{ route('semester.index') }}"
                         class="{{ request()->routeIs('personnel*') ?
                         'text-white bg-slate-900 bg-slate-800 border border-transparent hover:cursor-pointer group flex items-center px-2 py-2 text-sm font-medium rounded-lg my-1' :
@@ -405,7 +406,7 @@
                     </a>
                 @endcan
 
-                @can('personnel')
+                @can('_finance')
                 <div x-data="{
                         open: true,
                         uri: {{ Js::from(request()->routeIs('evaluation*')) }},
@@ -441,7 +442,7 @@
                 </div>
                 @endcan
 
-                @can('personnel')
+                @can('_finance')
                     <a href="{{ route('programs') }}" class="text-gray-300 bg-slate-900 hover:bg-slate-800 hover:text-white group flex items-center px-2 py-2 text-sm font-medium rounded-lg">
                         <!-- Heroicon name: outline/calendar -->
                         @svg('icons/newspaper' , 'text-gray-400 group-hover:text-gray-300 mr-3 flex-shrink-0 h-6 w-6')
@@ -449,7 +450,7 @@
                     </a>
                 @endcan
 
-                @can('personnel')
+                @can('_finance')
                     <a href="{{ route('advisors') }}" class="{{ request()->routeIs('advisors*') ?
                         'text-white bg-slate-900 bg-slate-800 border border-transparent hover:cursor-pointer group flex items-center px-2 py-2 text-sm font-medium rounded-lg my-1' :
                         'text-gray-300 bg-slate-900 hover:bg-slate-800 hover:cursor-pointer hover:text-white group flex items-center px-2 py-2 text-sm font-medium rounded-lg my-1' }}">
@@ -458,13 +459,13 @@
                     </a>
                 @endcan
 
-                @can('personnel')
+                 @can('_finance')
                     <a href="{{ route('fees.academicYears') }}" class="text-gray-300 bg-slate-900 hover:bg-slate-800 hover:text-white group flex items-center px-2 py-2 text-sm font-medium rounded-lg">
                         @svg('icons/money' , 'text-gray-400 group-hover:text-gray-300 mr-3 flex-shrink-0 h-6 w-6')
                         Fees
                     </a>
                 @endcan
-                @can('personnel')
+                 @can('_finance')
                     <a href="{{ route('course.appointment') }}" class="text-gray-300 bg-slate-900 hover:bg-slate-800 hover:text-white group flex items-center px-2 py-2 text-sm font-medium rounded-lg">
                         @svg('icons/book-open' , 'text-gray-400 group-hover:text-gray-300 mr-3 flex-shrink-0 h-6 w-6')
                         Course Appointments
@@ -488,7 +489,7 @@
                         </a>
                     @endif
                 @endcan
-                @can('student_affairs')
+                @can('_finance')
                     <a href="{{ route('grades.finalization', app('currentSemester')->id) }}" class="text-gray-300 bg-slate-900 hover:bg-slate-800 hover:text-white group flex items-center px-2 py-2 text-sm font-medium rounded-lg">
                         @svg('icons/book-open' , 'text-gray-400 group-hover:text-gray-300 mr-3 flex-shrink-0 h-6 w-6')
                         Grades Finalization

@@ -111,6 +111,15 @@ $elements = [
             'photo',
         ]
     ],
+    'scholarship' =>[
+        'label' => 'Scholarship',
+        'icon' => 'money',
+        'fields' => [
+            'discount_percent',
+            'scholarship_id',
+            'scholarship_percent',
+        ]
+    ],
     'registration_info' =>[
         'label' => 'Registration Info',
         'icon' => 'information-circle',
@@ -122,6 +131,14 @@ $elements = [
         ]
     ],
 ];
+
+$currentRoute = \Illuminate\Support\Facades\Route::currentRouteName();
+if ($currentRoute === 'student.register') {
+    unset($elements['photo']);
+}elseif ($currentRoute === 'student.edit') {
+    unset($elements['scholarship']);
+}
+
 @endphp
 
 <div class="_rounded-lg overflow-hidden _shadow">

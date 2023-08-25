@@ -150,7 +150,6 @@ class StudentController extends Controller
                 $admission->save();
             });
         } catch (\Exception $e) {
-            dd($e);
             return redirect()->back()->with('status', ['type' => 'error', 'title' => 'Error 8764765! Please contact IT']);
         }
 
@@ -242,4 +241,22 @@ class StudentController extends Controller
             $student->languageInfo()->createMany($languageData);
         }
     }
+
+    // private function getActualAndCalculatedFee(Student $student)
+    // {
+    //     $studentScholarshipPercent = $student->scholarship_percent; 
+    //     $studentStudyProgramFee = $student->studyProgram->fee; 
+
+    //     $student->update([
+    //         'actual_fee' => $studentStudyProgramFee,
+    //         'calculated_fee' => (100 - $studentScholarshipPercent) * $studentStudyProgramFee,
+    //     ]);
+
+    //     $student->actual_fee = $studentStudyProgramFee;
+
+    //     $studentDiscount = 100 - $studentScholarshipPercent;
+    //     $student->calculated_fee = $studentDiscount * $studentStudyProgramFee;
+
+    //     $student->save();
+    // }
 }

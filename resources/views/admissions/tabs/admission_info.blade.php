@@ -1,6 +1,17 @@
 <x-card title="Admission Info">
     @php
-        $studyProgramOptions = $studyPrograms->map( fn($p) => ['key' => $p->id, 'label' => $p->name ]);
+        // $studyProgramOptions = $studyPrograms->map( fn($p) => ['key' => $p->id, 'label' => $p->name ]);
+        $activeStudyPrograms = \App\Models\StudyProgram::active()->orderBy('type')->get();
+
+        // Define the IDs of study programs to exclude
+        $excludedStudyProgramIds = [4, 15];
+    
+        // Filter out the excluded study programs
+        $studyProgramsToShow = $activeStudyPrograms->filter(function ($sp) use ($excludedStudyProgramIds) {
+            return !in_array($sp->id, $excludedStudyProgramIds);
+        });
+
+        $studyProgramOptions = $studyProgramsToShow->map( fn($p) => ['key' => $p->id, 'label' => $p->name ]);
     @endphp
     <x-admissions-inputs::select-input 
         label="Accepted Program" 

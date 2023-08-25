@@ -15,9 +15,12 @@
             <div x-data="{ tab: window.location.hash ? window.location.hash.substring(1) : 'general_info', errors: {{ Js::from($errors->keys()) }} }" x-cloak
                 class="flex flex-col-reverse lg:flex-row w-full gap-5">
                 <div class="table-container w-full lg:w-4/5">
-                    @foreach(['general_info', 'family', 'family_address', 'student_address', 'language_info', 'high_school', 'previous_university', 'documents', 'photo', 'registration_info'] as $key)
-                        <div class="mx-auto" x-show="tab == '{{ $key }}'">
-                            @include("students.tabs.{$key}")
+                    @php
+                        $tabs = ['general_info', 'family', 'family_address', 'student_address', 'language_info', 'high_school', 'previous_university', 'documents', 'photo', 'scholarship', 'registration_info'];
+                    @endphp
+                    @foreach($tabs as $tab)
+                        <div class="mx-auto" x-show="tab == '{{ $tab }}'">
+                            @include("students.tabs.{$tab}")
                         </div>
                     @endforeach
                 </div>

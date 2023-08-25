@@ -15,12 +15,11 @@ return new class extends Migration
     {
         Schema::create('university_fees', function (Blueprint $table) {
             $table->id();
-            $table->integer('year_id')->unsigned();
-            $table->string('study_program_type', 100);
-            $table->integer('study_program_id')->unsigned();
-            $table->boolean('is_beder');
-            $table->integer('fee_category_id')->unsigned();
-            $table->float('fee', 10, 2);
+            $table->tinyInteger('year_id')->unsigned();
+            $table->smallInteger('study_program_id')->unsigned();
+            $table->tinyInteger('fee_category_id')->unsigned();
+            $table->decimal('fee', 10, 2)->default(0.00);
+            $table->boolean('is_beder')->default(false);
 
             $table->timestamps();
             $table->softDeletes();

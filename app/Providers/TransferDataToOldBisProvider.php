@@ -27,6 +27,7 @@ class TransferDataToOldBisProvider extends ServiceProvider
      */
     public function boot()
     {
+        return;
         DB::listen(function (QueryExecuted $query) {
             if ($query->connectionName === 'vps') return;
 
@@ -38,7 +39,7 @@ class TransferDataToOldBisProvider extends ServiceProvider
                 $fields = $parsedQuery->getFields();
                 $values =  $query->bindings;
 
-                if(in_array($table, ['admissions', 'admission_previous_education'])) return;
+                // if(in_array($table, ['admissions', 'admission_previous_education'])) return;
                 // if (
                 //     ($method === 'INSERT' && $table === 'admissions')
                 //     || ($method === 'INSERT' && $table === 'admission_previous_education')

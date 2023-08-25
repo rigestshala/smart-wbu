@@ -62,12 +62,14 @@ class CreateStudentsTable extends Migration
             $table->boolean('is_graduated_beder');
             $table->enum('status', ['ongoing', 'terminated', 'on exchange', 'graduated'])->default('ongoing');
 
-            $table->decimal('discount_percent', 3, 2)->default('0.00')->nullable();
+            $table->decimal('discount_percent', 5, 2)->default(0);
             $table->integer('scholarship_id')->unsigned()->nullable();
-            $table->decimal('scholarship_percent', 5, 2)->default('0.00')->nullable();
+            $table->decimal('scholarship_percent', 5, 2)->default(0);
 
-            $table->decimal('calculated_fee', 10, 2)->nullable();
-            $table->decimal('actual_fee', 10, 2)->nullable();
+            $table->decimal('calculated_fee', 10, 2)->default(0);
+            $table->decimal('actual_fee', 10, 2)->default(0);
+
+            $table->boolean('suspended')->default(false);
 
             $table->timestamps();
             $table->softDeletes();
@@ -79,7 +81,7 @@ class CreateStudentsTable extends Migration
                 $table->foreign('address_country_id')->references('id')->on('countries')->onDelete('SET NULL');
                 $table->foreign('family_address_country_id')->references('id')->on('countries')->onDelete('SET NULL');
                 $table->foreign('study_program_id')->references('id')->on('study_programs')->onDelete('SET NULL');
-                $table->foreign('scholarship_id')->references('id')->on('admission_scholarship_types')->onDelete('SET NULL');
+                $table->foreign('scholarship_id')->references('id')->on('scholarships')->onDelete('SET NULL');
             }
         });
     }

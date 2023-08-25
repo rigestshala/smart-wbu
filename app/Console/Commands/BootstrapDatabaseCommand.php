@@ -44,6 +44,7 @@ class BootstrapDatabaseCommand extends Command
 
         $this->restoreTables($this->tablesToBackUp);
 
+        $this->call('newbis:index-datas');
         return Command::SUCCESS;
     }
 

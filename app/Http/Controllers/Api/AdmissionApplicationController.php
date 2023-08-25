@@ -6,12 +6,12 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\AdmissionApplication;
-use App\Models\AdmissionScholarshipType;
 use App\Models\StudyProgram;
 use App\Jobs\RegistrationProcess\SendNewApplicationEmail;
 use App\Jobs\RegistrationProcess\SendStudentVisitRequestEmail;
 use App\Jobs\RegistrationProcess\SendScholarshipApplicationEmail;
 use App\Jobs\RegistrationProcess\SendAdmissionConfirmationEmail;
+use App\Models\Scholarship;
 
 class AdmissionApplicationController extends Controller
 {
@@ -35,7 +35,6 @@ class AdmissionApplicationController extends Controller
         $nameMap = [
             22 => 'Drejtësi <em>(5 vjecar)</em>',
             34 => 'Financë Kontabilitet',
-            44 => 'Shkenca Komunikimi (Gazetari dhe Komunikim Multimedial)',
             35 => 'Programim në Web <em>(2 vjecar)</em>',
             36 => 'Multimedia dhe Dizajn Grafik <em>(2 vjecar)</em>',
         ];
@@ -51,7 +50,7 @@ class AdmissionApplicationController extends Controller
 
     public function getScholarships()
     {
-        $studentScholarships = AdmissionScholarshipType::where('active', true)->get();
+        $studentScholarships = Scholarship::active()->get();
 
         return \Response::json($studentScholarships->toJson());
     }

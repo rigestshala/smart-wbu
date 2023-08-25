@@ -1,13 +1,11 @@
 <x-card title="Scholarship">
     @php
-        $scholarships = App\Models\AdmissionScholarshipType::query()
-            ->where('active', true)
-            ->get();
+        $scholarships = App\Models\Scholarship::active()->orderByDesc('percentage')->get();
     @endphp
     <div  x-data="{
                 scholarships: {{  Js::from($scholarships) }},
-                selectedScholarship: {{  old('scholarship_id') ?? 'null' }},
-                scholarshipPercentage: null,
+                selectedScholarship: {{ old('scholarship_id') ?? 'null' }},
+                scholarshipPercentage: {{ old('scholarship_percent') ?? 0 }},
              }" 
              x-init="$watch('selectedScholarship', (scholarshipId) => {
                 scholarshipPercentage = scholarships.filter( s => s.id == scholarshipId )[0].percentage
@@ -18,12 +16,17 @@
                 <div class="flex-1 mx-2">
                     <div class="p-1 bg-white flex flex-col">
                         <select x-model="selectedScholarship" id="scholarship_id" name="scholarship_id" class="bg-cyan-50 w-full focus:ring-indigo-500 focus:border-indigo-500 flex-1 block p-1.5 rounded-md text-sm border-gray-300">
-                            <option selected disabled>Select scholarship type</option>
+                            <option value="">Select scholarship type</option>
                             <template x-for="scholarship in scholarships">
-                                <option :value="scholarship.id" x-text="scholarship.name" ></option>
+                                <option :value="scholarship.id" x-bind:selected="selectedScholarship === scholarship.id" x-text="scholarship.name" ></option>
                             </template>
                         </select>
                     </div>
+                    @error('scholarship_id')
+                        <small class="font-bold text-xs text-red-500">
+                            {{ $message }}
+                        </small>
+                    @enderror
                 </div>
             </div>
         </div>

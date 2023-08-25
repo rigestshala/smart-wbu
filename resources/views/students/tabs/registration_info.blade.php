@@ -1,6 +1,17 @@
 <x-card title="Registration Info">
         @php
-            $programOptions = $studyPrograms->map( fn($p) => ['key' => $p->id, 'label' => $p->name_en ]);
+            $activeStudyPrograms = \App\Models\StudyProgram::active()->orderBy('type')->get();
+
+            // Define the IDs of study programs to exclude
+            $excludedStudyProgramIds = [4, 15];
+        
+            // Filter out the excluded study programs
+            $studyProgramsToShow = $activeStudyPrograms->filter(function ($sp) use ($excludedStudyProgramIds) {
+                return !in_array($sp->id, $excludedStudyProgramIds);
+            });
+
+            $programOptions = $studyProgramsToShow->map( fn($p) => ['key' => $p->id, 'label' => $p->name ]);
+   
         @endphp
         <div class="flex flex-col md:flex-row border-b border-gray-200 py-1 my-1 px-2">
             <div class="w-1/4 font-semibold text-sm mx-2 mt-3 text-gray-600">Accepted Program</div>
@@ -39,7 +50,7 @@
                         </div>
                         <input datepicker datepicker-format="yyyy-mm-dd" type="text" name="reg_date"
                                class="w-full bg-gradient-to-t from-cyan-50 to-blue-50 focus:ring-indigo-500 pl-10 focus:border-indigo-500 flex-1 block p-1.5 rounded-md sm:text-sm border-gray-300"
-                               placeholder="Select date" value="{{ (old('reg_date') ?: $student->reg_date)?: \Carbon\Carbon::now()  }}">
+                               placeholder="Select date" value="{{ (old('reg_date') ?: $student->reg_date)?: \Carbon\Carbon::now()->subHours(7) }}">
                     </div>
                     @if($errors->has('reg_date'))
                         <small class="font-bold text-red-500">

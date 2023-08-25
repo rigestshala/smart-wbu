@@ -141,7 +141,7 @@ class AdmissionPostRequest extends FormRequest
 
             'discount_percent' => 'nullable',
             'scholarship_id' => 'nullable',
-            'scholarship_percent' => 'nullable|min:0|max:100',
+            'scholarship_percent' => 'required_with:scholarship_id|numeric |min:0|max:100',
 
             'study_program_id'  => 'required',
             'graduated_from_beder'  => 'required|min:0|max:255',

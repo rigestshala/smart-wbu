@@ -144,6 +144,10 @@ class StudentPostRequest extends FormRequest
             'matricullation_number' => 'max:100',
             'reg_date' => 'required|date',
             'is_graduated_beder' => 'required',
+
+            'discount_percent' => 'nullable',
+            'scholarship_id' => 'nullable',
+            'scholarship_percent' => 'required_with:scholarship_id|numeric |min:0|max:100',
         ];
     }
 }

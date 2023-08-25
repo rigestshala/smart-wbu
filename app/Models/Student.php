@@ -77,6 +77,12 @@ class Student extends Model
         'reg_reason',
         'reg_score',
         'is_graduated_beder',
+
+        'discount_percent',
+        'scholarship_id',
+        'scholarship_percent',
+        'actual_fee',
+        'calculated_fee'
     ];
 
     protected $dates = ['reg_date', 'birthdate'];
@@ -91,16 +97,34 @@ class Student extends Model
                 $student->addUserToOngoingGoogleGroup();
             }
         });
+
         static::created(function($student){
-            User::create([
-                'email' => $student->email,
-                'password' => Hash::make('password'),
-                'person_id' => $student->id,
-                'person_type' => 'App\Models\Student',
-                'last_login' => Carbon::now(),
-                'notified_email' => true,
-            ]);
+            $student->calculateAndSetFees();
+            $student->createUser();
         });
+    }
+
+    private function calculateAndSetFees()
+    {
+        $studentScholarshipPercent = $this->scholarship_percent;
+        $studentStudyProgramFee = $this->studyProgram->fee->fee;
+
+        $this->update([
+            'actual_fee' => $studentStudyProgramFee,
+            'calculated_fee' => ((100 - $studentScholarshipPercent) / 100 ) * $studentStudyProgramFee,
+        ]);
+    }
+
+    private function createUser()
+    {
+        User::create([
+            'email' => $this->email,
+            'password' => Hash::make('password'),
+            'person_id' => $this->id,
+            'person_type' => 'App\Models\Student',
+            'last_login' => Carbon::now(),
+            'notified_email' => true,
+        ]);
     }
 
 
@@ -156,6 +180,11 @@ class Student extends Model
         return $this->hasOne(StudentGraduation::class);
     }
 
+    public function scholarship(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    {
+        return $this->belongsTo(Scholarship::class);
+    }
+
     public function examGrades(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
         return $this->hasMany(StudentExamGrade::class);
@@ -187,8 +216,8 @@ class Student extends Model
      */
     public function getAcademicYearAttribute()
     {
-        return AcademicYear::where('start_date', '<=', $this->reg_date->toDateString())
-            ->where('end_date', '>=', $this->reg_date->toDateString())
+        return AcademicYear::where('start_date', '<=', $this->reg_date)
+            ->where('end_date', '>=', $this->reg_date)
             ->first();
     }
 

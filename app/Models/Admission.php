@@ -100,6 +100,11 @@ class Admission extends Model
             ->whereNot('education_type', 'high school');
     }
 
+    public function scholarship(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    {
+        return $this->belongsTo(Scholarship::class);
+    }
+
 
     public function toSearchableArray()
     {
