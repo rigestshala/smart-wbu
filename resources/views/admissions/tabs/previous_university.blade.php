@@ -41,6 +41,24 @@
     </div>
 
     <x-admissions-inputs::text-input 
+        label="Faculty" 
+        key="university[faculty]"
+        :value="optional($application->previousUniversity)->faculty">
+    </x-admissions-inputs::text-input>
+
+    <x-admissions-inputs::text-input 
+        label="Department" 
+        key="university[department]"
+        :value="optional($application->previousUniversity)->department">
+    </x-admissions-inputs::text-input>
+
+    <x-admissions-inputs::text-input 
+        label="Program" 
+        key="university[program]"
+        :value="optional($application->previousUniversity)->program">
+    </x-admissions-inputs::text-input>
+
+    <x-admissions-inputs::text-input 
         label="City"
         key="university[school_city]"
         :value="optional($application->previousUniversity)->school_city">

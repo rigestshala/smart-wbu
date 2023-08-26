@@ -76,16 +76,26 @@ class AdmissionController extends Controller
 
     public function create($id)
     {
-        $order_b = [33, 27, 28, 22, 15, 26, 18, 7, 35, 36, 34, 43];
-        $order_m = [38, 30, 9, 41, 42, 5, 6, 17, 16, 31, 37, 39, 40];
+        // $order_b = [27, 28, 33, 34, 22, 44, 26, 7, 18, 35, 36];
+        // $order_m = [38, 30, 9, 41, 42, 5, 6, 17, 16, 31, 37, 39, 40];
 
-        $order = array_merge($order_b, $order_m);
+        $activeStudyPrograms = \App\Models\StudyProgram::active()->orderBy('type')->get();
+
+        // Define the IDs of study programs to exclude
+        $excludedStudyProgramIds = [4, 15];
+    
+        // Filter out the excluded study programs
+        $studyProgramsToShow = $activeStudyPrograms->filter(function ($sp) use ($excludedStudyProgramIds) {
+            return !in_array($sp->id, $excludedStudyProgramIds);
+        });
+
+        // $order = array_merge($order_b, $order_m);
         return view('admissions.create', [
             'application' => AdmissionApplication::findOrFail($id),
             'countries' => Country::all(),
             'admissionLanguages' =>  \DB::table('student_languages')->select('id', 'name')->get(),
             'admissionScholarships' =>  \DB::table('admission_scholarship_types')->select('id', 'name')->where('active', true)->get(),
-            'studyPrograms' => StudyProgram::active()->orderById($order)->get(),
+            'studyPrograms' => $studyProgramsToShow,
         ]);
     }
 
@@ -100,6 +110,7 @@ class AdmissionController extends Controller
 
     public function store(AdmissionPostRequest $request, AdmissionApplication $application)
     {
+        // dd($request->input());
         try {
             \DB::transaction(function () use ($request, $application) {
                 $admission = $this->createAdmissionDetails($request);
@@ -148,6 +159,7 @@ class AdmissionController extends Controller
     private function createAdmissionHighSchool(AdmissionPostRequest $request, Admission $admission)
     {
         $highSchoolData = $request->input('high_school');
+        $highSchoolData['admission_id'] = $admission->id;
         $highSchoolData['education_type'] = 'high school';
 
         $admission->highSchool()->create($highSchoolData);
@@ -159,6 +171,7 @@ class AdmissionController extends Controller
         
         if (isset($universityData['school_name'])) {
              // TODO: IMPLEMENT MASTER AS WELL
+            $universityData['admission_id'] = $admission->id;
             $universityData['education_type'] = 'bachelor';
             $admission->previousUniversity()->create($universityData);
         } 

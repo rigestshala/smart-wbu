@@ -130,15 +130,15 @@ class StudentPostRequest extends FormRequest
 
             'university.school_name' => 'nullable|string|min:2|max:100',
             'university.school_type' => ['required_with:university.school_name', Rule::in(StudentPreviousEducation::$school_types)],
+            'university.faculty' => 'nullable|required_with:university.school_name|string|min:2|max:100',
+            'university.department' => 'nullable|required_with:university.school_name|string|min:2|max:100',
+            'university.program' => 'nullable|required_with:university.school_name|string|min:2|max:100',
             'university.school_city' => 'nullable|required_with:university.school_name|string|min:2|max:100',
             'university.school_country_id' => 'nullable|required_with:university.school_name|exists:countries,id',
             'university.graduation_date' => 'nullable|date',
             'university.average' => 'nullable|required_with:university.school_name|numeric|min:0',
             'university.study_language_id' => 'nullable|required_with:university.school_name|exists:student_languages,id',
             'university.diploma_no' => 'nullable|required_with:university.school_name|string|min:2|max:100',
-            'university.faculty' => 'nullable',
-            'university.department' => 'nullable',
-            'university.program' => 'nullable',
             'university.matriculation_no' => 'nullable|required_with:university.school_name|string',
 
             'matricullation_number' => 'max:100',

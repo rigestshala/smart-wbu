@@ -39,6 +39,24 @@
     </div>
 
     <x-students-inputs::text-input 
+        label="Faculty" 
+        key="university[faculty]"
+        :value="optional($student->previousUniversity)->faculty">
+    </x-students-inputs::text-input>
+
+    <x-students-inputs::text-input 
+        label="Department" 
+        key="university[department]"
+        :value="optional($student->previousUniversity)->department">
+    </x-students-inputs::text-input>
+
+    <x-students-inputs::text-input 
+        label="Program" 
+        key="university[program]"
+        :value="optional($student->previousUniversity)->program">
+    </x-students-inputs::text-input>
+
+    <x-students-inputs::text-input 
         label="City" key="university[school_city]"
         :value="optional($student->previousUniversity)->school_city">
     </x-students-inputs::text-input>

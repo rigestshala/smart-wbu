@@ -22,7 +22,12 @@
                 <dd class="mt-1 truncate text-gray-500 sm:hidden">{{ $admission->studyProgram->name }}</dd>
                 </dl>
             </td>
-            <td class="hidden px-3 py-4 text-sm text-gray-500 lg:table-cell">{{ $admission->first_name }} {{ $admission->last_name }}</td>
+            <td class="hidden px-3 py-4 text-sm text-gray-500 lg:table-cell">
+                {{ $admission->first_name }} {{ $admission->last_name }}
+                @if ($admission->created_at < \Carbon\Carbon::now() && $admission->created_at > \Carbon\Carbon::now()->subDays(2))
+                    <span class="bg-green-100 text-green-800 text-xs font-medium ml-2 px-2 py-0.5 rounded border border-green-400">New</span>
+                @endif
+            </td>
             <td class="hidden px-3 py-4 text-sm text-gray-500 sm:table-cell">{{ $admission->studyProgram->name }}</td>
             <td class="px-3 py-4 text-sm text-gray-500 hidden lg:table-cell">{{ ucwords($admission->studyProgram->type) }}</td>
             <td class="px-3 py-4 text-sm text-gray-500">{{ $admission->created_at->format('d.m.Y') }}</td>

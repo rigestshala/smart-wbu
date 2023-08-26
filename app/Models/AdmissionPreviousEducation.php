@@ -15,7 +15,7 @@ class AdmissionPreviousEducation extends Model
     public static $school_types = [1 => 'public', 2 => 'private'];
 
     protected $fillable = [
-        'student_id',
+        'admission_id',
         'education_type',
         'school_name',
         'school_type',

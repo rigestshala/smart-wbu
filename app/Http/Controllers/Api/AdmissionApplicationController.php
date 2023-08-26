@@ -17,7 +17,8 @@ class AdmissionApplicationController extends Controller
 {
     public function getPrograms()
     {
-        $order_b = [22, 27, 28, 33, 34, 44, 26, 7, 18, 35, 36];
+        $order_b = [27, 28, 33, 34, 22, 44, 26, 7, 18, 35, 36];
+
         $order_m = [38, 30, 9, 41, 42, 5, 6, 17, 16, 31, 37, 39, 40];
 
         $order = array_merge($order_b, $order_m);

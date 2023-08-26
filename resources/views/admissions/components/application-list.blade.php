@@ -20,15 +20,7 @@
                             <span class="font-medium">{{ $application->id }}</span>
                             <dl class="font-normal lg:hidden">
                                 <dt class="sr-only">Name & Surname</dt>
-                                <dd class="mt-1 truncate text-gray-700">
-                                    {{ $application->name }} {{ $application->surname }}
-                                    <span class="inline-flex items-center gap-x-1.5 rounded-md bg-green-100 px-1.5 py-0.5 text-xs font-medium text-green-700">
-                                        <svg class="h-1.5 w-1.5 fill-green-500" viewBox="0 0 6 6" aria-hidden="true">
-                                          <circle cx="3" cy="3" r="3" />
-                                        </svg>
-                                        Badge
-                                    </span>
-                                </dd>
+                                <dd class="mt-1 truncate text-gray-700">{{ $application->name }} {{ $application->surname }}</dd>
                                 <dt class="sr-only sm:hidden">Email</dt>
                                 <dd class="mt-1 truncate text-gray-500 sm:hidden">{{ $application->email }}</dd>
                             </dl>

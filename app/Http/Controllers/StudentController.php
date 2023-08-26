@@ -217,6 +217,7 @@ class StudentController extends Controller
     private function createStudentHighSchool(StudentPostRequest $request, Student $student)
     {
         $highSchoolData = $request->input('high_school');
+        $highSchoolData['student_id'] = $student->id;
         $highSchoolData['education_type'] = 'high school';
 
         $student->highSchool()->create($highSchoolData);
@@ -228,6 +229,7 @@ class StudentController extends Controller
         
         if (isset($universityData['school_name'])) {
              // TODO: IMPLEMENT MASTER AS WELL
+            $universityData['student_id'] = $student->id;
             $universityData['education_type'] = 'bachelor';
             $student->previousUniversity()->create($universityData);
         } 
@@ -241,22 +243,4 @@ class StudentController extends Controller
             $student->languageInfo()->createMany($languageData);
         }
     }
-
-    // private function getActualAndCalculatedFee(Student $student)
-    // {
-    //     $studentScholarshipPercent = $student->scholarship_percent; 
-    //     $studentStudyProgramFee = $student->studyProgram->fee; 
-
-    //     $student->update([
-    //         'actual_fee' => $studentStudyProgramFee,
-    //         'calculated_fee' => (100 - $studentScholarshipPercent) * $studentStudyProgramFee,
-    //     ]);
-
-    //     $student->actual_fee = $studentStudyProgramFee;
-
-    //     $studentDiscount = 100 - $studentScholarshipPercent;
-    //     $student->calculated_fee = $studentDiscount * $studentStudyProgramFee;
-
-    //     $student->save();
-    // }
 }

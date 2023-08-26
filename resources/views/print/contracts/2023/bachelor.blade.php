@@ -269,16 +269,12 @@ strong {
         <strong>{{ $student->scholarship_percent }}%</strong>
         @if ($student->scholarship)
           @php  
-              if (strpos($student->scholarship->name, '|') !== false) {
+              if (strpos($student->scholarship->name, '|')) {
                   // Remove "YYYY-YYYY | " from the beginning of the string
                   $scholarshipName = preg_replace('/^\d{4}-\d{4} \| /', '', $student->scholarship->name);
               
                   // Remove "(x%)" from the end of the string
-                  $scholarshipName = preg_replace('/\s\(\d+%\) -/', ' -', $scholarshipName);
-              }elseif (strpos($student->scholarship->name, 'Bursë Institucionale') !== false)  {
-                // Remove repeated name in scholarship name
-                $scholarshipName = str_replace('Bursë Institucionale - ', '', $student->scholarship->name);
-                $scholarshipName = trim(preg_replace('/\s+/', ' ', $scholarshipName));
+                  // $scholarshipName = preg_replace('/\s\(\d+%\) -/', ' -', $scholarshipName);
               }else {
                 $scholarshipName = $student->scholarship->name;
               }
