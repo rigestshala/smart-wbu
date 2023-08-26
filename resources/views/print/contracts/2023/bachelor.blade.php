@@ -202,7 +202,8 @@ strong {
 
     <h2>Neni 4 / Afati i kontratës</h2>
 
-    <p>Kjo kontratë lidhet në vitin akademik <strong>{{ $student->academic_year->name }}</strong> dhe ka një kohëzgjatje <strong>normale</strong> prej 
+    {{-- {{ $student->academic_year->name }} --}}
+    <p>Kjo kontratë lidhet në vitin akademik <strong>2023-2024</strong> dhe ka një kohëzgjatje <strong>normale</strong> prej 
         {{ (strpos($student->studyProgram->name, 'Program 2-Vjeçar') !== false || strpos($student->studyProgram->name, 'Profili Mësues') !== false) ? '2 (dy)' : ((strpos($student->studyProgram->name, 'Integruar')!==false) ? '5 (pesë)' : '3 (tre)') }}
       vite akademike. Në rast se studenti nuk i përfundon studimet brenda kohëzgjatjes normale të
       studimeve atëherë kjo kontratë zgjatet në mënyrë të heshtur nga palët për çdo vit shtesë

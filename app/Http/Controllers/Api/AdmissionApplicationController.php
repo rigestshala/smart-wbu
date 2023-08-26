@@ -63,7 +63,7 @@ class AdmissionApplicationController extends Controller
             'surname' => 'required|min:1|max:255',
             'city' => 'required|min:1|max:255',
             'school' => 'required|min:1|max:255',
-            'average' => 'required|numeric',
+            'average' => 'required|numeric|min:0',
             'program_ids' => 'required|array|min:1',
             'phone' => 'required|min:1|max:255',
             'email' => 'required|email',

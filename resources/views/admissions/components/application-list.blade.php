@@ -20,15 +20,28 @@
                             <span class="font-medium">{{ $application->id }}</span>
                             <dl class="font-normal lg:hidden">
                                 <dt class="sr-only">Name & Surname</dt>
-                                <dd class="mt-1 truncate text-gray-700">{{ $application->name }} {{ $application->surname }}</dd>
+                                <dd class="mt-1 truncate text-gray-700">
+                                    {{ $application->name }} {{ $application->surname }}
+                                    <span class="inline-flex items-center gap-x-1.5 rounded-md bg-green-100 px-1.5 py-0.5 text-xs font-medium text-green-700">
+                                        <svg class="h-1.5 w-1.5 fill-green-500" viewBox="0 0 6 6" aria-hidden="true">
+                                          <circle cx="3" cy="3" r="3" />
+                                        </svg>
+                                        Badge
+                                    </span>
+                                </dd>
                                 <dt class="sr-only sm:hidden">Email</dt>
                                 <dd class="mt-1 truncate text-gray-500 sm:hidden">{{ $application->email }}</dd>
                             </dl>
                         </td>
-                        <td class="hidden whitespace-nowrap px-3 py-4 text-sm lg:table-cell">
+                        <td class="hidden whitespace-nowrap px-3 py-2 text-sm lg:table-cell">
                             <div class="flex items-center">
                                 <div class="">
-                                    <div class="font-medium text-gray-900">{{ $application->name }} {{ $application->surname }}</div>
+                                    <div class="font-medium text-gray-900">
+                                        {{ $application->name }} {{ $application->surname }}
+                                        @if ($application->created_at < \Carbon\Carbon::now() && $application->created_at > \Carbon\Carbon::now()->subDays(2))
+                                            <span class="bg-green-100 text-green-800 text-xs font-medium ml-2 px-2 py-0.5 rounded border border-green-400">New</span>
+                                        @endif
+                                    </div>
                                     <div class="text-gray-500">{{ $application->email }}</div>
                                 </div>
                             </div>

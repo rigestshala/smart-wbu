@@ -50,7 +50,8 @@
                         </div>
                         <input datepicker datepicker-format="yyyy-mm-dd" type="text" name="reg_date"
                                class="w-full bg-gradient-to-t from-cyan-50 to-blue-50 focus:ring-indigo-500 pl-10 focus:border-indigo-500 flex-1 block p-1.5 rounded-md sm:text-sm border-gray-300"
-                               placeholder="Select date" value="{{ (old('reg_date') ?: $student->reg_date)?: \Carbon\Carbon::now()->subHours(7) }}">
+                               placeholder="Select date"
+                               value="{{ (old('reg_date') ?: $student->reg_date) ?: (app()->environment('local') ? \Carbon\Carbon::now()->subHours(7) : \Carbon\Carbon::now()->addHours(2) ) }}">
                     </div>
                     @if($errors->has('reg_date'))
                         <small class="font-bold text-red-500">

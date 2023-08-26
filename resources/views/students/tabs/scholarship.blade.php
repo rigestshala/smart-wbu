@@ -22,6 +22,9 @@
                             </template>
                         </select>
                     </div>
+                    @error('scholarship_id')
+                        <small class="font-bold text-xs text-red-500">{{ $message }}</small>
+                    @enderror
                 </div>
             </div>
         </div>

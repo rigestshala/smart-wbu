@@ -70,7 +70,7 @@ class AdmissionPostRequest extends FormRequest
      */
     public function rules()
     {
-        return [
+        $rules = [
             'first_name' => 'required|min:2|max:100',
             'last_name' => 'required|min:2|max:100',
             'father_name' => 'required|min:2|max:100',
@@ -140,12 +140,17 @@ class AdmissionPostRequest extends FormRequest
             'university.study_language_id' => 'nullable|required_with:university.school_name|exists:student_languages,id',
 
             'discount_percent' => 'nullable',
-            'scholarship_id' => 'nullable',
-            'scholarship_percent' => 'required_with:scholarship_id|numeric |min:0|max:100',
+            'scholarship_percent' => 'required_with:scholarship_id|numeric|min:0|max:100',
 
             'study_program_id'  => 'required',
             'graduated_from_beder'  => 'required|min:0|max:255',
             'note'  => 'nullable|min:2|max:255',
         ];
+
+        if (request()->input('scholarship_percent') > 0) {
+            $rules['scholarship_id'] = 'required';
+        }
+    
+        return $rules;
     }
 }

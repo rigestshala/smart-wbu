@@ -11,9 +11,12 @@ use Carbon\Carbon;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use App\Services\GoogleService;
 use App\Http\Requests\StudentPostRequest;
+use App\Jobs\RegistrationProcess\SendStudentGmailAccountConfirmation;
+use App\Mail\RegistrationProcess\StudentGmailAccountConfirmation;
 use Laravel\Scout\Searchable;
 use App\Models\StudentCourseRegistration;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Mail;
 use Str;
 
 class Student extends Model
@@ -99,8 +102,9 @@ class Student extends Model
         });
 
         static::created(function($student){
+            $student->createUser(); 
+            SendStudentGmailAccountConfirmation::dispatch($student);
             $student->calculateAndSetFees();
-            $student->createUser();
         });
     }
 

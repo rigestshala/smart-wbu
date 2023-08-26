@@ -69,7 +69,7 @@ class StudentPostRequest extends FormRequest
      */
     public function rules()
     {
-        return [
+        $rules = [
             'first_name' => 'required|min:2|max:100',
             'last_name' => 'required|min:2|max:100',
             'father_name' => 'required|min:2|max:100',
@@ -146,8 +146,13 @@ class StudentPostRequest extends FormRequest
             'is_graduated_beder' => 'required',
 
             'discount_percent' => 'nullable',
-            'scholarship_id' => 'nullable',
-            'scholarship_percent' => 'required_with:scholarship_id|numeric |min:0|max:100',
+            'scholarship_percent' => 'required_with:scholarship_id|numeric|min:0|max:100',
         ];
+
+        if (request()->input('scholarship_percent') > 0) {
+            $rules['scholarship_id'] = 'required';
+        }
+    
+        return $rules;
     }
 }
