@@ -143,6 +143,13 @@ class AdmissionController extends Controller
     {
         $applicantData = $request->input();
 
+        $applicantData['first_name'] = ucfirst($applicantData['first_name']);
+        $applicantData['last_name'] = ucfirst($applicantData['last_name']);
+        $applicantData['father_name'] = ucfirst($applicantData['father_name']);
+        $applicantData['birthplace_district'] = ucfirst($applicantData['birthplace_district']);
+        $applicantData['birthplace_municipality'] = ucfirst($applicantData['birthplace_municipality']);
+        $applicantData['birthplace_city'] = ucfirst($applicantData['birthplace_city']);
+
         $admission = Admission::create($applicantData);
 
         return $admission;

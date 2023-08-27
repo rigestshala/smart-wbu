@@ -59,7 +59,7 @@ class CreateStudentsTable extends Migration
 
             $table->integer('study_program_id')->unsigned();
             $table->date('reg_date');
-            $table->boolean('is_graduated_beder');
+            $table->boolean('graduated_from_beder');
             $table->enum('status', ['ongoing', 'terminated', 'on exchange', 'graduated'])->default('ongoing');
 
             $table->decimal('discount_percent', 5, 2)->default(0);

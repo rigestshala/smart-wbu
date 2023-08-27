@@ -58,7 +58,7 @@ class AdmissionsConnectorInv extends ConnectorInv
             'scholarship_id' => $this->zeroIsNull('scholarship_type'),
             // '' => 'admission_status',
             'note' => 'admission_note',
-            'graduated_from_beder' => $this->twoIsFalse('is_graduated_beder'),
+            'graduated_from_beder' => $this->twoIsFalse('graduated_from_beder'),
             'calculated_fee' => 'calculated_fee',
             'actual_fee' => 'actual_fee',
         ];

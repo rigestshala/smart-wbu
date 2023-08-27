@@ -70,12 +70,12 @@ class StudentPostRequest extends FormRequest
     public function rules()
     {
         $rules = [
-            'first_name' => 'required|min:2|max:100',
-            'last_name' => 'required|min:2|max:100',
+            'first_name' => 'required|min:2|max:100|regex:/^[a-zA-ZÀ-ÖØ-öø-ÿ\s]+$/u',
+            'last_name' => 'required|min:2|max:100|regex:/^[a-zA-ZÀ-ÖØ-öø-ÿ\s]+$/u',
             'father_name' => 'required|min:2|max:100',
             'gender' => ['required', Rule::in(array_keys(Student::$gender))],
             'photo' => 'nullable|image',
-            'birthdate' => 'required|date',
+            'birthdate' => 'required|date|date_format:Y-m-d',
             'birthplace_district' => 'required|min:2|max:255',
             'birthplace_municipality' => 'required|min:2|max:255',
             'birthplace_city' => 'required|min:2|max:255',
@@ -87,14 +87,15 @@ class StudentPostRequest extends FormRequest
             'citizenship' => 'required|exists:countries,id',
             'secondary_citizenship' => 'exists:countries,id',
             'personal_email' => 'required|email|max:255',
-            'phone' => 'required',
-            'father_phone' => 'required|string|min:2|max:30',
+            'phone' => 'required|regex:/^[0-9+\-()]*$/|max:30',
+
+            'father_phone' => 'nullable|regex:/^[0-9+\-()\s]*$/|max:30',
             'father_profession' => 'required|string|min:2|max:100',
             'father_current_occupation' => 'required|string|min:2|max:100',
-            'mother_phone' => 'required|string|min:2|max:30',
+            'mother_phone' => 'nullable|regex:/^[0-9+\-()\s]*$/|max:30',
             'mother_profession' => 'required|string|min:2|max:100',
             'mother_current_occupation' => 'required|string|min:2|max:100',
-            'home_phone' => 'required|string|min:2|max:30',
+            'home_phone' => 'required|regex:/^[0-9+\-()\s]*$/|min:2|max:30',
 
             'address' => 'required|string|min:2|max:100',
             'address_city' => 'required|string|min:2|max:100',
@@ -107,7 +108,7 @@ class StudentPostRequest extends FormRequest
             'language.*.language_id' => 'required',
             'language.*.is_native' => 'nullable|required_with:language.*.language_id|boolean',
             'language.*.level' => ['nullable', 'required_with:language.*.language_id', Rule::in(StudentLanguageInfo::$level)],
-            'language.*.exam_type' => 'nullable|string',
+            'language.*.exam_type' => 'nullable|string|required_with:language.*.language_id',
             'language.*.exam_date' => 'nullable',
             'language.*.score' => 'nullable',
 
@@ -121,9 +122,9 @@ class StudentPostRequest extends FormRequest
             'high_school.school_type' => ['required', Rule::in(StudentPreviousEducation::$school_types)],
             'high_school.school_city' => 'required|string|min:2|max:100',
             'high_school.school_country_id' => 'required|exists:countries,id',
-            'high_school.graduation_date' => 'nullable|date',
-            'high_school.average' => 'required|numeric|min:0',
-            'high_school.average_vkm' => 'nullable|numeric|min:0',
+            'high_school.graduation_date' => 'nullable|date|date_format:Y-m-d',
+            'high_school.average' => 'required|numeric|min:0|max:100',
+            'high_school.average_vkm' => 'nullable|numeric|min:0|max:100',
             'high_school.study_language_id' => 'required|exists:student_languages,id',
             'high_school.diploma_no' => 'required|string|min:2|max:100',
             'high_school.matriculation_no' => 'nullable|string|min:2|max:20',
@@ -135,22 +136,22 @@ class StudentPostRequest extends FormRequest
             'university.program' => 'nullable|required_with:university.school_name|string|min:2|max:100',
             'university.school_city' => 'nullable|required_with:university.school_name|string|min:2|max:100',
             'university.school_country_id' => 'nullable|required_with:university.school_name|exists:countries,id',
-            'university.graduation_date' => 'nullable|date',
-            'university.average' => 'nullable|required_with:university.school_name|numeric|min:0',
+            'university.graduation_date' => 'nullable|date|date_format:Y-m-d',
+            'university.average' => 'nullable|required_with:university.school_name|numeric|min:0|max:100',
             'university.study_language_id' => 'nullable|required_with:university.school_name|exists:student_languages,id',
             'university.diploma_no' => 'nullable|required_with:university.school_name|string|min:2|max:100',
             'university.matriculation_no' => 'nullable|required_with:university.school_name|string',
 
             'matricullation_number' => 'max:100',
             'reg_date' => 'required|date',
-            'is_graduated_beder' => 'required',
+            'graduated_from_beder' => 'required',
 
             'discount_percent' => 'nullable',
             'scholarship_percent' => 'required_with:scholarship_id|numeric|min:0|max:100',
         ];
 
         if (request()->input('scholarship_percent') > 0) {
-            $rules['scholarship_id'] = 'required';
+            $rules['scholarship_id'] = 'required|exists:scholarships,id';
         }
     
         return $rules;

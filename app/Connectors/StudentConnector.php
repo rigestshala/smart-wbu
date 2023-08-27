@@ -65,7 +65,7 @@ class StudentConnector extends Connector
             'discount_percent' => 'discount_percent',
             'scholarship_percent' => 'scholarship_percent',
             'scholarship_type' => $this->zeroIsNull('scholarship_id'),
-            'is_graduated_beder' => $this->twoIsFalse('is_graduated_beder'),
+            'is_graduated_beder' => $this->twoIsFalse('graduated_from_beder'),
             'calculated_fee' => 'calculated_fee',
             'actual_fee' => 'actual_fee',
             'current_class' => '',

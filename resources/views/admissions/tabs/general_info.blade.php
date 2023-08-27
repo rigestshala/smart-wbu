@@ -17,7 +17,7 @@
     </x-admissions-inputs::text-input>
 
     @php
-        $genderOptions = collect(App\Models\Admission::$gender)->map( fn($o, $k) => ['key' =>$k, 'label' => $o])
+        $genderOptions = collect(App\Models\Admission::$gender)->map( fn($o, $k) => ['key' =>$k, 'label' => ucfirst($o)])
     @endphp
     <x-admissions-inputs::select-input
         label="Gender" key="gender"

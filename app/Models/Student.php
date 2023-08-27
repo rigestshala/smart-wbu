@@ -79,7 +79,7 @@ class Student extends Model
         'reg_date',
         'reg_reason',
         'reg_score',
-        'is_graduated_beder',
+        'graduated_from_beder',
 
         'discount_percent',
         'scholarship_id',
