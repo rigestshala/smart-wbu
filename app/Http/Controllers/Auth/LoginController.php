@@ -81,6 +81,7 @@ class LoginController extends Controller
         try {
             $googleUser = Socialite::driver('google')->user();
         } catch (\Exception $e) {
+            app('sentry')->captureException($e);
             return $e->getMessage();
         }
 

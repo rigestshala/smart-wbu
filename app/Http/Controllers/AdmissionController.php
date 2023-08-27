@@ -132,6 +132,7 @@ class AdmissionController extends Controller
                 ->with('status', ['type' => 'success', 'title' => 'Created successfully!']);
 
         } catch (\Exception $e) {
+            app('sentry')->captureException($e);
             return redirect()->back()
                 ->with('status', ['type' => 'error', 'title' => 'Error! Please contact IT']);
         }

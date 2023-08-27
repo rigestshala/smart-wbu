@@ -49,6 +49,7 @@ class GradesFinalizationAction extends Controller
 
             return redirect()->back()->with('status', ['type' => 'success', 'title' => 'Successfully saved!']);
         } catch (\Exception $e) {
+            app('sentry')->captureException($e);
             DB::rollBack();
 
             return redirect()->back()->with('status', ['type' => 'error', 'title' => 'Error, contact IT office']);

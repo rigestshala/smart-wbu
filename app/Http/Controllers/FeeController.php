@@ -142,7 +142,7 @@ class FeeController extends Controller
             return redirect()->route('fees.index')
                 ->with('status', ['type' => 'success', 'message' => 'Fees created successfully!']);
         } catch (\Exception $e) {
-            dd($e);
+            app('sentry')->captureException($e);
             return redirect()->route('fees.index')
                 ->with('status', ['type' => 'error', 'message' => 'Something went wrong!']);
         }
@@ -161,7 +161,7 @@ class FeeController extends Controller
             return redirect()->route('fees.index')
                 ->with('status', 'Fees updated successfully!');
         } catch (\Exception $e) {
-            dd($e);
+            app('sentry')->captureException($e);
             return redirect()->route('fees.index')
                 ->with('status', 'Error updating fees!');
         }

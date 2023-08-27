@@ -506,6 +506,7 @@ class Student extends Model
             }
             return true;
         } catch (\Exception $e) {
+            app('sentry')->captureException($e);
             return false;
         }
     }

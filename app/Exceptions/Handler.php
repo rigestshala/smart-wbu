@@ -48,4 +48,14 @@ class Handler extends ExceptionHandler
             Integration::captureUnhandledException($e);
         });
     }
+
+    public function render($request, Throwable $exception)
+    {
+        if ($exception instanceof \Illuminate\Session\TokenMismatchException) {
+            auth()->logout();
+            return redirect()->route('login')->withError('Too long without activity - Session Expired');
+        }
+
+        return parent::render($request, $exception);
+    }
 }

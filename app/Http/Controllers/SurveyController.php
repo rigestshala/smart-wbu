@@ -104,6 +104,7 @@ class SurveyController extends Controller
 
             return redirect()->route('survey.index')->with('status', ['type' => 'success', 'title' => 'Saved successfully!']);
         } catch (\Exception $e) {
+            app('sentry')->captureException($e);
             DB::rollBack(); 
 
             return redirect()->back()->with('status', ['type' => 'error', 'title' => 'An error occurred.']);

@@ -23,7 +23,7 @@
         "mpdf/mpdf": "^8.0",
         "psr/http-factory": "^1.0",
         "rigestshala/laravel-pdf": "@dev",
-        "sentry/sentry-laravel": "^3.1",
+        "sentry/sentry-laravel": "^3.7",
         "simplesoftwareio/simple-qrcode": "~4"
     },
     "require-dev": {
