@@ -37,7 +37,12 @@
                               @endif
                             </div>
                             <div class="ml-4">
-                                <div class="font-medium text-gray-900">{{ $student->first_name }} {{ $student->last_name }}</div>
+                                <div class="font-medium text-gray-900">
+                                  {{ $student->first_name }} {{ $student->last_name }}
+                                  @if ($student->created_at < \Carbon\Carbon::now() && $student->created_at > \Carbon\Carbon::now()->subDays(2))
+                                    <span class="bg-green-100 text-green-800 text-xs font-medium ml-2 px-2 py-0.5 rounded border border-green-400">New</span>
+                                  @endif
+                                </div>
                                 <div class="text-gray-500">{{ $student->email }}</div>
                             </div>
                             </div>

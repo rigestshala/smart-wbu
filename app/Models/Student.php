@@ -119,16 +119,39 @@ class Student extends Model
         ]);
     }
 
+    /**
+     * Create a new user account for the student.
+     */
     private function createUser()
     {
+        $randomPassword = $this->generateRandomPassword();
+
         User::create([
             'email' => $this->email,
-            'password' => Hash::make('password'),
+            'password' => Hash::make($randomPassword),
             'person_id' => $this->id,
             'person_type' => 'App\Models\Student',
             'last_login' => Carbon::now(),
             'notified_email' => true,
         ]);
+    }
+
+    /**
+     * Generates a random password of a specified length, using a set of characters.
+     *
+     * @param int $length The length of the generated password (default: 12)
+     * @return string The generated random password
+     */
+    private function generateRandomPassword($length = 12)
+    {
+        $characters = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%&?';
+        $password = '';
+
+        for ($i = 0; $i < $length; $i++) {
+            $password .= $characters[random_int(0, strlen($characters) - 1)];
+        }
+
+        return $password;
     }
 
 
