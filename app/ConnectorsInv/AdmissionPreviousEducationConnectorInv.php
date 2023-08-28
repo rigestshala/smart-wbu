@@ -7,10 +7,13 @@ class AdmissionPreviousEducationConnectorInv extends ConnectorInv
 
     public $remoteTable = 'admission_previous_education';
     public $localTable = 'admission_previous_education';
+    public $remotePrimaryKey = 'education_id';
 
     public function columnInvMap()
     {
+
         return [
+            'education_id' => 'id',
             'admission_id' => 'admission_id',
             'education_type' =>  $this->studentEducationType('school_type'),
             'school_name' => 'school_name',

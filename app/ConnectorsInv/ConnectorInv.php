@@ -4,30 +4,86 @@ namespace App\ConnectorsInv;
 
 use Carbon\Carbon;
 
-abstract class ConnectorInv {
+abstract class ConnectorInv
+{
     public $remoteTable;
     public $localTable;
 
     abstract public function columnInvMap();
 
-    public function invert($fields, $values){
+    public function invert($fields, $values, $wheres)
+    {
+        // dd($fields, $values, $wheres);
+        $newFields = $this->invertFields($fields, $values);
+        $newWheres = $this->invertWheres($fields, $values, $wheres);
+
+        return ['fields' => $newFields, 'wheres' => $newWheres];
+    }
+
+    private function invertQualifiedField($field) {
+        $exploded = explode('.', $field, 2);
+        if(count($exploded) > 1) {
+            $exploded[0] = $this->remoteTable;
+        }
+
+        return array_reverse($exploded);
+    }
+
+    private function invertFields($fields, $values) {
         $newFields = [];
         $cols = $this->columnInvMap();
-        foreach($fields as $fIndex => $field) {
-            $newCol = $cols[$field] ?? null;
+        foreach ($fields as $fIndex => $field) {
+            $newColName = $this->invertQualifiedField($field);
+            
+            $newCol[0] = $cols[$newColName[0]] ?? null;
+            if ($newCol[0] === null) continue;
             $newValue = $values[$fIndex];
-            if($newCol === null) continue;
-            else if(is_array($newCol))
-            {
-                $calcVal = $newCol[1]($values[$fIndex]);
-                $newCol = $newCol[0];
+            if (is_array($newCol[0])) {
+                $calcVal = $newCol[0][1]($values[$fIndex]);
+                $newCol[0] = $newCol[0][0];
                 $newValue = $calcVal;
             }
 
-            $newFields[$newCol] = $newValue;
+            $newColName = implode('.', array_reverse($newCol));
+            $newFields[$newColName] = $newValue;
         }
 
         return $newFields;
+    }
+
+    private function invertWheres($fields, $values, $wheres) {
+        $newWheres = [];
+        $fieldsCount = count($fields);
+        $cols = $this->columnInvMap();
+        // dd([$fieldsCount, $values]);
+        $countHasBinding = 0;
+        foreach ($wheres as $wIndex => $field) {
+            $newColName = $this->invertQualifiedField($field['column']);
+            
+            $newCol[0] = $cols[$newColName[0]] ?? null;
+            if ($newCol[0] === null) continue;
+            // if($field['column'] === 'document_type_id') {
+            //     dd([$fields, $values, $fieldsCount, $wIndex, $field]);
+            // }
+            if($field['value'] === '?') {
+                $newValue =  $values[$fieldsCount + $countHasBinding++] ?? null;
+                // if($field['column'] === 'document_type_id') {
+                //     dd([$fields, $values, $fieldsCount, $wIndex, $field, $newValue]);
+                // }
+            } else {
+                $newValue = $field['value'];
+            }
+            if (is_array($newCol[0])) {
+                $calcVal = $newCol[0][1]($values[$fieldsCount + $wIndex]);
+                $newCol[0] = $newCol[0][0];
+                $newValue = $calcVal;
+            }
+
+            $newColName = implode('.', array_reverse($newCol));
+            $newWheres[] = ['column' => $newColName, 'operation' => $field['operation'], 'value' => $newValue];
+        }
+
+        return $newWheres;
     }
 
     /* ========================
@@ -42,6 +98,11 @@ abstract class ConnectorInv {
     protected function oneIsWaiting($column)
     {
         return [$column, fn ($status) => $status == 'waiting' ? 1 : 2];
+    }
+
+    protected function invOneIsAdmitted($column)
+    {
+        return [$column, fn ($status) => $status == 'admitted' ? 1 : 2];
     }
 
     protected function isDate($column)
@@ -82,5 +143,4 @@ abstract class ConnectorInv {
     {
         return [$column, fn ($type) => $type == 'public' ? 1 : 2];
     }
-
 }

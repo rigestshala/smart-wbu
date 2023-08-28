@@ -7,6 +7,7 @@ class AdmissionsConnectorInv extends ConnectorInv
 
     public $remoteTable = 'admissions';
     public $localTable = 'admissions';
+    public $remotePrimaryKey = 'admission_id';
 
     public function columnInvMap()
     {
