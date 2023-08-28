@@ -38,7 +38,6 @@ class SendAdmissionConfirmationEmail implements ShouldQueue
      */
     public function handle()
     {
-        $admissionConfirmationEmails = config('notify.new_application_received');
-        Mail::mailer('admission')->bcc($admissionConfirmationEmails)->send(new AdmissionConfirmationMail($this->application, $this->studyPrograms, $this->scholarships));
+        Mail::mailer('admission')->bcc($this->application->email)->send(new AdmissionConfirmationMail($this->application, $this->studyPrograms, $this->scholarships));
     }
 }
