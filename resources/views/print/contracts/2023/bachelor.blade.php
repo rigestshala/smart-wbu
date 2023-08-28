@@ -317,12 +317,12 @@ strong {
           <th colspan="3">Semestri II</th>
         </tr>
         <tr>
-          <td>Mars</td>
+          <td>Shkurt</td>
           <td>{{ number_format(($final_lek_value / 4), 2) }} Lekë</td>
           <td>{{ number_format(($final_euro_value / 4), 2) }} Euro</td>
         </tr>
         <tr>
-          <td>Maj</td>
+          <td>Prill</td>
           <td>{{ number_format(($final_lek_value / 4), 2) }} Lekë</td>
           <td>{{ number_format(($final_euro_value / 4), 2) }} Euro</td>
         </tr>

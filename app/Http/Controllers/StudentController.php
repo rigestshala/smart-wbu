@@ -154,7 +154,7 @@ class StudentController extends Controller
             return redirect()->back()->with('status', ['type' => 'error', 'title' => 'Error 8764765! Please contact IT']);
         }
 
-        return redirect()->route('student.index')->with('status', ['type' => 'success', 'title' => 'Created successfully!']);
+        return redirect()->route('student.show', $student)->with('status', ['type' => 'success', 'title' => 'Created successfully!']);
     }
 
     private function createStudentDetails(StudentPostRequest $request, Admission $admission)

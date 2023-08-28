@@ -327,6 +327,54 @@
                 @endcanany
 
                 @can('admission')
+                <div x-data="{
+                    open: true,
+                    applicantsUri: {{ Js::from(request()->routeIs('applications.index')) }},
+                    applicationCreateUri: {{ Js::from(request()->routeIs('admission.create')) }},
+                    admissionListUri: {{ Js::from(request()->routeIs('admissions*')) }},
+                    stayOpen(){
+                        if(this.applicantsUri || this.admissionListUri || this.applicationCreateUri){
+                            this.open = true;
+                        }else{
+                            this.open = false;
+                        }
+                        return this.open;
+                    }
+                }"
+                x-init="stayOpen()" class="block" x-cloak>
+                    <div class="text-gray-300 bg-slate-900 hover:bg-slate-800 hover:cursor-pointer hover:text-white group flex items-center px-2 text-sm font-medium rounded-lg">
+                        <button x-on:click="open=!open" class="flex flex-grow items-center justify-between py-2">
+                            <div class="flex items-center">
+                                @svg('icons/users', 'text-gray-400 group-hover:text-gray-300 mr-3 flex-shrink-0 h-6 w-6')
+                                <div class="font-semibold">Students</div>
+                            </div>
+                            <span class="bg-slate-700 rounded-md">
+                                <svg fill="currentColor" viewBox="0 0 20 20" :class="{'rotate-180': open, 'rotate-0': !open}" class="inline w-5 h-5 transition-transform rounded p-0.5 duration-200 transform md:-mt-1"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
+                            </span>
+                        </button>
+                    </div>
+                    <div x-show="open" x-collapse.duration.500ms>
+                        <div class="">
+                            <a href="{{ route('applications.index') }}"
+                                class="{{ (request()->routeIs('applications.index') || request()->routeIs('admission.create')) ?
+                                ' text-white bg-slate-900 bg-slate-800 border border-transparent hover:cursor-pointer group flex items-center px-2 py-2 text-sm font-medium rounded-lg my-1' :
+                                'text-gray-300 bg-slate-900 hover:bg-slate-800 hover:cursor-pointer hover:text-white group flex items-center px-2 py-2 text-sm font-medium rounded-lg my-1' }}">
+                                @svg('icons/right-arrow', 'text-gray-400 animate-pulse group-hover:text-gray-300 mr-4 flex-shrink-0 h-5 w-5')
+                                Applicants
+                            </a>
+                            <a href="{{ route('admissions.index') }}"
+                                class="{{ request()->routeIs('admissions*') ?
+                                ' text-white bg-slate-900 bg-slate-800 border border-transparent hover:cursor-pointer group flex items-center px-2 py-2 text-sm font-medium rounded-lg my-1' :
+                                'text-gray-300 bg-slate-900 hover:bg-slate-800 hover:cursor-pointer hover:text-white group flex items-center px-2 py-2 text-sm font-medium rounded-lg my-1' }}">
+                                @svg('icons/right-arrow', 'text-gray-400 animate-pulse group-hover:text-gray-300 mr-4 flex-shrink-0 h-5 w-5')
+                                Admission List
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                @endcan
+
+                {{-- @can('admission')
                 <div x-data="{open:false}" class="block" x-cloak>
                     <div class="text-gray-300 bg-slate-900 hover:bg-slate-800 hover:cursor-pointer hover:text-white group flex items-center px-2 text-sm font-medium rounded-lg">
                         <button x-on:click="open=!open" class="flex flex-grow items-center justify-between py-2">
@@ -352,7 +400,7 @@
                         </div>
                     </div>
                 </div>
-                @endcan
+                @endcan --}}
 
                 @can('_finance')
                     <a href="{{ url('finance/students?query=&filters=status:ongoing') }} "
