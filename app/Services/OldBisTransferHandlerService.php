@@ -1,0 +1,123 @@
+<?php
+
+namespace App\Services;
+
+use App\ConnectorsInv\AdmissionApplicationConnectorInv;
+use App\ConnectorsInv\AdmissionPreviousEducationConnectorInv;
+use App\ConnectorsInv\AdmissionsConnectorInv;
+use App\ConnectorsInv\AdmissionStudyProgramsConnectorInv;
+use App\ConnectorsInv\StudentConnectorInv;
+use App\ConnectorsInv\StudentDocumentConnectorInv;
+use App\ConnectorsInv\StudentPreviousEducationConnectorInv;
+use App\ConnectorsInv\UserConnectorInv;
+use Illuminate\Support\Facades\DB;
+
+class OldBisTransferHandlerService
+{
+
+    private $query, $method, $table, $fields, $wheres, $values, $parsedQuery;
+    private $invertedFields, $invertedWheres;
+
+    private $supportedMethods = ['INSERT', 'UPDATE'];
+
+    private $supportedTables = [
+        'admissions',
+        'admission_previous_education',
+        'admission_applications',
+        'students',
+        'users',
+        'student_documents',
+        'student_previous_education',
+    ];
+
+    private $exceptionTables = [
+        'admission_study_programs',
+    ];
+
+    public function __construct($query)
+    {
+        $this->parsedQuery = new QueryParserService($query->sql);
+
+        $this->query = $query;
+        $this->method = $this->parsedQuery->getMethod();
+        $this->table = $this->parsedQuery->getTable();
+        $this->fields = $this->parsedQuery->getFields();
+        $this->wheres = $this->parsedQuery->getWhere();
+        $this->values =  $query->bindings;
+    }
+
+    public function run()
+    {
+        if ($this->query->connectionName === 'vps') return;
+
+        $allowedTables = [...$this->supportedTables, ...$this->exceptionTables];
+        $allowedMethods = $this->supportedMethods;
+
+        if (! in_array($this->table, $allowedTables)) return;
+        if (! in_array($this->method, $allowedMethods)) return;
+
+        if (in_array($this->table, $this->exceptionTables)) return $this->exceptionInvertors();
+
+        $invertor = (new ($this->convertTableToInverseConnector($this->table)));
+        ['fields' => $this->invertedFields, 'wheres' => $this->invertedWheres] = $invertor->invert($this->fields, $this->values, $this->wheres);
+
+        // $this->debug();
+
+        $connection = DB::connection('vps')->table($invertor->remoteTable);
+
+        switch ($this->method) {
+            case 'INSERT':
+                return $connection->insert($this->invertedFields);
+            case 'UPDATE':
+                return $connection->where(array_map(function ($v) {
+                    return array_map(function ($x) {
+                        return $x === '_null_' ? null : $x;
+                    }, array_filter(array_values($v)));
+                }, $this->invertedWheres))
+                    ->update($this->invertedFields);
+        }
+    }
+
+
+    private function convertTableToInverseConnector($table)
+    {
+        switch ($table) {
+            case 'admissions':
+                return AdmissionsConnectorInv::class;
+            case 'admission_previous_education':
+                return AdmissionPreviousEducationConnectorInv::class;
+            case 'admission_applications':
+                return AdmissionApplicationConnectorInv::class;
+            case 'students':
+                return StudentConnectorInv::class;
+            case 'users':
+                return UserConnectorInv::class;
+            case 'student_documents':
+                return StudentDocumentConnectorInv::class;
+            case 'student_previous_education':
+                return StudentPreviousEducationConnectorInv::class;
+        }
+    }
+
+    private function exceptionInvertors()
+    {
+        if ($table === 'admission_study_programs') return AdmissionStudyProgramsConnectorInv::run(null, null, $this->values);
+    }
+
+    private function debug() {
+        $dd = [
+            'query' => $this->query->sql,
+            'table' => $this->table,
+            'fields' => $this->fields,
+            'values' => $this->values,
+            'parsed' => $this->parsedQuery,
+            'where' => $this->wheres,
+            'inv' => ['fields' => $this->invertedFields, 'wheres' => array_map(function ($v) {
+                return array_map(function ($x) {
+                    return $x === '_null_' ? null : $x;
+                }, array_filter(array_values($v)));
+            }, $this->invertedWheres)],
+        ];
+        dd($dd);
+    }
+}
