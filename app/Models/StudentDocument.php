@@ -26,4 +26,9 @@ class StudentDocument extends Model
     {
         return $this->belongsTo(Student::class);
     }
+
+    public function documents(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    {
+        return $this->belongsTo(StudentDocumentType::class, 'document_type_id');
+    }
 }

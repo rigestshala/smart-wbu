@@ -3360,6 +3360,15 @@ select{
 .h-9{
   height: 2.25rem;
 }
+.h-auto{
+  height: auto;
+}
+.h-60{
+  height: 15rem;
+}
+.h-48{
+  height: 12rem;
+}
 .max-h-60{
   max-height: 15rem;
 }
@@ -4348,11 +4357,25 @@ select{
   --tw-gradient-from: #ecfeff;
   --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, rgb(236 254 255 / 0));
 }
+.from-cyan-500{
+  --tw-gradient-from: #06b6d4;
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, rgb(6 182 212 / 0));
+}
+.from-red-500{
+  --tw-gradient-from: #ef4444;
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, rgb(239 68 68 / 0));
+}
 .to-slate-200{
   --tw-gradient-to: #e2e8f0;
 }
 .to-blue-50{
   --tw-gradient-to: #eff6ff;
+}
+.to-blue-500{
+  --tw-gradient-to: #3b82f6;
+}
+.to-red-800{
+  --tw-gradient-to: #991b1b;
 }
 .bg-cover{
   background-size: cover;
@@ -4386,6 +4409,9 @@ select{
 }
 .fill-current{
   fill: currentColor;
+}
+.fill-yellow-600{
+  fill: #ca8a04;
 }
 .object-cover{
   -o-object-fit: cover;

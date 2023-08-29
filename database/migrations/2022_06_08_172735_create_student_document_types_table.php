@@ -22,7 +22,9 @@ return new class extends Migration
             $table->date('valid_to');
             $table->boolean('check_valid_date');
             $table->string('match_code', 30)->nullable();
+            
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

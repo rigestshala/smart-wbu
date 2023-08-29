@@ -7,13 +7,43 @@
                         <a href="{{ route('student.edit', $student->id) }}" class="bg-blue-400 hover:bg-blue-500 shrink-0 text-gray-50 font-normal px-3 py-1.5 rounded-md mb-4">Edit student profile</a>
                     </div>
                    
-                    <img src="https://bis.beder.edu.al/content/photos/students/mid/{{ $student->photo }}">
+                    <div class="bg-gradient-to-r from-red-500 to-red-800 py-5">
+                      @if ($student->photo)
+                        <img src="https://bis.beder.edu.al/content/photos/students/mid/{{ $student->photo }}" class="h-48 mx-auto max-w-full rounded">
+                      @else
+                      <div class="text-center">
+                        @svg('icons/avatar', 'h-48 mx-auto max-w-full rounded-full text-blue-500 bg-blue-50 shadow-lg border border-white')
+                      </div>
+                      @endif
+                    </div>
                     <div class="px-6 py-4">
-                        <div class="flex justify-between items-center mb-4">
-                            <div class="font-bold text-base">{{ $student->first_name }} {{ $student->last_name }}</div>
-                            <div>
-                                <span class="bg-green-100 text-green-800 text-sm font-semibold mr-2 px-2.5 py-0.5 rounded dark:bg-green-200 dark:text-green-900">Status</span>
-                            </div>
+                      <div class="flex justify-between items-center mb-4">
+                        <div class="font-bold text-base">{{ $student->first_name }} {{ $student->last_name }}</div>
+                          <span class="inline-flex items-center gap-x-1.5 rounded-md px-2 py-1 text-xs font-medium 
+                              @php
+                                  switch ($student->status) {
+                                      case 'ongoing':
+                                          $bgColorClass = 'bg-green-100';
+                                          $textColorClass = 'text-green-700';
+                                          $svgFillColorClass = 'fill-green-500';
+                                          break;
+                                      case 'terminated':
+                                          $bgColorClass = 'bg-red-100';
+                                          $textColorClass = 'text-red-700';
+                                          $svgFillColorClass = 'fill-red-500';
+                                          break;
+                                      default:
+                                          $bgColorClass = 'bg-yellow-100';
+                                          $textColorClass = 'text-yellow-800';
+                                          $svgFillColorClass = 'fill-yellow-600';
+                                  }
+                              @endphp
+                              {{ $bgColorClass }} {{ $textColorClass }}">
+                              <svg class="h-1.5 w-1.5 {{ $svgFillColorClass }}" viewBox="0 0 6 6" aria-hidden="true">
+                                  <circle cx="3" cy="3" r="3" />
+                              </svg>
+                              {{ ucfirst($student->status) }}
+                          </span>
                         </div>
                         <div class="flex items-center space-x-2 mb-2.5">
                             <div>@svg('icons/phone', 'h-4 w-4 text-gray-900')</div>
@@ -33,8 +63,8 @@
                             <div>@svg('icons/mail', 'h-4 w-4 text-gray-900')</div>
                             <div class="text-gray-600 font-normal text-sm">{{ $student->personal_email }}</div>
                         </div>
+                      </div>
                     </div>
-                </div>
                 <div class="rounded-lg overflow-hidden shadow-lg bg-white">
                     <div class="px-6 py-4">
                         <div class="text-gray-800" x-data="{ selected: 'option-1' }">
@@ -243,7 +273,7 @@
                       <div class="flex flex-col sm:flex-row items-center border-b border-gray-200 mb-2">
                         <p class="text-gray-700 font-medium text-sm w-full sm:w-1/3">Program's Language(s) of Study<span class="float-right pr-1 hidden sm:block">: </span></p>
                         <p class="text-gray-600 text-sm w-full sm:w-2/3">
-                          {{ $student->program_langs->map(fn($lang) => $lang->name)->join(', ') }}
+                          {{-- {{ $student->program_langs->map(fn($lang) => $lang->name)->join(', ') }} --}}
                         </p>
                       </div>
                       <div class="flex flex-col sm:flex-row items-center border-b border-gray-200 mb-2">
@@ -270,43 +300,17 @@
                       </div>
                     </div>
                 </div>
-                <div class="rounded-lg overflow-hidden shadow-lg bg-white">
+                {{-- <div class="rounded-lg overflow-hidden shadow-lg bg-white">
                     <div class="px-6 py-4">
                       <div class="font-medium text-base text-gray-500 mb-2">Registration Documents</div>
+                      @foreach ($student->documentTypes as $document)
                       <div class="flex flex-row items-center border-b border-gray-200 mb-2">
-                        <p class="text-gray-700 font-medium text-sm w-2/3 sm:w-1/3">Contract <span class="float-right pr-1">: </span></p>
+                        <p class="text-gray-700 font-medium text-sm w-2/3 sm:w-1/3">{{ $document->name }} <span class="float-right pr-1">: </span></p>
                         <p class="text-gray-600 text-sm w-1/3 sm:w-2/3">@svg('icons/check', 'h-6 w-6 text-green-500')</p>
                       </div>
-                      <div class="flex flex-row items-center border-b border-gray-200 mb-2">
-                        <p class="text-gray-700 font-medium text-sm w-2/3 sm:w-1/3">CV <span class="float-right pr-1">: </span></p>
-                        <p class="text-gray-600 text-sm w-1/3 sm:w-2/3">@svg('icons/check', 'h-6 w-6 text-green-500')</p>
-                      </div>
-                      <div class="flex flex-row items-center border-b border-gray-200 mb-2">
-                        <p class="text-gray-700 font-medium text-sm w-2/3 sm:w-1/3">Identification Document <span class="float-right pr-1">: </span></p>
-                        <p class="text-gray-600 text-sm w-1/3 sm:w-2/3">@svg('icons/check', 'h-6 w-6 text-green-500')</p>
-                      </div>
-                      <div class="flex flex-row items-center border-b border-gray-200 mb-2">
-                        <p class="text-gray-700 font-medium text-sm w-2/3 sm:w-1/3">Notarized Diploma <span class="float-right pr-1">: </span></p>
-                        <p class="text-gray-600 text-sm w-1/3 sm:w-2/3">@svg('icons/check', 'h-6 w-6 text-green-500')</p>
-                      </div>
-                      <div class="flex flex-row items-center border-b border-gray-200 mb-2">
-                        <p class="text-gray-700 font-medium text-sm w-2/3 sm:w-1/3">Original Transcript <span class="float-right pr-1">: </span></p>
-                        <p class="text-gray-600 text-sm w-1/3 sm:w-2/3">@svg('icons/check', 'h-6 w-6 text-green-500')</p>
-                      </div>
-                      <div class="flex flex-row items-center border-b border-gray-200 mb-2">
-                        <p class="text-gray-700 font-medium text-sm w-2/3 sm:w-1/3">Photos <span class="float-right pr-1">: </span></p>
-                        <p class="text-gray-600 text-sm w-1/3 sm:w-2/3">@svg('icons/check', 'h-6 w-6 text-green-500')</p>
-                      </div>
-                      <div class="flex flex-row items-center border-b border-gray-200 mb-2">
-                        <p class="text-gray-700 font-medium text-sm w-2/3 sm:w-1/3">Registration Form <span class="float-right pr-1">: </span></p>
-                        <p class="text-gray-600 text-sm w-1/3 sm:w-2/3">@svg('icons/check', 'h-6 w-6 text-green-500')</p>
-                      </div>
-                      <div class="flex flex-row items-center border-b border-gray-200 mb-2">
-                        <p class="text-gray-700 font-medium text-sm w-2/3 sm:w-1/3">Residence Permit <span class="float-right pr-1">: </span></p>
-                        <p class="text-gray-600 text-sm w-1/3 sm:w-2/3">@svg('icons/check', 'h-6 w-6 text-green-500')</p>
-                      </div>
+                      @endforeach
                     </div>
-                </div>
+                </div> --}}
                 <div class="rounded-lg overflow-hidden shadow-lg bg-white">
                     <div class="px-6 py-4">
                       <div class="font-medium text-base text-gray-500 mb-2">Personal Information</div>

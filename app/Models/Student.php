@@ -346,6 +346,14 @@ class Student extends Model
         return $this->hasMany(StudentDocument::class);
     }
 
+    /**
+     * The courses that belong to the student.
+     */
+    public function documentTypes()
+    {
+        return $this->hasManyThrough(StudentDocumentType::class, StudentDocument::class, 'student_id', 'id', 'id', 'document_type_id');
+    }
+
     public function studyProgram(): \Illuminate\Database\Eloquent\Relations\BelongsTo
     {
         return $this->belongsTo(StudyProgram::class);

@@ -4,10 +4,6 @@ namespace App\Connectors;
 
 class StudentDocumentTypeConnector extends Connector
 {
-    public $remoteTable = 'student_document_types';
-    public $localTable = 'student_document_types';
-    public $remotePrimaryKey = 'doc_type_id';
-
     public function columnMap()
     {
         return [
