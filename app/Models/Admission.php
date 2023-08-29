@@ -71,12 +71,13 @@ class Admission extends Model
         'note',
     ];
 
-    protected static function booted() 
-    {
-        static::created(function(){
-            (new \App\Services\GoogleService)->checkTokenValid();
-        });        
-    }
+    // TODO: Add when safe to always check for google token
+    // protected static function booted() 
+    // 
+    //     static::created(function(){
+    //         (new \App\Services\GoogleService)->checkTokenValid();
+    //     });        
+    // }
 
     public function languages(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
