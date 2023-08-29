@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\ConnectorsInv\AdmissionApplicationConnectorInv;
+use App\ConnectorsInv\AdmissionLanguageConnectorInv;
 use App\ConnectorsInv\AdmissionPreviousEducationConnectorInv;
 use App\ConnectorsInv\AdmissionsConnectorInv;
 use App\ConnectorsInv\AdmissionStudyProgramsConnectorInv;
@@ -10,6 +11,7 @@ use App\ConnectorsInv\StudentConnectorInv;
 use App\ConnectorsInv\StudentDocumentConnectorInv;
 use App\ConnectorsInv\StudentPreviousEducationConnectorInv;
 use App\ConnectorsInv\UserConnectorInv;
+use App\ConnectorsInv\StudentLanguageInfoConnectorInv;
 use Illuminate\Support\Facades\DB;
 
 class OldBisTransferHandlerService
@@ -28,6 +30,8 @@ class OldBisTransferHandlerService
         'users',
         'student_documents',
         'student_previous_education',
+        'admission_languages',
+        'student_language_info',
     ];
 
     private $exceptionTables = [
@@ -42,23 +46,39 @@ class OldBisTransferHandlerService
         $this->method = $this->parsedQuery->getMethod();
         $this->table = $this->parsedQuery->getTable();
         $this->fields = $this->parsedQuery->getFields();
-        $this->wheres = $this->parsedQuery->getWhere();
         $this->values =  $query->bindings;
+        $this->wheres = $this->parsedQuery->getWhere();
     }
 
     public function run()
     {
-        if ($this->query->connectionName === 'vps') return;
-
         $allowedTables = [...$this->supportedTables, ...$this->exceptionTables];
         $allowedMethods = $this->supportedMethods;
 
-        if (! in_array($this->table, $allowedTables)) return;
         if (! in_array($this->method, $allowedMethods)) return;
+
+        if (! in_array($this->table, $allowedTables)) return;
 
         if (in_array($this->table, $this->exceptionTables)) return $this->exceptionInvertors();
 
+        if($this->table === 'admission_previous_education') \Log::info(json_encode([$this->query, $this->query->bindings]));
+
         $invertor = (new ($this->convertTableToInverseConnector($this->table)));
+        if($this->method === 'INSERT') {
+            $className = 'App\\Models\\' . \Str::replace(' ', '', \Str::headline(\Str::singular($this->table)));
+    
+            if(class_exists($className)) {
+                $model = new $className;
+            }
+    
+            if($keyName = $model?->getKeyName()) {
+                if(!in_array($keyName, $this->fields)) {
+                    $this->fields[] = $keyName;
+                    $this->values[] = $model?->max($keyName);
+                }
+            }
+        }
+
         ['fields' => $this->invertedFields, 'wheres' => $this->invertedWheres] = $invertor->invert($this->fields, $this->values, $this->wheres);
 
         // $this->debug();
@@ -96,12 +116,16 @@ class OldBisTransferHandlerService
                 return StudentDocumentConnectorInv::class;
             case 'student_previous_education':
                 return StudentPreviousEducationConnectorInv::class;
+            case 'admission_languages':
+                return AdmissionLanguageConnectorInv::class;
+            case 'student_language_info':
+                return StudentLanguageInfoConnectorInv::class;
         }
     }
 
     private function exceptionInvertors()
     {
-        if ($table === 'admission_study_programs') return AdmissionStudyProgramsConnectorInv::run(null, null, $this->values);
+        if ($this->table === 'admission_study_programs') return AdmissionStudyProgramsConnectorInv::run(null, null, $this->values);
     }
 
     private function debug() {

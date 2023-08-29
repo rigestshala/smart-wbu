@@ -13,7 +13,7 @@ class AdmissionPreviousEducationConnectorInv extends ConnectorInv
     {
 
         return [
-            'education_id' => 'id',
+            'id' => 'education_id',
             'admission_id' => 'admission_id',
             'education_type' =>  $this->studentEducationType('school_type'),
             'school_name' => 'school_name',

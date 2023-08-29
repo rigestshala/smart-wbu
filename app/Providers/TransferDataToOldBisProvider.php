@@ -27,6 +27,8 @@ class TransferDataToOldBisProvider extends ServiceProvider
     public function boot()
     {
         DB::listen(function (QueryExecuted $query) {
+            if ($query->connectionName === 'vps') return;
+
             $handler = new OldBisTransferHandlerService($query);
             $handler->run();
         });
