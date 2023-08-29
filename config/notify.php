@@ -1,17 +1,17 @@
 <?php
 $environment = config('app.env');
 
-if (!$environment === 'production') {
+if ($environment === 'production') {
     return [
         'new_application_received' => [
-            'elssidmiraka@gmail.com',
-            'emiraka@beder.edu.al',
+            'admissions@beder.edu.al',
         ],
         'scholarship_application' => [
-            'emiraka@beder.edu.al',
+            'bursa@beder.edu.al',
+            'admissions@beder.edu.al',
         ],
         'student_visit_request' => [
-            'emiraka@beder.edu.al'
+            'admissions@beder.edu.al'
         ],
     ];
 }else{
@@ -19,7 +19,7 @@ if (!$environment === 'production') {
         'new_application_received' => [
             'elssidmiraka@gmail.com',
             'emiraka22@beder.edu.al',
-            'asamurri22@beder.edu.al',
+            'rshala@beder.edu.al',
         ],
         'scholarship_application' => [
             'emiraka@beder.edu.al',

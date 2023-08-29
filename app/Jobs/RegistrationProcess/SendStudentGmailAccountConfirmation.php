@@ -35,7 +35,6 @@ class SendStudentGmailAccountConfirmation implements ShouldQueue
      */
     public function handle()
     {
-        // Mail::mailer('bis')->bcc($this->student->personal_email)->send(new StudentGmailAccountConfirmation($this->student));
-        Mail::mailer('bis')->bcc('elssidmiraka@gmail.com')->send(new StudentGmailAccountConfirmation($this->student));
+        Mail::mailer('bis')->bcc($this->student->personal_email)->send(new StudentGmailAccountConfirmation($this->student));
     }
 }
