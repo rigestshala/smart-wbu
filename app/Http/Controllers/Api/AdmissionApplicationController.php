@@ -60,13 +60,13 @@ class AdmissionApplicationController extends Controller
     public function createApplication(Request $request)
     {
         $validationRules = [
-            'name' => 'required|min:1|max:255',
-            'surname' => 'required|min:1|max:255',
-            'city' => 'required|min:1|max:255',
-            'school' => 'required|min:1|max:255',
-            'average' => 'required|numeric|min:0',
+            'name' => 'required|min:1|max:100',
+            'surname' => 'required|min:1|max:100',
+            'city' => 'required|min:1|max:100',
+            'school' => 'required|min:1|max:100',
+            'average' => 'required|numeric|min:0|max:100',
             'program_ids' => 'required|array|min:1',
-            'phone' => 'required|min:1|max:255',
+            'phone' => 'required|min:1|max:20',
             'email' => 'required|email',
         ];
 
