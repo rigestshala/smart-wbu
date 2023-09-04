@@ -6,7 +6,7 @@
     <title>{{ config('app.name') }}</title>
 
     <link rel="shortcut icon" href="/favicon.png" type="image/x-icon">
-    <link href="{{ mix('css/app.css') }}" rel="stylesheet">
+    @vite('resources/assets/css/app.css')
 
 </head>
 <body class="h-full">

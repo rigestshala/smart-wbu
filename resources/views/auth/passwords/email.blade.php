@@ -6,7 +6,7 @@
     <title>{{ config('app.name') }}</title>
 
     <link rel="shortcut icon" href="/favicon.png" type="image/x-icon">
-    <link href="{{ mix('css/app.css') }}" rel="stylesheet">
+    @vite('resources/assets/css/app.css')
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css">
 
 </head>
