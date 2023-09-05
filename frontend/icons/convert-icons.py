@@ -16,7 +16,7 @@ def to_studly_case(input_str):
 
 # Function to replace SVG attributes with React-compatible ones
 def replace_attributes(svg_content):
-    svg_content = re.sub(r'class=', r'className=', svg_content)
+    svg_content = re.sub(r'className=', r'className=', svg_content)
     svg_content = re.sub(r'for=', r'htmlFor=', svg_content)
     svg_content = re.sub(r'xlink:href=', r'xlinkHref=', svg_content)
     return svg_content

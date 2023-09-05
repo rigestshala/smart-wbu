@@ -29,6 +29,7 @@
         "react-dom": "^18.2.0",
         "react-router-dom": "^6.15.0",
         "sweetalert2": "^11.4.26",
+        "swr": "^2.2.2",
         "watch": "^1.0.2",
         "webpack": "^5.72.0"
     },

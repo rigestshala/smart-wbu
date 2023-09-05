@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { NavLink } from 'react-router-dom';
 import classNames from 'classnames';
 import RightArrowIcon from '@/icons/RightArrowIcon';
 import customRoute from '@/utils/customRoute';
@@ -13,13 +13,14 @@ export default function MenuSection({ section: { label, items, icon, route: _rou
     return (
         _route
             ? (
-                <Link to={customRoute(_route)} className={classNames('px-2 py-2 text-sm font-medium rounded-lg my-1 hover:cursor-pointer group flex items-center',
-                    false
-                        ? 'text-white bg-slate-800 border border-transparent'
-                        : 'text-gray-300 bg-slate-900 hover:bg-slate-800 hover:text-white hover:cursor-pointer group flex items-center')}>
+                <NavLink to={customRoute(_route)} className={({ isActive, isPending }) =>
+                    classNames('px-2 py-2 text-sm font-medium rounded-lg my-1 hover:cursor-pointer group flex items-center',
+                        isActive
+                            ? 'text-white bg-slate-800 border border-transparent'
+                            : 'text-gray-300 bg-slate-900 hover:bg-slate-800 hover:text-white hover:cursor-pointer group flex items-center')}>
                     <Icon className="text-gray-400 group-hover:text-gray-300 mr-3 flex-shrink-0 h-6 w-6" />
                     <div className="font-semibold">{label} </div>
-                </Link>
+                </NavLink>
             )
             : (
                 <div className="block">
@@ -45,14 +46,14 @@ export default function MenuSection({ section: { label, items, icon, route: _rou
                             <div>
                                 <div className="">
                                     {items.map(menuItem => (
-                                        <Link key={menuItem.label} to={customRoute(menuItem.route)}
-                                            className={classNames('px-2 py-2 text-sm font-medium rounded-lg my-1 hover:cursor-pointer group flex items-center',
-                                                false
+                                        <NavLink key={menuItem.label} to={customRoute(menuItem.route)}
+                                            className={({ isActive, isPending }) => classNames('px-2 py-2 text-sm font-medium rounded-lg my-1 hover:cursor-pointer group flex items-center',
+                                                isActive
                                                     ? 'text-white bg-slate-800 border border-transparent'
                                                     : 'text-gray-300 bg-slate-900 hover:bg-slate-800 hover:text-white hover:cursor-pointer group flex items-center')}>
                                             <RightArrowIcon className="text-gray-400 animate-pulse group-hover:text-gray-300 mr-4 flex-shrink-0 h-5 w-5" />
                                             {menuItem.label}
-                                        </Link>
+                                        </NavLink>
                                     ))}
                                 </div>
                             </div>

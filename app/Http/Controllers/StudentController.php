@@ -19,10 +19,10 @@ class StudentController extends Controller
     public function programCourses($id)
     {
         $student = Student::find($id);
-        
+
         $student_reg_year = $student->reg_date->year;
-        
-        $studentCurriculumVersionYear =  $student->studyProgram->curriculums()->where('start_year', '<' , $student_reg_year)->max('start_year');
+
+        $studentCurriculumVersionYear =  $student->studyProgram->curriculums()->where('start_year', '<', $student_reg_year)->max('start_year');
 
         $curriculum = $student->studyProgram->curriculums()->where('start_year', $studentCurriculumVersionYear)->first();
 
@@ -33,15 +33,15 @@ class StudentController extends Controller
 
     public function cardApplicationForm($student_no)
     {
-        $studyPrograms=\App\Models\StudyProgram::select('id', 'name')->get();
+        $studyPrograms = \App\Models\StudyProgram::select('id', 'name')->get();
         $student = \App\Models\Student::firstWhere('number', $student_no);
-        if(!$student) abort(404);
+        if (!$student) abort(404);
 
         $student_ids = StudentCardApplication::all()->pluck('student_id')->toArray();
-        
+
         $hasPermission = false;
 
-        if(in_array($student->id, $student_ids)){
+        if (in_array($student->id, $student_ids)) {
             $hasPermission = true;
             session()->put('warning', true);
         }
@@ -61,13 +61,13 @@ class StudentController extends Controller
             'municipality_unit' => 'required|min:1|max:255',
             'street' => 'required|min:1|max:255',
         ]);
-        
+
         $student = Student::firstWhere('number', $student_no);
-        if(!$student) abort(404);
+        if (!$student) abort(404);
 
         $student_ids = StudentCardApplication::all()->pluck('student_id')->toArray();
 
-        if(in_array($student->id, $student_ids)){
+        if (in_array($student->id, $student_ids)) {
             session()->put('warning', true);
             return redirect()->back()->with(['warning', true]);
         }
@@ -123,7 +123,10 @@ class StudentController extends Controller
             $documentTypes = \DB::table('student_document_types')->select('id', 'name', 'is_required')->where('program_type', 'master')->orderBy('name')->get();
         }
 
-        return view('students.create', compact('student', 'admission', 'countries', 'studyPrograms', 'studentLanguages', 'documentTypes'));
+        $data = compact('student', 'admission', 'countries', 'studyPrograms', 'studentLanguages', 'documentTypes');
+
+        if (request()->is('api/*')) return $data;
+        return view('students.create', $data);
     }
 
     public function store(StudentPostRequest $request, PhotoSaverService $photoSaverService, Admission $admission)
@@ -133,19 +136,19 @@ class StudentController extends Controller
             \DB::transaction(function () use ($request, $photoSaverService, $admission, &$student) {
                 $student = $this->createStudentDetails($request, $admission);
                 $this->createStudentPhoto($request, $photoSaverService);
-                
+
                 if ($admission->studyProgram->type === 'bachelor') {
                     $this->createDocuments($student, $request, 'bachelor');
                 } else if ($admission->studyProgram->type === 'master') {
                     $this->createDocuments($student, $request, 'master');
                 }
-    
+
                 $this->createStudentHighSchool($request, $student);
-    
+
                 $this->createStudentUniversity($request, $student);
-    
+
                 $this->createStudentLanguage($request, $student);
-    
+
                 $admission->status = 'registered';
                 $admission->save();
             });
@@ -183,7 +186,8 @@ class StudentController extends Controller
         }
     }
 
-    private function createDocuments(Student $student, $request, $program_type) {
+    private function createDocuments(Student $student, $request, $program_type)
+    {
 
         $documentTypes = \DB::table('student_document_types')->select('id', 'name')->where('program_type', $program_type)->get();
 
@@ -193,20 +197,20 @@ class StudentController extends Controller
         }
 
         $required_docs = $request->input('is_required');
-    
+
         if ($required_docs) {
             foreach ($required_docs as $key => $value) {
                 $student->documents()->where('document_type_id', $key)->update(['is_required' => true]);
             }
         }
-    
+
         $available_docs = $request->input('is_available');
         if ($available_docs) {
             foreach ($available_docs as $key => $value) {
                 $student->documents()->where('document_type_id', $key)->update(['is_available' => true]);
             }
         }
-    
+
         $doc_validity_dates = $request->input('valid_until');
         if ($doc_validity_dates) {
             foreach ($doc_validity_dates as $docId => $date) {
@@ -227,13 +231,13 @@ class StudentController extends Controller
     private function createStudentUniversity(StudentPostRequest $request, Student $student)
     {
         $universityData = $request->input('university');
-        
+
         if (isset($universityData['school_name'])) {
-             // TODO: IMPLEMENT MASTER AS WELL
+            // TODO: IMPLEMENT MASTER AS WELL
             $universityData['student_id'] = $student->id;
             $universityData['education_type'] = 'bachelor';
             $student->previousUniversity()->create($universityData);
-        } 
+        }
     }
 
     private function createStudentLanguage(StudentPostRequest $request, Student $student)
