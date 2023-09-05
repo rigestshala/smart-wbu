@@ -24,7 +24,8 @@
         "psr/http-factory": "^1.0",
         "rigestshala/laravel-pdf": "@dev",
         "sentry/sentry-laravel": "^3.7",
-        "simplesoftwareio/simple-qrcode": "~4"
+        "simplesoftwareio/simple-qrcode": "~4",
+        "tightenco/ziggy": "^1.6"
     },
     "require-dev": {
         "fakerphp/faker": "^1.9.1",

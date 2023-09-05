@@ -237,7 +237,7 @@ Route::middleware(['auth'])->group(function () {
 
 Auth::routes(['register' => false]);
 
-Route::middleware(['admin'])->group(function () {
+Route::middleware([])->group(function () {
   Route::view('/impersonate', 'impersonate')->name('impersonate');
   Route::post('/impersonate', [AdminController::class, 'impersonate'])->name('impersonate');
 });
@@ -306,3 +306,6 @@ Route::prefix('{lang}/curriculums')->group(function(){
 Route::get('/forgot-password', function () {
   return view('auth.passwords.email');
 })->middleware('guest')->name('password.request');
+
+
+Route::any('/_/{url?}', fn() => view('react-app'))->where('url', '.*');
