@@ -535,7 +535,7 @@ strong {
               Administratori i Institucionit:</p><br> --}}
 
             <p text-align="justify"><strong>Kolegji Universitar “Bedër”</strong> përfaqësuar nga Administratori i Kolegjit Universitar “Bedër” ose personi i autorizuar
-              prej tij.</p><br><br>
+              prej tij.</p><br>
 
             <p>....................................................................................................... (Emër, Mbiemër, Firmë)</p>
             <br>
@@ -547,7 +547,7 @@ strong {
               përgjegjësitë e mia, si dhe rregullat e ndërprerjes së kontratës dhe të rimbursimit më janë
               shpjeguar më së miri.
               Gjithashtu, deklaroj që marr përsipër të ruaj konfidencialitetin e kontratës.
-            </p><br><br>
+            </p><br>
 
             <p>....................................................................................................... (Emër, Mbiemër, Firmë, Data)</p>
 
