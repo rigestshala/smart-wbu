@@ -26,6 +26,7 @@
         "laravel-mix-tailwind": "^0.1.2",
         "lodash": "^4.17.21",
         "moment": "^2.29.2",
+        "react-click-away-listener": "^2.2.3",
         "react-dom": "^18.2.0",
         "react-router-dom": "^6.15.0",
         "sweetalert2": "^11.4.26",

@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import LogoHIcon from '@/icons/LogoHIcon';
 import UsersIcon from '@/icons/UsersIcon';
 import HomeIcon from '@/icons/HomeIcon';
-import MenuSection from './DesktopMenu/MenuSection';
+import MenuSection from './MenuSection';
 
 export default function DesktopMenu({ }) {
 
@@ -20,7 +20,7 @@ export default function DesktopMenu({ }) {
                 label: 'Students',
                 icon: UsersIcon,
                 items: [
-                    { route: '_admissions.index', label: 'Registrations', roles: [] },
+                    { route: 'admissions.index', label: 'Registrations', roles: [] },
                     { route: '_student.index', label: 'Students', roles: [] }
                 ],
                 roles: []

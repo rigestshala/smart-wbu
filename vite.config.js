@@ -7,7 +7,7 @@ export default defineConfig({
         laravel({
             input: ['resources/assets/css/app.css', 'resources/assets/js/app.js', 'frontend/App.jsx'],
             refresh: ['resources/views/**', 'frontend'],
-            detectTls: 'microbis.test',
+            // detectTls: 'microbis.test',
         }),
         react(),
     ],

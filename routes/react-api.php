@@ -42,4 +42,5 @@ use Intervention\Image\Facades\Image;
 use App\Services\GoogleService;
 
 
-Route::get('/student/{admission}/register/', [StudentController::class, 'create'])->name('api.student.register'); 
+Route::get('/student/{admission}/register/', [StudentController::class, 'create'])->name('api.student.register');
+Route::get('/user', fn() => \Auth::user())->name('api.auth.user');
