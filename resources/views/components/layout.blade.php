@@ -64,5 +64,21 @@
 @stack('scripts')
 <script src="{{ asset('js/app.js') }}"></script>
 @stack('bottom')
+
+<script>
+    window.onload = function() {
+        const forms = document.querySelectorAll('form');
+    
+        forms.forEach(form => {
+            addEventListener ('keypress', function (e) {
+                if (e.keyCode === 13) {
+                    console.log('handled');
+                e.preventDefault ();
+                }
+            })
+        });
+    }
+</script>
+
 </body>
 </html>
