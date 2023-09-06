@@ -12,6 +12,7 @@ import {
     RouterProvider,
     createBrowserRouter,
 } from "react-router-dom";
+import Dashboard from './pages/Dashboard';
 
 
 window.fetcher = url => axios.get(url).then(res => res.data)
@@ -20,7 +21,7 @@ const router = createBrowserRouter([
     {
         element: <AuthenticatedLayout />,
         children: [
-            { index: true, element: (<div>dashboardd</div>) },
+            { index: true, element: <Dashboard /> },
             { path: 'admissions', element: (<div>admissions</div>) },
             {
                 path: 'student', children: [

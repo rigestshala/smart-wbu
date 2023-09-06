@@ -37,6 +37,7 @@ class IndexAdmissionApplications extends Command
                     'status',
                 ],
                 'sortableAttributes' => [
+                    'id',
                     'name',
                     'surname',
                     'email',

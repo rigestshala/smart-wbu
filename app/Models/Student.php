@@ -249,11 +249,17 @@ class Student extends Model
     }
 
     /**
-     * The actual academic year of the student.
+     * Current academic year of the student.
      */
     public function getActualAcademicYearAttribute()
     {
-        return $this->semesters()->orderBy('id', 'desc')->first()->academicYear->name;
+        if ($this->semesters->isNotEmpty()) {
+            // If student has semesters, get the academic year of the most recent semester
+            return $this->semesters->sortByDesc('id')->first()->academicYear->name;
+        } else {
+            // If student doesn't have semesters, use the regular academic year attribute
+            return $this->academicYear->name;
+        }
     }
 
     /**

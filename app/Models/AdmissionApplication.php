@@ -65,7 +65,7 @@ class AdmissionApplication extends Model
     {
         return
         array_merge(
-            $this->only('name', 'surname', 'email', 'city', 'school', 'status'),
+            $this->only('id', 'name', 'surname', 'email', 'city', 'school', 'status'),
         );
     }
 }

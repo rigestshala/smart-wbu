@@ -24,6 +24,7 @@ class AdmissionController extends Controller
             $options['filter'] = $filters;
             return $index->rawSearch($query, $options);
         })
+        ->orderBy('id', 'desc')
         ->paginate(20);
         
         $admissions = $admissions->appends(request()->except('page'));
@@ -55,6 +56,7 @@ class AdmissionController extends Controller
             $options['filter'] = $filters;
             return $index->rawSearch($query, $options);
         })
+        ->orderBy('id', 'desc')
         ->paginate(20);
         $applications = $applications->appends(request()->except('page'));
 

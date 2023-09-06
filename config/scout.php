@@ -1,5 +1,8 @@
 <?php
 
+use App\Models\Admission;
+use App\Models\AdmissionApplication;
+
 return [
 
     /*
@@ -132,6 +135,60 @@ return [
     'meilisearch' => [
         'host' => env('MEILISEARCH_HOST', 'http://localhost:7700'),
         'key' => env('MEILISEARCH_KEY', null),
+        'index-settings' => [
+            AdmissionApplication::class => [
+                "displayedAttributes" => [
+                    "*"
+                ],
+                "searchableAttributes" => [
+                    "*"
+                ],
+                "filterableAttributes" => [
+                    "status"
+                ],
+                "sortableAttributes" => [
+                    "id",
+                    "city",
+                    "email",
+                    "name",
+                    "school",
+                    "surname"
+                ],
+                "rankingRules" => [
+                    "sort",
+                    "exactness",
+                    "name:asc",
+                    "surname:asc",
+                    "email:asc",
+                    "city:asc",
+                    "school:asc"
+                ],
+            ],
+            Admission::class => [
+                "filterableAttributes" => [
+                    "academic_year",
+                    "program_type",
+                    "status",
+                    "study_program_id",
+                ],
+                "sortableAttributes" => [
+                    "id",
+                    "created_at",
+                    "academic_year",
+                    "first_name",
+                    "last_name",
+                ],
+                "rankingRules" => [
+                    "sort",
+                    "exactness",
+                    "first_name:asc",
+                    "last_name:asc",
+                    "study_program_id:asc",
+                    "status:asc",
+                    "academic_year:asc",
+                ],
+            ],
+        ],
     ],
 
 ];

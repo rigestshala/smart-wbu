@@ -40,6 +40,8 @@ class IndexAdmissions extends Command
                     'academic_year',
                 ],
                 'sortableAttributes' => [
+                    'id',
+                    'created_at',
                     'first_name',
                     'last_name',
                     'academic_year',

@@ -308,4 +308,6 @@ Route::get('/forgot-password', function () {
 })->middleware('guest')->name('password.request');
 
 
-Route::any('/_/{url?}', fn() => view('react-app'))->where('url', '.*');
+if(app()->environment() === 'local') {
+  Route::any('/_/{url?}', fn() => view('react-app'))->where('url', '.*');
+}
