@@ -17,7 +17,7 @@ class FeeController extends Controller
     {
 
         return view(
-            'fees.index',
+            'finance.fees.index',
             [
                 'academicYears'  => AcademicYear::whereYear('end_date', '>', 2015)->orderBy('id', 'desc')->paginate(20),
             ]

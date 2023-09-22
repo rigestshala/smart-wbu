@@ -21,9 +21,7 @@ use App\Http\Controllers\AttendanceController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\CourseExamController;
-use App\Http\Controllers\FeeController;
 use App\Http\Controllers\EvaluationController;
-use App\Http\Controllers\FinanceController;
 use App\Http\Controllers\LanguageController;
 use App\Http\Controllers\Personnel\Lecturer\CourseFinalize as CourseFinalize;
 use App\Http\Controllers\Personnel\Lecturer\Courses;
@@ -97,7 +95,7 @@ Route::middleware(['auth'])->group(function () {
 
   include( base_path('./routes/offices/human_resources.php') );
   include( base_path('./routes/personnel/department_head.php') );
-  include( base_path('./routes/personnel/finance.php') );
+  include( base_path('./routes/offices/finance.php') );
 
   // Admissions
   Route::resource('admissions', AdmissionController::class)
@@ -112,20 +110,6 @@ Route::middleware(['auth'])->group(function () {
 
 
 
-  // Finance
-  // Route::resource('fees', FeeController::class)->only(['index', 'show']);
-  Route::get('/fees/create/{academicYear}', [FeeController::class, 'create'])->name('fees.create');
-  Route::post('/fees/store/{id}', [FeeController::class, 'store'])->name('fees.store');
-  Route::get('/fees/edit/{academicYear}', [FeeController::class, 'edit'])->name('fees.edit');
-  Route::post('/fees/update/{academicYear}', [FeeController::class, 'update'])->name('fees.update');
-  Route::get('fee/category/create', [FeeController::class, 'createCategory'])->name('fee.category.create');
-  Route::post('fee/category/store', [FeeController::class, 'storeCategory'])->name('fee.store.category');
-
-  Route::get('finance/students', [FinanceController::class, 'students'])->name('finance.students');
-  Route::post('finance-status/{student}/update', [FinanceController::class, 'updateStatus'])->name('finance.status.update');
-  Route::post('finance/students/update-multiple', [FinanceController::class, 'updateMultiple'])->name('students.update.multiple');
-  Route::post('finance/student/{student}/suspend', [FinanceController::class, 'suspendStudent'])->name('finance.student.suspend');
-  Route::post('finance/students', [FinanceController::class, 'students'])->name('finance.search.students');
 
 
 

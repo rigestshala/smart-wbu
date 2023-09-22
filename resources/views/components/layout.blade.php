@@ -7,8 +7,10 @@
     <title>{{ config('app.name') }}</title>
 
     <link rel="shortcut icon" href="/favicon.png" type="image/x-icon">
-    <link href="{{ asset('css/app.css') }}" rel="stylesheet">
+    {{-- <link href="{{ vite('css/app.css') }}" rel="stylesheet"> --}}
+    @vite('resources/assets/css/app.css')
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    {{-- <script src="https://cdn.tailwindcss.com"></script> --}}
 
 </head>
 <body class="h-full">

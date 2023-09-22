@@ -17,38 +17,33 @@
                   </span>
                 </div>
               </th>
-              <th scope="col" class="relative pl-3 pr-4 sm:pr-6">
-                  <label x-show="filters.status === 'ongoing'" class="relative inline-flex items-center mt-2 ml-2 cursor-pointer">
-                      <input type="checkbox" x-model="selectAll" @click="toggleAllStudents" class="sr-only peer">
-                      <div class="w-11 h-6 bg-gray-200 rounded-full peer dark:bg-gray-700 peer-focus:ring-4 peer-focus:ring-orange-300 dark:peer-focus:ring-orange-800 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-orange-500"></div>
-                  </label>
-              </th>
+              <th scope="col" class="relative pl-3 pr-4 sm:pr-6"></th>
             </tr>
           </thead>
           <div id="students">
           <tbody class="divide-y divide-gray-200 bg-white">
             @foreach($students as $student)
                 <tr>
-                    <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
-                      <button @click="openRightSidebar=true; 
-                              selectedStudent = {{ Js::from($student->load('nationality')) }}; 
-                              selectedStudentNationality = {{ Js::from($student->nationality) }}; 
-                              selectedStudentAdvisor = {{ Js::from($student->advisor?->personnel) }};
-                              selectedStudentAccountStatus = {{ Js::from($student->user?->active) }};"
-                              class="text-blue-700 hover:underline">
-                              {{ $student->number }}
-                      </button> 
-                    </td>
+                    <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $student->number }}</td>
                     <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm sm:pl-6">
-                        <div class="flex items-center">
+                      <div class="flex items-center">
                         <div class="h-10 w-10 flex-shrink-0">
-                            <img class="rounded" src="https://bis.beder.edu.al/content/photos/students/thumb/{{ $student->photo }}" alt="">
+                          @if ($student->photo)
+                            <img class="rounded" src="https://bis.beder.edu.al/content/photos/students/thumb/{{ $student->photo }}" alt="photo">
+                          @else
+                            @svg('icons/avatar', 'h-12 w-10 rounded text-gray-50 bg-blue-200')
+                          @endif
                         </div>
                         <div class="ml-4">
-                            <div class="font-medium text-gray-900">{{ $student->first_name }} {{ $student->last_name }}</div>
+                            <div class="font-medium text-gray-900">
+                              {{ $student->first_name }} {{ $student->last_name }}
+                              @if ($student->created_at < \Carbon\Carbon::now() && $student->created_at > \Carbon\Carbon::now()->subDays(2))
+                                <span class="bg-green-100 text-green-800 text-xs font-medium ml-2 px-2 py-0.5 rounded border border-green-400">New</span>
+                              @endif
+                            </div>
                             <div class="text-gray-500">{{ $student->email }}</div>
                         </div>
-                        </div>
+                      </div>
                     </td>
                     <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
                         <div class="text-gray-900">{{ $student->studyProgram->name }}</div>
@@ -66,23 +61,18 @@
                         </span>
                     </td>
                     <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $student->reg_date->year }}</td>
-                      <td class="relative whitespace-nowrap py-4 pl-4 pr-4 text-right text-sm font-medium sm:pr-6">
+                    <td class="relative whitespace-nowrap py-4 pl-4 text-right text-sm font-medium">
+                      <div class="flex items-center">
                         @if ($student->status === 'ongoing' )
-                          <label x-data="{ checked: {{ Js::from($student->financeStatus?->status) }} }" class="relative inline-flex items-center mr-5 cursor-pointer">
+                          <label x-data="{ checked: {{ Js::from($student->finance_status) }} }" class="relative inline-flex items-center mr-5 cursor-pointer">
                             <input type="checkbox" x-model="checked" @change="changeFinanceStatus($event, {{ $student->id }})" :data-student-id="{{ $student->id }}" class="sr-only peer">
                             <div class="w-11 h-6 bg-gray-200 rounded-full peer dark:bg-gray-700 peer-focus:ring-4 peer-focus:ring-green-300 dark:peer-focus:ring-green-800 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-green-600"></div>
                           </label>
-                        @else
-                          <button @click="openRightSidebar=true; 
-                                  selectedStudent = {{ Js::from($student->load('nationality')) }}; 
-                                  selectedStudentNationality = {{ Js::from($student->nationality) }}; 
-                                  selectedStudentAdvisor = {{ Js::from($student->advisor->personnel) }};"
-                                  class="text-indigo-600 hover:text-indigo-900">
-                                  Details
-                          </button>
                         @endif
-                      </td>
-                    </tr>
+                        <a href="{{ route('finance.student.show', $student) }}" class="text-indigo-600 hover:text-indigo-900">Details</a>
+                      </div>
+                    </td>
+                </tr>
             @endforeach
           </tbody>
         </table>

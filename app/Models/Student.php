@@ -325,6 +325,16 @@ class Student extends Model
         return StudentAdvisor::with('personnel')->where('student_id', $this->id)->first();
     }
 
+    public function getScholarshipAmountAttribute()
+    {
+        return ($this->scholarship_percent / 100) * $this->studyProgram->fee->fee;
+    }
+
+    public function getAmountToBePaidAttribute()
+    {
+        return $this->studyProgram->fee->fee - $this->scholarship_amount;
+    }
+
     public function country()
     {
         return $this->belongsTo(Country::class);

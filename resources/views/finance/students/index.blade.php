@@ -44,7 +44,7 @@
         <div>
             <select id="reg_year" name="reg_year" x-model="filters.reg_year" class="bg-gray-50 block w-full pl-3 pr-10 py-1.5 text-xs border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md">
                 <option value="all">Reg. year ( All )</option>
-                @for ( $i = 2011; $i < \Carbon\Carbon::now()->year+1; $i++)
+                @for ( $i = \Carbon\Carbon::now()->year; $i > 2010; $i--)
                     <option value="{{ $i }}">{{ $i }}</option>
                 @endfor
             </select>
@@ -61,7 +61,7 @@
 
     
     <!--Right Sidebar-->
-    <div x-show="openRightSidebar" class="relative z-10" role="dialog" aria-modal="true">
+    {{-- <div x-show="openRightSidebar" class="relative z-10" role="dialog" aria-modal="true">
         <div x-show="openRightSidebar"
             x-transition:enter="transition ease-in-out duration-500"
             x-transition:enter-start="opacity-0"
@@ -237,7 +237,7 @@
                 </div>
             </div>
         </div>
-    </div>
+    </div> --}}
 </div>
 
 
@@ -302,7 +302,7 @@
             },
             changeFinanceStatus(event, studentId) {
                 const checked = event.target.checked;
-                axios.post('/finance-status/{student}/update', {studentId })
+                axios.post(`/finance-status/${studentId}/update`)
                 .then(response => {
                     Swal.fire({
                         toast: true,
@@ -317,42 +317,6 @@
                 .catch(error => {
                     console.error(error);
                     this.checked = !this.checked;
-                    Swal.fire({
-                        toast: true,
-                        position: 'top-end',
-                        timer: 2000,
-                        timerProgressBar: true,
-                        showConfirmButton: false,
-                        title: error.response.data.message,
-                        icon: 'error',
-                    });
-                });
-            },
-            toggleAllStudents(event, studentId) {
-                const checked = !this.selectAll;
-
-                const students = document.querySelectorAll('#students tbody input[type="checkbox"]');
-                students.forEach((student) => {
-                    student.checked = checked;
-                });
-
-                const studentIds = Array.from(students).map(student => student.dataset.studentId);
-
-                axios.post('{{ route("students.update.multiple") }}', { studentIds, status: checked })
-                .then(response => {
-                    Swal.fire({
-                        toast: true,
-                        position: 'top-end',
-                        timer: 2000,
-                        timerProgressBar: true,
-                        showConfirmButton: false,
-                        title: response.data.title,
-                        icon: response.data.type,
-                    });
-                })
-                .catch(error => {
-                    console.error(error);
-                    this.selectAll = !this.selectAll;
                     Swal.fire({
                         toast: true,
                         position: 'top-end',

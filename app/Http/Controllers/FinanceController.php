@@ -7,6 +7,7 @@ use App\Models\Student;
 use App\Models\StudentFinanceStatus;
 use Illuminate\Support\Str;
 use Illuminate\Http\Request;
+use GuzzleHttp\Client;
 
 class FinanceController extends Controller
 {
@@ -38,6 +39,18 @@ class FinanceController extends Controller
             $filters[$filters_array[$i]] = isset($filters_array[$i + 1]) ? $filters_array[$i + 1]: null;
         }
 
+        foreach ($students as $student) {
+            $url = 'https://bis.beder.edu.al/finance?method=get_student_data&student_id='.$student->id.'&code=12jkdfioay8199epdjdsnufvdoiafu8wehugbncoi91r0913uyr09jIDAKJSHFlksdfjias892u31j9eo2idisklhfo819uedqincohd';
+            $client = new Client();
+            $response = $client->get($url);
+            $jsonData = $response->getBody();
+    
+            $studentData = json_decode($jsonData, true);
+            // Append the finance_status attribute to the student object
+            $student->finance_status = $studentData['finance_status'];
+        }
+
+
         if(request()->getMethod() == 'POST'){
             return view('finance.students.student-list')->with(['students' => $students]);
         }
@@ -46,11 +59,34 @@ class FinanceController extends Controller
     
     }
 
-    public function updateStatus(Request $request){
+    public function showStudent(Request $request, Student $student){
+        
+        // return view('finance.students.show', compact('student'));
 
-        $studentId = $request->input('studentId');
+        $url = 'https://bis.beder.edu.al/finance?method=get_student_data&student_id='.$student->id.'&code=12jkdfioay8199epdjdsnufvdoiafu8wehugbncoi91r0913uyr09jIDAKJSHFlksdfjias892u31j9eo2idisklhfo819uedqincohd';
+        $client = new Client();
+        $response = $client->get($url);
+        $jsonData = $response->getBody();
 
-        $studentFinanceStatus = StudentFinanceStatus::where('student_id', $studentId)->first();
+        $studentData = json_decode($jsonData, true);
+
+        return view('finance.students.showAxiosApi', compact('student', 'studentData'));
+    }
+
+    public function updateStatus(Student $student){
+
+        if ($student->status !== 'ongoing') return response()->json(['type' => 'error', 'title' => 'Unauthorized action']);
+
+        $url = 'https://bis.beder.edu.al/finance?method=toggle_student_status&student_id='.$student->id.'&code=12jkdfioay8199epdjdsnufvdoiafu8wehugbncoi91r0913uyr09jIDAKJSHFlksdfjias892u31j9eo2idisklhfo819uedqincohd';
+        $client = new Client();
+        $response = $client->get($url);
+        $jsonData = $response->getBody();
+
+        $studentData = json_decode($jsonData, true);
+
+        return response()->json(['type' => 'success', 'title' => 'Updated successfully']);
+
+        $studentFinanceStatus = StudentFinanceStatus::firstWhere('student_id', $student->id);
     
         $this->authorize('status.update', $studentFinanceStatus);
     
@@ -59,25 +95,17 @@ class FinanceController extends Controller
         return response()->json(['type' => 'success', 'title' => 'Updated successfully']);
     }
 
-    public function updateMultiple(Request $request)
+    public function updateScholarshipPercent(Request $request, Student $student)
     {
-        $studentIds = $request->input('studentIds');
-        $status = $request->input('status');
+        $scholarshipPercent = $request->input('scholarship_percent');
 
-        $this->authorize('status.update');
+        $student->update(['scholarship_percent' => $scholarshipPercent]);
 
-        // Update the student finance statuses
-        StudentFinanceStatus::whereIn('student_id', $studentIds)->update(['status' => $status]);
-
-        // Return a response indicating success
-        return response()->json(['type' => 'success', 'title' => 'All updated successfully']);
+        return response()->json(['type' => 'success', 'title' => 'Successfully updated']);
     }
 
-
-    public function suspendStudent(Request $request, $studentId)
+    public function suspendStudent(Request $request, Student $student)
     {
-
-        $student = Student::findOrFail($studentId);
         $user = $student->user;
         $suspensionMessage = $request->input('suspensionMessage');
 
@@ -100,5 +128,24 @@ class FinanceController extends Controller
 
         // Return a response indicating success
         return response()->json(['type' => 'success', 'title' => 'Updated successfully']);
+    }
+
+    public function studentTranscript(Student $student)
+    {
+        $url = 'https://bis.beder.edu.al/transcript-info-json?code=12jkdfioay8199epdjdsnufvdoiafu8wehugbncoi91r0913uyr09jIDAKJSHFlksdfjias892u31j9eo2idisklhfo819uedqincohd&student_no=' . $student->number;
+
+        $client = new Client();
+        $response = $client->get($url);
+        $jsonData = $response->getBody();
+
+        $data = json_decode($jsonData, true);
+
+        $transcriptData = $data['transcript'];
+
+        $lastSemester = array_slice($transcriptData['semesters'], -1);
+
+        $lastSemester = Arr::collapse($lastSemester);
+
+        return view('finance.students.transcript', compact('student', 'transcriptData', 'lastSemester'));
     }
 }

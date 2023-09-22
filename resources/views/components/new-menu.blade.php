@@ -136,7 +136,7 @@
                     </div>
                 @endcan
 
-                @can('_finance')
+                @can('finance')
                     <a href="{{ url('finance/students?query=&filters=status:ongoing') }}"
                         class="{{ request()->routeIs('finance.students*') ?
                         'text-gray-300 bg-slate-800 hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-lg':
@@ -279,7 +279,7 @@
                     Dashboard
                 </a>
 
-                @canany(['student_affairs', 'finance'])
+                @can('student_affairs')
                 <div x-data="{
                     open: true,
                     studentUri: {{ Js::from(request()->routeIs('student*')) }},
@@ -324,7 +324,7 @@
                         </div>
                     </div>
                 </div>
-                @endcanany
+                @endcan
 
                 @can('admission')
                 <div x-data="{
@@ -402,7 +402,7 @@
                 </div>
                 @endcan --}}
 
-                @can('_finance')
+                @can('finance')
                     <a href="{{ url('finance/students?query=&filters=status:ongoing') }} "
                         class="{{ request()->routeIs('finance.students*') ?
                         'text-white bg-slate-900 bg-slate-800 border border-transparent hover:cursor-pointer group flex items-center px-2 py-2 text-sm font-medium rounded-lg' :

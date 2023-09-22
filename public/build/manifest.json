@@ -1,11 +1,11 @@
 {
   "frontend/App.jsx": {
-    "file": "assets/App-e3dd60a4.js",
+    "file": "assets/App-c8d2576e.js",
     "isEntry": true,
     "src": "frontend/App.jsx"
   },
   "resources/assets/css/app.css": {
-    "file": "assets/app-b5e4ee3d.css",
+    "file": "assets/app-054227c4.css",
     "isEntry": true,
     "src": "resources/assets/css/app.css"
   },
