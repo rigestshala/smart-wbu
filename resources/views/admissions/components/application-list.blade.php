@@ -8,6 +8,7 @@
                 <th scope="col" class="hidden px-3 py-3.5 text-left text-sm font-semibold text-gray-900 xl:table-cell">School</th>
                 <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Average</th>
                 <th scope="col" class="hidden px-3 py-3.5 text-left text-sm font-semibold text-gray-900 sm:table-cell">Status</th>
+                <th scope="col" class="hidden py-3.5 text-left text-sm font-semibold text-gray-900 sm:table-cell"></th>
                 <th scope="col" class="relative py-3.5 pl-3 pr-4 sm:pr-6">
                 <span class="sr-only">Edit</span>
                 </th>
@@ -62,6 +63,7 @@
                                 <span class="inline-flex rounded-full bg-yellow-100 px-2 text-xs font-semibold leading-5 text-yellow-800">{{ ucfirst($application->status) }}</span>
                             @endif
                         </td>
+                        <td class="hidden py-4 text-sm text-gray-500 lg:table-cell">{{ $application->created_at->diffForHumans() }}</td>
                         <td class="relative whitespace-nowrap py-4 pl-3 pr-4 text-right text-sm font-medium sm:pr-6">
                             @if ($application->status === 'waiting')
                                 <button @click="showModal = true; applicant = {{ json_encode($application) }}; interestedPrograms = {{ json_encode($application->studyPrograms) }}; interestedScholarships = {{ json_encode($application->scholarships) }}" class="px-2.5 py-1 border border-transparent text-xs font-medium rounded shadow-sm text-white bg-orange-500 hover:bg-orange-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-orange-400">Details</button>

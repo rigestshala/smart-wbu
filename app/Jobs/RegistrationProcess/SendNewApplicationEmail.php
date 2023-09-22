@@ -35,6 +35,10 @@ class SendNewApplicationEmail implements ShouldQueue
     public function handle()
     {
         $newApplicationEmails = config('notify.new_application_received');
+        //check for "Continuing Psycho-Pedagogical Formation" program with id 45.
+        if ($this->application->studyPrograms->pluck('id')->contains(45)) {
+            $newApplicationEmails[] = 'fvpp@beder.edu.al';
+        }
         Mail::mailer('admission')->bcc($newApplicationEmails)->send(new NewApplicationReceived($this->application));
     }
 }

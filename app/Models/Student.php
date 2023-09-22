@@ -292,9 +292,10 @@ class Student extends Model
     {
         $courseDefinitionVersionSemesters = $this->studyProgram->curricula->courses
             ->mapWithKeys(fn($c) => [$c->id => $c->pivot->semester]);
-
-        $allAttendedSemesters = $this->courses->map(function($c) use ($courseDefinitionVersionSemesters){
-            return $courseDefinitionVersionSemesters[$c->version_id];
+            
+        $allAttendedSemesters = $this->courses->map(function($c) use ($courseDefinitionVersionSemesters) {
+            $courseId = $c->version_id;
+            return $courseDefinitionVersionSemesters[$courseId];
         });
 
         return $allAttendedSemesters->max();

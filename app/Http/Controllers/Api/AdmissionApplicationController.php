@@ -26,7 +26,7 @@ class AdmissionApplicationController extends Controller
         $activeStudyPrograms = StudyProgram::active()->orderById($order)->get();
 
         // Define the IDs of study programs to exclude
-        $excludedStudyProgramIds = [4, 15];
+        $excludedStudyProgramIds = [4, 15, 45];
     
         // Filter out the excluded study programs
         $studyProgramsToShow = $activeStudyPrograms->filter(function ($sp) use ($excludedStudyProgramIds) {
