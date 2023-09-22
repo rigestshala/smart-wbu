@@ -141,16 +141,21 @@ strong {
     
     <h2>KONTRATË STUDIMI</h2>
     
-    @php $academic_year = '2022-2023'; @endphp
+    @php $academic_year = '2023-2024'; @endphp
 
     <p>Sot mё datё <strong>{{ $student->reg_date->format('d.m.Y') }}</strong> lidhet kjo kontratë studimi dypalëshe ndërmjet:</p>
 
-    <p>Kolegjit Universitar “Bedёr”, administruar nga Fondacioni “Hafiz Ali Korça”, me numër
+    {{-- <p>Kolegjit Universitar “Bedёr”, administruar nga Fondacioni “Hafiz Ali Korça”, me numër
     identifikimi të personit të tatueshëm L72003451N, e miratuar me VKM. nr. 286, datë
     06.04.2011 (i ndryshuar), i përfaqësuar nga znj. Bismiljana Demaj (me nr. ID J65314101D), me urdhër delegim kompetencash nr.
     prot. 220, datë 30.08.2021, i nënshkruar nga administratori i Kolegjit Universitar “Bedër”,
     me zotёsi tё plotё juridike dhe pёr tё vepruar, i cili kёtu e mё poshtё do tё
-    quhet Kolegji Universitar;</p>
+    quhet Kolegji Universitar;</p> --}}
+    <p>Kolegjit Universitar “Bedёr”, administruar nga Fondacioni “Hafiz Ali Korça”, me numër identifikimi të
+        personit të tatueshëm L72003451N, e miratuar me VKM. nr. 286, datë 06.04.2011 (i ndryshuar), i përfaqësuar
+        nga znj. Ornela KOLA, administrator i Kolegjit Universitar “Bedër” ose personi i autorizuar prej tij, znj.
+        Bismiljana Demaj (me nr. ID J65314101D), me shkresën nr. prot. 222, datë 23.08.2023, me zotёsi tё plotё
+        juridike dhe pёr tё vepruar, i cili kёtu e mё poshtё do tё quhet Kolegji Universitar;</p>
 
     <p>dhe</p>
 
@@ -230,40 +235,23 @@ strong {
     <strong>7.1</strong> Tarifa e plotë vjetore e studimeve është në vleftën prej
 
     @php
-        
-
-        //$discount_percent = $si['finance']['discount_percent'];
-        //$scholarship_percent = $si['finance']['scholarship_percent'];
-        $discount_percent = 50;
-        $scholarship_percent = 80;
-        $scholarship_percent = $discount_percent > $scholarship_percent ? $discount_percent : $scholarship_percent;
-
-        $registration_fee_lek_cost = ($scholarship_percent == 0) ? 12000 : 0;
-        $registration_fee_euro_cost = ($scholarship_percent == 0) ? 100 : 0;
-
-        // $euro_value =  $student['finance']['official_amount'];
-        $official_amount = \App\Models\UniversityFee::select('fee')
-                            ->where('study_program_id', $student->studyProgram->id)
-                            ->where('study_program_type', $student->studyProgram->type)
-                            ->where('year_id', $student->AcademicYear->id)
-                            ->first();
-
-        $euro_value =  $official_amount->fee;
+        $official_amount = $student->studyProgram->fee->fee;
+                                
+        $euro_value =  $official_amount;
         if ($euro_value == 1500) {
-            $lek_value = 200000;
+        $lek_value = 180000;
         } else if ($euro_value == 1750) {
-            $lek_value = 230000;
+        $lek_value = 230000;
         } else if ($euro_value == 2000) {
-            $lek_value = 270000;
+        $lek_value = 240000;
         } else if ($euro_value == 2200) {
-            $lek_value = 300000;
+        $lek_value = 264000;
         }
 
-        $final_euro_value = $euro_value * (100-$scholarship_percent) / 100;
-        $final_lek_value = $lek_value * (100-$scholarship_percent) / 100;
+        $final_euro_value = $euro_value * (100 - $student->scholarship_percent) / 100;
+        $final_lek_value = $lek_value * (100 - $student->scholarship_percent) / 100;
 
-        $final_euro_value = ($final_euro_value/4);// - ($registration_fee_euro_cost/8);
-        $final_lek_value = ($final_lek_value/4);// - ($registration_fee_lek_cost/8);
+        if($final_euro_value - 1000 > 0 && $final_euro_value - 1000 < 10 ) { $final_euro_value = 1000; }
 
     @endphp
 
@@ -295,27 +283,27 @@ strong {
         <th colspan="3">Semestri I</th>
     </tr>
     <tr>
-        <td>Nëntor</td>
-        <td>{{ number_format(floor($final_lek_value), 2) }} Lekë</td>
-        <td>{{ number_format(floor($final_euro_value), 2) }} Euro</td>
+        <td>Tetor</td>
+        <td>{{ number_format(($final_lek_value / 4), 2) }} Lekë</td>
+        <td>{{ number_format(($final_euro_value / 4), 2) }} Euro</td>
     </tr>
     <tr>
-        <td>Janar</td>
-        <td>{{ number_format(floor($final_lek_value), 2) }} Lekë</td>
-        <td>{{ number_format(floor($final_euro_value), 2) }} Euro</td>
+        <td>Dhjetor</td>
+        <td>{{ number_format(($final_lek_value / 4), 2) }} Lekë</td>
+        <td>{{ number_format(($final_euro_value / 4), 2) }} Euro</td>
     </tr>
     <tr>
         <th colspan="3">Semestri II</th>
     </tr>
     <tr>
-        <td>Mars</td>
-        <td>{{ number_format(floor($final_lek_value), 2) }} Lekë</td>
-        <td>{{ number_format(floor($final_euro_value), 2) }} Euro</td>
+        <td>Shkurt</td>
+        <td>{{ number_format(($final_lek_value / 4), 2) }} Lekë</td>
+        <td>{{ number_format(($final_euro_value / 4), 2) }} Euro</td>
     </tr>
     <tr>
-        <td>Maj</td>
-        <td>{{ number_format(floor($final_lek_value), 2) }} Lekë</td>
-        <td>{{ number_format(floor($final_euro_value), 2) }} Euro</td>
+        <td>Prill</td>
+        <td>{{ number_format(($final_lek_value / 4), 2) }} Lekë</td>
+        <td>{{ number_format(($final_euro_value / 4), 2) }} Euro</td>
     </tr>
     </table>
 
@@ -511,10 +499,12 @@ strong {
 
     <br/>
 
-    <h3>Kolegji Universitar “Bedër” </h3>
-    <span>përfaqësuar nga znj. Bismiljana Demaj me autorizim të posaçëm nga Administratori i Institucionit:</span>
+    <p text-align="justify">
+        <strong>Kolegji Universitar “Bedër”</strong> 
+        përfaqësuar nga Administratori i Kolegjit Universitar “Bedër” ose personi i autorizuar prej tij.
+    </p><br><br>
 
-    <p>................................................................ (Emër, Mbiemër, Firmë)</p>
+    <p>........................................................................................................... (Emër, Mbiemër, Firmë)</p><br><br>
 
     <h3>Studenti:</h3>
     <p>
@@ -525,9 +515,9 @@ strong {
     përgjegjësitë e mia, si dhe rregullat e ndërprerjes së kontratës dhe të rimbursimit më janë
     shpjeguar më së miri.
     Gjithashtu, deklaroj që marr përsipër të ruaj konfidencialitetin e kontratës.
-    </p>
+    </p><br><br>
 
-    <p>................................................................ (Emër, Mbiemër, Firmë, Data)</p>
+    <p>........................................................................................................... (Emër, Mbiemër, Firmë, Data)</p>
 
 </div>
 </body>
