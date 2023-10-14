@@ -8,6 +8,7 @@
                 <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Student No.</th>
               <th scope="col" class="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-6">Name</th>
               <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Program</th>
+              <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Fee</th>
               <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Status</th>
               <th scope="col" class="px-3 text-left text-sm font-semibold text-gray-900">
                 <div @click="sortWays()" class="flex items-baseline rounded hover:cursor-pointer">
@@ -46,8 +47,15 @@
                       </div>
                     </td>
                     <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
-                        <div class="text-gray-900">{{ $student->studyProgram->name }}</div>
+                        <div class="text-gray-900">
+                          {{ Str::limit($student->studyProgram->name, 45, '...') }}
+                        </div>
                         <div class="text-gray-500">{{ $student->studyProgram->department->name }}</div>
+                    </td>
+                    <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
+                      <span class="bg-yellow-100 text-yellow-800 text-xs font-medium mr-2 px-1.5 py-0.5 rounded dark:bg-gray-700 dark:text-yellow-300 border border-yellow-300">
+                        {{ number_format($student->studyProgram->fees()->where('year_id', $student->academic_year->id)->first()?->fee,  0, '.', '') }} €
+                      </span>
                     </td>
                     <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
                         <span class="
@@ -64,7 +72,7 @@
                     <td class="relative whitespace-nowrap py-4 pl-4 text-right text-sm font-medium">
                       <div class="flex items-center">
                         @if ($student->status === 'ongoing' )
-                          <label x-data="{ checked: {{ Js::from($student->finance_status) }} }" class="relative inline-flex items-center mr-5 cursor-pointer">
+                          <label x-data="{ checked: {{ Js::from($student->currentSemesterPayment?->payment_status) }} }" class="relative inline-flex items-center mr-5 cursor-pointer">
                             <input type="checkbox" x-model="checked" @change="changeFinanceStatus($event, {{ $student->id }})" :data-student-id="{{ $student->id }}" class="sr-only peer">
                             <div class="w-11 h-6 bg-gray-200 rounded-full peer dark:bg-gray-700 peer-focus:ring-4 peer-focus:ring-green-300 dark:peer-focus:ring-green-800 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-green-600"></div>
                           </label>

@@ -23,8 +23,17 @@ class AppServiceProvider extends ServiceProvider
 
         $this->app->singleton('currentSemester', function () {
             return \App\Models\Semester::query()
-                ->where('start_date_bachelor', '<', now())
-                ->where('end_date_bachelor', '>', now())
+                ->find(73);
+                // ->where('start_date_bachelor', '<', now())
+                // ->where('end_date_bachelor', '>', now())
+                // ->orderByDesc('id')
+                // ->first();
+        });
+
+        $this->app->singleton('currentAcademicYear', function () {
+            return \App\Models\AcademicYear::query()
+                ->where('start_date', '<=', now())
+                ->where('end_date', '>', now())
                 ->orderByDesc('id')
                 ->first();
         });

@@ -110,12 +110,38 @@ class Student extends Model
 
     private function calculateAndSetFees()
     {
+        // Get student scholarship percentage and study program fee
         $studentScholarshipPercent = $this->scholarship_percent;
-        $studentStudyProgramFee = $this->studyProgram->fee->fee;
+        $studentStudyProgramFee = $this->studyProgram->fee->fee ?? null;
 
+        // Check if the study program fee exists
+        if ($studentStudyProgramFee === null) {
+            throw new \Exception('Study program fee does not exist.');
+        }
+
+        // Check if the student is not Albanian
+        if($this->birthplace_country_id != 3)
+        {
+            $studentStudyProgramFee = 3000;
+        }
+
+        $studentScholarshipAmount = (($studentScholarshipPercent) / 100 ) * $studentStudyProgramFee;
+        $studentCalculatedFee = $studentStudyProgramFee - $studentScholarshipAmount;
+
+        // Calculate and set actual fee and calculated fee
         $this->update([
             'actual_fee' => $studentStudyProgramFee,
-            'calculated_fee' => ((100 - $studentScholarshipPercent) / 100 ) * $studentStudyProgramFee,
+            'calculated_fee' => $studentCalculatedFee,
+        ]);
+
+        StudentFee::create([
+            'student_id' => $this->id,
+            'year_id' => app('currentAcademicYear')->id,
+            'scholarship_percent' => $studentScholarshipPercent,
+            'scholarship_amount' => $studentScholarshipAmount,
+            'official_amount' => $studentStudyProgramFee,
+            'total_amount' => $studentCalculatedFee,
+            'remaining_amount' => $studentCalculatedFee,
         ]);
     }
 
@@ -182,6 +208,22 @@ class Student extends Model
     }
 
     /**
+     * All course registrations payments that belong to the student.
+     */
+    public function allCourseRegistrationPayments()
+    {
+        return $this->hasMany(StudentRegistrationPayment::class);
+    }
+
+    /**
+     * Course registrations payment for current semester that belong to the student.
+     */
+    public function currentSemesterPayment()
+    {
+        return $this->hasOne(StudentRegistrationPayment::class)->where('semester_id', app('currentSemester')->id);
+    }
+
+    /**
      * All surveys that belong to the student.
      */
     public function surveys()
@@ -222,9 +264,20 @@ class Student extends Model
         return $this->hasMany(CourseAttendance::class);
     }
 
-    public function financeStatus(): \Illuminate\Database\Eloquent\Relations\hasOne
+    public function fees(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
-        return $this->hasOne(StudentFinanceStatus::class);
+        return $this->hasMany(StudentFee::class);
+    }
+
+    /**
+     * Get the latest fee record for the current academic year.
+     */
+    public function currentYearFee(): \Illuminate\Database\Eloquent\Relations\HasOne
+    {
+        return $this->hasOne(StudentFee::class)
+            ->where('official_amount', '<>', 0.00)
+            ->where('year_id', app('currentAcademicYear')->id)
+            ->latest('id');
     }
 
     public function nationality()
@@ -244,7 +297,7 @@ class Student extends Model
     public function getAcademicYearAttribute()
     {
         return AcademicYear::where('start_date', '<=', $this->reg_date)
-            ->where('end_date', '>=', $this->reg_date)
+            ->where('end_date', '>', $this->reg_date)
             ->first();
     }
 
@@ -269,16 +322,17 @@ class Student extends Model
     {
         $documentStatus = $this->documents->where('is_required', true)->where('is_available', false)->isEmpty();
 
-        $financeStatus = $this->financeStatus->status === true;
+        // TODO: fix this
+        // $financeStatus = $this->financeStatus->status === true;
 
         $blocks = [];
         
-        if(!$financeStatus){
-            $blocks[] = ["You have problem with finance.", "payment problem"];
-        }
-        if (!$documentStatus) {
-            $blocks[] = ["You have problem with documents.", "documents problem"];
-        }
+        // if(!$financeStatus){
+        //     $blocks[] = ["You have problem with finance.", "payment problem"];
+        // }
+        // if (!$documentStatus) {
+        //     $blocks[] = ["You have problem with documents.", "documents problem"];
+        // }
 
         return $blocks;
     }

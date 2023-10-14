@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Support\Arr;
 use App\Models\Student;
-use App\Models\StudentFinanceStatus;
+use App\Models\StudentFee;
 use Illuminate\Support\Str;
 use Illuminate\Http\Request;
 use GuzzleHttp\Client;
@@ -39,18 +39,6 @@ class FinanceController extends Controller
             $filters[$filters_array[$i]] = isset($filters_array[$i + 1]) ? $filters_array[$i + 1]: null;
         }
 
-        foreach ($students as $student) {
-            $url = 'https://bis.beder.edu.al/finance?method=get_student_data&student_id='.$student->id.'&code=12jkdfioay8199epdjdsnufvdoiafu8wehugbncoi91r0913uyr09jIDAKJSHFlksdfjias892u31j9eo2idisklhfo819uedqincohd';
-            $client = new Client();
-            $response = $client->get($url);
-            $jsonData = $response->getBody();
-    
-            $studentData = json_decode($jsonData, true);
-            // Append the finance_status attribute to the student object
-            $student->finance_status = $studentData['finance_status'];
-        }
-
-
         if(request()->getMethod() == 'POST'){
             return view('finance.students.student-list')->with(['students' => $students]);
         }
@@ -60,8 +48,32 @@ class FinanceController extends Controller
     }
 
     public function showStudent(Request $request, Student $student){
-        
-        // return view('finance.students.show', compact('student'));
+        $lastAcademicYearFee = $student->fees()->whereNot('official_amount', 0.00)->orderByDesc('year_id')->first();
+        if ($student->status == 'ongoing') {
+            if (is_null($student->currentYearFee)) {
+                if ($lastAcademicYearFee !== null) {
+                    $student->currentYearFee()->create([
+                        'year_id' => app('currentAcademicYear')->id,
+                        'scholarship_percent' => $lastAcademicYearFee->scholarship_percent,
+                        'scholarship_amount' => $lastAcademicYearFee->scholarship_amount,
+                        'official_amount' => $lastAcademicYearFee->official_amount,
+                        'total_amount' => $lastAcademicYearFee->total_amount,
+                        'remaining_amount' => $lastAcademicYearFee->remaining_amount,
+                    ]);
+                } else {
+                    $student->currentYearFee()->create([
+                        'year_id' => app('currentAcademicYear')->id,
+                        'scholarship_percent' => $student->scholarship_percent,
+                        'scholarship_amount' => ($student->scholarship_percent / 100) * $student->studyProgram->fee->fee,
+                        'official_amount' => $student->studyProgram->fee->fee,
+                        'total_amount' => $student->studyProgram->fee->fee - ($student->scholarship_percent / 100) * $student->studyProgram->fee->fee,
+                        'remaining_amount' => $student->studyProgram->fee->fee - ($student->scholarship_percent / 100) * $student->studyProgram->fee->fee,
+                    ]);
+                }
+            }
+        }
+
+        $student = $student->fresh();
 
         $url = 'https://bis.beder.edu.al/finance?method=get_student_data&student_id='.$student->id.'&code=12jkdfioay8199epdjdsnufvdoiafu8wehugbncoi91r0913uyr09jIDAKJSHFlksdfjias892u31j9eo2idisklhfo819uedqincohd';
         $client = new Client();
@@ -70,36 +82,57 @@ class FinanceController extends Controller
 
         $studentData = json_decode($jsonData, true);
 
-        return view('finance.students.showAxiosApi', compact('student', 'studentData'));
+        return view('finance.students.showAxiosApi', compact('student', 'studentData', 'lastAcademicYearFee'));
     }
 
-    public function updateStatus(Student $student){
-
-        if ($student->status !== 'ongoing') return response()->json(['type' => 'error', 'title' => 'Unauthorized action']);
-
-        $url = 'https://bis.beder.edu.al/finance?method=toggle_student_status&student_id='.$student->id.'&code=12jkdfioay8199epdjdsnufvdoiafu8wehugbncoi91r0913uyr09jIDAKJSHFlksdfjias892u31j9eo2idisklhfo819uedqincohd';
-        $client = new Client();
-        $response = $client->get($url);
-        $jsonData = $response->getBody();
-
-        $studentData = json_decode($jsonData, true);
-
-        return response()->json(['type' => 'success', 'title' => 'Updated successfully']);
-
-        $studentFinanceStatus = StudentFinanceStatus::firstWhere('student_id', $student->id);
+    public function updateStatus(Student $student)
+    {
+        if ($student->status !== 'ongoing') {
+            return response()->json(['type' => 'error', 'title' => 'Unauthorized action']);
+        }
     
-        $this->authorize('status.update', $studentFinanceStatus);
+        $currentSemesterId = app('currentSemester')->id;
     
-        $studentFinanceStatus->update(['status' => !$studentFinanceStatus->status]);
-        
+        if (is_null($student->currentSemesterPayment)) {
+            $student->currentSemesterPayment()->create([
+                'semester_id' => $currentSemesterId,
+                'payment_status' => true,
+            ]);
+        } else {
+            $student->currentSemesterPayment->update([
+                'payment_status' => !$student->currentSemesterPayment->payment_status,
+            ]);
+        }
+    
         return response()->json(['type' => 'success', 'title' => 'Updated successfully']);
     }
 
     public function updateScholarshipPercent(Request $request, Student $student)
     {
-        $scholarshipPercent = $request->input('scholarship_percent');
+        if ($student->status !== 'ongoing') {
+            return response()->json(['type' => 'error', 'title' => 'Unauthorized action']);
+        }
 
-        $student->update(['scholarship_percent' => $scholarshipPercent]);
+        $scholarshipPercent = $request->input('scholarship_percent');
+        $scholarshipAmount = $request->input('scholarship_amount');
+        $officialAmount = $request->input('official_amount');
+        $totalAmount = $request->input('total_amount');
+
+        if ($student->semesters->isEmpty()) {
+            $student->update([
+                'scholarship_percent' => $scholarshipPercent,
+                'calculated_fee' => $officialAmount - $scholarshipAmount,
+                'actual_fee' => $officialAmount,
+            ]);
+        }
+
+        $student->currentYearFee()->update([
+            'scholarship_percent' => $scholarshipPercent,
+            'scholarship_amount' => $scholarshipAmount,
+            'official_amount' => $officialAmount,
+            'total_amount' => $totalAmount,
+            'remaining_amount' => $totalAmount,
+        ]);
 
         return response()->json(['type' => 'success', 'title' => 'Successfully updated']);
     }
@@ -108,27 +141,29 @@ class FinanceController extends Controller
     {
         $user = $student->user;
         $suspensionMessage = $request->input('suspensionMessage');
-
+    
         if (!$user->is_student || $student->status !== 'ongoing') {
             return response()->json(['type' => 'error', 'title' => 'Unauthorized action']);
         }
-
-        if ($suspensionMessage != null){
-            $user->active = false;
+        
+        $user->active = $suspensionMessage ? false : true;
+        $student->suspended = $suspensionMessage ? true : false;
+    
+        if ($suspensionMessage) {
             $user->suspendedMessage()->create([
                 'user_id' => $user->id,
-                'text'    => $suspensionMessage
+                'text' => $suspensionMessage
             ]);
         } else {
-            $user->active = true;
             $user->suspendedMessage()->delete();
         }
-
+    
         $user->save();
-
-        // Return a response indicating success
+        $student->save();
+    
         return response()->json(['type' => 'success', 'title' => 'Updated successfully']);
     }
+    
 
     public function studentTranscript(Student $student)
     {
