@@ -19,7 +19,7 @@ class AdmissionApplicationController extends Controller
     {
         $order_b = [27, 28, 33, 34, 22, 44, 26, 7, 18, 35, 36];
 
-        $order_m = [38, 30, 9, 41, 42, 5, 6, 17, 16, 31, 37, 39, 40];
+        $order_m = [38, 30, 9, 41, 42, 5, 6, 17, 16, 31, 37, 39, 40, 45];
 
         $order = array_merge($order_b, $order_m);
 
@@ -69,6 +69,8 @@ class AdmissionApplicationController extends Controller
             'phone' => 'required|min:1|max:20',
             'email' => 'required|email',
         ];
+
+        // dd($request->input());
 
         $validator = \Validator::make($request->all(), $validationRules);
 
