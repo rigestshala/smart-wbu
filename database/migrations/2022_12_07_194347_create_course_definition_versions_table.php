@@ -21,8 +21,8 @@ return new class extends Migration
             $table->enum('level', ['bachelor', 'master']);
             $table->smallInteger('department_id');
             $table->smallInteger('lecture_hour_per_week');
-            $table->smallInteger('seminar_hour_per_week');
-            $table->smallInteger('lab_hour_per_week');
+            $table->decimal('seminar_hour_per_week', 4, 2);
+            $table->decimal('lab_hour_per_week', 4, 2);
             $table->decimal('credit', 5, 2);
             $table->decimal('ects', 5, 2);
             $table->smallInteger('start_year');
