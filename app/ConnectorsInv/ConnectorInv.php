@@ -52,35 +52,49 @@ abstract class ConnectorInv
     }
 
     private function invertWheres($fields, $values, $wheres) {
-        $newWheres = [];
+        $newWheres = ['normal' => [], 'in' => []];
         $fieldsCount = count($fields);
         $cols = $this->columnInvMap();
         // dd([$fieldsCount, $values]);
         $countHasBinding = 0;
+
         foreach ($wheres as $wIndex => $field) {
             $newColName = $this->invertQualifiedField($field['column']);
             
             $newCol[0] = $cols[$newColName[0]] ?? null;
+            if(is_numeric($newColName[0])) $newCol[0] = $newColName[0];
             if ($newCol[0] === null) continue;
             // if($field['column'] === 'document_type_id') {
             //     dd([$fields, $values, $fieldsCount, $wIndex, $field]);
             // }
-            if($field['value'] === '?') {
-                $newValue =  $values[$fieldsCount + $countHasBinding++] ?? null;
-                // if($field['column'] === 'document_type_id') {
-                //     dd([$fields, $values, $fieldsCount, $wIndex, $field, $newValue]);
-                // }
+
+            if(\Str::of($field['value'])->contains('?')) {
+                
+                $newValue = []; //$field['value'];
+                $instancesToReplace = preg_match_all('/\?/', $field['value']);
+            
+                for($i = 0; $i < $instancesToReplace; $i++) {
+                    $newValue[] =  $values[$fieldsCount + $countHasBinding++] ?? null;
+                    // $newValue = preg_replace('/\?/', $replaceWith, $newValue, 1);
+                }
             } else {
                 $newValue = $field['value'];
             }
+            //if(count($wheres) > 3) dd(['fields'=>$fields, 'values' => $values, 'wheres' =>$wheres]);
+
             if (is_array($newCol[0])) {
-                $calcVal = $newCol[0][1]($values[$fieldsCount + $wIndex]);
+                $calcVal = $newCol[0][1]($newValue);
                 $newCol[0] = $newCol[0][0];
                 $newValue = $calcVal;
             }
 
             $newColName = implode('.', array_reverse($newCol));
-            $newWheres[] = ['column' => $newColName, 'operation' => $field['operation'], 'value' => $newValue];
+            if($field['operation'] === 'in' || $field['operation'] === 'IN') {
+                $newWheres['in'][] = ['column' => $newColName, 'value' => $newValue];
+            }
+            else {
+                $newWheres['normal'][] = ['column' => $newColName, 'operation' => $field['operation'], 'value' => $newValue];
+            }
         }
 
         return $newWheres;
@@ -112,7 +126,7 @@ abstract class ConnectorInv
 
     protected function trueIsNow($column)
     {
-        return [$column, fn ($d) => $d ? 1 : 0];
+        return [$column, fn ($d) => $d && $d !== '_null_' ? 1 : 0];
     }
 
     protected function zeroIsNull($column)

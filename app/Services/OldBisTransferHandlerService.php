@@ -12,6 +12,8 @@ use App\ConnectorsInv\StudentDocumentConnectorInv;
 use App\ConnectorsInv\StudentPreviousEducationConnectorInv;
 use App\ConnectorsInv\UserConnectorInv;
 use App\ConnectorsInv\StudentLanguageInfoConnectorInv;
+use App\ConnectorsInv\StudentFeeConnectorInv;
+use App\ConnectorsInv\StudentRegistrationPaymentConnectorInv;
 use Illuminate\Support\Facades\DB;
 
 class OldBisTransferHandlerService
@@ -32,6 +34,8 @@ class OldBisTransferHandlerService
         'student_previous_education',
         'admission_languages',
         'student_language_info',
+        'student_fees',
+        'student_registration_payments',
     ];
 
     private $exceptionTables = [
@@ -40,6 +44,7 @@ class OldBisTransferHandlerService
 
     public function __construct($query)
     {
+
         $this->parsedQuery = new QueryParserService($query->sql);
 
         $this->query = $query;
@@ -47,6 +52,7 @@ class OldBisTransferHandlerService
         $this->table = $this->parsedQuery->getTable();
         $this->fields = $this->parsedQuery->getFields();
         $this->values =  $query->bindings;
+        
         $this->wheres = $this->parsedQuery->getWhere();
     }
 
@@ -54,16 +60,20 @@ class OldBisTransferHandlerService
     {
         $allowedTables = [...$this->supportedTables, ...$this->exceptionTables];
         $allowedMethods = $this->supportedMethods;
-
+        
         if (! in_array($this->method, $allowedMethods)) return;
-
-        if (! in_array($this->table, $allowedTables)) return;
-
+        if (! in_array($this->table, $allowedTables)) {
+            return;
+            dd($this->query); 
+            return;
+        }
+        
         if (in_array($this->table, $this->exceptionTables)) return $this->exceptionInvertors();
 
         if($this->table === 'admission_previous_education') \Log::info(json_encode([$this->query, $this->query->bindings]));
 
         $invertor = (new ($this->convertTableToInverseConnector($this->table)));
+
         if($this->method === 'INSERT') {
             $className = 'App\\Models\\' . \Str::replace(' ', '', \Str::headline(\Str::singular($this->table)));
     
@@ -81,6 +91,7 @@ class OldBisTransferHandlerService
 
         ['fields' => $this->invertedFields, 'wheres' => $this->invertedWheres] = $invertor->invert($this->fields, $this->values, $this->wheres);
 
+ 
         // $this->debug();
 
         $connection = DB::connection('vps')->table($invertor->remoteTable);
@@ -89,12 +100,24 @@ class OldBisTransferHandlerService
             case 'INSERT':
                 return $connection->insert($this->invertedFields);
             case 'UPDATE':
-                return $connection->where(array_map(function ($v) {
+                $normalWheres = array_map(function ($v) {
                     return array_map(function ($x) {
                         return $x === '_null_' ? null : $x;
-                    }, array_filter(array_values($v)));
-                }, $this->invertedWheres))
-                    ->update($this->invertedFields);
+                    }, array_filter(array_values($v), fn($z) => $z !== null));
+                }, $this->invertedWheres['normal']);
+    
+                $inWheres = $this->invertedWheres['in'];
+        
+                $c =  $connection->where($normalWheres);
+                foreach($inWheres as $w) {
+                    $value = $w['value'] === '_null_' ? null : $w['value'];
+                    $c->whereIn($w['column'], $value);
+                }
+
+                \Log::info(json_encode($c->toSql()));
+                if(collect($this->invertedWheres['normal'])->contains(['column' => '0', 'operation' => '=', 'value' => '1']) === false) {
+                    $c->update($this->invertedFields);
+                }
         }
     }
 
@@ -120,6 +143,10 @@ class OldBisTransferHandlerService
                 return AdmissionLanguageConnectorInv::class;
             case 'student_language_info':
                 return StudentLanguageInfoConnectorInv::class;
+            case 'student_fees':
+                return StudentFeeConnectorInv::class;
+            case 'student_registration_payments':
+                return StudentRegistrationPaymentConnectorInv::class;
         }
     }
 

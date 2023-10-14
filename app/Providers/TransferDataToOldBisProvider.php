@@ -26,8 +26,33 @@ class TransferDataToOldBisProvider extends ServiceProvider
      */
     public function boot()
     {
+        // return;
+        // if($_SESSION['seeding'] ?? false) return;
+        
         DB::listen(function (QueryExecuted $query) {
-            if ($query->connectionName === 'vps') return;
+
+            if($query->connectionName === 'vps'){
+               \Log::build([
+                    'driver' => 'single',
+                    'path' => storage_path('logs/inverted.log'),
+                  ])->info($query->sql . ' ' . json_encode($query->bindings)) ;         
+                  
+                return;
+            }
+            else {
+                if(\Str::of($query->sql)->startsWith('select') || \Str::of($query->sql)->startsWith('SELECT') ){
+                    //
+                }
+                else {
+                    \Log::build([
+                        'driver' => 'single',
+                        'path' => storage_path('logs/normal.log'),
+                      ])->info($query->sql . ' ' . json_encode($query->bindings)) ;               
+                }
+            }
+
+            // \Log::info(json_encode([$query->connectionName, $query->sql, $query->bindings]));
+            // if ($query->connectionName === 'vps') return;
 
             $handler = new OldBisTransferHandlerService($query);
             $handler->run();

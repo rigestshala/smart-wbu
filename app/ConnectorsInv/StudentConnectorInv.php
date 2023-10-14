@@ -67,7 +67,7 @@ class StudentConnectorInv extends ConnectorInv
             'discount_percent' => 'discount_percent',
             'scholarship_percent' => 'scholarship_percent',
             'scholarship_id' => $this->zeroIsNull('scholarship_type'),
-            'is_graduated_beder' => $this->twoIsFalse('is_graduated_beder'),
+            'graduated_from_beder' => $this->twoIsFalse('is_graduated_beder'),
             'calculated_fee' => 'calculated_fee',
             'actual_fee' => 'actual_fee',
             //  '' => 'current_class',

@@ -126,9 +126,10 @@ class QueryParserService
                     }
                     break;
                 case 'UPDATE':
-					preg_match('#UPDATE[\s]+([\w.]+([\s]+(AS[\s]+)?[\w.]+)?[\s]*)SET([\S\s]*)([\s]+WHERE|[;])?#i', $query, $matches);
+					preg_match('#UPDATE[\s]+([\w.]+([\s]+(AS[\s]+)?[\w.]+)?[\s]*)SET(.*)#i', $query, $matches);
 					if (!empty($matches[4])) {
 						$match = trim($matches[4]);
+                        $match = preg_split('/where/i', $match)[0];
 						$match = explode(',', $match);
 						foreach ($match as $field) {
 							$field = preg_replace('#([\s]*=[\s]*[\S\s]+)#i', '', trim($field));
@@ -291,7 +292,7 @@ class QueryParserService
                             $field = preg_replace('#\s+#i', ' ', trim($field));
                             preg_match('#(\s*IS\s+(NOT\s+)?NULL\s*)#i', trim($field), $null);
                             if(!$null){
-                                [$column, $operation, $value] = explode(' ', $field);
+                                [$column, $operation, $value] = explode(' ', $field, 3);
                             }
                             else {
                                 preg_match('#NOT#i', trim($field), $notNull);
