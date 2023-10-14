@@ -9,7 +9,7 @@ class StudentTerminationConnector extends Connector
         return [
             'termination_id' => 'id',
             'student_id' => 'student_id',
-            'termination_reason_id' => 'reason_id',
+            'termination_type_id' => 'reason_id',
             'termination_date' => 'date',
             'termination_decision_date' => 'decision_date',
             'termination_decision_number' => 'decision_number',

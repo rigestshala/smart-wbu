@@ -13,15 +13,17 @@ return new class extends Migration
      */
     public function up()
     {
-        Schema::create('student_finance_statuses', function (Blueprint $table) {
+        Schema::create('student_registration_payments', function (Blueprint $table) {
             $table->id();
-            $table->integer('student_id')->unsigned();
-            $table->boolean('status')->default(false);
+            $table->unsignedInteger('student_id');
+            $table->smallInteger('semester_id');
+            $table->boolean('payment_status')->default(false);
 
             $table->timestamps();
 
             if(env('WITH_FOREIGN_KEYS')){
-                $table->foreign('student_id')->references('id')->on('students')->onDelete('SET NULL');
+                $table->foreign('student_id')->references('id')->on('students');
+                $table->foreign('semester_id')->references('id')->on('semesters');
             }
         });
     }
@@ -33,6 +35,6 @@ return new class extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('student_finance_statuses');
+        Schema::dropIfExists('student_registration_payments');
     }
 };

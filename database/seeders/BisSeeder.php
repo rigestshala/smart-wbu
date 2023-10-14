@@ -16,6 +16,7 @@ class BisSeeder extends Seeder
      */
     public function run()
     { 
+        // $_SESSION['seeding'] = true;
         \App\Connectors\ScholarshipConnector::run();
         \App\Connectors\UserConnector::run();
         \App\Connectors\LanguageConnector::run();
@@ -85,13 +86,10 @@ class BisSeeder extends Seeder
         \App\Connectors\SemesterWeekConnector::run();
         \App\Connectors\AdmissionConnector::run(1000);
         \App\Connectors\AdmissionPreviousEducationConnector::run();
-        // \App\Connectors\BookLendingConnector::run();
-       
 
         \App\Connectors\ExamSessionConnector::run();
         \App\Connectors\CourseExamSessionConnector::run();
         \App\Connectors\CourseExamConnector::run();
-        \App\Connectors\StudentFinanceStatusConnector::run();
         \App\Connectors\StudentExamGradeConnector::run();
         \App\Connectors\StudentFinalGradeConnector::run();
         \App\Connectors\StudentGraduationConnector::run();
@@ -106,6 +104,9 @@ class BisSeeder extends Seeder
         \App\Connectors\StudentTerminationConnector::run();
         \App\Connectors\StudentTranscriptConnector::run();
         \App\Connectors\AdmissionLanguageConnector::run();
+        \App\Connectors\StudentFeeConnector::run();
+        \App\Connectors\StudentRegistrationPaymentConnector::run();
+        
 
         \App\Models\Classroom::insert([
             ['name' => 'A201', 'type' => true, 'capacity'=> 35],
