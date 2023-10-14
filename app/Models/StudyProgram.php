@@ -68,7 +68,7 @@ class StudyProgram extends Model
      */
     public function fee()
     {
-        return $this->hasOne(UniversityFee::class)->latest('year_id');
+        return $this->hasOne(UniversityFee::class)->where('year_id', app('currentAcademicYear')->id);
     }
 
     /**
