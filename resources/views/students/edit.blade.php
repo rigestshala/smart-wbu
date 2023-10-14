@@ -8,9 +8,9 @@
           <a href="{{ route('student.show', $student->id) }}" class="text-xl font-semibold text-blue-600 hover:underline hover:text-blue-500">{{ $student->fullname }}</a>
           <p class="mb-1.5 mt-0.5 text-sm text-gray-700">Here you can update student info. Make sure you click <strong>save</strong> button after making changes.</p>
         </div>
-        {{-- <div class="mb-2 sm:mt-0 sm:ml-16 sm:flex-none pr-8">
+        <div class="mb-2 sm:mt-0 sm:ml-16 sm:flex-none pr-8">
           <x-primary-button type="submit">@svg('icons/bookmark', 'h4 w-4') Save Changes</x-primary-button>
-        </div> --}}
+        </div>
     </div>
     <div class="flex flex-col lg:flex-row">
         <div x-data="{ tab: window.location.hash ? window.location.hash.substring(1) : 'general_info' }" x-cloak class="flex flex-col-reverse lg:flex-row w-full gap-5">
