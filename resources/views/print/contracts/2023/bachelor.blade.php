@@ -244,6 +244,12 @@ strong {
 
         @php
             $official_amount = $student->studyProgram->fee->fee;
+
+            // Check if the student is not Albanian
+            if($student->birthplace_country_id != 3)
+            {
+                $official_amount = 3000;
+            }
                                     
             $euro_value =  $official_amount;
             if ($euro_value == 1500) {
@@ -254,6 +260,8 @@ strong {
             $lek_value = 240000;
             } else if ($euro_value == 2200) {
             $lek_value = 264000;
+            }else if ($euro_value == 3000) {
+            $lek_value = 360000;
             }
 
             $final_euro_value = $euro_value * (100 - $student->scholarship_percent) / 100;

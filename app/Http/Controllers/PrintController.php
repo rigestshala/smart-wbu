@@ -10,19 +10,40 @@ use \rigestshala\LaravelPdf\Facades\Pdf;
 use GuzzleHttp\Client;
 use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\App;
 
 class PrintController extends Controller
 {
-    public function studentContract(Student $student, $programType)
+    public function studentContract(Student $student, $lang)
     {
-        if ($programType === 'bachelor') {
-            $view = 'print.contracts.2023.bachelor';
-        } elseif ($programType === 'master_sci') {
-            $view = 'print.contracts.2023.master_sci';
-        } elseif ($programType === 'master_pro') {
-            $view = 'print.contracts.2023.master_pro';
-        }else {
-            return response('Invalid program type.', 400);
+        App::setLocale($lang);
+
+        $locale = App::currentLocale();
+ 
+        if (App::isLocale('en')) {
+            if ($student->studyProgram->type === 'bachelor') {
+                $view = 'print.contracts.2023.english.bachelor';
+            } elseif ($student->studyProgram->master_type === 'science') {
+                $view = 'print.contracts.2023.english.master_sci';
+            } elseif ($student->studyProgram->master_type === 'professional' && $student->study_program_id != 45) {
+                $view = 'print.contracts.2023.english.master_pro';
+            } elseif ($student->study_program_id == 45) {
+                $view = 'print.contracts.2023.english.psycho_pedagogical';
+            }else {
+                return response('Invalid program type.', 400);
+            }
+        } else {
+            if ($student->studyProgram->type === 'bachelor') {
+                $view = 'print.contracts.2023.bachelor';
+            } elseif ($student->studyProgram->master_type === 'science') {
+                $view = 'print.contracts.2023.master_sci';
+            } elseif ($student->studyProgram->master_type === 'professional' && $student->study_program_id != 45) {
+                $view = 'print.contracts.2023.master_pro';
+            } elseif ($student->study_program_id == 45) {
+                $view = 'print.contracts.2023.psycho_pedagogical';
+            }else {
+                return response('Invalid program type.', 400);
+            }
         }
 
         $mpdf = Pdf::loadView($view, compact('student'));
@@ -33,7 +54,7 @@ class PrintController extends Controller
     {
         if($student->status === 'graduated' || $student->status === 'terminated') abort(403);
 
-        \App::setLocale($locale);
+        App::setLocale($locale);
 
         $mpdf = Pdf::loadView('print.student_affairs.student_certificate', compact('student'));
 
@@ -47,7 +68,7 @@ class PrintController extends Controller
         // return redirect()->route('student.show', $student->id)
         // ->with('status', ['type' => 'success', 'title' => 'PDF generation started!']);
 
-        \App::setLocale($locale);
+        App::setLocale($locale);
 
         // $courses = $student->courses()->orderBy('semester_order')->get();
 
@@ -56,6 +77,8 @@ class PrintController extends Controller
             ->groupBy('semester_id');
 
         $mpdf = Pdf::loadView('print.student_affairs.student_course_desc_new', compact('student', 'semesterCourses'));
+
+        $mpdf->shrink_tables_to_fit=0;
 
         return $mpdf->stream();
     }
@@ -97,7 +120,7 @@ class PrintController extends Controller
 
     public function courseSyllabus($locale, Course $course)
     {
-        \App::setLocale($locale);
+        App::setLocale($locale);
         $fileName = strtolower($course->code . '_syllabus.pdf');
         $fileName = str_replace(' ', '_', $fileName);
         
@@ -109,7 +132,7 @@ class PrintController extends Controller
 
     public function courseAttendanceList(Course $course, $docType)
     {
-        \App::setLocale('sq');
+        App::setLocale('sq');
 
         $department = $course->version->curriculaVersions()->first()->studyProgram->department;
 
@@ -143,7 +166,7 @@ class PrintController extends Controller
 
     public function examAttendanceList(Course $course, CourseExam $exam)
     {
-        \App::setLocale('sq');
+        App::setLocale('sq');
 
         $studyProgram = $course->version->curriculaVersions()->first()->studyProgram;
 
@@ -175,7 +198,7 @@ class PrintController extends Controller
 
     public function gradesListPoints(Course $course, CourseExam $exam)
     {
-        \App::setLocale('sq');
+        App::setLocale('sq');
 
         $studyProgram = $course->version->curriculaVersions()->first()->studyProgram;
 
@@ -218,7 +241,7 @@ class PrintController extends Controller
 
     public function gradesFinalEvaluation(Course $course, $locale = 'en')
     {
-        \App::setLocale('sq');
+        App::setLocale('sq');
         
         $studyProgram = $course->version->curriculaVersions()->first()->studyProgram;
         

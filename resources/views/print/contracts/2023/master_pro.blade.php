@@ -144,12 +144,6 @@ strong {
 
     <p>Sot mё datё <strong>{{ $student->reg_date->format('d.m.Y') }}</strong> lidhet kjo kontratë studimi dypalëshe ndërmjet:</p>
 
-    {{-- <p>Kolegjit Universitar “Bedёr”, administruar nga Fondacioni “Hafiz Ali Korça”, me numër
-    identifikimi të personit të tatueshëm L72003451N, e miratuar me VKM. nr. 286, datë
-    06.04.2011 (i ndryshuar), i përfaqësuar nga znj. Bismiljana Demaj (me nr. ID J65314101D), me urdhër delegim kompetencash nr.
-    prot. 220, datë 30.08.2021, i nënshkruar nga administratori i Kolegjit Universitar “Bedër”,
-    me zotёsi tё plotё juridike dhe pёr tё vepruar, i cili kёtu e mё poshtё do tё
-    quhet Kolegji Universitar;</p> --}}
     <p>Kolegjit Universitar “Bedёr”, administruar nga Fondacioni “Hafiz Ali Korça”, me numër identifikimi të
         personit të tatueshëm L72003451N, e miratuar me VKM. nr. 286, datë 06.04.2011 (i ndryshuar), i përfaqësuar
         nga znj. Ornela KOLA, administrator i Kolegjit Universitar “Bedër” ose personi i autorizuar prej tij, znj.
@@ -257,53 +251,16 @@ strong {
 
     <p>Tarifat për kohëzgjatjen normale të studimeve, me përjashtim të rasteve të parashikuara në
     nenin 7 të kësaj kontrate, do të jenë si më poshtë:<br>
-    <strong>6.1</strong> Tarifa e plotë vjetore e studimeve është në vleftën prej
-
-    {{-- @php
-        //$discount_percent = $si['finance']['discount_percent'];
-        //$scholarship_percent = $si['finance']['scholarship_percent'];
-        $discount_percent = 50;
-        $scholarship_percent = 80;
-        $scholarship_percent = $discount_percent > $scholarship_percent ? $discount_percent : $scholarship_percent;
-
-        $registration_fee_lek_cost = ($scholarship_percent == 0) ? 12000 : 0;
-        $registration_fee_euro_cost = ($scholarship_percent == 0) ? 100 : 0;
-
-        // $euro_value =  $student['finance']['official_amount'];
-        $official_amount = \App\Models\UniversityFee::select('fee')
-                                ->where('study_program_id', $student->studyProgram->id)
-                                ->where('study_program_type', $student->studyProgram->type)
-                                ->where('year_id', $student->AcademicYear->id)
-                                ->first();
-
-            $euro_value =  $official_amount->fee;
-
-            if ($euro_value == 1500) {
-                $lek_value = 180000;
-            } else if ($euro_value == 1750) {
-                $lek_value = 230000;
-            } else if ($euro_value == 2000) {
-                $lek_value = 240000;
-            } else if ($euro_value == 2200) {
-                $lek_value = 264000;
-            }
-
-        $final_euro_value = $euro_value * (100-$scholarship_percent) / 100;
-        $final_lek_value = $lek_value * (100-$scholarship_percent) / 100;
-
-        if($student->studyProgram->name === 'Master Profesional në Komunikim Marketingu'){
-            $total_semesters = 2;
-        }else{
-            $total_semesters = 4;
-        }
-
-        $final_euro_value = ($final_euro_value/4); // - ($registration_fee_euro_cost/$total_semesters);
-        $final_lek_value = ($final_lek_value/4); // - ($registration_fee_lek_cost/$total_semesters);
-
-    @endphp --}}
+    <strong>6.1</strong> Tarifa e plotë vjetore e studimeve është në vlerën prej
 
     @php
         $official_amount = $student->studyProgram->fee->fee;
+
+        // Check if the student is not Albanian
+        if($student->birthplace_country_id != 3)
+        {
+            $official_amount = 3000;
+        }
                                 
         $euro_value =  $official_amount;
         if ($euro_value == 1500) {
@@ -314,6 +271,8 @@ strong {
         $lek_value = 240000;
         } else if ($euro_value == 2200) {
         $lek_value = 264000;
+        }else if ($euro_value == 3000) {
+        $lek_value = 360000;
         }
 
         $final_euro_value = $euro_value * (100 - $student->scholarship_percent) / 100;
@@ -325,12 +284,19 @@ strong {
 
     <strong>{{ number_format($lek_value, 2) }} </strong> lekë ose <strong>{{ number_format($euro_value, 2) }}</strong> euro.<br>
     <strong>6.2</strong> Studenti, bazuar në marrëveshjen e bursës, ka përfituar zbritjen e tarifës vjetore të studimit në masën
-    {{-- @php  
-        if( strpos($scholarship_name, '|') !== false) {
-            $scholarship_name = ltrim(substr($scholarship_name, strpos($scholarship_name, '|') +1));
-        }
-    @endphp
-    {{ ($scholarship_name != '') ? "({$scholarship_name})" : '' }}. --}}
+        {{ intval($student->scholarship_percent) }}%
+        @if ($student->scholarship)
+        @php  
+            if (strpos($student->scholarship->name, '|')) {
+                // Remove "YYYY-YYYY | " from the beginning of the string
+                $scholarshipName = preg_replace('/^\d{4}-\d{4} \| /', '', $student->scholarship->name);
+            }else {
+                $scholarshipName = $student->scholarship->name;
+            }
+        @endphp
+        ({{ $scholarshipName }}).
+        @endif
+    <br>
     <strong>6.3</strong> Në momentin e regjistrimit në Kolegjin Universitar, studenti duhet të paguajë tarifën e
     regjistrimit, sipas aneksit 4, e cila paguhet vetëm një herë gjatë gjithë kohës së studimeve.<br>
     <strong>6.4</strong> Në rast se studenti ka përfituar zbritje të pagesës së studimit, në përputhje me marrëveshjen e bursës, 

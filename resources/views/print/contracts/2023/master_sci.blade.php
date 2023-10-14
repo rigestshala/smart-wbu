@@ -236,6 +236,12 @@ strong {
 
     @php
         $official_amount = $student->studyProgram->fee->fee;
+
+        // Check if the student is not Albanian
+        if($student->birthplace_country_id != 3)
+        {
+            $official_amount = 3000;
+        }
                                 
         $euro_value =  $official_amount;
         if ($euro_value == 1500) {
@@ -246,6 +252,8 @@ strong {
         $lek_value = 240000;
         } else if ($euro_value == 2200) {
         $lek_value = 264000;
+        } else if ($euro_value == 3000) {
+        $lek_value = 360000;
         }
 
         $final_euro_value = $euro_value * (100 - $student->scholarship_percent) / 100;
@@ -257,12 +265,19 @@ strong {
 
     <strong>{{ number_format($lek_value, 2) }} </strong> lekë ose <strong>{{ number_format($euro_value, 2) }}</strong> euro.<br>
     <strong>6.2</strong> Studenti, bazuar në marrëveshjen e bursës, ka përfituar zbritjen e tarifës vjetore të studimit në masën
-    {{-- @php  
-        if( strpos($scholarship_name, '|') !== false) {
-            $scholarship_name = ltrim(substr($scholarship_name, strpos($scholarship_name, '|') +1));
-        }
-    @endphp
-    {{ ($scholarship_name != '') ? "({$scholarship_name})" : '' }}. --}}<br>
+        {{ intval($student->scholarship_percent) }}%
+        @if ($student->scholarship)
+        @php  
+            if (strpos($student->scholarship->name, '|')) {
+                // Remove "YYYY-YYYY | " from the beginning of the string
+                $scholarshipName = preg_replace('/^\d{4}-\d{4} \| /', '', $student->scholarship->name);
+            }else {
+                $scholarshipName = $student->scholarship->name;
+            }
+        @endphp
+        ({{ $scholarshipName }}).
+        @endif
+    <br>
     <strong>7.3</strong> Në momentin e regjistrimit në Kolegjin Universitar, studenti duhet të paguajë tarifën e
     regjistrimit, sipas aneksit 4, e cila paguhet vetëm një herë gjatë gjithë kohës së studimeve.<br>
     <strong>7.4</strong> Në rast se studenti ka përfituar zbritje të pagesës së studimit, në përputhje me marrëveshjen e bursës,
