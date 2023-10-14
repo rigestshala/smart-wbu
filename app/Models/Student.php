@@ -403,8 +403,10 @@ class Student extends Model
 
     public function previousUniversity()
     {
+        // TODO: User whereNot after inverters are removed
+        // ->whereNot('education_type', 'high school');
         return $this->hasOne(StudentPreviousEducation::class)
-            ->whereNot('education_type', 'high school');
+            ->where('education_type', '<>', 'high school');
     }
 
     public function languageInfo(): \Illuminate\Database\Eloquent\Relations\HasMany
