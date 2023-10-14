@@ -189,7 +189,7 @@
             'department' =>\App::isLocale('en') ? $student->studyProgram->department->name_en : $student->studyProgram->department->name ,
             'study_program' => \App::isLocale('en') ? $student->studyProgram->name_en : $student->studyProgram->name,
             'study_program_ects' => $student->studyProgram->ects_total,
-            'academic_year' => $student->actual_academic_year,
+            'academic_year' => app('currentAcademicYear')->name,
         ]) !!}
        
         <div class="sign">

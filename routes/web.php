@@ -232,11 +232,13 @@ Route::get('google', function (GoogleService $googleService) {
 });
 
 // StudentAffairs
-Route::get('student/{student}/{programType}/contract/', [PrintController::class, 'studentContract'])->name('print.contract');
+Route::get('student/{student}/contract/{lang}', [PrintController::class, 'studentContract'])
+  ->where('lang', 'sq|en')
+  ->name('print.contract');
 Route::get('student/certificate/{student}/{lang}', [PrintController::class, 'studentCertificate'])
   ->where('lang', 'sq|en')
   ->name('print.certificate');
-Route::get('student/course/descriptions/{student}/{lang}', [PrintController::class, 'studentCourseDesc'])
+Route::get('student/{student}/course/descriptions/{lang}', [PrintController::class, 'studentCourseDesc'])
   ->where('lang', 'sq|en')
   ->name('print.courseDesc');
 

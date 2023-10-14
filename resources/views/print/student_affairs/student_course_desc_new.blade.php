@@ -74,6 +74,17 @@ table td {
     background-color:#fefdc2;
     font-size:14px;
 }
+
+@page :first {
+    margin-top: 15rem;
+    margin-bottom: 1rem;
+    footer: firstPageFooter;
+}
+@page {
+    margin-top: 5rem;
+    margin-bottom: 8rem;
+    footer: footer;
+}
 </style>
 
 <div class="container">
@@ -115,7 +126,7 @@ table td {
 
     <setpagefooter name="footer"/>
 
-    <table class="syllabus">
+    <table class="syllabus" autosize="1">
         <tr>
             <th colspan="9" class="tal big darker" align="left">
                 <strong>{{  Str::ucfirst( trans('course_descriptions.course_name') ) }} : </strong>
@@ -165,6 +176,7 @@ table td {
                 <th colspan="4" align="right">{{  Str::ucfirst( trans('course_descriptions.course_level') ) }}</th>
                 <td colspan="5">{{ ucfirst($course->version->level) }}</td>
             </tr>
+            <setpagefooter name="footer"/>
             <!--
             <tr>
                 <th colspan="4">Compulsory / Elective</th>
@@ -233,13 +245,15 @@ table td {
             <tr>
                 <th colspan="4" align="right">{{  Str::ucfirst( trans('course_descriptions.literature') ) }}</th>
                 <td colspan="5">
-                    @if ($course->textbooks)
+                    • Eco, Umberto, Të thuash gati të njëjtën gjë, Dituria, Tiranë, 2006
+                    • Even Zohar, Itamar - TOURY, Gideon (eds), Translation Theory and Intercultural realations. Poetics Today, 1981
+                    {{-- @if ($course->textbooks)
                     <ul>
                         @foreach ($course->textbooks as $textbook)
                             <li>{{ $textbook->textbook }}</li>
                         @endforeach
                     </ul>
-                    @endif
+                    @endif --}}
                 </td>
             </tr>
 
