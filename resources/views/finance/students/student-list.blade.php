@@ -8,7 +8,6 @@
                 <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Student No.</th>
               <th scope="col" class="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-6">Name</th>
               <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Program</th>
-              <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Fee</th>
               <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Status</th>
               <th scope="col" class="px-3 text-left text-sm font-semibold text-gray-900">
                 <div @click="sortWays()" class="flex items-baseline rounded hover:cursor-pointer">
@@ -51,11 +50,6 @@
                           {{ Str::limit($student->studyProgram->name, 45, '...') }}
                         </div>
                         <div class="text-gray-500">{{ $student->studyProgram->department->name }}</div>
-                    </td>
-                    <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
-                      <span class="bg-yellow-100 text-yellow-800 text-xs font-medium mr-2 px-1.5 py-0.5 rounded dark:bg-gray-700 dark:text-yellow-300 border border-yellow-300">
-                        {{ number_format($student->studyProgram->fees()->where('year_id', $student->academic_year->id)->first()?->fee,  0, '.', '') }} €
-                      </span>
                     </td>
                     <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
                         <span class="
