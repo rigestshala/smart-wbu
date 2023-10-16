@@ -176,11 +176,26 @@ class FinanceController extends Controller
         $data = json_decode($jsonData, true);
 
         $transcriptData = $data['transcript'];
+        
+        $failedCourses = collect($transcriptData['semesters'])
+            ->values()
+            ->map(fn($s) => collect($s)->only(['name', 'name_sh','semester_id', 'courses']))
+            ->transform(fn($s) => $s->put('all_courses', collect($s->get('courses'))->flatten(1)))
+            ->map(function($s){
+                return $s->get('all_courses')->map(function($c) use ($s){
+                    $c['semester_id'] = $s->get('semester_id');
+                    return $c;
+                });
+            })
+            ->flatten(1)
+            ->groupBy('code')
+            ->map(fn($courses) => $courses->where('semester_id', collect($courses)->max('semester_id'))->first())
+            ->filter(fn($c) => !collect(['A', 'A-', 'B+', 'B', 'B-', 'C+', 'C', 'C-', 'D+', 'D', 'S'])->contains($c['grade_letter']));
 
         $lastSemester = array_slice($transcriptData['semesters'], -1);
 
         $lastSemester = Arr::collapse($lastSemester);
 
-        return view('finance.students.transcript', compact('student', 'transcriptData', 'lastSemester'));
+        return view('finance.students.transcript', compact('student', 'transcriptData', 'failedCourses', 'lastSemester'));
     }
 }

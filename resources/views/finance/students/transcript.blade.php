@@ -9,6 +9,45 @@
         {{-- <button type="button" class="inline-flex items-center justify-center rounded-md border border-transparent bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 sm:w-auto">Add user</button> --}}
       </div>
     </div>
+    @if (!$failedCourses->isEmpty())
+    <div class="-mx-4 mt-2 mb-5 overflow-hidden shadow ring-1 ring-black ring-opacity-5 sm:-mx-6 md:mx-0 md:rounded-lg">
+      <table class="min-w-full divide-y divide-gray-300">
+        <thead class="bg-gray-50">
+          <tr>
+            <th colspan="5" class="border-b py-2 pl-5 bg-red-100 text-left text-gray-800 font-semibold">Failed Courses</th>
+          </tr>
+          <tr>
+            <th scope="col" class="py-2 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-6">Code</th>
+            <th scope="col" class="hidden px-3 py-2 text-left text-sm font-semibold text-gray-900 lg:table-cell">Name</th>
+            <th scope="col" class="hidden px-3 py-2 text-left text-sm font-semibold text-gray-900 sm:table-cell">ECTS</th>
+            <th scope="col" class="px-3 py-2 text-left text-sm font-semibold text-gray-900">Point</th>
+            <th scope="col" class="text-center text-sm font-medium">Grade</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-200 bg-white">
+          @foreach ($failedCourses as $courseCode => $course)
+          <tr>
+            <td class="w-full max-w-0 py-2 pl-4 pr-3 text-sm font-medium text-gray-900 sm:w-auto sm:max-w-none sm:pl-6">
+              {{ $courseCode }}
+              <dl class="font-normal lg:hidden">
+                <dt class="sr-only">Name</dt>
+                <dd class="mt-1 truncate text-gray-700">{{ $course['name'] }}</dd>
+                <dt class="sr-only sm:hidden">ECTS</dt>
+                <dd class="mt-1 truncate text-gray-500 sm:hidden">ECTS: {{ $course['ects'] }}</dd>
+              </dl>
+            </td>
+            <td class="hidden px-3 py-2 text-sm text-gray-500 lg:table-cell">{{ $course['name'] }}</td>
+            <td class="hidden px-3 py-2 text-sm text-gray-500 sm:table-cell">{{ $course['ects'] }}</td>
+            <td class="px-3 py-2 text-sm text-gray-500">{{ $course['grade_point'] }}</td>
+            <td class="py-2 px-6 sm:px-3 text-center bg-red-100 text-sm border-b border-gray-100 font-medium">
+              {{ $course['grade_letter'] }}
+            </td>
+          </tr>
+          @endforeach
+        </tbody>
+      </table>
+    </div>
+    @endif
     @if(!$transcriptData['semesters'])
     <div class="flex items-center p-4 my-4 text-sm text-yellow-800 border border-yellow-300 rounded-lg bg-yellow-50 dark:bg-gray-800 dark:text-yellow-300 dark:border-yellow-800" role="alert">
       <svg class="flex-shrink-0 inline w-4 h-4 mr-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
