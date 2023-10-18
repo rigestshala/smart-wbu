@@ -245,7 +245,7 @@ strong {
     <strong>6.1</strong> The full annual tuition fee is in the amount of 
 
     @php
-        $official_amount = $student->studyProgram->fee->fee;
+        $official_amount = $student->actual_fee != 0 ? $student->actual_fee : $student->studyProgram->fee->fee;
 
         // Check if the student is not Albanian
         if($student->birthplace_country_id != 3)

@@ -241,7 +241,7 @@ strong {
         the Student has received a reduction of the annual tuition fee at a rate of {{ intval($student->scholarship_percent) }}%
         <br>
         @php
-            $official_amount = $student->studyProgram->fee->fee;
+            $official_amount = $student->actual_fee != 0 ? $student->actual_fee : $student->studyProgram->fee->fee;
                                     
             $euro_value = $official_amount;
             if ($euro_value == 800){

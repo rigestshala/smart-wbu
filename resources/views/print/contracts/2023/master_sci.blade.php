@@ -232,10 +232,10 @@ strong {
 
     <p>Tarifat për kohëzgjatjen normale të studimeve, me përjashtim të rasteve të parashikuara në
     nenin 8 të kësaj kontrate, do të jenë si më poshtë:<br>
-    <strong>7.1</strong> Tarifa e plotë vjetore e studimeve është në vleftën prej
+    <strong>7.1</strong> Tarifa e plotë vjetore e studimeve është në vlerën prej
 
     @php
-        $official_amount = $student->studyProgram->fee->fee;
+        $official_amount = $student->actual_fee != 0 ? $student->actual_fee : $student->studyProgram->fee->fee;
 
         // Check if the student is not Albanian
         if($student->birthplace_country_id != 3)

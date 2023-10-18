@@ -234,7 +234,7 @@ strong {
 
     <p>Tarifat për kohëzgjatjen normale të studimeve, me përjashtim të rasteve të parashikuara në nenin 7 
         të kësaj kontrate, do të jenë si më poshtë:<br>
-        <strong>6.1</strong> Tarifa e plotë e studimeve është në vleftën prej <strong>96,000 (nëntëdhjetë e gjashtë mijë)</strong> lekë ose <strong>800 (tetëqind)</strong> euro. <br>
+        <strong>6.1</strong> Tarifa e plotë e studimeve është në vlerën prej <strong>96,000 (nëntëdhjetë e gjashtë mijë)</strong> lekë ose <strong>800 (tetëqind)</strong> euro. <br>
         <strong>6.2</strong> Studenti, bazuar në rregulloren e Kolegjit Universitar “Për zbritjen e tarifës së studimit” dhe/ose marrëveshjes së bursës, 
             ka përfituar zbritjen e tarifës vjetore të studimit në masën 
             {{ intval($student->scholarship_percent) }}%
@@ -251,7 +251,7 @@ strong {
             @endif
             <br>
         @php
-            $official_amount = $student->studyProgram->fee->fee;
+            $official_amount = $student->actual_fee != 0 ? $student->actual_fee : $student->studyProgram->fee->fee;
                                     
             $euro_value = $official_amount;
             if ($euro_value == 800){
