@@ -217,7 +217,7 @@ strong {
         realizohet me një total prej 35 kreditesh europiane ECTS, sipas planit mësimor bashkëlidhur (aneksi 2).
     </p>
     <p>
-        <strong>5.2</strong> Në përfundim të  programit të studimit  lëshohet <strong>Çertifikatë për Formimin Psiko-Pedgogjik</strong>.
+        <strong>5.2</strong> Në përfundim të  programit të studimit  lëshohet <strong>Çertifikatë për Formimin Psiko-Pedagogjik</strong>.
     </p>
     <p>
         <strong>5.3</strong> Studenti është i detyruar të përmbushë, brenda 2 semestrave nga data e regjistrimit,
