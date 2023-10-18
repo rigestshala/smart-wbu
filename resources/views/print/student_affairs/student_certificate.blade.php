@@ -154,22 +154,28 @@
                 <th>{{  Str::ucfirst( trans('certificate.study_language') ) }}</th>
                 <td>: {{ $student->program_langs->map(fn($l) => App::isLocale('sq') ? $l->name_sh : $l->name)->join(', ') }}</td>
             </tr>
+            @if (strpos($student->studyProgram->name_en, 'Psycho-Pedagogical') == false)   
             <tr>
                 <th>{{  Str::ucfirst( trans('certificate.semester') ) }}</th>
                 <td>: {{ $student->semester_count }}</td>
             </tr>
+            @endif
             <tr>
                 <th>{{  Str::ucfirst( trans('certificate.study_level') ) }}</th>
                 <td>
                     @if (\App::isLocale('sq')) 
                         @if ($student->studyProgram->type === 'bachelor')
                             : Cikli i parë / Bachelor
+                        @elseif (strpos($student->studyProgram->name_en, 'Psycho-Pedagogical') !== false)
+                            : Niveli 7 / Formim i vazhduar
                         @else
                             : Cikli i dytë / Master
                         @endif
                     @else
                         @if ($student->studyProgram->type === 'bachelor')
                             : First Cycle / Bachelor
+                        @elseif (strpos($student->studyProgram->name_en, 'Psycho-Pedagogical') !== false)
+                            : Level 7 / Continuing formation
                         @else
                             : Second Cycle / Master
                         @endif

@@ -163,9 +163,10 @@ strong {
     </p>
 
     <p>
-        Studenti ka fituar të drejtën për të filluar studimet  në programin e studimit <strong>{{ $student->studyProgram->name }}</strong>
-        në {{ preg_replace("/Departamenti i/", "Departamentin e", $student->studyProgram->department->name) }},
-        pranë <strong>{{ preg_replace("/Fakulteti i/", "Fakultetit të", $student->studyProgram->department->faculty->name) }}</strong>.
+        Studenti ka fituar të drejtën për të filluar studimet universitare në formimin e vazhduar në 
+        <strong>{{ preg_replace("/Departamenti i/", "Departamentin e", $student->studyProgram->department->name) }}</strong>,
+        pranë <strong>{{ preg_replace("/Fakulteti i/", "Fakultetit të", $student->studyProgram->department->faculty->name) }}</strong>,
+        programi <strong>{{ $student->studyProgram->name }}</strong>.
     </p>
 
     <h2>Neni 1 / Baza e kontratës</h2>
@@ -188,16 +189,15 @@ strong {
 
     <p>Studenti është i detyruar të paraqesë gjatë periudhës së studimeve të gjitha dokumentet e
     kërkuara nga Kolegji Universitar.<br>
-    Dokumentet e regjistrimit janë të parashikuara në aneksin 1, bashkëlidhur kësaj kontrate
-    (Lista e dokumenteve).</p>
+    Dokumentet e regjistrimit janë të parashikuara në aneksin 1, bashkëlidhur kësaj kontrate.
+    </p>
 
     <h2>Neni 4 / Afati i kontratës</h2>
 
     <p>
-        Kjo kontratë lidhet në vitin akademik <strong>2023-2024</strong> dhe ka një kohëzgjatje <strong>normale</strong> prej 1 (një)
-        Semester. Në rast se studenti nuk i përfundon studimet brenda kohëzgjatjes normale të
-        studimeve atëherë kjo kontratë zgjatet në mënyrë të heshtur nga palët për çdo vit shtesë
-        akademik dhe do të aplikohen tarifat sipas aneksit 4, bashkëlidhur kontratës.
+        Kjo kontratë lidhet në vitin akademik <strong>2023-2024</strong> dhe ka një kohëzgjatje <strong>normale</strong> 
+        prej 1 (një) semestri. Në rast se studenti nuk i përfundon studimet brenda kohëzgjatjes normale të
+        studimeve atëherë kjo kontratë zgjatet në mënyrë të heshtur nga palët dhe do të aplikohen tarifat sipas aneksit 4, bashkëlidhur kontratës.
     </p>
    
 
@@ -213,20 +213,18 @@ strong {
     <h2>Neni 5 / Kohëzgjatja e studimeve</h2>
 
     <p>
-        <strong>5.1</strong> Programi i studimit, ka një kohëzgjatje normale prej 1 (një) Semestri, me kohë të plotë dhe 
+        <strong>5.1</strong> Programi i studimit, ka një kohëzgjatje normale prej 1 (një) semestri, me kohë të plotë dhe 
         realizohet me një total prej 35 kreditesh europiane ECTS, sipas planit mësimor bashkëlidhur (aneksi 2).
     </p>
     <p>
-        <strong>5.2</strong> Në përfundim të  programit të studimit  lëshohet Çertifikatë për Formimin Psiko-Pedgogjik në 
-        {{ preg_replace("/Departamenti i/", "Departamentin e", $student->studyProgram->department->name) }}
-        <strong>{{ preg_replace("/Fakulteti i/", "Fakultetit të", $student->studyProgram->department->faculty->name) }}</strong>.
+        <strong>5.2</strong> Në përfundim të  programit të studimit  lëshohet <strong>Çertifikatë për Formimin Psiko-Pedgogjik</strong>.
     </p>
     <p>
-        <strong>5.3</strong> Studenti është i detyruar të përmbushë, brenda 2 semestrave të formimit psiko-pedagogjik,  
-        të gjitha detyrimet që i mundësojnë çertifikimin.
+        <strong>5.3</strong> Studenti është i detyruar të përmbushë, brenda 2 semestrave nga data e regjistrimit,
+        të gjitha detyrimet që i mundësojnë diplomimin.
     </p>
     <p>
-        <strong>5.4</strong> Viti akademik organizohet në një semestër, të përbëra nga 15 javë. 
+        <strong>5.4</strong> Semestri është i përbërë nga 16 javë. 
         Në raste të nevojshme, kohëzgjatja e semestrit mund të shtyhet nga Senati Akademik i Kolegjit Universitar.
     </p>
 
@@ -309,11 +307,17 @@ strong {
     <h2>Neni 7 / Penalitetet</h2>
     <h3><strong>7.1</strong> Penalitete për studentin:</h3>
 
-    <p>
-        Nëse studenti nuk kryen regjistrimin e lëndëve në afatin e përcaktuar në kalendarin akademik, 
-        atëherë ai do të ketë penalitet vonese, sipas aneksit 4. Në të gjitha rastet regjistrimi i lëndëve
-        duhet të bëhet jo më vonë se 10 (dhjetë) ditë pas kalimit të afatit të përcaktuar në kalendarin akademik.
-    </p>
+    <ol type="a">
+        <li>
+            Në rast se studenti zgjat afatin e studimeve akademike, atëherë atij i humb e drejta e zbritjes që ka përfituar në
+            bazë të rregullores së zbritjes së pagesave.
+        </li>
+        <li>
+            Nëse studenti nuk kryen regjistrimin e lëndëve në afatin e përcaktuar në kalendarin akademik, 
+            atëherë ai do të ketë penalitet vonese, sipas aneksit 4. Në të gjitha rastet regjistrimi i lëndëve
+            duhet të bëhet jo më vonë se 10 (dhjetë) ditë pas kalimit të afatit të përcaktuar në kalendarin akademik.
+        </li>
+    </ol>
 
     <h3><strong>7.2</strong> Penalitete për Kolegjin Universitar:</h3>
 
