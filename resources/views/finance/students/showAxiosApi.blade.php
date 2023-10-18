@@ -184,31 +184,49 @@
                                 <p class="text-gray-700 font-medium text-sm w-full sm:w-1/3">Scholarship type <span class="float-right pr-1 hidden sm:block">: </span></p>
                                 <p class="text-gray-600 text-sm w-full sm:w-2/3">{{ $student->scholarship ? $student->scholarship->name : 'Not specified' }}</p>
                             </div>
+                            <div class="flex flex-col sm:flex-row items-center border-b border-gray-200 mb-2">
+                                <p class="text-gray-700 font-medium text-sm w-full sm:w-1/3">Official fee <span class="float-right pr-1 hidden sm:block">: </span></p>
+                                <p class="text-gray-600 text-sm w-full sm:w-2/3">
+                                    <span class="inline-flex items-center rounded-md bg-yellow-50 px-2 py-1 text-xs font-medium text-yellow-800 ring-1 ring-inset ring-yellow-600/20">{{ $student->actual_fee }} €</span>
+                                </p>
+                            </div>
                             @if ($student->currentYearFee && $student->status == 'ongoing')
                                 <div class="flex flex-col sm:flex-row items-center border-b border-gray-200 mb-2">
                                     <p class="text-gray-700 font-medium text-sm w-full sm:w-1/3">Scholarship percent <span class="float-right pr-1 hidden sm:block">: </span></p>
-                                    <p class="text-gray-600 text-sm w-full sm:w-2/3" x-text="currentYearFee.scholarship_percent"></p>
+                                    <p class="text-gray-600 text-sm w-full sm:w-2/3">
+                                        <span class="inline-flex items-center rounded-md bg-blue-50 px-2 py-1 text-xs font-medium text-blue-700 ring-1 ring-inset ring-blue-700/10" x-text="currentYearFee.scholarship_percent + ' %'"></span>
+                                    </p>
                                 </div>
                                 <div class="flex flex-col sm:flex-row items-center border-b border-gray-200 mb-2">
                                     <p class="text-gray-700 font-medium text-sm w-full sm:w-1/3">Scholarship amount <span class="float-right pr-1 hidden sm:block">: </span></p>
-                                    <p class="text-gray-600 text-sm w-full sm:w-2/3" x-text="scholarshipAmount + '.00 €'"></p>
+                                    <p class="text-gray-600 text-sm w-full sm:w-2/3">
+                                        <span class="inline-flex items-center rounded-md bg-green-50 px-2 py-1 text-xs font-medium text-green-700 ring-1 ring-inset ring-green-600/20" x-text="scholarshipAmount + '.00 €'"></span>
+                                    </p>
                                 </div>
                                 <div class="flex flex-col sm:flex-row items-center border-b border-gray-200 mb-2">
                                     <p class="text-gray-700 font-medium text-sm w-full sm:w-1/3">Amount to be paid <span class="float-right pr-1 hidden sm:block">: </span></p>
-                                    <p class="text-gray-600 text-sm w-full sm:w-2/3" x-text="totalFee + '.00 €'"></p>
+                                    <p class="text-gray-600 text-sm w-full sm:w-2/3">
+                                        <span class="inline-flex items-center rounded-md bg-red-50 px-2 py-1 text-xs font-medium text-red-700 ring-1 ring-inset ring-red-600/10" x-text="totalFee + '.00 €'"></span>
+                                    </p>
                                 </div>
                             @elseif ($lastAcademicYearFee !== null)
                                 <div class="flex flex-col sm:flex-row items-center border-b border-gray-200 mb-2">
                                     <p class="text-gray-700 font-medium text-sm w-full sm:w-1/3">Scholarship percent <span class="float-right pr-1 hidden sm:block">: </span></p>
-                                    <p class="text-gray-600 text-sm w-full sm:w-2/3">{{ $lastAcademicYearFee->scholarship_percent }}</p>
+                                    <p class="text-gray-600 text-sm w-full sm:w-2/3">
+                                        <span class="inline-flex items-center rounded-md bg-blue-50 px-2 py-1 text-xs font-medium text-blue-700 ring-1 ring-inset ring-blue-700/10">{{ $lastAcademicYearFee->scholarship_percent }}</span>
+                                    </p>
                                 </div>
                                 <div class="flex flex-col sm:flex-row items-center border-b border-gray-200 mb-2">
                                     <p class="text-gray-700 font-medium text-sm w-full sm:w-1/3">Scholarship amount <span class="float-right pr-1 hidden sm:block">: </span></p>
-                                    <p class="text-gray-600 text-sm w-full sm:w-2/3">{{ $lastAcademicYearFee->scholarship_amount }} €</p>
+                                    <p class="text-gray-600 text-sm w-full sm:w-2/3">
+                                        <span class="inline-flex items-center rounded-md bg-green-50 px-2 py-1 text-xs font-medium text-green-700 ring-1 ring-inset ring-green-600/20">{{ $lastAcademicYearFee->scholarship_amount }} €</span>
+                                    </p>
                                 </div>
                                 <div class="flex flex-col sm:flex-row items-center border-b border-gray-200 mb-2">
                                     <p class="text-gray-700 font-medium text-sm w-full sm:w-1/3">Amount to be paid <span class="float-right pr-1 hidden sm:block">: </span></p>
-                                    <p class="text-gray-600 text-sm w-full sm:w-2/3">{{ $lastAcademicYearFee->remaining_amount }} €</p>
+                                    <p class="text-gray-600 text-sm w-full sm:w-2/3">
+                                        <span class="inline-flex items-center rounded-md bg-red-50 px-2 py-1 text-xs font-medium text-red-700 ring-1 ring-inset ring-red-600/10">{{ $lastAcademicYearFee->remaining_amount }} €</span>
+                                    </p>
                                 </div>
                             @else
                                 <div class="flex flex-col sm:flex-row items-center border-b border-gray-200 mb-2">

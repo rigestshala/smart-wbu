@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use Illuminate\Support\Arr;
 use App\Models\Student;
-use App\Models\StudentFee;
 use Illuminate\Support\Str;
 use Illuminate\Http\Request;
 use GuzzleHttp\Client;
@@ -48,28 +47,36 @@ class FinanceController extends Controller
     }
 
     public function showStudent(Request $request, Student $student){
-        $lastAcademicYearFee = $student->fees()->whereNot('official_amount', 0.00)->orderByDesc('year_id')->first();
-        if ($student->status == 'ongoing') {
-            if (is_null($student->currentYearFee)) {
-                if ($lastAcademicYearFee !== null) {
-                    $student->currentYearFee()->create([
-                        'year_id' => app('currentAcademicYear')->id,
-                        'scholarship_percent' => $lastAcademicYearFee->scholarship_percent,
-                        'scholarship_amount' => $lastAcademicYearFee->scholarship_amount,
-                        'official_amount' => $lastAcademicYearFee->official_amount,
-                        'total_amount' => $lastAcademicYearFee->total_amount,
-                        'remaining_amount' => $lastAcademicYearFee->remaining_amount,
-                    ]);
-                } else {
-                    $student->currentYearFee()->create([
-                        'year_id' => app('currentAcademicYear')->id,
-                        'scholarship_percent' => $student->scholarship_percent,
-                        'scholarship_amount' => ($student->scholarship_percent / 100) * $student->studyProgram->fee->fee,
-                        'official_amount' => $student->studyProgram->fee->fee,
-                        'total_amount' => $student->studyProgram->fee->fee - ($student->scholarship_percent / 100) * $student->studyProgram->fee->fee,
-                        'remaining_amount' => $student->studyProgram->fee->fee - ($student->scholarship_percent / 100) * $student->studyProgram->fee->fee,
-                    ]);
-                }
+        // Retrieve the last academic year fee with a valid official amount
+        $lastAcademicYearFee = $student->fees()
+            ->where('official_amount', '>', 0)
+            ->orderByDesc('year_id')
+            ->first();
+
+        if ($student->status == 'ongoing' && is_null($student->currentYearFee)) {
+            if ($lastAcademicYearFee !== null) {
+                // Calculate the new scholarship amount based on the higher of discount_percent and scholarship_percent
+                $newScholarshipPercent = max($lastAcademicYearFee->discount_percent, $lastAcademicYearFee->scholarship_percent);
+                $newScholarshipAmount = ($newScholarshipPercent / 100) * $lastAcademicYearFee->official_amount;
+    
+                $student->currentYearFee()->create([
+                    'year_id' => app('currentAcademicYear')->id,
+                    'scholarship_percent' => $newScholarshipPercent,
+                    'scholarship_amount' => $newScholarshipAmount,
+                    'official_amount' => $lastAcademicYearFee->official_amount,
+                    'total_amount' => $lastAcademicYearFee->official_amount - $newScholarshipAmount,
+                    'remaining_amount' => $lastAcademicYearFee->official_amount - $newScholarshipAmount,
+                ]);
+            } else {
+                // Create a new fee for the current academic year with default values
+                $student->currentYearFee()->create([
+                    'year_id' => app('currentAcademicYear')->id,
+                    'scholarship_percent' => $student->scholarship_percent,
+                    'scholarship_amount' => ($student->scholarship_percent / 100) * $student->studyProgram->fee->fee,
+                    'official_amount' => $student->studyProgram->fee->fee,
+                    'total_amount' => $student->studyProgram->fee->fee - ($student->scholarship_percent / 100) * $student->studyProgram->fee->fee,
+                    'remaining_amount' => $student->studyProgram->fee->fee - ($student->scholarship_percent / 100) * $student->studyProgram->fee->fee,
+                ]);
             }
         }
 
