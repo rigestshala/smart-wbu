@@ -141,12 +141,22 @@
                         class="{{ request()->routeIs('finance.students*') ?
                         'text-gray-300 bg-slate-800 hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-lg':
                         'text-gray-300 bg-slate-900 hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-lg'}}">
-                        @svg('icons/book-open', 'text-gray-400 group-hover:text-gray-300 mr-4 flex-shrink-0 h-6 w-6')
+                        @svg('icons/users', 'text-gray-400 group-hover:text-gray-300 mr-3 flex-shrink-0 h-6 w-6')
                         Students
                     </a>
                 @endcan
+
+                @can('finance')
+                    <a href="{{ url('https://bis.beder.edu.al/__course_reg_statistics_642200119165984119875154') }}"
+                        class="{{ request()->routeIs('finance.students*') ?
+                        'text-gray-300 bg-slate-800 hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-lg':
+                        'text-gray-300 bg-slate-900 hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-lg'}}">
+                        @svg('icons/chart-bar', 'text-gray-400 group-hover:text-gray-300 mr-3 flex-shrink-0 h-6 w-6')
+                        Registration Statistics
+                    </a>
+                @endcan
                 
-                 @can('_finance')
+                @can('_finance')
                     @if (\Auth::user()->person->courses->isNotEmpty())
                         <a href="{{ route('course.index') }}"
                             class="{{ request()->routeIs('course*') ?
@@ -167,7 +177,7 @@
                     </a>
                 @endcan
 
-                @can('_finance')
+                @can('human_resources')
                 <a href="{{ route('personnel.index') }}"
                     class="{{ request()->routeIs('personnel*') ?
                     'text-gray-300 bg-slate-800 hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-lg':
@@ -411,6 +421,15 @@
                         Students
                     </a>
                 @endcan
+                @can('finance')
+                    <a href="{{ url('https://bis.beder.edu.al/__course_reg_statistics_642200119165984119875154') }} "
+                        class="{{ request()->routeIs('finance.students*') ?
+                        'text-white bg-slate-900 bg-slate-800 border border-transparent hover:cursor-pointer group flex items-center px-2 py-2 text-sm font-medium rounded-lg' :
+                        'text-gray-300 bg-slate-900 hover:bg-slate-800 hover:cursor-pointer hover:text-white group flex items-center px-2 py-2 text-sm font-medium rounded-lg' }}">
+                        @svg('icons/chart-bar', 'text-gray-400 group-hover:text-gray-300 mr-3 flex-shrink-0 h-6 w-6')
+                        Registration statistics
+                    </a>
+                @endcan
                 @can('_finance')
                     @if (\Auth::user()->person->courses->isNotEmpty())
                         <a href="{{ route('course.index') }}"
@@ -432,7 +451,7 @@
                     </a>
                 @endcan
 
-                 @can('_finance')
+                @can('human_resources')
                     <a href="{{ route('personnel.index') }}"
                         class="{{ request()->routeIs('personnel*') ?
                         'text-white bg-slate-900 bg-slate-800 border border-transparent hover:cursor-pointer group flex items-center px-2 py-2 text-sm font-medium rounded-lg my-1' :
@@ -513,7 +532,7 @@
                         Fees
                     </a>
                 @endcan
-                 @can('_finance')
+                @can('human_resources')
                     <a href="{{ route('course.appointment') }}" class="text-gray-300 bg-slate-900 hover:bg-slate-800 hover:text-white group flex items-center px-2 py-2 text-sm font-medium rounded-lg">
                         @svg('icons/book-open' , 'text-gray-400 group-hover:text-gray-300 mr-3 flex-shrink-0 h-6 w-6')
                         Course Appointments
