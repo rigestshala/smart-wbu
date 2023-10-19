@@ -10,6 +10,8 @@
     {{-- <link href="{{ vite('css/app.css') }}" rel="stylesheet"> --}}
     @vite('resources/assets/css/app.css')
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/fuse.js/dist/fuse.js"></script>
+
     {{-- <script src="https://cdn.tailwindcss.com"></script> --}}
 
 </head>
@@ -27,7 +29,7 @@
                 {{-- <x-breadcrumbs :title="$title"></x-breadcrumbs> --}}
                 <div class="py-5">
                     <x-status></x-status>
-                    <div class="mx-auto px-4 sm:px-6 md:px-8 mb-2">
+                    <div class="mx-auto px-4 sm:px-6 md:px-8">
                         <!-- This example requires Tailwind CSS v2.0+ -->
                         <div class="flex items-center justify-between">
                             @if(isset($title))
