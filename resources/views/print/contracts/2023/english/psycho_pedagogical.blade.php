@@ -248,7 +248,9 @@ strong {
                 $lek_value = 96000;
             }else if ($euro_value == 1000) {
                 $lek_value = 120000;
-            } 
+            }  else if ($euro_value == 3000) {
+                $lek_value = 360000;
+            }
 
             $final_euro_value = $euro_value * (100 - $student->scholarship_percent) / 100;
             $final_lek_value = $lek_value * (100 - $student->scholarship_percent) / 100;

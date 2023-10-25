@@ -248,7 +248,7 @@ strong {
         $official_amount = $student->actual_fee != 0 ? $student->actual_fee : $student->studyProgram->fee->fee;
 
         // Check if the student is not Albanian
-        if($student->birthplace_country_id != 3)
+        if($student->citizenship != 3)
         {
             $official_amount = 3000;
         }
