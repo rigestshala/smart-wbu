@@ -117,7 +117,7 @@ class Student extends Model
         }
 
         // Check if the student is not Albanian
-        if($this->birthplace_country_id != 3)
+        if($this->citizenship != 3)
         {
             $studentStudyProgramFee = 3000;
         }
@@ -184,6 +184,11 @@ class Student extends Model
     }
 
     public function birthplaceCountry()
+    {
+        return $this->belongsTo(Country::class, 'birthplace_country_id');
+    }
+
+    public function addressCountry()
     {
         return $this->belongsTo(Country::class, 'birthplace_country_id');
     }
@@ -339,6 +344,12 @@ class Student extends Model
         return empty($this->registrationBlocks);
     }
     
+    /**
+     * Calculate the total number of semesters attended by the student.
+     * This method computes the sum of semesters from the courses taken by the student.
+     * 
+     * @return int|null The total semester count, or null if no data is available.
+     */
     public function getSemesterCountAttribute()
     {
         $courseDefinitionVersionSemesters = $this->studyProgram->curricula->courses
@@ -350,6 +361,25 @@ class Student extends Model
         });
 
         return $allAttendedSemesters->max();
+    }
+
+    /**
+     * Calculate the current academic class of the student based on academic years attended.
+     * Each academic year consists of 2 semesters. This method rounds the result up.
+     * 
+     * @return int The current academic class of the student, or 0 if the student is graduated or terminated.
+     */
+    public function getCurrentClassAttribute()
+    {
+        if ($this->status === 'graduated' || $this->status === 'terminated'){
+            return 0;
+        }
+
+        $semesters = $this->semesterCount;
+
+        $class = (int) ceil($semesters / 2);
+
+        return $class;
     }
 
     public function getIsNewAttribute(){
