@@ -156,7 +156,7 @@ strong {
     <p>
         Mr./Ms. <strong>{{ $student->fullname}}</strong>, son/daughter of <strong>{{ $student->father_name }}</strong>, 
         born on <strong>{{ $student->birthdate->format('d.m.Y') }}</strong> in <strong>{{ $student->birthplace_city }} - {{ $student->birthplaceCountry->name ? $student->birthplaceCountry->name : $student->birthplaceCountry->name_sh }}</strong>, 
-        residing in <strong>{{ $student->family_address_city }} - {{ $student->familyCountry->name ? $student->familyCountry->name : $student->familyCountry->name_sh }}</strong>, 
+        residing in <strong>{{ $student->address_city }} - {{ $student->addressCountry->name ? $student->addressCountry->name : $student->addressCountry->name_sh }}</strong>, 
         with <strong>{{ $student->nationality->nationality }}</strong> citizenship, 
         identified by ID no. <strong>{{ $student->id_personal_number }}</strong>, having full legal capacity and authority to act, hereinafter referred to as <em>the Student</em>.
     </p>

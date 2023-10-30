@@ -156,8 +156,8 @@ strong {
         Z/Znj. <strong>{{ $student->fullname}}</strong>, i biri/e bija, i/e <strong>{{ $student->father_name }}</strong>, 
         i/e datëlindjes <strong>{{ $student->birthdate->format('d.m.Y') }}</strong>, 
         lindur në <strong>{{ $student->birthplace_city }} - {{ $student->birthplaceCountry->name_sh ? $student->birthplaceCountry->name_sh : $student->birthplaceCountry->name }}</strong> dhe 
-        banues/banuese në <strong>{{ $student->family_address_city }} - {{ $student->familyCountry->name_sh ? $student->familyCountry->name_sh : $student->familyCountry->name }}</strong>, 
-        me shtetësi <strong>{{ $student->gender ? $student->nationality->nationality_male_sh : $student->nationality->nationality_female_sh }}</strong>, 
+        banues/banuese në <strong>{{ $student->address_city }} - {{ $student->addressCountry->name_sh ? $student->addressCountry->name_sh : $student->addressCountry->name }}</strong>, 
+        me shtetësi <strong>{{ $student->nationality->nationality_female_sh }}</strong>, 
         i/e identifikuar me ID nr. <strong>{{ $student->id_personal_number }}</strong> me zotёsi tё plotё juridike dhe pёr tё vepruar, 
         i cili/e cila këtu e më poshtë do të quhet <em>Studenti</em>.
     </p>
