@@ -157,7 +157,7 @@
             @if (strpos($student->studyProgram->name_en, 'Psycho-Pedagogical') == false)   
             <tr>
                 <th>{{  Str::ucfirst( trans('certificate.semester') ) }}</th>
-                <td>: {{ $student->semester_count }}</td>
+                <td>: {{ $student->semesters->isEmpty() ? 1 : $student->semester_count }}</td>
             </tr>
             @endif
             <tr>
