@@ -91,6 +91,7 @@ class LoginController extends Controller
             'gkaba@beder.edu.al',
             'okola@beder.edu.al',
             'ehoxhaj@beder.edu.al',
+            'ilamaj@beder.edu.al',
             'sshimaj@beder.edu.al',
             'emiraka@beder.edu.al',
             'rshala@beder.edu.al',
