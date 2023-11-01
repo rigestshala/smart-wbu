@@ -7,7 +7,7 @@ class StudentPreviousEducationConnector extends Connector
     public function columnMap()
     {
         return [
-            'education_id' => 'id',
+            'id' => 'education_id',
             'student_id' => 'student_id',
             'school_type' => $this->studentEducationType('education_type'),
             'school_name' => 'school_name',

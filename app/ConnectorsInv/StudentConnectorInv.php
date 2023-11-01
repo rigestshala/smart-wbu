@@ -21,7 +21,7 @@ class StudentConnectorInv extends ConnectorInv
             'birthdate' => 'student_birthdate',
             'reg_date' => 'student_reg_date',
             //  '' => 'student_reg_reason',
-            'deleted_at' => $this->trueIsNow('deletedflag'),
+            // 'deleted_at' => $this->trueIsNow('deletedflag'),
             'citizenship' => 'student_citizenship_id',
             //  '' => 'current_semester_order',
             //  '' => 'program_type_id',
@@ -78,7 +78,8 @@ class StudentConnectorInv extends ConnectorInv
                 else if ($status == 'terminated') return 2;
                 else if ($status == 'on exchange') return 3;
                 else if ($status == 'graduated') return 4;
-            }]
+            }],
+            'deleted_at' => ['program_type_id', fn($x) => 1],
         ];
     }
 }
