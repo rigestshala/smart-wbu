@@ -11,7 +11,7 @@ class StudentPreviousEducationConnectorInv extends ConnectorInv
     public function columnInvMap()
     {
         return [
-            'education_id' => 'id',
+            'id' => 'education_id',
             'student_id' => 'student_id',
             'education_type' => $this->studentEducationType('school_type'),
             'school_name' => 'school_name',

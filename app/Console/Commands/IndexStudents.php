@@ -38,6 +38,7 @@ class IndexStudents extends Command
                     'program_type',
                     'status',
                     'reg_year',
+                    'current_class',
                 ],
                 'sortableAttributes' => [
                     'first_name',

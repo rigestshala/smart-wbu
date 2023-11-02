@@ -6,27 +6,35 @@
             <table class="min-w-full divide-y divide-gray-300">
               <thead class="bg-gray-50">
                 <tr>
-                    <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Student No.</th>
+                  <th scope="col" class="pl-2 pr-3 py-2 text-left text-sm font-semibold text-gray-900">
+                    <div class="inline-flex items-center rounded-md bg-gray-50 px-2 py-1 text-xs font-medium text-gray-900 ring-1 ring-inset ring-gray-500/10">
+                      <span>Total:&nbsp;</span> 
+                      {{ $students->total() }}
+                    </div>
+                  </th>
                   <th scope="col" class="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-6">Name</th>
                   <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Program</th>
                   <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Status</th>
-                  <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">
+                  <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Class</th>
+                  <th scope="col" class="pl-3 py-3.5 text-right text-sm font-semibold text-gray-900">
                     <div @click="sortWays()" class="flex items-baseline rounded hover:cursor-pointer">
-                      <span>Reg. Year</span>  
+                      <span>Year</span>  
                       <span class="bg-gray-200 rounded ml-1">
                         <svg fill="currentColor" viewBox="0 0 20 20" :class="{'rotate-180': sort.reg_year === 'asc', 'rotate-0': sort.reg_year === 'desc'}" class="inline w-5 h-5 transition-transform rounded duration-200 transform"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
                       </span>
                     </div>
                   </th>
-                  <th scope="col" class="relative py-3.5 pl-3 pr-4 sm:pr-6">
+                  {{-- <th scope="col" class="relative py-3.5 pl-3 pr-4 sm:pr-6">
                     <span class="sr-only">Edit</span>
-                  </th>
+                  </th> --}}
                 </tr>
               </thead>
               <tbody class="divide-y divide-gray-200 bg-white">
                 @foreach($students as $student)
                     <tr>
-                        <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $student->number }}</td>
+                        <td class="whitespace-nowrap px-3 py-4 text-sm text-blue-700">
+                          <a href="{{ route('student.show', $student->id) }}" class="hover:underline">{{ $student->number }}</a>
+                        </td>
                         <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm sm:pl-6">
                             <div class="flex items-center">
                             <div class="h-10 w-10 flex-shrink-0">
@@ -62,10 +70,39 @@
                                 {{ $student->status }}
                             </span>
                         </td>
-                        <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $student->reg_date->year }}</td>
-                          <td class="relative whitespace-nowrap py-4 pl-3 pr-4 text-right text-sm font-medium sm:pr-6">
-                              <a href="{{ route('student.show', $student->id) }}" class="text-indigo-600 hover:text-indigo-900">Details</a>
-                          </td>
+                        <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
+                          @php
+                            switch ($student->current_class) {
+                              case 1:
+                                $currentClass = 'first';
+                                break;
+                              case 2:
+                                $currentClass = 'second';
+                                break;
+                              case 3:
+                                $currentClass = 'third';
+                                break;
+                              case 4:
+                                $currentClass = 'fourth';
+                                break;
+                              case 5:
+                                $currentClass = 'fifth';
+                                break;
+                              default:
+                                $currentClass = 'other';
+                                break;
+                            }
+                          @endphp
+                          @if ($currentClass !== 'other')
+                            <span class="inline-flex rounded-full px-2 text-xs font-semibold leading-5 bg-green-100 text-green-800">{{ $currentClass }}</span>
+                          @else
+                            <span class="inline-flex rounded-full px-2 text-xs font-semibold leading-5 bg-yellow-100 text-yellow-800">{{ $currentClass }}</span>
+                          @endif
+                        </td>
+                        <td class="whitespace-nowrap px-3 text-center py-4 text-sm text-gray-500">{{ $student->reg_date->year }}</td>
+                        {{-- <td class="relative whitespace-nowrap py-4 pl-3 pr-4 text-right text-sm font-medium sm:pr-6">
+                            <a href="{{ route('student.show', $student->id) }}" class="text-indigo-600 hover:text-indigo-900">Details</a>
+                        </td> --}}
                         </tr>
                 @endforeach
               </tbody>
