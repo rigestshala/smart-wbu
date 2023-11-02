@@ -357,7 +357,7 @@ class Student extends Model
             
         $allAttendedSemesters = $this->courses->map(function($c) use ($courseDefinitionVersionSemesters) {
             $courseId = $c->version_id;
-            return $courseDefinitionVersionSemesters[$courseId];
+            return $courseDefinitionVersionSemesters[$courseId] ?? 0; // TODO: watch this carefully
         });
 
         return $allAttendedSemesters->max();
@@ -660,7 +660,7 @@ class Student extends Model
             $this->only('first_name', 'last_name', 'study_program_id', 'status'),
             ['program_type' => $this->studyProgram->type],
             ['reg_year' => $this->reg_date->year],
-
+            ['current_class' => $this->current_class],
         );
     }
 }
