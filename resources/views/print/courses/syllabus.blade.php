@@ -394,11 +394,11 @@
             </tr>
             <tr>
                 <th colspan="7">{{  Str::ucfirst( trans('course_descriptions.total_hours_load_over_25') ) }}</th>
-                <th colspan="2">{{ round((((16*($course->duration_hours)) + $course->total_workload)/25),2) }}</th>
+                <th colspan="2">{{ number_format(( $course->total_workload / 25), 2) }}</th>
             </tr>
             <tr>
                 <th colspan="7">ECTS</th>
-                <th colspan="2">{{ round((((16*($course->duration_hours)) + $course->total_workload)/25),0) }}</th>
+                <th colspan="2">{{ $course->ects }}</th>
             </tr>
         </tbody>
     </table>

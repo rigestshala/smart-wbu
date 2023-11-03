@@ -412,7 +412,7 @@
                           <span class="flex-grow"></span>
                           <span class="flex-grow"></span>
                           <span class="ml-4 flex-shrink-0">
-                            {{ $course->total_workload / 25 }}
+                            {{ number_format(( $course->total_workload / 25), 2) }}
                           </span>
                         </dd>
                       </div>
@@ -422,7 +422,7 @@
                           <span class="flex-grow"></span>
                           <span class="flex-grow"></span>
                           <span class="ml-4 flex-shrink-0">
-                            {{ round($course->total_workload / 25) }}
+                            {{ $course->ects }}
                           </span>
                         </dd>
                       </div>
