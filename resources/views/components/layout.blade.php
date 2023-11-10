@@ -34,7 +34,7 @@
                         <div class="flex items-center justify-between">
                             @if(isset($title))
                                 <div class="flex-1 min-w-0">
-                                    <h2 class="text-xl font-semibold leading-7 text-gray-900 sm:text-2xl sm:truncate">{{ $title }}</h2>
+                                    <h3 class="text-lg font-semibold leading-7 text-gray-900 sm:text-2xl sm:truncate">{{ $title }}</h3>
                                 </div>
                             @endif
                             @if(isset($action))
