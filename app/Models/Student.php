@@ -190,7 +190,7 @@ class Student extends Model
 
     public function addressCountry()
     {
-        return $this->belongsTo(Country::class, 'birthplace_country_id');
+        return $this->belongsTo(Country::class, 'address_country_id');
     }
 
     /**
