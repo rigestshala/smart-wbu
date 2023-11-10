@@ -35,13 +35,13 @@
 
         @if(session()->get('success'))
             {{ session()->forget('success') }}
-            <div class="bg-green-300 border border-green-500 p-4 rounded-md text-green-800">
-                Aplikimi u krye me sukses!
+            <div class="bg-green-200 border border-green-500 p-4 rounded-md font-semibold text-green-800">
+                The application for the student card was successfully completed!
             </div>
         @elseif (session()->get('warning'))
             {{ session()->forget('warning') }}
-            <div class="bg-yellow-300 border border-yellow-500 p-4 rounded-md text-yellow-800">
-                Ju keni aplikuar për kartën e studentit.
+            <div class="bg-yellow-200 border border-yellow-500 p-4 rounded-md font-semibold text-yellow-800">
+                You have already applied for student card.
             </div>
         @endif
 
@@ -97,6 +97,7 @@
                                             <label for="city" class="block text-sm font-medium text-gray-700">Qyteti</label>
                                             <select x-model="selectedCity" id="city" name="city" autocomplete="city"
                                                     class="mt-1 block w-full py-2 px-3 border border-gray-300 bg-white rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                                                <option value="">Select</option>
                                                 <template x-for="d in data">
                                                     <option x-bind:value="d.bashkia" x-text="d.bashkia"></option>
                                                 </template>
@@ -109,6 +110,12 @@
                                             <label for="municipality_unit" class="block text-sm font-medium text-gray-700">Njesia Bashkiake</label>
                                             <select x-model="selectedUnit" id="municipality_unit" name="municipality_unit" autocomplete="municipality_unit"
                                                     class="mt-1 block w-full py-2 px-3 border border-gray-300 bg-white rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                                                <template x-if="selectedCity != null">
+                                                    <option value="">Select</option>
+                                                </template>
+                                                <template x-if="selectedCity === null">
+                                                    <option value="">Please select your city</option>
+                                                </template>
                                                 <template x-for="unit in availableUnits">
                                                     <option x-bind:value="unit" x-text="unit"></option>
                                                 </template>
@@ -144,13 +151,13 @@
     <script>
         function load(){
                 return {
-                    init(){
-                        if(this.selectedCity === null) this.selectedCity = this.data[0].bashkia
-                    },
+                    // init(){
+                    //     if(this.selectedCity === null) this.selectedCity = this.data[0].bashkia
+                    // },
                     selectedCity: null,
                     selectedUnit: null,
                     get availableUnits(){
-                        console.log(this.data.filter(b => b.bashkia === this.selectedCity))
+                        // console.log(this.data.filter(b => b.bashkia === this.selectedCity))
                         const a = this.data.find(b => b.bashkia === this.selectedCity)
                         return  a ? a.njesia.sort((a, b) => a.localeCompare(b)) : []
                     },
