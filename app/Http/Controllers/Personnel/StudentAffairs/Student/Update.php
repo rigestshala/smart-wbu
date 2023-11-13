@@ -3,10 +3,10 @@
 namespace App\Http\Controllers\Personnel\StudentAffairs\Student;
 
 use App\Http\Controllers\Controller;
-use App\Services\PhotoSaverService;
 use App\Models\Student;
 use App\Http\Requests\StudentPostRequest;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\Http;
 
 class Update extends Controller
 {
@@ -16,14 +16,19 @@ class Update extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function __invoke(StudentPostRequest $request, PhotoSaverService $photoSaverService, $id)
+    public function __invoke(StudentPostRequest $request,  $id)
     {
-        $validatedData = $request->validated($id);
+        // $validatedData = $request->validated($id);
+
+        $request->validate([
+            'photo' => 'nullable|image|mimes:png,jpg|max:2048',
+        ]);
+        
         $student = Student::findOrFail($id);
 
         $this->updateStudentDetails($request, $student);
-        
-        $this->updateStudentPhoto($request, $photoSaverService, $student);
+
+        // $this->updateStudentPhoto($request, $photoSaverService, $student);
 
         if ($student->studyProgram->type === 'bachelor') {
             $this->updateDocuments($student, $request, 'bachelor');
@@ -38,6 +43,27 @@ class Update extends Controller
         $languageData = $request->input('language');
 
         $this->updateRelationship($student, $languageData, 'languageInfo');
+
+        if ($request->hasFile('photo')) {
+
+            $photo = $request->file('photo');
+            $photoFileName = $photo->getClientOriginalName();
+
+            $photoFile = file_get_contents($photo->path());
+
+            // Attach the file to the request
+            $response = Http::attach('photo', $photoFile, $photoFileName)
+                ->post('https://bis.beder.edu.al/api?action=upload_photo');
+
+    
+            if ($response->successful()) {
+                $responseData = $response->json();
+                $photoName = $responseData['data']['photo'];
+
+                // Update student photo
+                $student->update(['photo' => $photoName]);
+            }
+        }
         
         return redirect()->route('student.edit', $id)->with('status', ['type' => 'success', 'title' => 'Updated successfully!']);
     }
@@ -64,19 +90,19 @@ class Update extends Controller
         $student->update($studentData);
     }
 
-    private function updateStudentPhoto(StudentPostRequest $request, PhotoSaverService $photoSaverService, Student $student)
-    {
-        $photo = $request->file('photo');
+    // private function updateStudentPhoto(StudentPostRequest $request, PhotoSaverService $photoSaverService, Student $student)
+    // {
+    //     $photo = $request->file('photo');
         
-        if (!is_null($photo)) {
-            $photoSaverService
-                ->setAccountType('student')
-                ->setPhoto($photo)
-                ->save();
+    //     if (!is_null($photo)) {
+    //         $photoSaverService
+    //             ->setAccountType('student')
+    //             ->setPhoto($photo)
+    //             ->save();
 
-            $student->update(['photo' => $photoSaverService->getPhotoName()]);
-        }
-    }
+    //         $student->update(['photo' => $photoSaverService->getPhotoName()]);
+    //     }
+    // }
 
     private function updateStudentHighSchool(StudentPostRequest $request, Student $student)
     {
