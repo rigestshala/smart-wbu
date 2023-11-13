@@ -46,8 +46,11 @@ class PrintController extends Controller
             }
         }
 
-        $mpdf = Pdf::loadView($view, compact('student'));
-        return  $mpdf->stream();
+        $fileName = $student->fullname . ' - Contract.pdf';
+
+        $mpdf = Pdf::loadView($view, compact('student', 'fileName'));
+
+        return  $mpdf->download($fileName);
     }
 
     public function studentCertificate(Student $student, $locale = 'en')
@@ -56,9 +59,11 @@ class PrintController extends Controller
 
         App::setLocale($locale);
 
-        $mpdf = Pdf::loadView('print.student_affairs.student_certificate', compact('student'));
+        $fileName = $student->fullname . ' - Certificate.pdf';
 
-        return $mpdf->stream();
+        $mpdf = Pdf::loadView('print.student_affairs.student_certificate', compact('student', 'fileName'));
+
+        return $mpdf->download($fileName);
     }
 
     public function studentCourseDesc(Student $student, $locale = 'en')
