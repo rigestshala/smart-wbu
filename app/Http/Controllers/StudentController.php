@@ -10,6 +10,7 @@ use App\Models\Country;
 use App\Models\StudyProgram;
 use App\Http\Requests\StudentPostRequest;
 use App\Models\StudentCardApplication;
+use App\Models\StudentTermination;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 
@@ -158,6 +159,37 @@ class StudentController extends Controller
         }
 
         return redirect()->route('student.show', $student)->with('status', ['type' => 'success', 'title' => 'Created successfully!']);
+    }
+
+    public function terminate(Request $request, Student $student)
+    {
+        $request->validate([
+            'termination_date' => 'required|date|date_format:Y-m-d',
+            'decision_date' => 'required|date|date_format:Y-m-d',
+        ]);
+
+        try {
+            DB::beginTransaction();
+    
+            $studentTermination = [
+                'student_id' => $student->id,
+                'reason_id' => $request->input('termination_reason_id'),
+                'date' => $request->input('termination_date'),
+                'decision_date' => $request->input('decision_date'),
+                'decision_number' => $request->input('decision_number')
+            ];
+
+            // TODO: remove student from ongoing google group
+            StudentTermination::updateOrCreate(['student_id' => $student->id], $studentTermination);
+            $student->update(['status' => 'terminated']);
+
+            DB::commit();
+            return redirect()->route('student.show', $student)->with('status', ['type' => 'success', 'title' => 'Saved successfully!']);
+        
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return redirect()->back()->with('status', ['type' => 'error', 'title' => 'Error, contact IT office']);
+        }
     }
 
     private function createStudentDetails(StudentPostRequest $request, Admission $admission)

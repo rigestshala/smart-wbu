@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Personnel\StudentAffairs\Student;
 
 use App\Http\Controllers\Controller;
 use App\Models\Student;
+use App\Models\StudentTerminationReason;
 
 class Show extends Controller
 {
@@ -15,6 +16,7 @@ class Show extends Controller
      */
     public function __invoke(Student $student)
     {
-        return view('students.show')->with(['student' => $student]);
+        $terminationReasons = StudentTerminationReason::all();
+        return view('students.show', compact('student', 'terminationReasons'));
     }
 }

@@ -82,7 +82,8 @@ class Student extends Model
         'scholarship_id',
         'scholarship_percent',
         'actual_fee',
-        'calculated_fee'
+        'calculated_fee',
+        'status'
     ];
 
     protected $dates = ['reg_date', 'birthdate'];
@@ -239,6 +240,14 @@ class Student extends Model
     public function semesters()
     {
         return $this->belongsToMany(Semester::class, 'student_courses',  'student_id', 'semester_id');
+    }
+
+    /**
+     * The semesters that belong to the course.
+     */
+    public function termination()
+    {
+        return $this->hasOne(StudentTermination::class);
     }
 
     public function studentAdvisors(): \Illuminate\Database\Eloquent\Relations\HasMany
