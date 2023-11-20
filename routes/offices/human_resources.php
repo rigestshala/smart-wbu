@@ -7,6 +7,7 @@ Route::resource('personnel', PersonnelController::class)
     ->only(['create', 'index', 'update', 'show']);
 Route::post('personnel', [PersonnelController::class, 'index'])->name('searchPersonnel');
 Route::post('personnel/store', [PersonnelController::class, 'store'])->name('personnel.store');
+Route::get('personnel/{personnel}/courses-over-years', [PersonnelController::class, 'coursesOverYears'])->name('personnel.coursesOverYears');
 
 Route::get('course_appointment', [PersonnelCourseController::class, 'index'])->name('course.appointment');
 Route::post('course_appointment', [PersonnelCourseController::class, 'search'])->name('searchCourseAppointments');

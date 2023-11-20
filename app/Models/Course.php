@@ -179,7 +179,7 @@ class Course extends Model
 
     public function getDescriptionEnAttribute()
     {
-        return $this->syllabusEn->where('lang_id', 2)->pluck('course_desc')->first();
+        return $this->syllabusEn()->where('lang_id', 2)->pluck('course_desc')->first();
     }
 
     public function getObjectiveAlbAttribute()

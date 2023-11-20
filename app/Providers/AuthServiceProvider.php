@@ -26,8 +26,6 @@ class AuthServiceProvider extends ServiceProvider
     {
         $this->registerPolicies();
 
-        Gate::define('status.update', 'App\Policies\FinancePolicy@updateStatus');
-
         Gate::define('personnel', fn(User $user) => $user->is_personnel);
         Gate::define('lecturer', fn(User $user) => $user->is_lecturer);
         Gate::define('student', fn(User $user) => $user->is_student);
@@ -35,5 +33,6 @@ class AuthServiceProvider extends ServiceProvider
         Gate::define('student_affairs', fn(User $user) => $user->is_student_affairs);
         Gate::define('finance', fn(User $user) => $user->is_finance);
         Gate::define('department_head', fn(User $user) => $user->is_department_head);
+        Gate::define('human_resources', fn(User $user) => $user->is_human_resources);
     }
 }

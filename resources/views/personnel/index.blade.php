@@ -1,8 +1,8 @@
 <x-layout>
 <div class="sm:flex sm:items-center">
     <div class="sm:flex-auto">
-      <h1 class="text-2xl font-semibold leading-6 text-gray-900">Personnel</h1>
-      <p class="mt-1 hidden sm:block text-sm text-gray-700">A list of all personnel including their name, title, email and type.</p>
+      <h1 class="text-xl font-semibold leading-6 text-gray-900">Personnel</h1>
+      <p class="hidden sm:block text-sm text-gray-700">A list of all personnel including their name, title, email and type.</p>
     </div>
     <div class="py-2 sm:ml-16 sm:mt-0 sm:flex-none">
       <a href="{{ route('personnel.create') }}" type="button" class="block rounded-md bg-blue-600 px-3 py-2 text-center text-sm font-semibold text-white shadow-sm hover:bg-blue-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600">Add personnel</a>

@@ -6,10 +6,11 @@ use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Carbon\Carbon;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class PersonnelAppointment extends Model
 {
-    use HasFactory;
+    use HasFactory, SoftDeletes;
 
     public static $role_type = ['administrative', 'academic', 'council'];
 
@@ -71,7 +72,7 @@ class PersonnelAppointment extends Model
 
     public function scopeActive($query)
     {
-        return $query->where('start_date', '<=', now())->where('end_date', '>', now())->whereNull('deleted_at');
+        return $query->where('start_date', '<=', now())->where('end_date', '>=', now())->whereNull('deleted_at');
     }
 
     protected function isEndDateApproaching(): Attribute

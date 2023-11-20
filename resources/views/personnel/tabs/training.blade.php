@@ -1,23 +1,22 @@
 <x-card>
 <div x-data="{
-        trainings: {{ Js::from($trainings) }},
+        trainings: {{ Js::from( old('training') ?? $trainings) }},
         addTraining(){
-            this.trainings.unshift(
-                {
-                    id: null,
-                    type: '',
-                    topic: '',
-                    year_completed: '',
-                    institution: '',
-                    country_id: 3,
-                    newTraining: true,
-                }
-            );
+            const newTraining = {
+                id: null,
+                type: '',
+                topic: '',
+                year_completed: '',
+                institution: '',
+                country_id: 3,
+                newTraining: true,
+            };
+            this.trainings.push(newTraining);
         },
         removeTraining(training){
             let position = this.trainings.indexOf(training);
             this.trainings.splice(position, 1);
-        }
+        },
     }">
         
    
@@ -32,7 +31,7 @@
     </div>
     <div class="p-4 flex flex-col gap-4">
         <template x-for="(training, index) in trainings">
-            <div x-bind:class="training.newTraining ? 'bg-cyan-100' : 'bg-yellow-50'" class="mt-1 justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-md">
+            <div x-bind:class="(training.newTraining || !training.id) ? 'bg-cyan-100' : 'bg-yellow-50'" class="mt-1 justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-md">
                 @include('personnel.tabs.modals.training')
             </div>
         </template>
@@ -48,7 +47,6 @@
               </div>
             </div>
         </div>
-
     </div>
 </div>
 </x-card>

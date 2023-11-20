@@ -328,7 +328,6 @@
         function setupCourses(){
             return {
                 init(){
-                    console.log(this.courses)
                   this.$watch('$store.selectedCourse', (courseDefinition) => {
                     this.selectedCourseVersionId = courseDefinition?.id
                   }) 

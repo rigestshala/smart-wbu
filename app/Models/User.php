@@ -112,6 +112,9 @@ class User extends Authenticatable
     public function getIsDepartmentHeadAttribute(){
         return $this->hasRoles(['bis_department_head']);
     }
+    public function getIsHumanResourcesAttribute(){
+        return $this->hasRoles(['bis_human_resources']);
+    }
 
 
     /**

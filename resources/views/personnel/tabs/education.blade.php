@@ -1,21 +1,20 @@
 <x-card>
 <div x-data="{
-        education: {{ Js::from($education) }},
+        education: {{ Js::from( old('education') ?? $education) }},
         addEducation(){
-           this.education.unshift(
-                {
-                    id: null,
-                    degree: '',
-                    is_ongoing: false,
-                    year_completed: '',
-                    university: '',
-                    faculty: '',
-                    department: '',
-                    program: '',
-                    country_id: 3,
-                    newEducation: true,
-                }
-            );
+            const newEducation = {
+                id: null,
+                degree: '',
+                is_ongoing: 'empty',
+                year_completed: '',
+                university: '',
+                faculty: '',
+                department: '',
+                program: '',
+                country_id: 3,
+                newEducation: true,
+            };
+            this.education.push(newEducation);
         },
         removeEducation(edu){
             let position = this.education.indexOf(edu);
@@ -23,7 +22,6 @@
         },
     }">
 
-    {{-- <span x-text="JSON.stringify(education)"></span> --}}
     <div class="px-4 py-2 sm:flex sm:items-center border-b border-gray-200">
         <div class="sm:flex-auto">
             <h1 class="text-lg font-semibold leading-6 text-gray-900">Education</h1>
@@ -33,10 +31,11 @@
             <button type="button" @click="addEducation()" class="rounded bg-lime-500 px-2 py-1 text-sm font-semibold text-white shadow-sm hover:bg-lime-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime-500">Add education</button>
         </div>
     </div>
+    
     <div class="p-4 flex flex-col gap-4">
 
         <template x-for="(edu, index) in education">
-            <div x-bind:class="edu.newEducation ? 'bg-cyan-100' : 'bg-yellow-50'" class="mt-1 justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-md">
+            <div x-bind:class="(edu.newEducation || !edu.id) ? 'bg-cyan-100' : 'bg-yellow-50'" class="mt-1 justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-md">
                 @include('personnel.tabs.modals.education')
             </div>
             <hr>

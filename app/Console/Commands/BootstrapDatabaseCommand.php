@@ -5,7 +5,6 @@ namespace App\Console\Commands;
 use App\Models\BookLending;
 use Illuminate\Console\Command;
 use Illuminate\Filesystem\Filesystem;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
 
 class BootstrapDatabaseCommand extends Command
@@ -30,23 +29,33 @@ class BootstrapDatabaseCommand extends Command
      */
     public function handle()
     {
-        $bookLendings = BookLending::all()->toArray();
-       
+        $this->createJsonBackup();
         $this->backUpTables($this->tablesToBackUp);
-        $this->call('migrate:fresh', [
-            '--seed' => '',
-            '--seeder' => 'BisSeeder',
-        ]);
 
-        foreach ($bookLendings as $key => $bookLending) {
-            BookLending::create($bookLending);
+        try {
+            $this->call('migrate:fresh', [
+                '--seed' => '',
+                '--seeder' => 'BisSeeder',
+            ]);
+
+            $this->error('DO NOT FORGET BOOK LENDINGS!');
+            $this->insertDataFromJson();
+            $this->restoreTables($this->tablesToBackUp);
+        } catch (\Exception $e) {
+
+            // Restore the tables even if there was an exception
+            $this->insertDataFromJson();
+            $this->restoreTables($this->tablesToBackUp);
+
+            return Command::FAILURE;
         }
 
-        $this->restoreTables($this->tablesToBackUp);
-
         $this->call('newbis:index-datas');
+
+        // If everything was successful, return Command::SUCCESS
         return Command::SUCCESS;
     }
+
 
     public function backUpTables($tables)
     {
@@ -110,5 +119,41 @@ class BootstrapDatabaseCommand extends Command
         $isEmpty = empty($FileSystem->files($dir));
 
         if($isEmpty) rmdir($dir);
+    }
+
+    // Private function to create a JSON backup
+    private function createJsonBackup()
+    {
+        $data = BookLending::all();
+
+        $json = $data->toJson(JSON_PRETTY_PRINT);
+
+        $filename = 'book_lendings.json';
+
+        $storagePath = storage_path('tmp_dumps');
+
+        // Ensure the directory exists; create it if not
+        if (!File::isDirectory($storagePath)) {
+            File::makeDirectory($storagePath, 0755, true, true);
+        }
+
+        File::put($storagePath . '/' . $filename, $json);
+    }
+
+    // Private function to insert data from JSON into the database
+    private function insertDataFromJson()
+    {
+        $jsonFilePath = storage_path('tmp_dumps/book_lendings.json');
+        
+        $jsonContent = File::get($jsonFilePath);
+
+        // Decode the JSON data into an array
+        $jsonData = json_decode($jsonContent, true);
+
+        foreach ($jsonData as $bookLending) {
+            BookLending::create($bookLending);
+        }
+
+        File::delete($jsonFilePath);
     }
 }

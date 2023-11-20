@@ -92,9 +92,24 @@ class Personnel extends Model
         return $this->hasMany(PersonnelDocument::class);
     }
 
+    /**
+     * Define the residence contact relationship for the personnel.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasOne
+     */
     public function contact(): \Illuminate\Database\Eloquent\Relations\HasOne
     {
-        return $this->hasOne(PersonnelContact::class);
+        return $this->hasOne(PersonnelContact::class)->where('type', 'residence');
+    }
+
+    /**
+     * Define the contacts relationship for the personnel.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasOne
+     */
+    public function contacts(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(PersonnelContact::class);
     }
 
     /**
@@ -121,6 +136,11 @@ class Personnel extends Model
         return $this->hasManyThrough(Course::class, PersonnelCourse::class, 'personnel_id', 'id', 'id', 'course_id')->where('is_sealed', false);
     }
 
+    public function allCourses()
+    {
+        return $this->hasManyThrough(Course::class, PersonnelCourse::class, 'personnel_id', 'id', 'id', 'course_id');
+    }
+
     public function studentAdvisors(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
         return $this->hasMany(StudentAdvisor::class);
@@ -139,6 +159,16 @@ class Personnel extends Model
             return true;
         }
         return false;
+    }
+
+    public function getIsLecturerOrAssistantAttribute()
+    {
+        $activeAppointments = $this->appointments()
+            ->active()
+            ->whereIn('personnel_role_id', [19, 20]) // Check for lecturer or assistant roles
+            ->get();
+
+        return !$activeAppointments->isEmpty();
     }
 
     public function toSearchableArray()

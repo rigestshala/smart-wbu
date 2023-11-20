@@ -89,6 +89,7 @@ Route::middleware(['auth'])->group(function () {
   Route::post('student_affairs/course/{course}/unblock', CourseUnblock::class)->name('course.unblock');
 
   Route::get('/student/{admission}/register/', [StudentController::class, 'create'])->name('student.register');
+  Route::post('/student/{student}/terminate/', [StudentController::class, 'terminate'])->name('student.terminate');
   Route::post('/student/store/{admission}', [StudentController::class, 'store'])->name('student.store');
   // Route::post('student', [StudentController::class, 'index'])->name('searchStudents');
   Route::get('/student/{id}/program-courses', [StudentController::class, 'programCourses'])->name('student.program.courses');

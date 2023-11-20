@@ -2,6 +2,7 @@
 
 use App\Models\Admission;
 use App\Models\AdmissionApplication;
+use App\Models\Course;
 
 return [
 
@@ -18,7 +19,7 @@ return [
     |
     */
 
-    'driver' => env('SCOUT_DRIVER', 'algolia'),
+    'driver' => env('SCOUT_DRIVER', 'meilisearch'),
 
     /*
     |--------------------------------------------------------------------------
@@ -186,6 +187,18 @@ return [
                     "study_program_id:asc",
                     "status:asc",
                     "academic_year:asc",
+                ],
+            ],
+            Course::class => [
+                "filterableAttributes" => [
+                    "semester_id",
+                ],
+                "sortableAttributes" => [
+                    "id",
+                ],
+                "rankingRules" => [
+                    "sort",
+                    "exactness",
                 ],
             ],
         ],

@@ -74,13 +74,13 @@
             </template>
             <template x-for="item in filteredItems">
                 <li @click="select(item)" 
-                    x-bind:class="$store[_options.selectedId].id == item.id ? 'bg-gray-200 text-gray-900 cursor-default select-none relative py-2 pl-3 pr-9' : 'hover:bg-gray-200 hover:cursor-pointer text-gray-900 cursor-default select-none relative py-2 pl-3 pr-9'"
+                    x-bind:class="$store[_options.selectedId]?.id == item.id ? 'bg-gray-200 text-gray-900 cursor-default select-none relative py-2 pl-3 pr-9' : 'hover:bg-gray-200 hover:cursor-pointer text-gray-900 cursor-default select-none relative py-2 pl-3 pr-9'"
                     id="listbox-option-0" role="option">
                     <div class="flex items-center">
                         <span class="bg-green-400 flex-shrink-0 inline-block h-2 w-2 rounded-full" aria-hidden="true"></span>
-                        <span x-bind:class="$store[_options.selectedId].id == item.id ? 'font-semibold ml-3 block truncate' : 'font-normal ml-3 block truncate'" x-text="item.label"></span>
+                        <span x-bind:class="$store[_options.selectedId]?.id == item.id ? 'font-semibold ml-3 block truncate' : 'font-normal ml-3 block truncate'" x-text="item.label"></span>
                     </div>
-                    <span class="text-indigo-600 absolute inset-y-0 right-0 flex items-center pr-4"  x-show="$store[_options.selectedId].id == item.id">
+                    <span class="text-indigo-600 absolute inset-y-0 right-0 flex items-center pr-4"  x-show="$store[_options.selectedId]?.id == item.id">
                         @svg('icons/check-solid', 'h5 w-5')
                     </span>
                 </li>

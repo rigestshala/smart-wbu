@@ -1,16 +1,15 @@
 <x-card>
 <div x-data="{
-    publications: {{ Js::from($publications) }},
+    publications: {{ Js::from(old('publication') ?? $publications) }},
     addPublication(){
-        this.publications.unshift(
-            {
-                id: null,
-                type: '',
-                citation: '',
-                author_count: '',
-                newPublication: true
-            }
-        );
+        const newPublication = {
+            id: null,
+            type: '',
+            citation: '',
+            author_count: '',
+            newPublication: true
+        };
+        this.publications.push(newPublication);
     },
     removePublication(pub){
         let position = this.publications.indexOf(pub);
@@ -28,7 +27,7 @@
     </div>
     <div class="p-4 flex flex-col gap-4">
         <template x-for="(pub, index) in publications">
-            <div x-bind:class="pub.newPublication ? 'bg-cyan-100' : 'bg-yellow-50'" class="mt-1 justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-md">
+            <div x-bind:class="(pub.newPublication || !pub.id) ? 'bg-cyan-100' : 'bg-yellow-50'" class="mt-1 justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-md">
                 @include('personnel.tabs.modals.publications')
             </div>
         </template>

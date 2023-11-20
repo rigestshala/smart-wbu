@@ -14,6 +14,16 @@ use App\ConnectorsInv\UserConnectorInv;
 use App\ConnectorsInv\StudentLanguageInfoConnectorInv;
 use App\ConnectorsInv\StudentFeeConnectorInv;
 use App\ConnectorsInv\StudentRegistrationPaymentConnectorInv;
+use App\ConnectorsInv\PersonnelConnectorInv;
+use App\ConnectorsInv\PersonnelEducationInfoConnectorInv;
+use App\ConnectorsInv\PersonnelTrainingInfoConnectorInv;
+use App\ConnectorsInv\PersonnelLanguageInfoConnectorInv;
+use App\ConnectorsInv\PersonnelAppointmentConnectorInv;
+use App\ConnectorsInv\PersonnelPublicationConnectorInv;
+use App\ConnectorsInv\PersonnelContactConnectorInv;
+use App\ConnectorsInv\PersonnelDocumentConnectorInv;
+use App\ConnectorsInv\PersonnelCourseConnectorInv;
+use App\ConnectorsInv\CourseConnectorInv;
 use Illuminate\Support\Facades\DB;
 
 class OldBisTransferHandlerService
@@ -36,6 +46,16 @@ class OldBisTransferHandlerService
         'student_language_info',
         'student_fees',
         'student_registration_payments',
+        'personnel',
+        'personnel_education_info',
+        'personnel_training_info',
+        'personnel_language_info',
+        'personnel_appointments',
+        'personnel_publications',
+        'personnel_contact',
+        'personnel_documents',
+        'personnel_courses',
+        'courses',
     ];
 
     private $exceptionTables = [
@@ -147,6 +167,26 @@ class OldBisTransferHandlerService
                 return StudentFeeConnectorInv::class;
             case 'student_registration_payments':
                 return StudentRegistrationPaymentConnectorInv::class;
+            case 'personnel':
+                return PersonnelConnectorInv::class;
+            case 'personnel_education_info':
+                return PersonnelEducationInfoConnectorInv::class;
+            case 'personnel_training_info':
+                return PersonnelTrainingInfoConnectorInv::class;
+            case 'personnel_language_info':
+                return PersonnelLanguageInfoConnectorInv::class;
+            case 'personnel_appointments':
+                return PersonnelAppointmentConnectorInv::class;
+            case 'personnel_publications':
+                return PersonnelPublicationConnectorInv::class;
+            case 'personnel_contact':
+                return PersonnelContactConnectorInv::class;
+            case 'personnel_documents':
+                return PersonnelDocumentConnectorInv::class;
+            case 'personnel_courses':
+                return PersonnelCourseConnectorInv::class;
+            case 'courses':
+                return CourseConnectorInv::class;
         }
     }
 

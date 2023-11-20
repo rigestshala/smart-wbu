@@ -1,4 +1,7 @@
-<x-layout title="Course Appointment">
+<x-layout>
+    <div class="sm:flex sm:items-center mb-2">
+        <h1 class="text-base font-semibold leading-6 text-xl text-gray-900">Courses Appointment</h1>
+    </div>
     @include('personnel.course_appointment.header')
     
     <div x-data="loadCourseAppointments()" x-cloak class="mt-6">
@@ -9,14 +12,13 @@
                 <div class="flex absolute inset-y-0 left-0 items-center pl-3 pointer-events-none">
                     @svg('icons/search-icon', 'w-4 h-4 text-gray-400 dark:text-gray-400')
                 </div>
-                <input type="text" x-model.debounce.200ms="query" x-bind:value="query" id="simple-search" name="query" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full pl-10 p-1.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Search appointment" required>
+                <input type="text" x-model.debounce.500ms="query" x-bind:value="query" id="simple-search" name="query" autocomplete="off" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full pl-10 p-1.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Search appointment" required>
                 {{-- <input type="text" id="simple-search" name="index" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full pl-10 p-1.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Search appointment" required> --}}
             </div>
         </div>
         
-        
         <!-- Edit Modal -->
-        <template x-if="openModal">
+        <template x-if="false">
             <div class="fixed z-10 inset-0 overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
                 <div class="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
                     <div x-show="openModal" class="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity" aria-hidden="true" x-on:click="runCloseModal()"></div>
@@ -33,9 +35,9 @@
                                 </svg>
                             </div>
                             <div class="mt-3 text-center sm:mt-0 sm:ml-4 sm:text-left">
-                                <h3 class="text-lg leading-6 font-medium text-gray-900" id="modal-title">Edit appointment for <span x-text="editCourse?.code"></span></h3>
+                                <h3 class="text-lg leading-6 font-medium text-gray-800" id="modal-title">Edit appointment for <span class="text-gray-900 font-bold" x-text="$store.editCourse?.code + '-' + $store.editCourse?.section_order"></span></h3>
                                 <div class="mt-2">
-                                    <p class="text-sm text-gray-500">Please update the course lecturer and assistants below</p>
+                                    <p class="text-sm text-gray-500">Please update the course lecturer and assistant below</p>
                                 </div>
                             </div>
                         </div>
@@ -48,9 +50,9 @@
                                     label: 'Lecturer',
                                     placeholder: 'Select lecturer',
                                     lecturers: {{ Js::from($lecturers) }},
-                                    selectedId: '$store.editCourse.lecturer.id',
+                                    selectedId: $store.editCourse.lecturer.id,
                                     get items(){
-                                        return this.lecturers.map(l => ({label: `${l.first_name} ${l.last_name}`, id: l.id}))
+                                        return Object.values(this.lecturers).map(l => ({label: `${l.first_name} ${l.last_name}`, id: l.id}))
                                     }
                                 }
                             }">
@@ -73,49 +75,18 @@
             </div>
         </template>
 
-
-
         <div id="course_appointments">
             @include('personnel.components.course-appointment-list')
         </div>
-
-
-
-
-
-        {{-- <div>
-            <!-- Button to open the modal -->
-            <button @click="isOpen = true">Open Modal</button>
-          
-            <!-- Modal backdrop -->
-            <div x-show="isOpen" class="fixed inset-0 bg-gray-500 opacity-75"></div>
-          
-            <!-- Modal dialog -->
-            <div x-show="isOpen" class="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-white rounded-lg p-6">
-              <!-- Modal header -->
-              <div class="flex justify-between items-center mb-3">
-                <h2 class="text-lg font-medium">Modal Title</h2>
-                <button @click="isOpen = false" class="text-gray-500 hover:text-gray-600 focus:outline-none">
-                  <svg class="h-6 w-6 fill-current" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-                    <title>Close</title>
-                    <path d="M14.348 14.849c-.585.585-1.536.585-2.121 0L10 12.121l-2.828 2.828c-.585.585-1.536.585-2.121 0-.586-.585-.586-1.536 0-2.121L7.879 10 5.051 7.172c-.586-.585-.586-1.536 0-2.121.585-.585 1.536-.585 2.121 0L10 7.879l2.828-2.828c.585-.585 1.536-.585 2.121 0 .585.585.585 1.536 0 2.121L12.121 10l2.828 2.828c.585.585.585 1.536 0 2.121z"/>
-                  </svg>
-                </button>
-              </div>
-              <!-- Modal body -->
-              <p>Modal content goes here.</p>
-            </div>
-          </div> --}}
-
     </div>
 @push('scripts')
 <script>
     document.addEventListener('alpine:init', () => {
         Alpine.store('editCourse', new Object())
-        // Alpine.store('selected', new Object())
+        Alpine.store('selected', new Object())
         // Alpine.store('selectedAssistant', new Object())
-        // Alpine.store('courseAppointments', {{ Js::from($semesterCourses) }})
-        // Alpine.store('selectedLecturer', new Object())
+        Alpine.store('courseAppointments', {{ Js::from($courseAppointments) }})
+        Alpine.store('selectedLecturer', new Object())
         // Alpine.store('loading', true)
 
         // Alpine.store('canSubmit', () => {
@@ -152,28 +123,46 @@
 
             query: "",
             init() {
-                this.$watch('query', val => this.search())
+                // this.$watch('query', val => this.search())
             },
-            search(){
-                axios.post('course_appointment', {
-                    query: this.query,
-                })
-                .then((response) => {
-                    this.$store.courseAppointments = response.data.appointments
-                })
-                .catch((error) => console.error(error.data.response.status));
+            get filteredCourses() {
+                if (this.query === "") {
+                    return this.$store.courseAppointments;
+                }
+
+                // Convert the query to lowercase for a case-insensitive search
+                const query = this.query.replace(/\s/g, "").normalAndLowerCase();
+
+                return this.$store.courseAppointments.filter(course => {
+                    const courseCode = course.code.replace(/\s/g, "").normalAndLowerCase();
+                    const courseName = course.name.normalAndLowerCase();
+                    const lecturerFirstName = course.lecturer.first_name.normalAndLowerCase();
+                    const lecturerLastName = course.lecturer.last_name.normalAndLowerCase();
+                    const lecturerFullName = `${lecturerFirstName}${lecturerLastName}`.normalAndLowerCase();
+
+                    // Check if an assistant exists and normalize their first name and last name
+                    const assistantExists = course.assistant !== null;
+                    const assistantFirstName = assistantExists ? course.assistant.first_name.normalAndLowerCase() : "";
+                    const assistantLastName = assistantExists ? course.assistant.last_name.normalAndLowerCase() : "";
+                    const assistantFullName = `${assistantFirstName}${assistantLastName}`.normalAndLowerCase();
+
+                    // Check if any of the fields match the query
+                    return (
+                        courseCode.includes(query) ||
+                        courseName.includes(query) ||
+                        lecturerFirstName.includes(query) ||
+                        lecturerLastName.includes(query) ||
+                        lecturerFullName.includes(query) ||
+                        assistantFirstName.includes(query) ||
+                        assistantLastName.includes(query) ||
+                        assistantFullName.includes(query)
+                    );
+                });
             },
-
-
-
-
-
-
-
-            showDeleteModal(courseId){ 
+            showDeleteModal(course){ 
                 Swal.fire({
                     title: 'Are you sure?',
-                    text: "You won't be able to revert this!",
+                    html: `You are going to delete <strong>${course.code}-${course.section_order}</strong> appointment!`,
                     icon: 'warning',
                     showCancelButton: true,
                     confirmButtonColor: '#3085d6',
@@ -181,14 +170,15 @@
                     confirmButtonText: 'Yes, delete it!'
                 }).then((result) => {
                     if (result.isConfirmed) {
-                        axios.delete('course_appointment/'+courseId)
+                        axios.delete('course_appointment/'+course.id)
                         .then(response => {
                             Swal.fire({
                                 toast: true,
                                 position: 'top-end',
-                                timer: 2000,
+                                timer: 3000,
                                 timerProgressBar: true,
                                 showConfirmButton: false,
+                                background: '#e6ffe6',
                                 title: response.data.title,
                                 icon: response.data.type,
                             })

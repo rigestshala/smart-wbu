@@ -23,6 +23,7 @@ return new class extends Migration
             $table->string('address_city', 50)->nullable();
             $table->smallInteger('address_country_id')->unsigned()->nullable();
             $table->string('contact_number', 30)->nullable();
+            $table->enum('type', ['residence', 'permanent']);
 
             $table->timestamps();
             $table->softDeletes();

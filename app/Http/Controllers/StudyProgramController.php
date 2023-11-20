@@ -30,8 +30,9 @@ class StudyProgramController extends Controller
         $semesters = range(1, $semester_count);
         $semesters[] = 0;
 
+        // dd($studyProgram->curricula->courses);
+
         $semesterCourses = $studyProgram->curricula->courses->sortBy('code')->groupBy('pivot.semester');
-        // dd($semesterCourses);
         // $electiveCourses = CurriculaDefinitionVersionCourse::query()
         //     ->where('curricula_definition_version_id', $studyProgram->curricula->id)
         //     ->whereNull('course_definition_version_id')

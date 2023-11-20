@@ -4,10 +4,11 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class PersonnelLanguageInfo extends Model
 {
-    use HasFactory;
+    use HasFactory, SoftDeletes;
 
     public static $level = ['A1','A2', 'B1', 'B2', 'C1', 'C2'];
 

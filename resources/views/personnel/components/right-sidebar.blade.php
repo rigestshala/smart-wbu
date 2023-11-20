@@ -28,37 +28,27 @@
         'education' =>[
             'label' => 'Education',
             'icon' => 'academic-cap',
-            'fields' => [
-               
-            ]
+            'fields' => array_keys($errors->get('education.*')),
         ],
         'training' =>[
             'label' => 'Trainings',
             'icon' => 'file-certificate',
-            'fields' => [
-               
-            ]
+            'fields' => array_keys($errors->get('training.*')),
         ],
         'language' =>[
             'label' => 'Languages',
             'icon' => 'translate-2',
-            'fields' => [
-               
-            ]
+            'fields' => array_keys($errors->get('language.*')),
         ],
         'appointments' =>[
             'label' => 'Appointments',
             'icon' => 'evaluate',
-            'fields' => [
-               
-            ]
+            'fields' => array_keys($errors->get('appointment.*')),
         ],
         'publications' =>[
             'label' => 'Publications',
             'icon' => 'newspaper',
-            'fields' => [
-               
-            ]
+            'fields' => array_keys($errors->get('publication.*')),
         ],
         'contact' =>[
             'label' => 'Contact',

@@ -6,10 +6,14 @@ use App\Models\Personnel;
 use App\Services\PhotoSaverService;
 use Illuminate\Support\Facades\DB;
 use App\Models\Student;
-use Illuminate\Validation\Rule;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use Illuminate\Support\Arr;
 use App\Http\Requests\PersonnelPostRequest;
+use App\Models\PersonnelContact;
+use App\Models\PersonnelCourse;
+use App\Models\PersonnelRole;
+use App\Models\SchoolUnit;
 use App\Models\StudentAdvisor;
 use Illuminate\Support\Facades\Storage;
 
@@ -62,7 +66,7 @@ class PersonnelController extends Controller
 
         $documentTypes = DB::table('personnel_document_types')->select('id', 'name')->get();
 
-        $pubTypes = DB::table('publication_types')->select('id', 'type')->get();
+        $pubTypes = DB::table('publication_types')->select('id', 'type', 'code')->get();
 
         $education = [];
         $trainings = [];
@@ -70,9 +74,9 @@ class PersonnelController extends Controller
         $publications = [];
         $appointments = [];
 
-        $personnelPositions = \DB::table('personnel_roles')->get()->groupBy('type');
+        $personnelPositions = PersonnelRole::all()->groupBy('type');
 
-        $schoolUnits = \DB::table('school_units')->get()->groupBy('type');  
+        $schoolUnits = SchoolUnit::all()->groupBy('type');  
 
         return view('personnel.create', compact(
             'countries', 'nationalities', 'titleOptions', 'documentTypes', 'education', 'trainings', 'languages',
@@ -81,52 +85,68 @@ class PersonnelController extends Controller
 
     public function store(PersonnelPostRequest $request, PhotoSaverService $photoSaverService)
     {
-        // $this->validatePersonnel();
+        // Start a database transaction
+        DB::beginTransaction();
 
-        // dd($request->input());
+        try{
+            $personnelData = $request->input();
 
-        $personnelData = $request->input();
-
-        $photo = $request->file('photo');
-
-        $photoSaverService->setAccountType('personnel')
-            ->setPhoto($photo)
-            ->save();
-
-        $personnelData['photo'] = $photoSaverService->getPhotoName();
-
-        $personnel = Personnel::create($personnelData);
-
-        $documentTypes = DB::table('personnel_document_types')->select('id', 'name')->get();
-        foreach ($documentTypes as $key => $documentType) {
-            $personnel->documents()->create(['document_type_id' => $documentType->id]);
-        }
-
-        $documents = $request->input('document');
-        if ($documents) {
-            foreach ($documents as $key => $value) {
-                $personnel->documents()->where('document_type_id', $key)->update(['exists' => true]);
+            if ($request->hasFile('photo')) {
+                $request->validate([
+                    'photo' => 'image|mimes:jpeg,png,jpg,gif|max:2048',
+                ]);
+    
+                $photoSaverService
+                    ->setAccountType('personnel')
+                    ->setPhoto($request->file('photo'))
+                    ->save();
+    
+                $personnelData['photo'] = $photoSaverService->getPhotoName();
             }
+
+            $personnel = Personnel::create($personnelData);
+
+            $documents = $request->input('document');
+            if ($documents) {
+                foreach ($documents as $key => $value) {
+                    $personnel->documents()->where('document_type_id', $key)->update(['exists' => true]);
+                }
+            }
+
+            // Create education, training, languages, appointments, publications
+            $personnel->education()->createMany($request->input('education', []));
+            $personnel->trainings()->createMany($request->input('training', []));
+            $personnel->languages()->createMany($request->input('language', []));
+            $personnel->appointments()->createMany($request->input('appointment', []));
+            $personnel->publications()->createMany($request->input('publication', []));
+            
+            $contactData = [];
+            $residenceContact = $request->input('contact');
+            $residenceContact['type'] = 'residence';
+            $permanentContact = [
+                "address_country_id" => $residenceContact['address_country_id'],
+                "type" => 'permanent',
+            ];
+            
+            $contactData[] = $residenceContact;
+            $contactData[] = $permanentContact;
+
+            $personnel->contacts()->createMany($contactData);
+
+            // Commit the transaction
+            DB::commit();
+
+            return redirect()->route('personnel.show', $personnel->id)
+                ->with('status', ['type' => 'success', 'title' => 'Created successfully!']);
+
+        } catch (\Exception $e) {
+
+            Log::error('Error in store method: ' . $e->getMessage());
+            // Something went wrong, rollback the transaction
+            DB::rollback();
+    
+            return back()->with('status', ['type' => 'error', 'title' => 'Error 4376376. Contact IT!']);
         }
-
-
-        $education = $request->input('education');
-        $training = $request->input('training');
-        $language = $request->input('language');
-        $appointment = $request->input('appointment');
-        $publication = $request->input('publication');
-        $contact = $request->input('contact');
-
-        $personnel->education()->createMany($education);
-        $personnel->trainings()->createMany($training);
-        $personnel->languages()->createMany($language);
-        $personnel->appointments()->createMany($appointment);
-        $personnel->publications()->createMany($publication);
-        $personnel->contact()->create($contact);
-
-
-        return redirect()->route('personnel.index')
-            ->with('status', ['type' => 'success', 'title' => 'Created successfully!']);
     }
 
     public function show($id)
@@ -140,17 +160,17 @@ class PersonnelController extends Controller
 
         $documentTypes = DB::table('personnel_document_types')->select('id', 'name')->get();
 
-        $education = $personnel->education()->whereNull('deleted_at')->orderByDesc('year_completed')->get();
+        $education = $personnel->education()->whereNull('deleted_at')->orderBy('id')->get();
 
-        $trainings = $personnel->trainings()->whereNull('deleted_at')->orderByDesc('year_completed')->get();
+        $trainings = $personnel->trainings()->whereNull('deleted_at')->orderBy('id')->get();
 
-        $languages = $personnel->languages()->whereNull('deleted_at')->orderByDesc('created_at')->get();
+        $languages = $personnel->languages()->whereNull('deleted_at')->orderBy('id')->get();
 
-        $publications = $personnel->publications()->whereNull('deleted_at')->orderByDesc('created_at')->get();
+        $publications = $personnel->publications()->whereNull('deleted_at')->orderBy('id')->get();
 
-        $pubTypes = DB::table('publication_types')->select('id', 'type')->get();
+        $pubTypes = DB::table('publication_types')->select('id', 'type', 'code')->get();
 
-        $appointments = $personnel->appointments()->active()->whereNull('deleted_at')->orderByDesc('id')->get();
+        $appointments = $personnel->appointments()->active()->whereNull('deleted_at')->orderBy('id')->get();
         // dd($appointments);
 
         $personnelPositions = \DB::table('personnel_roles')->get()->groupBy('type');
@@ -173,75 +193,109 @@ class PersonnelController extends Controller
 
     public function update(PersonnelPostRequest $request, PhotoSaverService $photoSaverService, $id)
     {
-        // $this->validatePersonnel($id);
-        // dd($request->except(['education', 'training', 'language', 'appointment', 'publications', 'contact']));
+        // Start a database transaction
+        DB::beginTransaction();
 
-        $personnel = Personnel::findOrFail($id);
+        try {
+            $personnel = Personnel::findOrFail($id);
 
-        $documents = $request->input('document');
+            // Set all documents for the personnel to 'exists' false
+            $personnel->documents()->update(['exists' => false]);
 
-        if ($documents) {
-            foreach ($documents as $documentId => $document) {
-                $personnel->documents()->where('document_type_id', $documentId)->update(['exists' => true]);
+            $documents = $request->input('document');
+
+            if ($documents) {
+                foreach ($documents as $documentId => $document) {
+                    // Update the selected documents to 'exists' true
+                    $personnel->documents()->where('document_type_id', $documentId)->update(['exists' => true]);
+                }
             }
+
+
+            $personnelData = $request->except(['education', 'training', 'language', 'appointment', 'publications', 'contact']);
+
+            $hasFile = $request->hasFile('photo');
+            $photo = $request->file('photo');
+
+            if ($personnel->photo) {
+                // Delete the old photo if it exists
+                Storage::disk('local')->delete('photos/personnel/orig/' . $personnel->photo);
+            }
+            
+            if ($hasFile) {
+                // Validate that the uploaded file is an image
+                $request->validate([
+                    'photo' => 'image|mimes:jpeg,png,jpg,gif|max:2048',
+                ]);
+            
+                // Save the new photo
+                $photoSaverService
+                    ->setAccountType('personnel')
+                    ->setPhoto($photo)
+                    ->save();
+            
+                // Update the personnel data with the new photo name
+                $personnelData['photo'] = $photoSaverService->getPhotoName();
+            }
+            
+            $personnel->update($personnelData);
+
+            //education tab update
+            $data = $request->input('education');
+            // dd($data);
+            $this->updateRelationship($personnel, $data, 'education');
+
+            //trainings tab update
+            $data = $request->input('training');
+            $this->updateRelationship($personnel, $data, 'trainings');
+
+            //language tab update
+            $data = $request->input('language');
+            $this->updateRelationship($personnel, $data, 'languages');
+
+            //appointment tab update
+            $data = $request->input('appointment');
+            if ($data) {
+                foreach ($data as &$d) {
+                    $d['personnel_id'] = $personnel->id;
+                }
+            }
+            // dd($data);
+            $this->updateRelationship($personnel, $data, 'appointments');
+
+            //publications tab update
+            $data = $request->input('publication');
+            $this->updateRelationship($personnel, $data, 'publications');
+
+            $contactData = $request->input('contact');
+            PersonnelContact::where('personnel_id', $personnel->id)->where('type', 'residence')->first()->update($contactData); // for inverter
+            // $personnel->contact()->update($contactData);
+
+            DB::commit();
+
+            return redirect()->route('personnel.show', $id)
+                ->with('status', ['type' => 'success', 'title' => 'Updated successfully!']);
+        } catch (\Exception $e) {
+            Log::error('Error in update method: ' . $e->getMessage());
+            // Something went wrong, rollback the transaction
+            DB::rollback();
+    
+            return back()->with('status', ['type' => 'error', 'title' => 'Error 976473. Contact IT!']);
         }
-
-
-        $personnelData = $request->except(['education', 'training', 'language', 'appointment', 'publications', 'contact']);
-
-        $hasFile = $request->hasFile('photo');
-        $photo = $request->file('photo');
-
-        if ($personnel->photo) {
-            // Delete the old photo if it exists
-            Storage::disk('local')->delete('photos/personnel/orig/' . $personnel->photo);
-        }
-        
-        if ($hasFile) {
-            // Validate that the uploaded file is an image
-            $request->validate([
-                'photo' => 'image|mimes:jpeg,png,jpg,gif|max:2048',
-            ]);
-        
-            // Save the new photo
-            $photoSaverService
-                ->setAccountType('personnel')
-                ->setPhoto($photo)
-                ->save();
-        
-            // Update the personnel data with the new photo name
-            $personnelData['photo'] = $photoSaverService->getPhotoName();
-        }
-        
-        $personnel->update($personnelData);
-
-        //education tab update
-        $data = $request->input('education');
-        $this->updateRelationship($personnel, $data, 'education');
-
-        //trainings tab update
-        $data = $request->input('training');
-        $this->updateRelationship($personnel, $data, 'trainings');
-
-        //language tab update
-        $data = $request->input('language');
-        $this->updateRelationship($personnel, $data, 'languages');
-
-        //appointment tab update
-        $data = $request->input('appointment');
-        // dd($data);
-        $this->updateRelationship($personnel, $data, 'appointments');
-
-        //publications tab update
-        $data = $request->input('publication');
-        $this->updateRelationship($personnel, $data, 'publications');
-
-        $contactData = $request->input('contact');
-        $personnel->contact()->update($contactData);
-
-        return redirect()->route('personnel.show', $id)
-            ->with('status', ['type' => 'success', 'title' => 'Updated successfully!']);
     }
+    
+    public function coursesOverYears(Personnel $personnel)
+    {
+        $courses = $personnel->allCourses()->get();
+
+        foreach ($courses as $course) {
+            $personnelRole = PersonnelCourse::where('course_id', $course->id)->where('personnel_id', $personnel->id)->first()->role_type;
+            $course['personnel_role'] = $personnelRole;
+        }
+    
+        return view('personnel.courses_over_years', compact('personnel','courses'));
+    }
+
 
     public function getAdvisorStudents()
     {
@@ -282,43 +336,59 @@ class PersonnelController extends Controller
         $itemsToDelete = $itemsInDb->diff($itemsToUpdate);
 
         $personnel->{$relationshipName}()->whereIn('id', $itemsToDelete)->delete();
+        // $personnel->{$relationshipName}()->whereIn('id', $itemsToDelete)->update(['deleted_at', now()]);
 
         foreach ($relationshipData as $rel) {
             $personnel->{$relationshipName}()->updateOrCreate(Arr::only($rel, 'id'), $rel);
         }
     }
 
+    // private function updateRelationship(Student $student, $data, string $relationshipName)
+    // {
+    //     $relationshipData = $data ?? [];
 
-    private function validatePersonnel($id = null)
-    {
-        $this->validate(request(), [
-            'title' => ['required', 'min:1', 'max:255', Rule::in(array_values(Personnel::$title))],
-            'first_name' => 'required|min:1|max:255',
-            'last_name' => 'required|min:1|max:255',
-            'father_name' => 'required|min:1|max:255',
-            'birthdate' => 'required|date',
-            'birthplace_city' => 'required|min:1|max:255',
-            'birthplace_country_id' => 'required|min:1|max:255|exists:countries,id',
-            'gender' => ['required', Rule::in(array_keys(Personnel::$gender))],
-            'photo' => ($id === null) ? 'required' : '',
-            'id_document_type' => ['required', Rule::in(array_keys(Personnel::$document))],
-            'id_personal_number' => 'min:1|max:255',
-            'security_number' => 'min:1|max:255',
-            'employment_type' => 'required',
-            'internal_phone' => 'min:1|max:255',
-            'email' => ['required', 'string', 'email', 'max:255', Rule::unique('personnel')->ignore($id),],
-            'office_number' => 'required',
-            'citizenship' => 'required|exists:countries,id',
-            'second_citizenship' => 'exists:countries,id',
+    //     $itemsInDb = $student->{$relationshipName}()->pluck('id');
+    //     $itemsToUpdate = collect($relationshipData)->pluck('id');
+    //     $itemsToDelete = $itemsInDb->diff($itemsToUpdate);
 
-            // 'education.degree.*' => ['required', 'min:1', 'max:255', Rule::in( array_keys( PersonnelEducationInfo::$degree) )],
-            // 'education.is_ongoing.*' => ['required', Rule::in(array_keys(PersonnelEducationInfo::$is_ongoing))],
-            // 'education.year_completed.*' => 'required',
-            // 'education.university.*' => 'required|string|min:1|max:100',
-            // 'education.faculty.*' => 'required|string|min:1|max:100',
-            // 'education.department.*' => 'required|string|min:1|max:100',
-            // 'education.program.*' => 'required|string|min:1|max:100',
-            // 'education.country_id.*' => 'required|min:1|max:255|exists:countries,id',
-        ]);
-    }
+    //     $student->{$relationshipName}()->whereIn('id', $itemsToDelete)->delete();
+
+    //     foreach ($relationshipData as $rel) {
+    //         $student->{$relationshipName}()->updateOrCreate(Arr::only($rel, 'id'), $rel);
+    //     }
+    // }
+
+
+    // private function validatePersonnel($id = null)
+    // {
+    //     $this->validate(request(), [
+    //         'title' => ['required', 'min:1', 'max:255', Rule::in(array_values(Personnel::$title))],
+    //         'first_name' => 'required|min:1|max:255',
+    //         'last_name' => 'required|min:1|max:255',
+    //         'father_name' => 'required|min:1|max:255',
+    //         'birthdate' => 'required|date',
+    //         'birthplace_city' => 'required|min:1|max:255',
+    //         'birthplace_country_id' => 'required|min:1|max:255|exists:countries,id',
+    //         'gender' => ['required', Rule::in(array_keys(Personnel::$gender))],
+    //         'photo' => ($id === null) ? 'required' : '',
+    //         'id_document_type' => ['required', Rule::in(array_keys(Personnel::$document))],
+    //         'id_personal_number' => 'min:1|max:255',
+    //         'security_number' => 'min:1|max:255',
+    //         'employment_type' => 'required',
+    //         'internal_phone' => 'min:1|max:255',
+    //         'email' => ['required', 'string', 'email', 'max:255', Rule::unique('personnel')->ignore($id),],
+    //         'office_number' => 'required',
+    //         'citizenship' => 'required|exists:countries,id',
+    //         'second_citizenship' => 'exists:countries,id',
+
+    //         // 'education.degree.*' => ['required', 'min:1', 'max:255', Rule::in( array_keys( PersonnelEducationInfo::$degree) )],
+    //         // 'education.is_ongoing.*' => ['required', Rule::in(array_keys(PersonnelEducationInfo::$is_ongoing))],
+    //         // 'education.year_completed.*' => 'required',
+    //         // 'education.university.*' => 'required|string|min:1|max:100',
+    //         // 'education.faculty.*' => 'required|string|min:1|max:100',
+    //         // 'education.department.*' => 'required|string|min:1|max:100',
+    //         // 'education.program.*' => 'required|string|min:1|max:100',
+    //         // 'education.country_id.*' => 'required|min:1|max:255|exists:countries,id',
+    //     ]);
+    // }
 }

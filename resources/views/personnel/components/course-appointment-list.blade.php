@@ -18,13 +18,28 @@
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-gray-200 bg-white">
-                        <template x-for="(course, key) in $store.courseAppointments">
+                        <template x-if="filteredCourses.length === 0 && query != ''">
+                            <tr>
+                                <td colspan="8"> 
+                                    <div class="flex items-center p-4 m-4 text-sm text-yellow-800 border border-yellow-300 rounded-lg bg-yellow-50 dark:bg-gray-800 dark:text-yellow-300 dark:border-yellow-800" role="alert">
+                                        <svg class="flex-shrink-0 inline w-4 h-4 mr-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
+                                          <path d="M10 .5a9.5 9.5 0 1 0 9.5 9.5A9.51 9.51 0 0 0 10 .5ZM9.5 4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM12 15H8a1 1 0 0 1 0-2h1v-3H8a1 1 0 0 1 0-2h2a1 1 0 0 1 1 1v4h1a1 1 0 0 1 0 2Z"/>
+                                        </svg>
+                                        <span class="sr-only">Info</span>
+                                        <div>
+                                          <span x-html="'No course appointed found with <strong><em>' + query + '</em></strong>'"></span>.
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        </template>
+                        <template x-for="(course, key) in filteredCourses">
                             <tr>
                                 <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-900" x-text="key+1"></td>
                                 <td class="whitespace-nowrap py-4 px-2 text-sm" x-text="course.code"></td>
                                 <td class="whitespace-nowrap py-4 pl-5 pr-3 text-sm" x-text="course.section_order"></td>
                                 <td class="whitespace-nowrap px-2 py-4 text-sm text-gray-500">
-                                    <span class="inline-flex rounded-full bg-green-100 px-2 text-xs font-semibold leading-5 text-green-800" x-text="course.startYear"></span>
+                                    <span class="inline-flex rounded-full bg-green-100 px-2 text-xs font-semibold leading-5 text-green-800" x-text="course.version.start_year"></span>
                                 </td>
                                 <td class="whitespace-nowrap py-4 text-sm sm:pl-5">
                                     <div class="font-medium text-gray-900" x-text="course.name"></div>
@@ -41,7 +56,7 @@
                                         </template>
                                     </div>
                                     <div class="ml-4">
-                                        <div class="font-medium text-gray-900" x-text="course.lecturer?.fullName"></div>
+                                        <div class="font-medium text-gray-900" x-text="course.lecturer?.first_name +' '+ course.lecturer?.last_name"></div>
                                         <div class="text-gray-500" x-text="course.lecturer?.email"></div>
                                     </div>
                                     </div>
@@ -57,20 +72,20 @@
                                         </template>
                                     </div>
                                     <div class="ml-4">
-                                        <div class="font-medium text-gray-900" x-text="course.assistant ? course.assistant.fullName : '------- ----'"></div>
+                                        <div class="font-medium text-gray-900" x-text="course.assistant ? course.assistant.first_name +' '+ course.assistant.last_name : '------- ----'"></div>
                                         <div class="text-gray-500" x-text="course.assistant ? course.assistant.email : '--------------'"></div>
                                     </div>
                                     </div>
                                 </td>
                                 <td class="relative whitespace-nowrap py-4 pl-3 pr-4 text-right font-medium sm:pr-6">
                                     <div class="flex items-baseline justify-end space-x-2">
-                                            <button x-on:click="showDeleteModal(course.id)" type="button" class="text-red-600 hover:text-red-900">
+                                            <button x-on:click="showDeleteModal(course)" type="button" class="text-red-600 hover:text-red-900">
                                                 @svg('icons/trash')
                                             </button>                                   
 
-                                            <button x-on:click="showEditModal(course)" type="button" class="text-orange-600 hover:text-orange-900">
+                                            {{-- <button x-on:click="showEditModal(course)" type="button" class="text-orange-600 hover:text-orange-900">
                                                 @svg('icons/edit')
-                                            </button>
+                                            </button> --}}
                                         </div>
                                     </div>
                                 </td>

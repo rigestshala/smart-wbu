@@ -31,30 +31,31 @@
     loading: false,
     createAppointment() {
         this.loading = true,
+        console.log(this.$store)
         axios.post('{{ route('course.appointment.store') }}', {
             lecturer_id: this.$store.selectedLecturer?.id,
             assistant_id: this.$store.selectedAssistant?.id,
-            course_version_id: this.$store.selected?.id
+            course_version_id: this.$store.selectedCourseVersionId
         }).then(res => {
             this.loading = false;
-            this.$store.selected = new Object(); 
 
+            this.$store.selected = new Object()
             this.$store.selectedLecturer = new Object()
             this.$store.selectedAssistant = new Object()
 
             this.$store.courseAppointments = res.data.appointments;
             Swal.fire({
                 toast: true,
-                position: 'top-right',
-                iconColor: 'green',
+                position: 'top-end',
+                icon: 'success',
                 customClass: {
                     popup: 'colored-toast'
                 },
-                timer: 2000,
-                timerProgressBar: true,
                 showConfirmButton: false,
+                timer: 3000,
+                timerProgressBar: true,
+                background: '#e6ffe6',
                 title: 'Added Successfully',
-                icon: 'success',
             })
         }).catch(error => {
             this.loading = false,
@@ -98,22 +99,21 @@
             <div class="md:col-span-2">
                 <form action="{{ route('course.appointment.store') }}" method="POST" class="space-y-2">
                     @csrf
-
-                    <div x-data="{}">
-                        <input type="hidden" name="lecturer_id" x-bind:value="$store.selectedLecturer?.id">
-                        <input type="hidden" name="assistant_id" x-bind:value="$store.selectedAssistant?.id">
-                    </div>
                     
                     <div x-data="{
                             init(){
-                                this.$watch('selectedCourseDefinition', (cd) => {
+                                this.$watch('selectedCourseDefinition', (courseDefinition) => {
                                     filteredCourseVersions = this.options.courseVersions.filter(c => {
-                                        return c.code == cd?.code
+                                        return c.code == courseDefinition?.code
                                     }).reverse();
 
-                                    this.selectedCourseVersionId = filteredCourseVersions.find(cv => cv.start_year = cd.start_year)?.id
+                                    this.selectedCourseVersionId = filteredCourseVersions.find(cv => cv.start_year === courseDefinition.start_year)?.id
                                     this.filteredCourseVersions = filteredCourseVersions;
-                                }) 
+                                    this.$store.selectedCourseVersionId = this.selectedCourseVersionId;
+                                })
+                                this.$watch('selectedCourseVersion', (ver) => {
+                                    this.$store.selectedCourseVersionId = ver?.id;
+                                })
                             },
                             options: {
                                 label: '',
@@ -123,16 +123,16 @@
                                 courses: {{ Js::from($courses) }},
                                 courseVersions: {{ Js::from($courseVersions) }},
                                 get items(){
-                                    return this.courses.map(c => ({label: `${c.code}`, id: c.id}))
+                                    return Object.values(this.courses).map(c => ({label: `${c?.code}`, id: c?.id}))
                                 },
                             },
                             selectedCourseVersionId: null,
                             get selectedCourseDefinition(){
                                 const storeName = this.options.selectedId
-                                return this.options.courses.find(c => c.id == Alpine.store( storeName )?.id)
+                                return this.options.courses.find(c => c?.id == Alpine.store( storeName )?.id)
                             },
                             get selectedCourseVersion(){
-                                return this.options.courseVersions.find(c => c.id == this.selectedCourseVersionId)
+                                return this.options.courseVersions.find(c => c?.id == this.selectedCourseVersionId)
                             },
                             filteredCourseVersions: []
                         }" x-cloak>
@@ -147,16 +147,17 @@
                                 </div>
                             </div>
                 
-                       <div class="col-span-8 sm:col-span-4 lg:col-span-2">
-                                <select id="course_version" name="course_version_id" autocomplete="off" class="block w-full py-2 px-3 border border-gray-300 bg-white rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
-                                    x-model="selectedCourseVersionId">
-                                    <template x-if="!selectedCourseDefinition">
-                                        <option selected disabled>No course selected yet</option>
-                                    </template>
-                                    <template x-for="courseVersion in filteredCourseVersions">
-                                        <option x-bind:value="courseVersion.id" x-text="courseVersion.start_year"></option>
-                                    </template>
-                                </select>
+                            <div class="col-span-8 sm:col-span-4 lg:col-span-2">
+                                {{-- <span x-text="JSON.stringify($store.selected?.id)"></span> --}}
+                                    <select id="course_version" name="course_version_id" autocomplete="off" class="block w-full py-2 px-3 border border-gray-300 bg-white rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+                                        x-model="selectedCourseVersionId">
+                                        <template x-if="!selectedCourseDefinition">
+                                            <option selected>No course selected yet</option>
+                                        </template>
+                                        <template x-for="courseVersion in filteredCourseVersions">
+                                            <option x-bind:value="courseVersion.id" x-text="courseVersion.start_year"></option>
+                                        </template>
+                                    </select>
                             </div>
 
                             <div class="col-span-8 sm:col-span-8 lg:col-span-4 mb-2">
@@ -177,7 +178,7 @@
                                         lecturers: {{ Js::from($lecturers) }},
                                         selectedId: 'selectedLecturer',
                                         get items(){
-                                            return this.lecturers.map(l => ({label: `${l.first_name} ${l.last_name}`, id: l.id}))
+                                            return Object.values(this.lecturers).map(l => ({label: `${l.first_name} ${l.last_name}`, id: l.id}))
                                         }
                                     }
                                 }">
@@ -195,7 +196,7 @@
                                         lecturers: {{ Js::from($lecturers) }},
                                         selectedId: 'selectedAssistant',
                                         get items(){
-                                            return this.lecturers.map(l => ({label: `${l.first_name} ${l.last_name}`, id: l.id}))
+                                            return Object.values(this.lecturers).map(l => ({label: `${l.first_name} ${l.last_name}`, id: l.id}))
                                         }
                                     }
                                 }">
@@ -237,10 +238,11 @@
 @push('scripts')
     <script>
         document.addEventListener('alpine:init', () => {
-            // Alpine.store('options.selected', new Object())
+            Alpine.store('options.selected', new Object())
             Alpine.store('selected', new Object())
+            Alpine.store('selectedCourseVersionId', new Object())
             Alpine.store('selectedAssistant', new Object())
-            Alpine.store('courseAppointments', {{ Js::from($semesterCourses) }})
+            Alpine.store('courseAppointments', {{ Js::from($courseAppointments) }})
             Alpine.store('selectedLecturer', new Object())
             Alpine.store('loading', true)
 

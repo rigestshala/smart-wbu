@@ -35,7 +35,7 @@ class TransferDataToOldBisProvider extends ServiceProvider
                \Log::build([
                     'driver' => 'single',
                     'path' => storage_path('logs/inverted.log'),
-                  ])->info($query->sql . ' ' . json_encode($query->bindings)) ;         
+                  ])->info($query->sql . ' ' . json_encode($query->bindings));         
                   
                 return;
             }

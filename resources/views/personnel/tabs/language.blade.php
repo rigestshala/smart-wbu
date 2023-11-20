@@ -1,9 +1,8 @@
 <x-card>
 <div x-data="{
-    languages: {{ Js::from($languages) }},
-    addLanguage(){
-        this.languages.unshift(
-            {
+        languages: {{ Js::from(old('language') ?? $languages) }},
+        addLanguage(){
+            const newLanguage = {
                 id: null,
                 name: '',
                 is_main: '',
@@ -11,15 +10,14 @@
                 exam_type: '',
                 score: '',
                 newLanguage: true,
-            }
-        );
-    },
-    removeLanguage(lang){
-        let position = this.languages.indexOf(lang);
-        this.languages.splice(position, 1);
-    }
-}">
-
+            };
+            this.languages.push(newLanguage);
+        },
+        removeLanguage(lang){
+            let position = this.languages.indexOf(lang);
+            this.languages.splice(position, 1);
+        }
+    }">
     <div class="px-4 py-2 sm:flex sm:items-center border-b border-gray-200">
         <div class="sm:flex-auto">
             <h1 class="text-lg font-semibold leading-6 text-gray-900">Language</h1>
@@ -32,7 +30,7 @@
 
     <div class="p-4 flex flex-col gap-4" >
         <template x-for="(lang, index) in languages">
-            <div x-bind:class="lang.newLanguage ? 'bg-cyan-100' : 'bg-yellow-50'" class="mt-1 justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-md">
+            <div x-bind:class="(lang.newLanguage || !lang.language_id) ? 'bg-cyan-100' : 'bg-yellow-50'" class="mt-1 justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-md">
                 @include('personnel.tabs.modals.language')
             </div>
         </template>
