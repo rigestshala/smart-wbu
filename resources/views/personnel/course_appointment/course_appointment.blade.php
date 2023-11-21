@@ -180,6 +180,7 @@
                                 showConfirmButton: false,
                                 background: '#e6ffe6',
                                 title: response.data.title,
+                                text: response.data.text,
                                 icon: response.data.type,
                             })
                             this.$store.courseAppointments =  response.data.appointments

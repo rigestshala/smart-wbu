@@ -16,6 +16,7 @@ class PersonnelCourseConnectorInv extends ConnectorInv
             'personnel_id' => 'personnel_id',
             'role_type' => ['role_type', fn($r) => $r == 'lecturer' ? 1 : 2],
             'deleted_at' => $this->trueIsNow('deletedflag'),
+            'created_at' => ['semester_id', fn($x) => app('currentSemester')->id],
         ];
     }
 }
