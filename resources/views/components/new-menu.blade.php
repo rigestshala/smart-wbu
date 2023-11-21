@@ -163,7 +163,7 @@
                     </a>
                 @endcan
                 
-                @can('_finance')
+                @can('lecturer')
                     @if (\Auth::user()->person->courses->isNotEmpty())
                         <a href="{{ route('course.index') }}"
                             class="{{ request()->routeIs('course*') ?
@@ -185,57 +185,59 @@
                 @endcan
 
                 @can('human_resources')
-                <a href="{{ route('personnel.index') }}"
-                    class="{{ request()->routeIs('personnel*') ?
-                    'text-gray-300 bg-slate-800 hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-lg':
-                    'text-gray-300 bg-slate-900 hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-lg'}}">
-                    @svg('icons/users', 'text-gray-400 group-hover:text-gray-300 mr-4 flex-shrink-0 h-6 w-6')
-                    Personnel
-                </a>
-                <a href="{{ route('semester.index') }}"
-                    class="{{ request()->routeIs('personnel*') ?
-                    'text-gray-300 bg-slate-800 hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-lg':
-                    'text-gray-300 bg-slate-900 hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-lg'}}">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="text-gray-400 group-hover:text-gray-300 mr-4 flex-shrink-0 h-6 w-6">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-9.75 0h9.75" />
-                    </svg>
-                    Semesters
-                </a>
-
-                <a href="{{ route('programs') }}" class="text-gray-300 bg-slate-900 hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-lg">
-                    @svg('icons/newspaper' , 'text-gray-400 group-hover:text-gray-300 mr-4 flex-shrink-0 h-6 w-6')
-                    Curricula
-                </a>
-
-                <a href="{{ route('advisors') }}" class="{{ request()->routeIs('advisors*') ?
-                    'text-gray-300 bg-slate-800 hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-lg':
-                    'text-gray-300 bg-slate-900 hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-lg'}}">
-                    @svg('icons/academic-cap', 'text-gray-400 group-hover:text-gray-300 mr-4 flex-shrink-0 h-6 w-6')
-                    Advisors
-                </a>
-
-                <a href="{{ route('fees.academicYears') }}" class="text-gray-300 bg-slate-900 hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-lg">
-                    @svg('icons/money' , 'text-gray-400 group-hover:text-gray-300 mr-3 flex-shrink-0 h-6 w-6')
-                    Fees
-                </a>
-                <a href="{{ route('course.appointment') }}" class="text-gray-300 bg-slate-900 hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-lg">
-                    @svg('icons/book-open' , 'text-gray-400 group-hover:text-gray-300 mr-3 flex-shrink-0 h-6 w-6')
-                    Course Appointments
-                </a>
-
-                @if (!empty(app('courseRegistration')) && app('courseRegistration') == ['registration'])
-                <a href="{{ route('course.registration.index') }}" class="text-gray-300 bg-slate-900 hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-lg">
-                    @svg('icons/book-open' , 'text-gray-400 group-hover:text-gray-300 mr-3 flex-shrink-0 h-6 w-6')
-                    Course Appointments
-                </a>
-                @endif
-                @if (!empty(app('courseRegistration')) && app('courseRegistration') == ['add_drop'])
-                <a href="{{ route('course.addDrop.index') }}" class="text-gray-300 bg-slate-900 hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-lg">
-                    @svg('icons/book-open' , 'text-gray-400 group-hover:text-gray-300 mr-3 flex-shrink-0 h-6 w-6')
-                    Add and Drop
-                </a>
-                @endif
+                    <a href="{{ route('personnel.index') }}"
+                        class="{{ request()->routeIs('personnel*') ?
+                        'text-gray-300 bg-slate-800 hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-lg':
+                        'text-gray-300 bg-slate-900 hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-lg'}}">
+                        @svg('icons/users', 'text-gray-400 group-hover:text-gray-300 mr-4 flex-shrink-0 h-6 w-6')
+                        Personnel
+                    </a>
+                    <a href="{{ route('course.appointment') }}" class="text-gray-300 bg-slate-900 hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-lg">
+                        @svg('icons/book-open' , 'text-gray-400 group-hover:text-gray-300 mr-3 flex-shrink-0 h-6 w-6')
+                        Course Appointments
+                    </a>
                 @endcan
+                @can('_finance')
+                    <a href="{{ route('semester.index') }}"
+                        class="{{ request()->routeIs('personnel*') ?
+                        'text-gray-300 bg-slate-800 hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-lg':
+                        'text-gray-300 bg-slate-900 hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-lg'}}">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="text-gray-400 group-hover:text-gray-300 mr-4 flex-shrink-0 h-6 w-6">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-9.75 0h9.75" />
+                        </svg>
+                        Semesters
+                    </a>
+
+                    <a href="{{ route('programs') }}" class="text-gray-300 bg-slate-900 hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-lg">
+                        @svg('icons/newspaper' , 'text-gray-400 group-hover:text-gray-300 mr-4 flex-shrink-0 h-6 w-6')
+                        Curricula
+                    </a>
+
+                    <a href="{{ route('advisors') }}" class="{{ request()->routeIs('advisors*') ?
+                        'text-gray-300 bg-slate-800 hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-lg':
+                        'text-gray-300 bg-slate-900 hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-lg'}}">
+                        @svg('icons/academic-cap', 'text-gray-400 group-hover:text-gray-300 mr-4 flex-shrink-0 h-6 w-6')
+                        Advisors
+                    </a>
+
+                    <a href="{{ route('fees.academicYears') }}" class="text-gray-300 bg-slate-900 hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-lg">
+                        @svg('icons/money' , 'text-gray-400 group-hover:text-gray-300 mr-3 flex-shrink-0 h-6 w-6')
+                        Fees
+                    </a>
+                    @if (!empty(app('courseRegistration')) && app('courseRegistration') == ['registration'])
+                    <a href="{{ route('course.registration.index') }}" class="text-gray-300 bg-slate-900 hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-lg">
+                        @svg('icons/book-open' , 'text-gray-400 group-hover:text-gray-300 mr-3 flex-shrink-0 h-6 w-6')
+                        Course Appointments
+                    </a>
+                    @endif
+                    @if (!empty(app('courseRegistration')) && app('courseRegistration') == ['add_drop'])
+                    <a href="{{ route('course.addDrop.index') }}" class="text-gray-300 bg-slate-900 hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-lg">
+                        @svg('icons/book-open' , 'text-gray-400 group-hover:text-gray-300 mr-3 flex-shrink-0 h-6 w-6')
+                        Add and Drop
+                    </a>
+                    @endif
+                @endcan
+               
 
                 @can('department_head')
                     <a href="{{ route('dep_head.grades.finalization') }}" class="text-gray-300 bg-slate-900 hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-lg">
@@ -445,7 +447,7 @@
                         Registration statistics
                     </a>
                 @endcan
-                @can('_finance')
+                @can('lecturer')
                     @if (\Auth::user()->person->courses->isNotEmpty())
                         <a href="{{ route('course.index') }}"
                             class="{{ request()->routeIs('course*') ?

@@ -97,7 +97,7 @@ class PersonnelPostRequest extends FormRequest
             'security_number' => 'nullable|min:2|max:100',
             'employment_type' => 'required',
             'internal_phone' => 'nullable|min:2|max:30',
-            'email' => ['required', 'string', 'email', 'max:100', Rule::unique('personnel')->ignore($this->route('personnel')),],
+            'email' => ['required', 'string', 'email', 'max:100'],
             'office_number' => 'max:20',
             'citizenship' => 'required|exists:countries,id',
             'second_citizenship' => 'exists:countries,id',
