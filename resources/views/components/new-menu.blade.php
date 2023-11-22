@@ -163,7 +163,7 @@
                     </a>
                 @endcan
                 
-                @can('lecturer')
+                @can('_finance')
                     @if (\Auth::user()->person->courses->isNotEmpty())
                         <a href="{{ route('course.index') }}"
                             class="{{ request()->routeIs('course*') ?
@@ -447,7 +447,7 @@
                         Registration statistics
                     </a>
                 @endcan
-                @can('lecturer')
+                @can('_finance')
                     @if (\Auth::user()->person->courses->isNotEmpty())
                         <a href="{{ route('course.index') }}"
                             class="{{ request()->routeIs('course*') ?
