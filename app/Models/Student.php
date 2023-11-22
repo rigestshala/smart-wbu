@@ -203,6 +203,14 @@ class Student extends Model
     }
 
     /**
+     * Get the courses that belong to the student for the current semester.
+     */
+    public function getSemesterCoursesAttribute()
+    {
+        return $this->courses->where('semester_id', app('currentSemester')->id);
+    }
+
+    /**
      * All course registrations that belong to the student.
      */
     public function allCourseRegistrations()
