@@ -1,8 +1,13 @@
 <x-card>
     <div class="px-2">
-        <div class="block sm:flex items-center justify-between mx-4 pt-5 space-y-3 sm:space-y-0">
-            <div class="text-sm font-medium text-gray-600">Textbooks (Literatura e detyrueshme)</div>
-            <div id="addTextBookButton"></div>
+        <div class="sm:flex sm:items-center mx-4 pt-5 space-y-3">
+            <div class="sm:flex-auto">
+              <h1 class="text-base font-semibold leading-6 text-gray-900">Textbooks </h1>
+              <p class="text-sm text-gray-700">Literatura e detyrueshme</p>
+            </div>
+            <div class="mt-4 sm:ml-16 sm:mt-0 sm:flex-none">
+                <div id="addTextBookButton"></div>
+            </div>
         </div>
         <div class="p-4 flex flex-col gap-4" 
             x-data="{
@@ -60,14 +65,19 @@
             </template>
             <template x-if="!syllabusLocked">
                 <template x-teleport="#addTextBookButton">
-                    <button type="button" class="cursor-pointer select-none bg-lime-400 hover:bg-lime-500 text-sm text-gray-50 px-2 py-1 rounded" @click="addTextbook()">Add New Textbook</button>
+                    <button type="button" @click="addTextbook()" class="text-white bg-gradient-to-r from-green-400 via-green-500 to-green-600 hover:bg-gradient-to-br focus:ring-4 focus:outline-none focus:ring-green-300 dark:focus:ring-green-800 font-medium rounded-lg text-sm px-3 py-1.5 text-center">Add New Textbook</button>
                 </template>
             </template>
 
-            <div class="block sm:flex items-center justify-between pt-5 space-y-3 sm:space-y-0">
-                <div class="text-sm font-medium text-gray-600">References (Literatura e rekomanduar)</div>
+            <div class="block sm:flex items-center justify-between pt-8 space-y-3 sm:space-y-0">
+                <div class="sm:flex sm:items-center">
+                    <div class="sm:flex-auto">
+                      <h1 class="text-base font-semibold leading-6 text-gray-900">References </h1>
+                      <p class="text-sm text-gray-700">Literatura e rekomanduar</p>
+                    </div>
+                </div>
                 <template x-if="!syllabusLocked">
-                    <button type="button" class="cursor-pointer select-none bg-lime-400 hover:bg-lime-500 text-sm text-gray-50 px-2 py-1 rounded" @click="addReference()">Add New Reference</button>
+                    <button type="button" @click="addReference()" class="text-white bg-gradient-to-r from-green-400 via-green-500 to-green-600 hover:bg-gradient-to-br focus:ring-4 focus:outline-none focus:ring-green-300 dark:focus:ring-green-800 font-medium rounded-lg text-sm px-3 py-1.5 text-center">Add New Reference</button>
                 </template>
             </div>
             <template x-for="(ref, index) in references">

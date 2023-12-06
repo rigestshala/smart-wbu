@@ -97,6 +97,10 @@
                             @svg('icons/credit_card', 'text-gray-400 group-hover:text-gray-300 mr-4 flex-shrink-0 h-6 w-6')
                             Student Cards
                         </a>
+                        <a href="https://bis.beder.edu.al/_report" class="text-gray-300 bg-slate-900 hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-lg">
+                            @svg('icons/chart-bar', 'text-gray-400 group-hover:text-gray-300 mr-4 flex-shrink-0 h-6 w-6')
+                            Raport
+                        </a>
                     </div>
                 @endcan
                 @can('admission')
@@ -163,7 +167,7 @@
                     </a>
                 @endcan
                 
-                @can('_finance')
+                @can('_lecturer')
                     @if (\Auth::user()->person->courses->isNotEmpty())
                         <a href="{{ route('course.index') }}"
                             class="{{ request()->routeIs('course*') ?
@@ -299,58 +303,62 @@
                 </a>
 
                 @can('student_affairs')
-                <div x-data="{
-                    open: true,
-                    studentUri: {{ Js::from(request()->routeIs('student*')) }},
-                    admissionUri: {{ Js::from(request()->routeIs('admissions*')) }},
-                    stayOpen(){
-                        if(this.studentUri || this.admissionUri){
-                            this.open = true;
-                        }else{
-                            this.open = false;
+                    <div x-data="{
+                        open: true,
+                        studentUri: {{ Js::from(request()->routeIs('student*')) }},
+                        admissionUri: {{ Js::from(request()->routeIs('admissions*')) }},
+                        stayOpen(){
+                            if(this.studentUri || this.admissionUri){
+                                this.open = true;
+                            }else{
+                                this.open = false;
+                            }
+                            return this.open;
                         }
-                        return this.open;
-                    }
-                }"
-                x-init="stayOpen()" class="block" x-cloak>
-                    <div class="text-gray-300 bg-slate-900 hover:bg-slate-800 hover:cursor-pointer hover:text-white group flex items-center px-2 text-sm font-medium rounded-lg">
-                        <button x-on:click="open=!open" class="flex flex-grow items-center justify-between py-2">
-                            <div class="flex items-center">
-                                @svg('icons/users', 'text-gray-400 group-hover:text-gray-300 mr-3 flex-shrink-0 h-6 w-6')
-                                <div class="font-semibold">Students</div>
+                    }"
+                    x-init="stayOpen()" class="block" x-cloak>
+                        <div class="text-gray-300 bg-slate-900 hover:bg-slate-800 hover:cursor-pointer hover:text-white group flex items-center px-2 text-sm font-medium rounded-lg">
+                            <button x-on:click="open=!open" class="flex flex-grow items-center justify-between py-2">
+                                <div class="flex items-center">
+                                    @svg('icons/users', 'text-gray-400 group-hover:text-gray-300 mr-3 flex-shrink-0 h-6 w-6')
+                                    <div class="font-semibold">Students</div>
+                                </div>
+                                <span class="bg-slate-700 rounded-md">
+                                    <svg fill="currentColor" viewBox="0 0 20 20" :class="{'rotate-180': open, 'rotate-0': !open}" class="inline w-5 h-5 transition-transform rounded p-0.5 duration-200 transform md:-mt-1"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
+                                </span>
+                            </button>
+                        </div>
+                        <div x-show="open" x-collapse.duration.500ms>
+                            <div class="">
+                                <a href="{{ route('admissions.index') }}"
+                                    class="{{ request()->routeIs('admissions*') ?
+                                    ' text-white bg-slate-900 bg-slate-800 border border-transparent hover:cursor-pointer group flex items-center px-2 py-2 text-sm font-medium rounded-lg my-1' :
+                                    'text-gray-300 bg-slate-900 hover:bg-slate-800 hover:cursor-pointer hover:text-white group flex items-center px-2 py-2 text-sm font-medium rounded-lg my-1' }}">
+                                    @svg('icons/right-arrow', 'text-gray-400 animate-pulse group-hover:text-gray-300 mr-4 flex-shrink-0 h-5 w-5')
+                                    Registrations
+                                </a>
+                                <a href="{{ route('student.index') }}"
+                                    class="{{ request()->routeIs('student*') ?
+                                    ' text-white bg-slate-900 bg-slate-800 border border-transparent hover:cursor-pointer group flex items-center px-2 py-2 text-sm font-medium rounded-lg my-1' :
+                                    'text-gray-300 bg-slate-900 hover:bg-slate-800 hover:cursor-pointer hover:text-white group flex items-center px-2 py-2 text-sm font-medium rounded-lg my-1' }}">
+                                    @svg('icons/right-arrow', 'text-gray-400 animate-pulse group-hover:text-gray-300 mr-4 flex-shrink-0 h-5 w-5')
+                                    Students
+                                </a>
                             </div>
-                            <span class="bg-slate-700 rounded-md">
-                                <svg fill="currentColor" viewBox="0 0 20 20" :class="{'rotate-180': open, 'rotate-0': !open}" class="inline w-5 h-5 transition-transform rounded p-0.5 duration-200 transform md:-mt-1"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
-                            </span>
-                        </button>
-                    </div>
-                    <div x-show="open" x-collapse.duration.500ms>
-                        <div class="">
-                            <a href="{{ route('admissions.index') }}"
-                                class="{{ request()->routeIs('admissions*') ?
-                                ' text-white bg-slate-900 bg-slate-800 border border-transparent hover:cursor-pointer group flex items-center px-2 py-2 text-sm font-medium rounded-lg my-1' :
-                                'text-gray-300 bg-slate-900 hover:bg-slate-800 hover:cursor-pointer hover:text-white group flex items-center px-2 py-2 text-sm font-medium rounded-lg my-1' }}">
-                                @svg('icons/right-arrow', 'text-gray-400 animate-pulse group-hover:text-gray-300 mr-4 flex-shrink-0 h-5 w-5')
-                                Registrations
-                            </a>
-                            <a href="{{ route('student.index') }}"
-                                class="{{ request()->routeIs('student*') ?
-                                ' text-white bg-slate-900 bg-slate-800 border border-transparent hover:cursor-pointer group flex items-center px-2 py-2 text-sm font-medium rounded-lg my-1' :
-                                'text-gray-300 bg-slate-900 hover:bg-slate-800 hover:cursor-pointer hover:text-white group flex items-center px-2 py-2 text-sm font-medium rounded-lg my-1' }}">
-                                @svg('icons/right-arrow', 'text-gray-400 animate-pulse group-hover:text-gray-300 mr-4 flex-shrink-0 h-5 w-5')
-                                Students
-                            </a>
                         </div>
                     </div>
-                </div>
-                <a href="{{ route('card.applications') }}"
-                    class="{{ request()->routeIs('card.applications*') ?
-                        'text-white bg-slate-900 bg-slate-800 border border-transparent hover:cursor-pointer group flex items-center px-2 py-2 text-sm font-medium rounded-lg' :
-                        'text-gray-300 bg-slate-900 hover:bg-slate-800 hover:cursor-pointer hover:text-white group flex items-center px-2 py-2 text-sm font-medium rounded-lg' }}"
-                    >
-                    @svg('icons/credit_card', 'text-gray-400 group-hover:text-gray-300 mr-3 flex-shrink-0 h-6 w-6')
-                    Student Cards
-                </a>
+                    <a href="{{ route('card.applications') }}"
+                        class="{{ request()->routeIs('card.applications*') ?
+                            'text-white bg-slate-900 bg-slate-800 border border-transparent hover:cursor-pointer group flex items-center px-2 py-2 text-sm font-medium rounded-lg' :
+                            'text-gray-300 bg-slate-900 hover:bg-slate-800 hover:cursor-pointer hover:text-white group flex items-center px-2 py-2 text-sm font-medium rounded-lg' }}"
+                        >
+                        @svg('icons/credit_card', 'text-gray-400 group-hover:text-gray-300 mr-3 flex-shrink-0 h-6 w-6')
+                        Student Cards
+                    </a>
+                    <a href="https://bis.beder.edu.al/_report" class="text-gray-300 bg-slate-900 hover:bg-slate-800 hover:cursor-pointer hover:text-white group flex items-center px-2 py-2 text-sm font-medium rounded-lg">
+                        @svg('icons/chart-bar', 'text-gray-400 group-hover:text-gray-300 mr-3 flex-shrink-0 h-6 w-6')
+                        Raport
+                    </a>
                 @endcan
 
                 @can('admission')
@@ -447,7 +455,7 @@
                         Registration statistics
                     </a>
                 @endcan
-                @can('_finance')
+                @can('_lecturer')
                     @if (\Auth::user()->person->courses->isNotEmpty())
                         <a href="{{ route('course.index') }}"
                             class="{{ request()->routeIs('course*') ?

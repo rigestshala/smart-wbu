@@ -1,73 +1,99 @@
-<x-layout title="Students">
-<div x-data="{ showModal: false, student: {}, studentAdvisor: {}, studentCitizenship: null}" x-cloak>
+<x-layout>
+<div x-data="main()" x-cloak>
+    <div class="sm:flex sm:items-center">
+        <div class="sm:flex-auto">
+          <h1 class="text-lg font-semibold leading-6 text-gray-900">Students</h1>
+          <p class="mb-1.5 text-sm text-gray-700">A list of all the users in your account including their name, title, email and role.</p>
+        </div>
+        @if ($uniqueStudyPrograms->count() > 1)
+        <div class="sm:flex items-center gap-2">
+            <template x-if="loading">
+                <div class="">
+                    <svg aria-hidden="true" class="w-6 h-6 text-gray-200 animate-spin dark:text-gray-600 fill-blue-600" viewBox="0 0 100 101" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M100 50.5908C100 78.2051 77.6142 100.591 50 100.591C22.3858 100.591 0 78.2051 0 50.5908C0 22.9766 22.3858 0.59082 50 0.59082C77.6142 0.59082 100 22.9766 100 50.5908ZM9.08144 50.5908C9.08144 73.1895 27.4013 91.5094 50 91.5094C72.5987 91.5094 90.9186 73.1895 90.9186 50.5908C90.9186 27.9921 72.5987 9.67226 50 9.67226C27.4013 9.67226 9.08144 27.9921 9.08144 50.5908Z" fill="currentColor"/>
+                        <path d="M93.9676 39.0409C96.393 38.4038 97.8624 35.9116 97.0079 33.5539C95.2932 28.8227 92.871 24.3692 89.8167 20.348C85.8452 15.1192 80.8826 10.7238 75.2124 7.41289C69.5422 4.10194 63.2754 1.94025 56.7698 1.05124C51.7666 0.367541 46.6976 0.446843 41.7345 1.27873C39.2613 1.69328 37.813 4.19778 38.4501 6.62326C39.0873 9.04874 41.5694 10.4717 44.0505 10.1071C47.8511 9.54855 51.7191 9.52689 55.5402 10.0491C60.8642 10.7766 65.9928 12.5457 70.6331 15.2552C75.2735 17.9648 79.3347 21.5619 82.5849 25.841C84.9175 28.9121 86.7997 32.2913 88.1811 35.8758C89.083 38.2158 91.5421 39.6781 93.9676 39.0409Z" fill="currentFill"/>
+                    </svg>
+                </div>
+            </template>
+            <div class="mt-2 mb-3 sm:mb-1.5 sm:mt-0 sm:flex-none">
+                <div>
+                    <select id="program" x-model="program" x-on:change="showStudentsByProgram" name="program" class="mt-2 block w-full rounded-md border-0 py-1.5 pl-3 pr-10 text-gray-900 ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-indigo-600 sm:text-sm sm:leading-6">
+                        <option value="null">Filter by program (All)</option>
+                        @foreach ($uniqueStudyPrograms as $program)
+                            <option value="{{ $program->id }}">{{ $program->name }}</option>
+                        @endforeach
+                    </select>
+                </div>
+            </div>
+        </div>
+        @endif
+    </div>
     <div class="flex flex-col">
         <div class="-my-2 -mx-4 overflow-x-auto sm:-mx-6 lg:-mx-8">
             <div class="inline-block min-w-full py-2 align-middle md:px-6 lg:px-8">
-            <div class="overflow-hidden shadow ring-1 ring-black ring-opacity-5 md:rounded-lg">
-                <table class="min-w-full divide-y divide-gray-300">
-                <thead class="bg-gray-50">
-                    <tr>
-                        <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">No</th>
-                    <th scope="col" class="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-6">Name & Email</th>
-                    <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Student No.</th>
-                    <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Program</th>
-                    <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Attendance</th>
-                    <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Reg. Date</th>
-                    <th scope="col" class="relative py-3.5 pl-3 pr-4 sm:pr-6">
-                        <span class="sr-only">Edit</span>
-                    </th>
-                    </tr>
-                </thead>
-                <tbody class="divide-y divide-gray-200 bg-white">
-                    @foreach($students as $key => $student)
-                        <tr>
-                            <td class="whitespace-nowrap pl-3 py-4 text-sm text-gray-500">
-                                <span class="inline-flex text-xs font-semibold leading-5 text-gray-800">{{ $loop->iteration }}</span>
-                            </td>
-                            <td class="whitespace-nowrap py-4 pl-1 pr-3 text-sm sm:pl-2">
-                                <div class="flex items-center">
-                                    <div class="h-10 w-10 flex-shrink-0">
-                                        <img class="rounded" src="https://bis.beder.edu.al/content/photos/students/thumb/{{ $student->photo }}" alt="">
-                                    </div>
-                                    <div class="ml-4">
-                                        <div class="font-medium text-gray-900"> {{ $student->first_name }} {{ $student->last_name }}</div>
-                                        <div class="text-gray-500">{{ $student->email }}</div>
-                                    </div>
-                                </div>
-                            </td>
-                            <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $student->number }}</td>
-                            <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
-                                <div class="text-gray-900">{{ $student->studyProgram->name }}</div>
-                                <div class="text-gray-500">{{ $student->studyProgram->department->name }}</div>
-                            </td>
-                            <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
-                                <span class="inline-flex rounded-full px-2 text-xs font-semibold leading-5 
-                                    @if($student->attendance_percent >= config('app.attendance_required_percent_master')) 
-                                        bg-green-100 text-green-800 
-                                    @elseif($student->attendance_percent >= 50 && $student->attendance_percent < config('app.attendance_required_percent_master'))
-                                        bg-yellow-100 text-yellow-800
-                                    @else
-                                        bg-red-100 text-red-800
-                                    @endif">
-                                    {{ $student->attendance_percent }} %
-                                </span>
-                            </td>
-                            <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $student->reg_date->year }}</td>
-                            <td class="relative whitespace-nowrap py-4 pl-3 pr-4 text-right text-sm font-medium sm:pr-6">
-                                <button type="button" 
-                                    @click="showModal=true; 
-                                    student = {{ Js::from($student) }}; 
-                                    studentAdvisor={{ Js::from($student->advisor->personnel) }}; 
-                                    studentCitizenship={{ Js::from($student->nationality->name) }}"
-                                    class="text-indigo-600 font-medium hover:text-indigo-900">
-                                    Details
-                                </button>
-                            </td>
-                        </tr>
-                    @endforeach
-                </tbody>
-                </table>
-            </div>
+                <div class="overflow-hidden shadow ring-1 ring-black ring-opacity-5 md:rounded-lg">
+                    <table class="min-w-full divide-y divide-gray-300">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">No</th>
+                                <th scope="col" class="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-6">Name & Email</th>
+                                <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Student No.</th>
+                                <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Program</th>
+                                <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Attendance</th>
+                                <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Reg. Date</th>
+                                <th scope="col" class="relative pl-3">
+                                    <button type="button" @click="copyStudentEmails()" class="rounded bg-blue-600 px-2 py-1 text-xs font-semibold text-white shadow-sm hover:bg-blue-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600">Copy Emails</button>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-200 bg-white">
+                            @foreach($students as $key => $student)
+                                <tr>
+                                    <td class="whitespace-nowrap pl-3 py-4 text-sm text-gray-500">
+                                        <span class="inline-flex text-xs font-semibold leading-5 text-gray-800">{{ $loop->iteration }}</span>
+                                    </td>
+                                    <td class="whitespace-nowrap py-4 pl-1 pr-3 text-sm sm:pl-2">
+                                        <div class="flex items-center">
+                                            <div class="h-10 w-10 flex-shrink-0">
+                                                <img class="rounded" src="https://bis.beder.edu.al/content/photos/students/thumb/{{ $student->photo }}" alt="">
+                                            </div>
+                                            <div class="ml-4">
+                                                <div class="font-medium text-gray-900"> {{ $student->first_name }} {{ $student->last_name }}</div>
+                                                <div class="text-gray-500">{{ $student->email }}</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $student->number }}</td>
+                                    <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
+                                        <div class="text-gray-900">{{ $student->studyProgram->name }}</div>
+                                        <div class="text-gray-500">{{ $student->studyProgram->department->name }}</div>
+                                    </td>
+                                    <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
+                                        <span class="inline-flex rounded-full px-2 text-xs font-semibold leading-5 
+                                            @if($student->hasSufficientAttendance($course)) 
+                                                bg-green-100 text-green-800 
+                                            @else
+                                                bg-red-100 text-red-800
+                                            @endif">
+                                            {{ $student->getAttendancePercent($course) }} %
+                                        </span>
+                                    </td>
+                                    <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $student->reg_date->year }}</td>
+                                    <td class="relative whitespace-nowrap py-4 pl-3 pr-4 text-right text-sm font-medium sm:pr-6">
+                                        <button type="button" 
+                                            @click="showModal=true; 
+                                            student = {{ Js::from($student) }}; 
+                                            studentAdvisor={{ Js::from($student->advisor->personnel) }}; 
+                                            studentCitizenship={{ Js::from($student->nationality->name) }}"
+                                            class="text-indigo-600 font-medium hover:text-indigo-900">
+                                            Details
+                                        </button>
+                                    </td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </div>
     </div>
@@ -128,5 +154,52 @@
             </div>
         </div>
     </div>
+    
+    @push('scripts')
+        <script>
+            function main(){
+                return { 
+                    showModal: false, 
+                    student: {}, 
+                    studentAdvisor: {}, 
+                    studentCitizenship: null,
+                    students: {{ Js::from($students) }},
+                    course: {{ Js::from($course) }},
+                    program: {{ $studyProgram ? $studyProgram->id : 'null' }},
+                    loading: false,
+                    copyStudentEmails() {
+                        // Extract emails from the students data
+                        const emails = this.students.map(student => student.email).join(', ');
+    
+                        // Create a temporary textarea element
+                        const textarea = document.createElement('textarea');
+                        textarea.value = emails;
+                        document.body.appendChild(textarea);
+    
+                        // Select the text in the textarea
+                        textarea.select();
+                        document.execCommand('copy');
+    
+                        // Remove the temporary textarea
+                        document.body.removeChild(textarea);
+    
+                        // Provide some visual feedback
+                        Swal.fire({
+                            title: "Emails copied successfully",
+                            text: "You can now paste them in your email inbox and send an email to all students of this course.",
+                            icon: "success"
+                        });
+                    },
+                    showStudentsByProgram() {
+                        this.loading = true;
+                        const newUrl = this.program === 'null'
+                            ? `/course/${this.course.id}/students`
+                            : `/course/${this.course.id}/students/${this.program}`;
+                        window.location.href = newUrl;
+                    }
+                }
+            }
+        </script>
+    @endpush
 </div>
 </x-layout>

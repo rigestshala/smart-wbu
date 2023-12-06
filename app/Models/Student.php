@@ -203,6 +203,27 @@ class Student extends Model
     }
 
     /**
+     * The courses that the student is enrolled in.
+     */
+    public function enrolledCourses()
+    {
+        return $this->hasMany(StudentCourse::class);
+    }
+
+    /**
+     * Get the attendance percent for a specific course.
+     *
+     * @param \App\Models\Course $course
+     * @return float
+     */
+    public function getAttendancePercent(Course $course)
+    {
+        $studentCourse = $this->enrolledCourses()->where('course_id', $course->id)->firstOrFail();
+
+        return $studentCourse->attendance_percent;
+    }
+
+    /**
      * Get the courses that belong to the student for the current semester.
      */
     public function getSemesterCoursesAttribute()
@@ -519,9 +540,9 @@ class Student extends Model
     public function hasSufficientAttendance($course)
     {
         if ($course->version->level === 'bachelor') {
-            return $this->generateAttendancePercent($course) >= config('app.attendance_required_percent_bachelor');
+            return $this->getAttendancePercent($course) >= config('app.attendance_required_percent_bachelor');
         }
-        return $this->generateAttendancePercent($course) >= config('app.attendance_required_percent_master');
+        return $this->getAttendancePercent($course) >= config('app.attendance_required_percent_master');
     }
 
     function getFinalGrades($course) {

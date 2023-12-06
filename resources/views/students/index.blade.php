@@ -73,7 +73,7 @@
 <script>
     function setupSearch(){
         return {
-            studyPrograms: {{ Js::from(\App\Models\StudyProgram::select('id', 'name', 'name_en')->get()) }},
+            studyPrograms: {{ Js::from($studyPrograms) }},
             query: {{ Js::from($query) }} ?? "",
             filters: {{ Js::from($filters) }} ?? {'study_program_id': null, 'program_type': null, 'status': null, 'current_class': null, 'reg_year': null},
             sort: {first_name: null, last_name: null, reg_year: null},

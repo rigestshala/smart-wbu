@@ -1,16 +1,16 @@
 <x-layout>
   <div x-data="main()" x-cloak> 
-    <div class="sm:flex sm:items-center">
-      <div class="sm:flex-auto">
+    <div class="lg:flex lg:items-center">
+      <div class="lg:flex-auto -mx-2">
         <h1 class="text-xl font-semibold text-gray-900">{{ $course->name }}</h1>
-        <p class="mt-1 mb-2 text-sm text-gray-700">
+        <p class="mb-2 text-sm text-gray-700">
           Attendance between 
           <span class="font-semibold"> {{ $week->start_date->format('d.m.Y') }} </span>
           and 
           <span class="font-semibold">{{ $week->end_date->format('d.m.Y') }} <span class="hidden sm:inline">({{ $week->order }}. week)</span>.</span>
         </p>
       </div>
-      <div class="mt-4 mb-4 sm:mb-0 sm:mt-0 sm:ml-16 sm:flex-none flex justify-between space-x-5">
+      <div class="mt-4 -mx-2 mb-4 lg:mb-0 lg:mt-0 lg:ml-16 lg:flex-none flex justify-between space-x-5">
         <div class="flex items-center space-x-2">
           @if(in_array($week->id-1, $weekIds))
             <a href="{{ route('course.attendance.show', [$course->id, $week->id-1]) }}" class="inline-flex items-center gap-x-1.5 rounded-md bg-blue-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-blue-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600">
@@ -65,116 +65,116 @@
     </div>
     <div class="flex flex-col">
       <div class="-my-2 -mx-4 overflow-x-auto sm:-mx-6 lg:-mx-8">
-          <div class="inline-block min-w-full py-2 align-middle md:px-6 lg:px-8">
-          <div class="overflow-hidden shadow ring-1 ring-black ring-opacity-5 md:rounded-lg">
-              <table class="min-w-full divide-y divide-gray-300">
-              <thead class="bg-gray-50">
-                  <tr>
-                    <th scope="col" class="pl-2 pr-1 py-1.5 text-left text-sm font-semibold text-gray-900"></th>
-                    <th scope="col" class="py-1.5 pl-2 pr-1 text-left text-sm font-semibold text-gray-900"></th>
-                    <template x-if="lectureHoursPerWeek > 0">
-                      <th scope="col" x-bind:colspan="lectureHoursPerWeek" class="p-1.5 text-center text-sm font-semibold text-gray-900 bg-blue-100 border border-blue-200">Lecture</th>
-                    </template>
-                    <template x-if="seminarHoursPerWeek > 0">
-                      <th scope="col" x-bind:colspan="seminarHoursPerWeek" class="p-1.5 text-center text-sm font-semibold text-gray-900 bg-red-100 border border-red-200">Seminar</th>
-                    </template>
-                    <template x-if="labHoursPerWeek > 0">
-                      <th scope="col" x-bind:colspan="labHoursPerWeek" class="p-1.5 text-center text-sm font-semibold text-gray-900 bg-yellow-100 border border-yellow-300">Laborator</th>
-                    </template>
-                  </tr>
-                  <tr>
-                    <th scope="col" class="pl-2 pr-1 py-1.5 text-left text-sm font-semibold text-gray-900">No</th>
-                    <th scope="col" class="py-1.5 pl-2 pr-1 text-left text-sm font-semibold text-gray-900">Name & Email</th>
-                    <template x-if="lectureHoursPerWeek > 0">
-                      <template x-for="hour in lectureHoursPerWeek">
-                        <th scope="col" class="p-0.5 text-center text-xs font-semibold text-gray-900 bg-blue-100 border border-blue-200">
-                          <div x-text="hour + ' hour'"></div>
-                          <a x-on:click="toggleAllHours('lecture', hour)" class="hover:cursor-pointer text-blue-600 text-sm hover:underline select-none hover:text-blue-500">check all</a>
-                        </th>
-                      </template>
-                    </template>
-                    <template x-if="seminarHoursPerWeek > 0">
-                      <template x-for="hour in seminarHoursPerWeek">
-                        <th scope="col" class="p-0.5 text-center text-xs font-semibold text-gray-900 bg-red-100 border border-red-200">
-                          <div x-text="hour + ' hour'"></div>
-                          <a x-on:click="toggleAllHours('seminar', hour)" class="hover:cursor-pointer text-blue-600 text-sm hover:underline select-none hover:text-blue-500">check all</a>
-                        </th>
-                      </template>
-                    </template>
-                    <template x-if="labHoursPerWeek > 0">
-                      <template x-for="hour in labHoursPerWeek">
-                        <th scope="col" class="p-0.5 text-center text-xs font-semibold text-gray-900 bg-yellow-100 border border-yellow-300">
-                          <div x-text="hour  + ' hour'"></div>
-                          <a x-on:click="toggleAllHours('lab', hour)" class="hover:cursor-pointer text-blue-600 text-sm hover:underline select-none hover:text-blue-500">check all</a>
-                        </th>
-                      </template>
-                    </template>
-                  </tr>
-              </thead>
-              <tbody class="divide-y divide-gray-200 bg-white">
-                  <template x-if="studentsWithAttendance.length === 0">
+          <div class="inline-block min-w-full py-2 align-middle md:px-4 lg:px-6">
+            <div class="overflow-hidden shadow ring-1 ring-black ring-opacity-5 md:rounded-lg">
+                <table class="min-w-full divide-y divide-gray-300">
+                <thead class="bg-gray-50">
                     <tr>
-                      <td colspan="20">
-                        <div class="rounded-md bg-yellow-50 p-4">
-                          <div class="flex">
-                            <div class="flex-shrink-0">
-                              <svg class="h-5 w-5 text-yellow-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                                <path fill-rule="evenodd" d="M8.485 2.495c.673-1.167 2.357-1.167 3.03 0l6.28 10.875c.673 1.167-.17 2.625-1.516 2.625H3.72c-1.347 0-2.189-1.458-1.515-2.625L8.485 2.495zM10 5a.75.75 0 01.75.75v3.5a.75.75 0 01-1.5 0v-3.5A.75.75 0 0110 5zm0 9a1 1 0 100-2 1 1 0 000 2z" clip-rule="evenodd" />
-                              </svg>
-                            </div>
-                            <div class="ml-3">
-                              <h3 class="text-sm font-medium text-yellow-800">No students found.</h3>
-                              <div class="mt-2 text-sm text-yellow-700">
-                                <p>No student has completed course registration in this week.</p>
-                              </div>
-                            </div>
-                          </div>
-                        </div>                        
-                      </td>
+                      <th scope="col" class="pl-2 pr-1 py-1.5 text-left text-sm font-semibold text-gray-900"></th>
+                      <th scope="col" class="py-1.5 pl-2 pr-1 text-left text-sm font-semibold text-gray-900"></th>
+                      <template x-if="lectureHoursPerWeek > 0">
+                        <th scope="col" x-bind:colspan="lectureHoursPerWeek" class="p-1.5 text-center text-sm font-semibold text-gray-900 bg-blue-100 border border-blue-200">Lecture</th>
+                      </template>
+                      <template x-if="seminarHoursPerWeek > 0">
+                        <th scope="col" x-bind:colspan="seminarHoursPerWeek" class="p-1.5 text-center text-sm font-semibold text-gray-900 bg-red-100 border border-red-200">Seminar</th>
+                      </template>
+                      <template x-if="labHoursPerWeek > 0">
+                        <th scope="col" x-bind:colspan="labHoursPerWeek" class="p-1.5 text-center text-sm font-semibold text-gray-900 bg-yellow-100 border border-yellow-300">Laborator</th>
+                      </template>
                     </tr>
-                  </template>
-                  <template x-for="(student, key) in studentsWithAttendance">
+                    <tr>
+                      <th scope="col" class="pl-2 pr-1 py-1.5 text-left text-sm font-semibold text-gray-900">No</th>
+                      <th scope="col" class="py-1.5 pl-2 pr-1 text-left text-sm font-semibold text-gray-900">Name & Program</th>
+                      <template x-if="lectureHoursPerWeek > 0">
+                        <template x-for="hour in lectureHoursPerWeek">
+                          <th scope="col" class="p-0.5 text-center text-xs font-semibold text-gray-900 bg-blue-100 border border-blue-200">
+                            <div x-text="hour + ' hour'"></div>
+                            <a x-on:click="toggleAllHours('lecture', hour)" class="hover:cursor-pointer text-blue-600 text-sm hover:underline select-none hover:text-blue-500">check all</a>
+                          </th>
+                        </template>
+                      </template>
+                      <template x-if="seminarHoursPerWeek > 0">
+                        <template x-for="hour in seminarHoursPerWeek">
+                          <th scope="col" class="p-0.5 text-center text-xs font-semibold text-gray-900 bg-red-100 border border-red-200">
+                            <div x-text="hour + ' hour'"></div>
+                            <a x-on:click="toggleAllHours('seminar', hour)" class="hover:cursor-pointer text-blue-600 text-sm hover:underline select-none hover:text-blue-500">check all</a>
+                          </th>
+                        </template>
+                      </template>
+                      <template x-if="labHoursPerWeek > 0">
+                        <template x-for="hour in labHoursPerWeek">
+                          <th scope="col" class="p-0.5 text-center text-xs font-semibold text-gray-900 bg-yellow-100 border border-yellow-300">
+                            <div x-text="hour  + ' hour'"></div>
+                            <a x-on:click="toggleAllHours('lab', hour)" class="hover:cursor-pointer text-blue-600 text-sm hover:underline select-none hover:text-blue-500">check all</a>
+                          </th>
+                        </template>
+                      </template>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-200 bg-white">
+                    <template x-if="studentsWithAttendance.length === 0">
                       <tr>
-                          <td class="whitespace-nowrap pl-3 py-4 text-sm text-gray-500">
-                              <span class="inline-flex text-xs font-semibold leading-5 text-gray-800" x-text="key+1"></span>
-                          </td>
-                          <td class="whitespace-nowrap py-4 pl-1 pr-1 text-sm sm:pl-2">
-                              <div class="flex items-center">
-                              <div class="h-10 w-10 flex-shrink-0">
-                                  <img class="rounded" x-bind:src="`https://bis.beder.edu.al/content/photos/students/thumb/${student.data.photo}`" alt="">
+                        <td colspan="20">
+                          <div class="rounded-md bg-yellow-50 p-4">
+                            <div class="flex">
+                              <div class="flex-shrink-0">
+                                <svg class="h-5 w-5 text-yellow-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                  <path fill-rule="evenodd" d="M8.485 2.495c.673-1.167 2.357-1.167 3.03 0l6.28 10.875c.673 1.167-.17 2.625-1.516 2.625H3.72c-1.347 0-2.189-1.458-1.515-2.625L8.485 2.495zM10 5a.75.75 0 01.75.75v3.5a.75.75 0 01-1.5 0v-3.5A.75.75 0 0110 5zm0 9a1 1 0 100-2 1 1 0 000 2z" clip-rule="evenodd" />
+                                </svg>
                               </div>
-                              <div class="ml-4">
-                                  <div class="font-medium text-gray-900" x-text="student.data.fullname"></div>
-                                  <div class="text-gray-500" x-text="student.data.email"></div>
+                              <div class="ml-3">
+                                <h3 class="text-sm font-medium text-yellow-800">No students found.</h3>
+                                <div class="mt-2 text-sm text-yellow-700">
+                                  <p>No student has completed course registration in this week.</p>
+                                </div>
                               </div>
-                              </div>
-                          </td>
-                          <template x-if="lectureHoursPerWeek > 0">
-                            <template x-for="hour in lectureHoursPerWeek">
-                              <td x-on:click="() => student.attendance.toggle('lecture', hour)" class="text-center whitespace-nowrap px-3 py-4 text-sm text-gray-500 hover:cursor-pointer" x-bind:class="{'bg-blue-100 border border-white': student.attendance.lecture[hour]}">  
-                                <input type="checkbox" x-model="student.attendance.lecture[hour]" class="w-4 h-4 text-blue-600 bg-gray-100 rounded border-gray-300 focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600">
-                              </td>
-                            </template>
-                          </template>
-                          <template x-if="seminarHoursPerWeek > 0">
-                            <template x-for="hour in seminarHoursPerWeek">
-                              <td x-on:click="() => student.attendance.toggle('seminar', hour)" class="text-center whitespace-nowrap px-3 py-4 text-sm text-gray-500 hover:cursor-pointer" x-bind:class="{'bg-red-100 border border-white': student.attendance.seminar[hour]}">  
-                                <input type="checkbox" x-model="student.attendance.seminar[hour]" class="w-4 h-4 text-blue-600 bg-gray-100 rounded border-gray-300 focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600">
-                              </td>
-                            </template>
-                          </template>
-                          <template x-if="labHoursPerWeek > 0">
-                            <template x-for="hour in labHoursPerWeek">
-                              <td x-on:click="() => student.attendance.toggle('lab', hour)" class="text-center whitespace-nowrap px-3 py-4 text-sm text-gray-500 hover:cursor-pointer" x-bind:class="{'bg-yellow-100 border border-gray-200': student.attendance.lab[hour]}">  
-                                <input type="checkbox" x-model="student.attendance.lab[hour]" class="w-4 h-4 text-blue-600 bg-gray-100 rounded border-gray-300 focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600">
-                              </td>
-                            </template>
-                          </template>
+                            </div>
+                          </div>                        
+                        </td>
                       </tr>
-                  </template>
-              </tbody>
-              </table>
-          </div>
+                    </template>
+                    <template x-for="(student, key) in studentsWithAttendance">
+                        <tr>
+                            <td class="whitespace-nowrap pl-3 py-4 text-sm text-gray-500">
+                                <span class="inline-flex text-xs font-semibold leading-5 text-gray-800" x-text="key+1"></span>
+                            </td>
+                            <td class="whitespace-nowrap py-4 pl-1 pr-1 text-sm sm:pl-2">
+                              <div class="flex items-center">
+                                <div class="h-10 w-10 flex-shrink-0">
+                                    <img class="rounded" x-bind:src="`https://bis.beder.edu.al/content/photos/students/orig/${student.data.photo}`" alt="">
+                                </div>
+                                <div class="ml-4">
+                                    <div class="font-medium text-gray-900" x-text="student.data.fullname"></div>
+                                    <div class="text-gray-500" x-text="truncateText(student.studyProgramName, 40)"></div>
+                                </div>
+                              </div>
+                            </td>
+                            <template x-if="lectureHoursPerWeek > 0">
+                              <template x-for="hour in lectureHoursPerWeek">
+                                <td x-on:click="() => student.attendance.toggle('lecture', hour)" class="text-center whitespace-nowrap px-3 py-4 text-sm text-gray-500 hover:cursor-pointer" x-bind:class="{'bg-blue-100 border border-white': student.attendance.lecture[hour]}">  
+                                  <input type="checkbox" x-model="student.attendance.lecture[hour]" class="w-4 h-4 text-blue-600 bg-gray-100 rounded border-gray-300 focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600">
+                                </td>
+                              </template>
+                            </template>
+                            <template x-if="seminarHoursPerWeek > 0">
+                              <template x-for="hour in seminarHoursPerWeek">
+                                <td x-on:click="() => student.attendance.toggle('seminar', hour)" class="text-center whitespace-nowrap px-3 py-4 text-sm text-gray-500 hover:cursor-pointer" x-bind:class="{'bg-red-100 border border-white': student.attendance.seminar[hour]}">  
+                                  <input type="checkbox" x-model="student.attendance.seminar[hour]" class="w-4 h-4 text-blue-600 bg-gray-100 rounded border-gray-300 focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600">
+                                </td>
+                              </template>
+                            </template>
+                            <template x-if="labHoursPerWeek > 0">
+                              <template x-for="hour in labHoursPerWeek">
+                                <td x-on:click="() => student.attendance.toggle('lab', hour)" class="text-center whitespace-nowrap px-3 py-4 text-sm text-gray-500 hover:cursor-pointer" x-bind:class="{'bg-yellow-100 border border-gray-200': student.attendance.lab[hour]}">  
+                                  <input type="checkbox" x-model="student.attendance.lab[hour]" class="w-4 h-4 text-blue-600 bg-gray-100 rounded border-gray-300 focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600">
+                                </td>
+                              </template>
+                            </template>
+                        </tr>
+                    </template>
+                </tbody>
+                </table>
+            </div>
           </div>
       </div>
     </div>
@@ -183,13 +183,14 @@
   @section('scripts')
   <script>
     class Student{
-      constructor(id, data, attendance = new Attendance()){
+      constructor(id, data, attendance = new Attendance(), studyProgramName = ''){
         this.id = id;
         this.data = data;
         this.attendance = attendance;
+        this.studyProgramName = studyProgramName;
       }
       withoutData(){
-        return {id: this.id, attendance: this.attendance};
+        return {id: this.id, attendance: this.attendance, studyProgramName: this.studyProgramName};
       }
     }
 
@@ -220,7 +221,7 @@
           init(){
             let oldAttendance = {{ Js::from($attendances) }};
 
-            console.log(oldAttendance)
+            console.log(this.students)
             this.studentsWithAttendance =  this.students.map(s => {
 
               const defaultLectures = {}
@@ -251,7 +252,7 @@
               }, defaultAttendances) ?? defaultAttendances;
 
               console.log(attendances)
-              return new Student(s.id, s, new AttendanceList(attendances));
+              return new Student(s.id, s, new AttendanceList(attendances), s.study_program.name);
             })
           },
 
@@ -275,13 +276,16 @@
               })
               .catch(err => console.error(err))
           },
-          toggleAllHours(type, hour)
-          {
-            console.log(this.studentsWithAttendance)
-            this.studentsWithAttendance.forEach(student => {
-              //TODO
-            });
+          toggleAllHours(type, hour) {
+              const allChecked = this.studentsWithAttendance.every(student => student.attendance[type][hour]);
+
+              this.studentsWithAttendance.forEach(student => {
+                  student.attendance[type][hour] = !allChecked;
+              });
           },
+          truncateText(text, maxLength) {
+            return text.length > maxLength ? text.slice(0, maxLength) + '...' : text;
+          }
         }; 
       }
   </script>

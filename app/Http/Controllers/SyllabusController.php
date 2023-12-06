@@ -151,8 +151,7 @@ class SyllabusController extends Controller
         $this->store($request, $course);
 
         // lock the syllabus
-        $course->syllabusAlb->update(['is_locked' => true]);
-        $course->syllabusEn->update(['is_locked' => true]);
+        $course->syllabuses()->update(['is_locked' => true]);
 
         return redirect()->route('course.syllabus.show', $course->id)
             ->with('status', ['type' => 'success', 'title' => 'successfull action!']);

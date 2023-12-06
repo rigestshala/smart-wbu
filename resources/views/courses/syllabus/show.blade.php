@@ -25,7 +25,7 @@
             </div>
         </div>
 
-        <div  class="flex flex-col lg:flex-row">
+        <div class="flex flex-col lg:flex-row">
             <div class="flex flex-col-reverse lg:flex-row w-full gap-5">
                 <div class="table-container w-full lg:w-4/5">
                     @foreach(['general_info', 'materials', 'description', 'objectives', 'core_concepts', 'outline_albanian', 'outline_english', 'outcome_albanian', 'outcome_english', 'additional_notes',] as $key)

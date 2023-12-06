@@ -15,7 +15,7 @@
     {{-- <script src="https://cdn.tailwindcss.com"></script> --}}
 
 </head>
-<body class="h-full">
+<body class="h-full" x-data="{}" x-cloak>
 @if( true || Auth::user() )
     <div x-data="{mobileMenuOpen: false, profileDropdownOpen: false , langDropdownOpen: false}">
         @if(!$hideMenu)

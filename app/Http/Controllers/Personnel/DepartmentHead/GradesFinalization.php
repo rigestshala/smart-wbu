@@ -31,22 +31,13 @@ class GradesFinalization extends Controller
 
         $departmentId = $appointment->schoolUnit->department->id;
 
-        $semesterCourses = Course::select('id', 'code', 'name', 'section_order', 'grades_finalized', 'is_locked')
+        $semesterCourses = Course::query()
             ->where('semester_id', app('currentSemester')->id)
             ->where('department_id', $departmentId)
             ->has('students')
             ->orderBy('code', 'asc')
             ->get();
 
-        $totalCourses = $semesterCourses->count();
-        $finalizedCourses = $semesterCourses->where('grades_finalized', true)->count();
-        $notFinalizedCourses = $totalCourses - $finalizedCourses;
-
-        $finalizedPercentage = ($finalizedCourses / $totalCourses) * 100;
-        $notFinalizedPercentage = ($notFinalizedCourses / $totalCourses) * 100;
-
-        $data = [number_format($finalizedPercentage, 2), number_format($notFinalizedPercentage, 2)];
-
-        return view('personnel.department_head.grades_finalization', compact('semesterCourses', 'data'));
+        return view('personnel.department_head.grades_finalization', compact('semesterCourses'));
     }
 }

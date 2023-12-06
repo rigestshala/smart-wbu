@@ -77,7 +77,7 @@ class StudentController extends Controller
         $municipality_unit = $request->input('municipality_unit');
         $street = $request->input('street');
 
-        // \DB::table('student_card_applications')
+        // DB::table('student_card_applications')
         //     ->where('student_id', $student->id)
         //     ->update([
         //         'city' => $city,
@@ -114,14 +114,14 @@ class StudentController extends Controller
 
         $countries = Country::all();
         $studyPrograms = StudyProgram::all();
-        $studentLanguages =  \DB::table('student_languages')->select('id', 'name')->get();
+        $studentLanguages =  DB::table('student_languages')->select('id', 'name')->get();
 
         $documentTypes = null;
 
         if ($admission->studyProgram->type === 'bachelor') {
-            $documentTypes = \DB::table('student_document_types')->select('id', 'name', 'is_required')->where('program_type', 'bachelor')->orderBy('name')->get();
+            $documentTypes = DB::table('student_document_types')->select('id', 'name', 'is_required')->where('program_type', 'bachelor')->orderBy('name')->get();
         } else if ($student->studyProgram->type === 'master') {
-            $documentTypes = \DB::table('student_document_types')->select('id', 'name', 'is_required')->where('program_type', 'master')->orderBy('name')->get();
+            $documentTypes = DB::table('student_document_types')->select('id', 'name', 'is_required')->where('program_type', 'master')->orderBy('name')->get();
         }
 
         $data = compact('student', 'admission', 'countries', 'studyPrograms', 'studentLanguages', 'documentTypes');
@@ -134,7 +134,7 @@ class StudentController extends Controller
     {
         $student = null;
         try {
-            \DB::transaction(function () use ($request, $photoSaverService, $admission, &$student) {
+            DB::transaction(function () use ($request, $photoSaverService, $admission, &$student) {
                 $student = $this->createStudentDetails($request, $admission);
                 $this->createStudentPhoto($request, $photoSaverService);
 
@@ -166,6 +166,7 @@ class StudentController extends Controller
         $request->validate([
             'termination_date' => 'required|date|date_format:Y-m-d',
             'decision_date' => 'required|date|date_format:Y-m-d',
+            'decision_number' => 'required|min:2|max:30',
         ]);
 
         try {
@@ -221,7 +222,7 @@ class StudentController extends Controller
     private function createDocuments(Student $student, $request, $program_type)
     {
 
-        $documentTypes = \DB::table('student_document_types')->select('id', 'name')->where('program_type', $program_type)->get();
+        $documentTypes = DB::table('student_document_types')->select('id', 'name')->where('program_type', $program_type)->get();
 
         DB::statement("SELECT setval('student_documents_id_seq', (SELECT MAX(id) FROM student_documents))");
         foreach ($documentTypes as $key => $documentType) {

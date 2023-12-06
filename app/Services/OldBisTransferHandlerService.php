@@ -24,6 +24,8 @@ use App\ConnectorsInv\PersonnelContactConnectorInv;
 use App\ConnectorsInv\PersonnelDocumentConnectorInv;
 use App\ConnectorsInv\PersonnelCourseConnectorInv;
 use App\ConnectorsInv\CourseConnectorInv;
+use App\ConnectorsInv\StudentTerminationConnectorInv;
+use App\ConnectorsInv\StudentGraduationConnectorInv;
 use Illuminate\Support\Facades\DB;
 
 class OldBisTransferHandlerService
@@ -56,6 +58,8 @@ class OldBisTransferHandlerService
         'personnel_documents',
         'personnel_courses',
         'courses',
+        'student_terminations',
+        'student_graduations',
     ];
 
     private $exceptionTables = [
@@ -187,6 +191,10 @@ class OldBisTransferHandlerService
                 return PersonnelCourseConnectorInv::class;
             case 'courses':
                 return CourseConnectorInv::class;
+            case 'student_terminations':
+                return StudentTerminationConnectorInv::class;
+            case 'student_graduations':
+                return StudentGraduationConnectorInv::class;
         }
     }
 

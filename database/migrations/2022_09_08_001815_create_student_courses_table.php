@@ -18,6 +18,7 @@ return new class extends Migration
             $table->integer('student_id')->unsigned()->default(0);
             $table->integer('semester_id')->unsigned()->default(0);
             $table->integer('course_id')->unsigned()->default(0);
+            $table->decimal('attendance_percent')->default(0.00);
             $table->boolean('is_editable')->default(false);
 
             $table->timestamps();

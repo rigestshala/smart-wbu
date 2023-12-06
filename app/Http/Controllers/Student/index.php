@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Student;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Arr;
 use App\Models\Student;
+use App\Models\StudyProgram;
 use Illuminate\Support\Str;
 
 class Index extends Controller
@@ -44,10 +45,12 @@ class Index extends Controller
             $filters[$filters_array[$i]] = isset($filters_array[$i + 1]) ? $filters_array[$i + 1]: null;
         }
 
+        $studyPrograms = StudyProgram::select('id', 'name', 'name_en', 'type')->orderBy('type')->get();
+
         if(request()->getMethod() == 'POST'){
             return view('students.components.student-list')->with(['students' => $students]);
         }
 
-        return view('students.index', compact('students', 'query', 'filters'));
+        return view('students.index', compact('students', 'query', 'filters', 'studyPrograms'));
     }
 }

@@ -1,5 +1,6 @@
 <?php
 
+use App\Connectors\UserConnector;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -42,6 +43,7 @@ use App\Http\Controllers\Student\Courses\Grades as StudentCourseGrades;
 use App\Http\Controllers\Personnel\StudentAffairs\Student\Edit as StudentEdit;
 use App\Http\Controllers\Personnel\StudentAffairs\Student\Show as StudentShow;
 use App\Http\Controllers\Personnel\StudentAffairs\Student\Update as StudentUpdate;
+use App\Http\Controllers\Personnel\StudentAffairs\Student\Graduation as StudentGraduation;
 use App\Http\Controllers\Personnel\StudentAffairs\GradesFinalization as GradesFinalization;
 use App\Http\Controllers\Personnel\StudentAffairs\GradesFinalizationAction as GradesFinalizationAction;
 use App\Http\Controllers\Personnel\StudentAffairs\CourseUnblock as CourseUnblock;
@@ -89,6 +91,7 @@ Route::middleware(['auth'])->group(function () {
   Route::post('student_affairs/course/{course}/unblock', CourseUnblock::class)->name('course.unblock');
 
   Route::get('/student/{admission}/register/', [StudentController::class, 'create'])->name('student.register');
+  Route::resource('student.graduation', StudentGraduation::class)->only(['create', 'store']);
   Route::post('/student/{student}/terminate/', [StudentController::class, 'terminate'])->name('student.terminate');
   Route::post('/student/store/{admission}', [StudentController::class, 'store'])->name('student.store');
   // Route::post('student', [StudentController::class, 'index'])->name('searchStudents');
@@ -144,7 +147,7 @@ Route::middleware(['auth'])->group(function () {
 
     Route::get('/', Courses::class)->name('index');
 
-    Route::get('/{course}/students', [CourseController::class, 'students'])->name('students');
+    Route::get('/{course}/students/{studyProgram?}', [CourseController::class, 'students'])->name('students');
   });
 
   // IT

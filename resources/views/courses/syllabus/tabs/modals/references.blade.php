@@ -1,6 +1,6 @@
 <div class="flex items-center justify-between space-x-2 w-full">
     <input type="hidden" x-model="ref.id" x-bind:name="'references['+index+'][id]'">
-    <div class="font-semibold h-6 text-gray-600" x-text="index+1+'.'"></div>
+    <div class="font-semibold h-6 text-gray-600" x-text="index+1"></div>
     <span class="text-red-500 font-bold">*</span>
     <input type="text" x-model="ref.reference" x-bind:name="'references['+index+'][reference]'" class="bg-gradient-to-t from-cyan-50 to-blue-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full p-2">
     <div class="flex flex-col md:flex-row justify-end md:items-center">

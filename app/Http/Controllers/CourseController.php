@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Course;
+use App\Models\StudyProgram;
 
 class CourseController extends Controller
 {
@@ -25,18 +26,25 @@ class CourseController extends Controller
     
 }
 
-    public function students(Course $course)
+    public function students(Course $course, StudyProgram $studyProgram = null)
     {
-        $students = $course->students->sortBy('fullname');
+        $students = $course->students()->orderBy('study_program_id')->orderBy('first_name')->get();
 
-        foreach ($students as $student) {
+        $uniqueStudyProgramIds = $students->pluck('study_program_id')->unique()->values();
+        $uniqueStudyPrograms = StudyProgram::whereIn('id', $uniqueStudyProgramIds)->get();
 
-            $attendancePercent = $student->generateAttendancePercent($course);
-
-            $student->setAttribute('attendance_percent', $attendancePercent);
+        if ($studyProgram && !is_null($studyProgram)) {
+    
+            if (!in_array($studyProgram->id, $uniqueStudyProgramIds->toArray())) {
+                abort(404);
+            }
+    
+            $students = $course->students()->where('study_program_id', $studyProgram->id)->orderBy('first_name')->get();
         }
 
-        return view('courses.students.index')->with(['students' => $students]);
+        // dd($studyProgram);
+
+        return view('courses.students.index', compact('students', 'course', 'studyProgram', 'uniqueStudyPrograms'));
     }
 
 }

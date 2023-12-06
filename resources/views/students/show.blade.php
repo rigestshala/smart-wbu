@@ -99,12 +99,30 @@
                             </div>
                             <div class="flex items-center space-x-2 mb-2.5">
                                 <div>@svg('icons/pdf', 'h-6 w-6')</div>
-                                <a href="#" class="text-gray-600 font-normal text-sm hover:text-blue-500">Transcript - Shqip (Official)</a>
+                                @if ($student->status === 'garduated')
+                                  @if ($student->graduation->graduation_date < '2021-01-01')
+                                    <a href="https://bis.beder.edu.al/student_affairs?action=print_official_transcript_dkfoiauweroiqjofivsaoiojoqfq&lang=sh&student_id={{ $student->id }}" class="text-gray-600 font-normal text-sm hover:text-blue-500">Transcript - Shqip (Official)</a>
+                                  @else
+                                    <a href="https://bis.staging.beder.edu.al/student/{{ $student->number }}/transcript_kalsdjfoiqwjfoiqjwfoskaflj/final/download/sq" class="text-gray-600 font-normal text-sm hover:text-blue-500">Transcript - Shqip (Official)</a>
+                                  @endif
+                                @elseif ($student->status === 'terminated')
+                                  @if ($student->termination->date < '2023-01-01')
+                                    <a href="https://bis.beder.edu.al/student_affairs?action=print_official_transcript_dkfoiauweroiqjofivsaoiojoqfq&lang=sh&student_id={{ $student->id }}" class="text-gray-600 font-normal text-sm hover:text-blue-500">Transcript - Shqip (Official)</a>
+                                  @else
+                                    <a href="https://bis.staging.beder.edu.al/student/{{ $student->number }}/transcript_kalsdjfoiqwjfoiqjwfoskaflj/final/download/sq" class="text-gray-600 font-normal text-sm hover:text-blue-500">Transcript - Shqip (Official)</a>
+                                  @endif
+                                @else
+                                  @if ($student->reg_date < '2023-01-01')
+                                    <a href="https://bis.beder.edu.al/student_affairs?action=print_official_transcript_dkfoiauweroiqjofivsaoiojoqfq&lang=sh&student_id={{ $student->id }}" class="text-gray-600 font-normal text-sm hover:text-blue-500">Transcript - Shqip (Official)</a>
+                                  @else
+                                    <a href="https://bis.staging.beder.edu.al/student/{{ $student->number }}/transcript_kalsdjfoiqwjfoiqjwfoskaflj/final/download/sq" class="text-gray-600 font-normal text-sm hover:text-blue-500">Transcript - Shqip (Official)</a>
+                                  @endif
+                                @endif
                             </div>
-                            <div class="flex items-center space-x-2 mb-2.5">
+                            {{-- <div class="flex items-center space-x-2 mb-2.5">
                                 <div>@svg('icons/pdf', 'h-6 w-6')</div>
                                 <a href="#" class="text-gray-600 font-normal text-sm hover:text-blue-500">Transcript - Shqip</a>
-                            </div>
+                            </div> --}}
                             <div class="flex items-center space-x-2 mb-2.5">
                                 <div>@svg('icons/pdf', 'h-6 w-6')</div>
                                 <a class="text-gray-600 font-normal text-sm hover:text-blue-500 hover:cursor-pointer" target="blank"
@@ -135,12 +153,30 @@
                             </div>
                             <div class="flex items-center space-x-2 mb-2.5">
                                 <div>@svg('icons/pdf', 'h-6 w-6')</div>
-                                <a href="#" class="text-gray-600 font-normal text-sm hover:text-blue-500">Transcript - English (Official)</a>
+                                @if ($student->status === 'garduated')
+                                  @if ($student->graduation->graduation_date < '2021-01-01')
+                                    <a href="https://bis.beder.edu.al/student_affairs?action=print_official_transcript_dkfoiauweroiqjofivsaoiojoqfq&lang=en&student_id={{ $student->id }}" class="text-gray-600 font-normal text-sm hover:text-blue-500">Transcript - English (Official)</a>
+                                  @else
+                                    <a href="https://bis.staging.beder.edu.al/student/{{ $student->number }}/transcript_kalsdjfoiqwjfoiqjwfoskaflj/final/download/en" class="text-gray-600 font-normal text-sm hover:text-blue-500">Transcript - English (Official)</a>
+                                  @endif
+                                @elseif ($student->status === 'terminated')
+                                  @if ($student->termination->date < '2023-01-01')
+                                    <a href="https://bis.beder.edu.al/student_affairs?action=print_official_transcript_dkfoiauweroiqjofivsaoiojoqfq&lang=en&student_id={{ $student->id }}" class="text-gray-600 font-normal text-sm hover:text-blue-500">Transcript - English (Official)</a>
+                                  @else
+                                    <a href="https://bis.staging.beder.edu.al/student/{{ $student->number }}/transcript_kalsdjfoiqwjfoiqjwfoskaflj/final/download/en" class="text-gray-600 font-normal text-sm hover:text-blue-500">Transcript - English (Official)</a>
+                                  @endif
+                                @else
+                                  @if ($student->reg_date < '2023-01-01')
+                                    <a href="https://bis.beder.edu.al/student_affairs?action=print_official_transcript_dkfoiauweroiqjofivsaoiojoqfq&lang=en&student_id={{ $student->id }}" class="text-gray-600 font-normal text-sm hover:text-blue-500">Transcript - English (Official)</a>
+                                  @else
+                                    <a href="https://bis.staging.beder.edu.al/student/{{ $student->number }}/transcript_kalsdjfoiqwjfoiqjwfoskaflj/final/download/en" class="text-gray-600 font-normal text-sm hover:text-blue-500">Transcript - English (Official)</a>
+                                  @endif
+                                @endif
                             </div>
-                            <div class="flex items-center space-x-2 mb-2.5">
+                            {{-- <div class="flex items-center space-x-2 mb-2.5">
                                 <div>@svg('icons/pdf', 'h-6 w-6')</div>
                                 <a href="#" class="text-gray-600 font-normal text-sm hover:text-blue-500">Transcript - English</a>
-                            </div>
+                            </div> --}}
                             <div class="flex items-center space-x-2 mb-2.5">
                                 <div>@svg('icons/pdf', 'h-6 w-6')</div>
                                 <a class="text-gray-600 font-normal text-sm hover:text-blue-500 hover:cursor-pointer" target="blank" 
@@ -204,12 +240,13 @@
                     </ul>
                 </div>
             </div>
+            @if ($student->status != 'terminated')
             <div class="rounded-lg overflow-hidden shadow-lg bg-white">
                 <div class="px-6 py-4">
                     <div class="border-b border-gray-300 text-gray-500 font-medium text-sm mb-4">Graduation</div>
                     <ul class="list-disc">
                         <li class="ml-5 text-red-800">
-                            <a href="#" class="text-gray-600 font-normal text-sm hover:text-blue-500">Update Graduation Status</a>
+                            <a href="{{ route('student.graduation.create', $student) }}" class="text-gray-600 font-normal text-sm hover:text-blue-500">Update Graduation Status</a>
                         </li>
                         <li class="ml-5 text-red-800">
                             <a href="#" class="text-gray-600 font-normal text-sm hover:text-blue-500">Get Graduation Documents</a>
@@ -217,6 +254,7 @@
                     </ul>
                 </div>
             </div>
+            @endif
             @if ($student->status != 'graduated')
             <div class="rounded-lg overflow-hidden shadow-lg bg-white">
                 <div class="px-6 py-4">
@@ -397,96 +435,94 @@
     </div>
 
 
-    @if (false)
-      <div x-show="openModal" class="relative z-10" aria-labelledby="modal-title" role="dialog" aria-modal="true">
-        <div x-show="openModal" 
+    <div x-show="openModal" class="relative z-10" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+      <div x-show="openModal" 
+            x-transition:enter="transition ease-out duration-300"
+            x-transition:enter-start="opacity-0"
+            x-transition:enter-end="opacity-100"
+            x-transition:leave="transition ease-in duration-200"
+            x-transition:leave-start="opacity-100"
+            x-transition:leave-end="opacity-0" class="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity">
+      </div>
+      <div class="fixed inset-0 z-10 w-screen overflow-y-auto">
+        <div x-show="openModal" class="flex min-h-full items-end justify-center p-4 text-center sm:items-center sm:p-0">
+          <div x-show="openModal" 
               x-transition:enter="transition ease-out duration-300"
-              x-transition:enter-start="opacity-0"
-              x-transition:enter-end="opacity-100"
+              x-transition:enter-start="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
+              x-transition:enter-end="opacity-100 translate-y-0 sm:scale-100"
               x-transition:leave="transition ease-in duration-200"
-              x-transition:leave-start="opacity-100"
-              x-transition:leave-end="opacity-0" class="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity"></div>
-      
-        <div class="fixed inset-0 z-10 w-screen overflow-y-auto">
-          <div x-show="openModal" class="flex min-h-full items-end justify-center p-4 text-center sm:items-center sm:p-0">
-            <div x-show="openModal" 
-                x-transition:enter="transition ease-out duration-300"
-                x-transition:enter-start="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
-                x-transition:enter-end="opacity-100 translate-y-0 sm:scale-100"
-                x-transition:leave="transition ease-in duration-200"
-                x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100"
-                x-transition:leave-end="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"  class="relative transform overflow-hidden rounded-lg bg-white px-4 pb-4 pt-5 text-left shadow-xl transition-all sm:my-8 sm:w-full sm:max-w-lg sm:p-6">
-              <form action="{{ route('student.terminate', $student->id) }}" method="POST">
-                @csrf
-                <div>
-                  <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-red-100">
-                    <svg class="h-8 w-8 text-red-600" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
-                    </svg>
-                  </div>
-                  <div class="mt-3 text-center">
-                    <h3 class="text-base font-semibold leading-6 text-gray-900" id="modal-title">Terminate {{ $student->fullname }}</h3>
-                  </div>
-                  <div class="mt-3 sm:mt-5 text-left">
-                    <div class="mt-2 space-y-4"> 
-                      <div>
-                        <label for="termination-date" class="block text-sm font-medium leading-6 text-gray-900">Termination Date</label>
-                        <div class="relative mt-1">
-                          <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
-                              @svg('icons/calendar-icon', 'w-5 h-5 text-gray-500 dark:text-gray-400')
-                          </div>
-                          <input name="termination_date" id="termination-date" value="{{ $student->termination ? $student->termination->date : old('termination_date') }}" datepicker datepicker-format="yyyy-mm-dd" type="text" autocomplete="off" placeholder="termination date" class="pl-10 block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6">
+              x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100"
+              x-transition:leave-end="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"  class="relative transform overflow-hidden rounded-lg bg-white px-4 pb-4 pt-5 text-left shadow-xl transition-all sm:my-8 sm:w-full sm:max-w-lg sm:p-6">
+            <form action="{{ route('student.terminate', $student->id) }}" method="POST">
+              @csrf
+              <div>
+                <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-red-100">
+                  <svg class="h-8 w-8 text-red-600" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+                  </svg>
+                </div>
+                <div class="mt-3 text-center">
+                  <h3 class="text-base font-semibold leading-6 text-gray-900" id="modal-title">Terminate {{ $student->fullname }}</h3>
+                </div>
+                <div class="mt-3 sm:mt-5 text-left">
+                  <div class="mt-2 space-y-4"> 
+                    <div>
+                      <label for="termination-date" class="block text-sm font-medium leading-6 text-gray-900">Termination Date <span class="text-red-500">*</span></label>
+                      <div class="relative mt-1">
+                        <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+                            @svg('icons/calendar-icon', 'w-5 h-5 text-gray-500 dark:text-gray-400')
                         </div>
-                        @error("termination_date")
+                        <input name="termination_date" id="termination-date" value="{{ $student->termination ? $student->termination->date : old('termination_date') }}" datepicker datepicker-format="yyyy-mm-dd" type="text" autocomplete="off" placeholder="termination date" class="pl-10 block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6">
+                      </div>
+                      @error("termination_date")
+                        <span class="text-xs text-red-500 font-semibold">{{ $message }}</span>
+                      @enderror
+                    </div>
+                    <div>
+                      <label for="termination-reason" class="block text-sm font-medium leading-6 text-gray-900">Termination Type</label>
+                      <select id="termination-reason" name="termination_reason_id" class="mt-1 block w-full rounded-md border-0 py-1.5 pl-3 pr-10 text-gray-900 ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-indigo-600 sm:text-sm sm:leading-6">
+                        <option value="0">Select</option>
+                        @foreach ($terminationReasons as $reason)
+                          <option value="{{ $reason->id }}" @if ($student->termination?->reason_id == $reason->id) selected @endif>{{ $reason->reason }}</option>
+                        @endforeach
+                      </select>
+                      @error("termination_reason_id")
+                          <span class="text-xs text-red-500 font-semibold">{{ $message }}</span>
+                      @enderror
+                    </div>
+                    <div>
+                      <label for="decision-date" class="block text-sm font-medium leading-6 text-gray-900">Decision Date <span class="text-red-500">*</span></label>
+                      <div class="relative mt-1">
+                        <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+                            @svg('icons/calendar-icon', 'w-5 h-5 text-gray-500 dark:text-gray-400')
+                        </div>
+                        <input name="decision_date" value="{{ $student->termination ? $student->termination->decision_date : old('decision_date') }}" id="decision-date" datepicker datepicker-format="yyyy-mm-dd" type="text" autocomplete="off" placeholder="decision date" class="pl-10 block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6">
+                      </div>
+                      @error("decision_date")
+                          <span class="text-xs text-red-500 font-semibold">{{ $message }}</span>
+                      @enderror
+                    </div>
+                    <div>
+                      <label for="decision-no" class="block text-sm font-medium leading-6 text-gray-900">Decision Number <span class="text-red-500">*</span></label>
+                      <div class="mt-1">
+                        <input name="decision_number" value="{{ $student->termination ? $student->termination->decision_number : old('decision_number') }}" type="text" name="text" id="decision-no" class="block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6" placeholder="decision number">
+                        @error("decision_number")
                           <span class="text-xs text-red-500 font-semibold">{{ $message }}</span>
                         @enderror
-                      </div>
-                      <div>
-                        <label for="termination-reason" class="block text-sm font-medium leading-6 text-gray-900">Termination Type</label>
-                        <select id="termination-reason" name="termination_reason_id" class="mt-1 block w-full rounded-md border-0 py-1.5 pl-3 pr-10 text-gray-900 ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-indigo-600 sm:text-sm sm:leading-6">
-                          <option value="0">Select</option>
-                          @foreach ($terminationReasons as $reason)
-                            <option value="{{ $reason->id }}" @if ($student->termination?->reason_id == $reason->id) selected @endif>{{ $reason->reason }}</option>
-                          @endforeach
-                        </select>
-                        @error("termination_reason_id")
-                            <span class="text-xs text-red-500 font-semibold">{{ $message }}</span>
-                        @enderror
-                      </div>
-                      <div>
-                        <label for="decision-date" class="block text-sm font-medium leading-6 text-gray-900">Decision Date</label>
-                        <div class="relative mt-1">
-                          <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
-                              @svg('icons/calendar-icon', 'w-5 h-5 text-gray-500 dark:text-gray-400')
-                          </div>
-                          <input name="decision_date" value="{{ $student->termination ? $student->termination->decision_date : old('decision_date') }}" id="decision-date" datepicker datepicker-format="yyyy-mm-dd" type="text" autocomplete="off" placeholder="decision date" class="pl-10 block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6">
-                        </div>
-                        @error("decision_date")
-                            <span class="text-xs text-red-500 font-semibold">{{ $message }}</span>
-                        @enderror
-                      </div>
-                      <div>
-                        <label for="decision-no" class="block text-sm font-medium leading-6 text-gray-900">Decision Number</label>
-                        <div class="mt-1">
-                          <input name="decision_number" value="{{ $student->termination ? $student->termination->decision_number : old('decision_number') }}" type="text" name="text" id="decision-no" class="block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6" placeholder="decision number">
-                          @error("decision_number")
-                            <span class="text-xs text-red-500 font-semibold">{{ $message }}</span>
-                          @enderror
-                        </div>
                       </div>
                     </div>
                   </div>
                 </div>
-                <div class="mt-5 sm:mt-8 sm:grid sm:grid-flow-row-dense sm:grid-cols-2 sm:gap-3">
-                  <button type="submit" class="inline-flex w-full justify-center rounded-md bg-red-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-red-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600 sm:col-start-2">Submit</button>
-                  <button type="button" @click="openModal = false" class="mt-3 inline-flex w-full justify-center rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50 sm:col-start-1 sm:mt-0">Cancel</button>
-                </div>
-              </form>
-            </div>
+              </div>
+              <div class="mt-5 sm:mt-8 sm:grid sm:grid-flow-row-dense sm:grid-cols-2 sm:gap-3">
+                <button type="submit" class="inline-flex w-full justify-center rounded-md bg-red-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-red-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600 sm:col-start-2">Submit</button>
+                <button type="button" @click="openModal = false" class="mt-3 inline-flex w-full justify-center rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50 sm:col-start-1 sm:mt-0">Cancel</button>
+              </div>
+            </form>
           </div>
         </div>
       </div>
-    @endif
+    </div>
 </div>
 @push('scripts')
     <script>
