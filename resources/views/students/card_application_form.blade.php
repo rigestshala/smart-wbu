@@ -33,119 +33,128 @@
             </div>
         </div>
 
-        @if(session()->get('success'))
-            {{ session()->forget('success') }}
-            <div class="bg-green-200 border border-green-500 p-4 rounded-md font-semibold text-green-800">
-                The application for the student card was successfully completed!
-            </div>
-        @elseif (session()->get('warning'))
-            {{ session()->forget('warning') }}
+        @if (true)
             <div class="bg-yellow-200 border border-yellow-500 p-4 rounded-md font-semibold text-yellow-800">
-                You have already applied for student card.
+                The period for card applications has ended.
             </div>
         @endif
 
-        @if (!$hasPermission)
-            <div class="text-xl font-semibold my-10">
-                Apliko per kartë studenti
-            </div>
-            <div class="mt-10 sm:mt-0">
-                <div class="md:grid md:grid-cols-2 md:gap-6">
-                    <div class="mt-5 md:mt-0 md:col-span-2">
-                        <form action="{{ route('card.store', $student->number) }}" method="POST" class="shadow">
-                            @csrf
-                            <div class="shadow overflow-hidden sm:rounded-md">
-                                <div class="px-4 py-5 bg-white sm:p-6">
-                                    <div class="grid grid-cols-6 gap-6 mb-6">
-                                        <div class="col-span-6 sm:col-span-3">
-                                            <label for="first_name" class="block text-sm font-medium text-gray-700">Emri</label>
-                                            <input type="text" name="first_name" id="first_name"
-                                                value="{{ $student->first_name }}" autocomplete="given-name"
-                                                class="mt-1 focus:ring-indigo-500 focus:border-indigo-500 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md">
-                                                @error('first_name')
+        @if (false)
+            @if(session()->get('success'))
+                {{ session()->forget('success') }}
+                <div class="bg-green-200 border border-green-500 p-4 rounded-md font-semibold text-green-800">
+                    The application for the student card was successfully completed!
+                </div>
+            @elseif (session()->get('warning'))
+                {{ session()->forget('warning') }}
+                <div class="bg-yellow-200 border border-yellow-500 p-4 rounded-md font-semibold text-yellow-800">
+                    You have already applied for student card.
+                </div>
+            @endif
+        
+
+            @if (!$hasPermission)
+                <div class="text-xl font-semibold my-10">
+                    Apliko per kartë studenti
+                </div>
+                <div class="mt-10 sm:mt-0">
+                    <div class="md:grid md:grid-cols-2 md:gap-6">
+                        <div class="mt-5 md:mt-0 md:col-span-2">
+                            <form action="{{ route('card.store', $student->number) }}" method="POST" class="shadow">
+                                @csrf
+                                <div class="shadow overflow-hidden sm:rounded-md">
+                                    <div class="px-4 py-5 bg-white sm:p-6">
+                                        <div class="grid grid-cols-6 gap-6 mb-6">
+                                            <div class="col-span-6 sm:col-span-3">
+                                                <label for="first_name" class="block text-sm font-medium text-gray-700">Emri</label>
+                                                <input type="text" name="first_name" id="first_name"
+                                                    value="{{ $student->first_name }}" autocomplete="given-name"
+                                                    class="mt-1 focus:ring-indigo-500 focus:border-indigo-500 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md">
+                                                    @error('first_name')
+                                                        <div class="alert alert-danger text-red-500 text-sm font-semibold">{{ $message }}</div>
+                                                    @enderror
+                                            </div>
+
+                                            <div class="col-span-6 sm:col-span-3">
+                                                <label for="last_name" class="block text-sm font-medium text-gray-700">Mbiemri</label>
+                                                <input type="text" name="last_name" id="last_name"
+                                                    value="{{ $student->last_name }}" autocomplete="family-name"
+                                                    class="mt-1 focus:ring-indigo-500 focus:border-indigo-500 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md">
+                                                    @error('last_name')
+                                                        <div class="alert alert-danger text-red-500 text-sm font-semibold">{{ $message }}</div>
+                                                    @enderror
+                                            </div>
+
+                                            <div class="col-span-6">
+                                                <label for="study_program" class="block text-sm font-medium text-gray-700">Programi Studimit</label>
+                                                <select id="study_program" name="study_program" autocomplete="study_program"
+                                                        class="mt-1 block w-full py-2 px-3 border border-gray-300 bg-white rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                                                    @foreach ($studyPrograms as $program)
+                                                        <option value="{{ $program->id }}"
+                                                                @if($program->id == $student->studyProgram->id) selected @endif>{{ $program->name }}</option>
+                                                    @endforeach
+                                                </select>
+                                                @error('study_program')
                                                     <div class="alert alert-danger text-red-500 text-sm font-semibold">{{ $message }}</div>
                                                 @enderror
+                                            </div>
                                         </div>
-
-                                        <div class="col-span-6 sm:col-span-3">
-                                            <label for="last_name" class="block text-sm font-medium text-gray-700">Mbiemri</label>
-                                            <input type="text" name="last_name" id="last_name"
-                                                value="{{ $student->last_name }}" autocomplete="family-name"
-                                                class="mt-1 focus:ring-indigo-500 focus:border-indigo-500 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md">
-                                                @error('last_name')
-                                                    <div class="alert alert-danger text-red-500 text-sm font-semibold">{{ $message }}</div>
-                                                @enderror
-                                        </div>
-
-                                        <div class="col-span-6">
-                                            <label for="study_program" class="block text-sm font-medium text-gray-700">Programi Studimit</label>
-                                            <select id="study_program" name="study_program" autocomplete="study_program"
-                                                    class="mt-1 block w-full py-2 px-3 border border-gray-300 bg-white rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
-                                                @foreach ($studyPrograms as $program)
-                                                    <option value="{{ $program->id }}"
-                                                            @if($program->id == $student->studyProgram->id) selected @endif>{{ $program->name }}</option>
-                                                @endforeach
-                                            </select>
-                                            @error('study_program')
-                                                <div class="alert alert-danger text-red-500 text-sm font-semibold">{{ $message }}</div>
-                                            @enderror
-                                        </div>
-                                    </div>
-                                    <h5 class="block text-base font-medium text-gray-700 mb-4">Adresa aktuale e banimit</h5>
-                                    <div class="grid grid-cols-6 gap-6">
-                                        <div class="col-span-6 sm:col-span-3">
-                                            <label for="city" class="block text-sm font-medium text-gray-700">Qyteti</label>
-                                            <select x-model="selectedCity" id="city" name="city" autocomplete="city"
-                                                    class="mt-1 block w-full py-2 px-3 border border-gray-300 bg-white rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
-                                                <option value="">Select</option>
-                                                <template x-for="d in data">
-                                                    <option x-bind:value="d.bashkia" x-text="d.bashkia"></option>
-                                                </template>
-                                            </select>
-                                            @error('city')
-                                                <div class="alert alert-danger text-red-500 text-sm font-semibold">{{ $message }}</div>
-                                            @enderror
-                                        </div>
-                                        <div class="col-span-6 sm:col-span-3">
-                                            <label for="municipality_unit" class="block text-sm font-medium text-gray-700">Njesia Bashkiake</label>
-                                            <select x-model="selectedUnit" id="municipality_unit" name="municipality_unit" autocomplete="municipality_unit"
-                                                    class="mt-1 block w-full py-2 px-3 border border-gray-300 bg-white rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
-                                                <template x-if="selectedCity != null">
+                                        <h5 class="block text-base font-medium text-gray-700 mb-4">Adresa aktuale e banimit</h5>
+                                        <div class="grid grid-cols-6 gap-6">
+                                            <div class="col-span-6 sm:col-span-3">
+                                                <label for="city" class="block text-sm font-medium text-gray-700">Qyteti</label>
+                                                <select x-model="selectedCity" id="city" name="city" autocomplete="city"
+                                                        class="mt-1 block w-full py-2 px-3 border border-gray-300 bg-white rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
                                                     <option value="">Select</option>
-                                                </template>
-                                                <template x-if="selectedCity === null">
-                                                    <option value="">Please select your city</option>
-                                                </template>
-                                                <template x-for="unit in availableUnits">
-                                                    <option x-bind:value="unit" x-text="unit"></option>
-                                                </template>
-                                            </select>
-                                            @error('municipality_unit')
-                                                <div class="alert alert-danger text-red-500 text-sm font-semibold">{{ $message }}</div>
-                                            @enderror
-                                        </div>
-
-                                        <div class="col-span-6">
-                                            <label for="street" class="block text-sm font-medium text-gray-700">Rruga</label>
-                                            <input type="text" name="street" id="street" autocomplete="street" placeholder="Naim Frasheri Nr.2" value="{{ old('street') }}"
-                                                class="mt-1 focus:ring-indigo-500 focus:border-indigo-500 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md">
-                                                @error('street')
+                                                    <template x-for="d in data">
+                                                        <option x-bind:value="d.bashkia" x-text="d.bashkia"></option>
+                                                    </template>
+                                                </select>
+                                                @error('city')
                                                     <div class="alert alert-danger text-red-500 text-sm font-semibold">{{ $message }}</div>
                                                 @enderror
+                                            </div>
+                                            <div class="col-span-6 sm:col-span-3">
+                                                <label for="municipality_unit" class="block text-sm font-medium text-gray-700">Njesia Bashkiake</label>
+                                                <select x-model="selectedUnit" id="municipality_unit" name="municipality_unit" autocomplete="municipality_unit"
+                                                        class="mt-1 block w-full py-2 px-3 border border-gray-300 bg-white rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                                                    <template x-if="selectedCity != null">
+                                                        <option value="">Select</option>
+                                                    </template>
+                                                    <template x-if="selectedCity === null">
+                                                        <option value="">Please select your city</option>
+                                                    </template>
+                                                    <template x-for="unit in availableUnits">
+                                                        <option x-bind:value="unit" x-text="unit"></option>
+                                                    </template>
+                                                </select>
+                                                @error('municipality_unit')
+                                                    <div class="alert alert-danger text-red-500 text-sm font-semibold">{{ $message }}</div>
+                                                @enderror
+                                            </div>
+
+                                            <div class="col-span-6">
+                                                <label for="street" class="block text-sm font-medium text-gray-700">Rruga</label>
+                                                <input type="text" name="street" id="street" autocomplete="street" placeholder="Naim Frasheri Nr.2" value="{{ old('street') }}"
+                                                    class="mt-1 focus:ring-indigo-500 focus:border-indigo-500 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md">
+                                                    @error('street')
+                                                        <div class="alert alert-danger text-red-500 text-sm font-semibold">{{ $message }}</div>
+                                                    @enderror
+                                            </div>
                                         </div>
                                     </div>
+                                    <div class="px-4 py-3 bg-gray-50 text-right sm:px-6 w-full pb-8">
+                                        <button type="submit"
+                                                class="inline-flex w-full justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                                            Apliko
+                                        </button>
+                                    </div>
                                 </div>
-                                <div class="px-4 py-3 bg-gray-50 text-right sm:px-6 w-full pb-8">
-                                    <button type="submit"
-                                            class="inline-flex w-full justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
-                                        Apliko
-                                    </button>
-                                </div>
-                            </div>
-                        </form>
+                            </form>
+                        </div>
                     </div>
                 </div>
-            </div>
+            @endif
         @endif
     </div>
     <script>
