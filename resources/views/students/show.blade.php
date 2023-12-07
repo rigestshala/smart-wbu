@@ -112,7 +112,7 @@
                                     <a href="https://bis.staging.beder.edu.al/student/{{ $student->number }}/transcript_kalsdjfoiqwjfoiqjwfoskaflj/final/download/sq" class="text-gray-600 font-normal text-sm hover:text-blue-500">Transcript - Shqip (Official)</a>
                                   @endif
                                 @else
-                                  @if ($student->reg_date < '2023-01-01')
+                                  @if ($student->reg_date < '2021-01-01')
                                     <a href="https://bis.beder.edu.al/student_affairs?action=print_official_transcript_dkfoiauweroiqjofivsaoiojoqfq&lang=sh&student_id={{ $student->id }}" class="text-gray-600 font-normal text-sm hover:text-blue-500">Transcript - Shqip (Official)</a>
                                   @else
                                     <a href="https://bis.staging.beder.edu.al/student/{{ $student->number }}/transcript_kalsdjfoiqwjfoiqjwfoskaflj/final/download/sq" class="text-gray-600 font-normal text-sm hover:text-blue-500">Transcript - Shqip (Official)</a>
@@ -166,7 +166,7 @@
                                     <a href="https://bis.staging.beder.edu.al/student/{{ $student->number }}/transcript_kalsdjfoiqwjfoiqjwfoskaflj/final/download/en" class="text-gray-600 font-normal text-sm hover:text-blue-500">Transcript - English (Official)</a>
                                   @endif
                                 @else
-                                  @if ($student->reg_date < '2023-01-01')
+                                  @if ($student->reg_date < '2021-01-01')
                                     <a href="https://bis.beder.edu.al/student_affairs?action=print_official_transcript_dkfoiauweroiqjofivsaoiojoqfq&lang=en&student_id={{ $student->id }}" class="text-gray-600 font-normal text-sm hover:text-blue-500">Transcript - English (Official)</a>
                                   @else
                                     <a href="https://bis.staging.beder.edu.al/student/{{ $student->number }}/transcript_kalsdjfoiqwjfoiqjwfoskaflj/final/download/en" class="text-gray-600 font-normal text-sm hover:text-blue-500">Transcript - English (Official)</a>
