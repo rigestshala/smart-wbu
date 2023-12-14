@@ -199,7 +199,8 @@
         ]) !!}
        
         <div class="sign">
-            <strong>Bismiljana Demaj</strong><br/>
+            {{-- <strong>Bismiljana Demaj</strong><br/> --}}
+            <strong>Gesjana Kaba</strong><br/>
             {{ Str::ucfirst( trans('certificate.office_employer_role') ) }}
         </div>
     </div>

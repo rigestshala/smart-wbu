@@ -233,7 +233,8 @@ div.date {
     </div>
     <div class="sign-container">
         <div class="sign">
-            <strong>Bismiljana Demaj</strong><br/>
+            {{-- <strong>Bismiljana Demaj</strong><br/> --}}
+            <strong>Gesjana Kaba</strong><br/>
             {!!  Str::ucfirst( trans('course_descriptions.office_employer_role') ) !!}
         </div>
 

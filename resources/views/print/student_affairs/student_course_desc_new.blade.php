@@ -114,7 +114,8 @@ table td {
     ]) !!}
 
     <div class="sign">
-        <strong>Bismiljana DEMAJ</strong><br/>
+        {{-- <strong>Bismiljana DEMAJ</strong><br/> --}}
+        <strong>Gesjana KABA</strong><br/>
         {{ Str::ucfirst( trans('course_descriptions.office_employer_role') ) }}
     </div>
     <setpagefooter name="firstPageFooter"/>
