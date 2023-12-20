@@ -164,7 +164,7 @@
                             </div>
                             <div class="flex items-center space-x-2 mb-2.5">
                                 <div>@svg('icons/pdf', 'h-6 w-6')</div>
-                                @if ($student->status === 'garduated')
+                                @if ($student->status === 'graduated')
                                   @if ($student->graduation->graduation_date < '2021-01-01')
                                     <a href="https://bis.beder.edu.al/student_affairs?action=print_official_transcript_dkfoiauweroiqjofivsaoiojoqfq&lang=en&student_id={{ $student->id }}" class="text-gray-600 font-normal text-sm hover:text-blue-500">Transcript - English (Official)</a>
                                   @else
