@@ -29,7 +29,7 @@ class PersonnelConnectorInv extends ConnectorInv
             'id_personal_number' => 'personnel_pid_no', 
             'security_number' => 'personnel_security_no', 
             'internal_phone' => 'personnel_internal_tel', 
-            'office_number' => 'personnel_office_room_id', 
+            'office_number' => $this->zeroIsNull('personnel_office_room_id'),
             'personal_email' => 'personnel_secondary_email', 
             'second_citizenship' => $this->zeroIsNull('personnel_secondary_citizenship_id'),
         ];
