@@ -25,7 +25,11 @@
             <div class="relative">
                 <button type="button" x-on:click="langDropdownOpen=!langDropdownOpen" class="py-1.5 text-gray-400 hover:text-gray-500">
                     <span class="sr-only">Change language</span>
-                    @svg('icons/albanian-flag', 'h-6 w-7 rounded-md')
+                    @if (app()->getLocale() === 'sq')
+                        @svg('icons/albanian-flag', 'h-6 w-7 rounded-md')
+                    @else
+                        @svg('icons/uk-flag', 'h-6 w-7 rounded-md')
+                    @endif
                 </button>
                 <div x-show="langDropdownOpen" x-cloak x-on:click.away="langDropdownOpen=false"
                     x-transition:enter="transition ease-out duration-100"
@@ -37,11 +41,11 @@
                     class="absolute right-0 z-10 mt-2.5 w-32 origin-top-right rounded-md bg-white py-2 shadow-lg ring-1 ring-gray-900/5 focus:outline-none" role="menu" aria-orientation="vertical" aria-labelledby="user-menu-button" tabindex="-1">
                     <!-- Active: "bg-gray-50", Not Active: "" -->
                     
-                    <a href="{{ route('switch.locale', ['locale' => 'sq']) }}" class="block px-3 py-1 flex items-center text-sm hover:bg-gray-100 leading-6 text-gray-900" role="menuitem" tabindex="-1" id="user-menu-item-0">
+                    <a href="{{ route('change.language', ['language' => 'sq']) }}" class="block px-3 py-1 flex items-center text-sm hover:bg-gray-100 leading-6 text-gray-900" role="menuitem" tabindex="-1" id="user-menu-item-0">
                         @svg('icons/albanian-flag', 'mr-3 h-5 w-6 rounded-md')
                         Shqip
                     </a>
-                    <a href="{{ route('switch.locale', ['locale' => 'en']) }}" class="block px-3 py-1 flex items-center text-sm hover:bg-gray-100 leading-6 text-gray-900" role="menuitem" tabindex="-1" id="user-menu-item-1">
+                    <a href="{{ route('change.language', ['language' => 'en']) }}" class="block px-3 py-1 flex items-center text-sm hover:bg-gray-100 leading-6 text-gray-900" role="menuitem" tabindex="-1" id="user-menu-item-1">
                         @svg('icons/uk-flag', 'mr-3 h-5 w-6 rounded-md')
                         English
                     </a>

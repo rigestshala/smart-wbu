@@ -14,7 +14,39 @@ class SyllabusController extends Controller
     {
         $syllabus = Syllabus::where('course_id', $course->id)->get();
 
-        return view('courses.syllabus.show')->with(['course' => $course, 'syllabus' => $syllabus]);
+        $outcomesAlb = $course->syllabusAlb->outcomes;
+        $outcomesEn = $course->syllabusEn->outcomes;
+
+        $outcomesAlbLength = $course->syllabusAlb->outcomes->count();
+        $outcomesEnLength = $course->syllabusEn->outcomes->count();
+    
+        // Find the maximum length
+        $maxLength = max($outcomesAlbLength, $outcomesEnLength);
+
+        // Pad the shorter collection with a new array of empty values
+        if ($outcomesAlbLength != $outcomesEnLength) {
+            if ($outcomesAlbLength < $outcomesEnLength) {
+                $emptyValues = [
+                    'id' => null,
+                    'syllabus_id' => null,
+                    'text' => null,
+                    'order' => null,
+                ];
+                $outcomesAlb->push($emptyValues);
+                $outcomesAlb = $outcomesAlb->pad($maxLength, $outcomesAlb->last());
+            } else {
+                $emptyValues = [
+                    'id' => null,
+                    'syllabus_id' => null,
+                    'text' => null,
+                    'order' => null,
+                ];
+                $outcomesEn->push($emptyValues);
+                $outcomesEn = $outcomesEn->pad($maxLength, $outcomesEn->last());
+            }
+        }
+
+        return view('courses.syllabus.show', compact('course', 'syllabus', 'outcomesAlb', 'outcomesEn'));
     }
 
     public function store(Request $request, Course $course)
@@ -40,23 +72,23 @@ class SyllabusController extends Controller
             }
         }
 
-        $outcomeAlb = $request->input('outcomeAlb');
+        $outcomesAlb = $request->input('outcomesAlb');
         $otherOutcomeAlbFields = ["syllabus_id" => $course->syllabusAlb ? $course->syllabusAlb->id : null];
-        $outcomeAlbData = [];
+        $outcomesAlbData = [];
 
-        if ($outcomeAlb) {
-            foreach ($outcomeAlb as $key => $outcome) {
-                $outcomeAlbData[] = array_merge($outcome, $otherOutcomeAlbFields);
+        if ($outcomesAlb) {
+            foreach ($outcomesAlb as $key => $outcome) {
+                $outcomesAlbData[] = array_merge($outcome, $otherOutcomeAlbFields);
             }
         }
 
-        $outcomeEn = $request->input('outcomeEn');
+        $outcomesEn = $request->input('outcomesEn');
         $otherOutcomeEnFields = ["syllabus_id" => $course->syllabusEn ? $course->syllabusEn->id : null];
-        $outcomeEnData = [];
+        $outcomesEnData = [];
 
-        if ($outcomeEn) {
-            foreach ($outcomeEn as $key => $outcome) {
-                $outcomeEnData[] = array_merge($outcome, $otherOutcomeEnFields);
+        if ($outcomesEn) {
+            foreach ($outcomesEn as $key => $outcome) {
+                $outcomesEnData[] = array_merge($outcome, $otherOutcomeEnFields);
             }
         }
 
@@ -130,17 +162,12 @@ class SyllabusController extends Controller
 
         $course->syllabusEn()->updateOrCreate(Arr::only($syllabusEnData[0], 'id'), $syllabusEnData[0]);
 
-        $this->updateCourseRelationship($course, $textbookData, 'textbooks');
-
-        $this->updateCourseRelationship($course, $referenceData, 'references');
-
-        $this->updateSyllabusRelationship($course->syllabusAlb, $outcomeAlbData, 'outcomes');
-
-        $this->updateSyllabusRelationship($course->syllabusEn, $outcomeEnData, 'outcomes');
-
-        $this->updateSyllabusRelationship($course->syllabusAlb, $outlinesAlbData, 'outlines');
-
-        $this->updateSyllabusRelationship($course->syllabusEn, $outlinesEnData, 'outlines');
+        $this->updateRelationship($course, $course, $textbookData, 'textbooks');
+        $this->updateRelationship($course, $course, $referenceData, 'references');
+        $this->updateRelationship($course->syllabusAlb, $course, $outcomesAlbData, 'outcomes');
+        $this->updateRelationship($course->syllabusEn, $course, $outcomesEnData, 'outcomes');
+        $this->updateRelationship($course->syllabusAlb, $course, $outlinesAlbData, 'outlines');
+        $this->updateRelationship($course->syllabusEn, $course, $outlinesEnData, 'outlines');
 
         return redirect()->route('course.syllabus.show', $course->id)
         ->with('status', ['type' => 'success', 'title' => 'successfull action!']);
@@ -158,33 +185,18 @@ class SyllabusController extends Controller
     }
 
 
-    private function updateCourseRelationship(Course $course, $data, string $relationshipName)
+    private function updateRelationship($model, Course $course, $data, string $relationshipName)
     {
         $relationshipData = $data ?? [];
 
-        $itemsInDb = $course->{$relationshipName}()->pluck('id');
+        $itemsInDb = $model->{$relationshipName}()->pluck('id');
         $itemsToUpdate = collect($relationshipData)->pluck('id');
         $itemsToDelete = $itemsInDb->diff($itemsToUpdate);
 
-        $course->{$relationshipName}()->whereIn('id', $itemsToDelete)->forceDelete();
+        $model->{$relationshipName}()->whereIn('id', $itemsToDelete)->forceDelete();
 
         foreach ($relationshipData as $rel) {
-            $course->{$relationshipName}()->updateOrCreate(Arr::only($rel, 'id'), $rel);
-        }
-    }
-
-    private function updateSyllabusRelationship(Syllabus $syllabus, $data, string $relationshipName)
-    {
-        $relationshipData = $data ?? [];
-
-        $itemsInDb = $syllabus->{$relationshipName}()->pluck('id');
-        $itemsToUpdate = collect($relationshipData)->pluck('id');
-        $itemsToDelete = $itemsInDb->diff($itemsToUpdate);
-
-        $syllabus->{$relationshipName}()->whereIn('id', $itemsToDelete)->forceDelete();
-
-        foreach ($relationshipData as $rel) {
-            $syllabus->{$relationshipName}()->updateOrCreate(Arr::only($rel, 'id'), $rel);
+            $model->{$relationshipName}()->updateOrCreate(Arr::only($rel, 'id'), $rel);
         }
     }
 }

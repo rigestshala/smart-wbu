@@ -4,7 +4,7 @@
         @csrf
         <div class="sm:flex sm:items-center">
             <div class="sm:flex-auto">
-                <h1 class="text-xl font-semibold leading-6 text-gray-900">{{ $course->code }} Syllabus</h1>
+                <h1 class="text-xl font-semibold leading-6 text-gray-900">{{ $course->code }}-{{ $course->section_order }} Syllabus</h1>
                 <template x-if="!syllabusLocked">
                     <div>
                         <p class="mt-1 text-sm text-gray-700">Ky seksion mund të ripërditësohet deri në fund të semestrit pavarsisht finalizimit të notave</p>
@@ -16,19 +16,21 @@
                 </template>
             </div>
             <div class="mt-4 sm:ml-16 sm:mt-0 sm:flex-none">
+                <template x-if="syllabusLocked">
+                    <button type="button" class="block rounded-md bg-indigo-600 px-3 py-2 text-center text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">Export Pdf</button>
+                </template>    
                 <template x-if="!syllabusLocked">
                     <div class="space-x-1">
-                        <x-success-button type="submit">Save draft</x-success-button>
-                        <x-primary-button type="button" x-on:click="showFinalizeModal()">Finalize</x-primary-button>
+                        <button type="submit" class="text-white bg-gradient-to-r from-green-500 via-green-600 to-green-700 hover:bg-gradient-to-br focus:ring-4 focus:outline-none focus:ring-green-300 dark:focus:ring-green-800 font-medium rounded-lg text-sm px-5 py-2.5 text-center">Save draft</button>          
+                        <button type="button" x-on:click="showFinalizeModal()" class="text-white bg-gradient-to-r from-blue-500 via-blue-600 to-blue-700 hover:bg-gradient-to-br focus:ring-4 focus:outline-none focus:ring-blue-300 dark:focus:ring-blue-800 font-medium rounded-lg text-sm px-5 py-2.5 text-center">Finalize</button>          
                     </div>
                 </template>    
             </div>
         </div>
-
         <div class="flex flex-col lg:flex-row">
             <div class="flex flex-col-reverse lg:flex-row w-full gap-5">
                 <div class="table-container w-full lg:w-4/5">
-                    @foreach(['general_info', 'materials', 'description', 'objectives', 'core_concepts', 'outline_albanian', 'outline_english', 'outcome_albanian', 'outcome_english', 'additional_notes',] as $key)
+                    @foreach(['general_info', 'materials', 'description', 'objectives', 'core_concepts', 'outline_albanian', 'outline_english', 'outcomes', 'additional_notes',] as $key)
                         <div class="mx-auto" x-show="tab == '{{ $key }}'">
                             @include("courses.syllabus.tabs.{$key}")
                         </div>
@@ -70,7 +72,6 @@
                     },
                     init()
                     {
-                        console.log(this.syllabusLocked);
                         if(this.syllabusLocked){
                             this.$nextTick(() => {
                                 const inputs = document.getElementById('form').querySelectorAll('input');
@@ -78,7 +79,7 @@
         
                                 inputs.forEach(input => {
                                     input.setAttribute("disabled", '');
-                                    input.setAttribute("class", "bg-gray-200 cursor-not-allowed border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2");
+                                    input.setAttribute("class", "bg-gray-200 cursor-not-allowed block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6");
                                 });
                                 textareas.forEach(textarea => {
                                     textarea.setAttribute("disabled", '');

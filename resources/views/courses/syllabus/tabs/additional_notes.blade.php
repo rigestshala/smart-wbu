@@ -27,7 +27,7 @@
         <div class="col-span-full px-4">
             <label for="additionalNotesAlb" class="block text-sm font-medium leading-6 text-gray-900">Albanian note *(opsional)</label>
             <div class="mt-1">
-                <textarea id="additionalNotesAlb" name="additionalNotesAlb[lecturer_notes]" rows="5" class="block w-full bg-gradient-to-t from-cyan-50 to-blue-50 rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6">{{ old('additionalNotesAlb.lecturer_notes', $course->syllabusAlb ? $course->syllabusAlb->lecturer_notes: '') }}</textarea>
+                <textarea id="additionalNotesAlb" name="additionalNotesAlb[lecturer_notes]" rows="5" class="block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6">{{ old('additionalNotesAlb.lecturer_notes', $course->syllabusAlb ? $course->syllabusAlb->lecturer_notes: '') }}</textarea>
                 @error('additionalNotesAlb.lecturer_notes')
                     <small class="font-bold text-xs text-red-500">{{ $message }}</small>
                 @enderror
@@ -37,7 +37,7 @@
         <div class="col-span-full px-4 mt-6">
             <label for="additionalNotesEn" class="block text-sm font-medium leading-6 text-gray-900">English note *(opsional)</label>
             <div class="mt-1">
-                <textarea id="additionalNotesEn" name="additionalNotesEn[lecturer_notes]" rows="5" class="block w-full bg-gradient-to-t from-cyan-50 to-blue-50 rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6">{{ old('additionalNotesEn.lecturer_notes', $course->syllabusEn ? $course->syllabusEn->lecturer_notes: '' ) }}</textarea>
+                <textarea id="additionalNotesEn" name="additionalNotesEn[lecturer_notes]" rows="5" class="block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6">{{ old('additionalNotesEn.lecturer_notes', $course->syllabusEn ? $course->syllabusEn->lecturer_notes: '' ) }}</textarea>
                 @error('additionalNotesEn.lecturer_notes')
                     <small class="font-bold text-xs text-red-500">{{ $message }}</small>
                 @enderror

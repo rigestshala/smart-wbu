@@ -43,15 +43,10 @@ $elements = [
         'icon' => 'puzzle-piece',
         'fields' => array_keys($errors->get('outlinesEn.*'))
     ],
-    'outcome_albanian' =>[
-        'label' => 'Outcome Albanian',
+    'outcomes' =>[
+        'label' => 'Outcomes',
         'icon' => 'list-bullet',
-        'fields' => array_keys($errors->get('outcomeAlb.*'))
-    ],
-    'outcome_english' =>[
-        'label' => 'Outcome English',
-        'icon' => 'list-bullet',
-        'fields' => array_keys($errors->get('outcomeEn.*'))
+        'fields' => array_merge(array_keys($errors->get('outcomesAlb*')), array_keys($errors->get('outcomesEn*')))
     ],
     'additional_notes' =>[
         'label' => 'Additional Notes',

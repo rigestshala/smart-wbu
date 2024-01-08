@@ -13,7 +13,7 @@
         <div class="col-span-full px-4">
             <label for="descriptionAlb" class="block text-sm font-medium leading-6 text-gray-900">Description (Albanian) <span class="text-red-600 font-bold">*</span></label>
             <div class="mt-1">
-                <textarea id="descriptionAlb" name="courseDescAlb[course_desc]" rows="5" class="block w-full bg-gradient-to-t from-cyan-50 to-blue-50 rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6">{{ old('courseDescAlb.course_desc', $course->syllabusAlb ? $course->syllabusAlb->course_desc: '') }}</textarea>
+                <textarea id="descriptionAlb" name="courseDescAlb[course_desc]" rows="5" class="block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6">{{ old('courseDescAlb.course_desc', $course->syllabusAlb ? $course->syllabusAlb->course_desc: '') }}</textarea>
                 @error('courseDescAlb.course_desc')
                     <small class="font-bold text-xs text-red-500">{{ $message }}</small>
                 @enderror
@@ -23,7 +23,7 @@
         <div class="col-span-full px-4 mt-6">
             <label for="descriptionEn" class="block text-sm font-medium leading-6 text-gray-900">Description (English) <span class="text-red-600 font-bold">*</span></label>
             <div class="mt-1">
-                <textarea id="descriptionEn" name="courseDescEn[course_desc]" rows="5" class="block w-full bg-gradient-to-t from-cyan-50 to-blue-50 rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6">{{ old('courseDescEn.course_desc', $course->syllabusEn ? $course->syllabusEn->course_desc: '' ) }}</textarea>
+                <textarea id="descriptionEn" name="courseDescEn[course_desc]" rows="5" class="block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6">{{ old('courseDescEn.course_desc', $course->syllabusEn ? $course->syllabusEn->course_desc: '' ) }}</textarea>
                 @error('courseDescEn.course_desc')
                     <small class="font-bold text-xs text-red-500">{{ $message }}</small>
                 @enderror

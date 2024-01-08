@@ -10,7 +10,7 @@
 
 </head>
 <body>
-    <section class="container mt-8 mx-auto">
+    <section class="container mt-8 px-4">
         <div class="flex justify-center">
             <div class="w-full max-w-md">
                 <form action="{{ route('impersonate') }}" method="POST" class="bg-white shadow-md rounded px-8 pt-6 pb-8 mb-4">
@@ -26,14 +26,8 @@
                     </button>
                 </form>
             </div>
-            <hr>
-            </div class="flex gap-5">
-               
-            </div>
-
-        
-            
-        <div class="grid grid-cols-4 gap-4">
+        </div>   
+        <div class="grid grid-cols-1 sm:grid-cols-3 xl:grid-cols-4 gap-2">
             @foreach([
                 'bis_admission' => 'Admission',
                 'bis_student_affairs' => 'Student Affairs', 
@@ -59,7 +53,7 @@
                     @endphp
                     @if($personnel)
                         <div>
-                            <form action="{{ route('impersonate') }}" method="POST" class="bg-white shadow-md rounded px-8 py-5 mb-4">
+                            <form action="{{ route('impersonate') }}" method="POST" class="bg-gray-100 shadow-md rounded px-8 py-5 mb-4">
                                 @csrf
                                 <input id="email" name="email" type="hidden" value="{{ $personnel->email }}">
                                 <button  type="submit" class="bg-amber-500 hover:bg-amber-700 w-full text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">
@@ -69,8 +63,8 @@
                         </div>
                     @endif
                 </div>
-        @endforeach
-        </div>    
+            @endforeach
+        </div>     
     </section>
 </body>
 </html>

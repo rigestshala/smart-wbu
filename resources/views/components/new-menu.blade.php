@@ -167,14 +167,14 @@
                     </a>
                 @endcan
                 
-                @can('_lecturer')
+                @can('lecturer')
                     @if (\Auth::user()->person->courses->isNotEmpty())
                         <a href="{{ route('course.index') }}"
                             class="{{ request()->routeIs('course*') ?
                             'text-gray-300 bg-slate-800 hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-lg':
                             'text-gray-300 bg-slate-900 hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-lg'}}">
                             @svg('icons/book-open', 'text-gray-400 group-hover:text-gray-300 mr-4 flex-shrink-0 h-6 w-6')
-                            Courses
+                            {{ __('Courses') }}
                         </a>
                     @endif
                 @endcan
@@ -244,9 +244,9 @@
                
 
                 @can('department_head')
-                    <a href="{{ route('dep_head.grades.finalization') }}" class="text-gray-300 bg-slate-900 hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-lg">
+                    <a href="{{ route('dep_head.department.courses') }}" class="text-gray-300 bg-slate-900 hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-lg">
                         @svg('icons/book-open' , 'text-gray-400 group-hover:text-gray-300 mr-3 flex-shrink-0 h-6 w-6')
-                        Grades Finalization
+                        Semester Courses
                     </a>
                     @php
                         $authPerson = Auth::user()->person;
@@ -295,10 +295,14 @@
                 <!-- Current: "bg-gray-900 text-white", Default: "text-gray-300 hover:bg-gray-700 hover:text-white" -->
                 <a href="{{ route('home') }}"
                     class="{{ request()->routeIs('home') ?
-                        'text-white bg-slate-900 bg-slate-800 border border-transparent hover:cursor-pointer group flex items-center px-2 py-2 text-sm font-medium rounded-lg' :
+                        'text-white bg-slate-800 border border-transparent hover:cursor-pointer group flex items-center px-2 py-2 text-sm font-medium rounded-lg' :
                         'text-gray-300 bg-slate-900 hover:bg-slate-800 hover:cursor-pointer hover:text-white group flex items-center px-2 py-2 text-sm font-medium rounded-lg' }}"
                     >
-                    @svg('icons/home', 'text-gray-400 group-hover:text-gray-300 mr-3 flex-shrink-0 h-6 w-6')
+                    @if ( request()->routeIs('home'))
+                        @svg('icons/home_solid', 'text-white mr-3 flex-shrink-0 h-6 w-6')
+                    @else
+                        @svg('icons/home', 'text-gray-400 group-hover:text-gray-300 mr-3 flex-shrink-0 h-6 w-6')
+                    @endif
                     Dashboard
                 </a>
 
@@ -455,24 +459,32 @@
                         Registration statistics
                     </a>
                 @endcan
-                @can('_lecturer')
+                @can('lecturer')
                     @if (\Auth::user()->person->courses->isNotEmpty())
                         <a href="{{ route('course.index') }}"
                             class="{{ request()->routeIs('course*') ?
-                            'text-white bg-slate-900 bg-slate-800 border border-transparent hover:cursor-pointer group flex items-center px-2 py-2 text-sm font-medium rounded-lg' :
+                            'text-white bg-slate-800 border border-transparent hover:cursor-pointer group flex items-center px-2 py-2 text-sm font-medium rounded-lg' :
                             'text-gray-300 bg-slate-900 hover:bg-slate-800 hover:cursor-pointer hover:text-white group flex items-center px-2 py-2 text-sm font-medium rounded-lg' }}">
-                            @svg('icons/book-open', 'text-gray-400 group-hover:text-gray-300 mr-3 flex-shrink-0 h-6 w-6')
-                            Courses
+                            @if (request()->routeIs('course*'))
+                                @svg('icons/book-open-solid', 'text-white mr-3 flex-shrink-0 h-6 w-6')
+                            @else
+                                @svg('icons/book-open', 'text-gray-400 group-hover:text-gray-300 mr-3 flex-shrink-0 h-6 w-6')
+                            @endif
+                            {{ __('Courses') }}
                         </a>
                     @endif
                 @endcan
                 @can('student')
                     <a href="{{ route('student.courses') }}"
                         class="{{ request()->routeIs('student.courses*') ?
-                        'text-white bg-slate-900 bg-slate-800 border border-transparent hover:cursor-pointer group flex items-center px-2 py-2 text-sm font-medium rounded-lg' :
+                        'text-white bg-slate-800 border border-transparent hover:cursor-pointer group flex items-center px-2 py-2 text-sm font-medium rounded-lg' :
                         'text-gray-300 bg-slate-900 hover:bg-slate-800 hover:cursor-pointer hover:text-white group flex items-center px-2 py-2 text-sm font-medium rounded-lg' }}">
-                        @svg('icons/book-open', 'text-gray-400 group-hover:text-gray-300 mr-3 flex-shrink-0 h-6 w-6')
-                        Courses
+                        @if (request()->routeIs('student.courses*'))
+                            @svg('icons/book-open-solid', 'text-white mr-3 flex-shrink-0 h-6 w-6')
+                        @else
+                            @svg('icons/book-open', 'text-gray-400 group-hover:text-gray-300 mr-3 flex-shrink-0 h-6 w-6')
+                        @endif
+                        {{ __('Courses') }}
                     </a>
                 @endcan
 
@@ -588,9 +600,9 @@
                     </a>
                 @endcan
                 @can('department_head')
-                    <a href="{{ route('dep_head.grades.finalization') }}" class="text-gray-300 bg-slate-900 hover:bg-slate-800 hover:text-white group flex items-center px-2 py-2 text-sm font-medium rounded-lg">
+                    <a href="{{ route('dep_head.department.courses') }}" class="text-gray-300 bg-slate-900 hover:bg-slate-800 hover:text-white group flex items-center px-2 py-2 text-sm font-medium rounded-lg">
                         @svg('icons/book-open' , 'text-gray-400 group-hover:text-gray-300 mr-3 flex-shrink-0 h-6 w-6')
-                        Grades Finalization
+                        Semester Courses
                     </a>
                     @php
                         $authPerson = Auth::user()->person;

@@ -24,8 +24,10 @@ class SyllabusPostRequest extends FormRequest
             'references.*.reference.required' => 'This reference field is required.',
             'outlinesAlb.*.text.required' => 'This outline field is required.',
             'outlinesEn.*.text.required' => 'This outline field is required.',
-            'outcomeAlb.*.text.required' => 'This outcome field is required.',
-            'outcomeEn.*.text.required' => 'This outcome field is required.',
+            'outcomesAlb.*.text.required' => 'This outcome field is required.',
+            'outcomesAlb.*.text.min' => 'This text must be at least 5 characters.',
+            'outcomesEn.*.text.required' => 'This outcome field is required.',
+            'outcomesEn.*.text.min' => 'This text must be at least 5 characters.',
         ];
     }
 
@@ -57,18 +59,18 @@ class SyllabusPostRequest extends FormRequest
     public function rules()
     {
         return [
-            'textbooks.*.textbook' => 'required|min:2',
-            'references.*.reference' => 'required|min:2',
-            'courseDescAlb.course_desc' => 'required|min:2',
-            'courseDescEn.course_desc' => 'required|min:2',
-            'courseObjectivesAlb.course_objective' => 'required|min:2',
-            'courseObjectivesEn.course_objective' => 'required|min:2',
-            'coreConceptsAlb.basic_concepts' => 'required|min:2',
-            'coreConceptsEn.basic_concepts' => 'required|min:2',
-            'outlinesAlb.*.text' => 'required|min:2',
-            'outlinesEn.*.text' => 'required|min:2',
-            'outcomeAlb.*.text' => 'required|min:2',
-            'outcomeEn.*.text' => 'required|min:2',
+            'textbooks.*.textbook' => 'required|min:5',
+            'references.*.reference' => 'required|min:5',
+            'courseDescAlb.course_desc' => 'required|min:5',
+            'courseDescEn.course_desc' => 'required|min:5',
+            'courseObjectivesAlb.course_objective' => 'required|min:5',
+            'courseObjectivesEn.course_objective' => 'required|min:5',
+            'coreConceptsAlb.basic_concepts' => 'required|min:5',
+            'coreConceptsEn.basic_concepts' => 'required|min:5',
+            'outlinesAlb.*.text' => 'required|min:5',
+            'outlinesEn.*.text' => 'required|min:5',
+            'outcomesAlb.*.text' => 'required|min:5',
+            'outcomesEn.*.text' => 'required|min:5',
             'additionalNotesAlb.lecturer_notes' => 'nullable|required_with:additionalNotesEn.lecturer_notes',
             'additionalNotesEn.lecturer_notes' => 'nullable|required_with:additionalNotesAlb.lecturer_notes',
         ];

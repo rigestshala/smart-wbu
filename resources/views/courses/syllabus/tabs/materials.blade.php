@@ -11,7 +11,7 @@
         </div>
         <div class="p-4 flex flex-col gap-4" 
             x-data="{
-                textbooks: {{ Js::from( old('textbooks') ?? $course->textbooks()->orderBY('id')->get()) }},
+                textbooks: {{ Js::from( old('textbooks') ?? $course->textbooks) }},
                 textbookErrors: {{ Js::from($errors->get('textbooks.*')) }},
                 getTextbookError(id, prop){
                     return this.textbookErrors[`textbooks.${id}.${prop}`]
@@ -32,7 +32,7 @@
                     this.textbooks.splice(position, 1);
                 },
 
-                references: {{ Js::from( old('references') ?? $course->references()->orderBY('id')->get()) }},
+                references: {{ Js::from( old('references') ?? $course->references) }},
                 referenceErrors: {{ Js::from($errors->get('references.*')) }},
                 getReferenceError(id, prop){
                     return this.referenceErrors[`references.${id}.${prop}`]
@@ -58,14 +58,18 @@
                 if (references.length == 0) addReference()
             }"
             >
-            <template x-for="(book, index) in textbooks">
-                <div class="mt-1 justify-center rounded-md">
-                    @include('courses.syllabus.tabs.modals.text_books')
+            
+                <div class="col-span-full">
+                    <div class="rounded-lg border border-dashed border-gray-900/25 p-5">
+                        <template x-for="(book, index) in textbooks">
+                            @include('courses.syllabus.tabs.modals.text_books')
+                        </template>
+                    </div>
                 </div>
-            </template>
+            
             <template x-if="!syllabusLocked">
                 <template x-teleport="#addTextBookButton">
-                    <button type="button" @click="addTextbook()" class="text-white bg-gradient-to-r from-green-400 via-green-500 to-green-600 hover:bg-gradient-to-br focus:ring-4 focus:outline-none focus:ring-green-300 dark:focus:ring-green-800 font-medium rounded-lg text-sm px-3 py-1.5 text-center">Add New Textbook</button>
+                    <button type="button" @click="addTextbook()" class="text-white bg-gradient-to-r from-green-400 via-green-500 to-green-600 hover:bg-gradient-to-br focus:ring-4 focus:outline-none focus:ring-green-300 dark:focus:ring-green-800 font-medium rounded-lg text-xs px-3 py-1.5 text-center">Add New Textbook</button>
                 </template>
             </template>
 
@@ -77,14 +81,16 @@
                     </div>
                 </div>
                 <template x-if="!syllabusLocked">
-                    <button type="button" @click="addReference()" class="text-white bg-gradient-to-r from-green-400 via-green-500 to-green-600 hover:bg-gradient-to-br focus:ring-4 focus:outline-none focus:ring-green-300 dark:focus:ring-green-800 font-medium rounded-lg text-sm px-3 py-1.5 text-center">Add New Reference</button>
+                    <button type="button" @click="addReference()" class="text-white bg-gradient-to-r from-green-400 via-green-500 to-green-600 hover:bg-gradient-to-br focus:ring-4 focus:outline-none focus:ring-green-300 dark:focus:ring-green-800 font-medium rounded-lg text-xs px-3 py-1.5 text-center">Add New Reference</button>
                 </template>
             </div>
-            <template x-for="(ref, index) in references">
-                <div class="mt-1 justify-center rounded-md">
-                    @include('courses.syllabus.tabs.modals.references')
+                <div class="col-span-full">
+                    <div class="rounded-lg border border-dashed border-gray-900/25 p-5">
+                    <template x-for="(ref, index) in references">
+                        @include('courses.syllabus.tabs.modals.references')
+                    </template>
                 </div>
-            </template>
+            </div>
         </div>
     </div>
 </x-card>

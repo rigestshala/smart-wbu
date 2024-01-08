@@ -172,6 +172,11 @@ class Course extends Model
         return $this->syllabusEn()->first();
     }
 
+    public function getSyllabusLockedAttribute()
+    {
+        return $this->syllabuses->every(fn($s) => $s->is_locked === true);
+    }
+
     public function getDescriptionAlbAttribute()
     {
         return $this->syllabusAlb()->where('lang_id', 1)->pluck('course_desc')->first();
@@ -332,12 +337,12 @@ class Course extends Model
 
     public function textbooks(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
-        return $this->hasMany(CourseTextbook::class);
+        return $this->hasMany(CourseTextbook::class)->orderBy('id');
     }
 
     public function references(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
-        return $this->hasMany(CourseReference::class);
+        return $this->hasMany(CourseReference::class)->orderBy('id');
     }
 
     /**
@@ -358,6 +363,16 @@ class Course extends Model
         return $this->lecture_hour_per_week + $this->seminar_hour_per_week + $this->lab_hour_per_week;
     }
 
+    public function getTotalEvaluationPercentAttribute()
+    {
+        return ($this->midterm_count * $this->midterm_percent)
+                + ($this->quiz_count * $this->quiz_percent)
+                + ($this->project_count * $this->project_percent)
+                + ($this->term_project_count * $this->term_project_percent)
+                + ($this->lab_count * $this->lab_percent)
+                + ($this->attendance_count * $this->attendance_percent);
+    }
+
     public function getTotalWorkloadAttribute()
     {
         return (16 * $this->duration_hours)
@@ -366,6 +381,20 @@ class Course extends Model
                 + ($this->midterm_count * $this->midterm_hour)
                 + $this->final_hour
                 + ($this->other_count * $this->other_hour);
+    }
+
+    public function getTotalWorkloadOverTwentyFiveAttribute()
+    {
+        return $this->total_workload / 25;
+    }
+    public function getTotalEvaluationAttribute()
+    {
+        return $this->total_evaluation_percent + $this->final_exam_percent;
+    }
+
+    public function getFinalExamPercentAttribute()
+    {
+        return 100 - $this->total_evaluation_percent;
     }
 
     public function getTotalLectureHoursAttribute()

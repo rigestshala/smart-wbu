@@ -2,7 +2,7 @@
     'elements' => [],
 ])
 
-<div class="_rounded-lg overflow-hidden _shadow">
+<div class="_rounded-lg overflow-hidden _shadow pb-5">
     <div class="mt-4 sm:mt-0">
         @foreach( $elements as $key => $tab )
             @php

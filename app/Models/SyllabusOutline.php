@@ -16,6 +16,10 @@ class SyllabusOutline extends Model
         'order',
     ];
 
+    public function scopeOrderByOrder($query)
+    {
+        return $query->orderBy('order');
+    }
 
     public function syllabus(): \Illuminate\Database\Eloquent\Relations\BelongsTo
     {

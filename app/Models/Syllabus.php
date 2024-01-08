@@ -36,11 +36,11 @@ class Syllabus extends Model
 
     public function outcomes(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
-        return $this->hasMany(SyllabusOutcome::class);
+        return $this->hasMany(SyllabusOutcome::class)->orderBy('order');
     }
 
     public function outlines(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
-        return $this->hasMany(SyllabusOutline::class);
+        return $this->hasMany(SyllabusOutline::class)->orderBy('order');
     }
 }

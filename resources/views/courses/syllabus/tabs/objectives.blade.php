@@ -13,7 +13,7 @@
         <div class="col-span-full px-4">
             <label for="courseObjectivesAlb" class="block text-sm font-medium leading-6 text-gray-900">Objectives (Albanian) <span class="text-red-600 font-bold">*</span></label>
             <div class="mt-1">
-                <textarea id="courseObjectivesAlb" name="courseObjectivesAlb[course_objective]" rows="5" class="block w-full bg-gradient-to-t from-cyan-50 to-blue-50 rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6">{{ old('courseObjectivesAlb.course_objective', $course->syllabusAlb ? $course->syllabusAlb->course_objective: '') }}</textarea>
+                <textarea id="courseObjectivesAlb" name="courseObjectivesAlb[course_objective]" rows="5" class="block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6">{{ old('courseObjectivesAlb.course_objective', $course->syllabusAlb ? $course->syllabusAlb->course_objective: '') }}</textarea>
                 @error('courseObjectivesAlb.course_objective')
                     <small class="font-bold text-xs text-red-500">{{ $message }}</small>
                 @enderror
@@ -23,7 +23,7 @@
         <div class="col-span-full px-4 mt-6">
             <label for="courseObjectivesEn" class="block text-sm font-medium leading-6 text-gray-900">Objectives (English) <span class="text-red-600 font-bold">*</span></label>
             <div class="mt-1">
-                <textarea id="courseObjectivesEn" name="courseObjectivesEn[course_objective]" rows="5" class="block w-full bg-gradient-to-t from-cyan-50 to-blue-50 rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6">{{ old('courseObjectivesEn.course_objective', $course->syllabusEn ? $course->syllabusEn->course_objective: '') }}</textarea>
+                <textarea id="courseObjectivesEn" name="courseObjectivesEn[course_objective]" rows="5" class="block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6">{{ old('courseObjectivesEn.course_objective', $course->syllabusEn ? $course->syllabusEn->course_objective: '') }}</textarea>
                 @error('courseObjectivesEn.course_objective')
                     <small class="font-bold text-xs text-red-500">{{ $message }}</small>
                 @enderror
