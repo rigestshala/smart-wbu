@@ -3,5 +3,16 @@
     "The :attribute must contain at least one number.": "The :attribute must contain at least one number.",
     "The :attribute must contain at least one symbol.": "The :attribute must contain at least one symbol.",
     "The :attribute must contain at least one uppercase and one lowercase letter.": "The :attribute must contain at least one uppercase and one lowercase letter.",
-    "The given :attribute has appeared in a data leak. Please choose a different :attribute.": "The given :attribute has appeared in a data leak. Please choose a different :attribute."
+    "The given :attribute has appeared in a data leak. Please choose a different :attribute.": "The given :attribute has appeared in a data leak. Please choose a different :attribute.",
+    "Courses": "Lëndët",
+    "Syllabus": "Programi mësimor",
+    "Evaluation": "Vlerësimi",
+    "Students": "Studentë",
+    "Attendance": "Pjesëmarrja",
+    "Exams": "Provimet",
+    "Grades": "Notat",
+    "Workload": "Ngarkesa e punës",
+    "GeneralInfo": "Info Kryesor",
+    "Here you can determine the amount of exams, projects and other activities to be completed by students along with the corresponding percentage.": "Këtu mund të përcaktoni sasinë e provimeve, projekteve dhe aktiviteteve të tjera që do të zhvillohen nga studentët së bashku me perqindjen perkatese.",
+    "1 ECTS is equivalent to 25 hours spent by the student. Here you should approximate the hours spent by the student for each of the activities to be evaluated. The total number of hours spent on the subject, if divided by 25, must be equal to the number of ECTS that the subject has." : "1 ECTS është ekuivalente me 25 orë të shpenzuara nga studenti. Këtu duhet të përafroni orët e shpenzuara nga studenti për secilin prej aktiviteteve që do të vlerësohen. Totali i orëve të shpenzuara për lëndën, nëse pjestohet me 25 duhet të jetë i barabartë me numrin e ECTS-ve që lënda ka."
 }

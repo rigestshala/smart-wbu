@@ -3,5 +3,16 @@
     "The :attribute must contain at least one number.": "The :attribute must contain at least one number.",
     "The :attribute must contain at least one symbol.": "The :attribute must contain at least one symbol.",
     "The :attribute must contain at least one uppercase and one lowercase letter.": "The :attribute must contain at least one uppercase and one lowercase letter.",
-    "The given :attribute has appeared in a data leak. Please choose a different :attribute.": "The given :attribute has appeared in a data leak. Please choose a different :attribute."
+    "The given :attribute has appeared in a data leak. Please choose a different :attribute.": "The given :attribute has appeared in a data leak. Please choose a different :attribute.",
+    "Courses": "Courses",
+    "Syllabus": "Syllabus",
+    "Evaluation": "Evaluation",
+    "Students": "Students",
+    "Attendance": "Attendance",
+    "Exams": "Exams",
+    "Grades": "Grades",
+    "Workload": "Workload",
+    "GeneralInfo": "General Info",
+    "Here you can determine the amount of exams, projects and other activities to be completed by students along with the corresponding percentage.": "Here you can determine the amount of exams, projects, and other activities that will be developed by students along with the course evaluation method.",
+    "1 ECTS is equivalent to 25 hours spent by the student. Here you should approximate the hours spent by the student for each of the activities to be evaluated. The total number of hours spent on the subject, if divided by 25, must be equal to the number of ECTS that the subject has." : "1 ECTS is equivalent to 25 hours spent by the student. Here you should approximate the hours spent by the student for each of the activities to be evaluated. The total number of hours spent on the subject, if divided by 25, must be equal to the number of ECTS that the subject has."
 }

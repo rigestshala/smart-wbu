@@ -22,6 +22,7 @@ return new class extends Migration
             $table->timestamp('last_login');
             $table->boolean('notified_email');
             $table->boolean('active')->default(true);
+            $table->enum('language', ['en', 'sq'])->default('en');
             $table->rememberToken();
             $table->timestamps();
             $table->softDeletes();
