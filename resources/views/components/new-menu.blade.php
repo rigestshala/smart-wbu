@@ -168,14 +168,16 @@
                 @endcan
                 
                 @can('lecturer')
-                    @if (\Auth::user()->person->courses->isNotEmpty())
-                        <a href="{{ route('course.index') }}"
-                            class="{{ request()->routeIs('course*') ?
-                            'text-gray-300 bg-slate-800 hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-lg':
-                            'text-gray-300 bg-slate-900 hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-lg'}}">
-                            @svg('icons/book-open', 'text-gray-400 group-hover:text-gray-300 mr-4 flex-shrink-0 h-6 w-6')
-                            {{ __('Courses') }}
-                        </a>
+                    @if (app()->env != 'production')
+                        @if (\Auth::user()->person->courses->isNotEmpty())
+                            <a href="{{ route('course.index') }}"
+                                class="{{ request()->routeIs('course*') ?
+                                'text-gray-300 bg-slate-800 hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-lg':
+                                'text-gray-300 bg-slate-900 hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-lg'}}">
+                                @svg('icons/book-open', 'text-gray-400 group-hover:text-gray-300 mr-4 flex-shrink-0 h-6 w-6')
+                                {{ __('Courses') }}
+                            </a>
+                        @endif
                     @endif
                 @endcan
                 @can('student')
@@ -460,18 +462,20 @@
                     </a>
                 @endcan
                 @can('lecturer')
-                    @if (\Auth::user()->person->courses->isNotEmpty())
-                        <a href="{{ route('course.index') }}"
-                            class="{{ request()->routeIs('course*') ?
-                            'text-white bg-slate-800 border border-transparent hover:cursor-pointer group flex items-center px-2 py-2 text-sm font-medium rounded-lg' :
-                            'text-gray-300 bg-slate-900 hover:bg-slate-800 hover:cursor-pointer hover:text-white group flex items-center px-2 py-2 text-sm font-medium rounded-lg' }}">
-                            @if (request()->routeIs('course*'))
-                                @svg('icons/book-open-solid', 'text-white mr-3 flex-shrink-0 h-6 w-6')
-                            @else
-                                @svg('icons/book-open', 'text-gray-400 group-hover:text-gray-300 mr-3 flex-shrink-0 h-6 w-6')
-                            @endif
-                            {{ __('Courses') }}
-                        </a>
+                    @if (app()->env != 'production')
+                        @if (\Auth::user()->person->courses->isNotEmpty())
+                            <a href="{{ route('course.index') }}"
+                                class="{{ request()->routeIs('course*') ?
+                                'text-white bg-slate-800 border border-transparent hover:cursor-pointer group flex items-center px-2 py-2 text-sm font-medium rounded-lg' :
+                                'text-gray-300 bg-slate-900 hover:bg-slate-800 hover:cursor-pointer hover:text-white group flex items-center px-2 py-2 text-sm font-medium rounded-lg' }}">
+                                @if (request()->routeIs('course*'))
+                                    @svg('icons/book-open-solid', 'text-white mr-3 flex-shrink-0 h-6 w-6')
+                                @else
+                                    @svg('icons/book-open', 'text-gray-400 group-hover:text-gray-300 mr-3 flex-shrink-0 h-6 w-6')
+                                @endif
+                                {{ __('Courses') }}
+                            </a>
+                        @endif
                     @endif
                 @endcan
                 @can('student')
