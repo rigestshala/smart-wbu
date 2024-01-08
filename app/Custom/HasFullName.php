@@ -4,7 +4,7 @@ namespace App\Custom;
 
 trait HasFullName
 {
-    public function getFullnameAttribute()
+    public function getFullNameAttribute()
     {
         return $this->first_name . " " . $this->last_name;
     }
