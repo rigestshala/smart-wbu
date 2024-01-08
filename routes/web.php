@@ -1,6 +1,5 @@
 <?php
 
-use App\Connectors\UserConnector;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -59,7 +58,7 @@ Route::get('/debug-sentry', function () {
 });
 
 
-Route::get('switch-locale/{locale}', [LanguageController::class, 'switchLocale'])->name('switch.locale');
+Route::get('/change-language/{language}', [LanguageController::class, 'changeLanguage'])->name('change.language');
 
 
 
@@ -79,75 +78,73 @@ Route::get('/callback', [LoginController::class, 'googleCallback'])->name('googl
 
 
 Route::middleware(['auth'])->group(function () {
-  Route::get('/', function () { return view('home'); })->name('home');
+  Route::middleware(['language'])->group(function () {
+    Route::get('/', function () { return view('home'); })->name('home');
 
-  // StudentAffairs
-  Route::get('student', StudentIndex::class)->name('student.index');
-  Route::post('student', StudentIndex::class)->name('search.students');
-  Route::get('student/{id}/edit', StudentEdit::class)->name('student.edit');
-  Route::patch('student/{id}/update', StudentUpdate::class)->name('student.update');
-  Route::get('student/{student}', StudentShow::class)->name('student.show');
-  Route::get('student_affairs/semester/{id}/grades', GradesFinalization::class)->name('grades.finalization');
-  Route::post('student_affairs/course/{course}/unblock', CourseUnblock::class)->name('course.unblock');
+    // StudentAffairs
+    Route::get('student', StudentIndex::class)->name('student.index');
+    Route::post('student', StudentIndex::class)->name('search.students');
+    Route::get('student/{id}/edit', StudentEdit::class)->name('student.edit');
+    Route::patch('student/{id}/update', StudentUpdate::class)->name('student.update');
+    Route::get('student/{student}', StudentShow::class)->name('student.show');
+    Route::get('student_affairs/semester/{id}/grades', GradesFinalization::class)->name('grades.finalization');
+    Route::post('student_affairs/course/{course}/unblock', CourseUnblock::class)->name('course.unblock');
 
-  Route::get('/student/{admission}/register/', [StudentController::class, 'create'])->name('student.register');
-  Route::resource('student.graduation', StudentGraduation::class)->only(['create', 'store']);
-  Route::post('/student/{student}/terminate/', [StudentController::class, 'terminate'])->name('student.terminate');
-  Route::post('/student/store/{admission}', [StudentController::class, 'store'])->name('student.store');
-  // Route::post('student', [StudentController::class, 'index'])->name('searchStudents');
-  Route::get('/student/{id}/program-courses', [StudentController::class, 'programCourses'])->name('student.program.courses');
+    Route::get('/student/{admission}/register/', [StudentController::class, 'create'])->name('student.register');
+    Route::resource('student.graduation', StudentGraduation::class)->only(['create', 'store']);
+    Route::post('/student/{student}/terminate/', [StudentController::class, 'terminate'])->name('student.terminate');
+    Route::post('/student/store/{admission}', [StudentController::class, 'store'])->name('student.store');
+    // Route::post('student', [StudentController::class, 'index'])->name('searchStudents');
+    Route::get('/student/{id}/program-courses', [StudentController::class, 'programCourses'])->name('student.program.courses');
 
-  include( base_path('./routes/offices/human_resources.php') );
-  include( base_path('./routes/personnel/department_head.php') );
-  include( base_path('./routes/offices/finance.php') );
+    include( base_path('./routes/offices/human_resources.php') );
+    include( base_path('./routes/personnel/department_head.php') );
+    include( base_path('./routes/offices/finance.php') );
 
-  // Admissions
-  Route::resource('admissions', AdmissionController::class)
-    ->only(['index', 'show']);
-  Route::post('admissions', [AdmissionController::class, 'index'])->name('searchAdmission');
+    // Admissions
+    Route::resource('admissions', AdmissionController::class)
+      ->only(['index', 'show']);
+    Route::post('admissions', [AdmissionController::class, 'index'])->name('searchAdmission');
 
-  Route::post('/admission/{application}/store/', [AdmissionController::class, 'store'])->name('admissions.store');
-  Route::get('/admission/application/{id}/create', [AdmissionController::class, 'create'])->name('admission.create');
-  Route::delete('/admission/application', [AdmissionController::class, 'destroy'])->name('admission.destroy');
-  Route::get('/admission/applications', [AdmissionController::class, 'applications'])->name('applications.index');
-  Route::post('/admission/applications', [AdmissionController::class, 'applications'])->name('searchApplicant');
-
-
-
+    Route::post('/admission/{application}/store/', [AdmissionController::class, 'store'])->name('admissions.store');
+    Route::get('/admission/application/{id}/create', [AdmissionController::class, 'create'])->name('admission.create');
+    Route::delete('/admission/application', [AdmissionController::class, 'destroy'])->name('admission.destroy');
+    Route::get('/admission/applications', [AdmissionController::class, 'applications'])->name('applications.index');
+    Route::post('/admission/applications', [AdmissionController::class, 'applications'])->name('searchApplicant');
 
 
+ 
+    Route::prefix('course')->name('course.')->group(function () {
+      Route::get('/{course}/evaluation', [EvaluationController::class, 'show'])->name('evaluation.show');
+      Route::post('/evaluation/update/{course}', [EvaluationController::class, 'update'])->name('evaluation.update');
+      Route::post('/evaluation/finalize/{course}', [EvaluationController::class, 'finalize'])->name('evaluation.finalize');
 
+      Route::get('/{course}/syllabus', [SyllabusController::class, 'show'])->name('syllabus.show');
+      Route::post('/{course}/syllabus/store', [SyllabusController::class, 'store'])->name('syllabus.store');
+      Route::post('/{course}/syllabus/finalize', [SyllabusController::class, 'finalize'])->name('syllabus.finalize');
 
-  Route::prefix('course')->name('course.')->group(function () {
-    Route::get('/{course}/evaluation', [EvaluationController::class, 'show'])->name('evaluation.show');
-    Route::post('/evaluation/update/{course}', [EvaluationController::class, 'update'])->name('evaluation.update');
-    Route::post('/evaluation/finalize/{course}', [EvaluationController::class, 'finalize'])->name('evaluation.finalize');
+      Route::get('/{course}/attendance', [AttendanceController::class, 'index'])->name('attendance.index');
+      Route::get('/{course}/week/{week}/attendance/show/{studyProgram?}', [AttendanceController::class, 'show'])->name('attendance.show');
+      // Route::post('/attendance/store', [AttendanceController::class, 'store'])->name('attendance.store');
+      Route::post('/{course}/week/{week}/attendance/store', [AttendanceController::class, 'store'])->name('attendance.store');
 
-    Route::get('/{course}/syllabus', [SyllabusController::class, 'show'])->name('syllabus.show');
-    Route::post('/{course}/syllabus/store', [SyllabusController::class, 'store'])->name('syllabus.store');
-    Route::post('/{course}/syllabus/finalize', [SyllabusController::class, 'finalize'])->name('syllabus.finalize');
+      Route::get('/{course}/exams', [CourseExamController::class, 'index'])->name('exam.index');
+      Route::patch('/{course}/exams/update', [CourseExamController::class, 'update'])->name('exam.update');
 
-    Route::get('/{course}/attendance', [AttendanceController::class, 'index'])->name('attendance.index');
-    Route::get('/{course}/week/{week}/attendance/show', [AttendanceController::class, 'show'])->name('attendance.show');
-    // Route::post('/attendance/store', [AttendanceController::class, 'store'])->name('attendance.store');
-    Route::post('/{course}/week/{week}/attendance/store', [AttendanceController::class, 'store'])->name('attendance.store');
+      Route::get('/{course}/grades', [StudentExamGradeController::class, 'index'])->name('grade.index');
+      Route::get('/{course}/exam/{exam}/grades', [StudentExamGradeController::class, 'show'])->name('grade.show');
+      Route::get('/{course}/exam/grades/overall', [StudentExamGradeController::class, 'overall'])->name('grade.overall');
+      Route::patch('/{course}/exam/{exam}/grades/update', [StudentExamGradeController::class, 'update'])->name('grade.update');
+      Route::get('/{course}', CourseFinalize::class)->name('finalize');
+      Route::get('/{course}/grades/overall/finalize', GradesFinalizationAction::class)->name('grade.finalize');
+      Route::get('/{course}/grades/overall/show-pdf', [PrintController::class, 'show_pdf'])->name('show.pdf');
 
-    Route::get('/{course}/exams', [CourseExamController::class, 'index'])->name('exam.index');
-    Route::patch('/{course}/exams/update', [CourseExamController::class, 'update'])->name('exam.update');
+      // Route::get('/', [CourseController::class, 'index'])->name('index');
 
-    Route::get('/{course}/grades', [StudentExamGradeController::class, 'index'])->name('grade.index');
-    Route::get('/{course}/exam/{exam}/grades', [StudentExamGradeController::class, 'show'])->name('grade.show');
-    Route::get('/{course}/exam/grades/overall', [StudentExamGradeController::class, 'overall'])->name('grade.overall');
-    Route::patch('/{course}/exam/{exam}/grades/update', [StudentExamGradeController::class, 'update'])->name('grade.update');
-    Route::get('/{course}', CourseFinalize::class)->name('finalize');
-    Route::get('/{course}/grades/overall/finalize', GradesFinalizationAction::class)->name('grade.finalize');
-    Route::get('/{course}/grades/overall/show-pdf', [PrintController::class, 'show_pdf'])->name('show.pdf');
+      Route::get('/', Courses::class)->name('index');
 
-    // Route::get('/', [CourseController::class, 'index'])->name('index');
-
-    Route::get('/', Courses::class)->name('index');
-
-    Route::get('/{course}/students/{studyProgram?}', [CourseController::class, 'students'])->name('students');
+      Route::get('/{course}/students/{studyProgram?}', [CourseController::class, 'students'])->name('students');
+    });
   });
 
   // IT
