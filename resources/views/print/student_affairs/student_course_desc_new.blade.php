@@ -178,15 +178,7 @@ table td {
                 <td colspan="5">{{ ucfirst($course->version->level) }}</td>
             </tr>
             <setpagefooter name="footer"/>
-            <!--
-            <tr>
-                <th colspan="4">Compulsory / Elective</th>
-                <td colspan="5"></td>
-            </tr>
-            <tr>
-                <th colspan="4">Schedule</th>
-                <td colspan="5">course asistant</td>
-            </tr>-->
+            
             <!-- Description & Objectives -->
             <tr>
                 <th colspan="4" align="right">{{  Str::ucfirst( trans('course_descriptions.course_desc') ) }}</th>
@@ -237,24 +229,22 @@ table td {
 
 
             <!-- Prerequisites -->
-            <tr>
+            {{-- <tr>
                 <th colspan="4" align="right">{{  Str::ucfirst( trans('course_descriptions.prerequisites') ) }}</th>
                 <td colspan="5"></td>
-            </tr>
+            </tr> --}}
 
             <!-- Textbook -->
             <tr>
                 <th colspan="4" align="right">{{  Str::ucfirst( trans('course_descriptions.literature') ) }}</th>
                 <td colspan="5">
-                    • Eco, Umberto, Të thuash gati të njëjtën gjë, Dituria, Tiranë, 2006
-                    • Even Zohar, Itamar - TOURY, Gideon (eds), Translation Theory and Intercultural realations. Poetics Today, 1981
-                    {{-- @if ($course->textbooks)
+                    @if ($course->textbooks)
                     <ul>
                         @foreach ($course->textbooks as $textbook)
                             <li>{{ $textbook->textbook }}</li>
                         @endforeach
                     </ul>
-                    @endif --}}
+                    @endif
                 </td>
             </tr>
 
@@ -273,7 +263,7 @@ table td {
             </tr>
 
             <!-- others -->
-            <tr>
+            {{-- <tr>
                 <th colspan="4" align="right">{{  Str::ucfirst( trans('course_descriptions.lab_work') ) }}</th>
                 <td colspan="5"></td>
             </tr>
@@ -284,7 +274,7 @@ table td {
             <tr>
                 <th colspan="4" align="right">{{  Str::ucfirst( trans('course_descriptions.other') ) }}</th>
                 <td colspan="5"></td>
-            </tr>
+            </tr> --}}
 
             <!-- Outcomes -->
             <tr>
@@ -372,11 +362,11 @@ table td {
             </tr>
             <tr>
                 <th colspan="7">{{  Str::ucfirst( trans('course_descriptions.total_hours_load_over_25') ) }}</th>
-                <th colspan="2">{{ round((((16*($course->duration_hours)) + $course->total_workload)/25),2) }}</th>
+                <th colspan="2">{{ number_format($course->total_workload_over_twenty_five, 2) }}</th>
             </tr>
             <tr>
                 <th colspan="7">ECTS</th>
-                <th colspan="2">{{ round((((16*($course->duration_hours)) + $course->total_workload)/25),0) }}</th>
+                <th colspan="2">{{ $course->ects }}</th>
             </tr>
 
 
