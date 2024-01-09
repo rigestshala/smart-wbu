@@ -25,6 +25,7 @@ class StudentGraduation extends Model
         'thesis_name',
         'thesis_name_en',
         'diploma_withdrawn',
+        'diploma_register_no',
     ];
 
     protected $dates = ['thesis_defence_date', 'graduation_date', 'graduation_decision_date', 'graduation_issue_date'];

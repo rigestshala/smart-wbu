@@ -22,6 +22,7 @@ class StudentGraduationConnector extends Connector
             'thesis_name_sh' => 'thesis_name',
             'thesis_name_en' => 'thesis_name_en',
             'diploma_withdrawn' => 'diploma_withdrawn',
+            'diploma_register_no' => 'diploma_register_no',
             'deletedflag' => $this->trueIsNow('deleted_at'),
         ];
     }

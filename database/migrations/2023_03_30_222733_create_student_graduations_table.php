@@ -29,6 +29,7 @@ return new class extends Migration
             $table->string('thesis_name')->nullable();
             $table->string('thesis_name_en')->nullable();
             $table->boolean('diploma_withdrawn')->nullable()->default(false);
+            $table->string('diploma_register_no', 20)->nullable();
 
             $table->timestamps();
             $table->softDeletes();
