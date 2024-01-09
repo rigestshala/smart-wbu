@@ -396,6 +396,10 @@
                     <p class="text-gray-600 text-sm w-full sm:w-2/3">{{ \Carbon\Carbon::parse($student->birthdate)->format('d M Y') }}</p>
                   </div>
                   <div class="flex flex-col sm:flex-row items-center border-b border-gray-200 mb-2">
+                    <p class="text-gray-700 font-medium text-sm w-full sm:w-1/3">Birth Place <span class="float-right pr-1 hidden sm:block">: </span></p>
+                    <p class="text-gray-600 text-sm w-full sm:w-2/3">{{ $student->birthplace_city }}</p>
+                  </div>
+                  <div class="flex flex-col sm:flex-row items-center border-b border-gray-200 mb-2">
                     <p class="text-gray-700 font-medium text-sm w-full sm:w-1/3">Marital Status <span class="float-right pr-1 hidden sm:block">: </span></p>
                     <p class="text-gray-600 text-sm w-full sm:w-2/3">{{ $student->marital_status == 1 ? 'Married' : 'Single' }}</p>
                   </div>
@@ -425,6 +429,10 @@
                     <p class="text-gray-600 text-sm w-full sm:w-2/3">{{ $student->mother_current_occupation }}</p>
                   </div>
                   <div class="flex flex-col sm:flex-row items-center border-b border-gray-200 mb-2">
+                    <p class="text-gray-700 font-medium text-sm w-full sm:w-1/3">Father's Phone<span class="float-right pr-1 hidden sm:block">: </span></p>
+                    <p class="text-gray-600 text-sm w-full sm:w-2/3">{{ $student->father_phone }}</p>
+                  </div>
+                  <div class="flex flex-col sm:flex-row items-center border-b border-gray-200 mb-2">
                     <p class="text-gray-700 font-medium text-sm w-full sm:w-1/3">Mother's Phone<span class="float-right pr-1 hidden sm:block">: </span></p>
                     <p class="text-gray-600 text-sm w-full sm:w-2/3">{{ $student->mother_phone }}</p>
                   </div>
@@ -434,7 +442,7 @@
                   </div>
                   <div class="flex flex-col sm:flex-row items-center border-b border-gray-200 mb-2">
                     <p class="text-gray-700 font-medium text-sm w-full sm:w-1/3">Current Address <span class="float-right pr-1 hidden sm:block">: </span></p>
-                    <p class="text-gray-600 text-sm w-full sm:w-2/3">{{ $student->address }}</p>
+                    <p class="text-gray-600 text-sm w-full sm:w-2/3">{{ $student->address_city }}</p>
                   </div>
                   <div class="flex flex-col sm:flex-row items-center border-b border-gray-200 mb-2">
                     <p class="text-gray-700 font-medium text-sm w-full sm:w-1/3">Family Address<span class="float-right pr-1 hidden sm:block">: </span></p>
