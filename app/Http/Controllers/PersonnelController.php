@@ -296,6 +296,26 @@ class PersonnelController extends Controller
         return view('personnel.courses_over_years', compact('personnel','courses'));
     }
 
+    public function teachingLoad()
+    {
+        $personnel = Personnel::whereHas('courses', function ($query) {
+                $query->where('semester_id', app('currentSemester')->id);
+            })
+            ->with(['courses' => function ($query) {
+                $query->where('semester_id', app('currentSemester')->id);
+            }])
+            ->orderBy('first_name')
+            ->get();
+    
+        return view('personnel.teaching_load.index', compact('personnel'));
+    }
+
+    public function showTeachingLoad(Personnel $personnel)
+    {
+    
+        return view('personnel.teaching_load.show', compact('personnel'));
+    }
+
 
     public function getAdvisorStudents()
     {

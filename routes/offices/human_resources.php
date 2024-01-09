@@ -3,6 +3,8 @@ use App\Http\Controllers\PersonnelCourseController;
 use App\Http\Controllers\PersonnelController;
 use Illuminate\Support\Facades\Route;
 
+Route::get('personnel/teaching-load', [PersonnelController::class, 'teachingLoad'])->name('personnel.teaching_load.index');
+Route::get('personnel/{personnel}/teaching-load', [PersonnelController::class, 'showTeachingLoad'])->name('personnel.teaching_load.show');
 Route::resource('personnel', PersonnelController::class)
     ->only(['create', 'index', 'update', 'show']);
 Route::post('personnel', [PersonnelController::class, 'index'])->name('searchPersonnel');

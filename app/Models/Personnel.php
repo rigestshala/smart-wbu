@@ -113,7 +113,7 @@ class Personnel extends Model
     }
 
     /**
-     * Scope a query to only include popular users.
+     * Scope a query to only include personnel associated with the current semester.
      *
      * @param  \Illuminate\Database\Eloquent\Builder  $query
      * @return \Illuminate\Database\Eloquent\Builder
@@ -123,19 +123,21 @@ class Personnel extends Model
         return $query->where('courses.semester_id', app()->make('currentSemester')->id);
     }
 
-    // /**
-    //  * The courses that belong to the personnel.
-    //  */
-    // public function courses()
-    // {
-    //     return $this->hasMany(PersonnelCourse::class)->where('courses.grades_finalized', 0);
-    // }
-
+    /**
+     * Define a relationship to retrieve the non-sealed courses associated with the personnel.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasManyThrough
+     */
     public function courses()
     {
         return $this->hasManyThrough(Course::class, PersonnelCourse::class, 'personnel_id', 'id', 'id', 'course_id')->where('is_sealed', false);
     }
 
+    /**
+     * Define a relationship to retrieve all courses associated with the personnel.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasManyThrough
+     */
     public function allCourses()
     {
         return $this->hasManyThrough(Course::class, PersonnelCourse::class, 'personnel_id', 'id', 'id', 'course_id');
@@ -151,6 +153,62 @@ class Personnel extends Model
         return $this->morphOne(User::class, 'person');
     }
 
+    /**
+     * Get the total lecture hours for the personnel.
+     *
+     * @return int
+     */
+    public function getTotalLectureHoursAttribute()
+    {
+        $lectureHoursArray = $this->allCourses->where('semester_id', app('currentSemester')->id)->pluck('lecture_hour_per_week')->toArray();
+
+        $totalLectureHours = array_sum($lectureHoursArray);
+
+        return $totalLectureHours;
+    }
+    /**
+     * Get the total seminar hours for the personnel.
+     *
+     * @return int
+     */
+    public function getTotalSeminarHoursAttribute()
+    {
+        $seminarHoursArray = $this->allCourses->where('semester_id', app('currentSemester')->id)->pluck('seminar_hour_per_week')->toArray();
+
+        $totalSeminarHours = array_sum($seminarHoursArray);
+
+        return $totalSeminarHours;
+    }
+
+    /**
+     * Get the total laborator hours for the personnel.
+     *
+     * @return int
+     */
+    public function getTotalLabHoursAttribute()
+    {
+        $labHoursArray = $this->allCourses->where('semester_id', app('currentSemester')->id)->pluck('lab_hour_per_week')->toArray();
+
+        $totalLabHours = array_sum($labHoursArray);
+
+        return $totalLabHours;
+    }
+
+    /**
+     * Get the total hours for the personnel.
+     *
+     * @return int
+     */
+    public function getTotalHoursAttribute()
+    {
+       return $this->totalLectureHours + $this->totalSeminarHours + $this->totalLabHours;
+    }
+
+    /**
+     * Check if the personnel has any active appointments.
+     *
+     * @return bool
+     */
     public function getHasActiveAppointmentAttribute()
     {
         $activeAppointments = $this->appointments()->active()->get();
@@ -158,18 +216,25 @@ class Personnel extends Model
         if (!$activeAppointments->isEmpty()) {
             return true;
         }
+
         return false;
     }
 
+    /**
+     * Check if the personnel is a lecturer or assistant based on active appointments.
+     *
+     * @return bool
+     */
     public function getIsLecturerOrAssistantAttribute()
     {
         $activeAppointments = $this->appointments()
             ->active()
-            ->whereIn('personnel_role_id', [19, 20]) // Check for lecturer or assistant roles
+            ->whereIn('personnel_role_id', [19, 20])
             ->get();
 
         return !$activeAppointments->isEmpty();
     }
+
 
     public function toSearchableArray()
     {
