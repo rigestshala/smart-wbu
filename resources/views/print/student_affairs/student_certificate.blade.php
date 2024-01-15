@@ -140,11 +140,7 @@
                 <th>{{  Str::ucfirst( trans('certificate.citizenship') ) }}</th>
                 <td>
                     @if (\App::isLocale('sq'))
-                        @if ($student->gender)
-                            : {{ $student->nationality->nationality_male_sh }}
-                        @else
-                            : {{ $student->nationality->nationality_female_sh }}
-                        @endif
+                        : {{ $student->nationality->nationality_sh }}
                     @else
                         : {{ $student->nationality->nationality }}
                     @endif

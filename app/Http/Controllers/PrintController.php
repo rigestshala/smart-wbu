@@ -297,24 +297,16 @@ class PrintController extends Controller
        
     }
 
-    // public function show_pdf(Course $course){
-    //     $fileName = strtolower('pdf/final_eval_table/' . $course->id . '_' . $course->code . '_final_eval_table.pdf');
-    //     $filePath = str_replace(' ', '_', $fileName);
+    public function terminationDocument(Student $student, $locale = 'en')
+    {
+        if($student->status != 'terminated') abort(403);
 
-    //     // file not found
-    //     if( ! Storage::exists($filePath) ) {
-    //         abort(404);
-    //     }
+        App::setLocale($locale);
 
-    //     $pdfContent = Storage::get($filePath);
+        $fileName = $student->fullname . ' - termination_document.pdf';
 
-    //     // for pdf, it will be 'application/pdf'
-    //     $type       = 'application/pdf';
-    //     $fileName   = 'afl_102_final_eval_table';
+        $mpdf = Pdf::loadView('print.student_affairs.termination_document', compact('student', 'fileName'));
 
-    //     return Response::make($pdfContent, 200, [
-    //     'Content-Type'        => $type,
-    //     'Content-Disposition' => 'inline; filename="'.$fileName.'"'
-    //     ]);
-    // }
+        return $mpdf->download($fileName);
+    }
 }

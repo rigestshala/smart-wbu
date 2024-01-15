@@ -274,6 +274,11 @@
                         <li class="ml-5 text-red-800">
                             <button @click="openModal = true" type="button" class="text-gray-600 font-normal text-sm hover:text-blue-500">Update Termination Status</button>
                         </li>
+                        @if ($student->termination)
+                          <li class="ml-5 text-red-800">
+                              <a href="{{ route('print.termination.document', $student->id) }}" class="text-gray-600 font-normal text-sm hover:text-blue-500">Download Termination Document</a>
+                          </li>
+                        @endif
                     </ul>
                 </div>
             </div>

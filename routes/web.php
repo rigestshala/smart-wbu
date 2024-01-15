@@ -239,6 +239,9 @@ Route::get('student/{student}/contract/{lang}', [PrintController::class, 'studen
 Route::get('student/certificate/{student}/{lang}', [PrintController::class, 'studentCertificate'])
   ->where('lang', 'sq|en')
   ->name('print.certificate');
+Route::get('student/{student}/termination-document/{lang}', [PrintController::class, 'terminationDocument'])
+  ->where('lang', 'sq|en')
+  ->name('print.termination.document');
 Route::get('student/{student}/course/descriptions/{lang}', [PrintController::class, 'studentCourseDesc'])
   ->where('lang', 'sq|en')
   ->name('print.courseDesc');

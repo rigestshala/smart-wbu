@@ -218,12 +218,21 @@ table td {
                 @endif
             @else
                 @if ($course->syllabusEn)
-                    @foreach ($course->syllabusEn?->outlines as $key => $outline)
-                        <tr>
-                            <th>{{ $key+1 }}</th>
-                            <td colspan="8">{{ $outline->text }}</td>
-                        </tr>
-                    @endforeach
+                    @if ($course->syllabusEn->outlines)
+                        @foreach ($course->syllabusEn?->outlines as $key => $outline)
+                            <tr>
+                                <th>{{ $key+1 }}</th>
+                                <td colspan="8">{{ $outline->text }}</td>
+                            </tr>
+                        @endforeach
+                    @else
+                        @foreach ($course->syllabusAlb?->outlines as $key => $outline)
+                            <tr>
+                                <th>{{ $key+1 }}</th>
+                                <td colspan="8">{{ $outline->text }}</td>
+                            </tr>
+                        @endforeach
+                    @endif
                 @endif
             @endif
 
