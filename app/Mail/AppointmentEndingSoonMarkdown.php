@@ -47,7 +47,7 @@ class AppointmentEndingSoonMarkdown extends Mailable
     public function envelope()
     {
         return new Envelope(
-            subject: 'Appointment Ending Soon for',
+            subject: 'Appointment Ending Soon',
         );
     }
 
