@@ -36,8 +36,7 @@ class AppointmentEndingSoonMarkdown extends Mailable
      */
     public function build()
     {
-        return $this->to('elssidmiraka@gmail.com')
-            ->markdown('emails.human_resources.appointment_ending_soon_markdown');
+        return $this->markdown('emails.human_resources.appointment_ending_soon_markdown');
     }
 
     /**
@@ -48,7 +47,7 @@ class AppointmentEndingSoonMarkdown extends Mailable
     public function envelope()
     {
         return new Envelope(
-            subject: 'Appointment Ending Soon',
+            subject: 'Appointment Ending Soon for',
         );
     }
 

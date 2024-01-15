@@ -15,7 +15,7 @@ class CheckAppointmentEndDates extends Command
      *
      * @var string
      */
-    protected $signature = 'appointments:check-end-dates';
+    protected $signature = 'newbis:check-personnel-appointments';
 
     /**
      * The console command description.
@@ -36,7 +36,7 @@ class CheckAppointmentEndDates extends Command
         ->get();
 
         foreach ($appointments as $appointment) {
-            Mail::send(new AppointmentEndingSoonMarkdown($appointment, $appointment->personnel));
+            Mail::mailer('bis')->to('hr@beder.edu.al')->send(new AppointmentEndingSoonMarkdown($appointment, $appointment->personnel));
         }
 
         return Command::SUCCESS;
