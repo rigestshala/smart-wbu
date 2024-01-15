@@ -8,7 +8,7 @@ use App\Models\PersonnelAppointment;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
-class GradesFinalization extends Controller
+class DepartmentCourses extends Controller
 {
     /**
      * Handle the incoming request.
@@ -38,6 +38,6 @@ class GradesFinalization extends Controller
             ->orderBy('code', 'asc')
             ->get();
 
-        return view('personnel.department_head.grades_finalization', compact('semesterCourses'));
+        return view('personnel.department_head.department_courses', compact('semesterCourses'));
     }
 }

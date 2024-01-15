@@ -3,8 +3,6 @@
 namespace App\Http\Controllers\Personnel\DepartmentHead;
 
 use App\Http\Controllers\Controller;
-use App\Models\Course;
-use App\Models\CurriculaDefinitionVersionCourse;
 use App\Models\PersonnelAppointment;
 use App\Models\StudyProgram;
 use Illuminate\Support\Facades\Auth;

@@ -2,7 +2,7 @@
 <div>
     <div class="sm:flex sm:items-center">
       <div class="sm:flex-auto">
-        <h1 class="text-xl font-semibold text-gray-900">Courses</h1>
+        <h1 class="text-xl font-semibold text-gray-900">Semester Courses</h1>
         <p class="text-sm text-gray-700">A list of all courses in your department including their code, name, lecturer and status.</p>
       </div>
       <div class="mt-4 sm:mt-0 sm:ml-16 sm:flex-none">
@@ -20,7 +20,7 @@
             <th scope="col" class="hidden px-3 py-3.5 text-left text-sm font-semibold text-gray-900 lg:table-cell">Students</th>
             <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Syllabus</th>
             <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Evaluation</th>
-            <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Grades</th>
+            <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Status</th>
             <th scope="col" class="hidden relative py-3.5 pl-3 pr-4 sm:pr-6 sm:table-cell">
               <span class="sr-only">Edit</span>
             </th>
@@ -38,58 +38,28 @@
                 </td>
               <td class="hidden whitespace-nowrap px-3 py-4 text-sm text-gray-500 lg:table-cell">{{ $course->students->count() }}</td>
               <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
-                @if ($course->syllabusEn?->is_locked && $course->syllabusAlb?->is_locked)
-                    <span class="inline-flex items-center gap-x-1.5 rounded-md bg-green-100 px-2 py-1 text-xs font-medium text-green-700">
-                        <svg class="h-1.5 w-1.5 fill-green-500" viewBox="0 0 6 6" aria-hidden="true">
-                        <circle cx="3" cy="3" r="3" />
-                        </svg>
-                        Finalized
-                    </span>
-                @else
-                    <span class="inline-flex items-center gap-x-1.5 rounded-md bg-red-100 px-2 py-1 text-xs font-medium text-red-700">
-                        <svg class="h-1.5 w-1.5 fill-red-500" viewBox="0 0 6 6" aria-hidden="true">
-                            <circle cx="3" cy="3" r="3" />
-                        </svg>
-                        Not Finalized
-                    </span>
+                @if ($course->syllabus_locked)
+                    <span class="bg-green-100 text-green-800 text-xs font-medium px-2.5 py-0.5 rounded dark:bg-gray-700 dark:text-green-400 border border-green-400">Finalized</span>
+                  @else
+                    <span class="bg-red-100 text-red-800 text-xs font-medium px-2.5 py-0.5 rounded dark:bg-gray-700 dark:text-red-400 border border-red-400">Not Finalized</span>
                 @endif
               </td>
               <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
-                @if ($course->grades_finalized)
-                    <span class="inline-flex items-center gap-x-1.5 rounded-md bg-green-100 px-2 py-1 text-xs font-medium text-green-700">
-                        <svg class="h-1.5 w-1.5 fill-green-500" viewBox="0 0 6 6" aria-hidden="true">
-                        <circle cx="3" cy="3" r="3" />
-                        </svg>
-                        Finalized
-                    </span>
+                @if ($course->is_locked)
+                  <span class="bg-green-100 text-green-800 text-xs font-medium px-2.5 py-0.5 rounded dark:bg-gray-700 dark:text-green-400 border border-green-400">Finalized</span>
                 @else
-                    <span class="inline-flex items-center gap-x-1.5 rounded-md bg-red-100 px-2 py-1 text-xs font-medium text-red-700">
-                        <svg class="h-1.5 w-1.5 fill-red-500" viewBox="0 0 6 6" aria-hidden="true">
-                            <circle cx="3" cy="3" r="3" />
-                        </svg>
-                        Not Finalized
-                    </span>
+                  <span class="bg-red-100 text-red-800 text-xs font-medium px-2.5 py-0.5 rounded dark:bg-gray-700 dark:text-red-400 border border-red-400">Not Finalized</span>
                 @endif
               </td>
               <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
-                @if ($course->grades_finalized)
-                    <span class="inline-flex items-center gap-x-1.5 rounded-md bg-green-100 px-2 py-1 text-xs font-medium text-green-700">
-                        <svg class="h-1.5 w-1.5 fill-green-500" viewBox="0 0 6 6" aria-hidden="true">
-                        <circle cx="3" cy="3" r="3" />
-                        </svg>
-                        Finalized
-                    </span>
+                @if ($course->is_sealed)
+                  <span class="bg-green-100 text-green-800 text-xs font-medium px-2.5 py-0.5 rounded dark:bg-gray-700 dark:text-green-400 border border-green-400">Finished</span>
                 @else
-                    <span class="inline-flex items-center gap-x-1.5 rounded-md bg-red-100 px-2 py-1 text-xs font-medium text-red-700">
-                        <svg class="h-1.5 w-1.5 fill-red-500" viewBox="0 0 6 6" aria-hidden="true">
-                            <circle cx="3" cy="3" r="3" />
-                        </svg>
-                        Not Finalized
-                    </span>
+                  <span class="bg-red-100 text-red-800 text-xs font-medium px-2.5 py-0.5 rounded dark:bg-gray-700 dark:text-red-400 border border-red-400">Not Finished</span>
                 @endif
               </td>
               <td class="hidden whitespace-nowrap py-4 pl-3 pr-4 text-right text-sm font-medium sm:pr-6 sm:table-cell">
-                <a href="#" class="text-indigo-600 hover:text-indigo-900">Details<span class="sr-only">, Lindsay Walton</span></a>
+                <a href="{{ route('dep_head.course.show', $course) }}" class="text-indigo-600 hover:text-indigo-900">Details<span class="sr-only">, Lindsay Walton</span></a>
               </td>
             </tr>
             @endforeach
