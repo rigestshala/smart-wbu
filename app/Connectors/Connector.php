@@ -10,13 +10,22 @@ class Connector
     public $remoteTable;
     public $localTable;
     protected $remotePrimaryKey;
+    protected $runUpdateUuid;
+
+    public function after() {
+
+    }
 
     public static function run($batchSize = 2000)
     {
+        config(['connectorIsRunning' => true]);
         $class = get_called_class();
 
-        (new $class)->transfer($batchSize); // call transfer function.
+        $nc = (new $class);
+        $nc->transfer($batchSize); // call transfer function.
+        if($nc->runUpdateUuid && false) $nc->updateUuid(); 
 
+        config(['connectorIsRunning' => false]);
 
         echo "$class has finished running.\n";
     }
@@ -74,11 +83,38 @@ class Connector
 
         $primaryKey = $this->model ? (new $this->model)?->primaryKey ?? (new $this->model)?->getKeyName() : null;
         if($primaryKey !== null){
+            if($primaryKey == 'uuid') $primaryKey = 'id';
+
             $nextId = \DB::table($localTable)->max($primaryKey) + 1;
 
             \DB::update(
                 \DB::raw("ALTER SEQUENCE {$localTable}_id_seq RESTART WITH {$nextId}")
             );
+        }
+    }
+
+    protected function updateUuid() {
+        $modelInstances = forward_static_call([$this->model, 'query'])->whereNull('uuid')->get();
+
+        foreach ($modelInstances->chunk(5000) as $chunk) {
+            $cases = [];
+            $ids = [];
+            $params = [];
+            
+            foreach ($chunk as $ct) {
+                $id = $ct->getAttributes()['id'];
+                $cases[] = "WHEN {$id} then ?";
+                $params[] = $id;
+                $ids[] = $id;
+            }
+            
+            $ids = implode(',', $ids);
+            $cases = implode(' ', $cases);
+            
+            $tableName = (new $this->model)->getTable();
+            if (!empty($ids)) {
+                \DB::update("UPDATE {$tableName} SET uuid = CASE id {$cases} END WHERE id in ({$ids})", $params);
+            }
         }
     }
 

@@ -89,6 +89,25 @@ class AppServiceProvider extends ServiceProvider
         });
 
         $this->registerCustomComponentNamespaces();
+
+        $uuidEnabled = false;
+        if($uuidEnabled) {
+            \Route::bind('exam', function (string $value) {
+                return \App\Models\CourseExam::where('uuid', $value)->firstOrFail();
+            });
+            \Route::bind('textbook', function (string $value) {
+                return \App\Models\CourseTextbook::where('uuid', $value)->firstOrFail();
+            });
+            \Route::bind('reference', function (string $value) {
+                return \App\Models\CourseReference::where('uuid', $value)->firstOrFail();
+            });
+            \Route::bind('outline', function (string $value) {
+                return \App\Models\SyllabusOutline::where('uuid', $value)->firstOrFail();
+            });
+            \Route::bind('outcome', function (string $value) {
+                return \App\Models\SyllabusOutcome::where('uuid', $value)->firstOrFail();
+            });
+        }
     }
 
     private function registerCustomComponentNamespaces()

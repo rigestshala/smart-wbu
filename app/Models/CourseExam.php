@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -11,9 +12,16 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class CourseExam extends Model
 {
     use HasFactory, SoftDeletes;
+    //, HasUuids;
+
+    // public $primaryKey = 'uuid';
+    // public function getIdAttribute(){ 
+    //     return $this->uuid ?? $this->attributes['id'];
+    // }
 
     public $fillable = [
         'course_id',
+        '_semester_id',
         'classroom_id',
         'type',
         'order',
@@ -26,6 +34,7 @@ class CourseExam extends Model
         'time',
         'place',
         'observer_id',
+        'uuid',
     ];
 
     /**

@@ -85,6 +85,7 @@ class EvaluationController extends Controller
                 for ($i = 0; $i < $course->{$examCount}; $i++) {
                     $exams[] = [
                         'course_id' => $course->id,
+                        '_semester_id' => app('currentSemester')->id,
                         'type' => $examName,
                         'order' => $i+1,
                         'percent' => $course->{$examName . '_percent'},
@@ -94,6 +95,7 @@ class EvaluationController extends Controller
             if($examName === 'final'){
                 $exams[] = [
                     'course_id' => $course->id,
+                    '_semester_id' => app('currentSemester')->id,
                     'type' => $examName,
                     'order' => 1,
                     'percent' => $course->final_percent,

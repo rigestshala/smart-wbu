@@ -8,6 +8,7 @@ abstract class ConnectorInv
 {
     public $remoteTable;
     public $localTable;
+    public $remotePrimaryKey;
 
     abstract public function columnInvMap();
 
@@ -64,7 +65,7 @@ abstract class ConnectorInv
             $newCol[0] = $cols[$newColName[0]] ?? null;
             if(is_numeric($newColName[0])) $newCol[0] = $newColName[0];
             if ($newCol[0] === null) continue;
-            // if($field['column'] === 'document_type_id') {
+            // if($field['column'] === 'uuid') {
             //     dd([$fields, $values, $fieldsCount, $wIndex, $field]);
             // }
 
@@ -81,6 +82,10 @@ abstract class ConnectorInv
                 $newValue = $field['value'];
             }
             //if(count($wheres) > 3) dd(['fields'=>$fields, 'values' => $values, 'wheres' =>$wheres]);
+
+            if(\Str::of($field['column'])->contains('uuid')) {
+                if(!\Str::of($newValue[0])->contains('-')) $newCol[0] = $this->remotePrimaryKey;
+            }
 
             if (is_array($newCol[0])) {
                 $calcVal = $newCol[0][1]($newValue);

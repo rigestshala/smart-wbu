@@ -30,6 +30,7 @@ class TransferDataToOldBisProvider extends ServiceProvider
         // if($_SESSION['seeding'] ?? false) return;
         
         DB::listen(function (QueryExecuted $query) {
+            if(config('connectorIsRunning', false)) return;
 
             if($query->connectionName === 'vps'){
                \Log::build([
@@ -44,6 +45,7 @@ class TransferDataToOldBisProvider extends ServiceProvider
                     //
                 }
                 else {
+                    // if(collect($query->bindings)->contains('xyz')) dd($query);
                     \Log::build([
                         'driver' => 'single',
                         'path' => storage_path('logs/normal.log'),

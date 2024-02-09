@@ -4,11 +4,14 @@ namespace App\Connectors;
 
 class CourseExamConnector extends Connector
 {
+    public $runUpdateUuid = true; 
+
     public function columnMap()
     {
         return [
             'exam_id' => 'id',
             'course_id' => 'course_id',
+            'semester_id' => '_semester_id',
             'exam_type' => $this->courseExamType('type'),
             'exam_order' => 'order',
             'exam_date' => 'date',
@@ -18,6 +21,7 @@ class CourseExamConnector extends Connector
             'exam_time' => 'time',
             'exam_observer' => 'observer_id',
             'deletedflag' => $this->trueIsNow('deleted_at'),
+            'uuid' => 'uuid',
         ];
     }
 }

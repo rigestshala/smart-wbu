@@ -4,6 +4,8 @@ namespace App\Connectors;
 
 class SyllabusOutlineConnector extends Connector
 {
+    public $runUpdateUuid = true; 
+
     public function modifyQuery($query)
     {
         $outlineSyllabusIds = \DB::connection(env('CONNECTOR_CONNECTION'))->table('syllabuses')->pluck('syllabus_id');

@@ -3,6 +3,10 @@
 namespace Database\Seeders;
 
 use App\Models\BookLending;
+use App\Models\CourseExam;
+use App\Models\CourseReference;
+use App\Models\CourseTextbook;
+use App\Models\SyllabusOutcome;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 
@@ -89,7 +93,10 @@ class BisSeeder extends Seeder
 
         \App\Connectors\ExamSessionConnector::run();
         \App\Connectors\CourseExamSessionConnector::run();
+
         \App\Connectors\CourseExamConnector::run();
+
+
         \App\Connectors\StudentExamGradeConnector::run();
         \App\Connectors\StudentFinalGradeConnector::run();
         \App\Connectors\StudentGraduationConnector::run();

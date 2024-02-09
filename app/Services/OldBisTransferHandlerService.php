@@ -26,6 +26,13 @@ use App\ConnectorsInv\PersonnelCourseConnectorInv;
 use App\ConnectorsInv\CourseConnectorInv;
 use App\ConnectorsInv\StudentTerminationConnectorInv;
 use App\ConnectorsInv\StudentGraduationConnectorInv;
+use App\ConnectorsInv\CourseExamConnectorInv;
+use App\ConnectorsInv\StudentDiplomaConnectorInv;
+use App\ConnectorsInv\SyllabusConnectorInv;
+use App\ConnectorsInv\SyllabusOutcomeConnectorInv;
+use App\ConnectorsInv\SyllabusOutlineConnectorInv;
+use App\ConnectorsInv\CourseTextbookConnectorInv;
+use App\ConnectorsInv\CourseReferenceConnectorInv;
 use Illuminate\Support\Facades\DB;
 
 class OldBisTransferHandlerService
@@ -60,10 +67,17 @@ class OldBisTransferHandlerService
         'courses',
         'student_terminations',
         'student_graduations',
+        'course_exams',
+        'student_diplomas',
+        'syllabuses',
+        'syllabus_outcomes',
+        'syllabus_outlines',
+        'course_textbooks',
+        'course_references',
     ];
 
     private $exceptionTables = [
-        'admission_study_programs',
+        // 'admission_study_programs',
     ];
 
     public function __construct($query)
@@ -195,6 +209,20 @@ class OldBisTransferHandlerService
                 return StudentTerminationConnectorInv::class;
             case 'student_graduations':
                 return StudentGraduationConnectorInv::class;
+            case 'course_exams':
+                return CourseExamConnectorInv::class;
+            case 'student_diplomas':
+                return StudentDiplomaConnectorInv::class;
+            case 'syllabuses':
+                return SyllabusConnectorInv::class;
+            case 'syllabus_outcomes':
+            return SyllabusOutcomeConnectorInv::class;
+            case 'syllabus_outlines':
+                return SyllabusOutlineConnectorInv::class;
+            case 'course_textbooks':
+                return CourseTextbookConnectorInv::class;
+            case 'course_references':
+                return CourseReferenceConnectorInv::class;
         }
     }
 

@@ -4,6 +4,8 @@ namespace App\Connectors;
 
 class SyllabusOutcomeConnector extends Connector
 {
+    public $runUpdateUuid = true; 
+
     public function modifyQuery($query)
     {
         $outcomeSyllabusIds = \DB::connection(env('CONNECTOR_CONNECTION'))->table('syllabuses')->pluck('syllabus_id');
@@ -24,6 +26,7 @@ class SyllabusOutcomeConnector extends Connector
             'outcome_text' => 'text',
             'outcome_order' => 'order',
             'deletedflag' => $this->trueIsNow('deleted_at'),
+            'uuid' => 'uuid',
         ];
     }
 }

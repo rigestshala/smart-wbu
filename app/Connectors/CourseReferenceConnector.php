@@ -7,6 +7,7 @@ class CourseReferenceConnector extends Connector
     public $remoteTable = 'course_references';
     public $localTable = 'course_references';
     public $remotePrimaryKey = 'reference_id';
+    public $runUpdateUuid = true; 
 
     public function modifyQuery($query)
     {
@@ -25,7 +26,9 @@ class CourseReferenceConnector extends Connector
             'course_id' => 'course_id',
             'semester_id' => 'semester_id',
             'reference' => 'reference',
+            'reference_order' => 'order',
             'deletedflag' => $this->trueIsNow('deleted_at'),
+            'uuid' => 'uuid',
         ];
     }
 }
