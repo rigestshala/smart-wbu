@@ -55,6 +55,7 @@ class Course extends Model
         'version_id',
         'is_locked',
         'section_order',
+        'comment',
     ];
 
     protected function name() :Attribute

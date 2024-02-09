@@ -31,17 +31,18 @@
     loading: false,
     createAppointment() {
         this.loading = true,
-        console.log(this.$store)
         axios.post('{{ route('course.appointment.store') }}', {
             lecturer_id: this.$store.selectedLecturer?.id,
             assistant_id: this.$store.selectedAssistant?.id,
-            course_version_id: this.$store.selectedCourseVersionId
+            course_version_id: this.$store.selectedCourseVersionId,
+            course_comment: this.$store.courseComment
         }).then(res => {
             this.loading = false;
 
             this.$store.selected = new Object()
             this.$store.selectedLecturer = new Object()
             this.$store.selectedAssistant = new Object()
+            this.$store.courseComment = ''
 
             this.$store.courseAppointments = res.data.appointments;
             Swal.fire({
@@ -127,6 +128,7 @@
                                 },
                             },
                             selectedCourseVersionId: null,
+                            courseComment: null,
                             get selectedCourseDefinition(){
                                 const storeName = this.options.selectedId
                                 return this.options.courses.find(c => c?.id == Alpine.store( storeName )?.id)
@@ -160,11 +162,15 @@
                                     </select>
                             </div>
 
-                            <div class="col-span-8 sm:col-span-8 lg:col-span-4 mb-2">
+                            <div class="col-span-8 sm:col-span-8 lg:col-span-2 mb-2">
                                 <input  type="text" disabled name="course_name" x-bind:value="selectedCourseVersion?.name" 
                                         x-bind:placeholder="options.selected ? 'Course Name' : 'No course selected yet'" id="course_name" autocomplete="off" 
                                         x-bind:class="selectedCourseVersion ? 'focus:ring-indigo-500 focus:border-indigo-500 hover:cursor-not-allowed block w-full shadow-sm sm:text-sm border-gray-300 rounded-md' : 
                                         'focus:ring-indigo-500 focus:border-indigo-500 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md'">
+                            </div>
+                            <div class="col-span-8 sm:col-span-8 lg:col-span-2 mb-2">
+                                <input type="text" x-model="$store.courseComment" name="course_comment" placeholder='Course comment ex: "girls"' id="course_comment" 
+                                        autocomplete="off" class="focus:border-indigo-500 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md">
                             </div>
                         </div>
                     </div>
@@ -245,6 +251,8 @@
             Alpine.store('courseAppointments', {{ Js::from($courseAppointments) }})
             Alpine.store('selectedLecturer', new Object())
             Alpine.store('loading', true)
+            Alpine.store('courseComment', '')
+
 
             Alpine.store('canSubmit', () => {
                 return Alpine.store('selected')?.id && Alpine.store('selectedLecturer')?.id;

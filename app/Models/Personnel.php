@@ -23,7 +23,7 @@ class Personnel extends Model
 
     protected $table = 'personnel';
 
-    protected $appends = ['hasActiveAppointment'];
+    // protected $appends = ['hasActiveAppointment'];
 
 
     protected $fillable = [

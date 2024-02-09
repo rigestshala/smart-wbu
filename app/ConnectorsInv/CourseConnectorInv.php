@@ -53,6 +53,7 @@ class CourseConnectorInv extends ConnectorInv
             'ref_id' => 'ref_id',
             'version_id' => 'version_id',
             'deleted_at' => $this->trueIsNow('deletedflag'),
+            'comment' => 'comment',
         ];
     }
 }

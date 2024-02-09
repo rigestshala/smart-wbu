@@ -8,6 +8,7 @@ use App\Models\Course;
 use App\Models\CourseDefinition;
 use App\Models\CourseDefinitionVersion;
 use App\Models\PersonnelCourse;
+use Illuminate\Support\Facades\DB;
 
 class PersonnelCourseController extends Controller
 {
@@ -18,16 +19,20 @@ class PersonnelCourseController extends Controller
             ->orderBy('code')
             ->get()
             ->map(fn($v) => $v->lastVersion);
-
+            
         $courseVersions = CourseDefinitionVersion::select('id', 'code', 'start_year', 'name_en', 'name')->get();
-
+        
         $courseAppointments = $this->getCourseAppointments(); 
-        // dd($courseAppointments);
-
-        $lecturers = Personnel::all()->filter(function ($personnel) {
-            return $personnel->has_active_appointment && $personnel->is_lecturer_or_assistant;
-        });
-
+        
+        $pids = \DB::table('personnel')
+            ->join('personnel_appointments', 'personnel.id', '=', 'personnel_appointments.personnel_id')
+            ->whereIn('personnel_role_id', [19,20])
+            ->where('start_date', '<', now())
+            ->where('end_date', '>', now())
+            ->pluck('personnel.id');
+                
+        $lecturers = Personnel::find($pids);
+            
         return view('personnel.course_appointment.course_appointment', compact('courses', 'courseAppointments', 'courseVersions', 'lecturers'));
     }
 
@@ -36,11 +41,15 @@ class PersonnelCourseController extends Controller
      */
     public function store(Request $request)
     {
+        // Retrieve input data
         $courseVersionId = $request->input('course_version_id');
         $lecturer_id = $request->input('lecturer_id');
         $assistant_id = $request->input('assistant_id');
+        $courseComment = $request->input('course_comment');
 
-        // dd($courseVersionId);
+        $courseComment = ucfirst(trim($courseComment));
+
+        // Validate the request
         $request->validate([
             'course_version_id' => 'required',
             'lecturer_id' => 'required',
@@ -61,17 +70,16 @@ class PersonnelCourseController extends Controller
         return response()->json(['status' => 'success', 'title' => 'Added successfully', 'appointments' => $this->getCourseAppointments()]);
     }
 
-    private function createNewCourse($courseVersionCode, $courseVersionId)
+    private function createNewCourse($courseVersionCode, $courseVersionId, $courseComment)
     {
-        // dd($courseVersionId);
         $sectionOrderCount = Course::query()
             ->where('semester_id', app()->currentSemester->id)
             ->where('code', $courseVersionCode)
             ->whereNull('deleted_at')
             ->max('section_order');
-        
-        $courseVersion = (CourseDefinitionVersion::firstWhere('id', $courseVersionId));
 
+        $courseVersion = CourseDefinitionVersion::firstWhere('id', $courseVersionId);
+        
         $course = Course::create([
             'semester_id' => app()->currentSemester->id,
             'department_id' => $courseVersion->department_id,
@@ -87,6 +95,7 @@ class PersonnelCourseController extends Controller
             'ects' => $courseVersion->ects,
             'version_id' => $courseVersionId,
             'section_order' => $sectionOrderCount + 1,
+            'comment' => $courseComment,
         ]);
            
         return $course;
