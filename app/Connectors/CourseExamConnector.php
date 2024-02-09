@@ -21,7 +21,7 @@ class CourseExamConnector extends Connector
             'exam_time' => 'time',
             'exam_observer' => 'observer_id',
             'deletedflag' => $this->trueIsNow('deleted_at'),
-            'uuid' => 'uuid',
+            // 'uuid' => 'uuid',
         ];
     }
 }

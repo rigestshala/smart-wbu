@@ -78,7 +78,13 @@ class Connector
 
         $query->chunk($batchSize, function ($rows) use ($remoteTable, $localTable) {
             $translatedRows = array_map([$this, 'translate'], $rows->toArray());
-            \DB::table($localTable)->insert($translatedRows);
+            try{
+                \DB::table($localTable)->insert($translatedRows);
+            }
+            catch(\Exception $e) {
+                print($e->getMessage());
+                // dd([$translatedRows]);
+            }
         });
 
         $primaryKey = $this->model ? (new $this->model)?->primaryKey ?? (new $this->model)?->getKeyName() : null;

@@ -28,7 +28,7 @@ class CourseReferenceConnector extends Connector
             'reference' => 'reference',
             'reference_order' => 'order',
             'deletedflag' => $this->trueIsNow('deleted_at'),
-            'uuid' => 'uuid',
+            // 'uuid' => 'uuid',
         ];
     }
 }

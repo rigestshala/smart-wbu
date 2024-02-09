@@ -37,7 +37,7 @@ class StudentConnector extends Connector
             'id_document_type' => $this->twoIsPassport('id_document_type'),
             'id_number' => 'id_personal_number',
             'marital_status' => $this->oneIsSingle('marital_status'),
-            'blood_type' => 'blood',
+            'blood_type' => ['blood', fn($b) => $b != '' ? $b : null],
             'personal_email' => 'personal_email',
             'mobile_phone' => 'phone',
             'family_adr' => 'family_address',

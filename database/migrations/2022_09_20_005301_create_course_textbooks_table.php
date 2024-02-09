@@ -18,6 +18,7 @@ return new class extends Migration
             $table->integer('course_id')->unsigned();
             $table->integer('semester_id')->unsigned();
             $table->text('textbook')->nullable();
+            $table->tinyInteger('order');
 
             $table->timestamps();
             $table->softDeletes();
