@@ -56,6 +56,7 @@ return new class extends Migration
             $table->boolean('is_sealed')->default(false); // registrar office has sealed course or not.
             $table->smallInteger('ref_id')->nullable();
             $table->smallInteger('version_id')->nullable();
+            $table->string('comment', 40)->nullable();
 
             $table->timestamps();
             $table->softDeletes();
