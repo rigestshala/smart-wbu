@@ -4,7 +4,6 @@ namespace App\Console\Commands;
 
 use Illuminate\Console\Command;
 use App\Models\PersonnelAppointment;
-use App\Mail\AppointmentEndingSoon;
 use App\Mail\AppointmentEndingSoonMarkdown;
 use Illuminate\Support\Facades\Mail;
 
@@ -35,8 +34,10 @@ class CheckAppointmentEndDates extends Command
         ->whereDate('end_date', '>', now())
         ->get();
 
+        $emailsToNotify = ['hr@beder.edu.al', 'emiraka@beder.edu.al'];
+        
         foreach ($appointments as $appointment) {
-            Mail::mailer('bis')->to('hr@beder.edu.al')->send(new AppointmentEndingSoonMarkdown($appointment, $appointment->personnel));
+            Mail::mailer('bis')->to($emailsToNotify)->send(new AppointmentEndingSoonMarkdown($appointment, $appointment->personnel));
         }
 
         return Command::SUCCESS;
