@@ -162,4 +162,19 @@ abstract class ConnectorInv
     {
         return [$column, fn ($type) => $type == 'public' ? 1 : 2];
     }
+
+    protected function zeroIsFalse($column)
+    {
+        return [$column, fn ($d) => $d ? 1 : 0];
+    }
+
+    protected function courseExamType($column)
+    {
+        return [$column, fn ($type) => $type == 'midterm' ? 1:
+            ($type == 'quiz' ? 2 :
+            ($type == 'project' ? 3 :
+            ($type == 'term' ? 4 :
+            ($type == 'lab' ? 5 :
+            ($type == 'final' ? 6 : 7)))))];
+    }
 }
