@@ -55,19 +55,38 @@ class PersonnelCourseController extends Controller
             'lecturer_id' => 'required',
         ]);
 
-        $courseVersionCode = CourseDefinitionVersion::find($courseVersionId)->code;
+        try {
+            // Start a database transaction
+            DB::beginTransaction();
 
-        $course = $this->createNewCourse($courseVersionCode, $courseVersionId);
- 
-        $lecturerData = ['course_id' => $course->id, 'personnel_id' => $lecturer_id, 'role_type' => 'lecturer'];
-        PersonnelCourse::create($lecturerData);
-    
-        if ($assistant_id) {
-            $assistantData = ['course_id' => $course->id, 'personnel_id' => $assistant_id, 'role_type' => 'assistant'];
-            PersonnelCourse::create($assistantData);
+            // Create a new course
+            $courseVersionCode = CourseDefinitionVersion::find($courseVersionId)->code;
+            $course = $this->createNewCourse($courseVersionCode, $courseVersionId, $courseComment);
+            
+            // Assign the lecturer
+            $lecturerData = ['course_id' => $course->id, 'personnel_id' => $lecturer_id, 'role_type' => 'lecturer'];
+            $personnelCourse = PersonnelCourse::create($lecturerData);
+
+            // Assign the assistant if provided
+            if ($assistant_id) {
+                $assistantData = ['course_id' => $course->id, 'personnel_id' => $assistant_id, 'role_type' => 'assistant'];
+                PersonnelCourse::create($assistantData);
+            }
+
+            // Retrieve previous syllabus
+            $this->createCourseSyllabus($course, $personnelCourse->personnel_id);
+
+            // Commit the database transaction
+            DB::commit();
+
+            return response()->json(['status' => 'success', 'title' => 'Added successfully', 'appointments' => $this->getCourseAppointments()]);
+        } catch (\Exception $e) {
+            // An error occurred, rollback the transaction
+            DB::rollBack();
+
+            // Handle the error, log, or return an error response
+            return response()->json(['status' => 'error', 'title' => 'Error occurred', 'message' => $e->getMessage()]);
         }
-
-        return response()->json(['status' => 'success', 'title' => 'Added successfully', 'appointments' => $this->getCourseAppointments()]);
     }
 
     private function createNewCourse($courseVersionCode, $courseVersionId, $courseComment)
@@ -99,6 +118,222 @@ class PersonnelCourseController extends Controller
         ]);
            
         return $course;
+    }
+
+    private function createCourseSyllabus($course, $personnelId)
+    {
+        $syllabusAlb = [
+            'semester_id' => app('currentSemester')->id,
+            'course_id' => $course->id,
+            'course_desc' => null,
+            'course_objective' => null,
+            'lang_id' => 1, // Albanian
+            'is_locked' => false,
+            'basic_concepts' => null,
+            'lecturer_notes' => null
+        ];
+    
+        $syllabusEn = [
+            'semester_id' => app('currentSemester')->id,
+            'course_id' => $course->id,
+            'course_desc' => null,
+            'course_objective' => null,
+            'lang_id' => 2, // English
+            'is_locked' => false,
+            'basic_concepts' => null,
+            'lecturer_notes' => null
+        ];
+
+        $lecturer = Personnel::findOrFail($personnelId);
+        
+        // Get the previous course from the same lecturer
+        $previousCourse = $lecturer->allCourses()
+            ->where('version_id', $course->version_id)
+            ->whereNot('semester_id', app('currentSemester')->id)
+            ->orderByDesc('id')
+            ->skip(1)
+            ->take(1)
+            ->first();
+
+        // If lecturer has this course for the first time, then copy from last course with this version id.
+        if(is_null($previousCourse)){
+            $previousCourse = Course::query()
+            ->where('version_id', $course->version_id)
+            ->whereNot('semester_id', app('currentSemester')->id)
+            ->orderByDesc('id')
+            ->skip(1)
+            ->take(1)
+            ->first();
+        }
+
+        //if previous course does not exists
+        if(is_null($previousCourse)) {
+
+            $course->syllabuses()->createMany([$syllabusAlb, $syllabusEn]);
+
+            $course->textbooks()->create([
+                'course_id' => $course->id,
+                'semester_id' => app('currentSemester')->id,
+                'textbook' => null
+            ]);
+
+            $course->references()->create([
+                'course_id' => $course->id,
+                'semester_id' => app('currentSemester')->id,
+                'reference' => null
+            ]);
+
+            $this->createEmptySyllabusOutlines($course, 'alb');
+            $this->createEmptySyllabusOutlines($course, 'eng');
+
+            $course->syllabusAlb->outcomes()->create([
+                'syllabus_id' => $course->syllabusAlb->id,
+                'text' => null,
+                'order' => 1
+            ]);
+            $course->syllabusEn->outcomes()->create([
+                'syllabus_id' => $course->syllabusEn->id,
+                'text' => null,
+                'order' => 1
+            ]);
+        } else {
+            // Fill in the data for Albanian syllabus
+            $syllabusAlb['course_desc'] = $previousCourse->syllabusAlb?->course_desc;
+            $syllabusAlb['course_objective'] = $previousCourse->syllabusAlb?->course_objective;
+            $syllabusAlb['basic_concepts'] = $previousCourse->syllabusAlb?->basic_concepts;
+            $syllabusAlb['lecturer_notes'] = $previousCourse->syllabusAlb?->lecturer_notes;
+
+            // Fill in the data for English syllabus
+            $syllabusEn['course_desc'] = $previousCourse->syllabusEn?->course_desc;
+            $syllabusEn['course_objective'] = $previousCourse->syllabusEn?->course_objective;
+            $syllabusEn['basic_concepts'] = $previousCourse->syllabusEn?->basic_concepts;
+            $syllabusEn['lecturer_notes'] = $previousCourse->syllabusEn?->lecturer_notes;
+
+            // Create Albanian and English syllabus
+            $course->syllabuses()->createMany([$syllabusAlb, $syllabusEn]);
+
+            if ($previousCourse->textbooks->isNotEmpty()) {
+                $textbooks = $previousCourse->textbooks;
+                foreach ($textbooks as $textbook) {
+                    $textbook->semester_id = app('currentSemester')->id;
+                }
+                $course->textbooks()->createMany($textbooks->toArray());
+            }else{
+                $course->textbooks()->create([
+                    'course_id' => $course->id,
+                    'semester_id' => app('currentSemester')->id,
+                    'textbook' => null
+                ]);
+            }
+            
+
+            if ($previousCourse->references->isNotEmpty()) {
+                $references = $previousCourse->references;
+                foreach ($references as $reference) {
+                    $reference->semester_id = app('currentSemester')->id;
+                }
+                $course->references()->createMany($references->toArray());
+            }else{
+                $course->references()->create([
+                    'course_id' => $course->id,
+                    'semester_id' => app('currentSemester')->id,
+                    'reference' => null
+                ]);
+            }
+          
+
+            // Create outlines and outcomes for Albanian syllabus
+            if ($previousCourse->syllabusAlb) {
+                if($previousCourse->syllabusAlb->outlines->isNotEmpty()){
+                    $course->syllabusAlb->outlines()->createMany($previousCourse->syllabusAlb->outlines->toArray());
+                }else{
+                    $this->createEmptySyllabusOutlines($course, 'alb');
+                }
+
+                if ($previousCourse->syllabusAlb->outcomes->isNotEmpty()) {
+                    $course->syllabusAlb->outcomes()->createMany($previousCourse->syllabusAlb->outcomes->toArray());
+                }else{
+                    $course->syllabusAlb->outcomes()->create([
+                        'syllabus_id' => $course->syllabusAlb->id,
+                        'text' => null,
+                        'order' => 1
+                    ]);
+                }
+            }else{
+                $this->createEmptySyllabusOutlines($course, 'alb');
+                $course->syllabusAlb->outcomes()->create([
+                    'syllabus_id' => $course->syllabusAlb->id,
+                    'text' => null,
+                    'order' => 1
+                ]);
+            }
+
+           
+            // Create outlines and outcomes for English syllabus
+            if ($previousCourse->syllabusEn) {
+                if($previousCourse->syllabusEn->outlines->isNotEmpty()){
+                    $course->syllabusEn->outlines()->createMany($previousCourse->syllabusEn->outlines->toArray());
+                }else{
+                    $this->createEmptySyllabusOutlines($course, 'eng');
+                }
+
+                if ($previousCourse->syllabusEn->outcomes->isNotEmpty()) {
+                    $course->syllabusEn->outcomes()->createMany($previousCourse->syllabusEn->outcomes->toArray());
+                }else{
+                    $course->syllabusEn->outcomes()->create([
+                        'syllabus_id' => $course->syllabusEn->id,
+                        'text' => null,
+                        'order' => 1
+                    ]);
+                }
+            }else{
+                $this->createEmptySyllabusOutlines($course, 'eng');
+                $course->syllabusEn->outcomes()->create([
+                    'syllabus_id' => $course->syllabusEn->id,
+                    'text' => null,
+                    'order' => 1
+                ]);
+            }
+        }
+    }
+
+    private function createEmptySyllabusOutlines($course, $lang){
+        $outlinesAlb = [];
+        $outlinesEn = [];
+
+        if ($lang == 'alb') {
+            for ($i=1; $i < config('app.semester_weeks_number'); $i++) { 
+                $outlinesAlb[] = [
+                    'syllabus_id' => $course->syllabusAlb->id,
+                    'order' => $i,
+                ];
+            }
+    
+            $outlinesAlb[] = [
+                'syllabus_id' => $course->syllabusAlb->id,
+                'text' => 'Provimi Final',
+                'order' => config('app.semester_weeks_number')
+            ];
+
+            $course->syllabusAlb->outlines()->createMany($outlinesAlb);
+
+        }else{
+
+            for ($i=1; $i < config('app.semester_weeks_number'); $i++) { 
+                $outlinesEn[] = [
+                    'syllabus_id' => $course->syllabusEn->id,
+                    'order' => $i,
+                ];
+            }
+
+            $outlinesEn[] = [
+                'syllabus_id' => $course->syllabusEn->id,
+                'text' => 'Final Exam',
+                'order' => config('app.semester_weeks_number')
+            ];
+    
+            $course->syllabusEn->outlines()->createMany($outlinesEn);
+        }
     }
 
 
