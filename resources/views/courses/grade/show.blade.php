@@ -91,7 +91,7 @@
                                 </svg>
                                 NA (Attendance: {{ $student->generateAttendancePercent($course) }}%)<br/>Previous grade was NA
                               </span>
-                             @elseif ($exam->type === 'final' && (!$student->financeStatus->status )) {{-- || (\Carbon\Carbon::parse($student->financeStatus->updated_at) > \Carbon\Carbon::parse($exam->date)) )) --}}
+                             @elseif ($exam->type === 'final' && (!$student->financeStatus?->status )) {{-- || (\Carbon\Carbon::parse($student->financeStatus->updated_at) > \Carbon\Carbon::parse($exam->date)) )) --}}
                               @if ($course->version->is_thesis)
                                 <!-- Display P (payment problem) for thesis courses with payment problem -->
                                 <span class="inline-flex items-center gap-x-1.5 rounded-md bg-red-100 px-1.5 py-0.5 text-xs font-medium text-red-700">

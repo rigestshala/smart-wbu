@@ -12,7 +12,8 @@ class StudentCourseConnector extends Connector
     public function columnMap()
     {
         return [
-            'student_course_id' => 'id',
+            'student_course_uuid' => 'id',
+            'student_course_id' => 'old_id',
             'student_id' => 'student_id',
             'semester_id' => 'semester_id',
             'course_id' => 'course_id',

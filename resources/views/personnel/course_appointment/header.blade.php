@@ -150,7 +150,7 @@
                             </div>
                 
                             <div class="col-span-8 sm:col-span-4 lg:col-span-2">
-                                {{-- <span x-text="JSON.stringify($store.selected?.id)"></span> --}}
+                                <span x-text="JSON.stringify(selectedCourseVersion?.id)"></span>
                                     <select id="course_version" name="course_version_id" autocomplete="off" class="block w-full py-2 px-3 border border-gray-300 bg-white rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
                                         x-model="selectedCourseVersionId">
                                         <template x-if="!selectedCourseDefinition">

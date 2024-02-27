@@ -1,0 +1,93 @@
+<x-layout>
+ <div>
+     <div>
+         <div class="sm:flex sm:items-center">
+         <div class="sm:flex-auto">
+             <h1 class="text-xl font-semibold text-gray-900">Curriculum</h1>
+             <p class="text-sm text-gray-700">A list of all courses in <span class="font-medium">{{ $program->name_en }}</span> program.</p>
+         </div>
+         {{-- <div class="mt-4 sm:mt-0 sm:ml-16 sm:flex-none">
+             <div>
+                 <select x-model="program" x-on:change="handleProgramChange" name="program" class="mt-2 block w-full rounded-md border-0 py-1.5 pl-3 pr-10 text-gray-900 ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-indigo-600 sm:text-sm sm:leading-6">
+                     @foreach ($programs as $program)
+                         <option value="{{ $program->id }}">{{ $program->name }}</option>
+                     @endforeach
+                 </select>
+             </div>
+         </div> --}}
+         </div>
+         <div class="mt-2 flex flex-col">
+         <div class="-my-2 -mx-4 overflow-x-auto sm:-mx-6 lg:-mx-8">
+             <div class="inline-block min-w-full py-2 align-middle md:px-6 lg:px-8">
+             <div class="overflow-hidden shadow ring-1 ring-black ring-opacity-5 md:rounded-lg">
+                 <table class="min-w-full">
+                     @foreach($semesters as $semesterId)
+                         <thead class="bg-slate-200">
+                             <tr>
+                                 <th scope="col" class="py-2 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-6">
+                                     @if ($semesterId == 0) Elective @else Semester {{ $semesterId }} @endif 
+                                 </th>
+                                 <th scope="col" class="px-3 py-2 text-left text-sm font-semibold text-gray-900">Name</th>
+                                 <th scope="col" class="px-3 py-2 text-left text-sm font-semibold text-gray-900">Language</th>
+                                 <th scope="col" class="px-3 py-2 text-left text-sm font-semibold text-gray-900">Type</th>
+                                 <th scope="col" class="px-3 py-2 text-left text-sm font-semibold text-gray-900">Lecture Hours</th>
+                                 <th scope="col" class="px-3 py-2 text-left text-sm font-semibold text-gray-900">Seminar Hours</th>
+                                 <th scope="col" class="px-3 py-2 text-left text-sm font-semibold text-gray-900">Lab Hours</th>
+                                 <th scope="col" class="px-3 py-2 text-left text-sm font-semibold text-gray-900">Credit</th>
+                                 <th scope="col" class="px-3 py-2 text-left text-sm font-semibold text-gray-900">ECTS</th>
+                             </tr>
+                         </thead>
+                         @php
+                             $courses = $semesterCourses->get($semesterId);
+                             $count = 1;
+                         @endphp
+                         <tbody class="bg-white">
+                             @if ($courses)
+                                 @php 
+                                     $totalLectureHours = 0; 
+                                     $totalSeminarHours = 0; 
+                                     $totalLabHours = 0; 
+                                     $totalCredits = 0; 
+                                     $totalEcts = 0; 
+                                 @endphp
+                                 @foreach($courses as $index => $course)
+                                     @php
+                                         $totalLectureHours += 16 * $course->lecture_hour_per_week;
+                                         $totalSeminarHours += 16 * $course->seminar_hour_per_week;
+                                         $totalLabHours += 16 * $course->lab_hour_per_week;
+                                         $totalCredits += $course->credit;
+                                         $totalEcts += $course->ects;
+                                     @endphp
+                                     <tr class="border-t border-gray-300">
+                                         <td class="whitespace-nowrap py-2 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-6">{{ $count++ }}. {{ $course->code }}</td>
+                                         <td class="whitespace-nowrap px-3 py-2 text-sm text-gray-500">{{ $course->name }}</td>
+                                         <td class="whitespace-nowrap px-3 py-2 text-sm text-gray-500">{{ $program->languages->first()->name_sh }}</td>
+                                         <td class="whitespace-nowrap px-3 py-2 text-sm text-gray-500">{{ $course->pivot->type }}</td>
+                                         <td class="whitespace-nowrap px-3 py-2 text-sm text-gray-500">{{ 16 * $course->lecture_hour_per_week }}</td>
+                                         <td class="whitespace-nowrap px-3 py-2 text-sm text-gray-500">{{ 16 * $course->seminar_hour_per_week }}</td>
+                                         <td class="whitespace-nowrap px-3 py-2 text-sm text-gray-500">{{ 16 * $course->lab_hour_per_week }}</td>
+                                         <td class="whitespace-nowrap px-3 py-2 text-sm text-gray-500">{{ $course->credit }}</td>
+                                         <td class="whitespace-nowrap px-3 py-2 text-sm text-gray-500">{{ $course->ects }}</td>
+                                     </tr>
+                                 @endforeach
+                                 @if ($semesterId != 0) 
+                                     <tr class="border-t border-gray-200 bg-lime-200">
+                                         <th colspan="4" scope="colgroup" class="bg-gray-50 px-4 py-2 text-right text-sm font-semibold text-gray-900 sm:px-6">Total:</th>
+                                         <th scope="col" class="px-3 py-2 text-left text-sm font-semibold text-gray-900">{{ $totalLectureHours }}</th>
+                                         <th scope="col" class="px-3 py-2 text-left text-sm font-semibold text-gray-900">{{ $totalSeminarHours }}</th>
+                                         <th scope="col" class="px-3 py-2 text-left text-sm font-semibold text-gray-900">{{ $totalLabHours }}</th>
+                                         <th scope="col" class="px-3 py-2 text-left text-sm font-semibold text-gray-900">{{ $totalCredits }}</th>
+                                         <th scope="col" class="px-3 py-2 text-left text-sm font-semibold text-gray-900">{{ $totalEcts }}</th>
+                                     </tr>
+                                 @endif
+                             @endif
+                         </tbody>
+                     @endforeach
+                 </table>
+             </div>
+             </div>
+         </div>
+         </div>
+     </div>
+ </div>
+</x-layout>

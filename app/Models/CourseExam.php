@@ -11,17 +11,11 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class CourseExam extends Model
 {
-    use HasFactory, SoftDeletes;
-    //, HasUuids;
-
-    // public $primaryKey = 'uuid';
-    // public function getIdAttribute(){ 
-    //     return $this->uuid ?? $this->attributes['id'];
-    // }
+    use HasFactory, SoftDeletes, HasUuids;
 
     public $fillable = [
         'course_id',
-        '_semester_id',
+        'semester_id',
         'classroom_id',
         'type',
         'order',
@@ -34,7 +28,6 @@ class CourseExam extends Model
         'time',
         'place',
         'observer_id',
-        'uuid',
     ];
 
     /**

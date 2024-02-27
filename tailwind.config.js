@@ -6,6 +6,7 @@ module.exports = {
   purge: [
     './resources/**/*.blade.php',
     './resources/**/*.js',
+    './frontend/**/*.jsx',
     "./node_modules/@themesberg/**/*.js",
   ],
   content: [

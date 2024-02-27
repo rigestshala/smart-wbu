@@ -16,7 +16,7 @@ return new class extends Migration
     {
         Schema::create('student_course_registration_messages', function (Blueprint $table) {
             $table->id();
-            $table->integer('student_course_reg_id');
+            $table->uuid('student_course_reg_id');
             $table->enum('message_from', ['student', 'advisor']);
             $table->text('message')->nullable();
             $table->enum('message_status', ['approved', 'waiting', 'rejected']);

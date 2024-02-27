@@ -22,13 +22,13 @@ class CourseReferenceConnector extends Connector
     public function columnMap()
     {
         return [
-            'reference_id' => 'id',
+            'reference_uuid' => 'id',
+            'reference_id' => 'old_id',
             'course_id' => 'course_id',
             'semester_id' => 'semester_id',
             'reference' => 'reference',
             'reference_order' => 'order',
             'deletedflag' => $this->trueIsNow('deleted_at'),
-            // 'uuid' => 'uuid',
         ];
     }
 }

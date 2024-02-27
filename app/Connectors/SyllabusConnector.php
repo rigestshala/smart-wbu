@@ -21,7 +21,8 @@ class SyllabusConnector extends Connector
     public function columnMap()
     {
         return [
-            'syllabus_id' => 'id',
+            'syllabus_uuid' => 'id',
+            'syllabus_id' => 'old_id',
             'semester_id' => 'semester_id',
             'course_id' => 'course_id',
             'course_desc' => 'course_desc',

@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\App;
 use Laravel\Scout\Searchable;
 
 class Course extends Model
@@ -60,7 +60,7 @@ class Course extends Model
 
     protected function name() :Attribute
     {
-        $locale = \App::getLocale();
+        $locale = App::getLocale();
         return Attribute::make(
             get: fn (string $value) => $this->attributes[ $locale == 'en' ? 'name_en' : 'name' ]
         );
@@ -68,7 +68,7 @@ class Course extends Model
 
     protected function syllabus() :Attribute
     {
-        $locale = \App::getLocale();
+        $locale = App::getLocale();
         return Attribute::make(
             get: fn ($value) => $locale == 'en' ? $this->syllabusEn : $this->syllabusAlb
         );
@@ -154,24 +154,24 @@ class Course extends Model
         return $this->hasOne(Syllabus::class)->where('lang_id', 2);
     }
 
-    public function getSyllabusEnAttribute()
-    {
-        if(false)
-        {
-            $syllabusEn =  $this->syllabusEn()->first();
-            $desc = $syllabusEn?->course_desc;
+    // public function getSyllabusEnAttribute()
+    // {
+    //     if(false)
+    //     {
+    //         $syllabusEn =  $this->syllabusEn()->first();
+    //         $desc = $syllabusEn?->course_desc;
 
-            if($desc && strlen($desc) > 0) return $this->syllabusEn()->first();
-        }
+    //         if($desc && strlen($desc) > 0) return $this->syllabusEn()->first();
+    //     }
 
-        foreach(Course::where('version_id', $this->version_id)->orderByDesc('semester_id')->get() as $c)
-        {
-            $s = $c->syllabusEn()->first();
-            $desc = $s ? $s->course_desc : '';
-            if($desc && strlen($desc) > 0) return $c->syllabusEn()->first();
-        }
-        return $this->syllabusEn()->first();
-    }
+    //     foreach(Course::where('version_id', $this->version_id)->orderByDesc('semester_id')->get() as $c)
+    //     {
+    //         $s = $c->syllabusEn()->first();
+    //         $desc = $s ? $s->course_desc : '';
+    //         if($desc && strlen($desc) > 0) return $c->syllabusEn()->first();
+    //     }
+    //     return $this->syllabusEn()->first();
+    // }
 
     public function getSyllabusLockedAttribute()
     {
@@ -285,6 +285,10 @@ class Course extends Model
         $studyProgram = $this->version->curriculaVersions->first()->studyProgram;
         $languages = $studyProgram->languages;
 
+        // if ($studyProgram->id == 18 ) {
+        //     # code...
+        // }
+
         if ($languages->count() > 1) {
             return $languages->pluck('name_sh')->implode(', ');
         }
@@ -338,12 +342,12 @@ class Course extends Model
 
     public function textbooks(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
-        return $this->hasMany(CourseTextbook::class)->orderBy('id');
+        return $this->hasMany(CourseTextbook::class)->orderBy('order');
     }
 
     public function references(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
-        return $this->hasMany(CourseReference::class)->orderBy('id');
+        return $this->hasMany(CourseReference::class)->orderBy('order');
     }
 
     /**

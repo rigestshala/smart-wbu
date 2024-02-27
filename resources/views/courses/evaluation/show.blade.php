@@ -4,7 +4,7 @@
         @csrf
         <div class="sm:flex sm:items-center">
             <div class="sm:flex-auto">
-                <h1 class="text-xl font-semibold leading-6 text-gray-900">{{ $course->code }} Evaluation</h1>
+                <h1 class="text-xl font-semibold leading-6 text-gray-900">{{ $course->code }}-{{ $course->section_order }} {{ $course->name }} Evaluation</h1>
                 <template x-if="!courseIsLocked">
                     <div>
                         <p class="mt-1 mb-2 text-sm text-gray-700">Pas finalizimit nuk do të mund ta ndryshoni pa ndërhyrjen e IT.</p>
@@ -143,6 +143,7 @@
                 }
             }
             function init(data){
+                console.log(Number(3.00));
                 if(data.courseIsLocked){
                     data.$nextTick(() => {
                         const selectInputs = document.getElementById('form').querySelectorAll('select');
@@ -159,9 +160,9 @@
 
                 Alpine.effect(() => {
                     if(data.evaluation === null) return
-                    data.workload.course.duration = data.lecture_hour_per_week + data.seminar_hour_per_week + data.lab_hour_per_week
+                    data.workload.course.duration = Number(data.lecture_hour_per_week) + Number(data.seminar_hour_per_week) + Number(data.lab_hour_per_week)
                     data.workload.duty.quantity = Number(data.evaluation.project.quantity) + Number(data.evaluation.term_project.quantity)
-                    data.workload.midterm.quantity = data.evaluation.midterm.quantity
+                    data.workload.midterm.quantity = Number(data.evaluation.midterm.quantity)
                 })
             }
 

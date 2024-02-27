@@ -33,6 +33,7 @@ use App\ConnectorsInv\SyllabusOutcomeConnectorInv;
 use App\ConnectorsInv\SyllabusOutlineConnectorInv;
 use App\ConnectorsInv\CourseTextbookConnectorInv;
 use App\ConnectorsInv\CourseReferenceConnectorInv;
+use App\ConnectorsInv\CourseAttendanceConnectorInv;
 use Illuminate\Support\Facades\DB;
 
 class OldBisTransferHandlerService
@@ -74,6 +75,7 @@ class OldBisTransferHandlerService
         'syllabus_outlines',
         'course_textbooks',
         'course_references',
+        'course_attendances',
     ];
 
     private $exceptionTables = [
@@ -223,6 +225,8 @@ class OldBisTransferHandlerService
                 return CourseTextbookConnectorInv::class;
             case 'course_references':
                 return CourseReferenceConnectorInv::class;
+            case 'course_attendances':
+                return CourseAttendanceConnectorInv::class;
         }
     }
 

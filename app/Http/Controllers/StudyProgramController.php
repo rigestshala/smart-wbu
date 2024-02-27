@@ -3,10 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Course;
-use App\Models\CourseDefinition;
 use App\Models\CourseDefinitionVersion;
-use App\Models\CurriculaDefinitionVersionCourse;
-use Illuminate\Http\Request;
 use App\Models\StudyProgram;
 
 class StudyProgramController extends Controller

@@ -14,7 +14,8 @@ return new class extends Migration
     public function up()
     {
         Schema::create('course_references', function (Blueprint $table) {
-            $table->id();
+            $table->uuid('id')->primary();
+            $table->bigInteger('old_id')->nullable();
             $table->integer('course_id')->unsigned();
             $table->integer('semester_id')->unsigned();
             $table->text('reference')->nullable();

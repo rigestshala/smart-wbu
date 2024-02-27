@@ -2,13 +2,14 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Syllabus extends Model
 {
-    use HasFactory, SoftDeletes;
+    use HasFactory, SoftDeletes, HasUuids;
 
     protected $table = 'syllabuses';
 
@@ -22,6 +23,7 @@ class Syllabus extends Model
         'is_locked',
         'basic_concepts',
         'lecturer_notes',
+        'lang_id',
     ];
 
     public function course(): \Illuminate\Database\Eloquent\Relations\BelongsTo

@@ -22,13 +22,13 @@ class CourseTextbookConnector extends Connector
     public function columnMap()
     {
         return [
-            'textbook_id' => 'id',
+            'textbook_uuid' => 'id',
+            'textbook_id' => 'old_id',
             'course_id' => 'course_id',
             'semester_id' => 'semester_id',
             'textbook' => 'textbook',
             'book_order' => 'order',
             'deletedflag' => $this->trueIsNow('deleted_at'),
-            // 'uuid' => 'uuid',
         ];
     }
 }

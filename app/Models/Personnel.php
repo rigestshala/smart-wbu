@@ -130,7 +130,7 @@ class Personnel extends Model
      */
     public function courses()
     {
-        return $this->hasManyThrough(Course::class, PersonnelCourse::class, 'personnel_id', 'id', 'id', 'course_id')->where('is_sealed', false);
+        return $this->hasManyThrough(Course::class, PersonnelCourse::class, 'personnel_id', 'id', 'id', 'course_id');//->where('is_sealed', false);
     }
 
     /**

@@ -50,7 +50,7 @@ class StudentExamGradeController extends Controller
             DB::beginTransaction();
     
             try {
-                DB::statement("SELECT setval('student_exam_grades_id_seq', (SELECT MAX(id) FROM student_exam_grades))");
+                // DB::statement("SELECT setval('student_exam_grades_id_seq', (SELECT MAX(id) FROM student_exam_grades))");
     
                 foreach ($data as $studentID => $grade) {
                     // $student = Student::find($studentID);

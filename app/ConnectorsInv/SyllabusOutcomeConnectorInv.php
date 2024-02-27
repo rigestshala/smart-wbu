@@ -6,17 +6,16 @@ class SyllabusOutcomeConnectorInv extends ConnectorInv
 {
     public $remoteTable = 'syllabus_outcomes';
     public $localTable = 'syllabus_outcomes';
-    public $remotePrimaryKey = 'outcome_id';
+    public $remotePrimaryKey = 'outcome_uuid';
 
     public function columnInvMap()
     {
         return [
-            // 'id' => 'outcome_id', // DO NOT ADD: DANGEROUS!
-            'syllabus_id' => 'syllabus_id',
+            'id' => 'outcome_uuid',
+            'syllabus_id' => 'syllabus_uuid',
             'text' => 'outcome_text',
             'order' => 'outcome_order',
             'deleted_at' => $this->trueIsNow('deletedflag'),
-            'uuid' => 'uuid',
         ];
     }
 }

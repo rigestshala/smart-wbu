@@ -181,24 +181,26 @@
                     <h3 class="text-base font-semibold leading-7 text-gray-900">Course Outlines</h3>
                     <p class="max-w-2xl text-sm leading-6 text-gray-500">Overview of course content.</p>
                 </div>
-                @foreach ($course->syllabusAlb->outlines->sortBy('order') as $outline)
-                    @php
-                        $suffix = '';
-                        if ($outline->order === 1 ) {
-                            $suffix = 'st';
-                        } elseif ($outline->order  === 2 ) {
-                            $suffix = 'nd';
-                        } elseif ($outline->order === 3 ) {
-                            $suffix = 'rd';
-                        } else {
-                            $suffix = 'th';
-                        }
-                    @endphp
-                    <div class="p-4 sm:grid sm:grid-cols-5 sm:gap-4 sm:px-0">
-                        <dt class="text-sm font-medium text-gray-900 bg-slate-200 p-2 rounded-lg shadow">{{ $outline->order }}<sup>{{ $suffix }}</sup> week</dt>
-                        <dd class="mt-1 text-sm leading-6 text-gray-700 bg-blue-100 p-2 rounded-lg shadow sm:col-span-4 sm:mt-0">{{ $outline->text }}</dd>
-                    </div>
-                @endforeach
+                @if ($course->syllabusAlb)
+                    @foreach ($course->syllabusAlb->outlines as $outline)
+                        @php
+                            $suffix = '';
+                            if ($outline->order === 1 ) {
+                                $suffix = 'st';
+                            } elseif ($outline->order  === 2 ) {
+                                $suffix = 'nd';
+                            } elseif ($outline->order === 3 ) {
+                                $suffix = 'rd';
+                            } else {
+                                $suffix = 'th';
+                            }
+                        @endphp
+                        <div class="p-4 sm:grid sm:grid-cols-5 sm:gap-4 sm:px-0">
+                            <dt class="text-sm font-medium text-gray-900 bg-slate-200 p-2 rounded-lg shadow">{{ $outline->order }}<sup>{{ $suffix }}</sup> week</dt>
+                            <dd class="mt-1 text-sm leading-6 text-gray-700 bg-blue-100 p-2 rounded-lg shadow sm:col-span-4 sm:mt-0">{{ $outline->text }}</dd>
+                        </div>
+                    @endforeach
+                @endif
             </div>
         </div>  
     </div>
@@ -250,12 +252,14 @@
                  <h3 class="text-base font-semibold leading-7 text-gray-900">Course Outlines</h3>
                  <p class="max-w-2xl text-sm leading-6 text-gray-500">Overview of course content.</p>
              </div>
-             @foreach ($course->syllabusAlb->outcomes->sortBy('order') as $outcome)
-                 <div class="p-4 sm:grid sm:grid-cols-5 sm:gap-4 sm:px-0">
-                     <dt class="text-sm font-medium text-gray-900 bg-slate-200 p-2 rounded-lg shadow">{{ $outcome->order }}</dt>
-                     <dd class="mt-1 text-sm leading-6 text-gray-700 bg-blue-100 p-2 rounded-lg shadow sm:col-span-4 sm:mt-0">{{ $outcome->text }}</dd>
-                 </div>
-             @endforeach
+            @if ($course->syllabusAlb)
+                @foreach ($course->syllabusAlb->outcomes->sortBy('order') as $outcome)
+                    <div class="p-4 sm:grid sm:grid-cols-5 sm:gap-4 sm:px-0">
+                        <dt class="text-sm font-medium text-gray-900 bg-slate-200 p-2 rounded-lg shadow">{{ $outcome->order }}</dt>
+                        <dd class="mt-1 text-sm leading-6 text-gray-700 bg-blue-100 p-2 rounded-lg shadow sm:col-span-4 sm:mt-0">{{ $outcome->text }}</dd>
+                    </div>
+                @endforeach
+            @endif
          </div>
      </div>  
  </div>

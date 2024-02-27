@@ -40,6 +40,7 @@
                     if(this.outcomesAlb.length == 1 || this.outcomesEn.length == 1)  return;
 
                     let position = this.outcomesAlb.indexOf(otc);
+                   
                     this.outcomesAlb.splice(position, 1);
                     this.outcomesEn.splice(position, 1);
                 }
@@ -48,9 +49,9 @@
                 if (outcomesAlb.length == 0 || outcomesEn.length == 0) addOutcome()
             }"
             >
-            <div class="col-span-full">
-                    <span class="relative -bottom-5 ml-4 bg-green-100 text-green-800 text-sm font-medium px-2.5 py-0.5 rounded dark:bg-gray-700 dark:text-green-400 border border-green-400">Albanian</span>
-                    <div class="mt-2 rounded-lg border border-dashed border-gray-900/25 p-5">
+            <div class="col-span-full -mt-4">
+                <span class="relative -bottom-5 ml-4 bg-green-100 text-green-800 text-sm font-medium px-2.5 py-0.5 rounded dark:bg-gray-700 dark:text-green-400 border border-green-400">Albanian</span>
+                <div class="mt-2 rounded-lg border border-dashed border-gray-900/25 p-5">
                     <template x-for="(otc, index) in outcomesAlb">
                         @include('courses.syllabus.tabs.modals.outcomes_albanian')
                     </template>

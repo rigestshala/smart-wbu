@@ -109,6 +109,8 @@ class BisSeeder extends Seeder
         \App\Connectors\StudentSurveyResultConnector::run();
         \App\Connectors\StudentTerminationReasonConnector::run();
         \App\Connectors\StudentTerminationConnector::run();
+        \App\Connectors\StudentDiplomaConnector::run();
+        \App\Connectors\DiplomaSupplementDataConnector::run();
         \App\Connectors\StudentTranscriptConnector::run();
         \App\Connectors\AdmissionLanguageConnector::run();
         \App\Connectors\StudentFeeConnector::run();

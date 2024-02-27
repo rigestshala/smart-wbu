@@ -6,12 +6,12 @@ class SyllabusConnectorInv extends ConnectorInv
 {
     public $remoteTable = 'syllabuses';
     public $localTable = 'syllabuses';
-    public $remotePrimaryKey = 'syllabus_id';
+    public $remotePrimaryKey = 'syllabus_uuid';
 
     public function columnInvMap()
     {
         return [
-            'id' => 'syllabus_id',
+            'id' => 'syllabus_uuid',
             'semester_id' => 'semester_id',
             'course_id' => 'course_id',
             'course_desc' => 'course_desc',

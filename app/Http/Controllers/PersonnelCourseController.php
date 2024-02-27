@@ -47,6 +47,8 @@ class PersonnelCourseController extends Controller
         $assistant_id = $request->input('assistant_id');
         $courseComment = $request->input('course_comment');
 
+        // dd($courseVersionId);
+
         $courseComment = ucfirst(trim($courseComment));
 
         // Validate the request
@@ -98,6 +100,8 @@ class PersonnelCourseController extends Controller
             ->max('section_order');
 
         $courseVersion = CourseDefinitionVersion::firstWhere('id', $courseVersionId);
+
+        // dd($courseVersion);
         
         $course = Course::create([
             'semester_id' => app()->currentSemester->id,

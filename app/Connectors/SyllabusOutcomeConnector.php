@@ -9,7 +9,7 @@ class SyllabusOutcomeConnector extends Connector
     public function modifyQuery($query)
     {
         $outcomeSyllabusIds = \DB::connection(env('CONNECTOR_CONNECTION'))->table('syllabuses')->pluck('syllabus_id');
-        $localSyllabusIds = \DB::table('syllabuses')->pluck('id');
+        $localSyllabusIds = \DB::table('syllabuses')->pluck('old_id');
 
         $notAvailableSyllabuses = $outcomeSyllabusIds->diff($localSyllabusIds)->values()->unique();
 
@@ -21,12 +21,12 @@ class SyllabusOutcomeConnector extends Connector
     public function columnMap()
     {
         return [
-            'outcome_id' => 'id',
-            'syllabus_id' => 'syllabus_id',
+            'outcome_uuid' => 'id',
+            'outcome_id' => 'old_id',
+            'syllabus_uuid' => 'syllabus_id',
             'outcome_text' => 'text',
             'outcome_order' => 'order',
             'deletedflag' => $this->trueIsNow('deleted_at'),
-            // 'uuid' => 'uuid',
         ];
     }
 }

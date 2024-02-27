@@ -112,6 +112,19 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Number of Weeks in a Normal Semester
+    |--------------------------------------------------------------------------
+    |
+    | This value represents the number of weeks in a standard semester. It is used
+    | to define the duration of a semester, and is typically set to 16 weeks for
+    | a regular academic term.
+    |
+    */
+    
+    'semester_weeks_number' => 16,
+
+    /*
+    |--------------------------------------------------------------------------
     | Minimum Student Class Participation for Course
     |--------------------------------------------------------------------------
     |

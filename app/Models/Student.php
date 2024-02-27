@@ -163,11 +163,12 @@ class Student extends Model
     /**
      * Generates a random password of a specified length, using a set of characters.
      *
-     * @param int $length The length of the generated password (default: 12)
+     * @param int|null $length The length of the generated password (default: 12)
      * @return string The generated random password
      */
-    private function generateRandomPassword($length = 12)
+    private function generateRandomPassword($length = null)
     {
+        $length = $length ?? 12; // Set default value if $length is not provided
         $characters = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%&?';
         $password = '';
 
@@ -222,6 +223,23 @@ class Student extends Model
 
         return $studentCourse->attendance_percent;
     }
+
+//    /**
+//      * Get the attendance percent for the associated course.
+//      *
+//      * @return float
+//      */
+//     public function getAttendancePercentAttribute()
+//     {
+//         // Check if the student has an associated course
+//         // if ($this->course) {
+//             // Retrieve the attendance percentage for the current student's course
+//             return $this->getAttendancePercent($this->course);
+//         // }
+    
+//         // Return null if no course is associated with the student
+//         // return null;
+//     }
 
     /**
      * Get the courses that belong to the student for the current semester.
@@ -287,6 +305,11 @@ class Student extends Model
     public function graduation(): \Illuminate\Database\Eloquent\Relations\HasOne
     {
         return $this->hasOne(StudentGraduation::class);
+    }
+
+    public function diploma(): \Illuminate\Database\Eloquent\Relations\HasOne
+    {
+        return $this->hasOne(StudentDiploma::class);
     }
 
     public function scholarship(): \Illuminate\Database\Eloquent\Relations\BelongsTo
@@ -460,6 +483,11 @@ class Student extends Model
         return $this->belongsTo(Country::class);
     }
 
+    public function previousEducation(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(StudentPreviousEducation::class);
+    }
+
     public function highSchool()
     {
         return $this->hasOne(StudentPreviousEducation::class)
@@ -519,7 +547,7 @@ class Student extends Model
     {
         $currentSemester = app('currentSemester'); 
 
-        $courseRegDate = $this->courseRegistrations()->where('semester_id', $currentSemester->id)->first()->created_at;
+        $courseRegDate = $this->enrolledCourses()->where('semester_id', $currentSemester->id)->first()->created_at;
 
         $weekCount = $currentSemester->weeks()->where('type', $this->studyProgram->type)->where('start_date', '>=', $courseRegDate)->count();
 

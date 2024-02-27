@@ -9,19 +9,12 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class SyllabusOutline extends Model
 {
-    use HasFactory, SoftDeletes;
-    //, HasUuids;
-
-    // public $primaryKey = 'uuid';
-    // public function getIdAttribute(){ 
-    //     return $this->uuid ?? $this->attributes['id'];
-    // }
+    use HasFactory, SoftDeletes, HasUuids;
 
     public $fillable = [
         'syllabus_id',
         'text',
         'order',
-        'uuid',
     ];
 
     public function scopeOrderByOrder($query)

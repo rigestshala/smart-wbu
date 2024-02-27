@@ -14,8 +14,9 @@ return new class extends Migration
     public function up()
     {
         Schema::create('syllabus_outcomes', function (Blueprint $table) {
-            $table->id();
-            $table->integer('syllabus_id')->unsigned();
+            $table->uuid('id')->primary();
+            $table->bigInteger('old_id')->nullable();
+            $table->uuid('syllabus_id');
             $table->text('text')->nullable();
             $table->tinyInteger('order');
 

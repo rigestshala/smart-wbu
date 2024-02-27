@@ -15,7 +15,8 @@ class Courses extends Controller
     public function __invoke()
     {
         $authUser = auth()->user()->person;
-        $courses = $authUser->courses()->whereHas('students')->with('students')->get();
+        $currentSemester = app('currentSemester');
+        $courses = $authUser->courses()->with('students')->where('courses.semester_id', $currentSemester->id)->get();
 
         return view('courses.index', compact('courses'));
     }

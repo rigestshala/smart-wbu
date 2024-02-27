@@ -22,7 +22,7 @@ return new class extends Migration
             $table->string('name_en', 200)->nullable();
             $table->char('type', 1)->nullable();
             $table->tinyInteger('semester_order')->default(0);
-            $table->tinyInteger('lecture_hour_per_week')->default(0);
+            $table->decimal('lecture_hour_per_week', 4, 2)->default(0);
             $table->decimal('seminar_hour_per_week', 4, 2)->default(0);
             $table->decimal('lab_hour_per_week', 4, 2)->default(0);
             $table->decimal('credit', 5, 2)->default(0);

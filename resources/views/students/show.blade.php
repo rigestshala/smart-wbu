@@ -138,7 +138,7 @@
                                 <div>@svg('icons/pdf', 'h-6 w-6')</div>
                                 <a class="text-gray-600 font-normal text-sm hover:text-blue-500 hover:cursor-pointer" target="blank"
                                   @if ($student->status === 'graduated' || $student->status === 'terminated')
-                                    x-on:click="showModal()" 
+                                    x-on:click="showErrorModal('This student cannot have student certificate, </br> because the student has either <strong>graduated</strong> or <strong>terminated</strong> status.')" 
                                   @else
                                     href="{{ route('print.certificate', ['student' => $student, 'lang' => 'sq']) }}"
                                   @endif  
@@ -192,7 +192,7 @@
                                 <div>@svg('icons/pdf', 'h-6 w-6')</div>
                                 <a class="text-gray-600 font-normal text-sm hover:text-blue-500 hover:cursor-pointer" target="blank" 
                                   @if ($student->status === 'graduated' || $student->status === 'terminated')
-                                    x-on:click="showModal()" 
+                                    x-on:click="showErrorModal('Graduation date is more than 3 months ago. Cannot download diploma.')" 
                                   @else
                                     href="{{ route('print.certificate', ['student' => $student, 'lang' => 'en']) }}"
                                   @endif
@@ -260,7 +260,7 @@
                             <a href="{{ route('student.graduation.create', $student) }}" class="text-gray-600 font-normal text-sm hover:text-blue-500">Update Graduation Status</a>
                         </li>
                         <li class="ml-5 text-red-800">
-                            <a href="#" class="text-gray-600 font-normal text-sm hover:text-blue-500">Get Graduation Documents</a>
+                            <button @click="openDialog=true" class="text-gray-600 font-normal text-sm hover:text-blue-500">Get Graduation Documents</button>
                         </li>
                     </ul>
                 </div>
@@ -455,10 +455,40 @@
                   </div>
                 </div>
             </div>
+            @if ($student->semester_courses->isNotEmpty())
+              <div class="rounded-lg overflow-hidden shadow-lg bg-white">
+                  <div class="px-6 py-4">
+                      <div class="font-medium text-base text-gray-500 mb-2">Semester Courses</div>
+                          <table class="min-w-full divide-y divide-gray-300">
+                              <thead>
+                              <tr>
+                                  <th scope="col" class="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-0">Code</th>
+                                  <th scope="col" class="hidden px-3 py-3.5 text-left text-sm font-semibold text-gray-900 sm:table-cell">Name</th>
+                                  <th scope="col" class="hidden px-3 py-3.5 text-left text-sm font-semibold text-gray-900 lg:table-cell">Lecturer</th>
+                                  <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Ects</th>
+                                  <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Credit</th>
+                              </tr>
+                              </thead>
+                              <tbody class="divide-y divide-gray-200 bg-white">
+                                  @foreach ($student->semester_courses as $course)
+                                      <tr>
+                                          <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-0">{{ $course->code }}-{{ $course->section_order }}</td>
+                                          <td class="hidden whitespace-nowrap px-3 py-4 text-sm text-gray-500 sm:table-cell">{{ $course->name }}</td>
+                                          <td class="hidden whitespace-nowrap px-3 py-4 text-sm text-gray-500 lg:table-cell">{{ $course->lecturer->fullname }}</td>
+                                          <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $course->ects }}</td>
+                                          <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $course->credit }}</td>
+                                      </tr>
+                                  @endforeach
+                              </tbody>
+                          </table>
+                      </div>
+                  </div>
+              <div>
+            @endif
         </div>
     </div>
 
-
+    {{-- Student termination modal --}}
     <div x-show="openModal" class="relative z-10" aria-labelledby="modal-title" role="dialog" aria-modal="true">
       <div x-show="openModal" 
             x-transition:enter="transition ease-out duration-300"
@@ -547,18 +577,150 @@
         </div>
       </div>
     </div>
+
+    
+    {{-- Student graduation documents dialog --}}
+    <div x-show="openDialog" class="relative z-10" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+      <div x-show="openDialog" 
+            x-transition:enter="transition ease-out duration-300"
+            x-transition:enter-start="opacity-0"
+            x-transition:enter-end="opacity-100"
+            x-transition:leave="transition ease-in duration-200"
+            x-transition:leave-start="opacity-100"
+            x-transition:leave-end="opacity-0" class="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity">
+      </div>
+      <div class="fixed inset-0 z-10 w-screen overflow-y-auto">
+        <div x-show="openDialog" class="flex min-h-full items-end justify-center p-4 text-center sm:items-center sm:p-0">
+          <div x-show="openDialog" 
+              x-transition:enter="transition ease-out duration-300"
+              x-transition:enter-start="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
+              x-transition:enter-end="opacity-100 translate-y-0 sm:scale-100"
+              x-transition:leave="transition ease-in duration-200"
+              x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100"
+              x-transition:leave-end="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"  class="relative transform overflow-hidden rounded-lg bg-white px-4 pb-4 pt-5 text-left shadow-xl transition-all sm:my-8 sm:w-full sm:max-w-lg sm:p-6">
+              <div>
+                <div class="text-center">
+                  <h3 class="text-base font-semibold leading-6 text-gray-900" id="modal-title">Graduation documents for {{ $student->fullname }}</h3>
+                </div>
+                <div>
+                  <ul role="list" class="mt-3 space-y-4">
+                    <li class="col-span-1 flex rounded-md shadow-sm">
+                      <div class="flex w-16 flex-shrink-0 items-center justify-center bg-green-500 rounded-l-md text-sm font-medium text-white">ALB</div>
+                      <div class="flex flex-1 items-center justify-between truncate rounded-r-md border-b border-r border-t border-gray-200 bg-white">
+                        <div class="flex-1 truncate px-4 py-2 text-sm">
+                          <a href="#" class="font-medium text-gray-900 hover:text-gray-600">Official Diploma</a>
+                          
+                          @if ($student->diploma)
+                            <p class="text-gray-500">Downloaded: {{ $student->diploma->print_date->format('d.m.Y') }}</p>
+                          @else
+                            <p class="text-gray-500">Not Downloaded</p>
+                          @endif
+                        </div>
+                        <div class="flex-shrink-0 pr-2">
+                          <a class="inline-flex h-8 w-8 border-2 border-gray-300 items-center justify-center rounded-full bg-transparent bg-white text-gray-400 hover:text-gray-500 hover:cursor-pointer focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-none"
+                            @if ($student->graduation && $student->graduation->graduation_date->diffInMonths(now()) > 3 && false)
+                              x-on:click="showErrorModal('Graduation date is more than 3 months ago. Cannot download diploma.')" 
+                            @else
+                              href="{{ route('student.diploma.download', $student->id) }}"
+                            @endif
+                            >
+                            @svg('icons/arrow-down-circle', 'h-5 w-5')
+                          </a>
+                        </div>
+                      </div>
+                    </li>
+                    <li class="col-span-1 flex rounded-md shadow-sm">
+                      <div class="flex w-16 flex-shrink-0 items-center justify-center bg-purple-600 rounded-l-md text-sm font-medium text-white">ENG</div>
+                      <div class="flex flex-1 items-center justify-between truncate rounded-r-md border-b border-r border-t border-gray-200 bg-white">
+                        <div class="flex-1 truncate px-4 py-2 text-sm">
+                          <a href="#" class="font-medium text-gray-900 hover:text-gray-600">Diploma Supplement (English)</a>
+                          <p class="text-gray-500">Not Downloaded</p>
+                        </div>
+                        <div class="flex-shrink-0 pr-2">
+                          <button type="button" class="inline-flex h-8 w-8 border-2 border-gray-300 items-center justify-center rounded-full bg-transparent bg-white text-gray-400 hover:text-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-none">
+                            @svg('icons/arrow-down-circle', 'h-5 w-5')
+                          </button>
+                        </div>
+                      </div>
+                    </li>
+                    <li class="col-span-1 flex rounded-md shadow-sm">
+                      <div class="flex w-16 flex-shrink-0 items-center justify-center bg-purple-600 rounded-l-md text-sm font-medium text-white">ALB</div>
+                      <div class="flex flex-1 items-center justify-between truncate rounded-r-md border-b border-r border-t border-gray-200 bg-white">
+                        <div class="flex-1 truncate px-4 py-2 text-sm">
+                          <a href="#" class="font-medium text-gray-900 hover:text-gray-600">Diploma Supplement (Albanian)</a>
+                          <p class="text-gray-500">Not Downloaded</p>
+                        </div>
+                        <div class="flex-shrink-0 pr-2">
+                          <button type="button" class="inline-flex h-8 w-8 border-2 border-gray-300 items-center justify-center rounded-full bg-transparent bg-white text-gray-400 hover:text-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-none">
+                            @svg('icons/arrow-down-circle', 'h-5 w-5')
+                          </button>
+                        </div>
+                      </div>
+                    </li>
+                    <li class="col-span-1 flex rounded-md shadow-sm">
+                      <div class="flex w-16 flex-shrink-0 items-center justify-center bg-yellow-500 rounded-l-md text-sm font-medium text-white">ALB</div>
+                      <div class="flex flex-1 items-center justify-between truncate rounded-r-md border-b border-r border-t border-gray-200 bg-white">
+                        <div class="flex-1 truncate px-4 py-2 text-sm">
+                          <a href="#" class="font-medium text-gray-900 hover:text-gray-600">Diploma Certificate (Albanian)</a>
+                          <p class="text-gray-500">Not Downloaded</p>
+                        </div>
+                        <div class="flex-shrink-0 pr-2">
+                          <button type="button" class="inline-flex h-8 w-8 border-2 border-gray-300 items-center justify-center rounded-full bg-transparent bg-white text-gray-400 hover:text-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-none">
+                            @svg('icons/arrow-down-circle', 'h-5 w-5')
+                          </button>
+                        </div>
+                      </div>
+                    </li>
+                    <li class="col-span-1 flex rounded-md shadow-sm">
+                      <div class="flex w-16 flex-shrink-0 items-center justify-center bg-pink-600 rounded-l-md text-sm font-medium text-white">ENG</div>
+                      <div class="flex flex-1 items-center justify-between truncate rounded-r-md border-b border-r border-t border-gray-200 bg-white">
+                        <div class="flex-1 truncate px-4 py-2 text-sm">
+                          <a href="#" class="font-medium text-gray-900 hover:text-gray-600">Official Transcript (English)</a>
+                          <p class="text-gray-500">Not Downloaded</p>
+                        </div>
+                        <div class="flex-shrink-0 pr-2">
+                          <button type="button" class="inline-flex h-8 w-8 border-2 border-gray-300 items-center justify-center rounded-full bg-transparent bg-white text-gray-400 hover:text-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-none">
+                            @svg('icons/arrow-down-circle', 'h-5 w-5')
+                          </button>
+                        </div>
+                      </div>
+                    </li>
+                    <li class="col-span-1 flex rounded-md shadow-sm">
+                      <div class="flex w-16 flex-shrink-0 items-center justify-center bg-pink-600 rounded-l-md text-sm font-medium text-white">ALB</div>
+                      <div class="flex flex-1 items-center justify-between truncate rounded-r-md border-b border-r border-t border-gray-200 bg-white">
+                        <div class="flex-1 truncate px-4 py-2 text-sm">
+                          <a href="#" class="font-medium text-gray-900 hover:text-gray-600">Official Transcript (Albanian)</a>
+                          <p class="text-gray-500">Not Downloaded</p>
+                        </div>
+                        <div class="flex-shrink-0 pr-2">
+                          <button type="button" class="inline-flex h-8 w-8 border-2 border-gray-300 items-center justify-center rounded-full bg-transparent bg-white text-gray-400 hover:text-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-none">
+                            @svg('icons/arrow-down-circle', 'h-5 w-5')
+                          </button>
+                        </div>
+                      </div>
+                    </li>
+                  </ul>
+                </div>                
+              </div>
+              <button type="button" @click="openDialog = false" class="mt-5 sm:mt-8 inline-flex w-full justify-center rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50 sm:col-start-1 sm:mt-0">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </div>
 </div>
 @push('scripts')
     <script>
         function load(){
             return {
               openModal: false,
+              openDialog: false,
               validationErrors: {{ Js::from($errors->toArray()) }},
-              showModal(){ 
+              htmlMessage: '',
+              showErrorModal(htmlMessage){ 
                   Swal.fire({
                   icon: 'error',
                   title: 'Oops...',
-                  html: "This student cannot have student certificate, </br> because the student has either <strong>graduated</strong> or <strong>terminated</strong> status.",
+                  html: htmlMessage,
                   allowOutsideClick: false,
                   allowEscapeKey: false
                 })

@@ -37,10 +37,68 @@ use App\Http\Controllers\Personnel\StudentAffairs\GradesFinalizationAction as Gr
 use App\Http\Controllers\Personnel\StudentAffairs\CourseUnblock as CourseUnblock;
 use App\Http\Controllers\StudentExamGradeController;
 use App\Http\Controllers\SurveyController;
+use App\Models\Student;
 use Illuminate\Support\Facades\Auth;
 use Intervention\Image\Facades\Image;
 use App\Services\GoogleService;
 
 
 Route::get('/student/{admission}/register/', [StudentController::class, 'create'])->name('api.student.register');
-Route::get('/user', fn() => \Auth::user())->name('api.auth.user');
+Route::get('/user', fn() => Auth::user())->name('api.auth.user');
+Route::get('/study-program', function(){
+    $student = Auth::user()->person;
+    $curriculaCourses = $student->curriculum->courses;
+    
+    $evaluationSystem = EvaluationSystem::student($student);
+
+    $studentGrades = App\Models\StudentFinalGrade::where('student_id', $student->id)->get()
+        ->map(fn($g) => $evaluationSystem->grade($g));
+    // $studentGrades = collect([]);
+    
+    // Fake failed grades
+    $fakeFailedGrades = $studentGrades->reverse()->pop(3);
+    $fakeFailedGrades->each(function($fg) use ($studentGrades) {
+        $evaluation = $fg->evaluation;
+        $evaluation['passed'] = false;
+        $fg->setAttribute('evaluation', $evaluation);
+        $studentGrades->push($fg);
+    });
+
+    $availableCurrentSemesterCourses = App\Models\Course::query()
+        ->with('lecturer')
+        ->where(['semester_id' => 73])
+        ->whereIn('version_id', $curriculaCourses->pluck('pivot.course_definition_version_id'))
+        ->get();
+    
+    $passedCourses = $studentGrades
+        ->filter(fn($g) => $g->evaluation['passed'])->pluck('course_id')
+        ->map(fn($courseId) => App\Models\Course::find($courseId));
+    
+    $failedCourses = $studentGrades
+        ->filter(fn($g) => $g->evaluation['passed'] === false)->pluck('course_id')
+        ->map(fn($courseId) => App\Models\Course::find($courseId));
+    
+    
+    $groupedCurriculaCourses = $curriculaCourses->groupBy(function($cc) use ($failedCourses, $passedCourses, $availableCurrentSemesterCourses) {
+        $ccVersionId = $cc->pivot->course_definition_version_id;
+        if(!$availableCurrentSemesterCourses->pluck('version_id')->contains($ccVersionId)) return 'unavailable';
+        if($failedCourses->pluck('version_id')->contains($ccVersionId)) return 'failed';
+        if($passedCourses->pluck('version_id')->contains($ccVersionId)) return 'passed';
+        return 'available';
+    });
+
+    $groupedCurriculaCourses = collect($groupedCurriculaCourses)->only(['failed', 'available']);
+
+    foreach($groupedCurriculaCourses->keys() as $type) {
+        $groupedCurriculaCourses[$type] = $groupedCurriculaCourses[$type]
+            ->map(function($c) use ($availableCurrentSemesterCourses) {
+                $availableCourses = $availableCurrentSemesterCourses->where('version_id', $c->pivot->course_definition_version_id)->values();
+                return $availableCourses->map(fn($ac) => $ac->setAttribute('curricula', $c));
+            })
+            ->sortByDesc('code');
+    }
+
+    return $groupedCurriculaCourses->map(function($c) {
+        return $c->sortBy(fn($x) => $x[0]->code)->values();
+     });
+})->name('api.student.course-registration');

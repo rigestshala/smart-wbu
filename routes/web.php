@@ -46,7 +46,10 @@ use App\Http\Controllers\Personnel\StudentAffairs\Student\Graduation as StudentG
 use App\Http\Controllers\Personnel\StudentAffairs\GradesFinalization as GradesFinalization;
 use App\Http\Controllers\Personnel\StudentAffairs\GradesFinalizationAction as GradesFinalizationAction;
 use App\Http\Controllers\Personnel\StudentAffairs\CourseUnblock as CourseUnblock;
+use App\Http\Controllers\DiplomaController;
+use App\Http\Controllers\StudentCurriculumController;
 use App\Http\Controllers\StudentExamGradeController;
+use App\Http\Controllers\StudentFinanceController;
 use App\Http\Controllers\SurveyController;
 use Illuminate\Support\Facades\Auth;
 use Intervention\Image\Facades\Image;
@@ -96,6 +99,7 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/student/store/{admission}', [StudentController::class, 'store'])->name('student.store');
     // Route::post('student', [StudentController::class, 'index'])->name('searchStudents');
     Route::get('/student/{id}/program-courses', [StudentController::class, 'programCourses'])->name('student.program.courses');
+    Route::get('/student/{student}/diploma/download', [DiplomaController::class, 'download'])->name('student.diploma.download');
 
     include( base_path('./routes/offices/human_resources.php') );
     include( base_path('./routes/personnel/department_head.php') );
@@ -180,6 +184,13 @@ Route::middleware(['auth'])->group(function () {
       Route::get('student/course/{course}/attendance', StudentCourseAttendance::class)->name('course.attendance');
       Route::get('student/course/{course}/exams', StudentCourseExams::class)->name('course.exams');
       Route::get('student/course/{course}/grades', StudentCourseGrades::class)->name('course.grades');
+
+      //Student finance routes
+      Route::get('finance', [StudentFinanceController::class, 'index'])->name('finance.index');
+
+      //Student curriculum routes
+      Route::get('curriculum', [StudentCurriculumController::class, 'index'])->name('curriculum.index');
+
     });
 
 
@@ -297,6 +308,8 @@ Route::get('/forgot-password', function () {
   return view('auth.passwords.email');
 })->middleware('guest')->name('password.request');
 
+
+Route::get('course-reg', fn() => view('student.course_registration.index'))->name('course_registration');
 
 if(app()->environment() === 'local') {
   Route::any('/_/{url?}', fn() => view('react-app'))->where('url', '.*');

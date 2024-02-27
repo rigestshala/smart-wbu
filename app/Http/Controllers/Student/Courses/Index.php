@@ -18,13 +18,16 @@ class Index extends Controller
 
         $currentSemester = app('currentSemester');
 
-        $courses = $student->courses()->where('courses.semester_id', $currentSemester->id)->get();
+        $courses = $student->courses()->with('lecturer')->where('courses.semester_id', $currentSemester->id)->get();
+
+        // dd($courses->first()->lecturer->fullNameWithTitle);
 
         // Calculate student attendance percentage for each course
-        foreach ($courses as $course) {
-            $attendancePercent = $student->generateAttendancePercent($course);
-            $course->attendancePercent = $attendancePercent;
-        }
+        // foreach ($courses as $course) {
+        //     $attendancePercent = $student->getAttendancePercent($course);
+        //     $course->attendancePercent = $attendancePercent;
+        //     $course->hasSufficientAttendance = $student->hasSufficientAttendance($course);
+        // }
 
         return view('student.courses.index', compact('courses'));
     }

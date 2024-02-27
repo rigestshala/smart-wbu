@@ -14,8 +14,9 @@ return new class extends Migration
     public function up()
     {
         Schema::create('course_attendance_details', function (Blueprint $table) {
-            $table->id();
-            $table->integer('attendance_id')->unsigned();
+            $table->uuid('id')->primary();
+            $table->bigInteger('old_id')->nullable();
+            $table->uuid('attendance_id');
             $table->tinyInteger('hour_order');
             $table->tinyInteger('hour_type'); // 1=lecture 2=seminar 3=lab
 

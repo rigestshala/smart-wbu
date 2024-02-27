@@ -11,6 +11,7 @@ class Connector
     public $localTable;
     protected $remotePrimaryKey;
     protected $runUpdateUuid;
+    protected $orderBy;
 
     public function after() {
 
@@ -18,14 +19,16 @@ class Connector
 
     public static function run($batchSize = 2000)
     {
-        config(['connectorIsRunning' => true]);
-        $class = get_called_class();
-
-        $nc = (new $class);
-        $nc->transfer($batchSize); // call transfer function.
-        if($nc->runUpdateUuid && false) $nc->updateUuid(); 
-
-        config(['connectorIsRunning' => false]);
+        // config(['connectorIsRunning' => true]);
+        try{
+            $class = get_called_class();
+            $nc = (new $class);
+            $nc->transfer($batchSize); // call transfer function. 
+        }
+        catch(\Exception $e) {
+            dd($e->getMessage());
+        }
+        
 
         echo "$class has finished running.\n";
     }
@@ -73,10 +76,15 @@ class Connector
         $query = $connection
             ->select(...$updatedColumns)
             ->orderBy($this->remotePrimaryKey ?: $updatedColumns[0]);
+            // ->orderBy( $this->orderBy ? $this->orderBy : ($this->remotePrimaryKey ?: $updatedColumns[0]));
+
 
         $query = $this->modifyQuery($query) ?: $query;
 
-        $query->chunk($batchSize, function ($rows) use ($remoteTable, $localTable) {
+        $i = 0;
+        $query->chunk($batchSize, function ($rows) use ($remoteTable, $localTable, &$i, $batchSize) {
+            $i += $batchSize;
+            // print('started ' . $i . "\n");
             $translatedRows = array_map([$this, 'translate'], $rows->toArray());
             try{
                 \DB::table($localTable)->insert($translatedRows);
@@ -85,44 +93,47 @@ class Connector
                 print($e->getMessage());
                 // dd([$translatedRows]);
             }
+            // print('ended ' . $i . "\n");
+
         });
 
-        $primaryKey = $this->model ? (new $this->model)?->primaryKey ?? (new $this->model)?->getKeyName() : null;
-        if($primaryKey !== null){
-            if($primaryKey == 'uuid') $primaryKey = 'id';
-
-            $nextId = \DB::table($localTable)->max($primaryKey) + 1;
-
-            \DB::update(
-                \DB::raw("ALTER SEQUENCE {$localTable}_id_seq RESTART WITH {$nextId}")
-            );
-        }
-    }
-
-    protected function updateUuid() {
-        $modelInstances = forward_static_call([$this->model, 'query'])->whereNull('uuid')->get();
-
-        foreach ($modelInstances->chunk(5000) as $chunk) {
-            $cases = [];
-            $ids = [];
-            $params = [];
-            
-            foreach ($chunk as $ct) {
-                $id = $ct->getAttributes()['id'];
-                $cases[] = "WHEN {$id} then ?";
-                $params[] = $id;
-                $ids[] = $id;
-            }
-            
-            $ids = implode(',', $ids);
-            $cases = implode(' ', $cases);
-            
-            $tableName = (new $this->model)->getTable();
-            if (!empty($ids)) {
-                \DB::update("UPDATE {$tableName} SET uuid = CASE id {$cases} END WHERE id in ({$ids})", $params);
+        if((new $this->model)?->getKeyType() !== 'string') {
+            $primaryKey = $this->model ? (new $this->model)?->primaryKey ?? (new $this->model)?->getKeyName() : null;
+            if($primaryKey !== null){
+    
+                $nextId = \DB::table($localTable)->max($primaryKey) + 1;
+    
+                \DB::update(
+                    \DB::raw("ALTER SEQUENCE {$localTable}_id_seq RESTART WITH {$nextId}")
+                );
             }
         }
     }
+
+    // protected function updateUuid() {
+    //     $modelInstances = forward_static_call([$this->model, 'query'])->whereNull('uuid')->get();
+
+    //     foreach ($modelInstances->chunk(5000) as $chunk) {
+    //         $cases = [];
+    //         $ids = [];
+    //         $params = [];
+            
+    //         foreach ($chunk as $ct) {
+    //             $id = $ct->getAttributes()['id'];
+    //             $cases[] = "WHEN {$id} then ?";
+    //             $params[] = $id;
+    //             $ids[] = $id;
+    //         }
+            
+    //         $ids = implode(',', $ids);
+    //         $cases = implode(' ', $cases);
+            
+    //         $tableName = (new $this->model)->getTable();
+    //         if (!empty($ids)) {
+    //             \DB::update("UPDATE {$tableName} SET uuid = CASE id {$cases} END WHERE id in ({$ids})", $params);
+    //         }
+    //     }
+    // }
 
     protected function modifyQuery($query)
     {

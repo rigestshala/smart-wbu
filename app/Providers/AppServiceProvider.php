@@ -6,10 +6,16 @@ use App\Custom\Blade\SvgDirective;
 use App\Services\Beder\TranscriptManager;
 use Illuminate\Support\ServiceProvider;
 use App\Services\OldBisHelper;
-use Illuminate\Support\Facades\Mail;
+use App\Services\UniversityService;
+use Illuminate\Support\Facades\Blade;
 
 class AppServiceProvider extends ServiceProvider
 {
+    /** 
+     *بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+     * Bismillahi Rrahmani Rrahim
+     */
+
     /**
      * Register any application services.
      *
@@ -17,13 +23,17 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register()
     {
+        $this->app->singleton(UniversityService::class, function () {
+            return new UniversityService();
+        });
+
         $this->app->singleton('transcriptManager', TranscriptManager::class);
 
         $this->app->singleton('oldBisHelper', OldBisHelper::class);
 
         $this->app->singleton('currentSemester', function () {
             return \App\Models\Semester::query()
-                ->find(73);
+                ->find(75);
                 // ->where('start_date_bachelor', '<', now())
                 // ->where('end_date_bachelor', '>', now())
                 // ->orderByDesc('id')
@@ -78,43 +88,25 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot()
     {
+        /** 
+         *بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+         * Bismillahi Rrahmani Rrahim
+         */
+
         SvgDirective::add();
 
-        // if (! app()->environment('production')) {
-        //     Mail::alwaysTo('emiraka@beder.edu.al');
-        // }
-
-        \Blade::if('roles', function ($roles) {
+        Blade::if('roles', function ($roles) {
             return \Auth::user()->hasRoles($roles);
         });
 
         $this->registerCustomComponentNamespaces();
-
-        $uuidEnabled = false;
-        if($uuidEnabled) {
-            \Route::bind('exam', function (string $value) {
-                return \App\Models\CourseExam::where('uuid', $value)->firstOrFail();
-            });
-            \Route::bind('textbook', function (string $value) {
-                return \App\Models\CourseTextbook::where('uuid', $value)->firstOrFail();
-            });
-            \Route::bind('reference', function (string $value) {
-                return \App\Models\CourseReference::where('uuid', $value)->firstOrFail();
-            });
-            \Route::bind('outline', function (string $value) {
-                return \App\Models\SyllabusOutline::where('uuid', $value)->firstOrFail();
-            });
-            \Route::bind('outcome', function (string $value) {
-                return \App\Models\SyllabusOutcome::where('uuid', $value)->firstOrFail();
-            });
-        }
     }
 
     private function registerCustomComponentNamespaces()
     {
-        \Blade::anonymousComponentNamespace('admissions.inputs', 'admissions-inputs');
-        \Blade::anonymousComponentNamespace('students.inputs', 'students-inputs');
-        \Blade::anonymousComponentNamespace('personnel.inputs', 'personnel-inputs');
-        \Blade::anonymousComponentNamespace('courses.syllabus.inputs', 'syllabus-inputs');
+        Blade::anonymousComponentNamespace('admissions.inputs', 'admissions-inputs');
+        Blade::anonymousComponentNamespace('students.inputs', 'students-inputs');
+        Blade::anonymousComponentNamespace('personnel.inputs', 'personnel-inputs');
+        Blade::anonymousComponentNamespace('courses.syllabus.inputs', 'syllabus-inputs');
     }
 }

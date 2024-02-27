@@ -15,11 +15,11 @@ return new class extends Migration
     {
         Schema::create('semester_course_registrations', function (Blueprint $table) {
             $table->id();
-            $table->integer('semester_id')->unsigned();
+            $table->smallInteger('semester_id')->unsigned();
             $table->string('study_program_type');
             $table->string('user_type');
-            $table->date('start_date')->nullable();
-            $table->date('end_date')->nullable();
+            $table->timestamp('start_date')->nullable();
+            $table->timestamp('end_date')->nullable();
             $table->string('type')->default('registration');
             $table->boolean('is_new')->default(false);
 

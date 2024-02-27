@@ -59,10 +59,10 @@ $elements = [
 ];
 @endphp
 
-<div class="_rounded-lg overflow-hidden _shadow">
+<div class="_rounded-lg sticky top-20 overflow-hidden _shadow">
     <x-right-sidebar :elements="$elements"></x-right-sidebar>
 
-    <div class="mt-6 sm:mt-8">
+    <div class="mt-2 sm:mt-3">
         <button onclick="window.location.href='{{ route('course.evaluation.show', $course) }}'" type="button" class="text-white bg-green-700 hover:bg-green-800 focus:outline-none focus:ring-4 focus:ring-green-300 font-medium rounded-full text-sm px-5 py-2.5 text-center me-2 mb-2 dark:bg-green-600 dark:hover:bg-green-700 dark:focus:ring-green-800">Evaluation</button>
     
         <button onclick="window.location.href='{{ route('course.students', $course) }}'" type="button" class="text-white bg-red-700 hover:bg-red-800 focus:outline-none focus:ring-4 focus:ring-red-300 font-medium rounded-full text-sm px-5 py-2.5 text-center me-2 mb-2 dark:bg-red-600 dark:hover:bg-red-700 dark:focus:ring-red-900">Students</button>

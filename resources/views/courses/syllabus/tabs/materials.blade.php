@@ -17,12 +17,11 @@
                     return this.textbookErrors[`textbooks.${id}.${prop}`]
                 },
                 addTextbook(){
-                    this.textbooks.push(
-                        {
-                            id: null,
-                            textbook: '',
-                        }
-                    );
+                    this.textbooks.push({
+                        id: null,
+                        textbook: '',
+                        order: this.textbooks.length + 1,
+                    });
                 },
                 removeTextbook(book){
 
@@ -30,6 +29,10 @@
 
                     let position = this.textbooks.indexOf(book);
                     this.textbooks.splice(position, 1);
+
+                    this.textbooks.forEach((textbook, index) => {
+                        textbook.order = index + 1;
+                    });
                 },
 
                 references: {{ Js::from( old('references') ?? $course->references) }},
@@ -38,12 +41,11 @@
                     return this.referenceErrors[`references.${id}.${prop}`]
                 },
                 addReference(){
-                    this.references.push(
-                        {
-                            id: null,
-                            reference: '',
-                        }
-                    );
+                    this.references.push({
+                        id: null,
+                        reference: '',
+                        order: this.references.length + 1,
+                    });
                 },
                 removeReference(ref){
 
@@ -51,6 +53,10 @@
 
                     let position = this.references.indexOf(ref);
                     this.references.splice(position, 1);
+
+                    this.references.forEach((reference, index) => {
+                        reference.order = index + 1;
+                    });
                 }
             }"
             x-init="() => {

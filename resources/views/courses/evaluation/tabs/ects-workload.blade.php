@@ -4,9 +4,7 @@
             <svg aria-hidden="true" class="flex-shrink-0 inline w-5 h-5 mr-3" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
             <span class="sr-only">Info</span>
             <div>
-              <span class="font-medium">1 ECTS është ekuivalente me 25 orë të shpenzuara nga studenti. 
-                Këtu duhet të përafroni orët e shpenzuara nga studenti për secilin prej aktiviteteve që do të vlerësohen. 
-                Totali i orëve të shpenzuara për lëndën, nëse pjestohet me 25 duhet të jetë i barabartë me numrin e ECTS që lënda ka.</span>
+              <span class="font-medium">{{ __('1 ECTS is equivalent to 25 hours spent by the student. Here you should approximate the hours spent by the student for each of the activities to be evaluated. The total number of hours spent on the subject, if divided by 25, must be equal to the number of ECTS that the subject has.') }}</span>
             </div>
         </div>
        <div class="flex flex-row justify-between items-center border-b border-gray-200 w-full pb-2">
@@ -15,7 +13,7 @@
            <div class="w-2/12"><p class="text-gray-800 font-semibold text-xs sm:text-sm w-full">Duration (hours)</p></div>
            <div class="w-2/12"><p class="text-gray-800 font-semibold text-xs sm:text-sm w-full">Total (hours)</p></div>
        </div>
-       <div class="flex flex-row justify-between items-center w-full mb-2 mt-3">
+       <div class="flex flex-row justify-between items-center w-full border-b border-gray-100 py-3">
            <div class="w-4/12"><p class="text-gray-600 font-normal text-xs sm:text-sm w-full">Course Duration (Including the exam weeks)</p></div>
            <div class="w-2/12">
                <input type="number" x-model="workload.course.quantity" disabled class="bg-gray-200 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5 cursor-not-allowed">
@@ -26,7 +24,7 @@
            <div class="w-2/12"><p class="text-gray-600 font-normal text-xs sm:text-sm w-full" x-text="workload.course.hours"></p></div>
        </div>
 
-       <div class="flex flex-row justify-between items-center w-full mb-2 mt-3">
+       <div class="flex flex-row justify-between items-center w-full border-b border-gray-100 py-3">
            <div class="w-4/12"><p class="text-gray-600 font-normal text-xs sm:text-sm w-full">Hours for off-the-classroom study</p></div>
            <div class="w-2/12">
             <input type="number" x-model="workload.class_study.quantity" x-bind:value="workload.class_study.quantity" name="off_classroom_study_count" disabled class="bg-gray-200 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5 cursor-not-allowed">
@@ -40,7 +38,7 @@
            </div>
            <div class="w-2/12"><p class="text-gray-600 font-normal text-xs sm:text-sm w-full" x-text="workload.class_study.hours"></p></div>
        </div>
-       <div class="flex flex-row justify-between items-center w-full mb-2 mt-3">
+       <div class="flex flex-row justify-between items-center w-full border-b border-gray-100 py-3">
            <div class="w-4/12"><p class="text-gray-600 font-normal text-xs sm:text-sm w-full">Duties - Assignments</p></div>
            <div class="w-2/12">
             <input type="number" x-model="workload.duty.quantity" x-bind:value="workload.duty.quantity" name="assignment_count" disabled class="bg-gray-200 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5 cursor-not-allowed">
@@ -54,7 +52,7 @@
            </div>
            <div class="w-2/12"><p class="text-gray-600 font-normal text-xs sm:text-sm w-full" x-text="workload.duty.hours"></p></div>
        </div>
-       <div class="flex flex-row justify-between items-center w-full mb-2 mt-3">
+       <div class="flex flex-row justify-between items-center w-full border-b border-gray-100 py-3">
            <div class="w-4/12"><p class="text-gray-600 font-normal text-xs sm:text-sm w-full">Midterms</p></div>
            <div class="w-2/12">
             <input type="number" value="1" x-model="workload.midterm.quantity" disabled class="bg-gray-200 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5 cursor-not-allowed">
@@ -68,7 +66,7 @@
            </div>
            <div class="w-2/12"><p class="text-gray-600 font-normal text-xs sm:text-sm w-full" x-text="workload.midterm.hours"></p></div>
        </div>
-       <div class="flex flex-row justify-between items-center w-full mb-2 mt-3">
+       <div class="flex flex-row justify-between items-center w-full border-b border-gray-100 py-3">
            <div class="w-4/12"><p class="text-gray-600 font-normal text-xs sm:text-sm w-full">Final examination</p></div>
            <div class="w-2/12">
             <input type="number" value="1" x-model="workload.final_examination.quantity" disabled class="bg-gray-200 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5 cursor-not-allowed">
@@ -82,7 +80,7 @@
            </div>
            <div class="w-2/12"><p class="text-gray-600 font-normal text-xs sm:text-sm w-full" x-text="workload.final_examination.hours">0%</p></div>
        </div>
-       <div class="flex flex-row justify-between items-center w-full mb-2 mt-3">
+       <div class="flex flex-row justify-between items-center w-full border-b border-gray-300 py-3">
            <div class="w-4/12"><p class="text-gray-600 font-normal text-xs sm:text-sm w-full">Other</p></div>
            <div class="w-2/12">
                <select x-model="workload.other.quantity" name="other_count" class="bg-gray-50 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5">
@@ -100,13 +98,13 @@
            </div>
            <div class="w-2/12"><p class="text-gray-600 font-normal text-xs sm:text-sm w-full" x-text="workload.other.hours"></p></div>
        </div>
-       <div class="flex flex-row justify-between items-center border-b border-gray-200 w-full mb-2 mt-3 pb-2">
+       <div class="flex flex-row justify-between items-center border-b border-gray-200 w-full border-b border-gray-300 py-3">
            <div class="w-4/12"><p class="text-gray-600 font-semibold text-xs sm:text-sm w-full">Total Work Load</p></div>
            <div class="w-2/12"></div>
            <div class="w-2/12"></div>
            <div class="w-2/12"><p class="text-gray-600 font-bold text-xs sm:text-sm w-full" x-text="workload.total"></p></div>
        </div>
-       <div class="flex flex-row justify-between items-center border-b border-gray-200 w-full mb-2 mt-3 pb-2">
+       <div class="flex flex-row justify-between items-center border-b border-gray-200 w-full border-b border-gray-300 py-3">
            <div class="w-4/12"><p class="text-gray-600 font-semibold text-xs sm:text-sm w-full">Total Work Load / 25(hours)</p></div>
            <div class="w-2/12"></div>
            <div class="w-2/12"></div>

@@ -7,7 +7,8 @@ class CourseAttendanceConnector extends Connector
     public function columnMap()
     {
         return [
-            'attendance_id' => 'id',
+            'attendance_uuid' => 'id',
+            'attendance_id' => 'old_id',
             'student_id' => 'student_id',
             'course_id' => 'course_id',
             'week_id' => 'week_id',

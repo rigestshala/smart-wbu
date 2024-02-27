@@ -14,10 +14,11 @@ return new class extends Migration
     public function up()
     {
         Schema::create('student_exam_grades', function (Blueprint $table) {
-            $table->id();
+            $table->uuid('id')->primary();
+            $table->bigInteger('old_id')->nullable();
             $table->integer('student_id')->unsigned();
             $table->integer('course_id')->unsigned();
-            $table->integer('exam_id')->unsigned();
+            $table->uuid('exam_id');
             $table->tinyInteger('grade_point')->default(0);
             $table->boolean('grade_type')->default(true); //true => normal, false => special
             $table->char('grade_letter', 1)->nullable();
@@ -29,7 +30,7 @@ return new class extends Migration
             if(env('WITH_FOREIGN_KEYS')){
                 $table->foreign('student_id')->references('id')->on('students')->onDelete('SET NULL');
                 $table->foreign('course_id')->references('id')->on('courses')->onDelete('SET NULL');
-                $table->foreign('exam_id')->references('id')->on('course_exams')->onDelete('SET NULL');
+                $table->foreignUuid('exam_id')->references('id')->on('course_exams')->onDelete('SET NULL');
             }
         });
     }

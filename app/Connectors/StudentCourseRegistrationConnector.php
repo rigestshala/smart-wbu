@@ -19,7 +19,8 @@ class StudentCourseRegistrationConnector extends Connector
     public function columnMap()
     {
         return [
-            'student_course_reg_id' => 'id',
+            'student_course_reg_uuid' => 'id',
+            'student_course_reg_id' => 'old_id',
             'student_id' => 'student_id',
             'semester_id' => 'semester_id',
             'approval_status' => $this->oneIsApproved('course_reg_status'),

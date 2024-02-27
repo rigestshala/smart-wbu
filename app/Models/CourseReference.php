@@ -9,20 +9,13 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class CourseReference extends Model
 {
-    use HasFactory, SoftDeletes;
-    //, HasUuids;
-
-    // public $primaryKey = 'uuid';
-    // public function getIdAttribute(){ 
-    //     return $this->uuid ?? $this->attributes['id'];
-    // }
+    use HasFactory, SoftDeletes, HasUuids;
 
     public $fillable = [
         'course_id',
         'semester_id',
         'reference',
         'order',
-        'uuid',
     ];
 
     public function course(): \Illuminate\Database\Eloquent\Relations\BelongsTo

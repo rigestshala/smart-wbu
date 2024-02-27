@@ -188,6 +188,13 @@
                         @svg('icons/book-open', 'text-gray-400 group-hover:text-gray-300 mr-4 flex-shrink-0 h-6 w-6')
                         Courses
                     </a>
+                    <a href="{{ route('student.finance.index') }}"
+                        class="{{ request()->routeIs('student.finance*') ?
+                        'text-gray-300 bg-slate-800 hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-lg':
+                        'text-gray-300 bg-slate-900 hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-lg'}}">
+                        @svg('icons/credit_card', 'text-gray-400 group-hover:text-gray-300 mr-4 flex-shrink-0 h-6 w-6')
+                        Finance
+                    </a>
                 @endcan
 
                 @can('human_resources')
@@ -271,6 +278,35 @@
                     </a>
                     @endif
                 @endcan
+
+                @can('student')
+                <ul role="list" class="px-2 gap-y-7 pt-8">
+                    <li>
+                        <div class="text-xs font-semibold leading-6 text-gray-400">Your progress</div>
+                        <ul role="list" class="-mx-2 mt-2 space-y-1">
+                        <li>
+                            <!-- Current: "bg-gray-800 text-white", Default: "text-gray-400 hover:text-white hover:bg-gray-800" -->
+                            <a href="#" class="text-gray-400 hover:text-white hover:bg-slate-800 group flex gap-x-3 rounded-md p-2 text-sm leading-6 font-semibold">
+                            <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border border-gray-700 bg-gray-800 text-[0.625rem] font-medium text-gray-400 group-hover:text-white">S</span>
+                            <span class="truncate">Semester</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="text-gray-400 hover:text-white hover:bg-slate-800 group flex gap-x-3 rounded-md p-2 text-sm leading-6 font-semibold">
+                            <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border border-gray-700 bg-gray-800 text-[0.625rem] font-medium text-gray-400 group-hover:text-white">T</span>
+                            <span class="truncate">Transcript</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="text-gray-400 hover:text-white hover:bg-slate-800 group flex gap-x-3 rounded-md p-2 text-sm leading-6 font-semibold">
+                            <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border border-gray-700 bg-gray-800 text-[0.625rem] font-medium text-gray-400 group-hover:text-white">W</span>
+                            <span class="truncate">Workcation</span>
+                            </a>
+                        </li>
+                        </ul>
+                    </li>
+                </ul>
+                @endcan
             </nav>
         </div>
     </div>
@@ -285,7 +321,7 @@
 
 
 
-<!-- Static sidebar for desktop -->
+<!-- Static sidebar for DESKTOP -->
 <div class="hidden md:flex md:w-64 md:flex-col md:fixed md:inset-y-0">
     <!-- Sidebar component, swap this element with another sidebar if you like -->
     <div class="flex-1 flex flex-col min-h-0 bg-slate-900">
@@ -490,6 +526,28 @@
                         @endif
                         {{ __('Courses') }}
                     </a>
+                    <a href="{{ route('student.finance.index') }}"
+                        class="{{ request()->routeIs('student.finance*') ?
+                        'text-white bg-slate-800 border border-transparent hover:cursor-pointer group flex items-center px-2 py-2 text-sm font-medium rounded-lg' :
+                        'text-gray-300 bg-slate-900 hover:bg-slate-800 hover:cursor-pointer hover:text-white group flex items-center px-2 py-2 text-sm font-medium rounded-lg' }}">
+                        @if (request()->routeIs('student.finance*'))
+                            @svg('icons/credit-card-solid', 'text-white mr-3 flex-shrink-0 h-6 w-6')
+                        @else
+                            @svg('icons/credit_card', 'text-gray-400 group-hover:text-gray-300 mr-3 flex-shrink-0 h-6 w-6')
+                        @endif
+                        Finance
+                    </a>
+                    <a href="{{ route('student.curriculum.index') }}"
+                        class="{{ request()->routeIs('student.curriculum*') ?
+                        'text-white bg-slate-800 border border-transparent hover:cursor-pointer group flex items-center px-2 py-2 text-sm font-medium rounded-lg' :
+                        'text-gray-300 bg-slate-900 hover:bg-slate-800 hover:cursor-pointer hover:text-white group flex items-center px-2 py-2 text-sm font-medium rounded-lg' }}">
+                        @if (request()->routeIs('student.curriculum*'))
+                            @svg('icons/document-list-solid', 'text-white mr-3 flex-shrink-0 h-6 w-6')
+                        @else
+                            @svg('icons/document-list', 'text-gray-400 group-hover:text-gray-300 mr-3 flex-shrink-0 h-6 w-6')
+                        @endif
+                        Curriculum
+                    </a>
                 @endcan
 
                 @can('human_resources')
@@ -582,9 +640,19 @@
                 @can('student')
                 {{-- @if (!empty(app('courseRegistration')) && app('courseRegistration')[0] === 'registration') --}}
                 @if (true)
-                    <a href="{{ route('course.registration.index') }}" class="text-gray-300 bg-slate-900 hover:bg-slate-800 hover:text-white group flex items-center px-2 py-2 text-sm font-medium rounded-lg">
-                        @svg('icons/book-open' , 'text-gray-400 group-hover:text-gray-300 mr-3 flex-shrink-0 h-6 w-6')
+                    <a href="{{ route('course.registration.index') }}" 
+                        class="{{ request()->routeIs('course.registration*') ?
+                        'text-white bg-slate-800 border border-transparent hover:cursor-pointer group flex items-center px-2 py-2 text-sm font-medium rounded-lg my-1' :
+                        'text-gray-300 bg-slate-900 hover:bg-slate-800 hover:cursor-pointer hover:text-white group flex items-center px-2 py-2 text-sm font-medium rounded-lg my-1' }}">
+                        @if (request()->routeIs('course.registration*'))
+                            @svg('icons/pencil-square-solid', 'text-white mr-3 flex-shrink-0 h-6 w-6')
+                        @else
+                            @svg('icons/pencil-square', 'text-gray-400 group-hover:text-gray-300 mr-3 flex-shrink-0 h-6 w-6')
+                        @endif
                         Course Registrations
+                        <span class="ml-auto bg-slate-700 rounded-full">
+                            @svg('icons/clock' , 'text-[#25D366] group-hover:text-lime-400 flex-shrink-0 h-5 w-5 m-0.5')
+                        </span>
                     </a>
                     @endif
                 @endcan
@@ -592,8 +660,11 @@
                     {{-- @if (!empty(app('courseRegistration')) && app('courseRegistration')[0] === 'add_drop') --}}
                     @if (true)
                         <a href="{{ route('course.addDrop.index') }}" class="text-gray-300 bg-slate-900 hover:bg-slate-800 hover:text-white group flex items-center px-2 py-2 text-sm font-medium rounded-lg">
-                            @svg('icons/book-open' , 'text-gray-400 group-hover:text-gray-300 mr-3 flex-shrink-0 h-6 w-6')
+                            @svg('icons/pencil-square' , 'text-gray-400 group-hover:text-gray-300 mr-3 flex-shrink-0 h-6 w-6')
                             Add and Drop
+                            <span class="ml-auto bg-slate-700 rounded-full">
+                                @svg('icons/clock' , 'text-[#25D366] font-bold group-hover:text-lime-400 flex-shrink-0 h-5 w-5 m-0.5')
+                            </span>
                         </a>
                     @endif
                 @endcan
@@ -628,6 +699,56 @@
                         Curriculums
                     </a>
                     @endif
+                @endcan
+
+                @can('student')
+                <ul role="list" class="px-2 gap-y-7 pt-6">
+                    <li>
+                        <div class="text-xs font-semibold leading-6 text-gray-400">Your progress</div>
+                        <ul role="list" class="-mx-2 mt-2 space-y-1">
+                            <li>
+                                <!-- Current: "bg-gray-800 text-white", Default: "text-gray-400 hover:text-white hover:bg-gray-800" -->
+                                <a href="#" class="text-gray-400 hover:text-white hover:bg-slate-800 group flex gap-x-3 rounded-md p-2 text-sm leading-6 font-semibold">
+                                <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border border-gray-700 bg-gray-800 text-[0.625rem] font-medium text-gray-400 group-hover:text-white">S</span>
+                                <span class="truncate">Semester</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" class="text-gray-400 hover:text-white hover:bg-slate-800 group flex gap-x-3 rounded-md p-2 text-sm leading-6 font-semibold">
+                                <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border border-gray-700 bg-gray-800 text-[0.625rem] font-medium text-gray-400 group-hover:text-white">T</span>
+                                <span class="truncate">Transcript</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <ul role="list" class="px-2 gap-y-7 pt-6">
+                    <li>
+                        <div class="text-xs font-semibold leading-6 text-gray-400">Other</div>
+                        <ul role="list" class="-mx-2 mt-2 space-y-1">
+                            <li>
+                                <!-- Current: "bg-gray-800 text-white", Default: "text-gray-400 hover:text-white hover:bg-gray-800" -->
+                                <a href="#" class="text-gray-400 hover:text-white hover:bg-slate-800 group flex gap-x-3 rounded-md p-2 text-sm leading-6 font-semibold">
+                                    <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border border-gray-700 group-hover:border-blue-500 bg-gray-800 text-[0.625rem] font-medium text-gray-400 group-hover:text-white">C</span>
+                                    <span class="truncate">Student card</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" class="text-gray-400 hover:text-white hover:bg-slate-800 group flex gap-x-3 rounded-md p-2 text-sm leading-6 font-semibold">
+                                    <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border border-gray-700 bg-gray-800 text-[0.625rem] font-medium text-gray-400 group-hover:text-white">D</span>
+                                    <span class="truncate">Documents</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" class="text-gray-400 hover:text-white hover:bg-slate-800 group flex gap-x-3 rounded-md p-2 text-sm leading-6 font-semibold">
+                                    <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border border-gray-700 bg-gray-800 text-[0.625rem] font-medium text-gray-400 group-hover:text-white">W</span>
+                                    <span class="truncate">Workcation</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
                 @endcan
             </nav>
         </div>

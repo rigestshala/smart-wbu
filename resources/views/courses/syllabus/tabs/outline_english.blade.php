@@ -13,7 +13,7 @@
             $outlines = [];
             if ($course->syllabusEn){
                 if ($course->syllabusEn->outlines) {
-                    foreach ($course->syllabusEn->outlines()->orderBy('id')->get() as $key => $outline){
+                    foreach ($course->syllabusEn->outlines()->orderBy('order')->get() as $key => $outline){
                         $outlines[] = $outline->text;
                     }
                 }
