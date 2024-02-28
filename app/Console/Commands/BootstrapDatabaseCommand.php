@@ -29,8 +29,8 @@ class BootstrapDatabaseCommand extends Command
      */
     public function handle()
     {
-        $this->createJsonBackup();
-        $this->backUpTables($this->tablesToBackUp);
+        // $this->createJsonBackup();
+        // $this->backUpTables($this->tablesToBackUp);
 
         try {
             $this->call('migrate:fresh', [
@@ -39,13 +39,13 @@ class BootstrapDatabaseCommand extends Command
             ]);
 
             $this->error('DO NOT FORGET BOOK LENDINGS!');
-            $this->insertDataFromJson();
-            $this->restoreTables($this->tablesToBackUp);
+            // $this->insertDataFromJson();
+            // $this->restoreTables($this->tablesToBackUp);
         } catch (\Exception $e) {
 
             // Restore the tables even if there was an exception
-            $this->insertDataFromJson();
-            $this->restoreTables($this->tablesToBackUp);
+            // $this->insertDataFromJson();
+            // $this->restoreTables($this->tablesToBackUp);
 
             return Command::FAILURE;
         }

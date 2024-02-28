@@ -22,6 +22,7 @@ class UserConnector extends Connector
             'lastlogin' => 'last_login',
             'deletedflag' => $this->trueIsNow('deleted_at'),
             'internal_id' => 'person_id',
+            'language' => 'language',
             'status' => ['active', fn($s) => $s === 1 ? true : false],
             'user_variety' => ['person_type', fn($d) => $d === 'student' ? 'App\Models\Student' : 'App\Models\Personnel'],
             'email_status' => ['notified_email', fn($d) => $d === 'OK'],

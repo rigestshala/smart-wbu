@@ -5,6 +5,7 @@
 @endphp
 <x-layout :hideMenu="$externalUse && $guestUser">
 <!-- This example requires Tailwind CSS v2.0+ -->
+@if(false)
 <div class="@if($externalUse && $guestUser) w-2/3 justify-center mx-auto @endif">
   <div class="flex justify-between">
     <div class="flex items-baseline gap-4">
@@ -436,4 +437,5 @@
     </div>
   </div>
 </div>
+@endif
 </x-layout>

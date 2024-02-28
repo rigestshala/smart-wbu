@@ -47,8 +47,6 @@ class PersonnelCourseController extends Controller
         $assistant_id = $request->input('assistant_id');
         $courseComment = $request->input('course_comment');
 
-        // dd($courseVersionId);
-
         $courseComment = ucfirst(trim($courseComment));
 
         // Validate the request
@@ -64,7 +62,7 @@ class PersonnelCourseController extends Controller
             // Create a new course
             $courseVersionCode = CourseDefinitionVersion::find($courseVersionId)->code;
             $course = $this->createNewCourse($courseVersionCode, $courseVersionId, $courseComment);
-            
+
             // Assign the lecturer
             $lecturerData = ['course_id' => $course->id, 'personnel_id' => $lecturer_id, 'role_type' => 'lecturer'];
             $personnelCourse = PersonnelCourse::create($lecturerData);
@@ -100,8 +98,6 @@ class PersonnelCourseController extends Controller
             ->max('section_order');
 
         $courseVersion = CourseDefinitionVersion::firstWhere('id', $courseVersionId);
-
-        // dd($courseVersion);
         
         $course = Course::create([
             'semester_id' => app()->currentSemester->id,
@@ -109,7 +105,7 @@ class PersonnelCourseController extends Controller
             'code' => $courseVersion->code,
             'name' => $courseVersion->name,
             'name_en' => $courseVersion->name_en,
-            'type' => $courseVersion->curriculaVersionCourses->sortByDesc('id')->first()->type,
+            'type' => $courseVersion->curriculaVersionCourses->sortByDesc('id')->first()?->type,
             'semester_order' => -1,
             'lecture_hour_per_week' => $courseVersion->lecture_hour_per_week,
             'seminar_hour_per_week' => $courseVersion->seminar_hour_per_week,
@@ -178,13 +174,15 @@ class PersonnelCourseController extends Controller
             $course->textbooks()->create([
                 'course_id' => $course->id,
                 'semester_id' => app('currentSemester')->id,
-                'textbook' => null
+                'textbook' => null,
+                'order' => 1
             ]);
 
             $course->references()->create([
                 'course_id' => $course->id,
                 'semester_id' => app('currentSemester')->id,
-                'reference' => null
+                'reference' => null,
+                'order' => 1
             ]);
 
             $this->createEmptySyllabusOutlines($course, 'alb');
@@ -206,15 +204,19 @@ class PersonnelCourseController extends Controller
             $syllabusAlb['course_objective'] = $previousCourse->syllabusAlb?->course_objective;
             $syllabusAlb['basic_concepts'] = $previousCourse->syllabusAlb?->basic_concepts;
             $syllabusAlb['lecturer_notes'] = $previousCourse->syllabusAlb?->lecturer_notes;
+            $syllabusAlb['lang_id'] = 1;
 
             // Fill in the data for English syllabus
             $syllabusEn['course_desc'] = $previousCourse->syllabusEn?->course_desc;
             $syllabusEn['course_objective'] = $previousCourse->syllabusEn?->course_objective;
             $syllabusEn['basic_concepts'] = $previousCourse->syllabusEn?->basic_concepts;
             $syllabusEn['lecturer_notes'] = $previousCourse->syllabusEn?->lecturer_notes;
+            $syllabusEn['lang_id'] = 2;
 
             // Create Albanian and English syllabus
             $course->syllabuses()->createMany([$syllabusAlb, $syllabusEn]);
+
+            // dd($course->syllabuses);
 
             if ($previousCourse->textbooks->isNotEmpty()) {
                 $textbooks = $previousCourse->textbooks;
@@ -226,7 +228,8 @@ class PersonnelCourseController extends Controller
                 $course->textbooks()->create([
                     'course_id' => $course->id,
                     'semester_id' => app('currentSemester')->id,
-                    'textbook' => null
+                    'textbook' => null,
+                    'order' => 1
                 ]);
             }
             
@@ -241,7 +244,8 @@ class PersonnelCourseController extends Controller
                 $course->references()->create([
                     'course_id' => $course->id,
                     'semester_id' => app('currentSemester')->id,
-                    'reference' => null
+                    'reference' => null,
+                    'order' => 1,
                 ]);
             }
           
