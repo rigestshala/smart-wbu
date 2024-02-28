@@ -7,16 +7,17 @@
           <main class="flex-1 relative focus:outline-none xl:order-last shadow-sm border border-gray-200 rounded-lg pb-10 mb-8">
             <article class="">
               <!-- Profile header -->
-              <div class="">
+              <div>
                 {{-- <div>
                   <img class="h-32 w-full rounded-t-lg object-cover lg:h-56" src="{{ asset('beder.jpg') }}" alt="">
-                </div> --}}
+                </div>
                 <div class="h-32 lg:h-56 bg-cover bg-center rounded-t-lg relative" style="background-image: url('{{ asset('beder.jpg') }}')">
                    <!-- Gradient Overlay -->
                   <div class="absolute inset-0 z-0">
-                    <div class="h-full w-full bg-gradient-to-b from-transparent to-white opacity-75 rounded-t-lg"></div>
+                    <div class="h-full w-full bg-gradient-to-b from-transparent to- opacity-75 rounded-t-lg"></div>
                   </div>
-                </div>
+                </div> --}}
+                <div class="bg-gradient-to-r from-slate-300 to-slate-200 h-32 w-full rounded-t-lg object-cover lg:h-48"></div>
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                   <div class="-mt-12 sm:-mt-16 sm:flex sm:items-end sm:space-x-5">
                     <div class="flex">
