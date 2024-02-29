@@ -192,7 +192,7 @@
                                 <div>@svg('icons/pdf', 'h-6 w-6')</div>
                                 <a class="text-gray-600 font-normal text-sm hover:text-blue-500 hover:cursor-pointer" target="blank" 
                                   @if ($student->status === 'graduated' || $student->status === 'terminated')
-                                    x-on:click="showErrorModal('Graduation date is more than 3 months ago. Cannot download diploma.')" 
+                                    x-on:click="showErrorModal('This student cannot have student certificate, </br> because the student has either <strong>graduated</strong> or <strong>terminated</strong> status.')" 
                                   @else
                                     href="{{ route('print.certificate', ['student' => $student, 'lang' => 'en']) }}"
                                   @endif

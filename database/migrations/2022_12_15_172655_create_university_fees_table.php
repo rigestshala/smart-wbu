@@ -19,6 +19,8 @@ return new class extends Migration
             $table->smallInteger('study_program_id')->unsigned();
             $table->tinyInteger('fee_category_id')->unsigned();
             $table->decimal('fee', 10, 2)->default(0.00);
+            $table->decimal('lek_value', 10, 2)->default(0.00);
+            $table->decimal('euro_value', 10, 2)->default(0.00);
             $table->boolean('is_beder')->default(false);
 
             $table->timestamps();
