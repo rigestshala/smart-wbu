@@ -1,21 +1,48 @@
 <x-layout>
 <div x-data="main()" x-cloak data-course-id="{{ $course->id }}">
     @if ($course->exams->isNotEmpty())
-        <div>
-            <h1 class="text-xl font-semibold text-gray-900"></h1>
-        </div>
-        <div class="sm:flex-auto">
-            <h1 class="text-xl font-semibold text-gray-900">{{ $course->name }} - Grades</h1>
-            <p class="hidden sm:block text-sm text-gray-700">Here you can enter and update points foreach student in every exam.</p>
+        <div class="flex items-center justify-between">
+            <div class="sm:flex-auto">
+                <h1 class="text-xl font-semibold text-gray-900">Grades for {{ $course->code }} - {{ $course->section_order }}</h1>
+                <p class="hidden sm:block text-sm text-gray-700">Here you can enter or update points for <strong>{{ $course->translated_name }}</strong>.</p>
+            </div>
+            <div x-data="{ isOpen: false }" class="text-right">
+                <div class="relative inline-block">
+                <div>
+                    <button @click="isOpen = !isOpen" type="button" class="inline-flex w-full justify-center gap-x-1.5 rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50" id="menu-button" aria-expanded="true" aria-haspopup="true">
+                        Quick links
+                        <svg x-show="!isOpen" class="-mr-1 h-5 w-5 text-gray-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+                        </svg>
+                        <svg x-show="isOpen" class="-mr-1 h-5 w-5 text-gray-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                            <path fill-rule="evenodd" d="M12.707 8.293a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4z" clip-rule="evenodd" />
+                        </svg>
+                    </button>
+                </div>
+                
+                <!-- Dropdown menu -->
+                <div x-show="isOpen" @click.away="isOpen = false" class="absolute right-0 z-10 mt-2 w-32 origin-top-right rounded-md bg-white shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none" role="menu" aria-orientation="vertical" aria-labelledby="menu-button" tabindex="-1">
+                    <div class="py-1" role="none">
+                    <a href="{{ route('course.syllabus.show', $course->id) }}" class="text-gray-700 text-left hover:bg-gray-200 hover:text-gray-900 block px-4 py-2 text-sm" role="menuitem" tabindex="-1" id="menu-item-0">Syllabus</a>
+                    <a href="{{ route('course.evaluation.show', $course->id) }}" class="text-gray-700 text-left hover:bg-gray-200 hover:text-gray-900 block px-4 py-2 text-sm" role="menuitem" tabindex="-1" id="menu-item-1">Evaluation</a>
+                    <a href="{{ route('course.attendance.index', $course->id) }}" class="text-gray-700 text-left hover:bg-gray-200 hover:text-gray-900 block px-4 py-2 text-sm" role="menuitem" tabindex="-1" id="menu-item-2">Attendance</a>
+                    <a href="{{ route('course.students', $course->id) }}" class="text-gray-700 text-left hover:bg-gray-200 hover:text-gray-900 block px-4 py-2 text-sm" role="menuitem" tabindex="-1" id="menu-item-2">Students</a>
+                    <a href="{{ route('course.exam.index', $course->id) }}" class="text-gray-700 text-left hover:bg-gray-200 hover:text-gray-900 block px-4 py-2 text-sm" role="menuitem" tabindex="-1" id="menu-item-2">Exams</a>
+                    </div>
+                </div>
+                </div>
+            </div>
         </div>
         @if ($course->grades_finalized)
-            <div class="flex p-4 my-4 text-sm text-yellow-800 border border-yellow-300 rounded-lg bg-yellow-50 dark:bg-gray-800 dark:text-yellow-300 dark:border-yellow-800" role="alert">
+            <div class="flex p-4 mb-4 mt-2.5 text-sm text-yellow-800 border border-yellow-300 rounded-lg bg-yellow-50 dark:bg-gray-800 dark:text-yellow-300 dark:border-yellow-800" role="alert">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="flex-shrink-0 inline w-5 h-5 mr-3">
                     <path fill-rule="evenodd" d="M12 1.5a5.25 5.25 0 00-5.25 5.25v3a3 3 0 00-3 3v6.75a3 3 0 003 3h10.5a3 3 0 003-3v-6.75a3 3 0 00-3-3v-3c0-2.9-2.35-5.25-5.25-5.25zm3.75 8.25v-3a3.75 3.75 0 10-7.5 0v3h7.5z" clip-rule="evenodd" />
                 </svg>
                 <span class="sr-only">Info</span>
                 <div>
-                    You have already finalized the semester grades for this course. Please contact the registrar's office to make changes.
+                    Semester grades for this course have already been finalized. If you need to make any changes, please contact the 
+                    <a href="mailto:registrar@beder.edu.al?subject=Request%20for%20Grades%20Finalization&body=Hello%20there," class="text-blue-500 hover:underline">registrar's office</a>
+                    for assistance.
                 </div>
             </div>
         @endif
@@ -26,20 +53,20 @@
                         <table class="min-w-full divide-y divide-gray-300">
                             <thead class="bg-gray-50">
                                 <tr class="divide-x divide-gray-200">
-                                    <th scope="col" class="py-3.5 pl-4 text-left text-sm font-semibold text-gray-900">Exam No.</th>
-                                    <th scope="col" class="px-4 py-3.5 text-left text-sm font-semibold text-gray-900">Exam Type</th>
-                                    <th scope="col" class="px-4 py-3.5 text-left text-sm font-semibold text-gray-900">Date</th>
-                                    <th scope="col" class="px-4 py-3.5 text-left text-sm font-semibold text-gray-900">Eval. Percent</th>
-                                    <th scope="col" class="px-4 py-3.5 text-left text-sm font-semibold text-gray-900">Scale</th>
-                                    <th scope="col" class="px-4 py-3.5 text-left text-sm font-semibold text-gray-900">Status</th>
-                                    <th scope="col" class="py-3.5 text-left text-sm font-semibold text-gray-900"></th>
+                                    <th scope="col" class="py-3.5 text-center text-sm font-semibold text-gray-900">No.</th>
+                                    <th scope="col" class="px-4 py-3.5 text-center text-sm font-semibold text-gray-900">Type</th>
+                                    <th scope="col" class="px-4 py-3.5 text-center text-sm font-semibold text-gray-900">Date</th>
+                                    <th scope="col" class="px-4 py-3.5 text-center text-sm font-semibold text-gray-900">Percent</th>
+                                    <th scope="col" class="px-4 py-3.5 text-center text-sm font-semibold text-gray-900">Scale</th>
+                                    <th scope="col" class="px-4 py-3.5 text-center text-sm font-semibold text-gray-900">Status</th>
+                                    <th scope="col" class="py-3.5 text-center text-sm font-semibold text-gray-900"></th>
                                 </tr>
                             </thead>
                             <tbody class="divide-y divide-gray-200 bg-white">
-                                @foreach ($course->exams->sortByDesc('type') as $exam)
+                                @foreach ($exams as $exam)
                                     <tr class="divide-x divide-gray-200">
-                                        <td class="whitespace-nowrap py-4 pl-4 text-sm font-medium text-gray-900">{{ $exam->order }}</td>
-                                        <td class="whitespace-nowrap p-4 text-sm text-gray-500">
+                                        <td class="whitespace-nowrap py-4 text-center text-sm font-medium text-gray-900">{{ $exam->order }}</td>
+                                        <td class="whitespace-nowrap p-4 text-center text-sm text-gray-500">
                                             @if ($exam->type === 'midterm')
                                                 <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800"> {{ $exam->type }} </span>
                                             @elseif ($exam->type === 'final')
@@ -48,8 +75,8 @@
                                                 <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800"> {{ $exam->type }} </span>
                                             @endif
                                         </td>
-                                        <td class="whitespace-nowrap p-4 text-sm text-gray-500">{{ $exam->date }}</td>
-                                        <td class="whitespace-nowrap p-4 text-sm text-gray-500">
+                                        <td class="whitespace-nowrap p-4 text-center text-sm text-gray-500">{{ $exam->date?->format('d M Y') }}</td>
+                                        <td class="whitespace-nowrap p-4 text-center text-sm text-gray-500">
                                             @if ($exam->type === 'midterm')
                                                 <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800"> {{ $exam->percent }} % </span>
                                             @elseif ($exam->type === 'final')
@@ -58,8 +85,8 @@
                                                 <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800"> {{ $exam->percent }} % </span>
                                             @endif
                                         </td>
-                                        <td class="whitespace-nowrap p-4 text-sm text-gray-500">{{ $exam->over_point }}</td>
-                                        <td class="whitespace-nowrap p-4 text-sm text-gray-500">
+                                        <td class="whitespace-nowrap p-4 text-center text-sm text-gray-500">{{ $exam->over_point }}</td>
+                                        <td class="whitespace-nowrap p-4 text-center text-sm text-gray-500">
                                             @php
                                                 $statusPercent = $course->getExamGradeStatusPercent($exam->id);
                                             @endphp
@@ -90,11 +117,11 @@
                                 {{-- overall --}}
                                 <tr class="divide-x divide-gray-200 bg-yellow-100">
                                     <td class="whitespace-nowrap py-4 pl-4 pr-4 text-sm font-medium text-gray-900 sm:pl-6">-</td>
-                                    <td class="whitespace-nowrap p-4 text-sm text-gray-500 font-semibold">Overall</td>
-                                    <td class="whitespace-nowrap p-4 text-sm text-gray-500">-</td>
-                                    <td class="whitespace-nowrap p-4 text-sm text-gray-500 font-semibold">{{ $totalEvalPercent }} %</td>
-                                    <td class="whitespace-nowrap p-4 text-sm text-gray-500 font-semibold">100</td>
-                                    <td class="whitespace-nowrap p-4 text-sm text-gray-500">-</td>
+                                    <td class="whitespace-nowrap p-4 text-center text-sm text-gray-500 font-semibold">Overall</td>
+                                    <td class="whitespace-nowrap p-4 text-center text-sm text-gray-500">-</td>
+                                    <td class="whitespace-nowrap p-4 text-center text-sm text-gray-500 font-semibold">{{ $totalEvalPercent }} %</td>
+                                    <td class="whitespace-nowrap p-4 text-center text-sm text-gray-500 font-semibold">100</td>
+                                    <td class="whitespace-nowrap p-4 text-center text-sm text-gray-500">-</td>
                                     <td class="whitespace-nowrap py-4 text-sm text-gray-500 text-center flex items-center justify-center">
                                         {{-- @if (!$course->lecturerHasFinishedGrades)
                                             <p class="text-red-600 font-semibold">Missing grades !!!</p>

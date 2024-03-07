@@ -13,6 +13,9 @@
     "Grades": "Grades",
     "Workload": "Workload",
     "GeneralInfo": "General Info",
+    "AttentionNeeded": "Attention needed",
     "Here you can determine the amount of exams, projects and other activities to be completed by students along with the corresponding percentage.": "Here you can determine the amount of exams, projects, and other activities that will be developed by students along with the course evaluation method.",
-    "1 ECTS is equivalent to 25 hours spent by the student. Here you should approximate the hours spent by the student for each of the activities to be evaluated. The total number of hours spent on the subject, if divided by 25, must be equal to the number of ECTS that the subject has." : "1 ECTS is equivalent to 25 hours spent by the student. Here you should approximate the hours spent by the student for each of the activities to be evaluated. The total number of hours spent on the subject, if divided by 25, must be equal to the number of ECTS that the subject has."
+    "1 ECTS is equivalent to 25 hours spent by the student. Here you should approximate the hours spent by the student for each of the activities to be evaluated. The total number of hours spent on the subject, if divided by 25, must be equal to the number of ECTS that the subject has." : "1 ECTS is equivalent to 25 hours spent by the student. Here you should approximate the hours spent by the student for each of the activities to be evaluated. The total number of hours spent on the subject, if divided by 25, must be equal to the number of ECTS that the subject has.",
+    "This course is a <strong><i>thesis</i></strong>, and its evaluation will be conducted automatically through a <strong>final exam</strong>." : "This course is a <strong><i>thesis</i></strong>, and its evaluation will be conducted automatically through a <strong>final exam</strong>.",
+    "Please proceed to the Workload tab to finalize the evaluation system for this course." : "Please proceed to the Workload tab to finalize the evaluation system for this course."
 }

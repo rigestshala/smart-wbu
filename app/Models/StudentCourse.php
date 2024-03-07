@@ -18,6 +18,7 @@ class StudentCourse extends Model
         'course_id',
         'is_editable',
         'attendance_percent',
+        'attendance_percent',
     ];
 
     public function course(): \Illuminate\Database\Eloquent\Relations\BelongsTo

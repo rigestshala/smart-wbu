@@ -17,7 +17,7 @@
         <div x-bind:style="'background-color: '+colors[index]" class="flex-shrink-0 flex items-center justify-center w-24 text-white text-sm font-medium rounded-l-md" x-text="course.code + ' - ' + course.section_order"></div>
         <div class="flex-1 flex items-center justify-between border-t border-r border-b border-gray-200 bg-white rounded-r-md overflow-visible">
           <div class="flex-1 px-4 py-2 text-sm overflow-visible truncate">
-            <a href="#" class="text-gray-900 font-medium hover:text-gray-600" x-text="course.name.length > 20 ? course.name.substr(0, 20) + '...' : course.name"></a>
+            <a href="#" class="text-gray-900 font-medium hover:text-gray-600" x-text="course.name.length > 20 ? course.name.substr(0, 20) + '...' : course.translatedName"></a>
             <p class="text-gray-500" x-text="course.students.length +' {{ __('Students') }}'"></p>
           </div>
           <div class="flex-shrink-0 pr-2">

@@ -58,21 +58,18 @@ class Course extends Model
         'comment',
     ];
 
-    protected function name() :Attribute
+    protected function getTranslatedNameAttribute() : string
     {
         $locale = App::getLocale();
-        return Attribute::make(
-            get: fn (string $value) => $this->attributes[ $locale == 'en' ? 'name_en' : 'name' ]
-        );
+        return $this->attributes[$locale == 'en' ? 'name_en' : 'name'];
     }
 
-    protected function syllabus() :Attribute
+    protected function getTranslatedSyllabusAttribute()
     {
         $locale = App::getLocale();
-        return Attribute::make(
-            get: fn ($value) => $locale == 'en' ? $this->syllabusEn : $this->syllabusAlb
-        );
+        return $locale == 'en' ? $this->syllabusEn : $this->syllabusAlb;
     }
+
 
     public function semester(): \Illuminate\Database\Eloquent\Relations\BelongsTo
     {

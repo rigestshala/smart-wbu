@@ -16,7 +16,11 @@ class Courses extends Controller
     {
         $authUser = auth()->user()->person;
         $currentSemester = app('currentSemester');
-        $courses = $authUser->courses()->with('students')->where('courses.semester_id', $currentSemester->id)->get();
+        $courses = $authUser->courses()
+            ->with('students')
+            ->where('courses.semester_id', $currentSemester->id)
+            ->get()
+            ->append('translatedName');
 
         return view('courses.index', compact('courses'));
     }

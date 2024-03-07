@@ -78,7 +78,7 @@
                    </template>
                </select>
            </div>
-           <div class="w-2/12"><p class="text-gray-600 font-normal text-xs sm:text-sm w-full" x-text="workload.final_examination.hours">0%</p></div>
+           <div class="w-2/12"><p class="text-gray-600 font-normal text-xs sm:text-sm w-full" x-text="workload.final_examination.hours"></p></div>
        </div>
        <div class="flex flex-row justify-between items-center w-full border-b border-gray-300 py-3">
            <div class="w-4/12"><p class="text-gray-600 font-normal text-xs sm:text-sm w-full">Other</p></div>

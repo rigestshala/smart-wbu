@@ -30,20 +30,39 @@ class CourseExamController extends Controller
             ->where('end_date', '>=', now());
         })->orderBy('first_name')->get();
 
-        return view('courses.exams.index', compact('course', 'examTimes', 'classrooms', 'activePersonnel'));
+        $examOrder = [1 => 'midterm', 2 => 'quiz', 3 => 'project', 4 => 'term_project', 5 => 'lab', 6 => 'final', 7 => 'attendance'];
+
+        $exams = $course->exams->sortBy(function ($exam) use ($examOrder) {
+            return array_search($exam->type, $examOrder);
+        });
+
+        return view('courses.exams.index', compact('course', 'exams', 'examTimes', 'classrooms', 'activePersonnel'));
     }
 
 
     public function update(Request $request, Course $course){
 
-        // $request->validate([
-        //     'data.over_point' => 'required|max:100',
-        // ]);
+        $rules = [];
 
-        $array = $request->input('data');
+        // Iterate over each exam in the request
+        foreach ($request->input('data') as $examId => $data) {
+    
+            // If any field is not null and the exam type is not attendance, make all fields required
+            if (collect($data)->filter(function($value) {
+                return !is_null($value);
+            })->isNotEmpty() && $course->exams->where('id', $examId)->first()->type !== 'attendance') {
+                $rules["data.$examId.date"] = 'required';
+                $rules["data.$examId.time"] = 'required';
+                $rules["data.$examId.classroom_id"] = 'required';
+                $rules["data.$examId.observer_id"] = 'required';
+                $rules["data.$examId.over_point"] = 'required|min:0|max:100';
+            }
+        }
+    
+        // Validate the request data
+        $request->validate($rules);
 
-        foreach ($array as $examId => $data) {
-            
+        foreach ($request->input('data') as $examId => $data) {
             $course->exams->where('id', $examId)->first()->update($data);
         }
 

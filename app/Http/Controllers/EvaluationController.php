@@ -67,11 +67,13 @@ class EvaluationController extends Controller
         $course->is_locked = true;
         $course->save();
 
+        $course->exams()->delete();
+
         $examTypes = [
             'midterm' => 'midterm_count', 
             'quiz' => 'quiz_count', 
             'project' => 'project_count', 
-            'term' => 'term_count',
+            'term_project' => 'term_project_count',
             'lab' => 'lab_count',
             'attendance' => 'attendance_count',
             'final' => 'is_always_one',
@@ -103,6 +105,7 @@ class EvaluationController extends Controller
         }
 
         $course->exams()->createMany($exams);
+
 
         return redirect()->route('course.evaluation.show', $course->id)
             ->with('status', ['type' => 'success', 'title' => 'finalized successfully!']);

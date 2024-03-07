@@ -13,6 +13,8 @@ class CourseExam extends Model
 {
     use HasFactory, SoftDeletes, HasUuids;
 
+    protected $dates = ['date'];
+
     public $fillable = [
         'course_id',
         'semester_id',

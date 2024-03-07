@@ -18,8 +18,14 @@ class StudentExamGradeController extends Controller
         foreach ($course->exams as $exam) {
             $totalEvalPercent += $exam->percent;
         }
+
+        $examOrder = [1 => 'midterm', 2 => 'quiz', 3 => 'project', 4 => 'term_project', 5 => 'lab', 6 => 'final', 7 => 'attendance'];
+
+        $exams = $course->exams->sortBy(function ($exam) use ($examOrder) {
+            return array_search($exam->type, $examOrder);
+        });
         
-        return view('courses.grade.index', compact('course', 'totalEvalPercent'));
+        return view('courses.grade.index', compact('course', 'exams', 'totalEvalPercent'));
     }
 
     public function show(Course $course, CourseExam $exam){

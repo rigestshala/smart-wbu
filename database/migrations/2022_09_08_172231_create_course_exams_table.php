@@ -19,14 +19,14 @@ return new class extends Migration
             $table->integer('course_id')->unsigned();
             $table->tinyInteger('semester_id')->unsigned();
             $table->tinyInteger('classroom_id')->unsigned()->nullable();
-            $table->smallInteger('observer_id')->default(0);
-            $table->enum('type', ['midterm', 'quiz', 'project', 'term', 'lab', 'final', 'attendance'])->default('final');
+            $table->smallInteger('observer_id')->nullable();
+            $table->enum('type', ['midterm', 'quiz', 'project', 'term_project', 'lab', 'final', 'attendance'])->default('final');
             $table->tinyInteger('order')->default(0);
             $table->date('date')->nullable();
             $table->tinyInteger('percent')->default(0);
             $table->boolean('eval_method')->default(true); //true => normal, false => bell curve
             $table->string('curve_params')->nullable();
-            $table->smallInteger('over_point')->default(0);
+            $table->smallInteger('over_point')->nullable();
             $table->boolean('is_locked')->default(false);
             $table->time('time')->nullable();
 

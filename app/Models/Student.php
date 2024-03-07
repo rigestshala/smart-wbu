@@ -14,6 +14,7 @@ use App\Jobs\RegistrationProcess\SendStudentGmailAccountConfirmation;
 use Laravel\Scout\Searchable;
 use App\Models\StudentCourseRegistration;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Cache;
 use Str;
 
 class Student extends Model
@@ -208,7 +209,7 @@ class Student extends Model
      */
     public function enrolledCourses()
     {
-        return $this->hasMany(StudentCourse::class);
+        return $this->hasMany(StudentCourse::class, 'student_id');
     }
 
     /**
@@ -219,27 +220,12 @@ class Student extends Model
      */
     public function getAttendancePercent(Course $course)
     {
-        $studentCourse = $this->enrolledCourses()->where('course_id', $course->id)->firstOrFail();
-
-        return $studentCourse->attendance_percent;
+        $key = 'attendance_percent_' . $course->id . '_' . $this->id;
+        
+        return Cache::remember($key, now()->addHours(1), function () use ($course) {
+            return $this->generateAttendancePercent($course);
+        });
     }
-
-//    /**
-//      * Get the attendance percent for the associated course.
-//      *
-//      * @return float
-//      */
-//     public function getAttendancePercentAttribute()
-//     {
-//         // Check if the student has an associated course
-//         // if ($this->course) {
-//             // Retrieve the attendance percentage for the current student's course
-//             return $this->getAttendancePercent($this->course);
-//         // }
-    
-//         // Return null if no course is associated with the student
-//         // return null;
-//     }
 
     /**
      * Get the courses that belong to the student for the current semester.
@@ -535,6 +521,11 @@ class Student extends Model
         return $this->hasMany(StudentCourseRegistration::class);
     }
 
+    public function semesterCourseRegistration(): \Illuminate\Database\Eloquent\Relations\HasOne
+    {
+        return $this->hasOne(StudentCourseRegistration::class)->where('semester_id', app('currentSemester')->id);
+    }
+
     public function getCurriculumAttribute()
     {
         return $this->studyProgram->curriculums()
@@ -547,13 +538,13 @@ class Student extends Model
     {
         $currentSemester = app('currentSemester'); 
 
-        $courseRegDate = $this->enrolledCourses()->where('semester_id', $currentSemester->id)->first()->created_at;
+        $courseRegDate = $this->semesterCourseRegistration->created_at;
 
-        $weekCount = $currentSemester->weeks()->where('type', $this->studyProgram->type)->where('start_date', '>=', $courseRegDate)->count();
+        $weekCount = $currentSemester->weeks()->where('type', $this->studyProgram->type)->where('start_date', '>', $courseRegDate)->count();
 
         $maxPossibleAttendance = ($course->lecture_hour_per_week + $course->seminar_hour_per_week + $course->lab_hour_per_week) * $weekCount;
 
-        $attendances = $this->attendances->where('course_id', $course->id);
+        $attendances = \DB::table('course_attendances') ->where('student_id', $this->id)->where('course_id', $course->id)->get();
 
         $currentStudentAttendance = 0;
         foreach ($attendances as $attendance) {

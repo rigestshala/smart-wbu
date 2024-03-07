@@ -40,7 +40,6 @@ export default function CourseRegistration() {
 
     return (
         <CourseRegistrationContext.Provider value={courseRegistrationContextValue}>
-
         <div>
             <div class="flex items-center justify-between mb-4">
                 <div class="flex-1 min-w-0">

@@ -173,7 +173,7 @@ abstract class ConnectorInv
         return [$column, fn ($type) => $type == 'midterm' ? 1:
             ($type == 'quiz' ? 2 :
             ($type == 'project' ? 3 :
-            ($type == 'term' ? 4 :
+            ($type == 'term_project' ? 4 :
             ($type == 'lab' ? 5 :
             ($type == 'final' ? 6 : 7)))))];
     }

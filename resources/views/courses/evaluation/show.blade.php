@@ -4,7 +4,7 @@
         @csrf
         <div class="sm:flex sm:items-center">
             <div class="sm:flex-auto">
-                <h1 class="text-xl font-semibold leading-6 text-gray-900">{{ $course->code }}-{{ $course->section_order }} {{ $course->name }} Evaluation</h1>
+                <h1 class="text-xl font-semibold leading-6 text-gray-900">{{ $course->code }}-{{ $course->section_order }} {{ $course->translated_name }} {{ __('Evaluation') }}</h1>
                 <template x-if="!courseIsLocked">
                     <div>
                         <p class="mt-1 mb-2 text-sm text-gray-700">Pas finalizimit nuk do të mund ta ndryshoni pa ndërhyrjen e IT.</p>
@@ -74,8 +74,11 @@
                 constructor(quantity = 0, duration = 0)
                 {
                     this.quantity = quantity
-                    if(typeof duration == 'object') this.duration = duration.value
-                    else this.duration = duration
+                    if(typeof duration == 'object') {
+                        this.duration = duration.value
+                    }else {
+                        this.duration = duration
+                    }
                 }
 
                 get hours(){
@@ -119,7 +122,7 @@
                     this.class_study = new WorkloadItem(14, course.off_classroom_study_hour ),
                     this.duty = new WorkloadItem(course.assignment_count, course.assignment_hour),
                     this.midterm = new WorkloadItem(course.midterm_count, course.midterm_hour),
-                    this.final_examination = new WorkloadItem(1, course.final_hour),
+                    this.final_examination = new WorkloadItem(1, course.final_hour?course.final_hour:1),
                     this.other = new WorkloadItem(course.other_count, course.other_hour)
                 }
 
@@ -143,7 +146,7 @@
                 }
             }
             function init(data){
-                console.log(Number(3.00));
+                // console.log(Number(3.00));
                 if(data.courseIsLocked){
                     data.$nextTick(() => {
                         const selectInputs = document.getElementById('form').querySelectorAll('select');
