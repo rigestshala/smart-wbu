@@ -20,6 +20,8 @@ use App\Http\Controllers\AdmissionController;
 use App\Http\Controllers\AttendanceController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\Auth\ResetPasswordController;
+use App\Http\Controllers\Auth\UpdatePasswordController;
 use App\Http\Controllers\CourseExamController;
 use App\Http\Controllers\EvaluationController;
 use App\Http\Controllers\LanguageController;
@@ -51,10 +53,10 @@ use App\Http\Controllers\StudentCurriculumController;
 use App\Http\Controllers\StudentExamGradeController;
 use App\Http\Controllers\StudentFinanceController;
 use App\Http\Controllers\SurveyController;
+use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Auth;
 use Intervention\Image\Facades\Image;
 use App\Services\GoogleService;
-
 
 Route::get('/debug-sentry', function () {
   throw new Exception('My first Sentry error!');
@@ -104,6 +106,9 @@ Route::middleware(['auth'])->group(function () {
     include( base_path('./routes/offices/human_resources.php') );
     include( base_path('./routes/personnel/department_head.php') );
     include( base_path('./routes/offices/finance.php') );
+
+    Route::get('/password', [ResetPasswordController::class, 'changePassword'])->name('changePassword');
+    Route::post('/change-password', [ResetPasswordController::class, 'postChangePassword'])->name('postChangePassword');
 
     // Admissions
     Route::resource('admissions', AdmissionController::class)

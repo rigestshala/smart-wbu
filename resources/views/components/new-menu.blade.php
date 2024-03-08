@@ -1,5 +1,5 @@
  <!-- Off-canvas menu for mobile, show/hide based on off-canvas menu state. -->
- <div x-show="mobileMenuOpen" class="fixed inset-0 flex z-40 md:hidden" role="dialog" aria-modal="true" x-cloak>
+ <div x-show="mobileMenuOpen" class="fixed inset-0 flex z-50 md:hidden" role="dialog" aria-modal="true" x-cloak>
     <div x-show="mobileMenuOpen"
         x-transition:enter="transition-opacity ease-linear duration-300"
         x-transition:enter-start="opacity-0"

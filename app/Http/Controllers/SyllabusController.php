@@ -167,8 +167,9 @@ class SyllabusController extends Controller
         $this->updateRelationship($course->syllabusAlb, $outlinesAlbData, 'outlines');
         $this->updateRelationship($course->syllabusEn, $outlinesEnData, 'outlines');
 
-        return redirect()->route('course.syllabus.show', $course->id)
-        ->with('status', ['type' => 'success', 'title' => 'successfull action!']);
+        $title = __('status.success_title');
+
+        return redirect()->route('course.syllabus.show', $course->id)->with('status', ['type' => 'success', 'title' => $title]);
     }
 
     public function finalize(SyllabusPostRequest $request, Course $course)
@@ -178,8 +179,9 @@ class SyllabusController extends Controller
         // lock the syllabus
         $course->syllabuses()->update(['is_locked' => true]);
 
-        return redirect()->route('course.syllabus.show', $course->id)
-            ->with('status', ['type' => 'success', 'title' => 'successfull action!']);
+        $title = __('status.success_title');
+
+        return redirect()->route('course.syllabus.show', $course->id)->with('status', ['type' => 'success', 'title' => $title]);
     }
 
 

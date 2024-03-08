@@ -4,31 +4,31 @@
         @csrf
         <div class="sm:flex sm:items-center">
             <div class="sm:flex-auto">
-                <h1 class="text-xl font-semibold leading-6 text-gray-900">{{ $course->code }}-{{ $course->section_order }} Syllabus</h1>
+                <h1 class="text-xl font-semibold leading-6 text-gray-900">{{ $course->code }}-{{ $course->section_order }} {{ __('courses/syllabus.syllabus') }}</h1>
                 <template x-if="!syllabusLocked">
                     <div>
-                        <p class="mt-1 text-sm text-gray-700">Ky seksion mund të ripërditësohet deri në fund të semestrit pavarsisht finalizimit të notave</p>
-                        <p class="mb-2 text-sm text-gray-700">Ju lutemi të kryeni ndryshimet në të gjitha seksionet përpara se të shtypni butonin <span class="italic font-bold">Finalize</span> .</p>
+                        <p class="mb-2 text-sm text-gray-700">{{ __('This section may be updated until the end of the semester regardless of finalization of grades.') }}</p>
+                        {{-- <p class="mb-2 text-sm text-gray-700">Ju lutemi të kryeni ndryshimet në të gjitha seksionet përpara se të shtypni butonin <span class="italic font-bold">Finalize</span> .</p> --}}
                     </div>
                 </template>
                 <template x-if="syllabusLocked">
-                    <p class="mb-1 text-sm text-gray-700">Ky seksion eshte finalizuar dhe nuk mund te kryen ndryshime.</p>
+                    <p class="mb-2 text-sm text-gray-700">{{ __('This section is finalized and no changes can be made.') }}</p>
                 </template>
             </div>
-            <div class="mt-4 sm:ml-16 sm:mt-0 sm:flex-none">
+            <div class="mt-4 mb-1 sm:ml-16 sm:mt-0 sm:flex-none">
                 <template x-if="syllabusLocked">
                     <button type="button" class="block rounded-md bg-indigo-600 px-3 py-2 text-center text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">Export Pdf</button>
                 </template>    
                 <template x-if="!syllabusLocked">
-                    <div class="space-x-1">
-                        <button type="submit" class="text-white bg-gradient-to-r from-green-500 via-green-600 to-green-700 hover:bg-gradient-to-br focus:ring-4 focus:outline-none focus:ring-green-300 dark:focus:ring-green-800 font-medium rounded-lg text-sm px-5 py-2.5 text-center">Save draft</button>          
-                        <button type="button" x-on:click="showFinalizeModal()" class="text-white bg-gradient-to-r from-blue-500 via-blue-600 to-blue-700 hover:bg-gradient-to-br focus:ring-4 focus:outline-none focus:ring-blue-300 dark:focus:ring-blue-800 font-medium rounded-lg text-sm px-5 py-2.5 text-center">Finalize</button>          
+                    <div class="space-x-1 mb-2">
+                        <button type="submit" class="text-white bg-gradient-to-r from-green-500 via-green-600 to-green-700 hover:bg-gradient-to-br focus:ring-4 focus:outline-none focus:ring-green-300 dark:focus:ring-green-800 font-medium rounded-lg text-sm px-5 py-2.5 text-center">{{ __('buttons.save_changes') }}</button>          
+                        <button type="button" x-on:click="showFinalizeModal()" class="text-white bg-gradient-to-r from-blue-500 via-blue-600 to-blue-700 hover:bg-gradient-to-br focus:ring-4 focus:outline-none focus:ring-blue-300 dark:focus:ring-blue-800 font-medium rounded-lg text-sm px-5 py-2.5 text-center">{{ __('buttons.finalize') }}</button>          
                     </div>
                 </template>    
             </div>
         </div>
         <div class="flex flex-col lg:flex-row">
-            <div class="flex flex-col-reverse lg:flex-row w-full gap-5">
+            <div class="flex flex-col-reverse lg:flex-row w-full gap-2">
                 <div class="table-container w-full lg:w-4/5">
                     @foreach(['general_info', 'materials', 'description', 'objectives', 'core_concepts', 'outline_albanian', 'outline_english', 'outcomes', 'additional_notes',] as $key)
                         <div class="mx-auto" x-show="tab == '{{ $key }}'">

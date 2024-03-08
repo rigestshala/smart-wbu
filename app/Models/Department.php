@@ -2,22 +2,21 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Facades\App;
 
 class Department extends Model
 {
     use HasFactory, SoftDeletes;
 
-    protected function name() :Attribute
+    protected function getTranslatedNameAttribute() : string
     {
-        $locale = \App::getLocale();
-        return Attribute::make(
-            get: fn (string $value) => $this->attributes[ $locale == 'en' ? 'name_en' : 'name' ]
-        );
+        $locale = App::getLocale();
+        return $this->attributes[$locale == 'en' ? 'name_en' : 'name'];
     }
+
     public function studyPrograms(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
         return $this->hasMany(StudyProgram::class);

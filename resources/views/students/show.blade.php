@@ -489,7 +489,7 @@
     </div>
 
     {{-- Student termination modal --}}
-    <div x-show="openModal" class="relative z-10" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+    <div x-show="openModal" class="relative z-50" aria-labelledby="modal-title" role="dialog" aria-modal="true">
       <div x-show="openModal" 
             x-transition:enter="transition ease-out duration-300"
             x-transition:enter-start="opacity-0"
@@ -498,7 +498,7 @@
             x-transition:leave-start="opacity-100"
             x-transition:leave-end="opacity-0" class="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity">
       </div>
-      <div class="fixed inset-0 z-10 w-screen overflow-y-auto">
+      <div class="fixed inset-0 z-50 w-screen overflow-y-auto">
         <div x-show="openModal" class="flex min-h-full items-end justify-center p-4 text-center sm:items-center sm:p-0">
           <div x-show="openModal" 
               x-transition:enter="transition ease-out duration-300"
