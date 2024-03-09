@@ -87,6 +87,8 @@ class LoginController extends Controller
 
         //only for registration process
         $allowedEmails = [
+            'ekaziu@beder.edu.al',
+            'ierbas@beder.edu.al',
             'asalillari@beder.edu.al',
             'bdemaj@beder.edu.al',
             'edema@beder.edu.al',

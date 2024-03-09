@@ -168,7 +168,7 @@
                 @endcan
                 
                 @can('lecturer')
-                    @if (app()->env != 'production')
+                    {{-- @if (app()->env != 'production') --}}
                         @if (\Auth::user()->person->courses->isNotEmpty())
                             <a href="{{ route('course.index') }}"
                                 class="{{ request()->routeIs('course*') ?
@@ -178,7 +178,7 @@
                                 {{ __('Courses') }}
                             </a>
                         @endif
-                    @endif
+                    {{-- @endif --}}
                     @php
                         $hashedId = hash('sha256', 'kslajdfioqwehfnovjkdmvliowjdf' . auth()->user()->person_id);
                     @endphp
@@ -508,7 +508,7 @@
                     </a>
                 @endcan
                 @can('lecturer')
-                    @if (app()->env != 'production')
+                    {{-- @if (app()->env != 'production') --}}
                         @if (\Auth::user()->person->courses->isNotEmpty())
                             <a href="{{ route('course.index') }}"
                                 class="{{ request()->routeIs('course*') ?
@@ -522,7 +522,7 @@
                                 {{ __('Courses') }}
                             </a>
                         @endif
-                    @endif
+                    {{-- @endif --}}
                     @php
                         $hashedId = hash('sha256', 'kslajdfioqwehfnovjkdmvliowjdf' . auth()->user()->person_id);
                     @endphp

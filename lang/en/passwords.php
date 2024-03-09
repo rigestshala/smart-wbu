@@ -18,5 +18,10 @@ return [
     'throttled' => 'Please wait before retrying.',
     'token' => 'This password reset token is invalid.',
     'user' => "We can't find a user with that email address.",
-
+    'change_password' => 'Change password',
+    'current_password' => 'Current password',
+    'new_password' => 'New password (8 chars and symbols)',
+    'confirm_password' => 'Confirm password',
+    'forgot_password' => 'Forgot password?',
+    'forgot_password_alert' => 'Please logout and click <strong>forgot password</strong> in login form.',
 ];
