@@ -8,6 +8,12 @@
         <p class="text-sm hidden sm:block text-gray-700">Here you can add and update student grade points.</p>
       </div>
       <div class="mt-2 sm:mt-0 sm:ml-16 sm:flex-none flex items-center gap-3">
+        <a href="{{ route('course.grade.index', $course) }}" class="text-white bg-blue-700 hover:bg-blue-800 font-semibold rounded-lg text-sm p-2.5 text-center inline-flex items-center">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18" />
+          </svg>          
+          <span class="sr-only">Back button</span>
+        </a>
         <a href="{{ route('print.gradesListPoints', [$course->id, $exam->id]) }}" target="blank" class="inline-flex items-center justify-center rounded-md border border-transparent bg-slate-500 px-3 py-2 text-sm font-medium text-white shadow-sm hover:bg-slate-600 sm:w-auto">
           @svg('icons/pdf', 'h-4 sm:h-5 w-4 sm:w-5 mr-1')
           List of Points
@@ -21,7 +27,8 @@
             Saving...
           </div>
         </template>
-        <button @click="loading=true" x-show="!loading" type="submit" class="inline-flex items-center justify-center rounded-md border border-transparent bg-lime-500 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-lime-600 focus:outline-none focus:ring-2 focus:ring-lime-400 focus:ring-offset-2 sm:w-auto">Save All</button>
+        <button @click="loading=true" x-show="!loading" type="submit" class="text-white bg-gradient-to-r from-green-400 via-green-500 to-green-600 hover:bg-gradient-to-br focus:ring-4 focus:outline-none focus:ring-green-300 dark:focus:ring-green-800 font-medium rounded-lg text-sm px-8 py-2.5 text-center">Save all</button>
+        {{-- <button @click="loading=true" x-show="!loading" type="submit" class="inline-flex items-center justify-center rounded-md border border-transparent bg-lime-500 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-lime-600 focus:outline-none focus:ring-2 focus:ring-lime-400 focus:ring-offset-2 sm:w-auto">Save All</button> --}}
       </div>
     </div>
     <div class="mt-2 flex flex-col">
@@ -49,7 +56,7 @@
                           <td class="whitespace-nowrap py-4 pl-1 pr-3 text-sm sm:pl-6">
                               <div class="flex items-center">
                               <div class="h-10 w-10 flex-shrink-0">
-                                  <img class="rounded" src="https://bis.beder.edu.al/content/photos/students/thumb/{{ $student->photo }}" alt="">
+                                  <img class="rounded user-image hover:cursor-pointer" src="https://bis.beder.edu.al/content/photos/students/mid/{{ $student->photo }}" alt="">
                               </div>
                               <div class="ml-4">
                                   <div class="font-medium text-gray-900"> {{ $student->fullname }}</div>
@@ -91,7 +98,7 @@
                                 </svg>
                                 NA (Attendance: {{ $student->generateAttendancePercent($course) }}%)<br/>Previous grade was NA
                               </span>
-                             @elseif ($exam->type === 'final' && (!$student->financeStatus?->status )) {{-- || (\Carbon\Carbon::parse($student->financeStatus->updated_at) > \Carbon\Carbon::parse($exam->date)) )) --}}
+                            @elseif ($exam->type === 'final' && false) {{-- (!$student->financeStatus?->status ))  || (\Carbon\Carbon::parse($student->financeStatus->updated_at) > \Carbon\Carbon::parse($exam->date)) )) --}}
                               @if ($course->version->is_thesis)
                                 <!-- Display P (payment problem) for thesis courses with payment problem -->
                                 <span class="inline-flex items-center gap-x-1.5 rounded-md bg-red-100 px-1.5 py-0.5 text-xs font-medium text-red-700">
@@ -102,6 +109,7 @@
                                 </span>
                                 <input type="hidden" name="data[{{ $student->id }}]" value="P"/>
                               @else
+                              @dd(1)
                                 <!-- Display NA (payment problem) for non-thesis courses with payment problem -->
                                 <span class="inline-flex items-center gap-x-1.5 rounded-md bg-red-100 px-1.5 py-0.5 text-xs font-medium text-red-700">
                                   <svg class="h-1.5 w-1.5 fill-red-500" viewBox="0 0 6 6" aria-hidden="true">

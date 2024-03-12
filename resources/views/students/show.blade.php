@@ -20,7 +20,7 @@
                 
                 <div class="bg-gradient-to-r from-red-500 to-red-800 py-5">
                   @if ($student->photo)
-                    <img src="https://bis.beder.edu.al/content/photos/students/mid/{{ $student->photo }}" class="h-48 mx-auto max-w-full rounded">
+                    <img src="https://bis.beder.edu.al/content/photos/students/orig/{{ $student->photo }}" class="h-48 mx-auto max-w-full rounded">
                   @else
                   <div class="text-center">
                     @svg('icons/avatar', 'h-48 mx-auto max-w-full rounded-full text-blue-500 bg-blue-50 shadow-lg border border-white')
@@ -580,7 +580,7 @@
 
     
     {{-- Student graduation documents dialog --}}
-    <div x-show="openDialog" class="relative z-10" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+    <div x-show="openDialog" class="relative z-50" aria-labelledby="modal-title" role="dialog" aria-modal="true">
       <div x-show="openDialog" 
             x-transition:enter="transition ease-out duration-300"
             x-transition:enter-start="opacity-0"

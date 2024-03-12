@@ -86,7 +86,7 @@
                                     <td class="whitespace-nowrap py-4 pl-1 pr-3 text-sm sm:pl-2">
                                         <div class="flex items-center">
                                             <div class="h-10 w-10 flex-shrink-0">
-                                                <img class="rounded" src="https://bis.beder.edu.al/content/photos/students/mid/{{ $student->photo }}" alt="">
+                                                <img class="rounded user-image hover:cursor-pointer" src="https://bis.beder.edu.al/content/photos/students/mid/{{ $student->photo }}" alt="">
                                             </div>
                                             <div class="ml-4">
                                                 <div class="font-medium text-gray-900"> {{ $student->first_name }} {{ $student->last_name }}</div>

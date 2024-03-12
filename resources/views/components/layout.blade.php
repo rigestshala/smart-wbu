@@ -103,6 +103,24 @@
                 })
             });
         }
+        document.addEventListener('DOMContentLoaded', function() {
+            const userImages = document.querySelectorAll('.user-image');
+
+            userImages.forEach(function(userImage) {
+                userImage.addEventListener('click', function() {
+                    // Get the image source
+                    const imageUrl = userImage.getAttribute('src');
+
+                    // Show SweetAlert dialog with the image
+                    Swal.fire({
+                        imageUrl: imageUrl,
+                        imageAlt: 'User Image',
+                        showCloseButton: true,
+                        focusConfirm: false
+                    });
+                });
+            });
+        });
     </script>
 </body>
 </html>

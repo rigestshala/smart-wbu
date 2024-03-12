@@ -59,7 +59,7 @@ table.sample td {
             @php $count++; @endphp
         @endfor
     </tr>
-    @foreach ( $course->students as $student )
+    @foreach ( $course->students->sortBy('first_name') as $student )
         <tr>
             <td align="center">{{ $loop->iteration }}</td>
             <td>{{ $student->fullname }}</td>

@@ -51,117 +51,127 @@ class StudentExamGradeController extends Controller
     public function update(Course $course, CourseExam $exam, Request $request)
     {
         $data = $request->input('data');
-    
-        if ($data) {
-            DB::beginTransaction();
-    
-            try {
-                // DB::statement("SELECT setval('student_exam_grades_id_seq', (SELECT MAX(id) FROM student_exam_grades))");
-    
-                foreach ($data as $studentID => $grade) {
-                    // $student = Student::find($studentID);
-    
-                    // if ($exam->type === 'final' && !$student->hasSufficientAttendance($course) && $grade != -1 && !$course->version->is_thesis) {
-                    //     throw new \Exception('Unauthorized action!');
-                    // }
-    
-                    if ($grade === "P" || $grade === "I") {
-                        StudentExamGrade::updateOrCreate(
-                            [
-                                'student_id' => $studentID,
-                                'course_id' => $course->id,
-                                'exam_id' => $exam->id
-                            ],
-                            [
-                                'grade_point' => 0,
-                                'grade_type' => false,
-                                'grade_letter' => $grade,
-                                'student_attended' => true,
-                            ]
-                        );
-                    } elseif ($grade === "-1") {
-                        StudentExamGrade::updateOrCreate(
-                            [
-                                'student_id' => $studentID,
-                                'course_id' => $course->id,
-                                'exam_id' => $exam->id
-                            ],
-                            [
-                                'grade_point' => 0,
-                                'grade_type' => true,
-                                'grade_letter' => null,
-                                'student_attended' => false,
-                            ]
-                        );
-                    } elseif ($grade === "-2") {
-                       // Check if the grade exists and delete it
-                        $existingGrade = StudentExamGrade::where([
-                            'student_id' => $studentID,
-                            'course_id' => $course->id,
-                            'exam_id' => $exam->id
-                        ])->first();
 
-                        if ($existingGrade) {
-                            $existingGrade->delete();
-                        }
-                    } elseif ($grade > -1 && $grade < 101) {
-                        StudentExamGrade::updateOrCreate(
-                            [
-                                'student_id' => $studentID,
-                                'course_id' => $course->id,
-                                'exam_id' => $exam->id
-                            ],
-                            [
-                                'grade_point' => $grade,
-                                'grade_type' => true,
-                                'grade_letter' => null,
-                                'student_attended' => true,
-                            ]
-                        ); 
-                    } else {
-                        throw new \Exception('Invalid grade!');
-                    }
-                }
-    
-                DB::commit();
+        // dd($data);
 
-                if ($course->lecturer_has_finished_grades) {
-
-                    $course->finalGradeData()->delete();
-
-                    GenerateFinalGrades::dispatch($course);
-
-                    return redirect()->route('course.grade.index', $course->id)
-                    ->with('status', [
-                        'type' => 'success',
-                        'title' => 'Successful action!'
-                    ]);
-                }else{
-                    if ($course->finalGradeData) {
-                        $course->finalGradeData->delete(); // Delete the existing finalGradeData
-                    }
-                }
-    
-                return redirect()->route('course.grade.show', [$course->id, $exam->id])
-                    ->with('status', [
-                        'type' => 'success',
-                        'title' => 'Successful action!'
-                    ]);
-            } catch (\Exception $e) {
-                DB::rollBack();
-    
-                return redirect()->route('course.grade.show', [$course->id, $exam->id])
-                    ->with('status', [
-                        'type' => 'error',
-                        'title' => $e->getMessage()
-                    ]);
-            }
-        } else {
+        if (!$data) {
             return redirect()->route('course.grade.show', [$course->id, $exam->id])
                 ->with('status', [
                     'type' => 'error',
                     'title' => 'No grade points selected!'
                 ]);
+        }
+    
+        DB::beginTransaction();
+        try {
+            // DB::statement("SELECT setval('student_exam_grades_id_seq', (SELECT MAX(id) FROM student_exam_grades))");
+
+            foreach ($data as $studentID => $grade) {
+                // $student = Student::find($studentID);
+
+                // if ($exam->type === 'final' && !$student->hasSufficientAttendance($course) && $grade != -1 && !$course->version->is_thesis) {
+                //     throw new \Exception('Unauthorized action!');
+                // }
+                $this->processStudentGrade($studentID, $grade, $course, $exam);
+            }
+
+            DB::commit();
+
+            if ($course->lecturer_has_finished_grades) {
+
+                $course->finalGradeData()->delete();
+                
+                $gradeCalculator = app('gradeCalculator');
+                $allData = $gradeCalculator->calculateOverallGrades($course->id);
+
+                //$finalGradeData = $course->finalGradeData;
+            
+                // if ($finalGradeData) {
+                //     $course->finalGradeData()->update([
+                //         'course_id' => $course->id,
+                //         'data' => json_encode($allData)
+                //     ]);
+                // }else{
+                $course->finalGradeData()->create([
+                    'course_id' => $course->id,
+                    'data' => json_encode($allData)
+                ]);
+
+                return redirect()->route('course.grade.index', $course->id)
+                ->with('status', [
+                    'type' => 'success',
+                    'title' => 'Successful action!'
+                ]);
+            }else{
+                $course->finalGradeData?->delete(); // Delete the existing finalGradeData
+            }
+
+            return redirect()->route('course.grade.show', [$course->id, $exam->id])
+                ->with('status', [
+                    'type' => 'success',
+                    'title' => 'Successful action!'
+                ]);
+        } catch (\Exception $e) {
+            DB::rollBack();
+
+            return redirect()->route('course.grade.show', [$course->id, $exam->id])
+                ->with('status', [
+                    'type' => 'error',
+                    'title' => $e->getMessage()
+                ]);
+        }
+    }
+
+
+    private function processStudentGrade($studentID, $grade, $course, $exam)
+    {
+        if ($grade === "P" || $grade === "I") {
+            StudentExamGrade::updateOrCreate(
+                [
+                    'student_id' => $studentID,
+                    'course_id' => $course->id,
+                    'exam_id' => $exam->id
+                ],
+                [
+                    'grade_point' => 0,
+                    'grade_type' => false,
+                    'grade_letter' => $grade,
+                    'student_attended' => true,
+                ]
+            );
+        } elseif ($grade === "-1") { // grade === NA
+            StudentExamGrade::updateOrCreate(
+                [
+                    'student_id' => $studentID,
+                    'course_id' => $course->id,
+                    'exam_id' => $exam->id
+                ],
+                [
+                    'grade_point' => 0,
+                    'grade_type' => true,
+                    'grade_letter' => null,
+                    'student_attended' => false,
+                ]
+            );
+        } elseif ($grade === "-2") { // grade is not selected
+            // Check if the grade exists and delete it
+            StudentExamGrade::where(['student_id' => $studentID, 'course_id' => $course->id,'exam_id' => $exam->id])->first()?->delete();
+        } elseif ($grade > -1 && $grade < 101) {
+            StudentExamGrade::updateOrCreate(
+                [
+                    'student_id' => $studentID,
+                    'course_id' => $course->id,
+                    'exam_id' => $exam->id
+                ],
+                [
+                    'grade_point' => $grade,
+                    'grade_type' => true,
+                    'grade_letter' => null,
+                    'student_attended' => true,
+                ]
+            ); 
+        } else {
+            throw new \Exception('Invalid grade!');
         }
     }
 

@@ -17,7 +17,7 @@ class GradeCalculatorService
 
         foreach ($students as $s) {
             $studentCourse = StudentCourse::firstWhere(['student_id' => $s->id, 'course_id' => $course->id]);
-            $attendance = $course->version->is_thesis ? 100 : $studentCourse->attendancePercent;
+            $attendance = $course->version->is_thesis ? 100 : $s->getAttendancePercent($course);
             $hasRepeatedCourse = $studentCourse->isRepeat;
             $hasAttendedCourse = $course->version->is_thesis ? true : $studentCourse->isAttended;
             // $exams = $student->examGrades()->with('exam')->where('course_id', $course->id)->get();

@@ -106,7 +106,7 @@
                                                 </a>
                                             @else
                                                 @if (!$exam->over_point)
-                                                    <a href="#" class="text-red-500 text-sm font-semibold">Eval. percent or scale cannot be zero!</a>  
+                                                    <a href="{{ route('course.exam.index', $course) }}" class="text-red-500 hover:underline text-sm font-semibold">Eval. percent or scale cannot be zero!</a>  
                                                 @else
                                                     <a href="{{ route('course.grade.show', [$course->id, $exam->id]) }}" class="text-blue-700 text-sm hover:underline">Enter/Update Grades</a>
                                                 @endif
