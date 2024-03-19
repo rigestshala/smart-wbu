@@ -248,34 +248,8 @@ Route::get('google', function (GoogleService $googleService) {
   dd($service->users->get('rshala@beder.edu.al'));
 });
 
-// StudentAffairs
-Route::get('student/{student}/contract/{lang}', [PrintController::class, 'studentContract'])
-  ->where('lang', 'sq|en')
-  ->name('print.contract');
-Route::get('student/certificate/{student}/{lang}', [PrintController::class, 'studentCertificate'])
-  ->where('lang', 'sq|en')
-  ->name('print.certificate');
-Route::get('student/{student}/termination-document/{lang}', [PrintController::class, 'terminationDocument'])
-  ->where('lang', 'sq|en')
-  ->name('print.termination.document');
-Route::get('student/{student}/course/descriptions/{lang}', [PrintController::class, 'studentCourseDesc'])
-  ->where('lang', 'sq|en')
-  ->name('print.courseDesc');
 
-Route::get('student/{student}/progress/report', [PrintController::class, 'progressReport'])
-  ->name('print.progressReport');
-
-Route::get('/{course}/{docType}/attendance-list', [PrintController::class, 'courseAttendanceList'])
-  ->name('print.courseAttendanceList');
-
-Route::get('course/{course}/exam/{exam}/attendance-list', [PrintController::class, 'examAttendanceList'])
-  ->name('print.examAttendanceList');
-
-Route::get('course/{course}/exam/{exam}/points-list', [PrintController::class, 'gradesListPoints'])
-  ->name('print.gradesListPoints');
-
-Route::get('course/{course}/grades-final-evaluation', [PrintController::class, 'gradesFinalEvaluation'])
-  ->name('print.gradesFinalEvaluation');
+include( base_path('./routes/print.php') );
 
 Route::get('transcript/{student}/{lang}', function(App\Models\Student $student, $lang){
   App::setLocale($lang);

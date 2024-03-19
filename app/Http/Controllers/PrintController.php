@@ -309,4 +309,18 @@ class PrintController extends Controller
 
         return $mpdf->download($fileName);
     }
+
+    public function graduationCertificate(Student $student)
+    {
+        if($student->status == 'terminated'){
+            echo '<h2>Student is terminated!</h2>';
+            die();
+        }
+
+        $fileName = $student->fullname . '_graduation_certificate.pdf';
+
+        $mpdf = Pdf::loadView('print.student_affairs.graduation.certificate', compact('student', 'fileName'));
+
+        return $mpdf->download($fileName);
+    }
 }

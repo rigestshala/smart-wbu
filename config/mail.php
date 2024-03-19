@@ -110,7 +110,7 @@ return [
 
     'from' => [
         'address' => env('MAIL_FROM_ADDRESS', 'emiraka@beder.edu.al'),
-        'name' => env('MAIL_FROM_NAME', 'BIS'),
+        'name' => env('MAIL_FROM_NAME', 'Bedër Information System'),
     ],
 
     /*

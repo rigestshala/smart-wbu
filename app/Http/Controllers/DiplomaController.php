@@ -87,7 +87,7 @@ class DiplomaController extends Controller
             'sheet-size' => [230.1, 320.1]
         ]);
 
-        $content = view('print.student_affairs.diploma', [
+        $content = view('print.student_affairs.graduation.diploma', [
             'student' => $student,
             'previousEducation' => $previousEducation,
             'issueDate' => $issueDate,
@@ -97,11 +97,11 @@ class DiplomaController extends Controller
 
         //check if student program is "Psycho-Pedagogical Formation
         if ($student->study_program_id === 45) {
-            $content = view('print.student_affairs.psycho_pedagogical_certificate', [
+            $content = view('print.student_affairs.graduation.psycho_pedagogical_certificate', [
                 'student' => $student,
                 'previousEducation' => $previousEducation,
                 'issueDate' => $issueDate,
-                'uniqueId' => '0013438',//$uniqueId,
+                'uniqueId' => $uniqueId,
                 'programName' => $programName,
             ])->render();
         }
@@ -142,17 +142,11 @@ class DiplomaController extends Controller
             'filepath' => $folderPath
         ]);
 
-        return  response()->file(
-            storage_path('app/' . $filePath)
-        );
-    
+        // return  response()->file(
+        //     storage_path('app/' . $filePath)
+        // );
 
-        return $mpdf->Output($fileName, 'S');
-
-        $mpdf->Output($fileName, "D");
-        
-        
-        exit();
+        return $mpdf->Output($fileName, 'D');
     }
 
 
