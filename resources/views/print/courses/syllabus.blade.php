@@ -139,7 +139,12 @@
             <tr>
                 <th colspan="3" align="right">{{  Str::ucfirst( trans('course_descriptions.course_lang') ) }}</th>
                 <td colspan="6">
-                    {{ $student->program_langs->map(fn($l) => App::isLocale('sq') ? $l->name_sh : $l->name)->join(', ') }}
+                    @if (App::getLocale() === 'sq')
+                        {{ $course->languages_alb }}
+                    @else
+                        {{ $course->languages_en }}
+                    @endif
+                    {{-- {{ $student->program_langs->map(fn($l) => App::isLocale('sq') ? $l->name_sh : $l->name)->join(', ') }} --}}
                 </td>
             </tr>
             <tr>
