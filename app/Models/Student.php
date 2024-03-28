@@ -73,7 +73,8 @@ class Student extends Model
         'family_address_country_id',
 
         'study_program_id',
-        'matricullation_number',
+        'matriculation_number',
+        'matriculation_register_no',
         'reg_date',
         'reg_reason',
         'reg_score',
@@ -564,7 +565,7 @@ class Student extends Model
         return $this->getAttendancePercent($course) >= config('app.attendance_required_percent_master');
     }
 
-    function getFinalGrades($course) {
+    public function getFinalGrades($course) {
         $student = $this;
         return $this->courses
             ->groupBy('version_id')

@@ -19,6 +19,7 @@ return new class extends Migration
             $table->integer('student_id')->unsigned();
             $table->integer('course_id')->unsigned();
             $table->uuid('exam_id');
+            $table->smallInteger('semester_id');
             $table->tinyInteger('grade_point')->default(0);
             $table->boolean('grade_type')->default(true); //true => normal, false => special
             $table->char('grade_letter', 1)->nullable();

@@ -27,7 +27,9 @@
                             <td><img src="/content/photos/students/thumb/<?=$s['student_photo']; ?>" <? if ($s['student_photo']!='nophoto.png') : ?>class="preview"<? endif; ?> width="40"/></td>
                             <td><a href="/lecturer_courses?action=students&course_id=<?=$course_id; ?>&method=detail&student_id=<?=$s['student_id']; ?>"><?=$s['student_no']; ?></a></td>
                             <td><?=$s['student_fullname']; ?></td>
-                            <td><? if ($s['course_status']['is_repeat']==true && $s['course_status']['attended']==true) : ?>Repeat<? elseif ($s['course_status']['is_repeat']==true && $s['course_status']['attended']==false) : ?>Repeat (NA)<? else : ?>Normal<? endif; ?></td>
+                            <td>
+                                <? if ($s['course_status']['is_repeat']==true && $s['course_status']['attended']==true) : ?>Repeat<? elseif ($s['course_status']['is_repeat']==true && $s['course_status']['attended']==false) : ?>Repeat (NA)<? else : ?>Normal<? endif; ?>
+                            </td>
                             <td>
                                 <? if ($_rd['exam']['exam_type']==6 && $s['attendance']['percent']<$s['attendance_percent_required'] && $s['course_status']['is_repeat']==false && $s['course_is_thesis']==false) : ?>
                                     <span class="error">NA</span><br/><em>(Attendance : <?=$s['attendance']['percent']; ?> %)</em>

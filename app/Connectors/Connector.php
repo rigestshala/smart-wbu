@@ -97,7 +97,8 @@ class Connector
 
         });
 
-        if((new $this->model)?->getKeyType() !== 'string') {
+        // if((new $this->model)?->getKeyType() !== 'string') {
+        if($this->model && (new $this->model)?->getKeyType() !== 'string') {
             $primaryKey = $this->model ? (new $this->model)?->primaryKey ?? (new $this->model)?->getKeyName() : null;
             if($primaryKey !== null){
     

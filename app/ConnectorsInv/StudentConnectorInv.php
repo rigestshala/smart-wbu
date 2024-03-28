@@ -13,7 +13,8 @@ class StudentConnectorInv extends ConnectorInv
         return [
             'id' => 'student_id',
             'number' => 'student_no',
-            'matricullation_number' => 'student_matricullation_no',
+            'matriculation_number' => 'student_matricullation_no',
+            'matriculation_register_no' => 'matriculation_register_no',
             'first_name' => 'student_name',
             'last_name' => 'student_surname',
             'gender' => $this->studentGender('student_gender'),
@@ -72,7 +73,6 @@ class StudentConnectorInv extends ConnectorInv
             'actual_fee' => 'actual_fee',
             //  '' => 'current_class',
             'suspended' => 'suspended',
-            //  '' => 'matriculation_register_no',
             'status' => ['status', function ($status) {
                 if ($status == 'ongoing') return 1;
                 else if ($status == 'terminated') return 2;

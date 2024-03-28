@@ -2,8 +2,6 @@
 
 namespace App\Connectors;
 
-use Carbon\Carbon;
-
 class StudentConnector extends Connector
 {
     public function columnMap()
@@ -11,7 +9,8 @@ class StudentConnector extends Connector
         return [
             'student_id' => 'id',
             'student_no' => 'number',
-            'student_matricullation_no' => 'matricullation_number',
+            'student_matricullation_no' => 'matriculation_number',
+            'matriculation_register_no' => 'matriculation_register_no',
             'student_name' => 'first_name',
             'student_surname' => 'last_name',
             'student_gender' => $this->studentGender('gender'),
@@ -70,7 +69,6 @@ class StudentConnector extends Connector
             'actual_fee' => 'actual_fee',
             'current_class' => '',
             'suspended' => 'suspended',
-            'matriculation_register_no' => '',
             'status' => ['status', function ($status) {
                 if ($status == 1) return 'ongoing';
                 else if ($status == 2) return 'terminated';

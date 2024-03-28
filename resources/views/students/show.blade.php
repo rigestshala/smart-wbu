@@ -310,7 +310,7 @@
                   </div>
                   <div class="flex flex-col sm:flex-row items-center border-b border-gray-200 mb-2">
                     <p class="text-gray-700 font-medium text-sm w-full sm:w-1/3">Matricullation No. <span class="float-right pr-1 hidden sm:block">: </span></p>
-                    <p class="text-gray-600 text-sm w-full sm:w-2/3">{{ $student->matricullation_number }}</p>
+                    <p class="text-gray-600 text-sm w-full sm:w-2/3">{{ $student->matriculation_number }}</p>
                   </div>
                   <div class="flex flex-col sm:flex-row items-center border-b border-gray-200 mb-2">
                     <p class="text-gray-700 font-medium text-sm w-full sm:w-1/3">Student No. <span class="float-right pr-1 hidden sm:block">: </span></p>

@@ -124,7 +124,7 @@ $elements = [
         'label' => 'Registration Info',
         'icon' => 'information-circle',
         'fields' => [
-            'matricullation_number',
+            'matriculation_number',
             'reg_date',
             'graduated_from_beder',
             'email',

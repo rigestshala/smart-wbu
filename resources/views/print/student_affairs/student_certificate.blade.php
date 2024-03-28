@@ -126,7 +126,7 @@
             </tr>
             <tr>
                 <th>{{  Str::ucfirst( trans('certificate.matriculation_number') ) }}</th>
-                <td>: {{ $student->matricullation_number }}</td>
+                <td>: {{ $student->matriculation_number }}</td>
             </tr>
             <tr>
                 <th>{{  Str::ucfirst( trans('certificate.birthdate') ) }} {{  Str::ucfirst( trans('certificate.birthplace') ) }}</th>

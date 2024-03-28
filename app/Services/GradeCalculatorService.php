@@ -11,7 +11,7 @@ class GradeCalculatorService
     {
         $course = Course::with('version')->findOrFail($courseId);
 
-        $students = $course->students->sortBy(['first_name', 'last_name']);
+        $students = $course->students->sortBy('first_name');
 
         $allStudentWithGrades = [];
 
@@ -53,7 +53,7 @@ class GradeCalculatorService
                     // dd($student);
                     $student['overall']['points'] = 0;
                     $student['overall']['grade_letter'] = 'NA';
-                    $student['overall']['grade_type'] = false; // here 'NA' is treated as a special grade.
+                    $student['overall']['grade_type'] = false; // here 'NA' is treated as a special grade. false => special, true => normal
                     $examGrade->grade_point = 0;
                     $examGrade->grade_letter = 'NA';
                     $examGrade->grade_type = false;
@@ -65,14 +65,6 @@ class GradeCalculatorService
                         $examGrade->grade_letter = 'NA';
                         $examGrade->grade_type = false;
                     } 
-                     // Check if the student attended the exam but the grade point is null.
-                    elseif ($examGrade->student_attended === null && $examGrade->grade_point === null) { 
-                        //this condition is never fulfilled because student attended is never null.
-                        $student['overall']['all_na'] = false;
-                        $examGrade->grade_point = null;
-                        $examGrade->grade_letter = null;
-                        $examGrade->grade_type = true;
-                    }
                      // Check if the grade type is false (special) and the grade letter is not null.
                     elseif ($examGrade->grade_type === false && $examGrade->grade_letter !== null) {
                         $student['overall']['all_na'] = false;
@@ -92,7 +84,6 @@ class GradeCalculatorService
 
             if ($student['overall']['all_na'] === true) {
                 if ( !$student['has_repeated_course'] || ( $student['has_repeated_course'] && !$student['has_attended_course'])) {
-                    // dd($student);
                     $student['overall']['points'] = 0;
                     $student['overall']['grade_letter'] = 'NA';
                     $student['overall']['grade_type'] = false;

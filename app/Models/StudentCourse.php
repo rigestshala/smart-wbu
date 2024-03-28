@@ -90,25 +90,25 @@ class StudentCourse extends Model
         return $this->attendancePercent >= config('app.attendance_required_percent_master');
     }
 
-    // public function getAttendancePercentAttribute()
-    // {
-    //     $currentSemester = Semester::find($this->course->semester_id);
+    public function getAttendancePercentAttribute()
+    {
+        $currentSemester = app('currentSemester'); 
+
+        $courseRegDate = $this->student->semesterCourseRegistration->created_at;
+
+        $weekCount = $currentSemester->weeks()->where('type', $this->student->studyProgram->type)->where('start_date', '>', $courseRegDate)->count();
         
-    //     $courseRegDate = $this->student->courseRegistrations()->where('semester_id', $currentSemester->id)->first()->created_at;
+        $maxPossibleAttendance = ($this->course->lecture_hour_per_week + $this->course->seminar_hour_per_week + $this->course->lab_hour_per_week) * $weekCount;
+        
+        $attendances = \DB::table('course_attendances')->where('student_id', $this->student->id)->where('course_id', $this->course->id)->get();
 
-    //     $weekCount = $currentSemester->weeks()->where('type', $this->student->studyProgram->type)->where('start_date', '>=', $courseRegDate)->count();
-
-    //     $maxPossibleAttendance = ($this->course->lecture_hour_per_week + $this->course->seminar_hour_per_week + $this->course->lab_hour_per_week) * $weekCount;
-
-    //     $attendances = $this->student->attendances()->where('course_id', $this->course->id)->get();
-
-    //     $currentStudentAttendance = 0;
-    //     foreach ($attendances as $attendance) {
-    //         $currentStudentAttendance += $attendance->lecture_hours + $attendance->seminar_hours + $attendance->lab_hours;
-    //     }
+        $currentStudentAttendance = 0;
+        foreach ($attendances as $attendance) {
+            $currentStudentAttendance += $attendance->lecture_hours + $attendance->seminar_hours + $attendance->lab_hours;
+        }
      
-    //     $attendancePercent = number_format(($currentStudentAttendance / $maxPossibleAttendance) * 100, 2);
+        $attendancePercent = number_format(($currentStudentAttendance / $maxPossibleAttendance) * 100, 2);
 
-    //     return $attendancePercent;
-    // }
+        return $attendancePercent;
+    }
 }

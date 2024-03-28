@@ -35,9 +35,16 @@
         </div>
 
         <x-students-inputs::text-input 
-            label="Matricullation No." key="matricullation_number"
-            :value="$student->matricullation_number">
+            label="Matriculation No." key="matriculation_number"
+            :value="$student->matriculation_number">
         </x-students-inputs::text-input>
+
+        @if (request()->routeIs('student.edit'))
+        <x-students-inputs::text-input 
+            label="Matriculation Register No." key="matriculation_register_no"
+            :value="$student->matriculation_register_no">
+        </x-students-inputs::text-input>
+        @endif
 
         <div class="flex flex-col md:flex-row border-b border-gray-200 py-2 my-1 px-2">
             <div class="w-1/4 font-semibold text-sm h-6 mx-2 mt-3 text-gray-600">Registration Date</div>

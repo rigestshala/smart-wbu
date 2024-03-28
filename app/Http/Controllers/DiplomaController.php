@@ -41,7 +41,7 @@ class DiplomaController extends Controller
         $check = [
             'Student Birthplace City' => $student->birthplace_city,
             'Student Birthdate' => $student->birthdate,
-            'Student Matriculation' => $student->matricullation_number,
+            'Student Matriculation' => $student->matriculation_number,
             'School Type' => $previousEducation->education_type,
             'Previous Matriculation' => $previousEducation->matriculation_no,
             'Previous Diploma Number' => $previousEducation->diploma_no,

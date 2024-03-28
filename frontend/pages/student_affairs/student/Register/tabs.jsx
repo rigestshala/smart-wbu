@@ -165,7 +165,7 @@ export default [
         'icon': InformationCircleIcon,
         'component': RegistrationInfo,
         'fields': [
-            'matricullation_number',
+            'matriculation_number',
             'reg_date',
             'graduated_from_beder',
             'email',

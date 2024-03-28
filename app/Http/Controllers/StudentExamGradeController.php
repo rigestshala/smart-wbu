@@ -35,7 +35,10 @@ class StudentExamGradeController extends Controller
                 'title' => 'Course grades are finalized'
             ]);
         }
-        return view('courses.grade.show', compact('course', 'exam'));
+        
+        $courseRegistrations = $course->studentRegistrations()->with('student')->get()->sortBy('student.first_name');
+
+        return view('courses.grade.show', compact('course', 'courseRegistrations', 'exam'));
     }
 
     public function getCourseCalculateGradeStatus(Course $course){

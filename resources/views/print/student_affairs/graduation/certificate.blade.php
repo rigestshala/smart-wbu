@@ -134,7 +134,7 @@ div.sign strong {
         @if ($student->study_program_id != 45)  {{-- Not Psycho-Pedagogical Formation  --}}  
             <tr>
                 <th>Nr. i Matrikullimit</th>
-                <td>: &nbsp;&nbsp; {{ $student->matricullation_number }}</td>
+                <td>: &nbsp;&nbsp; {{ $student->matriculation_number }}</td>
             </tr>
         @endif
         <tr>

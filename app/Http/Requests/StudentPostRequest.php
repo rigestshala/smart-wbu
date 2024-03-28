@@ -142,7 +142,7 @@ class StudentPostRequest extends FormRequest
             'university.diploma_no' => 'nullable|required_with:university.school_name|string|min:2|max:100',
             'university.matriculation_no' => 'nullable|required_with:university.school_name|string',
 
-            'matricullation_number' => 'max:100',
+            'matriculation_number' => 'max:100',
             'reg_date' => 'required|date',
             'graduated_from_beder' => 'required',
 

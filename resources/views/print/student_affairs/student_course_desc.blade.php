@@ -88,7 +88,7 @@ div.date {
                 </tr>
                 <tr>
                     <td align="left" valign="top" class="th">{{  Str::ucfirst( trans('course_descriptions.matriculation_number') ) }}</td>
-                    <td>{{ $student->matricullation_number }}</td>
+                    <td>{{ $student->matriculation_number }}</td>
                 </tr>
                 <tr>
                     <td align="left" valign="top" class="th">{{  Str::ucfirst( trans('course_descriptions.birthdate') ) }}</td>

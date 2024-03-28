@@ -16,7 +16,7 @@ class CreateStudentsTable extends Migration
         Schema::create('students', function (Blueprint $table) {
             $table->id();
             $table->string('number', 100)->nullable();
-            $table->string('matricullation_number', 100)->nullable();
+            $table->string('matriculation_number', 100)->nullable();
             $table->string('first_name', 100);
             $table->string('last_name', 100);
             $table->string('email');
@@ -58,6 +58,7 @@ class CreateStudentsTable extends Migration
             $table->smallInteger('family_address_country_id')->unsigned()->nullable();
 
             $table->integer('study_program_id')->unsigned();
+            $table->string('matriculation_register_no', 100)->nullable();
             $table->date('reg_date');
             $table->boolean('graduated_from_beder');
             $table->enum('status', ['ongoing', 'terminated', 'on exchange', 'graduated'])->default('ongoing');

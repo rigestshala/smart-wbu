@@ -47,8 +47,13 @@
                       </tr>
                   </thead>
                   <tbody class="divide-y divide-gray-200 bg-white">
-                    @foreach ($course->studentRegistrations()->with('student')->get()->sortBy('student.fullname') as $key => $courseRegistration)
-                      @php $student = $courseRegistration->student; @endphp
+                    @foreach ($courseRegistrations as $key => $courseRegistration)
+                      @php 
+                        $student = $courseRegistration->student; 
+                        $studentCourseGradeLetter = $student->getFinalGrades($course)->first()?->grade_letter;
+                        $studentHasSufficientAttendance = $student->hasSufficientAttendance($course);
+                        $studentAttendancePercent = $student->generateAttendancePercent($course);
+                      @endphp
                       <tr>
                           <td class="whitespace-nowrap pl-3 py-4 text-sm text-gray-500">
                               <span class="inline-flex text-xs font-semibold leading-5 text-gray-800">{{ $loop->iteration }}</span>
@@ -70,35 +75,34 @@
                               <div class="text-gray-500">{{ $student->studyProgram->department->name }}</div>
                           </td>
                           <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
-                            @if ($courseRegistration->isRepeat && !$student->getFinalGrades($course)->first()?->grade_letter === 'NA')
-                              <span class="inline-flex items-center rounded-md bg-yellow-100 px-2 py-1 text-xs font-medium text-yellow-800">Repeated</span>
-                            @elseif ($courseRegistration->isRepeat && $student->getFinalGrades($course)->first()?->grade_letter === 'NA')
-                              <span class="inline-flex items-center rounded-md bg-yellow-100 px-2 py-1 text-xs font-medium text-yellow-800">Repeated (NA)</span>
+                            @if ($courseRegistration->isRepeat && $studentCourseGradeLetter !== 'NA')
+                              <span class="inline-flex items-center rounded-md bg-yellow-100 px-2 py-1 text-xs font-medium text-yellow-800">Repeat</span>
+                            @elseif ($courseRegistration->isRepeat && $studentCourseGradeLetter === 'NA')
+                              <span class="inline-flex items-center rounded-md bg-yellow-100 px-2 py-1 text-xs font-medium text-yellow-800">Repeat (NA)</span>
                             @else
                               <span class="inline-flex items-center rounded-md bg-green-100 px-2 py-1 text-xs font-medium text-green-700">Normal</span>
                             @endif  
                           </td>
                           <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
-                           
-                            @if ($exam->type === 'final' && !$student->hasSufficientAttendance($course) && !$courseRegistration->isRepeat && !$course->version->is_thesis)
+                            @if ($exam->type === 'final' && !$studentHasSufficientAttendance && !$courseRegistration->isRepeat && !$course->version->is_thesis)
                               <!-- Display NA with attendance percentage if the exam type is 'final', attendance is insufficient, it's not a repeat course, and not a thesis -->
                               <input type="text" hidden value="-1" name="data[{{ $student->id }}]">
                               <span class="inline-flex items-center gap-x-1.5 rounded-md bg-red-100 px-1.5 py-0.5 text-xs font-medium text-red-700">
                                 <svg class="h-1.5 w-1.5 fill-red-500" viewBox="0 0 6 6" aria-hidden="true">
                                   <circle cx="3" cy="3" r="3" />
                                 </svg>
-                                NA (Attendance: {{ $student->generateAttendancePercent($course) }}%)
+                                NA (Attendance: {{ $studentAttendancePercent }}%)
                               </span>
-                            @elseif ($exam->type === 'final' && !$student->hasSufficientAttendance($course) && !$courseRegistration->isRepeat && $student->getFinalGrades($course)->first()?->grade_letter === 'NA' && !$course->version->is_thesis)
+                            @elseif ($exam->type === 'final' && !$studentHasSufficientAttendance && $courseRegistration->isRepeat && $studentCourseGradeLetter === 'NA' && !$course->version->is_thesis)
                               <!-- Display NA with attendance percentage and previous grade if the exam type is 'final', attendance is insufficient, it's not a repeat course, and previous grade was NA -->
                               <input type="text" hidden value="-1" name="data[{{ $student->id }}]">
                               <span class="inline-flex items-center gap-x-1.5 rounded-md bg-red-100 px-1.5 py-0.5 text-xs font-medium text-red-700">
                                 <svg class="h-1.5 w-1.5 fill-red-500" viewBox="0 0 6 6" aria-hidden="true">
                                   <circle cx="3" cy="3" r="3" />
                                 </svg>
-                                NA (Attendance: {{ $student->generateAttendancePercent($course) }}%)<br/>Previous grade was NA
+                                NA (Attendance: {{ $studentAttendancePercent }}%)<br/>Previous grade was NA
                               </span>
-                            @elseif ($exam->type === 'final' && false) {{-- (!$student->financeStatus?->status ))  || (\Carbon\Carbon::parse($student->financeStatus->updated_at) > \Carbon\Carbon::parse($exam->date)) )) --}}
+                            @elseif ($exam->type === 'final' && (!$student->currentSemesterPayment?->payment_status)) {{-- || (\Carbon\Carbon::parse($student->currentSemesterPayment?->updated_at) > \Carbon\Carbon::parse($exam->date))) ) --}}
                               @if ($course->version->is_thesis)
                                 <!-- Display P (payment problem) for thesis courses with payment problem -->
                                 <span class="inline-flex items-center gap-x-1.5 rounded-md bg-red-100 px-1.5 py-0.5 text-xs font-medium text-red-700">
@@ -109,7 +113,6 @@
                                 </span>
                                 <input type="hidden" name="data[{{ $student->id }}]" value="P"/>
                               @else
-                              @dd(1)
                                 <!-- Display NA (payment problem) for non-thesis courses with payment problem -->
                                 <span class="inline-flex items-center gap-x-1.5 rounded-md bg-red-100 px-1.5 py-0.5 text-xs font-medium text-red-700">
                                   <svg class="h-1.5 w-1.5 fill-red-500" viewBox="0 0 6 6" aria-hidden="true">

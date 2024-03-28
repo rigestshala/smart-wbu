@@ -136,7 +136,7 @@
             </tr>
             <tr>
                 <th colspan="2">{{  Str::ucfirst( trans('certificate.matriculation_number') ) }}</th>
-                <td>: {{ $student->matricullation_number }}</td>
+                <td>: {{ $student->matriculation_number }}</td>
             </tr>
             <tr>
                 <th colspan="2">Emri i shkollës së mesme</th>
