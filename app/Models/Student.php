@@ -223,6 +223,7 @@ class Student extends Model
     {
         $key = 'attendance_percent_' . $course->id . '_' . $this->id;
         
+        return $this->generateAttendancePercent($course);
         return Cache::remember($key, now()->addHours(1), function () use ($course) {
             return $this->generateAttendancePercent($course);
         });
@@ -541,7 +542,7 @@ class Student extends Model
 
         $courseRegDate = $this->semesterCourseRegistration->created_at;
 
-        $weekCount = $currentSemester->weeks()->where('type', $this->studyProgram->type)->where('start_date', '>', $courseRegDate)->count();
+        $weekCount = $currentSemester->weeks()->where('type', $course->version->level)->where('start_date', '>', $courseRegDate)->count();
 
         $maxPossibleAttendance = ($course->lecture_hour_per_week + $course->seminar_hour_per_week + $course->lab_hour_per_week) * $weekCount;
 

@@ -96,7 +96,7 @@ class StudentCourse extends Model
 
         $courseRegDate = $this->student->semesterCourseRegistration->created_at;
 
-        $weekCount = $currentSemester->weeks()->where('type', $this->student->studyProgram->type)->where('start_date', '>', $courseRegDate)->count();
+        $weekCount = $currentSemester->weeks()->where('type', $this->course->version->level)->where('start_date', '>', $courseRegDate)->count();
         
         $maxPossibleAttendance = ($this->course->lecture_hour_per_week + $this->course->seminar_hour_per_week + $this->course->lab_hour_per_week) * $weekCount;
         
