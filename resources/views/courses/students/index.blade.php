@@ -8,7 +8,7 @@
                 <strong>{{ $course->translatedName }}</strong>.
             </p>
         </div>
-        <div class="flex items-center">
+        <div class="flex items-center gap-2">
             @if ($uniqueStudyPrograms->count() > 1)
             <div class="sm:flex items-center gap-2">
                 <template x-if="loading">
@@ -19,9 +19,9 @@
                         </svg>
                     </div>
                 </template>
-                <div class="mt-2 mb-3 sm:mb-1.5 sm:mt-0 sm:flex-none">
+                <div class="mt-2 mb-3.5 sm:mb-0 sm:mt-0 sm:flex-none">
                     <div>
-                        <select id="program" x-model="program" x-on:change="showStudentsByProgram" name="program" class="mt-2 block w-full rounded-md border-0 py-1.5 pl-3 pr-10 text-gray-900 ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-indigo-600 sm:text-sm sm:leading-6">
+                        <select id="program" x-model="program" x-on:change="showStudentsByProgram" name="program" class="block w-64 rounded-md border-0 py-1.5 pl-3 pr-10 text-gray-900 ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-indigo-600 sm:text-sm sm:leading-6">
                             <option value="null">Filter by program (All)</option>
                             @foreach ($uniqueStudyPrograms as $program)
                                 <option value="{{ $program->id }}">{{ $program->name }}</option>

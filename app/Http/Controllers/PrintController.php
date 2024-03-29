@@ -68,17 +68,11 @@ class PrintController extends Controller
 
     public function studentCourseDesc(Student $student, $locale = 'en')
     {
-        // GenerateStudentCourseDescPDF::dispatch($student, $locale)->onQueue('pdf');
-
-        // return redirect()->route('student.show', $student->id)
-        // ->with('status', ['type' => 'success', 'title' => 'PDF generation started!']);
-
         App::setLocale($locale);
-
-        // $courses = $student->courses()->orderBy('semester_order')->get();
 
         $semesterCourses = $student->courses->groupBy('code')
             ->map(fn($cList) => $cList->sortBy('semester_id')->first())
+            ->sortBy('id')
             ->groupBy('semester_id');
 
         $mpdf = Pdf::loadView('print.student_affairs.student_course_desc_new', compact('student', 'semesterCourses'));
