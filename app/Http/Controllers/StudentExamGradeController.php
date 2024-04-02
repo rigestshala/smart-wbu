@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 
 use App\Models\Course;
 use App\Models\CourseExam;
-use App\Jobs\GenerateFinalGrades;
 use App\Models\StudentExamGrade;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -133,7 +132,8 @@ class StudentExamGradeController extends Controller
                 [
                     'student_id' => $studentID,
                     'course_id' => $course->id,
-                    'exam_id' => $exam->id
+                    'exam_id' => $exam->id,
+                    'semester_id' => app('currentSemester')->id
                 ],
                 [
                     'grade_point' => 0,
@@ -147,7 +147,8 @@ class StudentExamGradeController extends Controller
                 [
                     'student_id' => $studentID,
                     'course_id' => $course->id,
-                    'exam_id' => $exam->id
+                    'exam_id' => $exam->id,
+                    'semester_id' => app('currentSemester')->id
                 ],
                 [
                     'grade_point' => 0,
@@ -164,7 +165,8 @@ class StudentExamGradeController extends Controller
                 [
                     'student_id' => $studentID,
                     'course_id' => $course->id,
-                    'exam_id' => $exam->id
+                    'exam_id' => $exam->id,
+                    'semester_id' => app('currentSemester')->id
                 ],
                 [
                     'grade_point' => $grade,
@@ -194,7 +196,7 @@ class StudentExamGradeController extends Controller
         // return $allData;
         return view('courses.grade.overall', compact('allData', 'course'));
     }
-
+}
 
 
 
@@ -238,4 +240,4 @@ class StudentExamGradeController extends Controller
     //     }
     //     return $overall;
     // }
-}
+

@@ -16,6 +16,7 @@ class StudentExamGrade extends Model
         'student_id',
         'course_id',
         'exam_id',
+        'semester_id',
         'grade_point',
         'grade_type',
         'grade_letter',

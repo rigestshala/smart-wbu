@@ -12,7 +12,6 @@ class StudentExamGradeConnectorInv extends ConnectorInv
     {
         return [
             'id' => 'grade_uuid',
-            'old_id' => 'grade_id',
             'student_id' => 'student_id',
             'course_id' => 'course_id',
             'exam_id' => 'exam_uuid',
