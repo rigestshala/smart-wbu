@@ -386,7 +386,7 @@ class PersonnelCourseController extends Controller
 
     private function getCourseAppointments(){
         return Course::query()
-                ->with(['lecturer', 'assistant', 'version'])->where('semester_id', app()->currentSemester->id)
+                ->with(['lecturer', 'assistant', 'version', 'students'])->where('semester_id', app()->currentSemester->id)
                 ->orderByDesc('id')
                 ->get();
     }

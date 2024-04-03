@@ -1,4 +1,5 @@
 <div class="mt-2 flex flex-col">
+    $courses = Course::where('semester', $semester)->whereDoesntHave('students')->get();
     <div class="-my-2 -mx-4 overflow-x-auto sm:-mx-6 lg:-mx-8">
         <div class="inline-block min-w-full py-2 align-middle md:px-6 lg:px-8">
             <div class="overflow-hidden shadow ring-1 ring-black ring-opacity-5 md:rounded-lg">
@@ -12,6 +13,7 @@
                         <th scope="col" class="py-3.5 text-left text-sm font-semibold text-gray-900 sm:pl-6">Name</th>
                         <th scope="col" class="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-6">Lecturer</th>
                         <th scope="col" class="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-6">Assistant</th>
+                        <th scope="col" class="px-2 py-3.5 text-left text-sm font-semibold text-gray-900">Students</th>
                         <th scope="col" class="relative py-3.5 pl-3 pr-4 sm:pr-6">
                             <span class="sr-only">Delete & Edit</span>
                         </th>
@@ -64,19 +66,30 @@
                                 </td>
                                 <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm sm:pl-6">
                                     <div class="flex items-center">
-                                    <div class="h-10 w-10 flex-shrink-0">
-                                        <template x-if="course.assistant?.photo">
-                                            <img x-bind:src="`https://bis.beder.edu.al/content/photos/personnel/thumb/${course.assistant?.photo}`" class="h-10 w-8 rounded" alt="">    
-                                        </template>
-                                        <template x-if="!course.assistant?.photo">
-                                            @svg('icons/avatar', 'h-10 w-8 rounded bg-gray-200 text-gray-400')
-                                        </template>
+                                        <div class="h-10 w-10 flex-shrink-0">
+                                            <template x-if="course.assistant?.photo">
+                                                <img x-bind:src="`https://bis.beder.edu.al/content/photos/personnel/thumb/${course.assistant?.photo}`" class="h-10 w-8 rounded" alt="">    
+                                            </template>
+                                            <template x-if="!course.assistant?.photo">
+                                                @svg('icons/avatar', 'h-10 w-8 rounded bg-gray-200 text-gray-400')
+                                            </template>
+                                        </div>
+                                        <div class="ml-4">
+                                            <div class="font-medium text-gray-900" x-text="course.assistant ? course.assistant.first_name +' '+ course.assistant.last_name : '------- ----'"></div>
+                                            <div class="text-gray-500" x-text="course.assistant ? course.assistant.email : '--------------'"></div>
+                                        </div>
                                     </div>
-                                    <div class="ml-4">
-                                        <div class="font-medium text-gray-900" x-text="course.assistant ? course.assistant.first_name +' '+ course.assistant.last_name : '------- ----'"></div>
-                                        <div class="text-gray-500" x-text="course.assistant ? course.assistant.email : '--------------'"></div>
-                                    </div>
-                                    </div>
+                                </td>
+                                <td class="whitespace-nowrap px-2 py-4 text-sm text-gray-500">
+                                    {{-- <span x-text="JSON.stringify(course.students.length)"></span> --}}
+                                    <template x-if="course.students.length == 0">
+                                        <span class="bg-red-100 text-red-800 text-xs font-medium me-2 px-2.5 py-0.5 rounded dark:bg-gray-700 dark:text-red-400 border border-red-400">0</span>
+                                        {{-- <span class="inline-flex rounded-full bg-red-100 px-2 text-xs font-semibold leading-5 text-red-800" x-text="course.students.length"></span> --}}
+                                    </template>
+                                    <template x-if="course.students.length != 0">
+                                        <span class="bg-green-100 text-green-800 text-xs font-medium me-2 px-2.5 py-0.5 rounded dark:bg-gray-700 dark:text-green-400 border border-green-400" x-text="course.students.length">Green</span>
+                                        {{-- <span class="inline-flex rounded-full bg-green-100 px-2 text-xs font-semibold leading-5 text-green-800" x-text="course.students.length"></span> --}}
+                                    </template>
                                 </td>
                                 <td class="relative whitespace-nowrap py-4 pl-3 pr-4 text-right font-medium sm:pr-6">
                                     <div class="flex items-baseline justify-end space-x-2">
