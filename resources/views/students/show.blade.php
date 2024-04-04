@@ -633,13 +633,13 @@
                       <div class="flex w-16 flex-shrink-0 items-center justify-center bg-purple-600 rounded-l-md text-sm font-medium text-white">ENG</div>
                       <div class="flex flex-1 items-center justify-between truncate rounded-r-md border-b border-r border-t border-gray-200 bg-white">
                         <div class="flex-1 truncate px-4 py-2 text-sm">
-                          <a href="#" class="font-medium text-gray-900 hover:text-gray-600">Diploma Supplement (English)</a>
+                          <a href="https://bis.staging.beder.edu.al/student/{{ $student->number }}/supplement/print/en" class="font-medium text-gray-900 hover:text-gray-600">Diploma Supplement (English)</a>
                           <p class="text-gray-500">Not Downloaded</p>
                         </div>
                         <div class="flex-shrink-0 pr-2">
-                          <button type="button" class="inline-flex h-8 w-8 border-2 border-gray-300 items-center justify-center rounded-full bg-transparent bg-white text-gray-400 hover:text-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-none">
+                          <a href="https://bis.staging.beder.edu.al/student/{{ $student->number }}/supplement/print/en" class="inline-flex h-8 w-8 border-2 border-gray-300 items-center justify-center rounded-full bg-transparent bg-white text-gray-400 hover:text-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-none">
                             @svg('icons/arrow-down-circle', 'h-5 w-5')
-                          </button>
+                          </a>
                         </div>
                       </div>
                     </li>
@@ -647,13 +647,13 @@
                       <div class="flex w-16 flex-shrink-0 items-center justify-center bg-purple-600 rounded-l-md text-sm font-medium text-white">ALB</div>
                       <div class="flex flex-1 items-center justify-between truncate rounded-r-md border-b border-r border-t border-gray-200 bg-white">
                         <div class="flex-1 truncate px-4 py-2 text-sm">
-                          <a href="#" class="font-medium text-gray-900 hover:text-gray-600">Diploma Supplement (Albanian)</a>
+                          <a href="https://bis.staging.beder.edu.al/student/{{ $student->number }}/supplement/print/sq" class="font-medium text-gray-900 hover:text-gray-600">Diploma Supplement (Albanian)</a>
                           <p class="text-gray-500">Not Downloaded</p>
                         </div>
                         <div class="flex-shrink-0 pr-2">
-                          <button type="button" class="inline-flex h-8 w-8 border-2 border-gray-300 items-center justify-center rounded-full bg-transparent bg-white text-gray-400 hover:text-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-none">
+                          <a href="https://bis.staging.beder.edu.al/student/{{ $student->number }}/supplement/print/sq" class="inline-flex h-8 w-8 border-2 border-gray-300 items-center justify-center rounded-full bg-transparent bg-white text-gray-400 hover:text-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-none">
                             @svg('icons/arrow-down-circle', 'h-5 w-5')
-                          </button>
+                          </a>
                         </div>
                       </div>
                     </li>

@@ -21,8 +21,8 @@
     <div class="mx-auto max-w-2xl lg:mx-0 lg:max-w-none">
         <ul role="list" class="mt-6 grid grid-cols-1 gap-x-5 gap-y-5 lg:grid-cols-2">
             <li class="overflow-hidden bg-white rounded-xl shadow border border-gray-200">
-                <div class="flex items-center gap-x-4 border-b border-gray-900/5 bg-gray-50 p-6">
-                    @svg('icons/intesa_sanpaolo', 'w-64')
+                <div class="flex items-center gap-x-4 border-b border-gray-900/5 bg-gray-50 py-6 pl-3">
+                    <img src="{{ asset('Intesa_Sanpaolo_Logo.png') }}" alt="Intesa Sanpaolo Logo" class="w-[277px] p-3">
                 </div>
                 <dl class="-my-3 divide-y divide-gray-100 px-6 py-4 text-sm leading-6">
                     <div class="flex justify-between gap-x-4 py-3">
