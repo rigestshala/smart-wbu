@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Student\Courses;
 
 use App\Http\Controllers\Controller;
+use App\Models\Course;
 
 class Attendance extends Controller
 {
@@ -12,21 +13,26 @@ class Attendance extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function __invoke($courseId)
+    public function __invoke(Course $course)
     {
         // dd('Attendance');
         $student = auth()->user()->person;
 
-        $currentSemester = app('currentSemester');
+        $semester = app('currentSemester');
+        
+        // $courseLevel = $course->version->curriculaVersions->first()->studyProgram->type;
+        $courseLevel = $course->version->level;
 
-        $courses = $student->courses()->where('courses.semester_id', $currentSemester->id)->get();
+        $weeks = $semester->weeks()->where('type', 'bachelor')->get();
 
-        // Calculate student attendance percentage for each course
-        foreach ($courses as $course) {
-            $attendancePercent = $student->generateAttendancePercent($course);
-            $course->attendancePercent = $attendancePercent;
+        if($courseLevel === 'master'){
+            $weeks = $semester->weeks()->where('type', 'master')->get();
         }
 
-        return view('student.courses.attendance', compact('courses'));
+        // $attendances = $course->attendances()->where('student_id', $student->id)->get();
+
+        // dd($attendances);
+
+        return view('student.courses.attendance', compact('student', 'course', 'weeks'));
     }
 }
