@@ -105,31 +105,37 @@
 <div style="margin-top: 1cm; height: 60mm;">
     <table>
         <tr>
-            <td class="text-center font-medium">Pas përfundimit me sukses së programit të studimeve {{ in_array($student->studyProgram->id, [35, 36]) ? 'profesionale 2-vjeçare' : 'të ciklit ' . ($student->program_type_id == 2 ? 'të dytë' : 'të parë') }} pranë {{ str_replace("Fakulteti i", "Fakultetit të", $student->studyProgram->department->faculty->faculty_name) }}, i jepet diploma:
+            <td class="text-center font-medium">Pas përfundimit me sukses së programit të studimeve {{ in_array($student->studyProgram->id, [35, 36]) ? 'profesionale 2-vjeçare' : 'të ciklit ' . ($student->program_type_id == 2 ? 'të dytë' : 'të parë') }} pranë {{ str_replace("Fakulteti i", "Fakultetit të", $student->studyProgram->department->faculty->name) }}, i jepet diploma:
                 <div><strong>{{  $programName['alb'] }}</strong></div>
                 me të gjitha të drejtat dhe privilegjet që i përkasin.
             </td>
             <td width="4.5cm"></td>
-            <td class="text-center font-medium">Upon the successful completion of the {{ in_array($student->studyProgram->id, [35, 36]) ? '2-years professional' : ($student->program_type_id == 2 ? 'second cycle' : 'first cycle') }} study program at the {{$student->studyProgram->department->faculty->faculty_name_en}},
+            <td class="text-center font-medium">Upon the successful completion of the {{ in_array($student->studyProgram->id, [35, 36]) ? '2-years professional' : ($student->program_type_id == 2 ? 'second cycle' : 'first cycle') }} study program at the {{$student->studyProgram->department->faculty->name_en}},
                 has been awarded the degree of:
                 <div><strong>{{ $programName['eng'] }}</strong></div>
-                with all the rights and privileges thereunto appertaining.</td>
+                with all the rights and privileges thereunto appertaining.
+            </td>
         </tr>
     </table>
 </div>
 
 <div style="float: left; width: 120mm;text-align: center;">
-    <div>Rahim</div>
-    <div class="small-separator" style="margin: auto;"></div>
-    <div>Dean</div>
+    @if ($student->studyProgram->department->faculty_id === 1)
+        Prof. Asoc. Dr. Rahim Ombashi
+    @else
+        Prof. Asoc. Dr. Tidita Abdurrahmani
+    @endif
+    {{-- <div>Rahim</div> --}}
+    {{-- <div class="small-separator" style="margin: auto;"></div> --}}
+    {{-- <div>Dean</div> --}}
 </div>
 <div style="float: left; width: 50.1mm; text-align: center;">
     {{  $issueDate }}
 </div>
 <div style="float: left; width: 120mm;text-align: center;">
-    <div>Rahim</div>
-    <div class="small-separator" style="margin: auto;"></div>
-    <div>Dean</div>
+    <div>{{ $universityService->getRector()->getfullNameWithTitleAttribute('Prof. Dr.') }}</div>
+    {{-- <div class="small-separator" style="margin: auto;"></div> --}}
+    {{-- <div>Dean</div> --}}
 </div>
 
 
@@ -156,10 +162,10 @@
                 'diploma_no' => $student->graduation->graduation_diploma_no,
                 'student_name' => "{$student->first_name} {$student->father_name} {$student->last_name}",
                 'birthplace_and_birthday' => $student->birthplace_city . ', ' . $student->birthdate->format('d.m.Y'),
-                'matriculation_no' => $student->matricullation_no,
-                'high_school' => $previousEducation->school_type == 1 ? $previousEducation->matricullation_no : null,
-                'bachelor_matriculation' => $previousEducation->school_type == 2 ? $previousEducation->matricullation_no : null,
-                'bachelor_diploma_no' => $previousEducation->school_type == 2 ? $previousEducation->diploma_no : null,
+                'matriculation_no' => $student->matriculation_number,
+                'high_school' => $previousEducation->education_type == 'high school' ? $previousEducation->matriculation_no : null,
+                'bachelor_matriculation' => $previousEducation->education_type == 'bachelor' ? $previousEducation->matriculation_no : null,
+                'bachelor_diploma_no' => $previousEducation->education_type == 'bachelor' ? $previousEducation->diploma_no : null,
                 'registration_date' => $student->reg_date->format('d.m.Y'),
                 'graduation_date' => $student->graduation->graduation_date->format('d.m.Y'),
                 'thesis_defense_date' => $student->graduation->thesis_defence_date->format('d.m.Y'),

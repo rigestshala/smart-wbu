@@ -34,6 +34,7 @@ class DiplomaController extends Controller
             ->where('education_type', $isHighSchool ? 'high school' : 'bachelor')
             ->orderByDesc('graduation_date')
             ->first();
+        // dd($previousEducation);
         $issueDate = \Carbon\Carbon::now()->format('d.m.Y');
         $uniqueId = $this->getUniqueId( $student->studyProgram->id ) ?: $student->studyProgram->no;
         $programName = $this->getStudyProgramName($student->studyProgram->id);
