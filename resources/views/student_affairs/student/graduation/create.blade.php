@@ -90,7 +90,10 @@
             <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-4 px-4">
                 <label for="graduation_diploma_no" class="block text-sm font-medium leading-6 text-gray-900 sm:pt-1.5">Diploma Number <span class="text-red-500">*</span></label>
                 <div class="sm:col-span-2">
-                    <input type="text" name="graduation_diploma_no" id="graduation_diploma_no" value="{{ old('graduation_diploma_no') ?? $student->graduation?->graduation_diploma_no }}" placeholder="diploma number" autocomplete="graduation_diploma_no" class="block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:max-w-xs sm:text-sm sm:leading-6">
+                    <div class="flex items-center gap-2">
+                        <input type="text" name="graduation_diploma_no" id="graduation_diploma_no" value="{{ old('graduation_diploma_no') ?? $student->graduation?->graduation_diploma_no }}" placeholder="diploma number" autocomplete="graduation_diploma_no" class="block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:max-w-xs sm:text-sm sm:leading-6">
+                        <span class="text-xs leading-6 text-gray-900"><i>Last diploma no:</i>  0{{ $lastStudentDiplomaNo }}</span>
+                    </div>
                     @error('graduation_diploma_no')
                         <div class="text-xs text-red-500 font-semibold">{{ $message }}</div>
                     @enderror
