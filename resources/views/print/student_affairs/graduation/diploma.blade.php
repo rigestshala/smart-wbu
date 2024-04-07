@@ -19,8 +19,9 @@
     
     .date-bottom{
         font-size: 0.55cm;
-        text-align: center;
-        width: 100%;
+        margin-top: 10mm;
+        /* text-align: center;
+        width: 100%; */
     }
     
     .student-name{
@@ -57,40 +58,12 @@
         height: 0.2mm;
     }
 
-    /* .dean,
-    .rector {
-        text-align: center;
-        display: inline-flex;
-    } */
-
-    /* .full-name {
-        font-size: 0.55cm;
-    } */
-
-    .small-separator {
-        background-image: url('{{ resource_path() . '/images/diploma/bar.png' }}') !important;
-        background-size: 100% 100% !important;
-        width: 8cm !important;
-        height: 0.2mm !important;
-    }
-
-    /* .issue-date {
-        font-size: 0.55cm;
-        text-align: center;
-        display: inline-block;
-    } */
-
     .font-medium{
         font-size: 0.55cm;
         line-height: 0.65cm;
     }
 
     .student-affairs{
-        margin-top: 2mm;
-        font-family: libertine;
-    }
-
-    .dean{
         margin-top: 2mm;
         font-family: libertine;
     }
@@ -105,12 +78,12 @@
 <div style="margin-top: 1cm; height: 60mm;">
     <table>
         <tr>
-            <td class="text-center font-medium">Pas përfundimit me sukses së programit të studimeve {{ in_array($student->studyProgram->id, [35, 36]) ? 'profesionale 2-vjeçare' : 'të ciklit ' . ($student->program_type_id == 2 ? 'të dytë' : 'të parë') }} pranë {{ str_replace("Fakulteti i", "Fakultetit të", $student->studyProgram->department->faculty->name) }}, i jepet diploma:
+            <td class="text-center font-medium">Pas përfundimit me sukses së programit të studimeve {{ in_array($student->studyProgram->id, [35, 36]) ? 'profesionale 2-vjeçare' : 'të ciklit ' . ($student->studyProgram->type == 'master' ? 'të dytë' : 'të parë') }} pranë {{ str_replace("Fakulteti i", "Fakultetit të", $student->studyProgram->department->faculty->name) }}, i jepet diploma:
                 <div><strong>{{  $programName['alb'] }}</strong></div>
                 me të gjitha të drejtat dhe privilegjet që i përkasin.
             </td>
             <td width="4.5cm"></td>
-            <td class="text-center font-medium">Upon the successful completion of the {{ in_array($student->studyProgram->id, [35, 36]) ? '2-years professional' : ($student->program_type_id == 2 ? 'second cycle' : 'first cycle') }} study program at the {{$student->studyProgram->department->faculty->name_en}},
+            <td class="text-center font-medium">Upon the successful completion of the {{ in_array($student->studyProgram->id, [35, 36]) ? '2-years professional' : ($student->studyProgram->type == 'master' ? 'second cycle' : 'first cycle') }} study program at the {{$student->studyProgram->department->faculty->name_en}},
                 has been awarded the degree of:
                 <div><strong>{{ $programName['eng'] }}</strong></div>
                 with all the rights and privileges thereunto appertaining.
@@ -121,21 +94,16 @@
 
 <div style="float: left; width: 120mm;text-align: center;">
     @if ($student->studyProgram->department->faculty_id === 1)
-        Prof. Asoc. Dr. Rahim Ombashi
+        <p class="font-medium"><strong>Prof. Asoc. Dr. Rahim Ombashi</strong></p> 
     @else
-        Prof. Asoc. Dr. Tidita Abdurrahmani
+        <p class="font-medium"><strong>Prof. Asoc. Dr. Tidita Abdurrahmani</strong></p> 
     @endif
-    {{-- <div>Rahim</div> --}}
-    {{-- <div class="small-separator" style="margin: auto;"></div> --}}
-    {{-- <div>Dean</div> --}}
 </div>
 <div style="float: left; width: 50.1mm; text-align: center;">
-    {{  $issueDate }}
+    <p class="date-bottom">{{  $issueDate }}</p> 
 </div>
 <div style="float: left; width: 120mm;text-align: center;">
-    <div>{{ $universityService->getRector()->getfullNameWithTitleAttribute('Prof. Dr.') }}</div>
-    {{-- <div class="small-separator" style="margin: auto;"></div> --}}
-    {{-- <div>Dean</div> --}}
+    <p class="font-medium"><strong>{{ $universityService->getRector()->getfullNameWithTitleAttribute('Prof. Dr.') }}</strong></h3>
 </div>
 
 
@@ -143,13 +111,13 @@
 
 <div style="height: 2mm;"></div>
 
-@if($student->program_type_id == 1)
+@if($student->studyProgram->type == 'bachelor')
     @if(in_array($student->studyProgram->id, [35, 36]))
         <div class="program-type"><b>Programi profesional 2-vjeçar</b> / 2-years Professional Program</div>
     @else
         <div class="program-type"><b>Programi Bachelor</b> / Bachelor Program</div>
     @endif
-@elseif($student->program_type_id == 2)
+@elseif($student->studyProgram->type == 'master')
 <div class="program-type"><b>Programi Master</b> / Master Program</div>
 @endif
 

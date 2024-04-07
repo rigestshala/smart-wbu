@@ -222,11 +222,10 @@ class Student extends Model
     public function getAttendancePercent(Course $course)
     {
         $key = 'attendance_percent_' . $course->id . '_' . $this->id;
-        
-        return $this->generateAttendancePercent($course);
-        return Cache::remember($key, now()->addHours(1), function () use ($course) {
+
+        return Cache::rememberForever($key, function () use ($course) {
             return $this->generateAttendancePercent($course);
-        });
+        });         
     }
 
     /**

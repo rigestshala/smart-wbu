@@ -20,4 +20,9 @@ class SemesterWeek extends Model
     {
         return $this->belongsTo(Semester::class);
     }
+
+    public function attendances(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(CourseAttendance::class, 'week_id');
+    }
 }

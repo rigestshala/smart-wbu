@@ -28,4 +28,9 @@ class CourseAttendance extends Model
         return $this->hasMany(CourseAttendanceDetail::class, 'attendance_id');
     }
 
+    public function week(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    {
+        return $this->belongsTo(Semester::class);
+    }
+
 }

@@ -59,16 +59,7 @@
               </tr>
             </thead>
             <tbody class="divide-y divide-gray-200 bg-white">
-              @foreach ($weeks as $week) 
-                @php
-                  $attendance = $course->attendances()
-                    ->where('student_id', $student->id)
-                    ->where('week_id', $week->id)
-                    ->first();
-                @endphp
-                {{-- @if ($attendance)
-                  {{ dd( $attendance->details) }}
-                @endif --}}
+              @foreach ($weekWithAttendances as $week) 
                 <tr class="divide-x divide-gray-200">
                   <td class="py-2.5 text-sm font-medium text-gray-900 sm:pl-6">
                     {{ $loop->iteration }}
@@ -78,47 +69,44 @@
                   </td>
                   @for ($index = 0; $index < $course->lecture_hour_per_week; $index++)
                     <td class="whitespace-nowrap py-2.5 px-4 text-sm text-gray-500" style="text-align: -webkit-center;">
-                      @if ($attendance)
-                        @if ($attendance->details()->where('hour_type', 1)->where('hour_order', $index+1)->first())
+                      @php
+                        $attendanceDetail = $week->attendances->pluck('details')->flatten()->first(function ($detail) use ($index) {
+                            return $detail->hour_type == 1 && $detail->hour_order == $index + 1;
+                        });
+                      @endphp
+                      @if ($attendanceDetail)
                           @svg('icons/check', 'w-6 h-6 text-green-500')
-                        @else
-                          @svg('icons/cross', 'w-6 h-6 text-red-500')
-                        @endif
                       @else
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6 text-red-500">
-                          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
-                        </svg>                      
+                          @svg('icons/cross', 'w-6 h-6 text-red-500')
                       @endif
                     </td>
                   @endfor
                   @for ($index = 0; $index < $course->seminar_hour_per_week; $index++)
                     <td class="whitespace-nowrap py-2.5 px-4 text-sm text-gray-500" style="text-align: -webkit-center;">
-                      @if ($attendance)
-                        @if ($attendance->details()->where('hour_type', 2)->where('hour_order', $index+1)->first())
+                      @php
+                        $attendanceDetail = $week->attendances->pluck('details')->flatten()->first(function ($detail) use ($index) {
+                            return $detail->hour_type == 2 && $detail->hour_order == $index + 1;
+                        });
+                      @endphp
+                      @if ($attendanceDetail)
                           @svg('icons/check', 'w-6 h-6 text-green-500')
-                        @else
-                          @svg('icons/cross', 'w-6 h-6 text-red-500')
-                        @endif
                       @else
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6 text-red-500">
-                          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
-                        </svg>                      
+                          @svg('icons/cross', 'w-6 h-6 text-red-500')
                       @endif
                     </td>
                   @endfor
                   @for ($index = 0; $index < $course->lab_hour_per_week; $index++)
                     <td class="whitespace-nowrap py-2.5 px-4 text-sm text-gray-500" style="text-align: -webkit-center;">
-                      @if ($attendance)
-                        @if ($attendance->details()->where('hour_type', 3)->where('hour_order', $index+1)->first())
+                      @php
+                        $attendanceDetail = $week->attendances->pluck('details')->flatten()->first(function ($detail) use ($index) {
+                            return $detail->hour_type == 3 && $detail->hour_order == $index + 1;
+                        });
+                      @endphp
+                      @if ($attendanceDetail)
                           @svg('icons/check', 'w-6 h-6 text-green-500')
-                        @else
-                          @svg('icons/cross', 'w-6 h-6 text-red-500')
-                        @endif
                       @else
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6 text-red-500">
-                          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
-                        </svg>                      
-                      @endif               
+                          @svg('icons/cross', 'w-6 h-6 text-red-500')
+                      @endif
                     </td>
                   @endfor
                 </tr>

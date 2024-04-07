@@ -15,24 +15,21 @@ class Attendance extends Controller
      */
     public function __invoke(Course $course)
     {
-        // dd('Attendance');
         $student = auth()->user()->person;
 
         $semester = app('currentSemester');
         
-        // $courseLevel = $course->version->curriculaVersions->first()->studyProgram->type;
         $courseLevel = $course->version->level;
 
-        $weeks = $semester->weeks()->where('type', 'bachelor')->get();
+        $weekWithAttendances = $semester->weeks()
+            ->with(['attendances' => function ($query) use ($student, $course) {
+                $query->where('student_id', $student->id)
+                    ->where('course_id', $course->id)
+                    ->with('details');
+            }])
+            ->where('type', $courseLevel)
+            ->get();
 
-        if($courseLevel === 'master'){
-            $weeks = $semester->weeks()->where('type', 'master')->get();
-        }
-
-        // $attendances = $course->attendances()->where('student_id', $student->id)->get();
-
-        // dd($attendances);
-
-        return view('student.courses.attendance', compact('student', 'course', 'weeks'));
+        return view('student.courses.attendance', compact('student', 'course', 'weekWithAttendances'));
     }
 }
