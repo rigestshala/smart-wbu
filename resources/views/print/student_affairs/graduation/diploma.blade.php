@@ -94,16 +94,16 @@
 
 <div style="float: left; width: 120mm;text-align: center;">
     @if ($student->studyProgram->department->faculty_id === 1)
-        <p class="font-medium"><strong>Prof. Asoc. Dr. Rahim Ombashi</strong></p> 
+        <p class="font-medium" style="margin-top: 10mm"><strong>Prof. Asoc. Dr. Rahim Ombashi</strong></p> 
     @else
-        <p class="font-medium"><strong>Prof. Asoc. Dr. Tidita Abdurrahmani</strong></p> 
+        <p class="font-medium" style="margin-top: 10mm"><strong>Prof. Asoc. Dr. Tidita Abdurrahmani</strong></p> 
     @endif
 </div>
 <div style="float: left; width: 50.1mm; text-align: center;">
     <p class="date-bottom">{{  $issueDate }}</p> 
 </div>
 <div style="float: left; width: 120mm;text-align: center;">
-    <p class="font-medium"><strong>{{ $universityService->getRector()->getfullNameWithTitleAttribute('Prof. Dr.') }}</strong></h3>
+    <p class="font-medium" style="margin-top: 10mm"><strong>{{ $universityService->getRector()->getfullNameWithTitleAttribute('Prof. Dr.') }}</strong></h3>
 </div>
 
 
