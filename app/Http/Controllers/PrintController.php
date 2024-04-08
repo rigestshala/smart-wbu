@@ -8,7 +8,6 @@ use App\Models\PersonnelAppointment;
 use App\Models\Student;
 use \rigestshala\LaravelPdf\Facades\Pdf;
 use GuzzleHttp\Client;
-use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\App;
 
@@ -211,15 +210,27 @@ class PrintController extends Controller
 
         $academicYear = $semester->academicYear->name;
 
+        $schoolUnits = [
+            'Department of Education and English Language' => 59,
+            'Department of Economy and Business' => 61,
+            'Department of Computer Sciences' => 56,
+            'Department of Islamic Sciences' => 42,
+            'Department of Communication Sciences' => 39,
+            'Department of Law' => 43,
+        ];
+
+        $schoolUnitId = $schoolUnits[trim($studyProgram->department->name_en)] ?? null;
+
         $secretaryRoleId = \DB::table('personnel_roles')->select('id')
             ->where('bis_role_key', 'bis_department_secretary')
             ->first()?->id;
 
         $secretary = PersonnelAppointment::active()
             ->where('personnel_role_id', $secretaryRoleId)
+            ->where('school_unit_id', $schoolUnitId)
             ->first();
 
-        $secretaryName = $secretary->personnel->fullname;
+        $secretaryName = $secretary?->personnel->fullname;
 
         $mpdf = Pdf::loadView(
             'print.courses.grades.grades_list_points',
@@ -254,15 +265,27 @@ class PrintController extends Controller
         
         $academicYear = $semester->academicYear->name;
         
-        $secretaryRoleId = DB::table('personnel_roles')->select('id')
+        $schoolUnits = [
+            'Department of Education and English Language' => 59,
+            'Department of Economy and Business' => 61,
+            'Department of Computer Sciences' => 56,
+            'Department of Islamic Sciences' => 42,
+            'Department of Communication Sciences' => 39,
+            'Department of Law' => 43,
+        ];
+
+        $schoolUnitId = $schoolUnits[trim($studyProgram->department->name_en)] ?? null;
+
+        $secretaryRoleId = \DB::table('personnel_roles')->select('id')
             ->where('bis_role_key', 'bis_department_secretary')
             ->first()?->id;
-        
+
         $secretary = PersonnelAppointment::active()
             ->where('personnel_role_id', $secretaryRoleId)
+            ->where('school_unit_id', $schoolUnitId)
             ->first();
-        
-        $secretaryName = $secretary->personnel->fullname;
+
+        $secretaryName = $secretary?->personnel->fullname;
         
         $fileName = strtolower($course->code . '_final_eval_table.pdf');
         $fileName = str_replace(' ', '_', $fileName);

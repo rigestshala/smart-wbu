@@ -58,7 +58,7 @@
                                     <th scope="col" class="px-4 py-3.5 text-center text-sm font-semibold text-gray-900">Date</th>
                                     <th scope="col" class="px-4 py-3.5 text-center text-sm font-semibold text-gray-900">Percent</th>
                                     <th scope="col" class="px-4 py-3.5 text-center text-sm font-semibold text-gray-900">Scale</th>
-                                    <th scope="col" class="px-4 py-3.5 text-center text-sm font-semibold text-gray-900">Status</th>
+                                    <th scope="col" class="py-3.5 text-center text-sm font-semibold text-gray-900">Status</th>
                                     <th scope="col" class="py-3.5 text-center text-sm font-semibold text-gray-900"></th>
                                 </tr>
                             </thead>
@@ -96,6 +96,7 @@
                                                 <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800"> {{ $statusPercent }} % entered </span>
                                             @elseif ($statusPercent = 100.00)
                                                 <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800"> {{ $statusPercent }} % entered </span>
+                                                {{-- <button type="button" x-on:click="notifyStudentsAlert({{ $exam }})" class="rounded-full bg-indigo-600 px-2 py-0.5 text-xs font-semibold text-white shadow-sm hover:bg-indigo-500">notify students</button> --}}
                                             @endif
                                         </td>
                                         <td class="whitespace-nowrap py-4 text-gray-500 text-center">
@@ -185,33 +186,25 @@
                 intervalId: null,
                 finalGradeDataExists: true,
                 lecturerHasFinishedGrades: {{ Js::from($course->lecturerHasFinishedGrades) }},
-                init() {
-                    // const courseId = this.$el.getAttribute('data-course-id');
-                    // Call the fetchData function immediately on page load
-                    console.log([this.finalGradeDataExists, this.lecturerHasFinishedGrades]);
-                    this.fetchData(this.courseId);
-
-                    // Set an interval to call the fetchData function every 2 seconds
-                    this.intervalId = setInterval(() => this.fetchData(this.courseId), 2000);
-                },
-                fetchData(courseId) {
-                    // Make an AJAX request to the server to fetch the latest data
-                    axios.get('{{ route('api.course.calculate.grade.status', $course->id) }}')
-                    .then((response) => {
-                        this.finalGradeDataExists = response.data.finalGradeDataExists;
-                        this.lecturerHasFinishedGrades = response.data.lecturerHasFinishedGrades;
-
-                        // Check if both finalGradeDataExists and lecturerHasFinishedGrades are true
-                        if ((this.finalGradeDataExists && this.lecturerHasFinishedGrades) || (!this.finalGradeDataExists && !this.lecturerHasFinishedGrades)) {
-                            // Clear the interval if both conditions are true or both false
-                            clearInterval(this.intervalId);
+                notifyStudentsAlert(exam){
+                    Swal.fire({
+                        title: "Notify the students?",
+                        html: "Confirming this action will send an email to all students of this course with their <strong>"+exam.type+"</strong> points.",
+                        icon: "warning",
+                        showCancelButton: true,
+                        confirmButtonColor: "#3085d6",
+                        cancelButtonColor: "#d33",
+                        confirmButtonText: "Yes, send email"
+                    }).then((result) => {
+                        if (result.isConfirmed) {
+                            Swal.fire({
+                            title: "Email Sent!",
+                            text: "The email with <strong>"+exam.type+"</strong> points has been successfully sent to all students.",
+                            icon: "success"
+                            });
                         }
-                    })
-                    .catch((error) => {
-                        console.error(error);
-                        // Handle errors if necessary.
                     });
-                },
+                }
             };
         }
     </script>
