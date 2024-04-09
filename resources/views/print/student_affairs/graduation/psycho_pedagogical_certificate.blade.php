@@ -136,18 +136,18 @@
     </table>
 </div>
 
-<div style="float: left; width: 120mm; text-align: center;">
-    <p class="faculty-dean">Prof. Asoc. Dr. Rahim Ombashi</p>
-    {{-- <div class="small-separator" style="margin: auto;"></div>
-    <div class="dean">Dekani / Dean</div> --}}
+<div style="float: left; width: 120mm;text-align: center;">
+    @if ($student->studyProgram->department->faculty_id === 1)
+        <p class="font-medium" style="margin-top: 8.5mm; padding-right: 6.5mm">Prof. Asoc. Dr. Rahim Ombashi</p> 
+    @else
+        <p class="font-medium" style="margin-top: 8.5mm; padding-right: 6mm">Prof. Asoc. Dr. Tidita Abdurrahmani</p> 
+    @endif
 </div>
-<div style="float: left; width: 50.1mm; text-align: center; padding-top: 4mm;" class="date-bottom">
-    {{  $issueDate }}
+<div style="float: left; width: 50.1mm; text-align: center;">
+    <p class="date-bottom">{{  $issueDate }}</p> 
 </div>
-<div style="float: left; width: 120mm; text-align: center;">
-    <p class="university-rector">{{ $universityService->getRector()->getfullNameWithTitleAttribute('Prof. Dr.') }}</p>
-    {{-- <div class="small-separator" style="margin: auto;"></div>
-    <div class="dean">Rektori / Rector</div> --}}
+<div style="float: left; width: 120mm;text-align: center;">
+    <p class="font-medium" style="margin-top: 8.5mm">{{ $universityService->getRector()->getfullNameWithTitleAttribute('Prof. Dr.') }}</h3>
 </div>
 
 
@@ -194,17 +194,6 @@
                 $en_title = trans( "psycho_pedagogical_certificate.{$key}", [], 'en');
                 $en_value = trans( "psycho_pedagogical_certificate.{$row}", [], 'en');
             @endphp
-
-            {{-- @if($key == 'form_of_study' && in_array($student->studyProgram->id, [26, 28, 30, 27, 36, 5, 6])) --}}
-            {{-- @php
-                $academicYears =  $student->studyProgram->ects_total / 60;
-                $sq_title = 'Forma e studimeve dhe kohëzgjatja normale e programit të studimit';
-                $sq_value = 'Kohë e plotë' . ' / ' . $academicYears . ' ' . ($academicYears > 1 ? 'Vite Akademike' : 'Vit Akademik');
-                $en_title = 'Form of study and regular duration of studies';
-                $en_value = 'Full Time' . ' / ' . $academicYears . ' ' . ($academicYears > 1 ? 'Academic Years' : 'Academic Year');
-            @endphp --}}
-
-            {{-- @endif --}}
 
             
             @if($key == 'high_school' && in_array($student->studyProgram->id, [26, 28, 30, 27, 36]))

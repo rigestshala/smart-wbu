@@ -118,7 +118,7 @@
         <div class="program-type"><b>Programi Bachelor</b> / Bachelor Program</div>
     @endif
 @elseif($student->studyProgram->type == 'master')
-<div class="program-type"><b>Programi Master</b> / Master Program</div>
+    <div class="program-type"><b>Programi Master</b> / Master Program</div>
 @endif
 
 <div style="height: 5mm;"></div>
@@ -148,37 +148,36 @@
                 @continue
             @endif
 
-	    @if($key == 'registration_date' && in_array($student->studyProgram->id, [26, 28, 30, 27, 36, 5, 6]))
-		@continue
-	    @endif
+            @if($key == 'registration_date' && in_array($student->studyProgram->id, [26, 28, 30, 27, 36, 5, 6]))
+                @continue
+            @endif
 
-	    @php
-	       $sq_title = trans( "diploma.{$key}", [],  'sq' );
-	       $sq_value = trans( "diploma.{$row}", [],  'sq' );
+            @php
+                $sq_title = trans( "diploma.{$key}", [],  'sq' );
+                $sq_value = trans( "diploma.{$row}", [],  'sq' );
 
-               $en_title = trans( "diploma.{$key}", [], 'en');
-               $en_value = trans( "diploma.{$row}", [], 'en');
-	    @endphp
+                $en_title = trans( "diploma.{$key}", [], 'en');
+                $en_value = trans( "diploma.{$row}", [], 'en');
+            @endphp
 
-	    @if($key == 'form_of_study' && in_array($student->studyProgram->id, [26, 28, 30, 27, 36, 5, 6]))
-		@php
-			$academicYears =  $student->studyProgram->ects_total / 60;
-			$sq_title = 'Forma e studimeve dhe kohëzgjatja normale e programit të studimit';
-			$sq_value = 'Kohë e plotë' . ' / ' . $academicYears . ' ' . ($academicYears > 1 ? 'Vite Akademike' : 'Vit Akademik');
-			$en_title = 'Form of study and regular duration of studies';
-			$en_value = 'Full Time' . ' / ' . $academicYears . ' ' . ($academicYears > 1 ? 'Academic Years' : 'Academic Year');
-		@endphp
+            @if($key == 'form_of_study' && in_array($student->studyProgram->id, [26, 28, 30, 27, 36, 5, 6]))
+                @php
+                    $academicYears =  $student->studyProgram->ects_total / 60;
+                    $sq_title = 'Forma e studimeve dhe kohëzgjatja normale e programit të studimit';
+                    $sq_value = 'Kohë e plotë' . ' / ' . $academicYears . ' ' . ($academicYears > 1 ? 'Vite Akademike' : 'Vit Akademik');
+                    $en_title = 'Form of study and regular duration of studies';
+                    $en_value = 'Full Time' . ' / ' . $academicYears . ' ' . ($academicYears > 1 ? 'Academic Years' : 'Academic Year');
+                @endphp
+            @endif
 
-	    @endif
+                
+            @if($key == 'high_school' && in_array($student->studyProgram->id, [26, 28, 30, 27, 36]))
+                @php
+                    $en_title = 'State Matura ID or Special Register No. of High School';
+                @endphp
+            @endif
 
-	    
-	    @if($key == 'high_school' && in_array($student->studyProgram->id, [26, 28, 30, 27, 36]))
-		@php
-			$en_title = 'State Matura ID or Special Register No. of High School';
-		@endphp
-	    @endif
-
-           <tr>
+            <tr>
                 <td class="cell" colspan="3">
                     <div><strong>{{ $sq_title }}</strong></div>
                     <div>{{ $en_title }}</div>
