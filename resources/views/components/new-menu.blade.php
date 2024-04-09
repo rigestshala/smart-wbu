@@ -660,7 +660,7 @@
                 @endcan
                 @can('student')
                 {{-- @if (!empty(app('courseRegistration')) && app('courseRegistration')[0] === 'registration') --}}
-                @if (true)
+                @if (false)
                     <a href="{{ route('course.registration.index') }}" 
                         class="{{ request()->routeIs('course.registration*') ?
                         'text-white bg-slate-800 border border-transparent hover:cursor-pointer group flex items-center px-2 py-2 text-sm font-medium rounded-lg my-1' :
@@ -679,7 +679,7 @@
                 @endcan
                 @can('student')
                     {{-- @if (!empty(app('courseRegistration')) && app('courseRegistration')[0] === 'add_drop') --}}
-                    @if (true)
+                    @if (false)
                         <a href="{{ route('course.addDrop.index') }}" class="text-gray-300 bg-slate-900 hover:bg-slate-800 hover:text-white group flex items-center px-2 py-2 text-sm font-medium rounded-lg">
                             @svg('icons/pencil-square' , 'text-gray-400 group-hover:text-gray-300 mr-3 flex-shrink-0 h-6 w-6')
                             Add and Drop
@@ -729,9 +729,9 @@
                         <ul role="list" class="-mx-2 mt-2 space-y-1">
                             <li>
                                 <!-- Current: "bg-gray-800 text-white", Default: "text-gray-400 hover:text-white hover:bg-gray-800" -->
-                                <a href="#" class="text-gray-400 hover:text-white hover:bg-slate-800 group flex gap-x-3 rounded-md p-2 text-sm leading-6 font-semibold">
-                                <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border border-gray-700 bg-gray-800 text-[0.625rem] font-medium text-gray-400 group-hover:text-white">S</span>
-                                <span class="truncate">Semester</span>
+                                <a href="{{ route('student.progress') }}" class="text-gray-400 hover:text-white hover:bg-slate-800 group flex gap-x-3 rounded-md p-2 text-sm leading-6 font-semibold">
+                                    <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border border-gray-700 bg-gray-800 text-[0.625rem] font-medium text-gray-400 group-hover:text-white">S</span>
+                                    <span class="truncate">Semester</span>
                                 </a>
                             </li>
                             <li>

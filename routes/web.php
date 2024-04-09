@@ -212,6 +212,8 @@ Route::middleware(['auth'])->group(function () {
 
     Route::post('course_add_drop/store_registration', [App\Http\Controllers\Student\CourseAddDropController::class, 'storeCourseRegistration'])->name('course.addDrop.store');
   
+    Route::get('progress', App\Http\Controllers\Student\Progress::class)->name('student.progress');
+   
     //surveys routes
     Route::prefix('{lang}/')->group(function(){
       Route::get('surveys', [SurveyController::class, 'index'])->name('survey.index');
