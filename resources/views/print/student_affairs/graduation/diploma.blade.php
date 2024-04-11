@@ -148,7 +148,7 @@
                 @continue
             @endif
 
-            @if($key == 'registration_date' && in_array($student->studyProgram->id, [26, 28, 30, 27, 36, 5, 6]))
+            @if($key == 'registration_date')
                 @continue
             @endif
 
@@ -160,7 +160,7 @@
                 $en_value = trans( "diploma.{$row}", [], 'en');
             @endphp
 
-            @if($key == 'form_of_study' && in_array($student->studyProgram->id, [26, 28, 30, 27, 36, 5, 6]))
+            @if($key == 'form_of_study')
                 @php
                     $academicYears =  $student->studyProgram->ects_total / 60;
                     $sq_title = 'Forma e studimeve dhe kohëzgjatja normale e programit të studimit';
