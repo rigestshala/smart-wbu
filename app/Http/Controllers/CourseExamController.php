@@ -54,7 +54,7 @@ class CourseExamController extends Controller
                 $rules["data.$examId.date"] = 'required';
                 $rules["data.$examId.time"] = 'required';
                 $rules["data.$examId.classroom_id"] = 'required';
-                $rules["data.$examId.observer_id"] = 'required';
+                // $rules["data.$examId.observer_id"] = 'required';
                 $rules["data.$examId.over_point"] = 'required|min:0|max:100';
             }
         }

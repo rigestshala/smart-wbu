@@ -41,6 +41,14 @@
                 </div>
             </div>
         </div>
+        @if ($errors->any())
+            <div class="flex items-center p-3 mb-3 mt-1 text-sm text-yellow-800 border border-yellow-300 rounded-lg bg-yellow-50 dark:bg-gray-800 dark:text-yellow-300 dark:border-yellow-800" role="alert">
+                <ul class="list-disc list-inside">
+                        <li class="font-medium">Ju lutem sigurohuni që të gjitha fushat e kerkuara (<span class="text-red-600">*</span>) të jenë plotësuar për çdo provim. Kontrolloni fushat me border te kuq.</li>
+                        <li class="font-medium">Please ensure all required fields (<span class="text-red-600">*</span>) are filled out for each exam. Check the fields marked with a red border.</li>
+                </ul>
+            </div>
+        @endif
         <div class="mt-1 flex flex-col">
             <div class="-my-2 -mx-4 overflow-x-auto sm:-mx-6 lg:-mx-8">
                 <div class="inline-block min-w-full py-2 align-middle md:px-6 lg:px-8">
@@ -50,12 +58,12 @@
                             <tr class="divide-x divide-gray-200">
                                 <th scope="col" class="py-3.5 px-2 text-center text-xs font-semibold text-gray-900">No</th>
                                 <th scope="col" class="py-3.5 text-center text-xs font-semibold text-gray-900">Type</th>
-                                <th scope="col" class="px-4 py-3.5 text-center text-xs font-semibold text-gray-900">Date</th>
-                                <th scope="col" class="px-4 py-3.5 text-center text-xs font-semibold text-gray-900">Time</th>
-                                <th scope="col" class="px-4 py-3.5 text-center text-xs font-semibold text-gray-900">Place</th>
+                                <th scope="col" class="px-4 py-3.5 text-center text-xs font-semibold text-gray-900">Date<span class="text-red-600 text-sm">*</span></th>
+                                <th scope="col" class="px-4 py-3.5 text-center text-xs font-semibold text-gray-900">Time<span class="text-red-600 text-sm">*</span></th>
+                                <th scope="col" class="px-4 py-3.5 text-center text-xs font-semibold text-gray-900">Place<span class="text-red-600 text-sm">*</span></th>
                                 <th scope="col" class="px-4 py-3.5 text-center text-xs font-semibold text-gray-900">Observer</th>
                                 <th scope="col" class="px-4 py-3.5 text-center text-xs font-semibold text-gray-900">Percent</th>
-                                <th scope="col" class="px-4 py-3.5 text-center text-xs font-semibold text-gray-900">Max. Points</th>
+                                <th scope="col" class="px-4 py-3.5 text-center text-xs font-semibold text-gray-900">Max. Points<span class="text-red-600 text-sm">*</span></th>
                                 <th scope="col" class="py-3.5 pl-4 pr-1 text-center text-xs font-semibold text-gray-900"></th>
                             </tr>
                             </thead>
