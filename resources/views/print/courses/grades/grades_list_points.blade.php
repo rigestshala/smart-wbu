@@ -191,7 +191,7 @@ div.sign .emptysign {
         </tr>
         <tr>
             <th>Ora</th>
-            <td>{{ $exam->time }}</td>
+            <td>{{ \Carbon\Carbon::parse($exam->time)->format('H:i') }}</td>
         </tr>
         <tr>
             <th>Auditori</th>
