@@ -13,7 +13,7 @@ class StudyProgram extends Model
 
     // TODO: Add view and controller to allow UI management for super-admin
 
-    protected $visible = ['id', 'name', 'type'];
+    // protected $visible = ['id', 'name', 'type'];
 
     protected function name() :Attribute
     {
@@ -22,6 +22,21 @@ class StudyProgram extends Model
             get: fn (string $value) => $this->attributes[ $locale == 'en' ? 'name_en' : 'name' ]
         );
     }
+
+    protected function getTruncatedNameAttribute(): string
+    {
+        $locale = app()->getLocale();
+        $name = $locale == 'en' ? $this->attributes['name_en'] : $this->attributes['name'];
+
+        // Check if the name is longer than 20 characters
+        if (strlen($name) > 50) {
+            return substr($name, 0, 20) . '...' . substr($name, -20);
+        }
+
+        return $name;
+    }
+
+
     public function department(): \Illuminate\Database\Eloquent\Relations\BelongsTo
     {
         return $this->belongsTo(Department::class);
@@ -82,6 +97,17 @@ class StudyProgram extends Model
     public function students(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
         return $this->hasMany(Student::class);
+    }
+
+    /**
+     * Get the students without advisors for the study program.
+     */
+    public function getStudentsWithoutAdvisorAttribute()
+    {
+        $studentsWithAdvisors = StudentAdvisor::pluck('student_id');
+        return $this->students->where('status', 'ongoing')->reject(function ($student) use ($studentsWithAdvisors) {
+            return $studentsWithAdvisors->contains($student->id);
+        });
     }
 
     public function scopeActive($query)

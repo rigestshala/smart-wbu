@@ -96,7 +96,7 @@
                                     </td>
                                     <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $student->number }}</td>
                                     <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
-                                        <div class="text-gray-900">{{ $student->studyProgram->name }}</div>
+                                        <div class="text-gray-900">{{ $student->studyProgram->truncated_name }}</div>
                                         <div class="text-gray-500">{{ $student->studyProgram->department->name }}</div>
                                     </td>
                                     <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
