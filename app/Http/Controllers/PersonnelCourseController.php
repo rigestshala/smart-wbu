@@ -8,6 +8,7 @@ use App\Models\Course;
 use App\Models\CourseDefinition;
 use App\Models\CourseDefinitionVersion;
 use App\Models\PersonnelCourse;
+use App\Services\SyllabusService;
 use Illuminate\Support\Facades\DB;
 
 class PersonnelCourseController extends Controller
@@ -185,8 +186,11 @@ class PersonnelCourseController extends Controller
                 'order' => 1
             ]);
 
-            $this->createEmptySyllabusOutlines($course, 'alb');
-            $this->createEmptySyllabusOutlines($course, 'eng');
+            $outlinesAlb = SyllabusService::createEmptySyllabusOutlines($course, 'alb');
+            $course->syllabusAlb->outlines()->createMany($outlinesAlb);
+            
+            $outlinesEn = SyllabusService::createEmptySyllabusOutlines($course, 'en');
+            $course->syllabusEn->outlines()->createMany($outlinesEn);
 
             $course->syllabusAlb->outcomes()->create([
                 'syllabus_id' => $course->syllabusAlb->id,
@@ -255,7 +259,8 @@ class PersonnelCourseController extends Controller
                 if($previousCourse->syllabusAlb->outlines->isNotEmpty()){
                     $course->syllabusAlb->outlines()->createMany($previousCourse->syllabusAlb->outlines->toArray());
                 }else{
-                    $this->createEmptySyllabusOutlines($course, 'alb');
+                    $outlinesAlb = SyllabusService::createEmptySyllabusOutlines($course, 'alb');
+                    $course->syllabusAlb->outlines()->createMany($outlinesAlb);
                 }
 
                 if ($previousCourse->syllabusAlb->outcomes->isNotEmpty()) {
@@ -268,7 +273,8 @@ class PersonnelCourseController extends Controller
                     ]);
                 }
             }else{
-                $this->createEmptySyllabusOutlines($course, 'alb');
+                $outlinesAlb = SyllabusService::createEmptySyllabusOutlines($course, 'alb');
+                $course->syllabusAlb->outlines()->createMany($outlinesAlb);
                 $course->syllabusAlb->outcomes()->create([
                     'syllabus_id' => $course->syllabusAlb->id,
                     'text' => null,
@@ -282,7 +288,8 @@ class PersonnelCourseController extends Controller
                 if($previousCourse->syllabusEn->outlines->isNotEmpty()){
                     $course->syllabusEn->outlines()->createMany($previousCourse->syllabusEn->outlines->toArray());
                 }else{
-                    $this->createEmptySyllabusOutlines($course, 'eng');
+                    $outlinesEn = SyllabusService::createEmptySyllabusOutlines($course, 'en');
+                    $course->syllabusEn->outlines()->createMany($outlinesEn);
                 }
 
                 if ($previousCourse->syllabusEn->outcomes->isNotEmpty()) {
@@ -295,7 +302,8 @@ class PersonnelCourseController extends Controller
                     ]);
                 }
             }else{
-                $this->createEmptySyllabusOutlines($course, 'eng');
+                $outlinesEn = SyllabusService::createEmptySyllabusOutlines($course, 'en');
+                $course->syllabusEn->outlines()->createMany($outlinesEn);
                 $course->syllabusEn->outcomes()->create([
                     'syllabus_id' => $course->syllabusEn->id,
                     'text' => null,
@@ -304,46 +312,6 @@ class PersonnelCourseController extends Controller
             }
         }
     }
-
-    private function createEmptySyllabusOutlines($course, $lang){
-        $outlinesAlb = [];
-        $outlinesEn = [];
-
-        if ($lang == 'alb') {
-            for ($i=1; $i < config('app.semester_weeks_number'); $i++) { 
-                $outlinesAlb[] = [
-                    'syllabus_id' => $course->syllabusAlb->id,
-                    'order' => $i,
-                ];
-            }
-    
-            $outlinesAlb[] = [
-                'syllabus_id' => $course->syllabusAlb->id,
-                'text' => 'Provimi Final',
-                'order' => config('app.semester_weeks_number')
-            ];
-
-            $course->syllabusAlb->outlines()->createMany($outlinesAlb);
-
-        }else{
-
-            for ($i=1; $i < config('app.semester_weeks_number'); $i++) { 
-                $outlinesEn[] = [
-                    'syllabus_id' => $course->syllabusEn->id,
-                    'order' => $i,
-                ];
-            }
-
-            $outlinesEn[] = [
-                'syllabus_id' => $course->syllabusEn->id,
-                'text' => 'Final Exam',
-                'order' => config('app.semester_weeks_number')
-            ];
-    
-            $course->syllabusEn->outlines()->createMany($outlinesEn);
-        }
-    }
-
 
     public function destroy(Course $course)
     {

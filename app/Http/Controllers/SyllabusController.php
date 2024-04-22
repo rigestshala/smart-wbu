@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Course;
-use App\Models\Syllabus;
+use App\Services\SyllabusService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
 use App\Http\Requests\SyllabusPostRequest;
@@ -12,8 +12,6 @@ class SyllabusController extends Controller
 {
     public function show(Course $course)
     {
-        $syllabus = Syllabus::where('course_id', $course->id)->get();
-
         $outcomesAlb = $course->syllabusAlb?->outcomes;
         $outcomesEn = $course->syllabusEn?->outcomes;
 
@@ -46,7 +44,17 @@ class SyllabusController extends Controller
             }
         }
 
-        return view('courses.syllabus.show', compact('course', 'syllabus', 'outcomesAlb', 'outcomesEn'));
+        // Ensure outlines are created for both Albanian and English syllabuses if they are empty
+        if ($course->syllabusAlb->outlines->isEmpty()) {
+            $outlines = SyllabusService::createEmptySyllabusOutlines($course, 'alb');
+            $course->syllabusAlb->outlines()->createMany($outlines);
+        } 
+        if ($course->syllabusEn->outlines->isEmpty()) {
+            $outlines = SyllabusService::createEmptySyllabusOutlines($course, 'en');
+            $course->syllabusEn->outlines()->createMany($outlines);
+        }
+
+        return view('courses.syllabus.show', compact('course', 'outcomesAlb', 'outcomesEn'));
     }
 
     public function store(Request $request, Course $course)
@@ -92,22 +100,22 @@ class SyllabusController extends Controller
         }
 
         $outlinesAlb = $request->input('outlinesAlb');
-        $otherOutlinesAlbFields = ["syllabus_id" => $course->syllabusAlb ? $course->syllabusAlb->id : null];
-        $outlinesAlbData = [];
-
-        if ($outlinesAlb) {
-            foreach ($outlinesAlb as $key => $outline) {
-                $outlinesAlbData[] = array_merge($outline, $otherOutlinesAlbFields);
+        foreach ($outlinesAlb as $outlineAlb) {
+            $outline = $course->syllabusAlb?->outlines->where('id', $outlineAlb['id'])->first();
+            if ($outline) {
+                $outline->update([
+                    'text' => $outlineAlb['text']
+                ]);
             }
         }
 
         $outlinesEn = $request->input('outlinesEn');
-        $otherOutlinesEnFields = ["syllabus_id" => $course->syllabusEn ? $course->syllabusEn->id : null];
-        $outlinesEnData = [];
-
-        if ($outlinesEn) {
-            foreach ($outlinesEn as $key => $outline) {
-                $outlinesEnData[] = array_merge($outline, $otherOutlinesEnFields);
+        foreach ($outlinesEn as $outlineEn) {
+            $outline = $course->syllabusEn?->outlines->where('id', $outlineEn['id'])->first();
+            if ($outline) {
+                $outline->update([
+                    'text' => $outlineEn['text']
+                ]);
             }
         }
 
@@ -164,8 +172,8 @@ class SyllabusController extends Controller
         $this->updateRelationship($course, $referenceData, 'references');
         $this->updateRelationship($course->syllabusAlb, $outcomesAlbData, 'outcomes');
         $this->updateRelationship($course->syllabusEn, $outcomesEnData, 'outcomes');
-        $this->updateRelationship($course->syllabusAlb, $outlinesAlbData, 'outlines');
-        $this->updateRelationship($course->syllabusEn, $outlinesEnData, 'outlines');
+        // $this->updateRelationship($course->syllabusAlb, $outlinesAlbData, 'outlines');
+        // $this->updateRelationship($course->syllabusEn, $outlinesEnData, 'outlines');
 
         $title = __('status.success_title');
 

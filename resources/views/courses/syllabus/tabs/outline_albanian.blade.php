@@ -9,42 +9,29 @@
               <span class="font-medium">Ju lutemi të jepni shpjegim rreth një paragraf të çdo teme të leksionit sipas javëve, shoqëruar me literaturën përkatëse të detajuar me faqe.</span>
             </div>
         </div>
-        @php
-            $outlines = [];
-            if ($course->syllabusAlb){
-                if ($course->syllabusAlb->outlines) {
-                    foreach ($course->syllabusAlb->outlines()->orderBy('order')->get() as $key => $outline){
-                        $outlines[] = $outline->text;
-                    }
-                }
-            }
-        @endphp
-
-        @for ($index = 0; $index < 15; $index++)
-            <input type="hidden" value="" name="outlinesAlb[{{$index}}][id]">
-            <div class="col-span-full mt-3">
-                <label class="block text-sm font-medium leading-6 text-gray-900 mt-1">Week {{ $index + 1 }} <span class="text-red-500 font-bold">*</span></label>
-                <div class="w-full">
-                    <textarea name="outlinesAlb[{{$index}}][text]" rows="5" class="block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6">{{ old('outlinesAlb.'.$index.'.text', $outlines ? $outlines[$index] : null) }}</textarea>
-                    @error('outlinesAlb.'.$index.'.text')
-                        <small class="font-bold text-xs text-red-500">{{ $message }}</small>
-                    @enderror
+        @foreach ($course->syllabusAlb->outlines as $key => $outline)
+            <input type="hidden" value="{{ $outline->id }}" name="outlinesAlb[{{ $key }}][id]">
+            @if ($key != 15)
+                <div class="col-span-full mt-3">
+                    <label class="block text-sm font-medium leading-6 text-gray-900 mt-1">Week {{ $key+1 }} <span class="text-red-500 font-bold">*</span></label>
+                    <div class="w-full">
+                        <textarea name="outlinesAlb[{{ $key }}][text]" rows="5" class="block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6">{{ old('outlinesAlb.'.$key.'.text', $outline->text ?? null) }}</textarea>
+                        @error('outlinesAlb.'.$key.'.text')
+                            <small class="font-bold text-xs text-red-500">{{ $message }}</small>
+                        @enderror
+                    </div>
                 </div>
-            </div>
-            <input type="hidden" value="{{ $index+1 }}" name="outlinesAlb[{{$index}}][order]">
-        @endfor
-
-        <input type="hidden" value="" name="outlinesAlb[15][id]">
-        <input type="hidden" value="Provim Final" name="outlinesAlb[15][text]">
-        <input type="hidden" value="16" name="outlinesAlb[{{$index}}][order]">
-
-        <div class="col-span-full mt-3">
-            <label class="block text-sm font-medium leading-6 text-gray-900 mt-1 mr-1">Week {{ $index + 1 }}</label>
-            <div class="w-full">
-                <textarea rows="5" disabled class="block cursor-not-allowed border-gray-300 bg-gray-200 w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6">Provim Final</textarea>
-            </div>
-        </div>
+            @else 
+                <input type="hidden" value="Provim Final" name="outlinesAlb[15][text]">
+                <input type="hidden" value="16" name="outlinesAlb[{{$key}}][order]">
+                <div class="col-span-full mt-3">
+                    <label class="block text-sm font-medium leading-6 text-gray-900 mt-1 mr-1">Week {{ $key + 1 }}</label>
+                    <div class="w-full">
+                        <textarea rows="5" disabled class="block cursor-not-allowed border-gray-300 bg-gray-200 w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6">Provim Final</textarea>
+                    </div>
+                </div>
+            @endif
+            <input type="hidden" value="{{ $key+1 }}" name="outlinesAlb[{{ $key }}][order]">
+        @endforeach
     </div>
-
-   
 </x-card>
