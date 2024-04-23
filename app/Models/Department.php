@@ -32,8 +32,17 @@ class Department extends Model
         return $this->hasMany(Course::class);
     }
 
-    public function schoolUnit()
+    public function schoolUnits(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
-        return $this->hasOne(SchoolUnit::class);
+        return $this->hasMany(SchoolUnit::class);
+    }
+
+    public function academicSchoolUnit(): \Illuminate\Database\Eloquent\Relations\HasOne
+    {
+        return $this->hasOne(SchoolUnit::class)->where('type', 'academic');
+    }
+    public function administrativeSchoolUnit(): \Illuminate\Database\Eloquent\Relations\HasOne
+    {
+        return $this->hasOne(SchoolUnit::class)->where('type', 'administrative');
     }
 }

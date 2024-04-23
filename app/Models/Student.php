@@ -181,6 +181,20 @@ class Student extends Model
         return $password;
     }
 
+    public function scopeOngoing($query)
+    {
+        return $query->where('status', 'ongoing');
+    }
+
+    public function scopeGraduated($query)
+    {
+        return $query->where('status', 'graduated');
+    }
+
+    public function scopeTerminated($query)
+    {
+        return $query->where('status', 'terminated');
+    }
 
     public function familyCountry()
     {
@@ -284,9 +298,9 @@ class Student extends Model
         return $this->hasOne(StudentTermination::class);
     }
 
-    public function studentAdvisors(): \Illuminate\Database\Eloquent\Relations\HasMany
+    public function advisor(): \Illuminate\Database\Eloquent\Relations\HasOne
     {
-        return $this->hasMany(StudentAdvisor::class);
+        return $this->hasOne(StudentAdvisor::class);
     }
 
     public function graduation(): \Illuminate\Database\Eloquent\Relations\HasOne
@@ -434,6 +448,16 @@ class Student extends Model
         return $this->semester_count < 2;
     }
 
+    /**
+     * Determine if the person is a bachelor student.
+     *
+     * @return bool
+     */
+    public function getIsBachelorAttribute()
+    {
+        return $this->studyProgram->type === "bachelor";
+    }
+
     public function getProgramLangsAttribute()
     {
         //returns the closest start year of program lang to the student's registration year
@@ -450,10 +474,10 @@ class Student extends Model
     }
 
 
-    public function getAdvisorAttribute()
-    {
-        return StudentAdvisor::with('personnel')->where('student_id', $this->id)->first();
-    }
+    // public function getAdvisorAttribute()
+    // {
+    //     return StudentAdvisor::with('personnel')->where('student_id', $this->id)->first();
+    // }
 
     public function getScholarshipAmountAttribute()
     {

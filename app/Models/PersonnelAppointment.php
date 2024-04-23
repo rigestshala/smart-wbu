@@ -75,6 +75,11 @@ class PersonnelAppointment extends Model
         return $query->where('start_date', '<=', now())->where('end_date', '>=', now())->whereNull('deleted_at');
     }
 
+    public function scopeLecturers($query)
+    {
+        return $query->where('personnel_role_id', 19);
+    }
+
     protected function isEndDateApproaching(): Attribute
     {
         $endDate = Carbon::parse($this->end_date);

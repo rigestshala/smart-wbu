@@ -22,4 +22,15 @@ class StudentFinalGrade extends Model
         'grade_over_ten',
         'is_na',
     ];
+
+
+    public function student(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    {
+        return $this->belongsTo(Student::class);
+    }
+
+    public function course(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    {
+        return $this->belongsTo(Course::class);
+    }
 }

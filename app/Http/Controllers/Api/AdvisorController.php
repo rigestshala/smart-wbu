@@ -11,22 +11,24 @@ class AdvisorController extends Controller
 {
     public function getPrograms()
     {
-        return StudyProgram::query()
+        return StudyProgram::query()->active()
             ->with('department')
+            ->orderBy('type')
             ->get()
-            ->map(fn ($sp) => collect($sp->only('id', 'name'))
-                ->put('department_name', $sp->department->name));
+            ->map(fn ($sp) => collect($sp)->put('students_without_advisor', $sp->students_without_advisor->count()));
+            // ->map(fn ($sp) => collect($sp->only('id', 'name'))
+            //     ->put('department_name', $sp->department->name));
     }
 
     public function getProgramLecturers(StudyProgram $program)
     {
         return $program
             ->department
-            ->schoolUnit
+            ->academicSchoolUnit
             ->appointments()
-            ->where('personnel_role_id', 19)
+            ->lecturers()
+            ->active()
             ->get()
-            ->filter(fn ($a) => $a->isActive)
             ->map(fn ($a) => $a->personnel->only(['id', 'fullname', 'photo']))
             ->unique('id')
             ->values();
@@ -34,24 +36,29 @@ class AdvisorController extends Controller
 
     public function getProgramStudents(StudyProgram $program)
     {
-        return $program
-            ->students()
-            ->where('status', 'ongoing')
+        return $program->students()
+            ->ongoing()
+            ->orderByDesc('reg_date')
             ->get()
             ->map(fn ($s) => collect($s->only('id', 'number', 'fullname', 'email', 'reg_date', 'photo'))
-                ->put('advisor', $s->advisor->personnel->only('id', 'fullname')));
+                ->put('advisor', $s->advisor?->personnel?->only('id', 'fullname')));
     }
 
     public function store(Request $request)
     {
         $data = collect($request->all());
 
-        $students = $data->pluck('student_id');
+        // Filter out entries with personnel_id 0 or null
+        $filteredData = $data->filter(function ($item) {
+            return $item['personnel_id'] !== 0 && $item['personnel_id'] !== null;
+        });
+
+        $students = $filteredData->pluck('student_id');
         StudentAdvisor::whereIn('student_id', $students)->update(['deleted_at' => now()]);
 
-        $data->each(fn ($s) => StudentAdvisor::create($s));
+        $filteredData->each(fn ($s) => StudentAdvisor::create($s));
 
-        // return StudentAdvisor::upsert($data, ['student_id', 'deleted_at'], ['personnel_id'])->toSql();
-        return redirect()->back()->with('status', 'Student advisors update sucessfully!');
+        return redirect()->back()->with('status', 'Student advisors updated successfully!');
     }
+
 }

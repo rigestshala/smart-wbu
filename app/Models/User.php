@@ -124,5 +124,20 @@ class User extends Authenticatable
     {
         return $this->hasOne(StudentSuspendedMessage::class)->whereNull('deleted_at');
     }
+
+
+   /**
+     * Determine if the person is a bachelor student.
+     *
+     * @return bool
+     */
+    public function getIsBachelorAttribute()
+    {
+        if ($this->person_type === "App\Models\Student" && optional($this->person?->studyProgram)->type === 'bachelor') {
+            return true;
+        }
+        return false;
+    }
+
     
 }

@@ -240,9 +240,15 @@ Route::middleware(['auth'])->group(function () {
 
 Auth::routes(['register' => false]);
 
-Route::middleware([])->group(function () {
-  Route::view('/impersonate', 'impersonate')->name('impersonate');
+Route::middleware(['admin'])->group(function () {
+  Route::get('/impersonate', [AdminController::class, 'impersonationOptions'])->name('impersonation.options');
   Route::post('/impersonate', [AdminController::class, 'impersonate'])->name('impersonate');
+  Route::get('/additionals', [AdminController::class, 'additionals'])->name('additionals.index');
+  Route::get('/additionals/create', [AdminController::class, 'createAdditionals'])->name('additionals.create');
+  Route::post('/additionals/store', [AdminController::class, 'storeAdditional'])->name('additionals.store');
+  Route::delete('/additionals/{finalGrade}/delete', [AdminController::class, 'deleteAdditional'])->name('additionals.delete');
+  Route::post('/get-student-courses', [AdminController::class, 'getStudentCourses']);
+  Route::post('/get-letter-grade', [AdminController::class, 'getLetterGrade']);
 });
 
 Route::get('google', function (GoogleService $googleService) {

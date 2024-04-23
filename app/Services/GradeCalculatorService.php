@@ -110,7 +110,7 @@ class GradeCalculatorService
                 if ($hasGrade && is_null($student['overall']['grade_letter'])) {
                     $student['overall']['points'] = number_format($totalPoints, 2, '.', '');
                     $student['overall']['grade_letter'] = EvaluationSystem::pointsToLetter($totalPoints, $s);
-                    //TODO: $student['overall']['grade_over_four'] = EvaluationSystem::pointsToLetter($totalPoints, $s); 
+                    //TODO: $student['overall']['grade_over_four'] = EvaluationSystem::overfour($totalPoints, $s); 
                 }
 
             }
