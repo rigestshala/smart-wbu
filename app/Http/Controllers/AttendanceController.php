@@ -24,10 +24,21 @@ class AttendanceController extends Controller
         if($courseLevel === 'master'){
             $weeks = $semeseter->weeks()->where('type', 'master')->get();
         }
+        
+        $hourTypes = [];
+        if ($course->lecture_hour_per_week > 0) {
+            $hourTypes[] = 'lecture';
+        }
+        if ($course->seminar_hour_per_week > 0) {
+            $hourTypes[] = 'seminar';
+        }
+        if ($course->lab_hour_per_week > 0) {
+            $hourTypes[] = 'lab';
+        }
 
         $currentDate = Carbon::now();
 
-        return view('courses.attendance.index', compact('course', 'weeks', 'currentDate'));
+        return view('courses.attendance.index', compact('course', 'weeks', 'currentDate', 'hourTypes'));
     }
 
     public function show(Course $course, SemesterWeek $week, StudyProgram $studyProgram = null)

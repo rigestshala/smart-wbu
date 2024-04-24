@@ -45,17 +45,16 @@
                   <tr>
                     <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Week No.</th>
                     <th scope="col" class="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-6">Dates</th>
-                    @if ($course->lecture_hour_per_week > 0) 
-                      <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Lecture</th>
-                    @endif
-                    @if ($course->seminar_hour_per_week > 0) 
-                      <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Seminar</th>
-                    @endif
-                    @if ($course->lab_hour_per_week > 0) 
-                      <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Lab</th>
+                    @foreach ($hourTypes as $hourType)
+                      <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">{{ ucFirst($hourType) }}</th>
+                    @endforeach
+                    @if (count($hourTypes) > 1)
+                        <th scope="col" class="px-3 py-3.5 text-center text-sm font-semibold text-gray-900">
+                          {{ implode(' & ', array_map('ucfirst', $hourTypes)) }}
+                        </th>
                     @endif
                     <th scope="col" class="relative py-3.5 pl-3 pr-4 sm:pr-6">
-                      <span class="sr-only">Edit</span>
+                      <span class="sr-only"></span>
                     </th>
                   </tr>
                 </thead>
@@ -71,29 +70,20 @@
                       <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm sm:pl-6">
                         <div class="font-base text-gray-900"> from <span class="font-medium">{{ $week->start_date->format('d-m-Y') }}</span> to <span class="font-medium">{{ $week->end_date->format('d-m-Y') }}</span></div>
                       </td>
-                      @if ($course->lecture_hour_per_week > 0) 
+                      @foreach ($hourTypes as $hourType)
                         <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
                           <div class="hover:cursor-pointer">
-                            <a href="{{ route('print.courseAttendanceList', [$course->id, 'lecture']) }}" target="blank">
-                              @svg('icons/pdf', 'h-6 w-6')
+                            <a href="{{ route('print.courseAttendanceList', [$course->id, $hourType]) }}" target="blank">
+                                @svg('icons/pdf', 'h-6 w-6 text-blue-500')
                             </a>
                           </div>
                         </td>
-                      @endif
-                      @if ($course->seminar_hour_per_week > 0) 
-                        <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
+                      @endforeach
+                      @if (count($hourTypes) > 1)
+                        <td class="whitespace-nowrap text-center pl-3 py-4 text-sm text-gray-500 flex justify-center items-center">
                           <div class="hover:cursor-pointer">
-                            <a href="{{ route('print.courseAttendanceList', [$course->id, 'seminar']) }}" target="blank">
-                              @svg('icons/pdf', 'h-6 w-6')
-                            </a>
-                          </div>
-                        </td>
-                      @endif
-                      @if ($course->lab_hour_per_week > 0) 
-                        <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
-                          <div class="hover:cursor-pointer">
-                            <a href="{{ route('print.courseAttendanceList', [$course->id, 'lab']) }}" target="blank">
-                              @svg('icons/pdf', 'h-6 w-6')
+                            <a href="{{ route('print.courseAttendanceListCombined', $course->id) }}" target="blank">
+                              <img src="{{ asset('images/sheet.png') }}" alt="img" class="h-6 w-6"> 
                             </a>
                           </div>
                         </td>

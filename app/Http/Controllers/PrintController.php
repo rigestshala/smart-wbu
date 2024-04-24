@@ -162,6 +162,69 @@ class PrintController extends Controller
         return $mpdf->stream();
     }
 
+    public function combinedCourseAttendanceList(Course $course)
+    {
+        App::setLocale('sq');
+
+        $department = $course->version->curriculaVersions()->first()->studyProgram->department;
+
+        $facultyName = $department->faculty->name;
+
+        $departmentName = $department->name;
+
+        $semester = app('currentSemester');
+
+        $semesterName = $semester->name;
+
+        $academicYear = $semester->academicYear->name;
+
+        
+        $hourTypes = [];
+
+        // Check and include hour types with more than 0 hours per week
+        if ($course->lecture_hour_per_week > 0) {
+            $hourTypes[] = [
+                'name' => $course->lecture_hour_per_week > 1 ? 'leksione' : 'leksion',
+                'name_en' => $course->lecture_hour_per_week > 1 ? 'lectures' : 'lecture',
+                'hours' => ceil($course->lecture_hour_per_week),
+            ];
+        }
+    
+        if ($course->seminar_hour_per_week > 0) {
+            $hourTypes[] = [
+                'name' => $course->seminar_hour_per_week > 1 ? 'seminare' : 'seminar',
+                'name_en' => $course->seminar_hour_per_week > 1 ? 'seminars' : 'seminar',
+                'hours' => ceil($course->seminar_hour_per_week),
+            ];
+        }
+    
+        if ($course->lab_hour_per_week > 0) {
+            $hourTypes[] = [
+                'name' => $course->lab_hour_per_week > 1 ? 'laboratore' : 'laborator',
+                'name_en' => $course->lab_hour_per_week > 1 ? 'laborators' : 'laborator',
+                'hours' => ceil($course->lab_hour_per_week),
+            ];
+        }
+    
+        $hourCount = array_sum(array_column($hourTypes, 'hours'));
+
+        $mpdf = Pdf::loadView(
+            'print.courses.attendance_list_combined',[],
+            compact(
+                'course',
+                'facultyName',
+                'departmentName',
+                'semesterName',
+                'academicYear',
+                'hourCount',
+                'hourTypes'
+            ),
+            ['format' => 'A4-L', 'margin_top' => 20, 'margin_bottom' => 20]
+        );
+
+        return $mpdf->stream();
+    }
+
     public function examAttendanceList(Course $course, CourseExam $exam)
     {
         App::setLocale('sq');

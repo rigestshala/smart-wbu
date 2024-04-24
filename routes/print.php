@@ -11,7 +11,9 @@ Route::get('student/{student}/course/descriptions/{lang}', [PrintController::cla
 
 Route::get('student/{student}/progress/report', [PrintController::class, 'progressReport'])->name('print.progressReport');
 
-Route::get('/{course}/{docType}/attendance-list', [PrintController::class, 'courseAttendanceList'])->name('print.courseAttendanceList');
+Route::get('course/{course}/{docType}/attendance-list', [PrintController::class, 'courseAttendanceList'])->name('print.courseAttendanceList');
+
+Route::get('course/{course}/attendance-list', [PrintController::class, 'combinedCourseAttendanceList'])->name('print.courseAttendanceListCombined');
 
 Route::get('course/{course}/exam/{exam}/attendance-list', [PrintController::class, 'examAttendanceList'])->name('print.examAttendanceList');
 
