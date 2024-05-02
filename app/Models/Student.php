@@ -297,6 +297,13 @@ class Student extends Model
     {
         return $this->hasOne(StudentTermination::class);
     }
+    /**
+     * The transcripts that belong to the student.
+     */
+    public function transcripts(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(StudentTranscript::class);
+    }
 
     public function advisor(): \Illuminate\Database\Eloquent\Relations\HasOne
     {
@@ -471,6 +478,12 @@ class Student extends Model
             ->where('study_program_id', $this->study_program_id)->pluck('language_id');
 
         return Language::whereIn('id', $studentProgramLangIds)->get();
+    }
+
+    public function getProgramLanguagesAttribute()
+    {
+        $curriculaStartYear = $this->curriculum->start_year;
+        return $this->studyProgram->languages()->wherePivot('start_year', '<=', $curriculaStartYear)->get();
     }
 
 

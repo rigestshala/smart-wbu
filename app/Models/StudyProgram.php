@@ -47,7 +47,7 @@ class StudyProgram extends Model
      */
     public function languages()
     {
-        return $this->belongsToMany(Language::class, 'study_program_languages', 'study_program_id', 'language_id');
+        return $this->belongsToMany(Language::class, 'study_program_languages', 'study_program_id', 'language_id')->withPivot('start_year');
     }
 
     /**

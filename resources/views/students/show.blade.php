@@ -108,7 +108,7 @@
                                 <div>@svg('icons/pdf', 'h-6 w-6')</div>
                                 <a href="{{ route('print.courseDesc', ['student' => $student, 'lang' => 'sq']) }}" target="blank" class="text-gray-600 font-normal text-sm hover:text-blue-500">Course Description List - Shqip</a>
                             </div>
-                            <div class="flex items-center space-x-2 mb-2.5">
+                            {{-- <div class="flex items-center space-x-2 mb-2.5">
                                 <div>@svg('icons/pdf', 'h-6 w-6')</div>
                                 @if ($student->status === 'graduated')
                                   @if ($student->graduation->graduation_date < '2021-01-01')
@@ -128,12 +128,12 @@
                                   @else --}}
                                     <a href="https://bis.staging.beder.edu.al/student/{{ $student->number }}/transcript_kalsdjfoiqwjfoiqjwfoskaflj/final/download/sq" class="text-gray-600 font-normal text-sm hover:text-blue-500">Transcript - Shqip (Official)</a>
                                   {{-- @endif --}}
-                                @endif
-                            </div>
-                            {{-- <div class="flex items-center space-x-2 mb-2.5">
+                                {{-- @endif
+                            </div> --}} 
+                            <div class="flex items-center space-x-2 mb-2.5">
                                 <div>@svg('icons/pdf', 'h-6 w-6')</div>
-                                <a href="#" class="text-gray-600 font-normal text-sm hover:text-blue-500">Transcript - Shqip</a>
-                            </div> --}}
+                                <a href="{{ route('print.transcript', ['student' => $student, 'lang' => 'sq']) }}" class="text-gray-600 font-normal text-sm hover:text-blue-500">Transcript - Shqip jhefjgwe</a>
+                            </div>
                             <div class="flex items-center space-x-2 mb-2.5">
                                 <div>@svg('icons/pdf', 'h-6 w-6')</div>
                                 <a class="text-gray-600 font-normal text-sm hover:text-blue-500 hover:cursor-pointer" target="blank"
@@ -333,9 +333,10 @@
                     <p class="text-gray-600 text-sm w-full sm:w-2/3">{{ $student->studyProgram->name }}</p>
                   </div>
                   <div class="flex flex-col sm:flex-row items-center border-b border-gray-200 mb-2">
-                    <p class="text-gray-700 font-medium text-sm w-full sm:w-1/3">Program's Language(s) of Study<span class="float-right pr-1 hidden sm:block">: </span></p>
+                    <p class="text-gray-700 font-medium text-sm w-full sm:w-1/3">Program Language(s)<span class="float-right pr-1 hidden sm:block">: </span></p>
                     <p class="text-gray-600 text-sm w-full sm:w-2/3">
-                      {{-- {{ $student->program_langs->map(fn($lang) => $lang->name)->join(', ') }} --}}
+                      {{ $student->program_languages->map(fn($lang) => $lang->name)->join(', ') }}
+                      {{-- {{ $student->program_languages }} --}}
                     </p>
                   </div>
                   <div class="flex flex-col sm:flex-row items-center border-b border-gray-200 mb-2">
