@@ -39,6 +39,17 @@ class StudyProgramController extends Controller
         return view('curricula.program_courses',
             compact('semester_count', 'semesterCourses', 'semesters', 'studyProgram'));
     }
+
+    public function showCurriculaCoursesJson($lang, StudyProgram $studyProgram){
+        return [
+            'program_name' => $studyProgram->name,
+            'curriculums' => $studyProgram->curriculums->mapWithKeys(function($c) {
+                return [$c->start_year => $c->courses->sortBy('code')->groupBy('pivot.semester')];
+            })
+        ];
+
+    }
+
     public function showCourseHistory($lang, StudyProgram $studyProgram, CourseDefinitionVersion $courseVersion){
 
         $courses = Course::where('version_id', $courseVersion->id)->whereHas('students')->orderByDesc('id')->limit(5)->get();

@@ -4,8 +4,8 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\AdmissionApplicationController;
 use App\Http\Controllers\Api\AdvisorController;
 use App\Http\Controllers\StudentExamGradeController;
+use App\Http\Controllers\StudyProgramController;
 use App\Models\Course;
-use App\Models\StudyProgram;
 use Illuminate\Support\Facades\DB;
 
 /*
@@ -20,6 +20,8 @@ use Illuminate\Support\Facades\DB;
 */
 //admission routes
 Route::get('programs', [AdmissionApplicationController::class, 'getPrograms']);
+
+Route::get('/{lang}/study-program/{studyProgram}/curriculums', [StudyProgramController::class, 'showCurriculaCoursesJson']);
 
 Route::post('apliko', [AdmissionApplicationController::class, 'createApplication']);
 
