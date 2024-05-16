@@ -108,7 +108,7 @@
                                 <div>@svg('icons/pdf', 'h-6 w-6')</div>
                                 <a href="{{ route('print.courseDesc', ['student' => $student, 'lang' => 'sq']) }}" target="blank" class="text-gray-600 font-normal text-sm hover:text-blue-500">Course Description List - Shqip</a>
                             </div>
-                            {{-- <div class="flex items-center space-x-2 mb-2.5">
+                            <div class="flex items-center space-x-2 mb-2.5">
                                 <div>@svg('icons/pdf', 'h-6 w-6')</div>
                                 @if ($student->status === 'graduated')
                                   @if ($student->graduation->graduation_date < '2021-01-01')
@@ -123,17 +123,17 @@
                                     <a href="https://bis.staging.beder.edu.al/student/{{ $student->number }}/transcript_kalsdjfoiqwjfoiqjwfoskaflj/final/download/sq" class="text-gray-600 font-normal text-sm hover:text-blue-500">Transcript - Shqip (Official)</a>
                                   @endif
                                 @else
-                                  {{-- @if ($student->reg_date < '2021-01-01')
+                                  @if ($student->reg_date < '2021-01-01')
                                     <a href="https://bis.beder.edu.al/student_affairs?action=print_official_transcript_dkfoiauweroiqjofivsaoiojoqfq&lang=sh&student_id={{ $student->id }}" class="text-gray-600 font-normal text-sm hover:text-blue-500">Transcript - Shqip (Official)</a>
-                                  @else --}}
+                                  @else
                                     <a href="https://bis.staging.beder.edu.al/student/{{ $student->number }}/transcript_kalsdjfoiqwjfoiqjwfoskaflj/final/download/sq" class="text-gray-600 font-normal text-sm hover:text-blue-500">Transcript - Shqip (Official)</a>
-                                  {{-- @endif --}}
-                                {{-- @endif
-                            </div> --}} 
-                            <div class="flex items-center space-x-2 mb-2.5">
+                                  @endif
+                                @endif
+                            </div>
+                            {{-- <div class="flex items-center space-x-2 mb-2.5">
                                 <div>@svg('icons/pdf', 'h-6 w-6')</div>
                                 <a href="{{ route('print.transcript', ['student' => $student, 'lang' => 'sq']) }}" class="text-gray-600 font-normal text-sm hover:text-blue-500">Transcript - Shqip jhefjgwe</a>
-                            </div>
+                            </div> --}}
                             <div class="flex items-center space-x-2 mb-2.5">
                                 <div>@svg('icons/pdf', 'h-6 w-6')</div>
                                 <a class="text-gray-600 font-normal text-sm hover:text-blue-500 hover:cursor-pointer" target="blank"
