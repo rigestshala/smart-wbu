@@ -56,9 +56,9 @@ class Handler extends ExceptionHandler
             return redirect()->route('login')->withError('Too long without activity - Session Expired');
         }
 
-        if ($exception instanceof \Symfony\Component\HttpKernel\Exception\HttpException) {
-            return response()->view('custom.maintenance');
-        }
+        // if ($exception instanceof \Symfony\Component\HttpKernel\Exception\HttpException) {
+        //     return response()->view('custom.maintenance');
+        // }
 
         return parent::render($request, $exception);
     }

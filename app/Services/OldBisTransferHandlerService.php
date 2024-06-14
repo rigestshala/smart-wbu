@@ -36,6 +36,7 @@ use App\ConnectorsInv\CourseReferenceConnectorInv;
 use App\ConnectorsInv\CourseAttendanceConnectorInv;
 use App\ConnectorsInv\CourseAttendanceDetailConnectorInv;
 use App\ConnectorsInv\StudentExamGradeConnectorInv;
+use App\ConnectorsInv\StudentFinalGradeConnectorInv;
 use Illuminate\Support\Facades\DB;
 
 class OldBisTransferHandlerService
@@ -78,6 +79,7 @@ class OldBisTransferHandlerService
         'course_textbooks',
         'course_references',
         'student_exam_grades',
+        'student_final_grades',
         // 'course_attendances',
         // 'course_attendance_details',
     ];
@@ -235,6 +237,8 @@ class OldBisTransferHandlerService
                 return CourseAttendanceDetailConnectorInv::class;
             case 'student_exam_grades':
                 return StudentExamGradeConnectorInv::class;
+            case 'student_final_grades':
+                return StudentFinalGradeConnectorInv::class;
         }
     }
 

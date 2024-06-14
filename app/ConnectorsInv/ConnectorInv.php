@@ -177,4 +177,14 @@ abstract class ConnectorInv
             ($type == 'lab' ? 5 :
             ($type == 'final' ? 6 : 7)))))];
     }
+
+    protected function convertToInteger($column)
+    {
+        return [$column, fn ($semester) => number_format(floatval($semester), 1, '.', '')];
+    }
+
+    protected function finalGradeCourseType($column)
+    {
+        return [$column, fn ($type) => $type == 'normal' ? 1 : ($type == 'deficiency' ? 2 : 3)];
+    }
 }
