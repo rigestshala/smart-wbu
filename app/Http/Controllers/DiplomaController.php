@@ -178,6 +178,17 @@ class DiplomaController extends Controller
 
             27 => 'BE4816231781', //'Bachelor në Shkenca Kompjuterike'
             36 => 'BE2135231778', //'Program 2-Vjeçar në Multimedia dhe Dizajn Grafik'
+
+            41 => 'BE1457242070', //Master Profesional në Mësuesi, Gjuhë Angleze / Profili Mësues për Arsimin e Mesëm të Lartë
+            42 => 'BE1457242071', //Master Profesional në Mësuesi, Gjuhë Angleze / Profili Mësues për Arsimin e Mesëm të Ulët
+            31 => 'BE2217242072', //Master i Shkencave në Shkenca Islame
+            37 => 'BE2217242073', //Master i Shkencave në Studime Religjioze / Profili Dialogu Ndërfetar
+            40 => 'BE2217242074', //Master i Shkencave në Studime Religjioze / Profili Lidershipi Fetar
+            39 => 'BE2217242075', //Master i Shkencave në Studime Religjioze / Profili Edukim Fetar
+            38 => 'BE4817242076', //Master i Shkencave në Shkenca Kompjuterike
+            35 => 'BE4825242077', //Program 2-Vjeçar Programim në Web
+            45 => 'BE0007242045', //Formim Psiko-Pedagogjik
+            
         ];
 
         return collect($map)->get($programId);
