@@ -6,7 +6,7 @@ use App\Http\Controllers\PrintController;
 Route::get('student/{student}/contract/{lang}', [PrintController::class, 'studentContract'])->where('lang', 'sq|en')->name('print.contract');
 Route::get('student/certificate/{student}/{lang}', [PrintController::class, 'studentCertificate'])->where('lang', 'sq|en')->name('print.certificate');
 Route::get('student/{student}/termination-document/{lang}', [PrintController::class, 'terminationDocument'])->where('lang', 'sq|en')->name('print.termination.document');
-Route::get('student/{student}/graduation-certificate', [PrintController::class, 'graduationCertificate'])->name('print.graduationCertificate');
+Route::get('student/{student}/graduation-certificate/{lang}', [PrintController::class, 'graduationCertificate'])->name('print.graduationCertificate');
 Route::get('student/{student}/course/descriptions/{lang}', [PrintController::class, 'studentCourseDesc'])->where('lang', 'sq|en')->name('print.courseDesc');
 
 Route::get('student/{student}/progress/report', [PrintController::class, 'progressReport'])->name('print.progressReport');

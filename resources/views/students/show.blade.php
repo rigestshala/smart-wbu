@@ -237,8 +237,9 @@
                 <div class="px-6 py-4">
                     <div class="border-b border-gray-300 text-gray-500 font-medium text-sm mb-4">Transfer</div>
                     <ul class="list-disc">
-                        <li class="ml-5 text-red-800"><a href="#" class="text-gray-600 font-normal text-sm hover:text-blue-500">Update Transfer Data
-                        </a></li>
+                        <li class="ml-5 text-red-800">
+                          <a href="{{ route('student.transfer.create', $student) }}" class="text-gray-600 font-normal text-sm hover:text-blue-500">Update Transfer Data</a>
+                        </li>
                     </ul>
                 </div>
             </div>
@@ -662,11 +663,25 @@
                       <div class="flex w-16 flex-shrink-0 items-center justify-center bg-yellow-500 rounded-l-md text-sm font-medium text-white">ALB</div>
                       <div class="flex flex-1 items-center justify-between truncate rounded-r-md border-b border-r border-t border-gray-200 bg-white">
                         <div class="flex-1 truncate px-4 py-2 text-sm">
-                          <a href="{{ route('print.graduationCertificate', $student) }}" class="font-medium text-gray-900 hover:text-gray-600">Graduation Certificate (Albanian)</a>
+                          <a href="{{ route('print.graduationCertificate', ['student' => $student, 'lang' => 'en']) }}" class="font-medium text-gray-900 hover:text-gray-600">Graduation Certificate (English)</a>
                           <p class="text-gray-500">Not Downloaded</p>
                         </div>
                         <div class="flex-shrink-0 pr-2">
-                          <a href="{{ route('print.graduationCertificate', $student) }}" class="inline-flex h-8 w-8 border-2 border-gray-300 items-center justify-center rounded-full bg-transparent bg-white text-gray-400 hover:text-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-none">
+                          <a href="{{ route('print.graduationCertificate', ['student' => $student, 'lang' => 'en']) }}" class="inline-flex h-8 w-8 border-2 border-gray-300 items-center justify-center rounded-full bg-transparent bg-white text-gray-400 hover:text-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-none">
+                            @svg('icons/arrow-down-circle', 'h-5 w-5')
+                          </a>
+                        </div>
+                      </div>
+                    </li>
+                    <li class="col-span-1 flex rounded-md shadow-sm">
+                      <div class="flex w-16 flex-shrink-0 items-center justify-center bg-yellow-500 rounded-l-md text-sm font-medium text-white">ALB</div>
+                      <div class="flex flex-1 items-center justify-between truncate rounded-r-md border-b border-r border-t border-gray-200 bg-white">
+                        <div class="flex-1 truncate px-4 py-2 text-sm">
+                          <a href="{{ route('print.graduationCertificate', ['student' => $student, 'lang' => 'sq']) }}" class="font-medium text-gray-900 hover:text-gray-600">Graduation Certificate (Albanian)</a>
+                          <p class="text-gray-500">Not Downloaded</p>
+                        </div>
+                        <div class="flex-shrink-0 pr-2">
+                          <a href="{{ route('print.graduationCertificate', ['student' => $student, 'lang' => 'sq']) }}" class="inline-flex h-8 w-8 border-2 border-gray-300 items-center justify-center rounded-full bg-transparent bg-white text-gray-400 hover:text-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-none">
                             @svg('icons/arrow-down-circle', 'h-5 w-5')
                           </a>
                         </div>

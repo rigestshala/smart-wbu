@@ -390,17 +390,33 @@ class PrintController extends Controller
         return $mpdf->download($fileName);
     }
 
-    public function graduationCertificate(Student $student)
+    public function graduationCertificate(Student $student, $locale)
     {
         if($student->status == 'terminated'){
             echo '<h2>Student is terminated!</h2>';
             die();
         }
 
+        App::setLocale($locale);
+
         $fileName = $student->fullname . '_graduation_certificate.pdf';
 
-        $mpdf = Pdf::loadView('print.student_affairs.graduation.certificate', compact('student', 'fileName'));
+        if ($locale === 'sq') {
+            $fileName = $student->fullname . '_vertetim_diplomimi.pdf';
+        }
 
-        return $mpdf->download($fileName);
+        $diplomaOrCertificate = $student->study_program_id != 45
+            ? trans('graduation_certificate.diploma')
+            : trans('graduation_certificate.certificate');
+
+        $translatedText = trans('graduation_certificate.text', [
+            'study_program' => $student->studyProgram->name,
+            'graduation_date' => $student->graduation->graduation_date->format('d.m.Y'),
+            'diploma_or_certificate' => $diplomaOrCertificate
+        ]);
+
+        $mpdf = Pdf::loadView('print.student_affairs.graduation.certificate', compact('student', 'fileName', 'translatedText'));
+
+        return $mpdf->stream();//$mpdf->download($fileName);
     }
 }

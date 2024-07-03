@@ -3,7 +3,7 @@
 return [
     "office" => "the registrar's office",
     "title" => "student certificate",
-    "prot_no" => "prot .no",
+    "prot_no" => "prot. no",
     "city" => "tirana,",
     "name" => "name",
     "surname" => "surname",
@@ -23,6 +23,6 @@ return [
                     <em> :study_program</em>. (:study_program_ects ECTS). 
                 </p>
                 <p>The student is attending full time studies on :academic_year academic year. </p>
-                <p>This statement is issued upon the student's request to be used wherever deemed necessary </p>",
+                <p>This statement is issued upon the student's request to be used wherever deemed necessary. </p>",
     "office_employer_role" => "Head of Registrar’s Office"
 ];
