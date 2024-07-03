@@ -103,26 +103,26 @@ div.sign strong {
 <body>
 <div class="container">
 
-    <h1>ZYRA E SEKRETARISË MËSIMORE</h1>
+    <h1>{{ Str::upper( trans('graduation_certificate.office') ) }}</h1>
     
     <div class="head">
-        <div class="left">Nr. Prot : ________</div>
-        <div class="right">Tiranë, më ____ . ____ . _______</div>
+        <div class="left">{{ trans('graduation_certificate.prot_no') }} : ________</div>
+        <div class="right">{{ trans('graduation_certificate.city') }} ____ . ____ . _______</div>
     </div>
     
-    <h2 style="margin-bottom: 1cm;">VËRTETIM I PËRKOHSHËM DIPLOMIMI</h2>
+    <h2 style="margin-bottom: 1cm;">{{ Str::upper( trans('graduation_certificate.title') ) }}</h2>
 
     <table class="info" style="width: 100%;">
         <tr>
-            <th width="55%">Emri Mbiemri</th>
+            <th width="55%">{{  trans('graduation_certificate.name') }} {{  trans('graduation_certificate.surname') }}</th>
             <td width="45%">:  &nbsp;&nbsp; {{ $student->full_name }}</td>
         </tr>
         <tr>
-            <th>Atësia</th>
+            <th>{{ trans('graduation_certificate.father_name') }}</th>
             <td>: &nbsp;&nbsp; {{ $student->father_name }}</td>
         </tr>
         <tr>
-            <th>Datëlindja / Vendlindja</th>
+            <th>{{ trans('graduation_certificate.birthdate') }} {{trans('graduation_certificate.birthplace') }}</th>
             <td>: &nbsp;&nbsp;
                 {{ $student->birthdate->format('d.m.Y') }} / {{ $student->birthplace_city }}
             
@@ -133,65 +133,57 @@ div.sign strong {
         </tr>
         @if ($student->study_program_id != 45)  {{-- Not Psycho-Pedagogical Formation  --}}  
             <tr>
-                <th>Nr. i Matrikullimit</th>
+                <th>{{ trans('graduation_certificate.matriculation_no') }}</th>
                 <td>: &nbsp;&nbsp; {{ $student->matriculation_number }}</td>
             </tr>
         @endif
         <tr>
-            <th>Kohëzgjatja normale e programit të studimit</th>
+            <th>{{ trans('graduation_certificate.study_program_duration') }}</th>
             <td>: &nbsp;&nbsp; 
                 @if ($student->study_program_id != 45)  {{-- Not Psycho-Pedagogical Formation  --}}  
-                    {{ $student->studyProgram->ects_total / 60 }} Vite Akademike
+                    {{ $student->studyProgram->ects_total / 60 }} 
+                    @if (app()->getLocale() === 'en') Academic Years @else Vite Akademike @endif
                 @else
-                    1 Semestër
+                    1 @if (app()->getLocale() === 'en')  Semester @else Semestër @endif
                 @endif
             </td>
         </tr>
         <tr>
-            <th>Data e fillimit të studimeve</th>
+            <th>{{ trans('graduation_certificate.student_reg_date') }}</th>
             <td>: &nbsp;&nbsp; {{ $student->reg_date->format('d.m.Y') }}</td>
         </tr>
         <tr>
-            <th>Data e përfundimit të studimeve
+            <th>{{ trans('graduation_certificate.student_graduation_date') }}
                 @if ($student->study_program_id != 45)
                     @if ($student->studyProgram->type === 'bachelor')
-                        të Ciklit të Parë
+                        @if (app()->getLocale() === 'sq') të Ciklit të Parë  @endif
                     @else
-                        të Ciklit të Dytë
+                        @if (app()->getLocale() === 'sq') të Ciklit të Dytë  @endif
                     @endif
                 @endif
             </td>
             <td>: &nbsp;&nbsp; {{ $student->graduation->graduation_date->format('d.m.Y') }}</td>
         </tr>
         <tr>
-            <th>Forma e studimit</th>
-            <td>: &nbsp;&nbsp; Kohë e Plotë</td>
+            <th>{{ trans('graduation_certificate.form_of_study') }}</th>
+            <td>: &nbsp;&nbsp; @if (app()->getLocale() === 'en') Full Time @else Kohë e Plotë @endif</td>
         </tr>
     </table>
 
-    <p>
-        Dëshmohet se ka përfunduar me sukses studimet e programit <span style="text-transform: uppercase;">{{ $student->studyProgram->name }}</span>, në datën {{ $student->graduation->graduation_date->format('d.m.Y') }}
-        dhe fiton të gjitha të drejtat që burojnë prej tij.
-    </p>
-    <p>
-        Ky VËRTETIM I PËRKOHSHËM I DIPLOMIMIT është i vlefshëm deri në çastin e marrjes në dorëzim të @if ($student->study_program_id != 45) diplomës. @else certifikatës. @endif
-    </p>
-    <p style="padding-bottom: 2.5cm;">
-        Ky vërtetim lëshohet me kërkesën e të interesuarit.
-    </p>
+    {!! $translatedText !!}
 
     <table style="text-align: center; width: 100%;">
         <tr>
             <td width="50%;">
                 <div class="sign">
                     <strong>Gesjana KABA</strong><br/>
-                    Përgjegjëse pranë Zyrës së Sekretarisë Mësimore
+                    {{ trans('graduation_certificate.office_employer_role') }}
                 </div>
             </td>
             <td width="50%;">
                 <div class="sign">
                     <strong>Prof.Dr. Gjergji SINANI</strong><br/>
-                    Rektor
+                    {{ trans('graduation_certificate.rector') }}
                 </div>
             </td>
         </tr>
