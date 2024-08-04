@@ -16,7 +16,7 @@ class Curriculums extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function __invoke(StudyProgram $program)
+    public function __invoke(StudyProgram $program, $startYear = null)
     {
         $programId = $program->id;
         $authPerson = Auth::user()->person;
@@ -28,12 +28,11 @@ class Curriculums extends Controller
         $appointment = PersonnelAppointment::active()
             ->where('personnel_id', $authPerson->id)
             ->where('personnel_role_id', $depHeadRoleId)
-            ->first();
+            ->firstOrFail();
 
         $programs = $appointment->schoolUnit->department->studyPrograms;
 
-        $programExists = $programs->contains('id', $program->id);
-        if (!$programExists) {
+        if (!$programs->contains('id', $program->id)) {
             abort(403);
         }
 
@@ -41,8 +40,19 @@ class Curriculums extends Controller
         $semesters = range(1, $semester_count);
         $semesters[] = 0;
 
-        $semesterCourses = $program->curricula->courses->sortBy('code')->groupBy('pivot.semester');
+        $startYears = $program->curriculums()->orderByDesc('start_year')->pluck('start_year');
 
-        return view('personnel.department_head.curriculums', compact('program', 'programId', 'programs', 'semester_count', 'semesterCourses', 'semesters'));
+        $programCurriculum = $program->curricula;
+
+        if ($startYear) {
+            if ( !in_array($startYear, $startYears->toArray()) ) {
+                abort(403);
+            }
+            $programCurriculum = $program->curriculums()->where('start_year', $startYear)->first();
+        }
+
+        $semesterCourses = $programCurriculum->courses->sortBy('code')->groupBy('pivot.semester');
+
+        return view('personnel.department_head.curriculums', compact('program', 'programId', 'programs', 'semester_count', 'semesterCourses', 'semesters', 'startYears', 'startYear'));
     }
 }
