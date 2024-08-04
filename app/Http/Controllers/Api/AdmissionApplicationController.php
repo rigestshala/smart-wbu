@@ -98,11 +98,11 @@ class AdmissionApplicationController extends Controller
         $application->save();
 
         // Dispatch the job to send the new application received email
-        SendNewApplicationEmail::dispatch($application);
+        // SendNewApplicationEmail::dispatch($application);
 
-        if ($request->input('visit')) {
-            SendStudentVisitRequestEmail::dispatch($application);
-        }
+        // if ($request->input('visit')) {
+        //     SendStudentVisitRequestEmail::dispatch($application);
+        // }
 
         $program_ids = $request->input('program_ids');
         $application->admissionStudyPrograms()->attach($program_ids);
@@ -110,11 +110,48 @@ class AdmissionApplicationController extends Controller
         $scholarship_ids = $request->input('scholarship_ids');
         $application->admissionScholarships()->attach($scholarship_ids);
 
-        if ($application->scholarships) {
-            SendScholarshipApplicationEmail::dispatch($application);
-        }
+        // if ($application->scholarships) {
+        //     SendScholarshipApplicationEmail::dispatch($application);
+        // }
 
-        SendAdmissionConfirmationEmail::dispatch($application, $application->studyPrograms, $application->scholarships);
+        // SendAdmissionConfirmationEmail::dispatch($application, $application->studyPrograms, $application->scholarships);
+
+        return response()->json(['success' => 'Aplikimi u krye me sukses!']);
+    }
+
+
+    public function createApplicationFromNewWeb(Request $request)
+    {
+        $validationRules = [
+            'firstName' => 'required|min:1|max:100',
+            'lastName' => 'required|min:1|max:100',
+            'city' => 'nullable|min:1|max:100',
+            'school' => 'required|min:1|max:100',
+            'average' => 'required|numeric|min:0|max:100',
+            'selectedPrograms' => 'required|array|min:1',
+            'phone' => 'required|min:1|max:20',
+            'email' => 'required|email',
+        ];
+
+        // Validate the request
+        $validatedData = $request->validate($validationRules);
+
+        // Capitalize the first letter of the name, surname, and city
+        $validatedData['name'] = ucfirst($validatedData['firstName']);
+        $validatedData['surname'] = ucfirst($validatedData['lastName']);
+        $validatedData['city'] = ucfirst($validatedData['city'] ?? '');
+        $validatedData['is_albanian'] = !$validatedData['isForeigner'];
+
+        // Create the application
+        $application = new AdmissionApplication($validatedData);
+        $application->status = 'waiting'; // only for search index purposes
+        $application->save();
+
+        // Dispatch the job to send the new application received email
+        // SendNewApplicationEmail::dispatch($application);
+
+        $program_ids = $validatedData['selectedPrograms'];
+        $application->admissionStudyPrograms()->attach($program_ids);
 
         return response()->json(['success' => 'Aplikimi u krye me sukses!']);
     }

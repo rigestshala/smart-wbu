@@ -9,8 +9,8 @@
                 <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Average</th>
                 <th scope="col" class="hidden px-3 py-3.5 text-left text-sm font-semibold text-gray-900 sm:table-cell">Status</th>
                 <th scope="col" class="hidden py-3.5 text-left text-sm font-semibold text-gray-900 sm:table-cell">Date</th>
-                <th scope="col" class="relative py-3.5 pl-3 pr-4 sm:pr-6">
-                <span class="sr-only">Edit</span>
+                <th scope="col" class="relative">
+                    <span class="bg-gray-100 text-gray-800 text-xs font-medium me-2 px-2.5 py-0.5 rounded dark:bg-gray-700 dark:text-gray-300">{{ $applications->total() }}</span>
                 </th>
             </tr>
             </thead>
@@ -136,7 +136,7 @@
                     </svg>
                     </dt>
                     <dd class="text-sm leading-6 text-gray-500">
-                    <time datetime="2023-01-31">{{ \Carbon\Carbon::parse(`applicant.created_at`)->format('d-m-Y') }}</time>
+                        <time datetime="2023-01-31" x-text="applicant.created_at"></time>
                     </dd>
                 </div>
                 <div class="mt-2 flex w-full flex-none gap-x-4 px-2">

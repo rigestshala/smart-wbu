@@ -1,4 +1,4 @@
-<x-card title="Scholarship">
+{{-- <x-card title="Scholarship">
     @php
         $scholarships = App\Models\Scholarship::active()->orderByDesc('percentage')->get();
     @endphp
@@ -52,4 +52,4 @@
             </div>
         </div>
     </div>
-</x-card>
+</x-card> --}}

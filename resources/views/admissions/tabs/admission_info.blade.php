@@ -1,5 +1,5 @@
 <x-card title="Admission Info">
-    @php
+    {{-- @php
         $studyProgramOptions = $studyPrograms->map( fn($p) => ['key' => $p->id, 'label' => $p->name ]);
     @endphp
     <x-admissions-inputs::select-input 
@@ -8,7 +8,7 @@
         :value="$application->study_program_id"
         :options="$studyProgramOptions"
         placeholder="Select program">
-    </x-admissions-inputs::select-input>
+    </x-admissions-inputs::select-input> --}}
     
     <div class="flex flex-col items-center md:flex-row border-b border-gray-200 py-1 my-1 px-2">
         <div class="w-1/4 font-semibold text-sm mx-2 my-2 text-gray-600">Graduated From Beder?</div>

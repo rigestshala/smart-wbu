@@ -98,13 +98,14 @@ $elements = [
             'university.matriculation_no',
         ]
     ],
-    'scholarship' =>[
-        'label' => 'Scholarship',
+    'program_and_scholarship' =>[
+        'label' => 'Program & Scholarship',
         'icon' => 'money',
         'fields' => [
-            'discount_percent',
+            'study_program_id',
             'scholarship_id',
             'scholarship_percent',
+            'scholarship_amount',
         ]
     ],
     'admission_info' =>[

@@ -19,6 +19,7 @@ class AdmissionApplication extends Model
         'school',
         'average',
         'phone',
+        'is_albanian',
         'email',
         'status',
         'visit',
@@ -65,7 +66,9 @@ class AdmissionApplication extends Model
     {
         return
         array_merge(
-            $this->only('id', 'name', 'surname', 'email', 'city', 'school', 'status'),
+            $this->only('id', 'name', 'surname', 'email', 'city', 'school', 'status', 'created_at'),
+            ['is_albanian' => $this->is_albanian],
+            ['year' => $this->created_at->year],
         );
     }
 }

@@ -26,11 +26,22 @@
                     </form>
                 </div>
                 <div class="flex items-center space-x-2 w-full mb-3 sm:mb-0">
-                    <select id="status" name="status" x-model="filters.status" 
+                    <select id="status" name="status" x-model="filters.is_albanian" 
                         class="bg-gray-50 block w-full py-2 sm:py-1.5 text-xs border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md">
-                        <option value="all">Filter by status ( All )</option>
-                        <option value="waiting">Waiting</option>
-                        <option value="admitted">Admitted</option>
+                        <option value="all">Filter by nationality ( All )</option>
+                        <option value="true">Albanian</option>
+                        <option value="false">International</option>
+                    </select>
+                </div>
+                @php
+                    $currentYear = now()->year;
+                @endphp
+                <div class="flex items-center space-x-2 w-full mb-3 sm:mb-0">
+                    <select id="status" name="status" x-model="filters.year" 
+                        class="bg-gray-50 block w-full py-2 sm:py-1.5 text-xs border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md">
+                        <option value="all">Filter by year ( All )</option>
+                        <option value="{{ now()->year }}">{{ now()->year }}</option>
+                        <option value="{{ now()->year - 1 }}">{{ now()->year-1 }}</option>
                     </select>
                 </div>
             </div>

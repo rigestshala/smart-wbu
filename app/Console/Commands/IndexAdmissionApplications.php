@@ -35,6 +35,8 @@ class IndexAdmissionApplications extends Command
             ->updateSettings([
                 'filterableAttributes' => [
                     'status',
+                    'year',
+                    'is_albanian',
                 ],
                 'sortableAttributes' => [
                     'id',

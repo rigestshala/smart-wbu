@@ -16,7 +16,7 @@
                 @php
                     $admission = new App\Models\Admission
                 @endphp
-                @foreach(['general_info', 'family', 'family_address', 'student_address', 'language_info', 'high_school', 'previous_university', 'scholarship', 'admission_info'] as $key)
+                @foreach(['general_info', 'family', 'family_address', 'student_address', 'language_info', 'high_school', 'previous_university', 'admission_info', 'program_and_scholarship'] as $key)
                     <div class="mx-auto" x-show="tab == '{{ $key }}'">
                         @include("admissions.tabs.{$key}")
                     </div>
