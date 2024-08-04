@@ -27,6 +27,8 @@ Route::post('apliko', [AdmissionApplicationController::class, 'createApplication
 
 Route::post('admissions/application', [AdmissionApplicationController::class, 'createApplicationFromNewWeb']);
 
+Route::post('scholarship/application', [AdmissionApplicationController::class, 'createScholarshipApplication']);
+
 Route::get('scholarships', [AdmissionApplicationController::class, 'getScholarships']);
 
 //it advisors routes

@@ -3,7 +3,7 @@
 namespace App\Providers;
 
 use App\Custom\Blade\SvgDirective;
-use App\Services\Beder\TranscriptManager;
+use App\Services\Beder\Transcript\TranscriptPreReorganisationManager;
 use Illuminate\Support\ServiceProvider;
 use App\Services\OldBisHelper;
 use App\Services\UniversityService;

@@ -21,7 +21,6 @@ use App\Http\Controllers\AttendanceController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\ResetPasswordController;
-use App\Http\Controllers\Auth\UpdatePasswordController;
 use App\Http\Controllers\CourseExamController;
 use App\Http\Controllers\EvaluationController;
 use App\Http\Controllers\LanguageController;
@@ -49,11 +48,15 @@ use App\Http\Controllers\Personnel\StudentAffairs\GradesFinalization as GradesFi
 use App\Http\Controllers\Personnel\StudentAffairs\GradesFinalizationAction as GradesFinalizationAction;
 use App\Http\Controllers\Personnel\StudentAffairs\CourseUnblock as CourseUnblock;
 use App\Http\Controllers\DiplomaController;
+use App\Http\Controllers\ExportController;
+use App\Http\Controllers\ExportRegistersController;
+use App\Http\Controllers\Personnel\Advisor\IndexController;
 use App\Http\Controllers\StudentCurriculumController;
 use App\Http\Controllers\StudentExamGradeController;
 use App\Http\Controllers\StudentFinanceController;
+use App\Http\Controllers\StudentTranscriptController;
+use App\Http\Controllers\StudentTransferController;
 use App\Http\Controllers\SurveyController;
-use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Auth;
 use Intervention\Image\Facades\Image;
 use App\Services\GoogleService;
@@ -95,6 +98,11 @@ Route::middleware(['auth'])->group(function () {
     Route::get('student_affairs/semester/{id}/grades', GradesFinalization::class)->name('grades.finalization');
     Route::post('student_affairs/course/{course}/unblock', CourseUnblock::class)->name('course.unblock');
 
+    Route::get('student_affairs/student/{student}/transfer_info', [StudentTransferController::class, 'create'])->name('student.transfer.create');
+    Route::post('student_affairs/student/{student}/transfer/save', [StudentTransferController::class, 'save'])->name('student.transfer.save');
+    Route::post('/get-points-from-letter', [StudentTransferController::class, 'getPointsFromLetter']);
+
+    
     Route::get('/student/{admission}/register/', [StudentController::class, 'create'])->name('student.register');
     Route::resource('student.graduation', StudentGraduation::class)->only(['create', 'store']);
     Route::post('/student/{student}/terminate/', [StudentController::class, 'terminate'])->name('student.terminate');
@@ -114,6 +122,8 @@ Route::middleware(['auth'])->group(function () {
     Route::resource('admissions', AdmissionController::class)
       ->only(['index', 'show']);
     Route::post('admissions', [AdmissionController::class, 'index'])->name('searchAdmission');
+    Route::get('scholarship/applicants', [AdmissionController::class, 'scholarshipApplicants'])->name('scholarship.applicant.index');
+    Route::get('scholarship/applicant/{applicant}/show', [AdmissionController::class, 'showScholarshipApplicant'])->name('scholarship.applicant.show');
 
     Route::post('/admission/{application}/store/', [AdmissionController::class, 'store'])->name('admissions.store');
     Route::get('/admission/application/{id}/create', [AdmissionController::class, 'create'])->name('admission.create');
@@ -154,14 +164,14 @@ Route::middleware(['auth'])->group(function () {
 
       Route::get('/{course}/students/{studyProgram?}', [CourseController::class, 'students'])->name('students');
     });
+
+    //academic advisor
+    Route::get('advisor/students', [IndexController::class, 'students'])->name('advisor.students');
+
   });
 
   // IT
   Route::view('/advisors', 'it.advisors')->name('advisors');
-
-  Route::view('/advisor/students', 'personnel.advisor.students')->name('advisor.students');
-  Route::get('advisor-students', [PersonnelController::class, 'getAdvisorStudents']);
-  Route::get('advisor/student/{student}', [PersonnelController::class, 'studentDetails'])->name('advisor.student.details');
 
   Route::get('semesters', [SemesterController::class, 'index'])->name('semester.index');
   Route::post('semesters', [SemesterController::class, 'store'])->name('semester.store');
@@ -224,6 +234,11 @@ Route::middleware(['auth'])->group(function () {
   
   });
 
+  
+  // Route::view('/advisor/students', 'personnel.advisor.students')->name('advisor.students');
+  Route::get('advisor-students', [PersonnelController::class, 'getAdvisorStudents']);
+  Route::get('advisor/student/{student}', [PersonnelController::class, 'studentDetails'])->name('advisor.student.details');
+
   Route::get('advisor/course_registration/{student:number}', [App\Http\Controllers\Personnel\Advisor\CourseRegistrationController::class, 'show'])->name('advisor.course.registration.show');
   Route::post('advisor/course_registration/{student:number}/store_course', [App\Http\Controllers\Personnel\Advisor\CourseRegistrationController::class, 'storeCourse'])->name('advisor.course.registration.storeCourse');
   Route::post('advisor/course_registration/{student:number}/store', [App\Http\Controllers\Personnel\Advisor\CourseRegistrationController::class, 'storeCourseRegistration']);
@@ -259,21 +274,22 @@ Route::get('google', function (GoogleService $googleService) {
 
 include( base_path('./routes/print.php') );
 
-Route::get('transcript/{student}/{lang}', function(App\Models\Student $student, $lang){
-  App::setLocale($lang);
+Route::get('transcript/{student}/{lang}',[StudentTranscriptController::class, 'index'])->where('lang', 'sq|en')->name('print.transcript');
+// Route::get('transcript/{student}/{lang}', function(App\Models\Student $student, $lang){
+//   App::setLocale($lang);
 
-  $transcriptKey = app('oldBisHelper')->get_random_letters();
-  return view('print.transcripts.current.main',[
-    'key' => $transcriptKey,
-    'pages' => [new App\TranscriptWork\Page],
-    'student' => $student,
-    'qr' => app('transcriptManager')->getTranscriptQr($transcriptKey),
-    'date_issued' => \Carbon\Carbon::now(),
-    'control_number' => 'cntrl no.'
-  ]);
-})
-  ->where('lang', 'sq|en')
-  ->name('print.transcript');
+//   $transcriptKey = app('oldBisHelper')->get_random_letters();
+//   return view('print.transcripts.current.main',[
+//     'key' => $transcriptKey, 
+//     'pages' => [new App\TranscriptWork\Page],
+//     'student' => $student,
+//     'qr' => app('transcriptManager')->getTranscriptQr($transcriptKey),
+//     'date_issued' => \Carbon\Carbon::now(),
+//     'control_number' => 'cntrl no.'
+//   ]);
+// })
+//   ->where('lang', 'sq|en')
+//   ->name('print.transcript');
 
 
 
@@ -301,3 +317,10 @@ Route::get('course-reg', fn() => view('student.course_registration.index'))->nam
 if(app()->environment() === 'local') {
   Route::any('/_/{url?}', fn() => view('react-app'))->where('url', '.*');
 }
+
+
+Route::get('card-applications/export', [ExportController::class, 'card_applications'])->name('export.card.applications');
+Route::get('student-registrations/export', [ExportController::class, 'student_registrations'])->name('export.student.registrations');
+Route::get('program/{program}/diplomas-register/export', [ExportRegistersController::class, 'export_diplomas_register'])->name('export.diploma.register');
+Route::get('program/{program}/basic-register/export', [ExportRegistersController::class, 'export_basic_register'])->name('export.basic.register');
+Route::get('program/{program}/achievements-register/export', [ExportRegistersController::class, 'export_achievements_register'])->name('export.basic.register');

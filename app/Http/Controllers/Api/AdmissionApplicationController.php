@@ -12,6 +12,7 @@ use App\Jobs\RegistrationProcess\SendStudentVisitRequestEmail;
 use App\Jobs\RegistrationProcess\SendScholarshipApplicationEmail;
 use App\Jobs\RegistrationProcess\SendAdmissionConfirmationEmail;
 use App\Models\Scholarship;
+use App\Models\ScholarshipApplication;
 
 class AdmissionApplicationController extends Controller
 {
@@ -153,6 +154,49 @@ class AdmissionApplicationController extends Controller
 
         $program_ids = $validatedData['selectedPrograms'];
         $application->admissionStudyPrograms()->attach($program_ids);
+
+        return response()->json(['success' => 'Aplikimi u krye me sukses!']);
+    }
+
+    
+
+    public function createScholarshipApplication(Request $request)
+    {
+       
+        $validationRules = [
+            'firstName' => 'required|min:1|max:100',
+            'lastName' => 'required|min:1|max:100',
+            'city' => 'nullable|min:1|max:100',
+            'school' => 'required|min:1|max:100',
+            'average' => 'required|numeric|min:0|max:100',
+            'selectedProgram1' => 'required',
+            'selectedProgram2' => 'nullable',
+            'phone' => 'nullable',
+            'email' => 'required|email',
+            'selectedScholarship' => 'required',
+            'isForeigner' => 'required|boolean',
+            'request' => 'required',
+        ];
+
+        // Validate the request
+        $validatedData = $request->validate($validationRules);
+
+        // Capitalize the first letter of the name, surname, and city
+        $validatedData['first_name'] = ucfirst($validatedData['firstName']);
+        $validatedData['last_name'] = ucfirst($validatedData['lastName']);
+        $validatedData['city'] = ucfirst($validatedData['city'] ?? '');
+        $validatedData['is_albanian'] = !$validatedData['isForeigner'];
+        $validatedData['school_name'] = $validatedData['school'];
+        $validatedData['school_average'] = $validatedData['average'];
+        $validatedData['interested_program_ids'] = $validatedData['selectedProgram1'];
+        if (!empty($validatedData['selectedProgram2'])) {
+            $validatedData['interested_program_ids'] .= ',' . $validatedData['selectedProgram2'];
+        }
+        $validatedData['interested_scholarship'] = $validatedData['selectedScholarship'];
+        $validatedData['applicant_message'] = $validatedData['request'];
+
+        // Create the application
+        ScholarshipApplication::create($validatedData);
 
         return response()->json(['success' => 'Aplikimi u krye me sukses!']);
     }

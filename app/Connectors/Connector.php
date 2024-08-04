@@ -314,4 +314,12 @@ class Connector
     {
         return [$column, fn ($semester) => intval($semester)];
     }
+
+    protected function convertToInt($column)
+    {
+        return [
+            $column,
+            fn ($c) => $c !== null && $c !== '' ? intval($c) : null
+        ];
+    }
 }

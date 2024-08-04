@@ -23,6 +23,7 @@ Route::post('fee/category/store', [FeeController::class, 'storeCategory'])->name
 Route::get('finance/students', [FinanceController::class, 'students'])->name('finance.students');
 Route::get('finance/student/{student}/show', [FinanceController::class, 'showStudent'])->name('finance.student.show');
 Route::post('finance-status/{student}/update', [FinanceController::class, 'updateStatus'])->name('finance.status.update');
+Route::get('finance/student/{student}/edit-scholarship', [FinanceController::class, 'editScholarship'])->name('finance.scholarship.edit');
 Route::post('finance/student/{student}/update-scholarship', [FinanceController::class, 'updateScholarshipPercent'])->name('finance.scholarshipPercent.update');
 Route::post('finance/student/{student}/suspend', [FinanceController::class, 'suspendStudent'])->name('finance.student.suspend');
 Route::post('finance/students', [FinanceController::class, 'students'])->name('finance.search.students');

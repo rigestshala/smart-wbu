@@ -20,3 +20,5 @@ Route::get('course/{course}/exam/{exam}/attendance-list', [PrintController::clas
 Route::get('course/{course}/exam/{exam}/points-list', [PrintController::class, 'gradesListPoints'])->name('print.gradesListPoints');
 
 Route::get('course/{course}/grades-final-evaluation', [PrintController::class, 'gradesFinalEvaluation'])->name('print.gradesFinalEvaluation');
+
+Route::get('student/{student}/registration-form/{lang}', [PrintController::class, 'registrationForm'])->name('print.registrationForm');
