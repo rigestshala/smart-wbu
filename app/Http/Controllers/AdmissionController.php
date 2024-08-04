@@ -8,6 +8,8 @@ use App\Models\Country;
 use App\Models\StudyProgram;
 use Illuminate\Http\Request;
 use App\Http\Requests\AdmissionPostRequest;
+use App\Models\Scholarship;
+use App\Models\ScholarshipApplication;
 use Illuminate\Support\Str;
 use Illuminate\Support\Arr;
 
@@ -57,7 +59,8 @@ class AdmissionController extends Controller
             return $index->rawSearch($query, $options);
         })
         ->orderBy('id', 'desc')
-        ->paginate(20);
+        ->paginate(40);
+
         $applications = $applications->appends(request()->except('page'));
 
         //Makes an asoc array with query filters.
@@ -76,12 +79,24 @@ class AdmissionController extends Controller
         return view('admissions.applications', compact('applications', 'query', 'filters'));
     }
 
+    public function scholarshipApplicants(){
+        $applicants = ScholarshipApplication::orderByDesc('id')->get();
+        return view('admissions.scholarships.applicants.index', compact('applicants'));
+    }
+
+    public function showScholarshipApplicant(ScholarshipApplication $applicant){
+        // $applicants = ScholarshipApplication::orderByDesc('id')->get();
+        return view('admissions.scholarships.applicants.show', compact('applicant'));
+    }
+
     public function create($id)
     {
         // $order_b = [27, 28, 33, 34, 22, 44, 26, 7, 18, 35, 36];
         // $order_m = [38, 30, 9, 41, 42, 5, 6, 17, 16, 31, 37, 39, 40];
 
-        $activeStudyPrograms = \App\Models\StudyProgram::active()->orderBy('type')->get();
+        $activeStudyPrograms = \App\Models\StudyProgram::with('fee')->active()->orderBy('type')->get();
+
+        // dd($activeStudyPrograms);
 
         // Define the IDs of study programs to exclude
         $excludedStudyProgramIds = [4, 15];
@@ -96,7 +111,7 @@ class AdmissionController extends Controller
             'application' => AdmissionApplication::findOrFail($id),
             'countries' => Country::all(),
             'admissionLanguages' =>  \DB::table('student_languages')->select('id', 'name')->get(),
-            'admissionScholarships' =>  \DB::table('admission_scholarship_types')->select('id', 'name')->where('active', true)->get(),
+            'scholarships' =>  Scholarship::active()->orderByDesc('percentage')->get(),
             'studyPrograms' => $studyProgramsToShow,
         ]);
     }
