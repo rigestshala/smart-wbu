@@ -131,6 +131,7 @@ class AdmissionApplicationController extends Controller
             'selectedPrograms' => 'required|array|min:1',
             'phone' => 'required|min:1|max:20',
             'email' => 'required|email',
+            'isForeigner' => 'required|boolean',
         ];
 
         // Validate the request
