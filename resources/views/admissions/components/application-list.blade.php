@@ -127,7 +127,7 @@
                 </svg>
                 </div>
                 <h3 class="text-lg text-center leading-6 font-medium text-gray-900" id="modal-title" x-text="applicant.name +' '+ applicant.surname"></h3>
-                <div class="mt-4 flex w-full flex-none gap-x-4 border-t border-gray-900/5 px-2 pt-4">
+                {{-- <div class="mt-4 flex w-full flex-none gap-x-4 border-t border-gray-900/5 px-2 pt-4">
                     <dt class="flex-none">
                     <span class="sr-only">Date</span>
                     <svg class="h-6 w-5 text-gray-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
@@ -138,7 +138,7 @@
                     <dd class="text-sm leading-6 text-gray-500">
                         <time datetime="2023-01-31" x-text="applicant.created_at"></time>
                     </dd>
-                </div>
+                </div> --}}
                 <div class="mt-2 flex w-full flex-none gap-x-4 px-2">
                     <dt class="flex-none">
                     <span class="sr-only">School</span>

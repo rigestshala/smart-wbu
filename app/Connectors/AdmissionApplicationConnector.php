@@ -27,6 +27,7 @@ class AdmissionApplicationConnector extends Connector
             'deletedflag' => $this->trueIsNow('deleted_at'),
             'school_name' => 'school',
             'school_average' => 'average',
+            'is_albanian' => 'is_albanian',
         ];
     }
 }

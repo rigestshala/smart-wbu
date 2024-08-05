@@ -150,7 +150,12 @@ class AdmissionApplicationController extends Controller
         $application->save();
 
         // Dispatch the job to send the new application received email
-        // SendNewApplicationEmail::dispatch($application);
+        try {
+            SendNewApplicationEmail::dispatch($application);
+        } catch (\Exception $e) {
+            // Log the error message if needed
+            \Log::error('Failed to dispatch SendNewApplicationEmail job: ' . $e->getMessage());
+        }
 
         $program_ids = $validatedData['selectedPrograms'];
         $application->admissionStudyPrograms()->attach($program_ids);
