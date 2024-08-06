@@ -148,6 +148,11 @@ class Personnel extends Model
         return $this->hasMany(StudentAdvisor::class);
     }
 
+    public function students(): \Illuminate\Database\Eloquent\Relations\hasManyThrough
+    {
+        return $this->hasManyThrough(Student::class, StudentAdvisor::class, 'personnel_id', 'id', 'id', 'student_id');
+    }
+
     public function user()
     {
         return $this->morphOne(User::class, 'person');
