@@ -115,6 +115,12 @@ class User extends Authenticatable
     public function getIsHumanResourcesAttribute(){
         return $this->hasRoles(['bis_human_resources']);
     }
+    public function getIsAdvisorAttribute(){
+        return $this->is_personnel && $this->person->students()->where('status', 'ongoing')->exists();
+    }
+    public function getIsDeanOfStudentsAttribute(){
+        return $this->hasRoles(['dean_of_students']);
+    }
 
 
     /**
