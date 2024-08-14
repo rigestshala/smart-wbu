@@ -19,9 +19,11 @@ return new class extends Migration
             $table->string('transcript_key', 200)->nullable();
             $table->string('control_number', 20)->nullable();
             $table->timestamp('issue_date');
-            $table->text('transcript_data');
+            $table->text('data');
             $table->smallInteger('control_no_order');
+            $table->enum('language', ['sq', 'en'])->default('sq');
 
+            $table->timestamps();
             $table->softDeletes();
         });
     }

@@ -13,7 +13,7 @@ class Personnel extends Model
 {
     use HasFactory, HasFullName, SoftDeletes, Searchable, StringEmploymentType;
 
-    public static $title = ['Mr.', 'Ms.', 'Msc', 'PhD', 'MA', 'LLM', 'PhD Candidate', 'Assist. Prof. Dr.', 'Prof. Dr', 'Prof. Asoc. Dr.'];
+    public static $title = ['Prof. Dr.','Assist. Prof. Dr.','Prof. Asoc. Dr.', 'PhD', 'PhD Candidate', 'LLM','MA','MSc', 'Mr.','Ms.'];
 
     public static $gender = ['Male', 'Female'];
 
@@ -238,6 +238,98 @@ class Personnel extends Model
             ->get();
 
         return !$activeAppointments->isEmpty();
+    }
+
+    public function getIsAdvisorAttribute(){
+        return $this->students()->where('status', 'ongoing')->exists();
+    }
+
+    public function getHasBachelorCourseRegistrationPeriodAttribute()
+    {
+        if ( !$this->is_advisor ) {
+            return false;
+        }
+
+        $currentSemesterId = app('currentSemester')->id;
+        
+        $registrationPeriod = SemesterCourseRegistration::query()
+            ->where('semester_id', $currentSemesterId)
+            ->where('study_program_type', 'bachelor')
+            ->where('user_type', 'App\Models\Personnel')
+            ->where('type', 'registration')
+            ->first();
+
+        if ($registrationPeriod) {
+            return $registrationPeriod->start_date <= now() && now() <= $registrationPeriod->end_date;
+        }
+
+        return false;
+    }
+
+    public function getHasMasterCourseRegistrationPeriodAttribute()
+    {
+        if ( !$this->is_advisor ) {
+            return false;
+        }
+
+        $currentSemesterId = app('currentSemester')->id;
+        
+        $registrationPeriod = SemesterCourseRegistration::query()
+            ->where('semester_id', $currentSemesterId)
+            ->where('study_program_type', 'master')
+            ->where('user_type', 'App\Models\Personnel')
+            ->where('type', 'registration')
+            ->first();
+
+        if ($registrationPeriod) {
+            return $registrationPeriod->start_date <= now() && now() <= $registrationPeriod->end_date;
+        }
+
+        return false;
+    }
+
+    public function getHasBachelorAddAndDropPeriodAttribute()
+    {
+        if ( !$this->is_advisor ) {
+            return false;
+        }
+
+        $currentSemesterId = app('currentSemester')->id;
+        
+        $addAndDropPeriod = SemesterCourseRegistration::query()
+            ->where('semester_id', $currentSemesterId)
+            ->where('study_program_type', 'bachelor')
+            ->where('user_type', 'App\Models\Personnel')
+            ->where('type', 'add_drop')
+            ->first();
+
+        if ($addAndDropPeriod) {
+            return $addAndDropPeriod->start_date <= now() && now() <= $addAndDropPeriod->end_date;
+        }
+
+        return false;
+    }
+
+    public function getHasMasterAddAndDropPeriodAttribute()
+    {
+        if ( !$this->is_advisor ) {
+            return false;
+        }
+
+        $currentSemesterId = app('currentSemester')->id;
+        
+        $addAndDropPeriod = SemesterCourseRegistration::query()
+            ->where('semester_id', $currentSemesterId)
+            ->where('study_program_type', 'master')
+            ->where('user_type', 'App\Models\Personnel')
+            ->where('type', 'add_drop')
+            ->first();
+
+        if ($addAndDropPeriod) {
+            return $addAndDropPeriod->start_date <= now() && now() <= $addAndDropPeriod->end_date;
+        }
+
+        return false;
     }
 
 

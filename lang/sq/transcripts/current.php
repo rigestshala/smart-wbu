@@ -51,8 +51,6 @@ return [
         'grades_list_end' => 'Fundi i Listës së Notave',
         'grades_list_continue_end' => 'Mbarimi i Faqes :page nga :total', // 'End of Page :page of :total';
     ],
-
-    
     'semester_names' => [
         'transfers' => 'Lëndët e Transferuara',
         'conditional' => 'Lëndët plotësuese',

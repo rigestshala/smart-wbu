@@ -39,7 +39,7 @@
             <div class="flex flex-col-reverse lg:flex-row w-full gap-5">
                 <div class="table-container w-full lg:w-4/5">
                     @foreach(['general_info', 'evaluation', 'ects-workload'] as $key)
-                        <div class="mx-auto" x-show="tab == '{{ $key }}'">
+                        <div class="mx-auto" x-show="tab == '{{ $key }}'" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 transform scale-90" x-transition:enter-end="opacity-100 transform scale-100">
                             @include("courses.evaluation.tabs.{$key}")
                         </div>
                     @endforeach

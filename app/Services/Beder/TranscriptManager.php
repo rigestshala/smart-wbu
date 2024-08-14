@@ -3,18 +3,125 @@
 namespace App\Services\Beder;
 
 use SimpleSoftwareIO\QrCode\Facades\QrCode;
+use Illuminate\Support\HtmlString;
+use \App\Services\Beder\Transcript\TranscriptPreReorganisation\Transcript as PreReorganisationTranscript;
+use \App\Services\Beder\Transcript\TranscriptCurrent\Transcript as CurrentTranscript;
+
 
 class TranscriptManager 
 {
-    public function getTranscriptQr($transcriptKey)
-    {
-        $qr = QrCode::format('svg')
-            // ->merge(public_path('favicon.png'), 1, true) // TODO: Add Beder logo in the center?
-//            ->size(58)
-            ->size(90)
-            ->generate('https://bis.beder.edu.al/_vst?i=' . urlencode($transcriptKey));
 
-        $qr = \Str::after($qr, "\n"); // remove <?xml ... >
-        return $qr;
+    public static function getTranscript($student) {
+        try {
+            ['type' => $transcriptType, 'data' => $transcriptData] = self::getTranscriptDataAndType($student);
+        }
+        catch (\Exception $e) {
+            die($e->getMessage());
+        }
+
+        if($transcriptType === 'pre-reorganisation') {
+            self::translateCourseName($transcriptData);
+            $transcript = new PreReorganisationTranscript($student, $transcriptData);
+            // dd($transcriptData);
+            return $transcript;
+        }
+
+        if($transcriptType === 'current') {
+            $transcript = new CurrentTranscript($student, $transcriptData);
+            return $transcript;
+        }
+        
+        throw new \Exception('transcript isn\'t pre-reorganisation nor current.');
+        // TODO: implement for ongoing students
+    }
+
+    public static function getTranscriptPdf($student){
+        return self::getTranscript($student)?->getPdf();   
+    }
+
+    public static function getTranscriptDataAndType($student) {
+        if(in_array($student->status, ['graduated', 'terminated'])){
+
+            $newBisStarted = '2024-06-24';
+            $dateLeftBeder = $student->graduation?->graduation_date ?: $student->termination?->termination_date;
+            
+            $leftBederBeforeNewBis = $dateLeftBeder < $newBisStarted;
+            if($leftBederBeforeNewBis) {
+                $transcriptData = $student->transcripts()
+                ->where('issue_date', '<', $newBisStarted)
+                ->orderByDesc('issue_date')->first()?->data;
+            }
+            else {
+                $transcriptData = $student->transcripts()->orderByDesc('issue_date')->first()?->data;
+            }            
+
+            if($transcriptData === null) throw new \Exception('student never got a transcript');
+            
+            $transcriptType = self::getTranscriptTypeFromTranscriptData($transcriptData);
+            return [
+                'type' => $transcriptType, 
+                'data' => self::parseArchivedTranscriptData($transcriptType, $transcriptData),
+            ];
+        }
+
+        $transcriptData = (new \App\Pipelines\DetailedTranscriptPipeline)->run($student);
+    
+        return [
+            'type' => 'current', 
+            'data' => $transcriptData,
+        ];
+    }
+
+
+    private static function getTranscriptTypeFromTranscriptData($transcriptData){
+        if( strpos($transcriptData, 'a:') === 0) return 'pre-reorganisation';
+        return 'current';
+    }
+
+    private static function parseArchivedTranscriptData($type, $data){
+        if($type === 'pre-reorganisation') return unserialize($data);
+        return json_decode(json_decode($data)->transcript ?? '', true);
+    }
+
+    public static function getTranscriptQr($transcriptKey)
+    {
+        try {
+            // Generate QR code SVG
+            $qr = QrCode::format('svg')->size(90)->generate('https://bis.beder.edu.al/_vst?i=' . urlencode($transcriptKey));
+
+            // Remove XML declaration
+            $qr = \Str::after($qr, "\n");
+
+            // Wrap SVG in HtmlString
+            $qr = new HtmlString($qr);
+        
+            return $qr;
+        } catch (\Exception $e) {
+            // Log or handle the error appropriately
+            \Log::error('QR code generation failed: ' . $e->getMessage());
+            return null;
+        }
+    }
+
+    private static function translateCourseName(&$transcriptData) {
+        $courseIds = [];
+        foreach($transcriptData['transcript']['semesters'] as $semName => $semester){
+            foreach($semester['courses'] as $courseType => $courses){
+                foreach($courses as $key => $course){
+                    $courseIds[] = $course['course_id'];
+                }
+            }
+        }
+
+        $bisCourses = \App\Models\Course::find($courseIds);
+
+        foreach($transcriptData['transcript']['semesters'] as $semName => $semester){
+            foreach($semester['courses'] as $courseType => $courses){
+                foreach($courses as $key => $course){
+                    $course['name'] = $bisCourses->firstWhere('id', $course['course_id'])->translatedName;
+                    $transcriptData['transcript']['semesters'][$semName]['courses'][$courseType][$key] = $course;
+                }
+            }
+        }
     }
 }

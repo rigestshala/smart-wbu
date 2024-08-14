@@ -1,10 +1,10 @@
 @php            
     if($loop->last){
-        $footerText = trans('transcript.other.grades_list_end');
+        $footerText = trans('transcripts/current.other.grades_list_end');
     }
     else{
         $footerText = "End of Page $loop->iteration of $loop->count";
-        $footerText = trans('transcript.other.grades_list_continue_end', [
+        $footerText = trans('transcripts/current.other.grades_list_continue_end', [
             'page' => $loop->iteration,
             'total' => $loop->count
         ]);

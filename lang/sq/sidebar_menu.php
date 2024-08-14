@@ -9,4 +9,5 @@ return [
     */
 
     'survey_results' => 'rezultatet e anketës',
+    'registration_statistics' => 'Regjistrimet',
 ];

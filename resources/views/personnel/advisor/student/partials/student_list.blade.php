@@ -23,13 +23,21 @@
                 <div class="text-gray-900">{{ $student->studyProgram->truncated_name }}</div>
                 <div class="text-gray-500">{{ $student->studyProgram->department->translated_name }}</div>
             </td>
-            <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
+            {{-- <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
                 <span class="inline-flex rounded-full bg-green-100 px-2 text-xs font-semibold leading-5 text-green-800">{{ $student->status }}</span>
-            </td>
+            </td> --}}
             <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $student->reg_date->year }}</td>
             <td class="relative whitespace-nowrap py-4 pl-3 pr-4 text-right text-sm font-medium sm:pr-6">
-                @if ($student->can_register)  
-                    <a href="{{ route('advisor.course.registration.show', $student->number) }}" class="text-indigo-600 hover:text-indigo-900">Can register</a>
+                @if ($student->has_register_semester_courses)
+                    <a href="{{ route('advisor.course.registration.show', $student->number) }}" class="bg-green-100 hover:bg-green-200 text-green-800 text-xs font-semibold me-2 px-2.5 py-0.5 rounded border border-green-400 inline-flex items-center justify-center">Approved</a>
+                @elseif ($student->is_waiting_for_advisor_approval)  
+                    <a href="{{ route('advisor.course.registration.show', $student->number) }}" class="bg-yellow-100 hover:bg-yellow-200 text-yellow-800 text-xs font-semibold me-2 px-2.5 py-0.5 rounded border border-yellow-400 inline-flex items-center justify-center">Waiting</a>
+                @elseif ($student->is_rejected_by_advisor)  
+                    <a href="{{ route('advisor.course.registration.show', $student->number) }}" class="bg-red-100 hover:bg-red-200 text-red-800 text-xs font-semibold me-2 px-2.5 py-0.5 rounded border border-red-400 inline-flex items-center justify-center">Rejected</a>
+                @elseif (!$student->can_register) 
+                    <span class="bg-red-100 text-red-800 text-xs font-medium me-2 px-2.5 py-0.5 rounded dark:bg-gray-700 dark:text-red-400 border border-red-400">{{ ucfirst($student->registrationBlocks[0]['status']) }}</span>
+                @else
+                    <span class="bg-blue-100 text-blue-800 text-xs font-medium me-2 px-2.5 py-0.5 rounded dark:bg-gray-700 dark:text-blue-400 border border-blue-400">Can register</span>
                 @endif
             </td>
         </tr>

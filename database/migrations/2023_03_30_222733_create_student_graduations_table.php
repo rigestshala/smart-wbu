@@ -22,14 +22,14 @@ return new class extends Migration
             $table->string('graduation_decision_number', 100)->nullable();
             $table->string('graduation_diploma_no', 100)->nullable();
             $table->date('graduation_issue_date')->nullable();
-            $table->boolean('graduation_is_reg_docs')->default(false); //true => ok, false => not ok
-            $table->boolean('graduation_is_grad_docs')->default(false); //true => ok, false => not ok
-            $table->boolean('graduation_is_finalized')->default(false); //true => ok, false => not ok
+            $table->boolean('graduation_is_reg_docs')->default(false)->comment('true => ok, false => not ok');
+            $table->boolean('graduation_is_grad_docs')->default(false)->comment('true => ok, false => not ok');
+            $table->boolean('graduation_is_finalized')->default(false)->comment('true => ok, false => not ok');
             $table->timestamp('graduation_finalized_date')->useCurrent();
             $table->string('thesis_name')->nullable();
             $table->string('thesis_name_en')->nullable();
             $table->boolean('diploma_withdrawn')->nullable()->default(false);
-            $table->string('diploma_register_no', 20)->nullable();
+            $table->smallInteger('diploma_register_no')->nullable();
 
             $table->timestamps();
             $table->softDeletes();

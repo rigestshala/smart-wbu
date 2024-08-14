@@ -29,7 +29,7 @@
                     Finalize Grades
                 </button>
                 @endcan
-                @can('student_affairs')
+                {{-- @can('student_affairs')
                     @if (!$course->is_finalized)
                     <a href="{{ route("course.grade.finalize", $course->id) }}" @click="loading=true" x-show="!loading" class="inline-flex items-center gap-x-1.5 rounded-md bg-blue-600 px-2.5 py-1.5 ml-1 text-sm font-semibold text-white shadow-sm hover:bg-blue-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600">
                         @svg('icons/bookmark', '-ml-0.5 h-4 w-4')
@@ -45,7 +45,7 @@
                         </div>
                       </template>
                     @endif
-                @endcan
+                @endcan --}}
             </div>
         </div>
         <div class="flex flex-col">

@@ -23,6 +23,7 @@
             <table class="min-w-full divide-y divide-gray-300">
               <thead class="bg-gray-50">
                 <tr>
+                  <th scope="col" class="whitespace-nowrap py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-6">Nr</th>
                   <th scope="col" class="whitespace-nowrap py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-6">Code</th>
                   <th scope="col" class="whitespace-nowrap px-2 py-3.5 text-left text-sm font-semibold text-gray-900">Name</th>
                   <th scope="col" class="whitespace-nowrap px-2 py-3.5 text-left text-sm font-semibold text-gray-900">Student No</th>
@@ -37,6 +38,7 @@
               <tbody class="divide-y divide-gray-200 bg-white">
                 @foreach ($additionals as $additional)
                     <tr>
+                        <td class="whitespace-nowrap py-2 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-6">{{ $loop->iteration }}</td>
                         <td class="whitespace-nowrap py-2 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-6">{{ $additional->course->code }}</td>
                         <td class="whitespace-nowrap px-2 py-2 text-sm text-gray-500">{{ $additional->course->name }}</td>
                         <td class="whitespace-nowrap px-2 py-2 text-sm text-gray-900">{{ $additional->student->number }}</td>

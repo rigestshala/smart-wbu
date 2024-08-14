@@ -16,11 +16,9 @@ return new class extends Migration
     {
         Schema::create('student_semester_registrations', function (Blueprint $table) {
             $table->id();
-            $table->integer('student_id')->unsigned();
-            $table->integer('study_program_id')->unsigned();
-            $table->integer('semester_id')->unsigned();
-            $table->date('registration_date')->default(Carbon::now()->format('Y-m-d'));
-            $table->integer('registration_status')->default(0);
+            $table->unsignedBigInteger('student_id');
+            $table->unsignedSmallInteger('semester_id');
+            $table->enum('registration_status', ['registered', 'waiting', 'unregistered'])->default('unregistered');
 
             $table->timestamps();
             $table->softDeletes();

@@ -19,67 +19,39 @@ class CourseRegistrationController extends Controller
         $this->middleware('auth');
         $this->middleware(function ($request, $next) {
             $this->student = Auth::user()->person;
-    
             return $next($request);
         });
     }
 
-    public function index(){
-
-        $alertMessage = null;
-
-        if(!$this->student->canRegister){
-
-            $alertMessages = collect($this->student->registration_blocks);
-
-            return view('students.course_registrations.index', compact('alertMessages'));
-        }
-
-        
-        $courses = $this->student->studyProgram->curricula->courses
-            ->filter(fn($c) => in_array($c->pivot->semester, [2, 0]))
-            ->pluck('pivot.course_definition_version_id')
-            ->map(fn($version) => Course::where('grades_finalized', 0)
-                ->where('version_id', $version)->get())
-            ->flatten();
-
-            
-        $studentCourses = $this->getStudentCourses();
-
-        $hasPermission = $this->checkForPermission();
-
-        $courseRegistrationStatus = $this->getCourseRegistrationStatus();
-
-        $courseRregistration = StudentCourseRegistration::where([
-            'student_id' => $this->student->id,
-            'semester_id' => app('currentSemester')->id,
-            'course_reg_updated_by' => 'advisor',
-        ])
-        ->whereIn('course_reg_status', ['approved', 'rejected'])
-        ->first();
-
-        $advisorMessage = null;
-
-        if($courseRregistration){
-            $advisorMessage = $courseRregistration->messages->where('message_from', 'advisor')->last();
-        }
-
-        return view('students.course_registrations.index', compact('courses', 'studentCourses', 'hasPermission', 'courseRegistrationStatus', 'advisorMessage'));
-    }
-
-   public function storeCourse(Request $request)
-   {
-        // TODO: make required validation for creation of the course
-
-        if(!$this->student->canRegister){
+    public function index()
+    {
+        if ( $this->student->has_course_registration_period ) {
             abort(403);
         }
 
-        $hasPermission = $this->checkForPermission();
-
-        if(!$hasPermission){
-            return response()->json(['type' => 'error', 'title' => 'Action Denied!']);
+        if (!$this->student->canRegister) {
+            $alertMessages = collect($this->student->registration_blocks);
+            return view('students.course_registrations.index', compact('alertMessages'));
         }
+
+        $courseVersionIds = $this->student->curriculumCourses->pluck('id');
+        $courses = app('currentSemester')->courses()->whereIn('version_id', $courseVersionIds)->get();
+
+        $studentCourses = $this->getStudentCourses();
+
+        $totalEcts = $studentCourses->sum('ects');
+        // dd($studentCourses);
+        $hasPermission = $this->checkForPermission();
+        $courseRegistrationStatus = $this->getCourseRegistrationStatus();
+
+        $advisorMessage = $this->getAdvisorMessage();
+
+        return view('students.course_registrations.index', compact('courses', 'studentCourses', 'hasPermission', 'courseRegistrationStatus', 'advisorMessage', 'totalEcts'));
+    }
+
+    public function storeCourse(Request $request)
+    {
+        $this->authorizeRegistration();
 
         $course_id = $request->input('course_id');
 
@@ -91,48 +63,16 @@ class CourseRegistrationController extends Controller
         ]);
 
         return response()->json(['type' => 'success', 'title' => 'Added successfully', 'studentCourses' => $this->getStudentCourses()]);
-   }
+    }
 
-   public function storeCourseRegistration(Request $request)
-   {
-
-        if(!$this->student->canRegister){
-            abort(403);
-        }
-
-        $hasPermission = $this->checkForPermission();
-
-        if(!$hasPermission){
-            return response()->json(['type' => 'error', 'title' => 'Action Denied!']);
-        }
+    public function storeCourseRegistration(Request $request)
+    {
+        $this->authorizeRegistration();
 
         $courseRegistrationStatus = $this->getCourseRegistrationStatus();
 
-        if($courseRegistrationStatus === 'rejected'){
-            $courseRegistration = StudentCourseRegistration::where([
-                    'student_id' => $this->student->id,
-                    'semester_id' => app('currentSemester')->id,
-                    'course_reg_status' => 'rejected',
-                    'course_reg_updated_by' => 'advisor',
-                ])
-                ->first();
-            
-            if ($courseRegistration) {
-                $courseRegistration->update([
-                    'course_reg_status' => 'waiting',
-                    'course_reg_updated_by' => 'student',
-                ]);
-
-                $courseRegistration->messages()->create([
-                    'student_course_reg_id' => $courseRegistration->id,
-                    'message_from' => 'student',
-                    'message' => $request->input('message'),
-                    'message_status' => 'waiting',
-                ]);
-            } else {
-                return response()->json(['type' => 'error', 'title' => 'Course registration not found!']);
-            }
-
+        if ($courseRegistrationStatus === 'rejected') {
+            $courseRegistration = $this->updateRejectedRegistration($request->input('message'));
             return response()->json(['type' => 'success', 'title' => 'Successfully updated!']);
         }
 
@@ -143,59 +83,57 @@ class CourseRegistrationController extends Controller
             'course_reg_updated_by' => 'student',
         ]);
 
-        $courseRegistration->messages()->create([
-            'student_course_reg_id' => $courseRegistration->id,
-            'message_from' => 'student',
-            'message' => $request->input('message'),
-            'message_date' => Carbon::now(),
-            'message_status' => 'waiting',
-        ]);
-
-        return response()->json(['type' => 'success', 'title' => 'Successfully submited!']);
-   }
-
-
-
-   public function destroy(Course $course)
-   {
-        // TODO: make required validation for deletion of the course
-
-        if(!$this->student->canRegister){
-            abort(403);
+        $message = $request->input('message');
+        if (!empty($message)) {
+            $courseRegistration->messages()->create([
+                'student_course_reg_id' => $courseRegistration->id,
+                'message_from' => 'student',
+                'message' => $message,
+                'message_date' => Carbon::now(),
+                'message_status' => 'waiting',
+            ]);
         }
 
-        $hasPermission = $this->checkForPermission();
+        return response()->json(['type' => 'success', 'title' => 'Successfully submitted!']);
+    }
 
-        if(!$hasPermission){
-            return response()->json(['type' => 'error', 'title' => 'Action Denied!']);
-        }
+    public function destroy(Course $course)
+    {
+        $this->authorizeRegistration();
 
-        StudentCourse::where('course_id', $course->id)->where('student_id', $this->student->id,)->delete();
+        StudentCourse::where('course_id', $course->id)->where('student_id', $this->student->id)->delete();
 
         return response()->json(['type' => 'success', 'title' => 'Successfully deleted!', 'studentCourses' => $this->getStudentCourses()]);
-   }
+    }
 
     private function getStudentCourses()
     {
-        return $this->student->courses()->with('lecturer')->where('grades_finalized', 0)->get();
+        return $this->student->courses()->with('lecturer')->where('grades_finalized', false)->get();
     }
 
     private function checkForPermission()
     {
-        $check = StudentCourseRegistration::query()
-            ->where(['student_id' => $this->student->id, 'semester_id' => app('currentSemester')->id])
+        // return true;
+        // Fetch the latest registration status
+        $latestRegistration = StudentCourseRegistration::query()
+            ->where('student_id', $this->student->id)
+            ->where('semester_id', app('currentSemester')->id)
             ->whereIn('course_reg_status', ['waiting', 'approved'])
             ->orderByDesc('id')
             ->first();
     
-        $hasPermission = false;
-
-        if($check == null){
-            $hasPermission = true;
+        // If there is a latest registration record, permission is denied
+        if ($latestRegistration !== null) {
+            return false;
         }
-
-        return $hasPermission;
+    
+        // Calculate total ECTS for the current semester
+        $totalEcts = $this->getStudentCourses()->sum('ects');
+    
+        // Check if total ECTS is less than or equal to 45
+        return $totalEcts <= 45;
     }
+    
 
     private function getCourseRegistrationStatus()
     {
@@ -206,4 +144,58 @@ class CourseRegistrationController extends Controller
 
         return $courseRegistration?->course_reg_status ?: null;
     }
+
+    private function authorizeRegistration()
+    {
+        if (!$this->student->canRegister) {
+            abort(403);
+        }
+
+        if (!$this->checkForPermission()) {
+            return response()->json(['type' => 'error', 'title' => 'Action Denied!'], 403);
+        }
+    }
+
+    private function getAdvisorMessage()
+    {
+        $courseRegistration = StudentCourseRegistration::where([
+            'student_id' => $this->student->id,
+            'semester_id' => app('currentSemester')->id,
+            'course_reg_updated_by' => 'advisor',
+        ])
+        ->whereIn('course_reg_status', ['approved', 'rejected'])
+        ->orderByDesc('id')
+        ->first();
+
+        return $courseRegistration?->advisorMessage;
+    }
+
+    private function updateRejectedRegistration($message)
+    {
+        $courseRegistration = StudentCourseRegistration::where([
+            'student_id' => $this->student->id,
+            'semester_id' => app('currentSemester')->id,
+            'course_reg_status' => 'rejected',
+            'course_reg_updated_by' => 'advisor',
+        ])->first();
+
+        if ($courseRegistration) {
+            $courseRegistration->update([
+                'course_reg_status' => 'waiting',
+                'course_reg_updated_by' => 'student',
+            ]);
+
+            $courseRegistration->messages()->create([
+                'student_course_reg_id' => $courseRegistration->id,
+                'message_from' => 'student',
+                'message' => $message,
+                'message_status' => 'waiting',
+            ]);
+
+            return $courseRegistration;
+        }
+
+        throw new \Exception('Course registration not found!');
+    }
 }
+

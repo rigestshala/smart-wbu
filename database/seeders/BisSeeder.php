@@ -6,9 +6,12 @@ use App\Models\BookLending;
 use App\Models\CourseExam;
 use App\Models\CourseReference;
 use App\Models\CourseTextbook;
+use App\Models\StudentTranscript;
 use App\Models\SyllabusOutcome;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
+
 
 class BisSeeder extends Seeder
 {
@@ -76,8 +79,8 @@ class BisSeeder extends Seeder
         \App\Connectors\StudentAdvisorConnector::run();
         \App\Connectors\StudentAdvisorDefinedConnector::run();
         \App\Connectors\SyllabusConnector::run();
-        \App\Connectors\SyllabusOutlineConnector::run(3000);
-        \App\Connectors\SyllabusOutcomeConnector::run();
+        // \App\Connectors\SyllabusOutlineConnector::run(3000);
+        // \App\Connectors\SyllabusOutcomeConnector::run();
         \App\Connectors\CourseTextbookConnector::run();
         \App\Connectors\CourseReferenceConnector::run(200);
         \App\Connectors\AdmissionApplicationConnector::run();
@@ -100,8 +103,8 @@ class BisSeeder extends Seeder
         \App\Connectors\StudentExamGradeConnector::run();
         \App\Connectors\StudentFinalGradeConnector::run();
         \App\Connectors\StudentGraduationConnector::run();
-        \App\Connectors\CourseAttendanceConnector::run();
-        \App\Connectors\CourseAttendanceDetailConnector::run(3000);
+        // \App\Connectors\CourseAttendanceConnector::run();
+        // \App\Connectors\CourseAttendanceDetailConnector::run(3000);
         \App\Connectors\CourseLanguageConnector::run();
         \App\Connectors\PdfGenerationConnector::run();
         \App\Connectors\SurveyQuestionConnector::run();
@@ -112,9 +115,13 @@ class BisSeeder extends Seeder
         \App\Connectors\StudentDiplomaConnector::run();
         \App\Connectors\DiplomaSupplementDataConnector::run();
         \App\Connectors\StudentTranscriptConnector::run();
+        $this->findTranscriptLanguage();
         \App\Connectors\AdmissionLanguageConnector::run();
         \App\Connectors\StudentFeeConnector::run();
         \App\Connectors\StudentRegistrationPaymentConnector::run();
+        \App\Connectors\StudentTransferConnector::run();
+        \App\Connectors\StudentTransferCourseConnector::run();
+        \App\Connectors\StudentSemesterAverageConnector::run();
         
 
         \App\Models\Classroom::insert([
@@ -159,5 +166,15 @@ class BisSeeder extends Seeder
                     ->update(['personal_email' => $p->personnel_secondary_email]);
             });
 
+    }
+
+    protected function findTranscriptLanguage(){
+        $transcripts = StudentTranscript::withTrashed()->get();
+
+        foreach ($transcripts as $transcript) {
+            if (Str::contains($transcript->data, ['Graduated', 'Normal', 'Terminated']) ) {
+                $transcript->update(['language' => 'en']);
+            }
+        }
     }
 }

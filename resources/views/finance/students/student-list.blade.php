@@ -5,7 +5,7 @@
         <table class="min-w-full divide-y divide-gray-300">
           <thead class="bg-gray-50">
             <tr>
-                <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Student No.</th>
+              <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Student No.</th>
               <th scope="col" class="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-6">Name</th>
               <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Program</th>
               <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Status</th>
@@ -27,7 +27,9 @@
           <tbody class="divide-y divide-gray-200 bg-white">
             @foreach($students as $student)
                 <tr>
-                    <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $student->number }}</td>
+                    <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
+                      <a href="{{ route('finance.student.show', $student) }}" class="text-blue-600 hover:underline">{{ $student->number }}</a> 
+                    </td>
                     <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm sm:pl-6">
                       <div class="flex items-center">
                         <div class="h-10 w-10 flex-shrink-0">
@@ -66,15 +68,15 @@
                         </span>
                     </td>
                     <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $student->reg_date->year }}</td>
-                    <td class="relative whitespace-nowrap py-4 pl-4 text-right text-sm font-medium">
-                      <div class="flex items-center">
+                    <td class="relative whitespace-nowrap py-4 text-right text-sm font-medium">
+                      <div class="flex items-center justify-end">
                         @if ($student->status === 'ongoing' )
                           <label x-data="{ checked: {{ Js::from($student->currentSemesterPayment?->payment_status) }} }" class="relative inline-flex items-center mr-5 cursor-pointer">
                             <input type="checkbox" x-model="checked" @change="changeFinanceStatus($event, {{ $student->id }})" :data-student-id="{{ $student->id }}" class="sr-only peer">
                             <div class="w-11 h-6 bg-gray-200 rounded-full peer dark:bg-gray-700 peer-focus:ring-4 peer-focus:ring-green-300 dark:peer-focus:ring-green-800 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-green-600"></div>
                           </label>
                         @endif
-                        <a href="{{ route('finance.student.show', $student) }}" class="text-indigo-600 hover:text-indigo-900">Details</a>
+                        {{-- <a href="{{ route('finance.student.show', $student) }}" class="text-indigo-600 hover:text-indigo-900">Details</a> --}}
                       </div>
                     </td>
                 </tr>

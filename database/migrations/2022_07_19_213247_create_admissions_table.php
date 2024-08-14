@@ -19,7 +19,7 @@ return new class extends Migration
             $table->string('first_name', 100);
             $table->string('last_name', 100);
             $table->string('father_name', 100)->nullable();
-            $table->boolean('gender'); // true=male, false=female
+            $table->boolean('gender')->comment('true=>male, false=>female');
             $table->date('birthdate');
             $table->string('birthplace_district', 100)->nullable();
             $table->string('birthplace_municipality', 100)->nullable();
@@ -27,7 +27,7 @@ return new class extends Migration
             $table->integer('birthplace_country_id')->unsigned();
             $table->enum('id_document_type', ['id', 'passport']);
             $table->string('id_personal_number')->nullable();
-            $table->boolean('marital_status'); // true=married, false=single
+            $table->boolean('marital_status')->comment('true=>married, false=>single');
             $table->enum('blood', ['A Rh+', 'A Rh-', 'B Rh+', 'B Rh-', 'AB Rh+', 'AB Rh-', '0 Rh+', '0 Rh-'])->nullable();
             $table->integer('citizenship')->unsigned();
             $table->integer('second_citizenship')->unsigned()->nullable();
@@ -55,16 +55,19 @@ return new class extends Migration
             $table->integer('family_address_country_id')->unsigned()->nullable();
 
 
+            $table->integer('study_program_id')->unsigned();
+            $table->decimal('program_fee', 10, 2)->default(0);
             $table->decimal('discount_percent', 5, 2)->default(0);
             $table->integer('scholarship_id')->unsigned()->nullable();
-            $table->decimal('scholarship_percent', 5, 2)->default(0);
+            $table->decimal('scholarship_percent', 10, 2)->default(0);
+            $table->decimal('scholarship_amount', 10, 2)->default(0);
+            $table->decimal('calculated_fee', 10, 2)->default(0)->comment('amount to be paid');
+            
 
-            $table->integer('study_program_id')->unsigned();
             $table->boolean('graduated_from_beder');
+            $table->boolean('is_albanian')->default(true);
             $table->string('note')->nullable();
 
-            $table->decimal('calculated_fee', 10, 2)->default(0);
-            $table->decimal('actual_fee', 10, 2)->default(0);
 
             $table->enum('status', ['waiting', 'registered'])->default('waiting');
 
@@ -72,14 +75,14 @@ return new class extends Migration
             $table->softDeletes();
 
             if(env('WITH_FOREIGN_KEYS')){
-                $table->foreign('admission_application_id')->references('id')->on('admission_applications')->onDelete('SET NULL');
-                $table->foreign('birthplace_country_id')->references('id')->on('countries')->onDelete('SET NULL');
-                $table->foreign('citizenship')->references('id')->on('countries')->onDelete('SET NULL');
-                $table->foreign('second_citizenship')->references('id')->on('countries')->onDelete('SET NULL');
-                $table->foreign('address_country_id')->references('id')->on('countries')->onDelete('SET NULL');
-                $table->foreign('family_address_country_id')->references('id')->on('countries')->onDelete('SET NULL');
-                $table->foreign('scholarship_id')->references('id')->on('admission_scholarship_types')->onDelete('SET NULL');
-                $table->foreign('study_program_id')->references('id')->on('study_programs')->onDelete('SET NULL');
+                $table->foreign('admission_application_id')->references('id')->on('admission_applications');
+                $table->foreign('birthplace_country_id')->references('id')->on('countries');
+                $table->foreign('citizenship')->references('id')->on('countries');
+                $table->foreign('second_citizenship')->references('id')->on('countries');
+                $table->foreign('address_country_id')->references('id')->on('countries');
+                $table->foreign('family_address_country_id')->references('id')->on('countries');
+                $table->foreign('scholarship_id')->references('id')->on('admission_scholarship_types');
+                $table->foreign('study_program_id')->references('id')->on('study_programs');
             }
         });
     }

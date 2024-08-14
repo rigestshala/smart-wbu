@@ -14,6 +14,7 @@ class ScholarshipConnector extends Connector
         return [
             'scholarship_id' => 'id',
             'scholarship_name' => 'name',
+            'scholarship_name_1' => 'name_en',
             'status' => $this->zeroIsFalse('active'),
             'percentage' => 'percentage',
             'deletedflag' => $this->trueIsNow('deleted_at'),

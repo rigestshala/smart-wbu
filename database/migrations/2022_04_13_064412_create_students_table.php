@@ -59,16 +59,17 @@ class CreateStudentsTable extends Migration
 
             $table->integer('study_program_id')->unsigned();
             $table->string('matriculation_register_no', 100)->nullable();
+            $table->decimal('program_fee', 10, 2)->default(0);
+            $table->decimal('discount_percent', 5, 2)->default(0);
+            $table->integer('scholarship_id')->unsigned()->nullable();
+            $table->decimal('scholarship_percent', 10, 2)->default(0);
+            $table->decimal('scholarship_amount', 10, 2)->default(0);
+            $table->decimal('calculated_fee', 10, 2)->default(0); // amount to be paid
+
+            
             $table->date('reg_date');
             $table->boolean('graduated_from_beder');
             $table->enum('status', ['ongoing', 'terminated', 'on exchange', 'graduated'])->default('ongoing');
-
-            $table->decimal('discount_percent', 5, 2)->default(0);
-            $table->integer('scholarship_id')->unsigned()->nullable();
-            $table->decimal('scholarship_percent', 5, 2)->default(0);
-
-            $table->decimal('calculated_fee', 10, 2)->default(0);
-            $table->decimal('actual_fee', 10, 2)->default(0);
 
             $table->boolean('suspended')->default(false);
 

@@ -58,7 +58,26 @@ class EvaluationSystem implements EvaluationSystemContract
         return $entry['overfour'] ?? null;
     }
 
-    public function grade($grade, $customEvaluation = null)
+    public function pointsFromLetter($student, $letter) {
+        $curriculum = $student->curriculum;
+
+        $this->curriculaYear = $curriculum->start_year;
+        $this->studyProgramId = $curriculum->study_program_id;
+        $this->programType = $student->studyProgram->type;
+
+        $this->configuration = collect($this->getConfiguration());
+
+        $entry = $this->getNormalConfigEntryFromLetter( (object) (['grade_letter' => $letter]));
+
+        return collect([
+            'passed' => $entry->get('is_pass'),
+            'overfour' => $entry->get('overfour'),
+            'overten' => max(round($entry->get('overten')), 4), // no grades less than ,
+            'letter' => $entry->get('letter'),
+        ])->merge($entry);
+    }
+
+        public function grade($grade, $customEvaluation = null)
     {
         $student = $this->student ?: $grade->student;
         $curriculum = $this->curriculum ?: $student->curriculum;

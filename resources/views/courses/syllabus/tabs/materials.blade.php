@@ -1,6 +1,6 @@
 <x-card>
-    <div class="px-2">
-        <div class="sm:flex sm:items-center mx-4 pt-5 space-y-3">
+    <div class="pt-4">
+        <div class="sm:flex sm:items-center mx-2 pt-5 space-y-3">
             <div class="sm:flex-auto">
               <h1 class="text-base font-semibold leading-6 text-gray-900">Textbooks </h1>
               <p class="text-sm text-gray-700">Literatura e detyrueshme</p>
@@ -9,7 +9,7 @@
                 <div id="addTextBookButton"></div>
             </div>
         </div>
-        <div class="p-4 flex flex-col gap-4" 
+        <div class="p-2 flex flex-col gap-4" 
             x-data="{
                 textbooks: {{ Js::from( old('textbooks') ?? $course->textbooks) }},
                 textbookErrors: {{ Js::from($errors->get('textbooks.*')) }},

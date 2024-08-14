@@ -1,86 +1,91 @@
+<div class="leftmain">
+    <div class="info">
+        <table border="0" cellspacing="0" cellpadding="0" width="100%" style="font-size:9pt;color:#231f20;" >
+            <tr>
+                <td align="left" valign="top" style="width:24mm;font-weight:bold;">{{ trans('transcripts/pre-reorganisation.generalities.full_name') }}</td>
+                <td valign="top" style="width:0.3mm;font-weight:bold;">:</td>
+                <td style="padding-left:0.9mm;">{{ $student->full_name }}</td>
+            </tr>
 
-<div class="info">
-  <table border="0" cellspacing="0" cellpadding="0" width="100%" style="font-size:10pt;color:#231f20;" >
-      <tr>
-          <td align="left" valign="top" style="width:19mm;font-weight:bold;">Name</td>
-          <td valign="top" style="width:0.3mm;font-weight:bold;">:</td>
-          <td style="padding-left:0.9mm;">{{ $student['name'] }} {{ $student['surname'] }}</td>
-      </tr>
+            <tr>
+                <td align="left" valign="top" style="width:24mm;font-weight:bold;">{{  trans('transcripts/pre-reorganisation.generalities.student_id') }}</td>
+                <td valign="top" style="width:0.3mm;font-weight:bold;">:</td>
+                <td style="padding-left:0.9mm;">{{ $student->number }}</td>
+            </tr>
 
-      <tr>
-          <td align="left" valign="top" style="width:19mm;font-weight:bold;">Student ID</td>
-          <td valign="top" style="width:0.3mm;font-weight:bold;">:</td>
-          <td style="padding-left:0.9mm;">{{ $student['student_no'] }}</td>
-      </tr>
+            <tr>
+                <td align="left" valign="top" style="width:24mm;font-weight:bold;">{{ __('transcripts/pre-reorganisation.generalities.matriculation_no') }}</td>
+                <td valign="top" style="width:0.3mm;font-weight:bold;">:</td>
+                <td style="padding-left:0.9mm;">{{ $student->matriculation_number }}</td>
+            </tr>
 
-      <tr>
-          <td align="left" valign="top" style="width:19mm;font-weight:bold;">Matricul. No</td>
-          <td valign="top" style="width:0.3mm;font-weight:bold;">:</td>
-          <td style="padding-left:0.9mm;">{{ $student['matricullation_no'] }}</td>
-      </tr>
+            <tr>
+                <td align="left" valign="top" style="width:24mm;font-weight:bold;">{{ __('transcripts/pre-reorganisation.generalities.birthdate') }}</td>
+                <td valign="top" style="width:0.3mm;font-weight:bold;">:</td>
+                <td style="padding-left:0.9mm;">{{ $student->birthdate->format('d.m.Y') }}</td>
+            </tr>
 
-      <tr>
-          <td align="left" valign="top" style="width:19mm;font-weight:bold;">Birth Date</td>
-          <td valign="top" style="width:0.3mm;font-weight:bold;">:</td>
-          <td style="padding-left:0.9mm;">{{ date('d.m.Y', strtotime($student['birthdate'])) }}</td>
-      </tr>
+            <tr>
+                <td align="left" valign="top" style="width:24mm;font-weight:bold;">{{ __('transcripts/pre-reorganisation.generalities.registration_date') }}</td>
+                <td valign="top" style="width:0.3mm;font-weight:bold;">:</td>
+                <td style="padding-left:0.9mm;">{{ $student->reg_date->format('d.m.Y') }}</td>
+            </tr>
 
-      <tr>
-          <td align="left" valign="top" style="width:19mm;font-weight:bold;">Enroll. Date</td>
-          <td valign="top" style="width:0.3mm;font-weight:bold;">:</td>
-          <td style="padding-left:0.9mm;">{{ date('d.m.Y', strtotime($student['registration_date'])) }}</td>
-      </tr>
+            <tr>
+                <td align="left" valign="top" style="width:24mm;font-weight:bold;">{{ __('transcripts/pre-reorganisation.generalities.study_level') }}</td>
+                <td valign="top" style="width:0.3mm;font-weight:bold;">:</td>
+                <td style="padding-left:0.9mm;">
+                    @if (app()->getLocale() == 'sq')
+                        {{ $student->studyProgram->type === 'bachelor' ? 'Cikli i Parë' : 'Cikli i Dytë' }}
+                    @else
+                        {{ $student->studyProgram->type === 'bachelor' ? 'First Cycle' : 'Second Cycle' }}
+                    @endif
+                </td>
+            </tr>
 
-      <tr>
-          <td align="left" valign="top" style="width:19mm;font-weight:bold;">Level</td>
-          <td valign="top" style="width:0.3mm;font-weight:bold;">:</td>
-          <td style="padding-left:0.9mm;">{{ ($student['program_type_id']==1)?'First Cycle':'Second Cycle' }}</td>
-      </tr>
+            <tr>
+                <td align="left" valign="top" style="width:24mm;font-weight:bold;">{{ __('transcripts/pre-reorganisation.generalities.program') }}</td>
+                <td valign="top" style="width:0.3mm;font-weight:bold;">:</td>
+                <td style="padding-left:0.9mm;">{{ $student->studyProgram->name }}</td>
+            </tr>
 
-      <tr>
-          <td align="left" valign="top" style="width:19mm;font-weight:bold;">Program</td>
-          <td valign="top" style="width:0.3mm;font-weight:bold;">:</td>
-          <td style="padding-left:0.9mm;">{{ $student['program_name'] }}</td>
-      </tr>
+            <tr>
+                <td align="left" valign="top" style="width:24mm;font-weight:bold;">{{ __('transcripts/pre-reorganisation.generalities.department') }}</td>
+                <td valign="top" style="width:0.3mm;font-weight:bold;">:</td>
+                <td style="padding-left:0.9mm;">{{ $student->studyProgram->department->translated_name }}</td>
+            </tr>
 
-      <tr>
-          <td align="left" valign="top" style="width:19mm;font-weight:bold;">Department</td>
-          <td valign="top" style="width:0.3mm;font-weight:bold;">:</td>
-          <td style="padding-left:0.9mm;">{{ $student['department_name'] }}</td>
-      </tr>
+            @if ($student->studyProgram->type === 'bachelor')
+                <tr>
+                    <td align="left" valign="top" style="width:24mm;font-weight:bold;">Minor</td>
+                    <td valign="top" style="width:0.3mm;font-weight:bold;">:</td>
+                    <td style="padding-left:0.9mm;">-</td>
+                </tr>
+            @else
+                <tr>
+                    <td align="left" valign="top" style="width:24mm;font-weight:bold;">
+                        {{ app()->getLocale() == 'sq' ? 'Drejtimi' : 'Concentration' }}
+                    </td>
+                    <td valign="top" style="width:0.3mm;font-weight:bold;">:</td>
+                    <td style="padding-left:0.9mm;">-</td>
+                </tr>
+            @endif
 
-      @if ($student['program_type_id']==1):
-      <tr>
-          <td align="left" valign="top" style="width:19mm;font-weight:bold;">Minor</td>
-          <td valign="top" style="width:0.3mm;font-weight:bold;">:</td>
-          <td style="padding-left:0.9mm;">-</td>
-      </tr>
+            <tr>
+                <td align="left" valign="top" style="width:24mm;font-weight:bold;">{{ __('transcripts/pre-reorganisation.generalities.status') }}</td>
+                <td valign="top" style="width:0.3mm;font-weight:bold;">:</td>
+                <td style="padding-left:0.9mm;">{{ ucFirst($student->translated_status) }}</td>
+            </tr>
 
-      @else
-
-      <tr>
-          <td align="left" valign="top" style="width:19mm;font-weight:bold;">Concentration</td>
-          <td valign="top" style="width:0.3mm;font-weight:bold;">:</td>
-          <td style="padding-left:0.9mm;">-</td>
-      </tr>
-
-      @endif
-
-      <tr>
-          <td align="left" valign="top" style="width:19mm;font-weight:bold;">Status</td>
-          <td valign="top" style="width:0.3mm;font-weight:bold;">:</td>
-          <td style="padding-left:0.9mm;">{{ $student['status'] }}</td>
-      </tr>
-
-      <tr>
-          <td align="left" valign="top" style="width:19mm;font-weight:bold;">Grad. Date</td>
-          <td valign="top" style="width:0.3mm;font-weight:bold;">:</td>
-          <td style="padding-left:0.9mm;">{{ $student['graduation_date'] }}</td>
-      </tr>
-  </table>
+            <tr>
+                <td align="left" valign="top" style="width:24mm;font-weight:bold;">{{ __('transcripts/pre-reorganisation.generalities.graduation_date') }}</td>
+                <td valign="top" style="width:0.3mm;font-weight:bold;">:</td>
+                <td style="padding-left:0.9mm;">{{ $student->graduation->graduation_date->format('d.m.Y') }}</td>
+            </tr>
+        </table>
+    </div>
+    <div class="qr">{{ $qr }}</div>
+    <div class="qrkey">{{ $key }}</div>
+    <div class="signature">Bismiljana Demaj</div>
+    <div class="signature2">Përgjegjësi i Zyrës së Sekretarisë Mësimore</div>
 </div>
-<div class="qr">
-</div>
-<div class="qrkey">{{ $key }}</div>
-<div class="signature">Bismiljana Demaj {{-- $user_fullname --}}</div>
-<div class="signature2">Head of Registrar's Office</div>

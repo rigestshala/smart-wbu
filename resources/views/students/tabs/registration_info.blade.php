@@ -1,38 +1,4 @@
 <x-card title="Registration Info">
-        @php
-            $activeStudyPrograms = \App\Models\StudyProgram::active()->orderBy('type')->get();
-
-            // Define the IDs of study programs to exclude
-            $excludedStudyProgramIds = [4, 15];
-        
-            // Filter out the excluded study programs
-            $studyProgramsToShow = $activeStudyPrograms->filter(function ($sp) use ($excludedStudyProgramIds) {
-                return !in_array($sp->id, $excludedStudyProgramIds);
-            });
-
-            $programOptions = $studyProgramsToShow->map( fn($p) => ['key' => $p->id, 'label' => $p->name ]);
-   
-        @endphp
-        <div class="flex flex-col md:flex-row border-b border-gray-200 py-1 my-1 px-2">
-            <div class="w-1/4 font-semibold text-sm mx-2 mt-3 text-gray-600">Accepted Program</div>
-            <div class="flex-1 flex flex-col md:flex-row w-3/4">
-                <div class="flex-1 mx-2">
-                    <div class="p-1 bg-white flex">
-                        <span class="text-red-500 font-bold mr-2">*</span>
-                        <div class="w-full">
-                            <x-select
-                                id="study_program_id"
-                                name="study_program_id"
-                                :options="$programOptions ?? []"
-                                :value="$student->study_program_id"
-                                disabled
-                                class="cursor-not-allowed"
-                            ></x-select>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
 
         <x-students-inputs::text-input 
             label="Matriculation No." key="matriculation_number"

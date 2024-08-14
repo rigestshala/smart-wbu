@@ -2,9 +2,12 @@
 <div x-data="main()" x-cloak>
     <div class="sm:flex sm:items-center">
         <div class="sm:flex-auto">
-            <h1 class="text-xl font-semibold leading-6 text-gray-900 mb-2">Students</h1>
-            {{-- <p class="text-sm text-gray-700">A list of all the users in your account including their name, title, email and role.</p> --}}
+            <h1 class="text-xl font-semibold leading-6 text-gray-900">Students</h1>
+            {{-- <p class="text-sm text-gray-700">A list of all students.</p> --}}
         </div>
+        {{-- <div class="mb-2 sm:mt-0 sm:ml-16 sm:flex-none">
+            <a href="{{ route('export.student.registrations') }}" class="inline-flex items-center px-2.5 py-1.5 border border-transparent text-xs font-medium rounded shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">Export 2024</a>
+        </div> --}}
     </div>
     <form class="flex items-center mb-3">
         <label for="simple-search" class="sr-only">Search</label>

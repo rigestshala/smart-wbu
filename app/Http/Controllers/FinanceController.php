@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Scholarship;
 use Illuminate\Support\Arr;
 use App\Models\Student;
 use Illuminate\Support\Str;
@@ -72,10 +73,10 @@ class FinanceController extends Controller
                 $student->currentYearFee()->create([
                     'year_id' => app('currentAcademicYear')->id,
                     'scholarship_percent' => $student->scholarship_percent,
-                    'scholarship_amount' => ($student->scholarship_percent / 100) * $student->studyProgram->fee->fee,
-                    'official_amount' => $student->studyProgram->fee->fee,
-                    'total_amount' => $student->studyProgram->fee->fee - ($student->scholarship_percent / 100) * $student->studyProgram->fee->fee,
-                    'remaining_amount' => $student->studyProgram->fee->fee - ($student->scholarship_percent / 100) * $student->studyProgram->fee->fee,
+                    'scholarship_amount' => ($student->scholarship_percent / 100) * $student->program_fee,
+                    'official_amount' => $student->program_fee,
+                    'total_amount' => $student->program_fee - ($student->scholarship_percent / 100) * $student->program_fee,
+                    'remaining_amount' => $student->program_fee - ($student->scholarship_percent / 100) * $student->program_fee,
                 ]);
             }
         }
@@ -89,7 +90,9 @@ class FinanceController extends Controller
 
         $studentData = json_decode($jsonData, true);
 
-        return view('finance.students.showAxiosApi', compact('student', 'studentData', 'lastAcademicYearFee'));
+        $currency = $student->reg_date > '2024-07-01' ? 'ALL' : 'Euro';
+
+        return view('finance.students.showAxiosApi', compact('student', 'studentData', 'lastAcademicYearFee', 'currency'));
     }
 
     public function updateStatus(Student $student)
@@ -114,34 +117,74 @@ class FinanceController extends Controller
         return response()->json(['type' => 'success', 'title' => 'Updated successfully']);
     }
 
+
+    public function editScholarship(Student $student)
+    {
+        if ($student->status !== 'ongoing') {
+            return response()->json(['type' => 'error', 'title' => 'Unauthorized action']);
+        }
+    
+        $currentSemesterId = app('currentSemester')->id;
+    
+        if (is_null($student->currentSemesterPayment)) {
+            $student->currentSemesterPayment()->create([
+                'semester_id' => $currentSemesterId,
+                'payment_status' => true,
+            ]);
+        } else {
+            $student->currentSemesterPayment->update([
+                'payment_status' => !$student->currentSemesterPayment->payment_status,
+            ]);
+        }
+
+        $scholarships = Scholarship::active()->orderByDesc('percentage')->get();
+
+        $currency = $student->reg_date > '2024-07-01' ? 'ALL' : 'Euro';
+    
+        return view('finance.students.scholarship_edit', compact('student', 'scholarships', 'currency'));
+    }
+
     public function updateScholarshipPercent(Request $request, Student $student)
     {
         if ($student->status !== 'ongoing') {
             return response()->json(['type' => 'error', 'title' => 'Unauthorized action']);
         }
 
+        $request->validate([
+            'scholarship_id' => [
+                function ($attribute, $value, $fail) use ($request) {
+                    if ($request->input('scholarship_percent') != 0 && empty($value)) {
+                        $fail('The scholarship_id field is required when scholarship_percent is not 0.');
+                    }
+                },
+            ],
+            'scholarship_percent' => 'required|numeric|min:0|max:100',
+            'scholarship_amount' => ['required', 'numeric', 'min:0', 'max:'.$student->program_fee],
+        ]);
+
+        $scholarshipId = $request->input('scholarship_id');
         $scholarshipPercent = $request->input('scholarship_percent');
         $scholarshipAmount = $request->input('scholarship_amount');
-        $officialAmount = $request->input('official_amount');
-        $totalAmount = $request->input('total_amount');
+        $toBePaid = $student->program_fee - $scholarshipAmount;
 
-        if ($student->semesters->isEmpty()) {
+        if ($student->courses->isEmpty()) {
             $student->update([
-                'scholarship_percent' => $scholarshipPercent,
-                'calculated_fee' => $officialAmount - $scholarshipAmount,
-                'actual_fee' => $officialAmount,
+                'scholarship_id' => $scholarshipId,
+                'scholarship_percent' => $scholarshipPercent ? $scholarshipPercent : 0,
+                'scholarship_amount' => $scholarshipAmount ? $scholarshipAmount : 0,
+                'calculated_fee' => $toBePaid
             ]);
         }
 
         $student->currentYearFee()->update([
-            'scholarship_percent' => $scholarshipPercent,
-            'scholarship_amount' => $scholarshipAmount,
-            'official_amount' => $officialAmount,
-            'total_amount' => $totalAmount,
-            'remaining_amount' => $totalAmount,
+            'scholarship_percent' => $scholarshipPercent ? $scholarshipPercent : 0,
+            'scholarship_amount' => $scholarshipAmount ? $scholarshipAmount : 0,
+            'official_amount' => $student->program_fee,
+            'total_amount' => $toBePaid,
+            'remaining_amount' => $toBePaid,
         ]);
 
-        return response()->json(['type' => 'success', 'title' => 'Successfully updated']);
+        return redirect()->route('finance.student.show', $student)->with('status', ['type' => 'success', 'title' => 'Successfully updated!']);
     }
 
     public function suspendStudent(Request $request, Student $student)

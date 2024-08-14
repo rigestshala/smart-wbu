@@ -56,7 +56,7 @@ class AdmissionConnector extends Connector
             'admission_note' => 'note',
             'is_graduated_beder' => $this->twoIsFalse('graduated_from_beder'),
             'calculated_fee' => 'calculated_fee',
-            'actual_fee' => 'actual_fee',
+            'actual_fee' => 'program_fee',
         ];
     }
 }

@@ -9,8 +9,14 @@ use App\Models\Admission;
 use App\Models\Country;
 use App\Models\StudyProgram;
 use App\Http\Requests\StudentPostRequest;
+use App\Models\AcademicYear;
+use App\Models\Scholarship;
 use App\Models\StudentCardApplication;
 use App\Models\StudentTermination;
+use App\Models\Department;
+use App\Models\StudentFee;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Gate;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 
@@ -109,12 +115,18 @@ class StudentController extends Controller
         $student->highSchool = $admission->highSchool;
         $student->previousUniversity = $admission->previousUniversity;
         $student->study_program_id = $admission->study_program_id;
+        $student->scholarship_id = $admission->scholarship_id;
+        $student->scholarship_percent = $admission->scholarship_percent;
+        $student->scholarship_amount = $admission->scholarship_amount;
         $student->email = $student->generate_email(Carbon::now()->year);
         $student->note = $admission->note;
+        $student->is_albanian = $admission->is_albanian;
+
 
         $countries = Country::all();
-        $studyPrograms = StudyProgram::all();
+        $studyPrograms = StudyProgram::with('fee')->active()->orderBy('type')->get();
         $studentLanguages =  DB::table('student_languages')->select('id', 'name')->get();
+        $scholarships =  Scholarship::active()->orderByDesc('percentage')->get();
 
         $documentTypes = null;
 
@@ -124,7 +136,7 @@ class StudentController extends Controller
             $documentTypes = DB::table('student_document_types')->select('id', 'name', 'is_required')->where('program_type', 'master')->orderBy('name')->get();
         }
 
-        $data = compact('student', 'admission', 'countries', 'studyPrograms', 'studentLanguages', 'documentTypes');
+        $data = compact('student', 'admission', 'countries', 'studyPrograms', 'studentLanguages', 'documentTypes', 'scholarships');
 
         if (request()->is('api/*')) return $data;
         return view('students.create', $data);
@@ -132,10 +144,11 @@ class StudentController extends Controller
 
     public function store(StudentPostRequest $request, PhotoSaverService $photoSaverService, Admission $admission)
     {
+        // dd($request->input());
         $student = null;
         try {
             DB::transaction(function () use ($request, $photoSaverService, $admission, &$student) {
-                $student = $this->createStudentDetails($request, $admission);
+                $student = $this->createStudentDetails($request);
                 $this->createStudentPhoto($request, $photoSaverService);
 
                 if ($admission->studyProgram->type === 'bachelor') {
@@ -150,12 +163,14 @@ class StudentController extends Controller
 
                 $this->createStudentLanguage($request, $student);
 
+                $this->createStudentFees($request, $student);
+
                 $admission->status = 'registered';
                 $admission->save();
             });
         } catch (\Exception $e) {
             app('sentry')->captureException($e);
-            return redirect()->back()->with('status', ['type' => 'error', 'title' => 'Error 8764765! Please contact IT']);
+            return redirect()->back()->with('status', ['type' => 'error', 'title' => $e->getMessage()]);//'Error 8764765! Please contact IT']);
         }
 
         return redirect()->route('student.show', $student)->with('status', ['type' => 'success', 'title' => 'Created successfully!']);
@@ -193,11 +208,68 @@ class StudentController extends Controller
         }
     }
 
-    private function createStudentDetails(StudentPostRequest $request, Admission $admission)
+
+    public function registrations(Request $request, $programId = null, $departmentId = null){
+        if (Gate::denies('department_head') && Gate::denies('dean_of_students') && Gate::denies('dean') && Gate::denies('chancellor')) {
+            abort(403);
+        }
+
+        $authUser = Auth::user();
+        $currentYear = now()->year;
+        $query = Student::with('studyProgram')->where('reg_date', '>', "2023-08-01");
+        // $query = Student::with('studyProgram')->where('reg_date', '>', "$currentYear-08-01");
+
+        $departments = collect();
+        $programs = collect();
+
+        if ($authUser->is_department_head) {
+            $department = $authUser->department;
+            if ($department) {
+                $programIds = $department->studyPrograms->pluck('id')->toArray();
+                $query->whereIn('study_program_id', $programIds);
+
+                $departments = Department::with('studyPrograms')->where('id', $department->id)->get();
+                $programs = StudyProgram::active()->whereIn('id', $programIds)->orderBy('type')->get();
+            }
+        } elseif ($authUser->is_dean) {
+            $faculty = $authUser->faculty;
+            if ($faculty) {
+                $departmentIds = $faculty->departments->pluck('id')->toArray();
+                $programIds = StudyProgram::whereIn('department_id', $departmentIds)->pluck('id')->toArray();
+                $query->whereIn('study_program_id', $programIds);
+
+                $departments = Department::with('studyPrograms')->whereIn('id', $departmentIds)->get();
+                $programs = StudyProgram::active()->whereIn('id', $programIds)->orderBy('type')->get();
+            }
+        } elseif ($authUser->is_chancellor || $authUser->is_dean_of_students) {
+            $programs = StudyProgram::active()->orderBy('type')->get();
+            $departments = Department::with('studyPrograms')->where('active', true)->get();
+        }
+
+
+        if ($programId) {
+            $query->where('study_program_id', $programId);
+        }
+
+        if ($departmentId) {
+            $department = Department::findOrFail($departmentId);
+            $programIds = $department->studyPrograms->pluck('id')->toArray();
+            
+            $query->whereIn('study_program_id', $programIds);
+        }
+
+        $students = $query->get();
+
+
+        return view('students.registration_statistics', compact('students', 'programs', 'departments', 'programId', 'departmentId'));
+        
+    }
+
+    private function createStudentDetails(StudentPostRequest $request)
     {
         $studentData = $request->input();
-
-        $studentData['study_program_id'] = $admission->study_program_id;
+        // dd($studentData);
+        // $studentData['study_program_id'] = $admission->study_program_id;
 
         $student = Student::create($studentData);
 
@@ -280,5 +352,23 @@ class StudentController extends Controller
         if ($languageData) {
             $student->languageInfo()->createMany($languageData);
         }
+    }
+
+    private function createStudentFees(StudentPostRequest $request, Student $student)
+    {
+        $programFee = $request->input('program_fee');
+        $scholarshipPercent = $request->input('scholarship_percent');
+        $scholarshipAmount = $request->input('scholarship_amount');
+        $amountToBePaid = $request->input('calculated_fee');
+
+        StudentFee::create([
+            'student_id' => $student->id,
+            'year_id' => AcademicYear::all()->last()->id,
+            'scholarship_percent' => $scholarshipPercent ? $scholarshipPercent : 0,
+            'scholarship_amount' => $scholarshipAmount ? $scholarshipAmount : 0,
+            'official_amount' => $programFee,
+            'total_amount' => $amountToBePaid,
+            'remaining_amount' => $amountToBePaid,
+        ]);
     }
 }

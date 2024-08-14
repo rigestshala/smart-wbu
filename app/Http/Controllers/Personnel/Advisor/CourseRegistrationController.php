@@ -26,14 +26,13 @@ class CourseRegistrationController extends Controller
     }
 
     public function show(Student $student){
-        $courses = $student->studyProgram->curricula->courses
-            ->filter(fn($c) => in_array($c->pivot->semester, [2, 0]))
-            ->pluck('pivot.course_definition_version_id')
-            ->map(fn($version) => Course::where('grades_finalized', 0)
-                ->where('version_id', $version)->get())
-            ->flatten();
+
+        $courseVersionIds = $student->curriculumCourses->pluck('id');
+        $courses = app('currentSemester')->courses()->whereIn('version_id', $courseVersionIds)->get();
 
         $studentCourses = $this->getStudentCourses($student);
+
+        $totalEcts = $studentCourses->sum('ects');
 
         $courseRegistrationStatus = $this->getCourseRegistrationStatus($student);
 
@@ -48,18 +47,10 @@ class CourseRegistrationController extends Controller
         ->orderByDesc('id')
         ->first();
 
-       
+        $studentMessage = $courseRegistration?->studentMessage;
+        // dd($studentMessage);
 
-        $studentMessage = null;
-
-        if($courseRegistration){
-            $studentMessage = $courseRegistration->messages->where([
-                'student_course_reg_id' => $courseRegistration->id,
-                'message_from' => 'student',
-            ])->last();
-        }
-
-        return view('personnel.advisor.course_registrations.show', compact('courses', 'studentCourses', 'hasPermission', 'student', 'courseRegistrationStatus', 'studentMessage'));
+        return view('personnel.advisor.course_registrations.show', compact('courses', 'studentCourses', 'hasPermission', 'student', 'courseRegistrationStatus', 'studentMessage', 'totalEcts'));
 
     }
 
@@ -115,7 +106,7 @@ class CourseRegistrationController extends Controller
                 'message_from' => 'advisor',
                 'message' => $request->input('message'),
                 'message_date' => Carbon::now(),
-                'message_status' => 'approved',
+                'message_status' => $newStatus,
             ]);
         } else {
             return response()->json(['type' => 'error', 'title' => 'Course registration not found!']);
@@ -141,12 +132,13 @@ class CourseRegistrationController extends Controller
 
     private function getStudentCourses($student)
     {
-        return $student->courses()->with('lecturer')->where('grades_finalized', 0)->get();
+        return $student->courses()->with('lecturer')->where('grades_finalized', false)->get();
     }
 
     private function checkForPermission($student)
     {
-        $check = StudentCourseRegistration::query()
+        return true;
+        $latestRegistration = StudentCourseRegistration::query()
             ->where([
                 'student_id' => $student->id, 
                 'semester_id' => app('currentSemester')->id,
@@ -156,13 +148,15 @@ class CourseRegistrationController extends Controller
             ->orderByDesc('id')
             ->first();
     
-        $hasPermission = false;
-
-        if($check != null){
-            $hasPermission = true;
+        if ($latestRegistration !== null) {
+            return false;
         }
 
-        return $hasPermission;
+        // Calculate total ECTS for the current semester
+        $totalEcts = $student->getStudentCourses()->sum('ects');
+    
+        // Check if total ECTS is less than or equal to 45
+        return $totalEcts <= 45;
     }
 
     private function getCourseRegistrationStatus($student)

@@ -34,6 +34,8 @@ return new class extends Migration
             $table->string('office_number', 20)->nullable(); // TODO: make offices it's own table
             $table->smallInteger('citizenship')->unsigned();
             $table->smallInteger('second_citizenship')->unsigned()->nullable();
+            $table->text('bio')->nullable();
+            $table->text('bio_en')->nullable();
 
             if(env('WITH_FOREIGN_KEYS')){
                 $table->foreign('birthplace_country_id')->references('id')->on('countries')->restrictOnDelete();

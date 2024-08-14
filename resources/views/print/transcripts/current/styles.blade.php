@@ -45,14 +45,14 @@
 
     .qr {
       
-      width:25mm;
-      height:25mm;
+      width:15mm;
+      height:15mm;
       /*border:0.5mm solid red; */
       
       padding-top:113.9mm;
-      padding-left:9mm;
+      padding-left:13.1mm;
       padding-right:2mm;
-      padding-bottom:0.5mm;
+      padding-bottom:5mm;
     }
 
     .qrkey {

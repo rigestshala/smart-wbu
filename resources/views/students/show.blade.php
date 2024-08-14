@@ -1,6 +1,6 @@
-<x-layout title="Student">
+<x-layout>
 @if ($student->suspended)
-<div class="flex items-center p-4 mb-8 mt-2 text-sm text-red-800 border border-red-300 rounded-lg bg-red-100 dark:bg-gray-800 dark:text-red-400 dark:border-red-800" role="alert">
+<div class="flex items-center p-4 mb-6 mt-2 text-sm text-red-800 border border-red-300 rounded-lg bg-red-100 dark:bg-gray-800 dark:text-red-400 dark:border-red-800" role="alert">
   <svg class="flex-shrink-0 inline w-4 h-4 me-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
     <path d="M10 .5a9.5 9.5 0 1 0 9.5 9.5A9.51 9.51 0 0 0 10 .5ZM9.5 4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM12 15H8a1 1 0 0 1 0-2h1v-3H8a1 1 0 0 1 0-2h2a1 1 0 0 1 1 1v4h1a1 1 0 0 1 0 2Z"/>
   </svg>
@@ -10,7 +10,18 @@
   </div>
 </div>
 @endif
-<div class="flex flex-col lg:flex-row" x-data="load()" x-cloak x-init="() => { if (typeof initDatepicker == 'function'){ initDatepicker() } }">
+@if (!$student->document_status)
+<div class="flex items-center p-4 mb-6 mt-2 text-sm text-red-800 border border-red-300 rounded-lg bg-red-100 dark:bg-gray-800 dark:text-red-400 dark:border-red-800" role="alert">
+  <svg class="flex-shrink-0 inline w-4 h-4 me-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
+    <path d="M10 .5a9.5 9.5 0 1 0 9.5 9.5A9.51 9.51 0 0 0 10 .5ZM9.5 4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM12 15H8a1 1 0 0 1 0-2h1v-3H8a1 1 0 0 1 0-2h2a1 1 0 0 1 1 1v4h1a1 1 0 0 1 0 2Z"/>
+  </svg>
+  <span class="sr-only">Info</span>
+  <div>
+    <span class="font-medium">This student has issues with their documents!</span> Additionally, the student cannot proceed with course semester registration.
+  </div>
+</div>
+@endif
+<div class="flex flex-col lg:flex-row mt-4" x-data="load()" x-cloak>
     <div class="flex flex-col lg:flex-row w-full gap-5">
         <div class="w-full lg:w-2/6 space-y-5 relative">
             <div class="rounded-lg overflow-hidden shadow-lg bg-white static">
@@ -219,6 +230,18 @@
                         <div>@svg('icons/pdf', 'h-6 w-6')</div>
                         <a href="{{ route('print.contract', ['student' => $student, 'lang' => 'en']) }}" target="_blank" class="text-gray-600 font-normal text-sm hover:text-blue-500">
                           Registration Contract - English
+                        </a>
+                    </div>
+                    <div class="flex items-center space-x-2 mb-2.5">
+                        <div>@svg('icons/pdf', 'h-6 w-6')</div>
+                        <a href="{{ route('print.registrationForm', ['student' => $student, 'lang' => 'sq']) }}" target="_blank" class="text-gray-600 font-normal text-sm hover:text-blue-500">
+                          Registration Form - Shqip
+                        </a>
+                    </div>
+                    <div class="flex items-center space-x-2 mb-2.5">
+                        <div>@svg('icons/pdf', 'h-6 w-6')</div>
+                        <a href="{{ route('print.registrationForm', ['student' => $student, 'lang' => 'en']) }}" target="_blank" class="text-gray-600 font-normal text-sm hover:text-blue-500">
+                          Registration Form - English
                         </a>
                     </div>
                 </div>

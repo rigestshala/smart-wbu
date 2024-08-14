@@ -13,7 +13,7 @@ class StudyProgram extends Model
 
     // TODO: Add view and controller to allow UI management for super-admin
 
-    // protected $visible = ['id', 'name', 'type'];
+    // protected $visible = ['id', 'name', 'name_en','type'];
 
     protected function name() :Attribute
     {
@@ -29,13 +29,13 @@ class StudyProgram extends Model
         $name = $locale == 'en' ? $this->attributes['name_en'] : $this->attributes['name'];
 
         // Check if the name is longer than 20 characters
-        if (strlen($name) > 50) {
-            return substr($name, 0, 20) . '...' . substr($name, -20);
+        if (mb_strlen($name) > 50) {
+            // Use mb_substr to properly handle UTF-8 characters
+            return mb_substr($name, 0, 20) . '...' . mb_substr($name, -20);
         }
 
         return $name;
     }
-
 
     public function department(): \Illuminate\Database\Eloquent\Relations\BelongsTo
     {
@@ -97,6 +97,16 @@ class StudyProgram extends Model
     public function students(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
         return $this->hasMany(Student::class);
+    }
+
+    public function normalStudents(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(Student::class)->where('status', '<>', 'terminated');
+    }
+
+    public function studentsOrderedByName(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(Student::class)->orderBy('first_name');
     }
 
     /**

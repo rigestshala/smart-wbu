@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class StudentCourseRegistration extends Model
 {
-    use HasFactory, SoftDeletes, HasUuids;
+    use HasFactory, SoftDeletes;
 
     protected $fillable = [
         'student_id',
@@ -29,5 +29,19 @@ class StudentCourseRegistration extends Model
     public function messages(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
         return $this->hasMany(StudentCourseRegistrationMessage::class, 'student_course_reg_id');
+    }
+
+    public function studentMessage(): \Illuminate\Database\Eloquent\Relations\HasOne
+    {
+        return $this->hasOne(StudentCourseRegistrationMessage::class, 'student_course_reg_id')
+            ->where('message_from', 'student')
+            ->latest('id');
+    }
+
+    public function advisorMessage(): \Illuminate\Database\Eloquent\Relations\HasOne
+    {
+        return $this->hasOne(StudentCourseRegistrationMessage::class, 'student_course_reg_id')
+            ->where('message_from', 'advisor')
+            ->latest('id');
     }
 }

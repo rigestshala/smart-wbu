@@ -7,6 +7,7 @@ use Illuminate\Support\Arr;
 use App\Models\Student;
 use App\Models\StudyProgram;
 use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Gate;
 
 class Index extends Controller
 {
@@ -18,7 +19,9 @@ class Index extends Controller
      */
     public function __invoke()
     {
-       
+        if (Gate::denies('student_affairs')) {
+            abort(403);
+        }
         $query = request()->input('query');
         $filters = Str::of(request()->input('filters'))->explode('|');
         $filters = $filters->map(fn($v) => str_replace(':', '=', $v));

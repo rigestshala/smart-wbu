@@ -19,6 +19,7 @@ return new class extends Migration
             $table->string('name');
             $table->string('name_en');
             $table->string('code');
+            $table->boolean('active')->default(true);
             
             $table->softDeletes();
             $table->timestamps();

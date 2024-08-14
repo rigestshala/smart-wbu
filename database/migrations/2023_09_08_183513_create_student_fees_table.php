@@ -17,12 +17,12 @@ return new class extends Migration
             $table->id();
             $table->unsignedInteger('student_id');
             $table->unsignedSmallInteger('year_id');
-            $table->decimal('scholarship_percent', 5, 2)->default(0);
-            $table->decimal('scholarship_amount', 7, 2)->default(0);
-            $table->decimal('official_amount', 7, 2)->default(0); //regular registration fee
-            $table->decimal('total_amount', 7, 2)->default(0);
-            $table->decimal('remaining_amount', 7, 2)->default(0);
-            $table->decimal('extra_amount', 7, 2)->default(0); //total of extra payments such as summer school
+            $table->decimal('scholarship_percent', 5, 2)->nullable()->default(0);
+            $table->decimal('scholarship_amount', 7, 2)->nullable()->default(0);
+            $table->decimal('official_amount', 7, 2)->nullable()->default(0); //regular registration fee
+            $table->decimal('total_amount', 7, 2)->nullable()->default(0);
+            $table->decimal('remaining_amount', 7, 2)->nullable()->default(0);
+            $table->decimal('extra_amount', 7, 2)->nullable()->default(0); //total of extra payments such as summer school
 
             $table->decimal('discount_percent', 5, 2)->default(0); //old BIS legacy
             $table->decimal('discount_amount', 7, 2)->default(0); //old BIS legacy

@@ -6,6 +6,7 @@ use App\Models\Course;
 use Illuminate\Http\Request;
 use App\Models\User;
 use App\Models\Personnel;
+use App\Models\PersonnelAppointment;
 use App\Models\Semester;
 use App\Models\Student;
 use App\Models\StudentFinalGrade;
@@ -26,7 +27,8 @@ class AdminController extends Controller
             'bis_academic_lecturer'=> 'Academic Lecturer',
             'head_of_office'=> 'Head of Office',
             'bis_department_secretary'=> 'Department Secretary',
-            'bis_department_head'=> 'Department Head'
+            'bis_department_head'=> 'Department Head',
+            'dean_of_students'=> 'Dean of Students'
         ];
     
         $personnelForRoles = [];
@@ -35,10 +37,11 @@ class AdminController extends Controller
             $roleIds = DB::table('personnel_roles')->where('bis_role_key', $roleKey)->pluck('id');
             
             foreach ($roleIds as $roleId) {
-                $personnelId = optional(DB::table('personnel_appointments')
-                    ->where('personnel_role_id', $roleId)
+                $personnelId = PersonnelAppointment::query()
+                    ->active()->where('personnel_role_id', $roleId)
                     ->where('start_date', '<', now())
-                    ->where('end_date', '>', now())->first())->personnel_id;
+                    ->where('end_date', '>', now())
+                    ->first()?->personnel_id;
                     
                 $personnel = Personnel::find($personnelId);
                 
@@ -78,7 +81,7 @@ class AdminController extends Controller
         $additionals = StudentFinalGrade::with(['student','course'])
             ->where('course_type', 'additional_exam')
             ->where('exam_session_id', $lastAdditionalSemester->id)
-            ->get();
+            ->get()->sortBy('created_at');
 
         return view('admin.additionals.index', compact('additionals'));
     }
@@ -101,7 +104,7 @@ class AdminController extends Controller
         StudentFinalGrade::create([
                 'student_id' => $student->id,
                 'course_id' => $course->id,
-                'exam_session_id' => 74,
+                'exam_session_id' => 76,
                 'course_type' => 'additional_exam',
                 'grade_type' => true,
                 'grade_point' => $examPoints,
@@ -127,7 +130,7 @@ class AdminController extends Controller
     public function getStudentCourses(Request $request)
     {
         $student = Student::findOrFail($request->student_id);
-        $courses = $student->studyProgram->curricula->courses;
+        $courses = $student->curriculumCourses;
 
         return response()->json(['courses' => $courses]);
     }

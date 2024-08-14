@@ -87,7 +87,7 @@ class StudentPostRequest extends FormRequest
             'citizenship' => 'required|exists:countries,id',
             'secondary_citizenship' => 'exists:countries,id',
             'personal_email' => 'required|email|max:255',
-            'phone' => 'required|regex:/^[0-9+\-()]*$/|max:30',
+            'phone' => 'required|regex:/^[0-9+\-()\s]*$/|max:30',
 
             'father_phone' => 'nullable|regex:/^[0-9+\-()\s]*$/|max:30',
             'father_profession' => 'required|string|min:2|max:100',
@@ -106,9 +106,9 @@ class StudentPostRequest extends FormRequest
             //TODO: fix validation for student language
 
             'language.*.language_id' => 'required',
-            'language.*.is_native' => 'nullable|required_with:language.*.language_id|boolean',
+            'language.*.is_native' => 'nullable',
             'language.*.level' => ['nullable', 'required_with:language.*.language_id', Rule::in(StudentLanguageInfo::$level)],
-            'language.*.exam_type' => 'nullable|string|required_with:language.*.language_id',
+            'language.*.exam_type' => 'nullable',
             'language.*.exam_date' => 'nullable',
             'language.*.score' => 'nullable',
 

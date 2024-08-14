@@ -9,4 +9,5 @@ return [
     */
 
     'survey_results' => 'survey results',
+    'registration_statistics' => 'Registration statistics',
 ];

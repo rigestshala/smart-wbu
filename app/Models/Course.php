@@ -92,6 +92,11 @@ class Course extends Model
         return $this->hasOne(FinalGradeData::class);
     }
 
+    public function finalGrade(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(StudentFinalGrade::class);
+    }
+
     /**
      * The personnel that belong to the course.
      */

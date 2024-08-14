@@ -1,5 +1,5 @@
 <x-card>
-    <div class="px-6 py-8">
+    <div class="px-2 py-8">
       <div class="flex flex-col sm:flex-row items-center border-b border-gray-200 py-3">
         <p class="text-sm font-medium leading-6 text-gray-900 w-full sm:w-1/3">{{ __('courses/syllabus.course_name_sq') }}<span class="float-right pr-1 hidden sm:block">: </span></p>
         <p class="text-sm leading-6 text-gray-700 w-full font-semibold sm:w-2/3">{{ $course->name }}</p>

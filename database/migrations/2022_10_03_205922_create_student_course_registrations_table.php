@@ -14,8 +14,7 @@ return new class extends Migration
     public function up()
     {
         Schema::create('student_course_registrations', function (Blueprint $table) {
-            $table->uuid('id')->primary();
-            $table->bigInteger('old_id')->nullable();
+            $table->id();
             $table->integer('student_id')->unsigned();
             $table->smallInteger('semester_id')->unsigned();
             $table->enum('course_reg_status', ['approved', 'waiting', 'rejected']);

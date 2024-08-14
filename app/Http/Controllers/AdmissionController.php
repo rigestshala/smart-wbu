@@ -12,11 +12,17 @@ use App\Models\Scholarship;
 use App\Models\ScholarshipApplication;
 use Illuminate\Support\Str;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\Gate;
 
 class AdmissionController extends Controller
 {
     public function index()
     {
+
+        if (Gate::denies('student_affairs') && Gate::denies('admission')) {
+            abort(403);
+        }
+
         $query = request()->input('query');
 
         $filters = Str::of(request()->input('filters'))->explode('|');
@@ -127,7 +133,6 @@ class AdmissionController extends Controller
 
     public function store(AdmissionPostRequest $request, AdmissionApplication $application)
     {
-        // dd($request->input());
         try {
             \DB::transaction(function () use ($request, $application) {
                 $admission = $this->createAdmissionDetails($request);

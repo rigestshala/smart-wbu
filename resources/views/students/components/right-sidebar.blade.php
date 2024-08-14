@@ -111,13 +111,14 @@ $elements = [
             'photo',
         ]
     ],
-    'scholarship' =>[
-        'label' => 'Scholarship',
+    'program_and_scholarship' =>[
+        'label' => 'Program & Scholarship',
         'icon' => 'money',
         'fields' => [
-            'discount_percent',
+            'study_program_id',
             'scholarship_id',
             'scholarship_percent',
+            'scholarship_amount',
         ]
     ],
     'registration_info' =>[
@@ -136,7 +137,7 @@ $currentRoute = \Illuminate\Support\Facades\Route::currentRouteName();
 if ($currentRoute === 'student.register') {
     unset($elements['photo']);
 }elseif ($currentRoute === 'student.edit') {
-    unset($elements['scholarship']);
+    unset($elements['program_and_scholarship']);
 }
 
 @endphp

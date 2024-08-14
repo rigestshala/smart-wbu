@@ -15,7 +15,7 @@ use Laravel\Scout\Searchable;
 use App\Models\StudentCourseRegistration;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Cache;
-use Str;
+use Illuminate\Support\Str;
 
 class Student extends Model
 {
@@ -83,7 +83,8 @@ class Student extends Model
         'discount_percent',
         'scholarship_id',
         'scholarship_percent',
-        'actual_fee',
+        'scholarship_amount',
+        'program_fee',
         'calculated_fee',
         'status'
     ];
@@ -104,45 +105,7 @@ class Student extends Model
         static::created(function($student){
             $student->createUser(); 
             SendStudentGmailAccountConfirmation::dispatch($student);
-            $student->calculateAndSetFees();
         });
-    }
-
-    private function calculateAndSetFees()
-    {
-        // Get student scholarship percentage and study program fee
-        $studentScholarshipPercent = $this->scholarship_percent;
-        $studentStudyProgramFee = $this->studyProgram->fee->fee ?? null;
-
-        // Check if the study program fee exists
-        if ($studentStudyProgramFee === null) {
-            throw new \Exception('Study program fee does not exist.');
-        }
-
-        // Check if the student is not Albanian
-        if($this->citizenship != 3)
-        {
-            $studentStudyProgramFee = 3000;
-        }
-
-        $studentScholarshipAmount = (($studentScholarshipPercent) / 100 ) * $studentStudyProgramFee;
-        $studentCalculatedFee = $studentStudyProgramFee - $studentScholarshipAmount;
-
-        // Calculate and set actual fee and calculated fee
-        $this->update([
-            'actual_fee' => $studentStudyProgramFee,
-            'calculated_fee' => $studentCalculatedFee,
-        ]);
-
-        StudentFee::create([
-            'student_id' => $this->id,
-            'year_id' => app('currentAcademicYear')->id,
-            'scholarship_percent' => $studentScholarshipPercent,
-            'scholarship_amount' => $studentScholarshipAmount,
-            'official_amount' => $studentStudyProgramFee,
-            'total_amount' => $studentCalculatedFee,
-            'remaining_amount' => $studentCalculatedFee,
-        ]);
     }
 
     /**
@@ -150,7 +113,7 @@ class Student extends Model
      */
     private function createUser()
     {
-        $randomPassword = $this->generateRandomPassword();
+        $randomPassword = Str::random(12);
 
         User::create([
             'email' => $this->email,
@@ -160,25 +123,6 @@ class Student extends Model
             'last_login' => Carbon::now(),
             'notified_email' => true,
         ]);
-    }
-
-    /**
-     * Generates a random password of a specified length, using a set of characters.
-     *
-     * @param int|null $length The length of the generated password (default: 12)
-     * @return string The generated random password
-     */
-    private function generateRandomPassword($length = null)
-    {
-        $length = $length ?? 12; // Set default value if $length is not provided
-        $characters = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%&?';
-        $password = '';
-
-        for ($i = 0; $i < $length; $i++) {
-            $password .= $characters[random_int(0, strlen($characters) - 1)];
-        }
-
-        return $password;
     }
 
     public function scopeOngoing($query)
@@ -272,6 +216,12 @@ class Student extends Model
     public function currentSemesterPayment()
     {
         return $this->hasOne(StudentRegistrationPayment::class)->where('semester_id', app('currentSemester')->id);
+    }
+
+    
+    public function transfer()
+    {
+        return $this->hasOne(StudentTransfer::class);
     }
 
     /**
@@ -387,31 +337,143 @@ class Student extends Model
     }
 
     /**
+     * Translated student status depending on locale.
+     */
+    public function getTranslatedStatusAttribute(): string
+    {
+        $translations = [
+            'graduated' => __('diplomuar'),
+            'ongoing' => __('në vijim'),
+            'terminated' => __('çregjistruar'),
+            'on exchange' => __('në shkëmbim'),
+        ];
+
+        $status = $translations[$this->status] ?? $this->status;
+
+        return app()->getLocale() === 'sq' ? $status : $this->status;
+    }
+
+    /**
+     * Translated gender depending on locale.
+     */
+    public function getTranslatedGenderAttribute(): string
+    {
+        $genderMap = [
+            'sq' => [
+                true => 'mashkull',
+                false => 'femër',
+            ],
+            'default' => [
+                true => 'male',
+                false => 'female',
+            ],
+        ];
+
+        $locale = app()->getLocale();
+        $translations = $genderMap[$locale] ?? $genderMap['default'];
+
+        return $translations[$this->gender] ?? 'unknown';
+    }
+
+
+    /**
+     * The academic year when the student was registered.
+     */
+    public function getRegistrationRoundAttribute()
+    {
+        if ($this->studyProgram->type === 'master') {
+            return '-';
+        }
+    
+        return $this->reg_date < '2023-09-11' ? 1 : 2;
+    }
+
+    /**
+     * The academic year when the student was registered.
+     */
+    public function getRegistrationPhaseAttribute()
+    {
+        if ($this->studyProgram->type === 'master') {
+            return '-';
+        }
+
+        $startDate = $this->registration_round == 1 ? Carbon::create(2023, 8, 28) : Carbon::create(2023, 9, 20);
+        $endDate = $this->registration_round == 1 ? Carbon::create(2023, 9, 10) : Carbon::create(2023, 10, 3);
+        
+        $registrationDate = Carbon::parse($this->reg_date);
+
+        // Check if the registration date is within the registration period
+        if ($registrationDate->lt($startDate) || $registrationDate->gt($endDate)) {
+            return '-';
+        }
+
+        // Calculate the phase
+        $daysDifference = $startDate->diffInDays($registrationDate);
+        $phase = intdiv($daysDifference, 2) + 1;
+
+        return $phase;
+    }
+
+    /**
      * The documents and financial status for student course registration.
      */
     public function getRegistrationBlocksAttribute()
     {
-        $documentStatus = $this->documents->where('is_required', true)->where('is_available', false)->isEmpty();
-
-        // TODO: fix this
-        // $financeStatus = $this->financeStatus->status === true;
-
         $blocks = [];
-        
-        // if(!$financeStatus){
-        //     $blocks[] = ["You have problem with finance.", "payment problem"];
-        // }
-        // if (!$documentStatus) {
-        //     $blocks[] = ["You have problem with documents.", "documents problem"];
-        // }
+
+        // Check if the current semester payment status is available and if it's not paid
+        $financeStatus = optional($this->currentSemesterPayment)->payment_status;
+        if (!$financeStatus) {
+            $blocks[] = [
+                'message' => "Finance problem: Contact the finance office.",
+                'status' => "finance problem"
+            ];
+        }
+
+        // Check if all required documents are available
+        if (!$this->document_status) {
+            $blocks[] = [
+                'message' => "Document problem: Contact the registrar's office.",
+                'status' => "document problem"
+            ];
+        }
 
         return $blocks;
     }
 
+    /**
+     * Determine if the student can register.
+     */
     public function getCanRegisterAttribute()
     {
         return empty($this->registrationBlocks);
     }
+
+    /**
+     * Check the document status for the student.
+     */
+    public function getDocumentStatusAttribute()
+    {
+        return $this->documents->where('is_required', true)->where('is_available', false)->isEmpty();
+    }
+
+
+    /**
+     * Retrieve the courses associated with the curriculum for the student's registration year.
+     * This method returns the courses included in the curriculum that matches the student's registration year.
+     * 
+     * @return \Illuminate\Database\Eloquent\Collection|null The courses associated with the curriculum, or null if no matching curriculum is found.
+     */
+    public function getCurriculumCoursesAttribute()
+    {
+        $studentCurriculum = $this->studyProgram->curriculums()
+            ->where('start_year', '<=', $this->reg_date->year)
+            ->orderBy('start_year', 'desc')
+            ->first(); 
+
+        return $studentCurriculum->courses;
+    }
+
     
     /**
      * Calculate the total number of semesters attended by the student.
@@ -492,15 +554,15 @@ class Student extends Model
     //     return StudentAdvisor::with('personnel')->where('student_id', $this->id)->first();
     // }
 
-    public function getScholarshipAmountAttribute()
-    {
-        return ($this->scholarship_percent / 100) * $this->studyProgram->fee->fee;
-    }
+    // public function getScholarshipAmountAttribute()
+    // {
+    //     return ($this->scholarship_percent / 100) * $this->studyProgram->fee?->fee;
+    // }
 
-    public function getAmountToBePaidAttribute()
-    {
-        return $this->studyProgram->fee->fee - $this->scholarship_amount;
-    }
+    // public function getAmountToBePaidAttribute()
+    // {
+    //     return $this->studyProgram->fee->fee - $this->scholarship_amount;
+    // }
 
     public function country()
     {
@@ -561,7 +623,146 @@ class Student extends Model
 
     public function semesterCourseRegistration(): \Illuminate\Database\Eloquent\Relations\HasOne
     {
-        return $this->hasOne(StudentCourseRegistration::class)->where('semester_id', app('currentSemester')->id);
+        return $this->hasOne(StudentCourseRegistration::class)->where('semester_id', app('currentSemester')->id)->latest('id');
+    }
+
+    public function normalGrades(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(StudentFinalGrade::class);
+    }
+
+
+    public function getHasCourseRegistrationPeriodAttribute()
+    {
+        if ($this->status != 'ongoing') {
+            return false;
+        }
+
+        $currentSemesterId = app('currentSemester')->id;
+        $studyProgramType = $this->studyProgram->type;
+        
+        $registrationPeriod = SemesterCourseRegistration::query()
+            ->where('semester_id', $currentSemesterId)
+            ->where('study_program_type', $studyProgramType)
+            ->where('user_type', 'App\Models\Student')
+            ->where('type', 'registration')
+            ->first();
+
+        if ($registrationPeriod) {
+            return $registrationPeriod->start_date <= now() && now() <= $registrationPeriod->end_date;
+        }
+
+        return false;
+    }
+
+    public function getHasAddAndDropPeriodAttribute()
+    {
+        if ($this->status != 'ongoing') {
+            return false;
+        }
+        
+        $currentSemesterId = app('currentSemester')->id;
+        $studyProgramType = $this->studyProgram->type;
+        
+        $addAndDropPeriod = SemesterCourseRegistration::query()
+            ->where('semester_id', $currentSemesterId)
+            ->where('study_program_type', $studyProgramType)
+            ->where('user_type', 'App\Models\Student')
+            ->where('type', 'add_drop')
+            ->first();
+
+        if ($addAndDropPeriod) {
+            return $addAndDropPeriod->start_date <= now() && now() <= $addAndDropPeriod->end_date;
+        }
+
+        return false;
+    }
+
+
+    public function getHasRegisterSemesterCoursesAttribute()
+    {
+        $semesterCourseRegistration = $this->semesterCourseRegistration;
+    
+        if (!$semesterCourseRegistration) {
+            return false;
+        }
+    
+        $isCourseRegistrationApproved = $semesterCourseRegistration->course_reg_status === 'approved' 
+                                        && $semesterCourseRegistration->course_reg_updated_by === 'advisor';
+    
+        $isAddDropApproved = $semesterCourseRegistration->add_drop_status === 'approved' 
+                             && $semesterCourseRegistration->add_drop_updated_by === 'advisor';
+    
+        return $isCourseRegistrationApproved || $isAddDropApproved;
+    }
+
+    public function getIsWaitingForAdvisorApprovalAttribute()
+    {
+        $semesterCourseRegistration = $this->semesterCourseRegistration;
+        
+        if (!$semesterCourseRegistration) {
+            return false;
+        }
+
+        $isWaiting = ($semesterCourseRegistration->course_reg_status === 'waiting' && $semesterCourseRegistration->course_reg_updated_by === 'student') ||
+                    ($semesterCourseRegistration->add_drop_status === 'waiting' && $semesterCourseRegistration->add_drop_updated_by === 'student');
+
+        return $isWaiting;
+    }
+
+    public function getIsRejectedByAdvisorAttribute()
+    {
+        $semesterCourseRegistration = $this->semesterCourseRegistration;
+        
+        if (!$semesterCourseRegistration) {
+            return false;
+        }
+
+        $isRejected = ($semesterCourseRegistration->course_reg_status === 'rejected' && $semesterCourseRegistration->course_reg_updated_by === 'advisor') ||
+                    ($semesterCourseRegistration->add_drop_status === 'rejected' && $semesterCourseRegistration->add_drop_updated_by === 'advisor');
+
+        return $isRejected;
+    }
+
+    
+
+
+    public function getFinalGradesAttribute() {
+        $grades = $this->normalGrades->load('course.version');
+
+        // if($this->isTransferred)
+        if(true)
+        {
+            $transferGrades = $this->transferGrades
+                ->load('course.version')
+                ->transform(function($g){
+                    $g->setAttribute('transfer', true);
+                    return $g;
+                });
+
+            $grades = collect($grades)->merge($transferGrades);
+        }
+        
+        return $grades;
+    }
+
+
+    public function getAlbanianMaritalStatusAttribute() {
+        if ($this->gender) {
+            return $this->marital_status ? "I Martuar" : "Beqar";
+        } else {
+            return $this->marital_status ? "E Martuar" : "Beqare";
+        }
+    }
+
+    public function transferGrades()
+    {
+        return $this->hasManyThrough(StudentTransferCourse::class, StudentTransfer::class, 'student_id', 'transfer_id', 'id', 'id')->where('course_id', '>', 0);
+    }
+
+    public function coursesWithFinalGrades(): \Illuminate\Database\Eloquent\Relations\BelongsToMany
+    {
+        return $this->belongsToMany(Course::class, 'student_final_grades', 'student_id', 'course_id')->withPivot('course_type', 'grade_point', 'grade_letter', 'grade_over_four', 'grade_type', 'is_na');
     }
 
     public function getCurriculumAttribute()

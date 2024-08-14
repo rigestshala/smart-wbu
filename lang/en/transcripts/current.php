@@ -21,7 +21,6 @@ return [
     'sections' => [
         'grades' => 'Grades',
         'transferred_courses' => 'Transferred Courses',
-
         'conditional_courses' => 'Conditional Coures',
         'program_courses_in_beder' => 'Program Courses Studied at Bedër',
         'courses_in_beder' => 'Courses Studied at Bedër',
@@ -51,10 +50,9 @@ return [
         'grades_list_end' => 'End of Academic Record',
         'grades_list_continue_end' => 'End of Page :page of :total',
     ],
-
     'semester_names' => [
-        'transfers' => 'Lëndët e Transferuara',
-        'conditional' => 'Lëndët plotësuese',
-        'normal' => 'Lëndët e marra në Bedër',
+        'transfers' => 'Transferred Courses',
+        'conditional' => 'Conditional Coures',
+        'normal' => 'Courses Studied at Bedër',
     ],
 ];

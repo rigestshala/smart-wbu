@@ -66,7 +66,7 @@ class StudentConnector extends Connector
             'scholarship_type' => $this->zeroIsNull('scholarship_id'),
             'is_graduated_beder' => $this->twoIsFalse('graduated_from_beder'),
             'calculated_fee' => 'calculated_fee',
-            'actual_fee' => 'actual_fee',
+            'actual_fee' => 'program_fee',
             'current_class' => '',
             'suspended' => 'suspended',
             'status' => ['status', function ($status) {

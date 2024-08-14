@@ -65,9 +65,13 @@ class Admission extends Model
         'discount_percent',
         'scholarship_id',
         'scholarship_percent',
+        'scholarship_amount',
+        'calculated_fee',
+        'program_fee',
 
         'study_program_id',
         'graduated_from_beder',
+        'is_albanian',
         'note',
     ];
 

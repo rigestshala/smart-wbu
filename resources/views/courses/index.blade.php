@@ -11,7 +11,7 @@
     }
   }
 }">
-  <ul role="list" class="mt-3 grid grid-cols-1 gap-5 sm:gap-6 lg:grid-cols-2 xl:grid-cols-3">
+  <ul role="list" class="grid grid-cols-1 gap-5 sm:gap-6 lg:grid-cols-2 xl:grid-cols-3">
     <template x-for="(course, index) in courses">
       <li class="col-span-1 flex shadow rounded-md">
         <div x-bind:style="'background-color: '+colors[index]" class="flex-shrink-0 flex items-center justify-center w-24 text-white text-sm font-medium rounded-l-md" x-text="course.code + ' - ' + course.section_order"></div>

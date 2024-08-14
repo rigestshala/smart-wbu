@@ -96,12 +96,12 @@ class AverageCalculator
       // all the courses without repeats
       $allGrades = collect($allGrades)->merge($unitGrades);
       $allGrades = self::pruneRepeats($allGrades);
-
+      
       $averageTypes = [
         'single'      => $unitGrades,
         'cummulative' => $allGrades,
       ];
-
+      
       foreach($averageTypes as $type => $grades){
         foreach($grades as $grade)
         {
@@ -111,7 +111,7 @@ class AverageCalculator
           
           $countPoints = $grade->evaluation['countPoint'];
           $countCredit = $grade->evaluation['countCredit'];
-
+          
           if( $countPoints ) {
             foreach( $base as $b )
             {
@@ -130,11 +130,11 @@ class AverageCalculator
               $totals[$type]['not_in_average_completed_credit'] += $course->credit;
             }
           }
-  
+
           if( $countCredit ) {
             $ects = $course->ects;
             $credits = $course->credit;
-  
+            
             $totals[$type]['attempted_ects'] += $ects;
             $totals[$type]['attempted_credit'] += $credits;
             if( $coursePassed ){
@@ -186,7 +186,6 @@ class AverageCalculator
 
   public static function getTotals($lastSemester, $transferSemester)
   {
-
       $lastSemesterTotals = $lastSemester['totals'];
       $transferSemesterTotals = $transferSemester['totals'];
 

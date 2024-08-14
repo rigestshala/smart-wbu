@@ -27,4 +27,62 @@ class StudentLanguageInfo extends Model
     {
         return $this->belongsTo(Student::class);
     }
+
+    public function language(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    {
+        return $this->belongsTo(StudentLanguage::class, 'language_id');
+    }
+
+    public function getAlbanianDescriptionAttribute(): string
+    {
+        $descriptions = [
+            'A1' => 'Fillestar',
+            'A2' => 'Elementar',
+            'B1' => 'Mesatar',
+            'B2' => 'Mesatar i Avancuar',
+            'C1' => 'Avancuar',
+            'C2' => 'Ekspert'
+        ];
+
+        return $descriptions[$this->level] ?? 'Niveli i panjohur';
+    }
+
+    public function getEnglishDescriptionAttribute(): string
+    {
+        $descriptions = [
+            'A1' => 'Beginner',
+            'A2' => 'Elementary',
+            'B1' => 'Intermediate',
+            'B2' => 'Upper Intermediate',
+            'C1' => 'Advanced',
+            'C2' => 'Proficiency'
+        ];
+
+        return $descriptions[$this->level] ?? 'Unknown level';
+    }
+
+    public static function getLevelEnglishDescriptions(): array
+    {
+        return [
+            'A1' => 'Beginner',
+            'A2' => 'Elementary',
+            'B1' => 'Intermediate',
+            'B2' => 'Upper Intermediate',
+            'C1' => 'Advanced',
+            'C2' => 'Proficiency'
+        ];
+    }
+
+    public static function getLevelAlbanianDescriptions(): array
+    {
+        return [
+            'A1' => 'Fillestar',
+            'A2' => 'Elementar',
+            'B1' => 'Mesatar',
+            'B2' => 'Mesatar i Avancuar',
+            'C1' => 'Avancuar',
+            'C2' => 'Ekspert'
+        ];
+    }
+
 }

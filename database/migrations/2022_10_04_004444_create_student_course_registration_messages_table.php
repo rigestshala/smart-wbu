@@ -16,7 +16,7 @@ return new class extends Migration
     {
         Schema::create('student_course_registration_messages', function (Blueprint $table) {
             $table->id();
-            $table->uuid('student_course_reg_id');
+            $table->unsignedBigInteger('student_course_reg_id');
             $table->enum('message_from', ['student', 'advisor']);
             $table->text('message')->nullable();
             $table->enum('message_status', ['approved', 'waiting', 'rejected']);
@@ -25,7 +25,7 @@ return new class extends Migration
             $table->softDeletes();
 
             if(env('WITH_FOREIGN_KEYS')){
-                $table->foreign('student_course_reg_id')->references('id')->on('student_course_registrations')->onDelete('set null');
+                $table->foreign('student_course_reg_id')->references('id')->on('student_course_registrations');
             }
         });
     }

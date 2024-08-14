@@ -143,7 +143,7 @@
                                                     <select name="lecturers" x-model="studentLecturers[student.id]" class="mt-2 block w-full rounded-md border-0 py-1.5 pl-3 pr-10 text-gray-900 ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-indigo-600 sm:text-sm sm:leading-6">
                                                         <option value="empty">Select</option>
                                                         <template x-for="lecturer in $store.lecturers">
-                                                            <option x-bind:value="lecturer.id" x-bind:selected="lecturer.id == student.advisor?.id" x-text="lecturer.fullname"></option>
+                                                            <option x-bind:value="lecturer.id" x-bind:selected="student.advisor && lecturer.id == student.advisor.id" x-text="lecturer.fullname"></option>
                                                         </template>
                                                     </select>
                                                 </div>
@@ -158,6 +158,7 @@
             </div>
         </div>
     </div>
+    {{-- <span x-text="JSON.stringify($store.lecturers)"></span> --}}
 
 @section('scripts')
     <script>
@@ -197,14 +198,14 @@
                 }
             }
         }
-        function setupStudents(){
+        function setupStudents() {
             return {
                 studentLecturers: {},
                 students: [],
                 loading: false,
                 selectedFilterYear: null,
 
-                fetchStudents(programId = 1){
+                fetchStudents(programId = 1) {
                     this.loading = true;
                     axios.get('/api/program-students/' + programId).then(res => {
                         this.students = res.data.map(s => {
@@ -214,7 +215,7 @@
                         });
 
                         // Fetch lecturers after fetching students
-                        axios.get('/api/program-lecturers/' +programId).then(res => {
+                        axios.get('/api/program-lecturers/' + programId).then(res => {
                             this.$store.lecturers = res.data;
                             this.loading = false;
                         }).catch(error => {
@@ -223,43 +224,41 @@
                     }).catch(error => {
                         console.error('Error fetching students:', error);
                     });
-                    
                 },
-                get availableYears(){
+                get availableYears() {
                     return [...new Set(this.students.map(s => s.reg_year))];
                 },
-                get filteredStudents(){
-                    if(this.selectedFilterYear === null) return this.students;
+                get filteredStudents() {
+                    if (this.selectedFilterYear === null) return this.students;
 
-                    if(this.selectedFilterYear === 'all') return this.students;
+                    if (this.selectedFilterYear === 'all') return this.students;
 
                     return this.students.filter(s => s.reg_year == this.selectedFilterYear);
                 },
-                submit(){
-                    axios.post('/api/store', 
+                submit() {
+                    axios.post('/api/store',
                         Object.entries(this.studentLecturers)
-                        .filter(([studentId, personnelId]) => personnelId !== "empty" || personnelId !== null) // Filter out entries without personnel_id
-                        .map(([studentId, personnelId]) => ({ student_id: Number(studentId), personnel_id: Number(personnelId) }))
+                            .filter(([studentId, personnelId]) => personnelId !== "empty" && personnelId !== null) // Filter out entries without personnel_id
+                            .map(([studentId, personnelId]) => ({ student_id: Number(studentId), personnel_id: Number(personnelId) }))
                     )
-                    .then( (response) => {
-                        Swal.fire({
-                            position: 'top-end',
-                            icon: 'success',
-                            title: 'Success',
-                            showConfirmButton: false,
-                            timer: 1500
+                        .then((response) => {
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'success',
+                                title: 'Success',
+                                showConfirmButton: false,
+                                timer: 1500
+                            })
                         })
-                    })
-                    .catch( (error) => {
-                        console.log(error.response.data);
-                    })
+                        .catch((error) => {
+                            console.log(error.response.data);
+                        })
                 },
-                init(){
+                init() {
                     this.$watch('$store.selectedProgram', (program) => {
                         this.fetchStudents(program.id);
-                        this.students.forEach(s => this.studentLecturers[s.id] = null); 
+                        this.students.forEach(s => this.studentLecturers[s.id] = s.advisor ? s.advisor.id : null); 
                     })
-                    this.studentLecturers = Object.fromEntries(this.students.map(s => [s.id, s.advisor.id]));
                 }
             }
         }

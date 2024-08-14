@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Exception;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -112,11 +113,17 @@ class User extends Authenticatable
     public function getIsDepartmentHeadAttribute(){
         return $this->hasRoles(['bis_department_head']);
     }
+    public function getIsDeanAttribute(){
+        return $this->hasRoles(['dean']);
+    }
+    public function getIsChancellorAttribute(){
+        return $this->hasRoles(['bis_university_manager']);
+    }
     public function getIsHumanResourcesAttribute(){
         return $this->hasRoles(['bis_human_resources']);
     }
     public function getIsAdvisorAttribute(){
-        return $this->is_personnel && $this->person->students()->where('status', 'ongoing')->exists();
+        return $this->is_personnel && $this->person->is_advisor;
     }
     public function getIsDeanOfStudentsAttribute(){
         return $this->hasRoles(['dean_of_students']);
@@ -143,6 +150,42 @@ class User extends Authenticatable
             return true;
         }
         return false;
+    }
+
+   /**
+     * Determine the department of department head.
+     *
+     * @return bool
+     */
+    public function getDepartmentAttribute()
+    {
+        if ($this->is_department_head) {
+            $depHeadAppointment = $this->person?->appointments()->active()->where('personnel_role_id', 5)->first();
+            $departmentId = $depHeadAppointment?->schoolUnit->department_id;
+
+            if ($departmentId) {
+                return Department::find($departmentId);
+            }
+        }
+        return null;
+    }
+
+   /**
+     * Determine the department of department head.
+     *
+     * @return bool
+     */
+    public function getFacultyAttribute()
+    {
+        if ($this->is_dean) {
+            $deanAppointment = $this->person?->appointments()->active()->where('personnel_role_id', 3)->first();
+            $facultyId = $deanAppointment?->schoolUnit->faculty_id;
+
+            if ($facultyId) {
+                return Faculty::find($facultyId);
+            }
+        }
+        return null;
     }
 
     

@@ -87,7 +87,7 @@ class AdmissionPostRequest extends FormRequest
             'citizenship' => 'required|exists:countries,id',
             'secondary_citizenship' => 'exists:countries,id',
             'personal_email' => 'required|email|max:255',
-            'phone' => 'required|regex:/^[0-9+\-()]*$/|max:30',
+            'phone' => 'required|regex:/^[0-9+\-()\s]*$/|max:30',
 
             'father_phone' => 'nullable|regex:/^[0-9+\-()\s]*$/|max:30',
             'father_profession' => 'required|string|min:2|max:100',

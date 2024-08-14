@@ -1,5 +1,5 @@
 <x-card>
-    <div class="px-2">
+    <div class="pt-4">
         <div class="sm:flex sm:items-center mx-4 pt-5">
             <div class="sm:flex-auto">
               <h1 class="text-base font-semibold leading-6 text-gray-900">Outcomes</h1>

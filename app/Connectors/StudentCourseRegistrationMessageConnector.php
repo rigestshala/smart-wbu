@@ -17,7 +17,7 @@ class StudentCourseRegistrationMessageConnector extends Connector
     public function columnMap()
     {
         return [
-            'student_course_reg_uuid' => 'student_course_reg_id',
+            'student_course_reg_id' => 'student_course_reg_id',
             'message_from' => $this->oneIsStudent('message_from'),
             'message' => 'message',
             'message_status' => $this->oneIsApproved('message_status'),

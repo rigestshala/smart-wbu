@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Admission;
 use App\Models\Course;
 use App\Models\CourseExam;
 use App\Models\PersonnelAppointment;
@@ -21,25 +22,25 @@ class PrintController extends Controller
  
         if (App::isLocale('en')) {
             if ($student->studyProgram->type === 'bachelor') {
-                $view = 'print.contracts.2023.english.bachelor';
+                $view = 'print.contracts.2024.english.bachelor';
             } elseif ($student->studyProgram->master_type === 'science') {
-                $view = 'print.contracts.2023.english.master_sci';
+                $view = 'print.contracts.2024.english.master_sci';
             } elseif ($student->studyProgram->master_type === 'professional' && $student->study_program_id != 45) {
-                $view = 'print.contracts.2023.english.master_pro';
+                $view = 'print.contracts.2024.english.master_pro';
             } elseif ($student->study_program_id == 45) {
-                $view = 'print.contracts.2023.english.psycho_pedagogical';
+                $view = 'print.contracts.2024.english.psycho_pedagogical';
             }else {
                 return response('Invalid program type.', 400);
             }
         } else {
             if ($student->studyProgram->type === 'bachelor') {
-                $view = 'print.contracts.2023.bachelor';
+                $view = 'print.contracts.2024.bachelor';
             } elseif ($student->studyProgram->master_type === 'science') {
-                $view = 'print.contracts.2023.master_sci';
+                $view = 'print.contracts.2024.master_sci';
             } elseif ($student->studyProgram->master_type === 'professional' && $student->study_program_id != 45) {
-                $view = 'print.contracts.2023.master_pro';
+                $view = 'print.contracts.2024.master_pro';
             } elseif ($student->study_program_id == 45) {
-                $view = 'print.contracts.2023.psycho_pedagogical';
+                $view = 'print.contracts.2024.psycho_pedagogical';
             }else {
                 return response('Invalid program type.', 400);
             }
@@ -49,7 +50,8 @@ class PrintController extends Controller
 
         $mpdf = Pdf::loadView($view, compact('student', 'fileName'));
 
-        return  $mpdf->download($fileName);
+        // return  $mpdf->download($fileName);
+        return  $mpdf->stream();
     }
 
     public function studentCertificate(Student $student, $locale = 'en')
@@ -419,4 +421,40 @@ class PrintController extends Controller
 
         return $mpdf->stream();//$mpdf->download($fileName);
     }
+
+
+
+    public function registrationForm(Student $student, $lang)
+    {
+        // dd($lang);
+        $studentName = strtolower(str_replace([' ', '/', '\\'], '_',  $student->fullName));
+        $fileName = $studentName . '_formulari_regjistrimit_' . date('d_m_Y') . '.pdf';
+
+        if ($lang === 'en') {
+            $fileName = $studentName . '_registration_form_' . date('d_m_Y') . '.pdf';
+        }
+
+        if ($student->studyProgram->type == 'master') {
+            $mpdf = Pdf::loadView('print.student_affairs.registration_form_master', [], compact('student', 'fileName'),
+            [
+                'format' => 'A4',
+                'margin_top' => 15,
+                'margin_bottom' => 20,
+                'margin_footer' => 5,
+            ]);
+        }else{
+            $mpdf = Pdf::loadView('print.student_affairs.registration_form_bachelor', [], compact('student', 'fileName'),
+            [
+                'format' => 'A4',
+                'margin_top' => 15,
+                'margin_bottom' => 20,
+                'margin_footer' => 5,
+            ]);
+        }
+
+
+        return $mpdf->stream();//$mpdf->download($fileName);
+    }
+
+
 }

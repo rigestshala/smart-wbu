@@ -52,14 +52,19 @@
         <div class="flex-1 flex flex-col md:flex-row w-3/4">
             <div class="flex-1 mx-2">
                 <div class="p-1 bg-white flex flex-col md:flex-row gap-2">
+                    {{-- <span class="text-red-500 font-bold">*</span>
+                    <select id="location" name="location" class="block pl-3 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md">
+                        <option>Qytet</option>
+                        <option>Fshat</option>
+                    </select> --}}
                     <span class="text-red-500 font-bold">*</span>
-                    <x-input type="text" name="birthplace_district" placeholder="District"  id="birthplace_district"
+                    <x-input type="text" name="birthplace_district" placeholder="Rrethi"  id="birthplace_district"
                              :value="$student->birthplace_district"></x-input>
                     <span class="text-red-500 font-bold">*</span>
-                    <x-input type="text" name="birthplace_municipality" placeholder="Municipality"  id="birthplace_municipality"
+                    <x-input type="text" name="birthplace_municipality" placeholder="Bashkia"  id="birthplace_municipality"
                              :value="$student->birthplace_municipality"></x-input>
                     <span class="text-red-500 font-bold">*</span>
-                    <x-input type="text" name="birthplace_city" placeholder="City"  id="birthplace_city"
+                    <x-input type="text" name="birthplace_city" placeholder="Emri i qytetit / fshatit"  id="birthplace_city"
                              :value="$student->birthplace_city"></x-input>
                 </div>
             </div>

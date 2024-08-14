@@ -19,6 +19,7 @@ return new class extends Migration
             $table->enum('type', ['administrative', 'academic', 'council']);
             $table->boolean('is_department')->default(false);
             $table->tinyInteger('department_id')->default(0);
+            $table->tinyInteger('faculty_id')->nullable();
 
             $table->timestamps();
             $table->softDeletes();

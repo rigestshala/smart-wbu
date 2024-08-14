@@ -19,15 +19,21 @@
             </div>
         </div>
     </template>
-    <template x-if="studentMessage">
-        <div class="flex p-4 mb-3 text-sm text-blue-800 border border-blue-300 rounded-lg bg-blue-50 dark:bg-gray-800 dark:text-blue-400 dark:border-blue-800" role="alert">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5 mr-2">
+    <template x-if="studentMessage?.message">
+        <div class="flex items-center p-4 mb-1 text-sm text-blue-800 border border-blue-300 rounded-lg bg-blue-50 dark:bg-gray-800 dark:text-blue-400 dark:border-blue-800" role="alert">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5 mr-2 hidden sm:inline">
                 <path fill-rule="evenodd" d="M12 2.25c-2.429 0-4.817.178-7.152.521C2.87 3.061 1.5 4.795 1.5 6.741v6.018c0 1.946 1.37 3.68 3.348 3.97.877.129 1.761.234 2.652.316V21a.75.75 0 001.28.53l4.184-4.183a.39.39 0 01.266-.112c2.006-.05 3.982-.22 5.922-.506 1.978-.29 3.348-2.023 3.348-3.97V6.741c0-1.947-1.37-3.68-3.348-3.97A49.145 49.145 0 0012 2.25zM8.25 8.625a1.125 1.125 0 100 2.25 1.125 1.125 0 000-2.25zm2.625 1.125a1.125 1.125 0 112.25 0 1.125 1.125 0 01-2.25 0zm4.875-1.125a1.125 1.125 0 100 2.25 1.125 1.125 0 000-2.25z" clip-rule="evenodd" />
-            </svg>                   
+            </svg>   
+            <span class="sr-only">Info</span>
             <div>
-            <span>Message from student:</span> 
-            <span class="relative mx-3 text-sm font-medium bg-white py-2 px-4 shadow rounded-xl" x-text="studentMessage.message"></span>
-            <span class="text-xs" x-text="diffForHumans(studentMessage.created_at)"></span>
+                <span>Message from student:</span> 
+                <span class="block sm:inline font-medium italic" x-text='`"${studentMessage.message}"`'></span>
+                <span class="bg-blue-100 text-blue-800 text-xs font-medium inline-flex items-center px-2.5 py-0.5 rounded dark:bg-gray-700 dark:text-blue-400 border border-blue-400">
+                    <svg class="w-2.5 h-2.5 me-1.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M10 0a10 10 0 1 0 10 10A10.011 10.011 0 0 0 10 0Zm3.982 13.982a1 1 0 0 1-1.414 0l-3.274-3.274A1.012 1.012 0 0 1 9 10V6a1 1 0 0 1 2 0v3.586l2.982 2.982a1 1 0 0 1 0 1.414Z"/>
+                    </svg>
+                    <span x-text="diffForHumans(studentMessage.created_at)"></span>
+                </span>
             </div>
         </div>
     </template>
@@ -44,44 +50,55 @@
             </select>
         </template>
        </div>
-      <div class="mt-4 sm:mt-0 sm:ml-16 sm:flex-none">
-        <template x-if="courseRegistrationStatus == 'waiting'">
-            <div class="flex gap-3">
-                <button x-on:click="updateStatus('approved')" type="button" class="inline-flex items-center justify-center rounded-md border border-transparent bg-lime-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-lime-700 focus:outline-none focus:ring-2 focus:ring-lime-500 focus:ring-offset-2 sm:w-auto">
-                    <span>@svg('icons/check-solid', 'h-5 w-5 mr-1')</span>
-                    Approve
-                </button>
-                <button x-on:click="updateStatus('rejected')" type="button" class="inline-flex items-center justify-center rounded-md border border-transparent bg-red-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 sm:w-auto">
-                    <span>@svg('icons/cross', 'h-5 w-5 mr-1')</span>
-                    Reject
-                </button>
+       <template x-if="courseRegistrationStatus == 'waiting'">
+            <div class="mt-4 sm:mt-0 sm:ml-16 sm:flex-none">
+                <div class="flex gap-3">
+                    <span class="bg-green-100 text-green-800 text-xs font-medium px-3 py-2.5 rounded-lg dark:bg-gray-700 dark:text-green-400 border border-green-400" x-text="totalEcts + ' ECTS'"></span>
+                    <button x-on:click="updateStatus('approved')" type="button" class="inline-flex items-center justify-center rounded-md border border-transparent bg-lime-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-lime-700 focus:outline-none focus:ring-2 focus:ring-lime-500 focus:ring-offset-2 sm:w-auto">
+                        <span>@svg('icons/check-solid', 'h-5 w-5 mr-1')</span>
+                        Approve
+                    </button>
+                    <button x-on:click="updateStatus('rejected')" type="button" class="inline-flex items-center justify-center rounded-md border border-transparent bg-red-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 sm:w-auto">
+                        <span>@svg('icons/cross', 'h-5 w-5 mr-1')</span>
+                        Reject
+                    </button>
+                </div>
             </div>
         </template>
-      </div>
     </div>
-    <div class="-mx-4 mt-4 overflow-hidden shadow ring-1 ring-black ring-opacity-5 sm:-mx-6 md:mx-0 md:rounded-lg">
-      <table class="min-w-full divide-y divide-gray-300">
-        <thead class="bg-gray-50">
-          <tr>
-            <th scope="col" class="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-6">Code</th>
-            <th scope="col" class="hidden px-3 py-3.5 text-left text-sm font-semibold text-gray-900 sm:table-cell">Name</th>
-            <th scope="col" class="text-left text-sm font-semibold text-gray-900 lg:table-cell">Lecturer</th>
-            <th scope="col" class="hidden px-3 py-3.5 text-left text-sm font-semibold text-gray-900 lg:table-cell">Ects</th>
-            <th scope="col" class="hidden px-3 py-3.5 text-left text-sm font-semibold text-gray-900 lg:table-cell">Credit</th>
-            <th scope="col" class="relative py-3.5 pl-3 pr-4 sm:pr-6">
-              <span class="sr-only">Edit</span>
-            </th>
-          </tr>
-        </thead>
-        <tbody class="divide-y divide-gray-200 bg-white">
+    <div class="mt-2 overflow-hidden shadow ring-1 ring-black ring-opacity-5 sm:-mx-6 md:mx-0 md:rounded-lg">
+        <table class="min-w-full divide-y divide-gray-300">
+          <thead class="bg-gray-50">
+            <tr>
+              <th scope="col" class="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-6">Code</th>
+              <th scope="col" class="hidden px-3 py-3.5 text-left text-sm font-semibold text-gray-900 lg:table-cell">Name</th>
+              <th scope="col" class="hidden px-3 py-3.5 text-left text-sm font-semibold text-gray-900 sm:table-cell">Lecturer</th>
+              <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Ects</th>
+              <th scope="col" class="hidden px-3 py-3.5 text-left text-sm font-semibold text-gray-900 lg:table-cell">Credit</th>
+              <th scope="col" class="relative py-3.5 pl-3 pr-4 sm:pr-6">
+                <span class="sr-only">Edit</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-200 bg-white">
             <template x-for="course in studentCourses">
                 <tr>
-                    <td class="w-1/3 sm:w-full max-w-0 py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:w-auto sm:max-w-none sm:pl-6" x-text="course.code +'-'+ course.section_order"></td>
-                    <td class="hidden px-3 py-4 text-sm text-gray-500 sm:table-cell" x-text="course.name"></td>
-                    <td class="text-sm text-gray-500 lg:table-cell" x-text="course.lecturer.first_name +' '+ course.lecturer.last_name +', ' + course.lecturer.title"></td>
-                    <td class="hidden px-3 py-4 text-sm text-gray-500 lg:table-cell" x-text="course.ects"></td>
+                    <td class="w-full max-w-0 py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:w-auto sm:max-w-none sm:pl-6">
+                        <span x-text="course.code + '-' + course.section_order"></span>
+                        <dl class="font-normal lg:hidden">
+                            <dt class="sr-only">Name</dt>
+                            <dd class="mt-1 truncate text-gray-700" x-text="course.name"></dd>
+                            <dt class="sr-only sm:hidden">Lecturer</dt>
+                            <dd class="mt-1 truncate text-gray-500 sm:hidden"
+                                x-text="course.lecturer ? (course.lecturer.first_name + ' ' + course.lecturer.last_name + ', ' + course.lecturer.title) : 'No lecturer information'">
+                            </dd>
+                        </dl>
+                    </td>
+                    <td class="hidden px-3 py-4 text-sm text-gray-500 lg:table-cell" x-text="course.name"></td>
+                    <td class="hidden px-3 py-4 text-sm text-gray-500 sm:table-cell" x-text="course.lecturer.first_name +' '+ course.lecturer.last_name +', ' + course.lecturer.title"></td>
+                    <td class="px-3 py-4 text-sm text-gray-500" x-text="course.ects"></td>
                     <td class="hidden px-3 py-4 text-sm text-gray-500 lg:table-cell" x-text="course.credit"></td>
-                    <td class="py-4 pl-3 pr-4 text-right text-sm font-medium">
+                    <td class="py-2 pl-3 pr-4 text-right text-sm font-medium sm:pr-6">
                         <template x-if="courseRegistrationStatus != 'waiting'">
                             <button disabled class="text-gray-400 p-0.5">
                                 @svg('icons/trash', 'h-5 w-5')
@@ -95,8 +112,8 @@
                     </td>
                 </tr>
             </template>
-        </tbody>
-      </table>
+          </tbody>
+        </table>
     </div>
 </div>
 @push('scripts')
@@ -109,6 +126,7 @@ function main(){
        courseRegistrationStatus: {{ Js::from($courseRegistrationStatus) }},
        studentMessage: {{ Js::from($studentMessage) }},
        selectedCourseId: null,
+       totalEcts: {{ Js::from($totalEcts) }},
        diffForHumans(date) {
             const dateObj = moment(date);
             const relativeTimeString = dateObj.fromNow();
@@ -129,25 +147,39 @@ function main(){
                     icon: 'error',
                 })
             } else {
-                axios.post("/advisor/course_registration/{{ $student->number }}/store_course", {
-                    course_id: this.selectedCourseId
-                })
-                .then(response => {
-                    this.studentCourses = response.data.studentCourses,
-                    console.log(response.data),
+                // Check if adding the new course exceeds the 45 ECTS limit
+                const newTotalEcts = this.totalEcts + parseFloat(this.selectedCourse.ects);
+                if (newTotalEcts > 45) {
                     Swal.fire({
                         toast: true,
                         position: 'top-end',
-                        timer: 2000,
+                        timer: 3000,
                         timerProgressBar: true,
                         showConfirmButton: false,
-                        title: response.data.title,
-                        icon: response.data.type,
+                        title: "Exceeds 45 ECTS limit!",
+                        icon: 'error',
+                    });
+                } else {
+                    axios.post("/advisor/course_registration/{{ $student->number }}/store_course", {
+                        course_id: this.selectedCourseId
                     })
-                })
-                .catch(error => {
-                    console.log(error.response.data)
-                })
+                    .then(response => {
+                        this.studentCourses = response.data.studentCourses;
+                        this.updateTotalEcts();
+                        Swal.fire({
+                            toast: true,
+                            position: 'top-end',
+                            timer: 2000,
+                            timerProgressBar: true,
+                            showConfirmButton: false,
+                            title: response.data.title,
+                            icon: response.data.type,
+                        })
+                    })
+                    .catch(error => {
+                        console.log(error.response.data)
+                    })
+                }
             }
             this.selectedCourseId = null;
         },
@@ -155,6 +187,7 @@ function main(){
             axios.delete(`/advisor/course_registration/{{ $student->number }}/${id}`)
             .then(response => {
                 this.studentCourses = response.data.studentCourses,
+                this.updateTotalEcts();
                 Swal.fire({
                     toast: true,
                     position: 'top-end',
@@ -170,29 +203,23 @@ function main(){
             });
         },
         async updateStatus(status) {
-            const { value: text } = await Swal.fire({
+            const { value: text, isConfirmed } = await Swal.fire({
                 icon: `${status === 'approved' ? 'warning' : 'error'}`,
                 title: `${status === 'approved' ? 'Are you sure to approve?' : 'Are you sure to REJECT?'}`,
                 html: `${status === 'approved' ? "<small>After your approval, you and student won't be able to change courses and attendance period of the student will start by your approval. If you want to approve click <strong>'OK'</strong>, to cancel approval click <strong>'CANCEL'</strong>.</small>" : "<small>After you reject, your student must change the list of courses and send it again.</small>"}`,
                 input: 'textarea',
-                inputPlaceholder: 'Type your message to student here...',
-                inputAttributes: {
-                    'required': true,
-                },
+                inputPlaceholder: 'Type your message to student here (optional)...',
                 showCancelButton: true,
-                inputValidator: (value) => {
-                    if (!value) {
-                        return 'Please enter a message.';
-                    }
-                }
-            })
-            if (text != null) {
+                confirmButtonText: `${status === 'approved' ? 'Approve' : 'Reject'}`,
+                reverseButtons: true,
+            });
+            if (isConfirmed) {
                 axios.post("/advisor/course_registration/{{ $student->number }}/store", {
                         message: text,
                         newStatus: status
                 })
                 .then(response => {
-                    this.hasPermission = true,
+                    this.hasPermission = false,
                     this.courseRegistrationStatus = status;
                     this.studentMessage = null;
                     Swal.fire({
@@ -207,6 +234,9 @@ function main(){
                     console.error(error);
                 });
             }
+        },
+        updateTotalEcts() {
+            this.totalEcts = this.studentCourses.reduce((total, course) => total + parseFloat(course.ects) || 0, 0);
         }
     }
 }

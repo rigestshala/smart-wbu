@@ -1,113 +1,97 @@
 
-<div class="info">
-  <table border="0" cellspacing="0" cellpadding="0" width="100%" style="padding-top: 1mm; font-size:8.5pt;color:#231f20;" >
-      <tr>
-          <td align="left" valign="top" style="width:25mm;font-weight:bold;">{{ trans('transcript.generalities.full_name') }}</td>
-          <td valign="top" style="width:0.3mm;font-weight:bold;">:</td>
-          <td style="padding-left:0.9mm;">{{ $student->fullName }}</td>
-      </tr>
+<div class="leftmain">
+    <div class="info">
+    <table border="0" cellspacing="0" cellpadding="0" width="100%" style="padding-top: 1mm; font-size:8.5pt;color:#231f20;" >
+        <tr>
+            <td align="left" valign="top" style="width:25mm;font-weight:bold;">{{ trans('transcripts/current.generalities.full_name') }}</td>
+            <td valign="top" style="width:0.3mm;font-weight:bold;">:</td>
+            <td style="padding-left:0.9mm;">{{ $student->full_name }}</td>
+        </tr>
 
-      <tr>
-          <td align="left" valign="top" style="width:25mm;font-weight:bold;">{{ trans('transcript.generalities.student_id') }}</td>
-          <td valign="top" style="width:0.3mm;font-weight:bold;">:</td>
-          <td style="padding-left:0.9mm;">{{ $student->number }}</td>
-      </tr>
+        <tr>
+            <td align="left" valign="top" style="width:25mm;font-weight:bold;">{{ trans('transcripts/current.generalities.student_id') }}</td>
+            <td valign="top" style="width:0.3mm;font-weight:bold;">:</td>
+            <td style="padding-left:0.9mm;">{{ $student->number }}</td>
+        </tr>
 
-      <tr>
-          <td align="left" valign="top" style="width:25mm;font-weight:bold;">{{ trans('transcript.generalities.matriculation_no') }}</td>
-          <td valign="top" style="width:0.3mm;font-weight:bold;">:</td>
-          <td style="padding-left:0.9mm;">{{ $student['matricullation_no'] }}</td>
-      </tr>
+        <tr>
+            <td align="left" valign="top" style="width:25mm;font-weight:bold;">{{ trans('transcripts/current.generalities.matriculation_no') }}</td>
+            <td valign="top" style="width:0.3mm;font-weight:bold;">:</td>
+            <td style="padding-left:0.9mm;">{{ $student->matriculation_number }}</td>
+        </tr>
 
-      <tr>
-          <td align="left" valign="top" style="width:25mm;font-weight:bold;">{{ trans('transcript.generalities.birthdate') }}</td>
-          <td valign="top" style="width:0.3mm;font-weight:bold;">:</td>
-          <td style="padding-left:0.9mm;">{{ date('d.m.Y', strtotime($student['birthdate'])) }}</td>
-      </tr>
+        <tr>
+            <td align="left" valign="top" style="width:25mm;font-weight:bold;">{{ trans('transcripts/current.generalities.birthdate') }}</td>
+            <td valign="top" style="width:0.3mm;font-weight:bold;">:</td>
+            <td style="padding-left:0.9mm;">{{ $student->birthdate->format('d.m.Y') }}</td>
+        </tr>
 
-      <tr>
-          <td align="left" valign="top" style="width:25mm;font-weight:bold;">{{ trans('transcript.generalities.registration_date') }}</td>
-          <td valign="top" style="width:0.3mm;font-weight:bold;">:</td>
-          <td style="padding-left:0.9mm;">{{ date('d.m.Y', strtotime($student['registration_date'])) }}</td>
-      </tr>
+        <tr>
+            <td align="left" valign="top" style="width:25mm;font-weight:bold;">{{ trans('transcripts/current.generalities.registration_date') }}</td>
+            <td valign="top" style="width:0.3mm;font-weight:bold;">:</td>
+            <td style="padding-left:0.9mm;">{{ $student->reg_date->format('d.m.Y') }}</td>
+        </tr>
 
-      <tr>
-          <td align="left" valign="top" style="width:25mm;font-weight:bold;">{{ trans('transcript.generalities.study_level') }}</td>
-          <td valign="top" style="width:0.3mm;font-weight:bold;">:</td>
-          <td style="padding-left:0.9mm;">
-              @if(app()->getLocale() == 'sq')
-                  {{ $student['program_type_id']==1?'Cikli i Parë':'Cikli i Dytë' }}
-              @else
-                  {{ $student['program_type_id']==1?'First Cycle':'Second Cycle' }}
-              @endif
-          </td>
-      </tr>
+        <tr>
+            <td align="left" valign="top" style="width:25mm;font-weight:bold;">{{ trans('transcripts/current.generalities.study_level') }}</td>
+            <td valign="top" style="width:0.3mm;font-weight:bold;">:</td>
+            <td style="padding-left:0.9mm;">
+                @if (app()->getLocale() == 'sq')
+                    {{ $student->studyProgram->type === 'bachelor' ? 'Cikli i Parë' : 'Cikli i Dytë' }}
+                @else
+                    {{ $student->studyProgram->type === 'bachelor' ? 'First Cycle' : 'Second Cycle' }}
+                @endif
+            </td>
+        </tr>
 
-      <tr>
-          <td align="left" valign="top" style="width:25mm;font-weight:bold;">{{ trans('transcript.generalities.program') }}</td>
-          <td valign="top" style="width:0.3mm;font-weight:bold;">:</td>
-          <td style="padding-left:0.9mm;">{{ app()->getLocale() == 'sq' ? $student->studyProgram->name : $student->studyProgram->name_en }}</td>
-      </tr>
+        <tr>
+            <td align="left" valign="top" style="width:25mm;font-weight:bold;">{{ trans('transcripts/current.generalities.program') }}</td>
+            <td valign="top" style="width:0.3mm;font-weight:bold;">:</td>
+            <td style="padding-left:0.9mm;">{{ app()->getLocale() == 'sq' ? $student->studyProgram->name : $student->studyProgram->name_en }}</td>
+        </tr>
 
-      <tr>
-          <td align="left" valign="top" style="width:25mm;font-weight:bold;">{{ trans('transcript.generalities.department') }}</td>
-          <td valign="top" style="width:0.3mm;font-weight:bold;">:</td>
-          <td style="padding-left:0.9mm;">{{ app()->getLocale() == 'sq' ? $student->studyProgram->department->department_name : $student->studyProgram->department->department_name_en }}</td>
-      </tr>
+        <tr>
+            <td align="left" valign="top" style="width:25mm;font-weight:bold;">{{ trans('transcripts/current.generalities.department') }}</td>
+            <td valign="top" style="width:0.3mm;font-weight:bold;">:</td>
+            <td style="padding-left:0.9mm;">{{ app()->getLocale() == 'sq' ? $student->studyProgram->department->name : $student->studyProgram->department->name_en }}</td>
+        </tr>
 
-      {{--
-      @if ($student['program_type_id']==1):
-      <tr>
-          <td align="left" valign="top" style="width:25mm;font-weight:bold;">Minor</td>
-          <td valign="top" style="width:0.3mm;font-weight:bold;">:</td>
-          <td style="padding-left:0.9mm;">-</td>
-      </tr>
+        {{--
+        @if ($student['program_type_id']==1):
+        <tr>
+            <td align="left" valign="top" style="width:25mm;font-weight:bold;">Minor</td>
+            <td valign="top" style="width:0.3mm;font-weight:bold;">:</td>
+            <td style="padding-left:0.9mm;">-</td>
+        </tr>
 
-      @else
+        @else
 
-      <tr>
-          <td align="left" valign="top" style="width:25mm;font-weight:bold;">Concentration</td>
-          <td valign="top" style="width:0.3mm;font-weight:bold;">:</td>
-          <td style="padding-left:0.9mm;">-</td>
-      </tr>
+        <tr>
+            <td align="left" valign="top" style="width:25mm;font-weight:bold;">Concentration</td>
+            <td valign="top" style="width:0.3mm;font-weight:bold;">:</td>
+            <td style="padding-left:0.9mm;">-</td>
+        </tr>
 
-      @endif
-      --}}
+        @endif
+        --}}
 
-      <tr>
-          <td align="left" valign="top" style="width:25mm;font-weight:bold;">{{ trans('transcript.generalities.status') }}</td>
-          <td valign="top" style="width:0.3mm;font-weight:bold;">:</td>
-          <td style="padding-left:0.9mm;">
-              @if(app()->getLocale() == 'sq')
-                  @if($student['status'] == 1)
-                      Në vijim
-                  @elseif($student['status'] == 2)
-                      Çregjistruar
-                  @elseif($student['status'] == 4)
-                      Diplomuar
-                  @endif
-              @else
-                  @if($student['status'] == 1)
-                      Ongoing
-                  @elseif($student['status'] == 2)
-                      Terminated
-                  @elseif($student['status'] == 4)
-                      Graduated
-                  @endif
-              @endif
-          </td>
-      </tr>
+        <tr>
+            <td align="left" valign="top" style="width:25mm;font-weight:bold;">{{ trans('transcripts/current.generalities.status') }}</td>
+            <td valign="top" style="width:0.3mm;font-weight:bold;">:</td>
+            <td style="padding-left:0.9mm;">{{ ucFirst($student->translated_status) }}</td>
+        </tr>
 
-      <tr>
-          <td align="left" valign="top" style="width:25mm;font-weight:bold;">{{ trans('transcript.generalities.graduation_date') }}</td>
-          <td valign="top" style="width:0.3mm;font-weight:bold;">:</td>
-          <td style="padding-left:0.9mm;">{{ $student->graduation ? $student->graduation->graduation_date->format('d.m.Y') : '-' }}</td>
-      </tr>
-  </table>
+        <tr>
+            <td align="left" valign="top" style="width:25mm;font-weight:bold;">{{ trans('transcripts/current.generalities.graduation_date') }}</td>
+            <td valign="top" style="width:0.3mm;font-weight:bold;">:</td>
+            <td style="padding-left:0.9mm;">{{ $student->graduation ? $student->graduation->graduation_date->format('d.m.Y') : '-' }}</td>
+        </tr>
+    </table>
+    </div>
+    <div class="qr">
+        {!! $qr !!}
+    </div>
+    <div class="qrkey">{{ $key }}</div>
+    <div class="signature">Gesjana Kaba {{-- $user_fullname --}}</div>
+    <div class="signature2">{{ trans('transcripts/current.other.head_of_office') }}</div>
 </div>
-<div class="qr">
-    {!! $qr !!}
-</div>
-<div class="qrkey">{{ $key }}</div>
-<div class="signature">Bismiljana Demaj {{-- $user_fullname --}}</div>
-<div class="signature2">{{ trans('transcript.other.head_of_office') }}</div>

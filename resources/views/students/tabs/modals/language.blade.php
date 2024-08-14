@@ -37,8 +37,10 @@
     <div class="flex flex-col md:flex-row md:items-center pb-1">
         <div class="w-1/5 font-semibold text-sm h-6 text-gray-600">Level</div>
         @php
+            $levelDescriptions = \App\Models\StudentLanguageInfo::getLevelEnglishDescriptions();
+            $levelAlDescriptions = \App\Models\StudentLanguageInfo::getLevelAlbanianDescriptions();
             $levelOptions = collect(\App\Models\StudentLanguageInfo::$level)
-                ->map( fn($t) => ['key'=>$t, 'label' => $t] );
+                ->map(fn($t) => ['key' => $t, 'label' => $t.' - '.$levelDescriptions[$t].' / '.$levelAlDescriptions[$t]]);
         @endphp
         <div class="w-4/5">
             <x-select x-bind:name="'language['+index+'][level]'" :options="$levelOptions" placeholder="Select level" x-model="lang.level"></x-select>

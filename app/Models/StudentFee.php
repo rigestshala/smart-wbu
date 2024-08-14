@@ -20,4 +20,9 @@ class StudentFee extends Model
         'remaining_amount',
         'extra_amount',
     ];
+
+    public function academicYear()
+    {
+        return $this->belongsTo(AcademicYear::class, 'year_id');
+    }
 }

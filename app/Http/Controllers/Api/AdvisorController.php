@@ -29,7 +29,7 @@ class AdvisorController extends Controller
             ->lecturers()
             ->active()
             ->get()
-            ->map(fn ($a) => $a->personnel->only(['id', 'fullname', 'photo']))
+            ->map(fn ($a) => $a->personnel?->only(['id', 'fullname', 'photo']))
             ->unique('id')
             ->values();
     }

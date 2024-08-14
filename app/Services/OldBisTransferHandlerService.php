@@ -85,7 +85,7 @@ class OldBisTransferHandlerService
     ];
 
     private $exceptionTables = [
-        // 'admission_study_programs',
+        'admission_study_programs',
     ];
 
     public function __construct($query)

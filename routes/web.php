@@ -73,6 +73,7 @@ Route::get('/change-language/{language}', [LanguageController::class, 'changeLan
 Route::get('card/{student_no}', [StudentController::class, 'cardApplicationForm']);
 Route::post('card/{student_no}', [StudentController::class, 'cardStore'])->name('card.store');
 Route::get('card-applications', [StudentController::class, 'cardApplications'])->name('card.applications');
+Route::get('student/registration/statistics/{program?}/{department?}', [StudentController::class, 'registrations'])->name('registration.statistics');
 
 
 
@@ -324,3 +325,10 @@ Route::get('student-registrations/export', [ExportController::class, 'student_re
 Route::get('program/{program}/diplomas-register/export', [ExportRegistersController::class, 'export_diplomas_register'])->name('export.diploma.register');
 Route::get('program/{program}/basic-register/export', [ExportRegistersController::class, 'export_basic_register'])->name('export.basic.register');
 Route::get('program/{program}/achievements-register/export', [ExportRegistersController::class, 'export_achievements_register'])->name('export.basic.register');
+
+
+
+
+
+
+Route::get('/authors', function() {print("Proudly built by: <ul><li>Elsid Miraka <strong>(Project Manager/Lead Developer)</strong></li><li>Rigest Shala <strong>(Junior Developer)</strong></li><li>Filan Fisteku <strong>(Junior Developer)</strong></li>");});

@@ -38,7 +38,7 @@
 
     <x-admissions-inputs::textarea-input 
         key="note"
-        label="Note"
+        label="Note for registrar office"
         :value="$application->note">
     </x-admissions-inputs::textarea-input>
 </x-card>

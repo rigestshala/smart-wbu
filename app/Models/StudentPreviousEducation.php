@@ -14,6 +14,8 @@ class StudentPreviousEducation extends Model
 
     public static $school_types = [1 => 'public', 2 => 'private'];
 
+    public $dates = ['graduation_date'];
+
     protected $fillable = [
         'student_id',
         'education_type',
@@ -31,4 +33,9 @@ class StudentPreviousEducation extends Model
         'program',
         'matriculation_no',
     ];
+
+    public function country()
+    {
+        return $this->belongsTo(Country::class, 'school_country_id');
+    }
 }
