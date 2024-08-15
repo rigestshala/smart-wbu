@@ -103,7 +103,7 @@ class BisSeeder extends Seeder
         \App\Connectors\StudentExamGradeConnector::run();
         \App\Connectors\StudentFinalGradeConnector::run();
         \App\Connectors\StudentGraduationConnector::run();
-        // \App\Connectors\CourseAttendanceConnector::run();
+        \App\Connectors\CourseAttendanceConnector::run();
         // \App\Connectors\CourseAttendanceDetailConnector::run(3000);
         \App\Connectors\CourseLanguageConnector::run();
         \App\Connectors\PdfGenerationConnector::run();

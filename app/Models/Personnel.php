@@ -134,6 +134,17 @@ class Personnel extends Model
     }
 
     /**
+     * Define a relationship to retrieve the non-sealed courses associated with the personnel.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasManyThrough
+     */
+    public function activeCourses()
+    {
+        return $this->hasManyThrough(Course::class, PersonnelCourse::class, 'personnel_id', 'id', 'id', 'course_id')
+            ->where('is_sealed', false);
+    }
+
+    /**
      * Define a relationship to retrieve all courses associated with the personnel.
      *
      * @return \Illuminate\Database\Eloquent\Relations\HasManyThrough
