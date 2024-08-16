@@ -120,23 +120,6 @@ class FinanceController extends Controller
 
     public function editScholarship(Student $student)
     {
-        if ($student->status !== 'ongoing') {
-            return response()->json(['type' => 'error', 'title' => 'Unauthorized action']);
-        }
-    
-        $currentSemesterId = app('currentSemester')->id;
-    
-        if (is_null($student->currentSemesterPayment)) {
-            $student->currentSemesterPayment()->create([
-                'semester_id' => $currentSemesterId,
-                'payment_status' => true,
-            ]);
-        } else {
-            $student->currentSemesterPayment->update([
-                'payment_status' => !$student->currentSemesterPayment->payment_status,
-            ]);
-        }
-
         $scholarships = Scholarship::active()->orderByDesc('percentage')->get();
 
         $currency = $student->reg_date > '2024-07-01' ? 'ALL' : 'Euro';

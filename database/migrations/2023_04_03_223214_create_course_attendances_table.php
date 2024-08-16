@@ -27,10 +27,10 @@ return new class extends Migration
             $table->timestamps();
             $table->softDeletes();
 
-            $table->foreign('student_id')->references('id')->on('students')->onDelete('SET NULL');
-            $table->foreign('course_id')->references('id')->on('courses')->onDelete('SET NULL');
-            $table->foreign('week_id')->references('id')->on('semester_weeks')->onDelete('SET NULL');
-            $table->foreign('semester_id')->references('id')->on('semesters')->onDelete('SET NULL');
+            // $table->foreign('student_id')->references('id')->on('students')->onDelete('SET NULL');
+            // $table->foreign('course_id')->references('id')->on('courses')->onDelete('SET NULL');
+            // $table->foreign('week_id')->references('id')->on('semester_weeks')->onDelete('SET NULL');
+            // $table->foreign('semester_id')->references('id')->on('semesters')->onDelete('SET NULL');
         });
     }
 
