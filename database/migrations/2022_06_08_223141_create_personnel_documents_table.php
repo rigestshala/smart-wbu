@@ -19,10 +19,10 @@ return new class extends Migration
             $table->tinyInteger('document_type_id')->unsigned();
             $table->boolean('exists')->default(false);
 
-            if(env('WITH_FOREIGN_KEYS')){
-                $table->foreign('document_type_id')->references('id')->on('personnel_document_types')->restrictOnDelete();
-                $table->foreign('personnel_id')->references('id')->on('personnel')->restrictOnDelete();
-            }
+            
+            $table->foreign('document_type_id')->references('id')->on('personnel_document_types')->restrictOnDelete();
+            $table->foreign('personnel_id')->references('id')->on('personnel')->restrictOnDelete();
+            
             $table->timestamps();
             $table->softDeletes();
         });

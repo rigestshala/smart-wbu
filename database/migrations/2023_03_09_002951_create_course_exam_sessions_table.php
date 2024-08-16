@@ -20,10 +20,8 @@ return new class extends Migration
 
             $table->timestamps();
 
-            if(env('WITH_FOREIGN_KEYS')){
-                $table->foreign('course_id')->references('id')->on('courses');
-                $table->foreign('exam_session_id')->references('id')->on('exam_sessions');
-            }
+            $table->foreign('course_id')->references('id')->on('courses');
+            $table->foreign('exam_session_id')->references('id')->on('exam_sessions');
         });
     }
 

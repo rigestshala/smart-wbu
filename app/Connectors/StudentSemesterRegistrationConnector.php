@@ -18,10 +18,7 @@ class StudentSemesterRegistrationConnector extends Connector
         return [
             'student_semester_reg_id' => 'id',
             'student_id' => 'student_id',
-            'program_rel_id' => 'study_program_id',
-            'registration_date' => 'registration_date',
             'semester_id' => 'semester_id',
-            'registration_status' => 'registration_status',
             'deletedflag' => $this->trueIsNow('deleted_at'),
         ];
     }

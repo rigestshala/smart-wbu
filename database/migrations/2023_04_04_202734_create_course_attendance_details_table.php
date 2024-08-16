@@ -23,9 +23,7 @@ return new class extends Migration
             $table->timestamps();
             $table->softDeletes();
 
-            if(env('WITH_FOREIGN_KEYS')){
-                $table->foreign('attendance_id')->references('id')->on('course_attendances')->onDelete('SET NULL');
-            }
+            $table->foreign('attendance_id')->references('id')->on('course_attendances')->onDelete('SET NULL');
         });
     }
 

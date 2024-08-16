@@ -4,6 +4,10 @@ namespace App\Connectors;
 
 class StudentFinalGradeConnector extends Connector
 {
+    public function modifyQuery($query)
+    {
+        return $query->whereNot('course_id', 0)->whereNotIn('student_id', [2974, 2975, 2973]);
+    }
     public function columnMap()
     {
         return [

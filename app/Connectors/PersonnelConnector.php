@@ -6,7 +6,7 @@ class PersonnelConnector extends Connector
 {
     protected function modifyQuery($query)
     {
-        return $query->whereNotNull(['personnel_name', 'personnel_surname', 'personnel_title', 'personnel_email']);
+        return $query->whereNotNull(['personnel_name', 'personnel_surname', 'personnel_title', 'personnel_email'])->whereNot('personnel_birthplace_country_id', 0);
     }
 
     public function columnMap()

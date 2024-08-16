@@ -74,16 +74,14 @@ return new class extends Migration
             $table->timestamps();
             $table->softDeletes();
 
-            if(env('WITH_FOREIGN_KEYS')){
-                $table->foreign('admission_application_id')->references('id')->on('admission_applications');
-                $table->foreign('birthplace_country_id')->references('id')->on('countries');
-                $table->foreign('citizenship')->references('id')->on('countries');
-                $table->foreign('second_citizenship')->references('id')->on('countries');
-                $table->foreign('address_country_id')->references('id')->on('countries');
-                $table->foreign('family_address_country_id')->references('id')->on('countries');
-                $table->foreign('scholarship_id')->references('id')->on('admission_scholarship_types');
-                $table->foreign('study_program_id')->references('id')->on('study_programs');
-            }
+            $table->foreign('admission_application_id')->references('id')->on('admission_applications');
+            $table->foreign('birthplace_country_id')->references('id')->on('countries');
+            $table->foreign('citizenship')->references('id')->on('countries');
+            $table->foreign('second_citizenship')->references('id')->on('countries');
+            $table->foreign('address_country_id')->references('id')->on('countries');
+            $table->foreign('family_address_country_id')->references('id')->on('countries');
+            $table->foreign('scholarship_id')->references('id')->on('scholarships');
+            $table->foreign('study_program_id')->references('id')->on('study_programs');
         });
     }
 

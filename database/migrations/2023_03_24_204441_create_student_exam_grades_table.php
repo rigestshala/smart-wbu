@@ -16,23 +16,21 @@ return new class extends Migration
         Schema::create('student_exam_grades', function (Blueprint $table) {
             $table->uuid('id')->primary();
             $table->bigInteger('old_id')->nullable();
-            $table->integer('student_id')->unsigned();
-            $table->integer('course_id')->unsigned();
+            $table->unsignedBigInteger('student_id');
+            $table->unsignedBigInteger('course_id');
             $table->uuid('exam_id');
-            $table->smallInteger('semester_id');
+            $table->unsignedSmallInteger('semester_id');
             $table->tinyInteger('grade_point')->default(0);
-            $table->boolean('grade_type')->default(true); //true => normal, false => special
+            $table->boolean('grade_type')->default(true)->comment('true => normal, false => special');
             $table->char('grade_letter', 1)->nullable();
-            $table->boolean('student_attended')->default(true); //true => attended, false => not attended
+            $table->boolean('student_attended')->default(true)->comment('true => attended, false => not attended');
 
             $table->timestamps();
             $table->softDeletes();
 
-            if(env('WITH_FOREIGN_KEYS')){
-                $table->foreign('student_id')->references('id')->on('students')->onDelete('SET NULL');
-                $table->foreign('course_id')->references('id')->on('courses')->onDelete('SET NULL');
-                $table->foreignUuid('exam_id')->references('id')->on('course_exams')->onDelete('SET NULL');
-            }
+            $table->foreign('student_id')->references('id')->on('students')->onDelete('cascade');
+            $table->foreign('course_id')->references('id')->on('courses')->onDelete('cascade');
+            $table->foreign('semester_id')->references('id')->on('semesters')->onDelete('cascade');
         });
     }
 

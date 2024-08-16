@@ -24,10 +24,8 @@ return new class extends Migration
             $table->timestamps();
             $table->softDeletes();
 
-            if(env('WITH_FOREIGN_KEYS')){
-                $table->foreign('document_type_id')->references('id')->on('student_document_types')->restrictOnDelete();
-                $table->foreign('student_id')->references('id')->on('students')->restrictOnDelete();
-            }
+            $table->foreign('document_type_id')->references('id')->on('student_document_types')->restrictOnDelete();
+            $table->foreign('student_id')->references('id')->on('students')->restrictOnDelete();
         });
     }
 

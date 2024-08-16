@@ -13,7 +13,7 @@ class PersonnelCourseConnector extends Connector
         $remoteCourseIds = \DB::connection(env('CONNECTOR_CONNECTION'))->table('course_assign')->pluck('course_id');
         $localCourseIds = \DB::table('courses')->pluck('id');
 
-        $notAvailablePersonnel = \DB::connection(env('CONNECTOR_CONNECTION'))->table('course_assign')->whereIn('personnel_id', [0, -1])->pluck('personnel_id');
+        $notAvailablePersonnel = \DB::connection(env('CONNECTOR_CONNECTION'))->table('course_assign')->whereIn('personnel_id', [0, -1, 103])->pluck('personnel_id');
 
         $notAvailableCourses = $remoteCourseIds->diff($localCourseIds)->values()->unique();
 

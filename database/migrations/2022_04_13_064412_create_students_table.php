@@ -76,15 +76,13 @@ class CreateStudentsTable extends Migration
             $table->timestamps();
             $table->softDeletes();
 
-            if(env('WITH_FOREIGN_KEYS')){
-                $table->foreign('birthplace_country_id')->references('id')->on('countries')->onDelete('SET NULL');
-                $table->foreign('citizenship')->references('id')->on('countries')->onDelete('SET NULL');
-                $table->foreign('second_citizenship')->references('id')->on('countries')->onDelete('SET NULL');
-                $table->foreign('address_country_id')->references('id')->on('countries')->onDelete('SET NULL');
-                $table->foreign('family_address_country_id')->references('id')->on('countries')->onDelete('SET NULL');
-                $table->foreign('study_program_id')->references('id')->on('study_programs')->onDelete('SET NULL');
-                $table->foreign('scholarship_id')->references('id')->on('scholarships')->onDelete('SET NULL');
-            }
+            $table->foreign('birthplace_country_id')->references('id')->on('countries')->onDelete('SET NULL');
+            $table->foreign('citizenship')->references('id')->on('countries')->onDelete('SET NULL');
+            $table->foreign('second_citizenship')->references('id')->on('countries')->onDelete('SET NULL');
+            $table->foreign('address_country_id')->references('id')->on('countries')->onDelete('SET NULL');
+            $table->foreign('family_address_country_id')->references('id')->on('countries')->onDelete('SET NULL');
+            $table->foreign('study_program_id')->references('id')->on('study_programs')->onDelete('SET NULL');
+            $table->foreign('scholarship_id')->references('id')->on('scholarships')->onDelete('SET NULL');
         });
     }
 

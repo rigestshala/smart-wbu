@@ -2,11 +2,29 @@
 
 namespace App\Connectors;
 
+use App\Models\Student;
+
 class StudentDocumentConnector extends Connector
 {
     public $remoteTable = 'student_documents';
     public $localTable = 'student_documents';
     public $remotePrimaryKey = 'doc_id';
+
+    public function modifyQuery($query)
+    {
+        $studentIds = [
+            2952,
+            2731,
+            2716,
+            3424,
+            2965,
+            2966,
+            2732,
+            2818
+        ];
+
+        return $query->whereNotIn('student_id', $studentIds);
+    }
 
     public function columnMap()
     {

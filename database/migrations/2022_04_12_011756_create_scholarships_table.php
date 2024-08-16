@@ -26,7 +26,7 @@ return new class extends Migration
             $table->timestamps();
             $table->softDeletes();
 
-            $table->foreign('year_id')->references('id')->on('academic_years');
+            $table->foreign('year_id')->references('id')->on('academic_years')->restrictOnDelete();
         });
     }
 

@@ -34,11 +34,9 @@ return new class extends Migration
             $table->timestamps();
             $table->softDeletes();
 
-            if(env('WITH_FOREIGN_KEYS')){
-                $table->foreign('admission_id')->references('id')->on('admissions')->restrictOnDelete();
-                $table->foreign('school_country_id')->references('id')->on('countries')->restrictOnDelete();
-                $table->foreign('study_language_id')->references('id')->on('student_languages')->restrictOnDelete();
-            }
+            $table->foreign('admission_id')->references('id')->on('admissions')->restrictOnDelete();
+            $table->foreign('school_country_id')->references('id')->on('countries')->restrictOnDelete();
+            $table->foreign('study_language_id')->references('id')->on('student_languages')->restrictOnDelete();
         });
     }
 

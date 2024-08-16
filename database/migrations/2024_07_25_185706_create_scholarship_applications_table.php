@@ -35,8 +35,8 @@ return new class extends Migration
             $table->timestamps();
             $table->softDeletes();
 
-            $table->foreign('country_id')->references('id')->on('countries');
-            $table->foreign('scholarship_id')->references('id')->on('scholarships');
+            $table->foreign('country_id')->references('id')->on('countries')->restrictOnDelete();
+            $table->foreign('scholarship_id')->references('id')->on('scholarships')->restrictOnDelete();
         });
     }
 

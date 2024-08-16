@@ -23,11 +23,10 @@ return new class extends Migration
             $table->date('start_date');
             $table->date('end_date');
 
-            if(env('WITH_FOREIGN_KEYS')){
-                $table->foreign('personnel_id')->references('id')->on('personnel')->onDelete('SET NULL');
-                $table->foreign('personnel_role_id')->references('id')->on('personnel_roles')->onDelete('SET NULL');
-                $table->foreign('school_unit_id')->references('id')->on('school_units')->onDelete('SET NULL');
-            }
+            $table->foreign('personnel_id')->references('id')->on('personnel')->onDelete('SET NULL');
+            $table->foreign('personnel_role_id')->references('id')->on('personnel_roles')->onDelete('SET NULL');
+            $table->foreign('school_unit_id')->references('id')->on('school_units')->onDelete('SET NULL');
+            
             $table->timestamps();
             $table->softDeletes();
         });

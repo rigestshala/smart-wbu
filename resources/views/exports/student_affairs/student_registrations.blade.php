@@ -11,6 +11,8 @@
         <th style="font-weight: bold;">Birth City</th>
         <th style="font-weight: bold;">Birth Place</th>
         <th style="font-weight: bold;">Citizenship</th>
+        <th style="font-weight: bold;">Faculty</th>
+        <th style="font-weight: bold;">Department</th>
         <th style="font-weight: bold;">Program</th>
         <th style="font-weight: bold;">Program Fee</th>
         <th style="font-weight: bold;">Shcolarship</th>
@@ -38,6 +40,8 @@
             <td>{{ $student->birthplace_city }}</td>
             <td>{{ $student->birthplaceCountry->name }}</td>
             <td>{{ $student->nationality->nationality_sh }}</td>
+            <td>{{ $student->studyProgram->department->faculty->name }}</td>
+            <td>{{ $student->studyProgram->department->name }}</td>
             <td>{{ $student->studyProgram->name }}</td>
             <td>{{ $student->program_fee }}</td>
             <td>{{ $student->scholarship?->name }}</td>

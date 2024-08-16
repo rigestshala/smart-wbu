@@ -27,9 +27,7 @@ return new class extends Migration
             $table->text('ability_to_work');
             $table->string('language', 2);
 
-            if(env('WITH_FOREIGN_KEYS')){
-                $table->foreign('study_program_id')->references('id')->on('study_programs');
-            }
+            $table->foreign('study_program_id')->references('id')->on('study_programs')->restrictOnDelete();
         });
     }
 

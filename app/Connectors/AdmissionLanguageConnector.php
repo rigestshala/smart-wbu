@@ -7,6 +7,12 @@ class AdmissionLanguageConnector extends Connector
 
     public $remoteTable = 'admission_language_info';
 
+    public function modifyQuery($query)
+    {
+
+        return $query->whereNot('slang_id', 0)->whereNot('admission_id', 111);
+    }
+
     public function columnMap()
     {
         return [

@@ -4,6 +4,13 @@ namespace App\Connectors;
 
 class StudentPreviousEducationConnector extends Connector
 {
+
+    public function modifyQuery($query)
+    {
+        $studentIds = [2389, 0, 2266, 2363, 2155, 2952, 2384, 2731, 2423, 2385, 2716, 3424, 2387, 2332, 2198, 2965, 2281, 2414, 2229, 2201, 2966, 2732, 2388, 2411, 2818, 2364, 2257, 2195, 2386];
+
+        return $query->whereNotIn('student_id', $studentIds)->whereNot('study_lang_id', 0);
+    }
     public function columnMap()
     {
         return [

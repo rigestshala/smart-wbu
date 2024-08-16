@@ -3,6 +3,7 @@
 return [
     'form_registration' => 'FORMULAR REGJISTRIMI',
     'academic_year' => 'VITI AKADEMIK',
+    'text' => '<p><strong>Politika afatgjatë e Kolegjit Universitar “Bedër”</strong> është t’i ofrojë çdokujt mundësi të njëjta pa dallime raciale apo kombësie. Asnjë studenti nuk do t’i refuzohet pranimi dhe nuk do t’i bëhet asnjë diskriminim me bazë gjinie, feje, race, ngjyre, aftësie të kufizuar dhe kombësie.</p>',
     'study_program' => 'Programi i studimit',
     'personal_details' => 'TË DHËNAT PERSONALE',
     'first_name' => 'Emër',
@@ -41,13 +42,13 @@ return [
     'foreign_languages' => 'TË DHËNAT E GJUHËVE TË HUAJA',
     'language' => 'Gjuhët',
     'level' => 'Niveli',
-    'beginner' => 'Fillestar',
 
     'permission_for_data' => 'LEJE PËR INFORMACIONIN E DHËNË',
     'data_protection_law' => 'Duke u bazuar në ligjin nr. 9887 të datës 10.03.2008 rreth “Ruajtjes së Informacioneve Personale” dhe në përshtatje me Ligjin e Arsimimit të Lartë autorizoj Kolegjin Universitar “Bedër” të përdorë informacionet e mia personale të rradhitura më sipër. Unë mirëkuptoj që përdorimi i informacioneve përfshin mbledhjen, regjistrimin, depozitimin, sistemimin, përshtatjen, rregullimin, këshillimin, përdorimin, bllokimin, fshirjen pjesore apo komplete të tyre, transferimin ose çfarëdolloj procesi tjetër të ngjashëm. Gjithashtu mirëkuptoj që kam të drejtë që këtë autorizim t’a anulloj me shkrim ose t’a quaj të pavlefshëm kur të jetë e arsyeshme. Me firmën time autorizoj përdorimin e informacioneve të mësipërme.',
 
     'student_declaration' => 'DEKLARATA E STUDENTIT',
-    'declaration_content' => 'Unë dëshmoj që i gjithë informacioni i plotësuar nga ana ime në këtë formular aplikimi është i plotë dhe i saktë. Unë pranoj që aplikimi im të anullohet në rast se informacioni i deklaruar është jo i saktë. Jam dakord',
+    'declaration_content' => 'Unë dëshmoj që i gjithë informacioni i plotësuar nga ana ime në këtë formular aplikimi është i plotë dhe i saktë. Unë pranoj që aplikimi im të anullohet në rast se informacioni i deklaruar është jo i saktë.',
+    'agree' => 'Jam dakord',
     'signature' => 'Nënshkrimi',
     'date' => 'Datë',
 ];

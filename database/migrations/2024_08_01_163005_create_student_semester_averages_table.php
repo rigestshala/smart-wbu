@@ -33,8 +33,8 @@ return new class extends Migration
             $table->timestamps();
             $table->softDeletes();
 
-            $table->foreign('student_id')->references('id')->on('students');
-            $table->foreign('semester_id')->references('id')->on('semesters');
+            $table->foreign('student_id')->references('id')->on('students')->restrictOnDelete();
+            $table->foreign('semester_id')->references('id')->on('semesters')->restrictOnDelete();
         });
     }
 

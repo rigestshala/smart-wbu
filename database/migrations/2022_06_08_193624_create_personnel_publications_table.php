@@ -20,10 +20,8 @@ return new class extends Migration
             $table->text('citation')->nullable();
             $table->tinyInteger('author_count')->nullable();
 
-            if(env('WITH_FOREIGN_KEYS')){
-                $table->foreign('personnel_id')->references('id')->on('personnel')->restrictOnDelete();
-                $table->foreign('pub_type_id')->references('id')->on('publication_types')->restrictOnDelete();
-            }
+            $table->foreign('personnel_id')->references('id')->on('personnel')->restrictOnDelete();
+            
             $table->timestamps();
             $table->softDeletes();
         });

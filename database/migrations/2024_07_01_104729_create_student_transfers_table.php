@@ -31,9 +31,9 @@ return new class extends Migration
             $table->timestamps();
             $table->softDeletes();
 
-            $table->foreign('student_id')->references('id')->on('students')->onDelete('cascade')->onUpdate('cascade');
-            $table->foreign('from_program_id')->references('id')->on('study_programs')->onDelete('cascade')->onUpdate('cascade');
-            $table->foreign('to_program_id')->references('id')->on('study_programs')->onDelete('cascade')->onUpdate('cascade');
+            $table->foreign('student_id')->references('id')->on('students')->cascadeOnDelete();
+            $table->foreign('from_program_id')->references('id')->on('study_programs')->cascadeOnDelete();
+            $table->foreign('to_program_id')->references('id')->on('study_programs')->cascadeOnDelete();
         });
     }
 

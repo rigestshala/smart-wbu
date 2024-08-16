@@ -16,10 +16,10 @@ return new class extends Migration
         Schema::create('course_exams', function (Blueprint $table) {
             $table->uuid('id')->primary();
             $table->bigInteger('old_id')->nullable();
-            $table->integer('course_id')->unsigned();
-            $table->tinyInteger('semester_id')->unsigned();
-            $table->tinyInteger('classroom_id')->unsigned()->nullable();
-            $table->smallInteger('observer_id')->nullable();
+            $table->unsignedBigInteger('course_id');
+            $table->unsignedSmallInteger('semester_id');
+            $table->unsignedSmallInteger('classroom_id')->nullable();
+            $table->unsignedSmallInteger('observer_id')->nullable();
             $table->enum('type', ['midterm', 'quiz', 'project', 'term_project', 'lab', 'final', 'attendance'])->default('final');
             $table->tinyInteger('order')->default(0);
             $table->date('date')->nullable();
@@ -33,12 +33,9 @@ return new class extends Migration
             $table->timestamps();
             $table->softDeletes();
 
-            if(env('WITH_FOREIGN_KEYS')){
-                $table->foreign('course_id')->references('id')->on('courses')->onDelete('set null');
-                $table->foreign('semester_id')->references('id')->on('semesters')->onDelete('set null');
-                $table->foreign('classroom_id')->references('id')->on('classrooms')->onDelete('set null');
-                $table->foreign('observer_id')->references('id')->on('personnel')->onDelete('set null');
-            }
+            $table->foreign('course_id')->references('id')->on('courses')->onDelete('set null');
+            $table->foreign('semester_id')->references('id')->on('semesters')->onDelete('set null');
+            $table->foreign('classroom_id')->references('id')->on('classrooms')->onDelete('set null');
         });
     }
 

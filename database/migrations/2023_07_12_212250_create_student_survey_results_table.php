@@ -22,10 +22,7 @@ return new class extends Migration
             $table->timestamps();
             $table->softDeletes();
 
-            if(env('WITH_FOREIGN_KEYS')){
-                $table->foreign('survey_id')->references('id')->on('student_surveys');
-                $table->foreign('question_id')->references('id')->on('survey_questions');
-            }
+            $table->foreign('question_id')->references('id')->on('survey_questions')->restrictOnDelete();
         });
     }
 

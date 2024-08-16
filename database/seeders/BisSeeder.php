@@ -2,20 +2,13 @@
 
 namespace Database\Seeders;
 
-use App\Models\BookLending;
-use App\Models\CourseExam;
-use App\Models\CourseReference;
-use App\Models\CourseTextbook;
 use App\Models\StudentTranscript;
-use App\Models\SyllabusOutcome;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
-
 class BisSeeder extends Seeder
 {
-
     /**
      * Seed the application's database.
      *
@@ -23,24 +16,20 @@ class BisSeeder extends Seeder
      */
     public function run()
     { 
-        // $_SESSION['seeding'] = true;
-        \App\Connectors\ScholarshipConnector::run();
-        \App\Connectors\UserConnector::run();
-        \App\Connectors\LanguageConnector::run();
-        \App\Connectors\PersonnelRoleConnector::run();
-        \App\Connectors\PersonnelDocumentTypeConnector::run();
-        \App\Connectors\PersonnelLanguageConnector::run();
-        \App\Connectors\SchoolUnitConnector::run();
         \App\Connectors\CountryConnector::run();
-        \App\Connectors\StudentLanguageConnector::run();
-        \App\Connectors\StudentLanguageInfoConnector::run();
-        \App\Connectors\StudentDocumentConnector::run();
-        \App\Connectors\StudentDocumentTypeConnector::run();
+        \App\Connectors\SchoolUnitConnector::run();
         \App\Connectors\FacultyConnector::run();
         \App\Connectors\DepartmentConnector::run();
         \App\Connectors\StudyProgramConnector::run();
-        \App\Connectors\StudentConnector::run(1000);
-        \App\Connectors\StudentPreviousEducationConnector::run();
+        \App\Connectors\AcademicYearConnector::run();
+        \App\Connectors\ScholarshipConnector::run();
+        \App\Connectors\SemesterConnector::run();
+        \App\Connectors\PersonnelRoleConnector::run();
+        \App\Connectors\PersonnelDocumentTypeConnector::run();
+        \App\Connectors\PersonnelLanguageConnector::run();
+        \App\Connectors\LanguageConnector::run();
+        \App\Connectors\StudentLanguageConnector::run();
+        \App\Connectors\StudentDocumentTypeConnector::run();
         \App\Connectors\PersonnelConnector::run();
         \App\Connectors\PersonnelAppointmentConnector::run();
         \App\Connectors\PersonnelContactConnector::run();
@@ -50,60 +39,42 @@ class BisSeeder extends Seeder
         \App\Connectors\PersonnelTrainingInfoConnector::run();
         \App\Connectors\PersonnelEducationInfoConnector::run();
         \App\Connectors\PersonnelDocumentConnector::run();
-        \App\Connectors\StudyProgramLanguageConnector::run();
+        \App\Connectors\UserConnector::run();
+        \App\Connectors\StudentConnector::run(1000);
+        \App\Connectors\StudentDocumentConnector::run();
+        \App\Connectors\StudentLanguageInfoConnector::run();
+        \App\Connectors\StudentPreviousEducationConnector::run();
+        \App\Connectors\AdmissionApplicationConnector::run();
+        \App\Connectors\AdmissionConnector::run(1000);
+        \App\Connectors\AdmissionPreviousEducationConnector::run();
+        \App\Connectors\AdmissionLanguageConnector::run();
+        \App\Connectors\StudentSemesterRegistrationConnector::run();
         \App\Connectors\CourseDefinitionConnector::run();
         \App\Connectors\CourseDefinitionVersionConnector::run();
         \App\Connectors\CurriculaDefinitionVersionConnector::run();
         \App\Connectors\CurriculaDefinitionVersionCourseConnector::run();
-
-        $passHash = \Hash::make('password');
-        \App\Models\User::withTrashed()->with('person')->orderBy('id')->each(function ($u) use ($passHash) {
-            if ($u->person) $u->update(['email' => $u->person->email, 'password' => $passHash]);
-        });
-
-        \App\Connectors\AcademicYearConnector::run();
-
-        //create three rows at fee_categories table
-        $fee_categories_alb = ['shqiptar', 'turk', 'indonezian'];
-        $fee_categories_en = ['albanian', 'turk', 'indonesian'];
-        foreach($fee_categories_alb as $key => $category){
-            $fee_category = new \App\Models\FeeCategory();
-            $fee_category->name = $category;
-            $fee_category->name_en = $fee_categories_en[$key];
-            $fee_category->save();
-        }
-        \App\Connectors\UniversityFeeConnector::run();
-        \App\Connectors\SemesterConnector::run();
+        \App\Connectors\StudyProgramLanguageConnector::run();
         \App\Connectors\CourseConnector::run(500);
+        \App\Connectors\CourseTextbookConnector::run();
+        \App\Connectors\CourseReferenceConnector::run(200);
         \App\Connectors\StudentCourseConnector::run();
         \App\Connectors\StudentAdvisorConnector::run();
         \App\Connectors\StudentAdvisorDefinedConnector::run();
         \App\Connectors\SyllabusConnector::run();
-        // \App\Connectors\SyllabusOutlineConnector::run(3000);
-        // \App\Connectors\SyllabusOutcomeConnector::run();
-        \App\Connectors\CourseTextbookConnector::run();
-        \App\Connectors\CourseReferenceConnector::run(200);
-        \App\Connectors\AdmissionApplicationConnector::run();
-        \App\Connectors\StudentSemesterRegistrationConnector::run();
+        \App\Connectors\SyllabusOutlineConnector::run(3000);
+        \App\Connectors\SyllabusOutcomeConnector::run();
         \App\Connectors\StudentCourseRegistrationConnector::run();
-        \App\Models\StudentCourseRegistration::where('add_drop_status', 'approved')->update(['add_drop_updated_by'=> 'advisor']);
         \App\Connectors\SemesterCourseRegistrationConnector::run();
         \App\Connectors\StudentCourseRegistrationMessageConnector::run();
         \App\Connectors\PersonnelCourseConnector::run();
         \App\Connectors\SemesterWeekConnector::run();
-        \App\Connectors\AdmissionConnector::run(1000);
-        \App\Connectors\AdmissionPreviousEducationConnector::run();
-
         \App\Connectors\ExamSessionConnector::run();
         \App\Connectors\CourseExamSessionConnector::run();
-
         \App\Connectors\CourseExamConnector::run();
-
-
-        \App\Connectors\StudentExamGradeConnector::run();
+        \App\Connectors\StudentExamGradeConnector::run(1000);
         \App\Connectors\StudentFinalGradeConnector::run();
         \App\Connectors\StudentGraduationConnector::run();
-        \App\Connectors\CourseAttendanceConnector::run();
+        // \App\Connectors\CourseAttendanceConnector::run();
         // \App\Connectors\CourseAttendanceDetailConnector::run(3000);
         \App\Connectors\CourseLanguageConnector::run();
         \App\Connectors\PdfGenerationConnector::run();
@@ -116,13 +87,27 @@ class BisSeeder extends Seeder
         \App\Connectors\DiplomaSupplementDataConnector::run();
         \App\Connectors\StudentTranscriptConnector::run();
         $this->findTranscriptLanguage();
-        \App\Connectors\AdmissionLanguageConnector::run();
         \App\Connectors\StudentFeeConnector::run();
         \App\Connectors\StudentRegistrationPaymentConnector::run();
         \App\Connectors\StudentTransferConnector::run();
         \App\Connectors\StudentTransferCourseConnector::run();
         \App\Connectors\StudentSemesterAverageConnector::run();
         
+
+        $passHash = \Hash::make('password');
+        \App\Models\User::withTrashed()->with('person')->orderBy('id')->each(function ($u) use ($passHash) {
+            if ($u->person) $u->update(['email' => $u->person->email, 'password' => $passHash]);
+        });
+
+        // Create fee categories
+        $fee_categories_alb = ['shqiptar', 'turk', 'indonezian'];
+        $fee_categories_en = ['albanian', 'turk', 'indonesian'];
+        foreach($fee_categories_alb as $key => $category){
+            $fee_category = new \App\Models\FeeCategory();
+            $fee_category->name = $category;
+            $fee_category->name_en = $fee_categories_en[$key];
+            $fee_category->save();
+        }
 
         \App\Models\Classroom::insert([
             ['name' => 'A201', 'type' => true, 'capacity'=> 35],
@@ -143,8 +128,6 @@ class BisSeeder extends Seeder
             ['name' => 'B208', 'type' => true, 'capacity'=> 22],
             ['name' => 'B109', 'type' => false, 'capacity'=> 12],
         ]);
-
-
 
         \DB::connection('bis')->table('admission_form')->select('admission_form_id', 'interested_program_ids')->orderBy('admission_form_id')->each(function ($a) {
             $program_ids = \Str::of($a->interested_program_ids ?? '')->split('/,/')->filter();

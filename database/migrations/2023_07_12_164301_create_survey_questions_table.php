@@ -22,10 +22,8 @@ return new class extends Migration
 
             $table->softDeletes();
 
-            if(env('WITH_FOREIGN_KEYS')){
-                $table->foreign('semester_id')->references('id')->on('semesters');
-                $table->foreign('lang_id')->references('id')->on('languages');
-            }
+            $table->foreign('semester_id')->references('id')->on('semesters')->restrictOnDelete();
+            $table->foreign('lang_id')->references('id')->on('languages')->restrictOnDelete();
         });
     }
 

@@ -6,6 +6,12 @@ class PersonnelDocumentConnector extends Connector
 {
     public $remoteTable = 'personnel_documents_rel';
 
+    public function modifyQuery($query)
+    {
+
+        return $query->whereNot('personnel_id', 137);
+    }
+
     public function columnMap()
     {
         return [

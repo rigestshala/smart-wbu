@@ -4,6 +4,11 @@ namespace App\Connectors;
 
 class AdmissionConnector extends Connector
 {
+    public function modifyQuery($query)
+    {
+
+        return $query->whereNot('admission_form_id', 5417);
+    }
     public function columnMap()
     {
         return [

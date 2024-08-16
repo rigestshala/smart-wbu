@@ -97,9 +97,9 @@
         <h1 style="text-align: center; padding-top: 10px;">{{ trans('registration_form.form_registration') }}</h1>
         {{-- <h2>PROGRAMET BACHELOR/INTEGRUAR/PROFESIONALE</h2> --}}
         <h2 style="text-align: center;">{{ trans('registration_form.academic_year') }} 2024-2025</h2>
-    
-        <p><strong>Politika afatgjatë e Kolegjit Universitar “Bedër”</strong> është t’i ofrojë çdokujt mundësi të njëjta pa dallime raciale apo kombësie. Asnjë studenti nuk do t’i refuzohet pranimi dhe nuk do t’i bëhet asnjë diskriminim me bazë gjinie, feje, race, ngjyre, aftësie të kufizuar dhe kombësie.</p>
-    
+
+         {!! trans('registration_form.text')!!}
+         
         {{-- <table>
             <tr>
                 <th style="padding-top: -10px; padding-bottom: -50px;">Programi i studimit</th>
@@ -117,7 +117,7 @@
             </tr>
             <tr>
                 <th>{{ trans('registration_form.gender') }}</th>
-                <td>: {{ $student->gender ? "Mashkull" : "Femër" }}</td>
+                <td>: {{ ucFirst($student->translated_gender) }}</td>
             </tr>
             <tr>
                 <th>{{ trans('registration_form.father_name') }}</th>
@@ -183,10 +183,10 @@
                 <th>{{ trans('registration_form.mother_phone') }}</th>
                 <td>: {{ $student->mother_phone }}</td>
             </tr>
-            <tr>
+            {{-- <tr>
                 <th>{{ trans('registration_form.legal_guardian_phone') }}</th>
                 <td>: TODO</td>
-            </tr>
+            </tr> --}}
             <tr>
                 <th>{{ trans('registration_form.address_during_study') }}</th>
                 <td>: {{ $student->address }}</td>
@@ -194,48 +194,48 @@
         </table>
     
         <pagebreak>
-        <h3>TË DHËNAT E SHKOLLIMIT TË MESËM</h3>
+        <h3>{{ trans('registration_form.high_school_info') }}</h3>
         <table>
             <tr>
-                <th>Shkolla e mesme</th>
+                <th>{{ trans('registration_form.high_school') }}</th>
                 <td>: {{ $student->highSchool->school_name }}</td>
             </tr>
             <tr>
-                <th>ID e Maturës Shtetërore</th>
+                <th>{{ trans('registration_form.maturity_exam_id') }}</th>
                 <td>: {{ $student->highSchool->diploma_no }}</td>
             </tr>
             <tr>
-                <th>Viti i maturimit</th>
+                <th>{{ trans('registration_form.graduation_year') }}</th>
                 <td>: {{ $student->highSchool->graduation_date->year }}</td>
             </tr>
             <tr>
-                <th>Mesatarja</th>
+                <th>{{ trans('registration_form.average_grade') }}</th>
                 <td>: {{ $student->highSchool->average }}</td>
             </tr>
             <tr>
-                <th>Mesatarja VKM</th>
+                <th>{{ trans('registration_form.vkm_average_grade') }}</th>
                 <td>: {{ $student->highSchool->average_vkm }}</td>
             </tr>
             <tr>
-                <th>Lloji i shkollës</th>
+                <th>{{ trans('registration_form.school_type') }}</th>
                 <td>: {{ ucfirst($student->highSchool->school_type == 'public' ? "Publike" : "Private") }}</td>
             </tr>
             <tr>
-                <th>Qyteti</th>
+                <th>{{ trans('registration_form.city') }}</th>
                 <td>: {{ $student->highSchool->school_city }}</td>
             </tr>
             <tr>
-                <th>Shteti</th>
+                <th>{{ trans('registration_form.country') }}</th>
                 <td>: {{ $student->highSchool->country->name }}</td>
             </tr>
         </table>
     
         @if ($student->languageInfo->isNotEmpty())
-            <h3>TË DHËNAT E GJUHËVE TË HUAJA</h3>
+            <h3>{{ trans('registration_form.foreign_languages') }}</h3>
             <table>
                 <tr>
-                    <th>Gjuhët</th>
-                    <td>Niveli</td>
+                    <th>{{ trans('registration_form.language') }}</th>
+                    <td>{{ trans('registration_form.level') }}</td>
                 </tr>
                 @foreach ($student->languageInfo as $language)
                 <tr>
@@ -246,20 +246,19 @@
             </table>
         @endif
     
-        <h3>LEJE PËR INFORMACIONIN E DHËNË</h3>
-        <p>Duke u bazuar në ligjin nr. 9887 të datës 10.03.2008 rreth “Ruajtjes së Informacioneve Personale” dhe në përshtatje me Ligjin e Arsimimit të Lartë autorizoj Kolegjin Universitar “Bedër” të përdorë informacionet e mia personale të rradhitura më sipër. Unë mirëkuptoj që përdorimi i informacioneve përfshin mbledhjen, regjistrimin, depozitimin, sistemimin, përshtatjen, rregullimin, këshillimin, përdorimin, bllokimin, fshirjen pjesore apo komplete të tyre, transferimin ose çfarëdolloj procesi tjetër të ngjashëm.</p>
-        <p>Gjithashtu mirëkuptoj që kam të drejtë që këtë autorizim t’a anulloj me shkrim ose t’a quaj të pavlefshëm kur të jetë e arsyeshme. Me firmën time autorizoj përdorimin e informacioneve të mësipërme.</p>
+        <h3>{{ trans('registration_form.permission_for_data') }}</h3>
+        <p>{{ trans('registration_form.data_protection_law') }}</p>
     
-        <h3>DEKLARATA E STUDENTIT</h3>
-        <p>Unë dëshmoj që i gjithë informacioni i plotësuar nga ana ime në këtë formular aplikimi është i plotë dhe i saktë. Unë pranoj që aplikimi im të anullohet në rast se informacioni i deklaruar është jo i saktë.</p>
-        <p>Jam dakord</p>
+        <h3>{{ trans('registration_form.student_declaration') }}</h3>
+        <p>{{ trans('registration_form.declaration_content') }}</p>
+        <p>{{ trans('registration_form.agree') }}</p>
         <div style="padding-left: 70px; padding-top: -40px;">
             <img src="checkbox.png" width="30" alt="">
         </div>
         
         <div class="sign">
-            <div class="left">Nënshkrimi: _______________________________ </div>
-            <div class="right">Datë: _____ /_____ / 2024</div>
+            <div class="left">{{ trans('registration_form.signature') }}: _______________________________ </div>
+            <div class="right">{{ trans('registration_form.date') }}: _____ /_____ / {{ $student->reg_date->year }}</div>
         </div>
     </div>
 
