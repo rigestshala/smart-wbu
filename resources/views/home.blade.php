@@ -21,7 +21,7 @@
                 <div class="-mt-12 sm:-mt-16 sm:flex sm:items-end sm:space-x-5">
                   <div class="flex">
                     @if (Auth::user()->person->photo)
-                      <img @click="modalOpen =!modalOpen" class="h-24 w-24 z-10 object-cover object-top transition-shadow duration-300 ease-in-out hover:shadow-lg hover:shadow-black/30 hover:cursor-pointer rounded-full ring-4 ring-white sm:h-36 sm:w-36" src="https://bis.beder.edu.al/content/photos/personnel/orig/{{ Auth::user()->person->photo }}" alt="photo">
+                      <img @click="modalOpen =!modalOpen" class="h-24 w-24 z-10 object-cover object-top transition-shadow duration-300 ease-in-out hover:shadow-lg hover:shadow-black/30 hover:cursor-pointer rounded-full ring-4 ring-white sm:h-36 sm:w-36" src="{{ asset('storage/photos/personnel/orig/' . Auth::user()->person->photo) }}" alt="photo">
                     @else
                       @svg('icons/avatar', 'h-24 w-24 rounded-full ring-4 ring-white sm:h-36 sm:w-36 text-gray-100 bg-blue-200')
                     @endif
@@ -169,7 +169,7 @@
           x-transition:leave-end="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
           class="relative inline-block align-bottom bg-white rounded-lg text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full">
           <div>
-              <img src="https://bis.beder.edu.al/content/photos/personnel/orig/{{ Auth::user()->person->photo }}" alt="photo">
+            <img src="{{ asset('storage/photos/personnel/orig/' . Auth::user()->person->photo) }}" alt="photo">
           </div>
       </div>
     </div>
@@ -202,7 +202,7 @@
                 <div class="-mt-12 sm:-mt-16 sm:flex sm:items-end sm:space-x-5">
                   <div class="flex">
                     @if (Auth::user()->person->photo)
-                      <img @click="modalOpen =!modalOpen" class="h-24 w-24 z-10 object-cover object-top transition-shadow duration-300 ease-in-out hover:shadow-lg hover:shadow-black/30 hover:cursor-pointer rounded-full ring-4 ring-white sm:h-36 sm:w-36" src="https://bis.beder.edu.al/content/photos/students/orig/{{ Auth::user()->person->photo }}" alt="">
+                      <img @click="modalOpen =!modalOpen" class="h-24 w-24 z-10 object-cover object-top transition-shadow duration-300 ease-in-out hover:shadow-lg hover:shadow-black/30 hover:cursor-pointer rounded-full ring-4 ring-white sm:h-36 sm:w-36" src="{{ asset('storage/photos/students/orig/' . Auth::user()->person->photo) }}" alt="">
                     @else
                       @svg('icons/avatar', 'h-24 w-24 rounded-full ring-4 ring-white sm:h-36 sm:w-36 text-gray-100 bg-blue-200')
                     @endif
@@ -390,7 +390,7 @@
           x-transition:leave-end="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
           class="relative inline-block align-bottom bg-white rounded-lg text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full">
           <div>
-              <img src="https://bis.beder.edu.al/content/photos/students/orig/{{ Auth::user()->person->photo }}" alt="">
+            <img src="{{ asset('storage/photos/students/orig/' . Auth::user()->person->photo) }}" alt="">
           </div>
       </div>
       </div>

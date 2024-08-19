@@ -61,7 +61,7 @@
                         <span class="sr-only">Open user menu</span>
                         @can('personnel') 
                             @if (Auth::user()->person->photo)
-                            <img class="h-8 w-8 rounded-full bg-gray-50" src="https://bis.beder.edu.al/content/photos/personnel/orig/{{ Auth::user()->person->photo }}" alt="photo">
+                            <img class="h-8 w-8 rounded-full bg-gray-50" src="{{ asset('storage/photos/personnel/orig/' . Auth::user()->person->photo) }}" alt="photo">
                             @else
                                 @svg('icons/avatar', 'h-8 w-8 rounded-full text-gray-100 bg-blue-300')
                             @endif
@@ -74,7 +74,7 @@
                         @endcan
                         @can('student')
                             @if (Auth::user()->person->photo)
-                                <img class="h-8 w-8 rounded-full bg-gray-50" src="https://bis.beder.edu.al/content/photos/students/orig/{{ Auth::user()->person->photo }}" alt="photo">
+                                <img class="h-8 w-8 rounded-full bg-gray-50" src="{{ asset('storage/photos/students/orig/' . Auth::user()->person->photo) }}" alt="photo">
                             @else
                                 @svg('icons/avatar', 'h-8 w-8 rounded-full text-gray-100 bg-blue-300')
                             @endif

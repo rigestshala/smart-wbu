@@ -106,7 +106,7 @@
                                                     id="listbox-option-0" role="option">
                                                     <div class="flex items-center">
                                                         <template x-if="lecturer.photo">
-                                                            <img x-bind:src="`https://bis.beder.edu.al/content/photos/personnel/orig/${lecturer.photo}`" alt="" class="flex-shrink-0 h-6 w-6 rounded-full">
+                                                            <img x-bind:src="`https://bis.beder.edu.al/storage/photos/personnel/orig/${lecturer.photo}`" alt="" class="flex-shrink-0 h-6 w-6 rounded-full">
                                                         </template>
                                                         <template x-if="!lecturer.photo">
                                                             @svg('icons/avatar', 'bg-gray-200 text-gray-400 flex-shrink-0 h-6 w-6 rounded-full')
@@ -154,7 +154,7 @@
                                                     id="listbox-option-0" role="option">
                                                     <div class="flex items-center">
                                                         <template x-if="assistant.photo">
-                                                            <img x-bind:src="`https://bis.beder.edu.al/content/photos/personnel/orig/${assistant.photo}`" alt="" class="flex-shrink-0 h-6 w-6 rounded-full">
+                                                            <img x-bind:src="`https://bis.beder.edu.al/storage/photos/personnel/orig/${assistant.photo}`" alt="" class="flex-shrink-0 h-6 w-6 rounded-full">
                                                         </template>
                                                         <template x-if="!assistant.photo">
                                                             @svg('icons/avatar', 'bg-gray-200 text-gray-400 flex-shrink-0 h-6 w-6 rounded-full')

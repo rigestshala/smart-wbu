@@ -12,7 +12,7 @@
                     
                     <div class="bg-gradient-to-r from-red-500 to-red-800 py-5">
                         @if ($student->photo)
-                        <img src="https://bis.beder.edu.al/content/photos/students/mid/{{ $student->photo }}" class="h-48 mx-auto max-w-full rounded">
+                        <img src="{{ asset('storage/photos/students/mid/' . $student->photo) }}" class="h-48 mx-auto max-w-full rounded">
                         @else
                         <div class="text-center">
                         @svg('icons/avatar', 'h-48 mx-auto max-w-full rounded-full text-blue-500 bg-blue-50 shadow-lg border border-white')

@@ -83,7 +83,7 @@ class FinanceController extends Controller
 
         $student = $student->fresh();
 
-        $url = 'https://bis.beder.edu.al/finance?method=get_student_data&student_id='.$student->id.'&code=12jkdfioay8199epdjdsnufvdoiafu8wehugbncoi91r0913uyr09jIDAKJSHFlksdfjias892u31j9eo2idisklhfo819uedqincohd';
+        $url = 'https://obis.beder.edu.al/finance?method=get_student_data&student_id='.$student->id.'&code=12jkdfioay8199epdjdsnufvdoiafu8wehugbncoi91r0913uyr09jIDAKJSHFlksdfjias892u31j9eo2idisklhfo819uedqincohd';
         $client = new Client();
         $response = $client->get($url);
         $jsonData = $response->getBody();
@@ -200,7 +200,7 @@ class FinanceController extends Controller
 
     public function studentTranscript(Student $student)
     {
-        $url = 'https://bis.beder.edu.al/transcript-info-json?code=12jkdfioay8199epdjdsnufvdoiafu8wehugbncoi91r0913uyr09jIDAKJSHFlksdfjias892u31j9eo2idisklhfo819uedqincohd&student_no=' . $student->number;
+        $url = 'https://obis.beder.edu.al/transcript-info-json?code=12jkdfioay8199epdjdsnufvdoiafu8wehugbncoi91r0913uyr09jIDAKJSHFlksdfjias892u31j9eo2idisklhfo819uedqincohd&student_no=' . $student->number;
 
         $client = new Client();
         $response = $client->get($url);

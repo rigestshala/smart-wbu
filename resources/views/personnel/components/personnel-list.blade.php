@@ -25,7 +25,7 @@
                           <div class="h-10 w-10 flex-shrink-0">
                               @if ($p->photo)
                                 {{-- <img src="/photo/personnel/{{ $p->photo }}.mid" class="rounded h-12 w-10" alt="photo"> --}}
-                                <img src="https://bis.beder.edu.al/content/photos/personnel/mid/{{ $p->photo }}" class="rounded h-12 w-10 user-image hover:cursor-pointer" alt="photo">  
+                                <img src="{{ asset('storage/photos/personnel/mid/' . $p->photo) }}" class="rounded h-12 w-10 user-image hover:cursor-pointer" alt="photo">  
                               @else
                                     @svg('icons/avatar', 'h-11 w-10 rounded text-gray-50 bg-blue-200')
                               @endif

@@ -51,7 +51,7 @@
                                     <div class="flex items-center">
                                     <div class="h-10 w-10 flex-shrink-0">
                                         <template x-if="course.lecturer?.photo">
-                                            <img x-bind:src="`https://bis.beder.edu.al/content/photos/personnel/thumb/${course.lecturer?.photo}`" class="h-10 w-8 rounded" alt="">    
+                                            <img x-bind:src="`https://bis.beder.edu.al/storage/photos/personnel/thumb/${course.lecturer?.photo}`" class="h-10 w-8 rounded" alt="">    
                                         </template>
                                         <template x-if="!course.lecturer?.photo">
                                             @svg('icons/avatar', 'h-10 w-8 rounded bg-gray-200 text-gray-400')
@@ -67,7 +67,7 @@
                                     <div class="flex items-center">
                                         <div class="h-10 w-10 flex-shrink-0">
                                             <template x-if="course.assistant?.photo">
-                                                <img x-bind:src="`https://bis.beder.edu.al/content/photos/personnel/thumb/${course.assistant?.photo}`" class="h-10 w-8 rounded" alt="">    
+                                                <img x-bind:src="`https://bis.beder.edu.al/storage/photos/personnel/thumb/${course.assistant?.photo}`" class="h-10 w-8 rounded" alt="">    
                                             </template>
                                             <template x-if="!course.assistant?.photo">
                                                 @svg('icons/avatar', 'h-10 w-8 rounded bg-gray-200 text-gray-400')

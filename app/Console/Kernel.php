@@ -14,6 +14,7 @@ class Kernel extends ConsoleKernel
      */
     protected $commands = [
         \App\Console\Commands\SendTestEmail::class,
+        \App\Console\Commands\UpdateUserPasswords::class,
     ];
     /**
      * Define the application's command schedule.

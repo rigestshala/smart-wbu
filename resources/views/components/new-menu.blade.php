@@ -116,7 +116,7 @@
                         Raport
                     </a>
                 @endcan
-                @can('admission')
+                @canany(['admission', 'dean_of_students'])
                     <div x-data="{
                         open: true,
                         studentUri: {{ Js::from(request()->routeIs('student*')) }},
@@ -149,12 +149,14 @@
                                     @svg('icons/right-arrow', 'text-gray-400 animate-pulse group-hover:text-gray-300 mr-4 flex-shrink-0 h-5 w-5')
                                     Applicants
                                 </a>
+                                @can('admission')
                                 <a href="{{ route('admissions.index') }}" class="{{ request()->routeIs('admissions*') ?
                                     'text-gray-300 bg-slate-800 hover:cursor-pointer hover:text-white group flex items-center px-2 py-2 text-sm ml-1 font-medium rounded-lg':
                                     'text-gray-300 bg-slate-900 hover:cursor-pointer hover:text-white group flex items-center px-2 py-2 text-sm ml-1 font-medium rounded-lg' }}">
                                     @svg('icons/right-arrow', 'text-gray-400 animate-pulse group-hover:text-gray-300 mr-4 flex-shrink-0 h-5 w-5')
                                     Admission List
                                 </a>
+                                @endcan
                             </div>
                         </div>
                     </div>
@@ -379,11 +381,10 @@
                 @can('student')
                 <ul role="list" class="px-2 gap-y-7 pt-8">
                     <li>
-                        <div class="text-xs font-semibold leading-6 text-gray-400">Your progress</div>
-                        <ul role="list" class="-mx-2 mt-2 space-y-1">
+                        <!-- <div class="text-xs font-semibold leading-6 text-gray-400">Your progress</div> -->
+                        <!-- <ul role="list" class="-mx-2 mt-2 space-y-1">
                             @if (auth()->user()->person->status === 'ongoing')
                             <li>
-                                <!-- Current: "bg-gray-800 text-white", Default: "text-gray-400 hover:text-white hover:bg-gray-800" -->
                                 <a href="#" class="text-gray-400 hover:text-white hover:bg-slate-800 group flex gap-x-3 rounded-md p-2 text-sm leading-6 font-semibold">
                                 <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border border-gray-700 bg-gray-800 text-[0.625rem] font-medium text-gray-400 group-hover:text-white">S</span>
                                 <span class="truncate">Semester</span>
@@ -398,7 +399,7 @@
                                 </a>
                             </li>
                             @endif
-                        </ul>
+                        </ul> -->
                     </li>
                 </ul>
                 @endcan
@@ -539,7 +540,7 @@
                     </a>
                 @endcan
 
-                @can('admission')
+                @canany(['admission', 'dean_of_students'])
                     <div x-data="{
                         open: true,
                         applicantsUri: {{ Js::from(request()->routeIs('applications.index')) }},
@@ -575,6 +576,7 @@
                                     @svg('icons/right-arrow', 'text-gray-400 animate-pulse group-hover:text-gray-300 mr-4 flex-shrink-0 h-5 w-5')
                                     Applicants
                                 </a>
+                                @can('admission')
                                 <a href="{{ route('admissions.index') }}"
                                     class="{{ request()->routeIs('admissions*') ?
                                     ' text-white bg-slate-800 border border-transparent hover:cursor-pointer group flex items-center px-2 py-2 text-sm font-medium rounded-lg my-1' :
@@ -582,6 +584,7 @@
                                     @svg('icons/right-arrow', 'text-gray-400 animate-pulse group-hover:text-gray-300 mr-4 flex-shrink-0 h-5 w-5')
                                     Admission List
                                 </a>
+                                @endcan
                             </div>
                         </div>
                     </div>
@@ -886,13 +889,12 @@
                 @endcan
 
                 @can('student')
-                <ul role="list" class="px-2 gap-y-7 pt-6">
+                <!-- <ul role="list" class="px-2 gap-y-7 pt-6">
                     <li>
                         <div class="text-xs font-semibold leading-6 text-gray-400">Your progress</div>
                         <ul role="list" class="-mx-2 mt-2 space-y-1">
                             @if (auth()->user()->person->status === 'ongoing')
                             <li>
-                                <!-- Current: "bg-gray-800 text-white", Default: "text-gray-400 hover:text-white hover:bg-gray-800" -->
                                 <a href="{{ route('student.progress') }}" class="text-gray-400 hover:text-white hover:bg-slate-800 group flex gap-x-3 rounded-md p-2 text-sm leading-6 font-semibold">
                                     <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border border-gray-700 bg-gray-800 text-[0.625rem] font-medium text-gray-400 group-hover:text-white">S</span>
                                     <span class="truncate">Semester</span>
@@ -909,7 +911,7 @@
                             @endif
                         </ul>
                     </li>
-                </ul>
+                </ul> -->
 
                 {{-- <ul role="list" class="px-2 gap-y-7 pt-6">
                     <li>
