@@ -95,19 +95,33 @@
             </tr>
          </table>
         <h1 style="text-align: center; padding-top: 10px;">{{ trans('registration_form.form_registration') }}</h1>
-        {{-- <h2>PROGRAMET BACHELOR/INTEGRUAR/PROFESIONALE</h2> --}}
         <h2 style="text-align: center;">{{ trans('registration_form.academic_year') }} 2024-2025</h2>
 
-         {!! trans('registration_form.text')!!}
-         
-        {{-- <table>
-            <tr>
-                <th style="padding-top: -10px; padding-bottom: -50px;">Programi i studimit</th>
-                <td style="padding-top: -10px; padding-bottom: -50px;">: {{ $student->studyProgram->name }}</td>
-            </tr>
-        </table> --}}
+        {!! trans('registration_form.text')!!}
 
-        <p><strong>{{ trans('registration_form.study_program') }}: </strong> {{ $student->studyProgram->name }}</p>
+        <h3>{{ trans('registration_form.program_details') }}</h3>
+        <table>
+            <tr>
+                <th>{{ trans('registration_form.faculty') }}</th>
+                <td>: {{ $student->studyProgram->department->faculty->name }}</td>
+            </tr>
+            <tr>
+                <th>{{ trans('registration_form.department') }}</th>
+                <td>: {{ $student->studyProgram->department->translated_name }}</td>
+            </tr>
+            <tr>
+                <th>{{ trans('registration_form.study_program') }}</th>
+                <td>: {{ $student->studyProgram->name }}</td>
+            </tr>
+            <tr>
+                <th>{{ trans('registration_form.study_level') }}</th>
+                <td>: {{ ucFirst($student->studyProgram->type) }}</td>
+            </tr>
+            <tr>
+                <th>{{ trans('registration_form.study_form') }}</th>
+                <td>: {{ app()->getLocale() === 'sq' ? 'Kohë e Plotë' : 'Full Time'}}</td>
+            </tr>
+        </table>
 
         <h3>{{ trans('registration_form.personal_details') }}</h3>
         <table>
@@ -124,12 +138,12 @@
                 <td>: {{ $student->father_name }}</td>
             </tr>
             <tr>
-                <th>{{ trans('registration_form.place_of_birth') }}</th>
-                <td>: {{ $student->birthplace_city }}</td>
-            </tr>
-            <tr>
                 <th>{{ trans('registration_form.date_of_birth') }}</th>
                 <td>: {{ $student->birthdate->format('d.m.Y') }}</td>
+            </tr>
+            <tr>
+                <th>{{ trans('registration_form.place_of_birth') }}</th>
+                <td>: {{ $student->birthplace_city }}</td>
             </tr>
             <tr>
                 <th>{{ trans('registration_form.municipality') }}</th>
@@ -141,18 +155,19 @@
             </tr>
             <tr>
                 <th>{{ trans('registration_form.id_number') }} / {{ trans('registration_form.document_type') }}</th>
-                <td>: {{ $student->id_personal_number }} / {{ $student->id_document_type == 'id' ? 'Kartë Identiteti' : 'Pasaportë'  }}</td>
+                <td>: {{ $student->id_personal_number }} / {{ $student->translated_document_type }}</td>
             </tr>
             <tr>
                 <th>{{ trans('registration_form.citizenship') }}</th>
-                <td>: {{ $student->nationality->nationality_female_sh ? $student->nationality->nationality_female_sh : $student->nationality->nationality}}</td>
+                <td>: {{ app()->getLocale() === 'sq' ? $student->nationality->nationality_female_sh : $student->nationality->nationality }}</td>
             </tr>
             <tr>
                 <th>{{ trans('registration_form.marital_status') }}</th>
-                <td>: {{ $student->albanian_marital_status }}</td>
+                <td>: {{ $student->translated_marital_status }}</td>
             </tr>
         </table>
-    
+
+        <pagebreak>
         <h3>{{ trans('registration_form.residence_contact_info') }}</h3>
         <table>
             <tr>
@@ -183,71 +198,113 @@
                 <th>{{ trans('registration_form.mother_phone') }}</th>
                 <td>: {{ $student->mother_phone }}</td>
             </tr>
-            {{-- <tr>
-                <th>{{ trans('registration_form.legal_guardian_phone') }}</th>
-                <td>: TODO</td>
-            </tr> --}}
+            @if ($student->legal_guardian_phone)
+                <tr>
+                    <th>{{ trans('registration_form.legal_guardian_phone') }}</th>
+                    <td>: {{ $student->legal_guardian_phone }}</td>
+                </tr>
+            @endif
             <tr>
                 <th>{{ trans('registration_form.address_during_study') }}</th>
                 <td>: {{ $student->address }}</td>
             </tr>
         </table>
-    
-        <pagebreak>
+
         <h3>{{ trans('registration_form.high_school_info') }}</h3>
         <table>
             <tr>
                 <th>{{ trans('registration_form.high_school') }}</th>
-                <td>: {{ $student->highSchool->school_name }}</td>
+                <td>: {{ $student->highSchool?->school_name }}</td>
             </tr>
             <tr>
                 <th>{{ trans('registration_form.maturity_exam_id') }}</th>
-                <td>: {{ $student->highSchool->diploma_no }}</td>
+                <td>: {{ $student->highSchool?->diploma_no }}</td>
             </tr>
             <tr>
                 <th>{{ trans('registration_form.graduation_year') }}</th>
-                <td>: {{ $student->highSchool->graduation_date->year }}</td>
+                <td>: {{ $student->highSchool?->graduation_date->year }}</td>
             </tr>
             <tr>
                 <th>{{ trans('registration_form.average_grade') }}</th>
-                <td>: {{ $student->highSchool->average }}</td>
+                <td>: {{ $student->highSchool?->average }}</td>
             </tr>
             <tr>
                 <th>{{ trans('registration_form.vkm_average_grade') }}</th>
-                <td>: {{ $student->highSchool->average_vkm }}</td>
+                <td>: {{ $student->highSchool?->average_vkm }}</td>
             </tr>
             <tr>
                 <th>{{ trans('registration_form.school_type') }}</th>
-                <td>: {{ ucfirst($student->highSchool->school_type == 'public' ? "Publike" : "Private") }}</td>
+                <td>: {{ ucfirst($student->highSchool?->school_type == 'public' ? "Publike" : "Private") }}</td>
             </tr>
             <tr>
                 <th>{{ trans('registration_form.city') }}</th>
-                <td>: {{ $student->highSchool->school_city }}</td>
+                <td>: {{ $student->highSchool?->school_city }}</td>
             </tr>
             <tr>
                 <th>{{ trans('registration_form.country') }}</th>
-                <td>: {{ $student->highSchool->country->name }}</td>
+                <td>: {{ $student->highSchool?->country?->name }}</td>
             </tr>
         </table>
-    
-        @if ($student->languageInfo->isNotEmpty())
-            <h3>{{ trans('registration_form.foreign_languages') }}</h3>
+
+        @if ($student->studyProgram->type === 'master')
+            <h3>{{ trans('registration_form.higher_education_details') }}</h3>
             <table>
                 <tr>
-                    <th>{{ trans('registration_form.language') }}</th>
-                    <td>{{ trans('registration_form.level') }}</td>
+                    <th>{{ trans('registration_form.university') }}</th>
+                    <td>: {{ $student->previousUniversity?->school_name }}</td>
                 </tr>
+                <tr>
+                    <th>{{ trans('registration_form.faculty') }}</th>
+                    <td>: {{ $student->previousUniversity?->faculty }}</td>
+                </tr>
+                <tr>
+                    <th>{{ trans('registration_form.program') }}</th>
+                    <td>: {{ $student->previousUniversity?->program }}</td>
+                </tr>
+                <tr>
+                    <th>{{ trans('registration_form.average_grade') }}</th>
+                    <td>: {{ $student->previousUniversity?->average }}</td>
+                </tr>
+                <tr>
+                    <th>{{ trans('registration_form.city') }}</th>
+                    <td>: {{ $student->previousUniversity?->school_city }}</td>
+                </tr>
+                <tr>
+                    <th>{{ trans('registration_form.country') }}</th>
+                    <td>: {{ $student->previousUniversity?->country?->name }}</td>
+                </tr>
+                <tr>
+                    <th>{{ trans('registration_form.uni_graduation_year') }}</th>
+                    <td>: {{ $student->previousUniversity?->graduation_date?->year }}</td>
+                </tr>
+            </table>
+        @endif
+        
+        <h3>{{ trans('registration_form.foreign_languages') }}</h3>
+        <table>
+            <tr>
+                <th>{{ trans('registration_form.language') }}</th>
+                <td>{{ trans('registration_form.level') }}</td>
+            </tr>
+           
+            @if ($student->languageInfo->isNotEmpty())
                 @foreach ($student->languageInfo as $language)
                 <tr>
                     <th>{{ $loop->iteration }}. {{ $language->language->name }}</th>
                     <td>: {{ $language->albanian_description }}</td>
                 </tr>
                 @endforeach
-            </table>
-        @endif
+            @else
+                <tr>
+                    <th>1. ____________________</th>
+                    <td>: _____________________</td>
+                </tr>
+            @endif
+        </table>
     
+        <pagebreak>
         <h3>{{ trans('registration_form.permission_for_data') }}</h3>
-        <p>{{ trans('registration_form.data_protection_law') }}</p>
+        {!! trans('registration_form.data_protection_law')!!}
     
         <h3>{{ trans('registration_form.student_declaration') }}</h3>
         <p>{{ trans('registration_form.declaration_content') }}</p>
@@ -262,8 +319,12 @@
         </div>
     </div>
 
-    <htmlpagefooter name="footer">
+    {{-- <htmlpagefooter name="footer">
         <div style="color:#555; margin-bottom:2em; font-size:10px;">BU-FRM-008-008-AL  Pub. Date: 01/10/2012 Upd: 02</div>
+    </htmlpagefooter> --}}
+
+    <htmlpagefooter name="footer">
+        <div align="right" style="font-size: 10px; border-top: 2px solid gray;"><b><em>{PAGENO}</em></b></div>
     </htmlpagefooter>
 
     <setpagefooter name="footer"/>

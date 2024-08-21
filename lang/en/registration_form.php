@@ -4,7 +4,14 @@ return [
   'form_registration' => 'REGISTRATION FORM',
   'academic_year' => 'ACADEMIC YEAR',
   'text' => '<p><strong>The long-term policy of "Bedër" University College</strong> is to offer equal opportunities to everyone without any racial or national differences. No student will be denied admission or discriminated against based on gender, religion, race, color, disability, or nationality.</p>',
+
+  'program_details' => 'PROGRAM DETAILS',
+  'faculty' => 'Faculty',
+  'department' => 'Department',
   'study_program' => 'Study Program',
+  'study_level' => 'Study Level',
+  'study_form' => 'Study Form',
+
   'personal_details' => 'PERSONAL DETAILS',
   'first_name' => 'First Name',
   'last_name' => 'Last Name',
@@ -39,12 +46,20 @@ return [
   'city' => 'City',
   'country' => 'Country',
 
+  'higher_education_details' => 'HIGHER EDUCATION DETAILS',
+  'university' => 'University',
+  'program' => 'Program',
+  'uni_graduation_year' => 'Graduation Year',
+
   'foreign_languages' => 'FOREIGN LANGUAGE INFORMATION',
   'language' => 'Languages',
   'level' => 'Level',
 
   'permission_for_data' => 'PERMISSION FOR PROVIDED INFORMATION',
-  'data_protection_law' => 'Based on Law No. 9887 dated 10.03.2008 on "Protection of Personal Data" and in accordance with the Higher Education Law, I authorize "Bedër" University College to use my personal information listed above. I understand that the use of information includes collection, registration, storage, arrangement, adaptation, alteration, consultation, usage, blocking, partial or complete deletion, transfer, or any other similar process. I also understand that I have the right to cancel this authorization in writing or to deem it invalid when reasonable. With my signature, I authorize the use of the above information.',
+  'data_protection_law' => '<p>
+        Based on Law No. 9887, dated 10.03.2008, "On the protection of personal data", as amended, by signing this form, I give my consent and authorization for the processing of my personal data, to be used and processed in accordance with the law on higher education.<br>
+        I am informed that I can revoke or withdraw the above authorization at any time, which will make any further processing of the aforementioned data illegal.
+    </p>',
 
   'student_declaration' => 'STUDENT DECLARATION',
   'declaration_content' => 'I declare that all the information provided by me in this application form is complete and accurate. I accept that my application may be canceled if the declared information is inaccurate.',

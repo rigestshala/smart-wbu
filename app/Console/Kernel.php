@@ -15,6 +15,7 @@ class Kernel extends ConsoleKernel
     protected $commands = [
         \App\Console\Commands\SendTestEmail::class,
         \App\Console\Commands\UpdateUserPasswords::class,
+        \App\Console\Commands\RefreshGoogleToken::class,
     ];
     /**
      * Define the application's command schedule.
@@ -26,6 +27,7 @@ class Kernel extends ConsoleKernel
     {
         // $schedule->command('inspire')->hourly();
         // $schedule->command('appointments:check-end-dates')->everyMinute();
+        $schedule->command('google:refresh-token')->hourly();
     }
 
     /**

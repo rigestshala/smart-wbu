@@ -11,19 +11,30 @@ use App\Models\Semester;
 use App\Models\Student;
 use App\Models\StudentFinalGrade;
 use Illuminate\Support\Facades\DB;
+use App\Services\GoogleService;
 use EvaluationSystem;
 
 class AdminController extends Controller
 {
     public function impersonationOptions()
     {
-
+        $googleService = new GoogleService(true);
+        $client = $googleService->getClient();
+        
+        // Initialize $authUrl
+        $authUrl = null;
+    
+        // Generate the auth URL if the access token is expired
+        if ($client->isAccessTokenExpired()) {
+            $authUrl = $client->createAuthUrl();
+        }
+    
         $roles = [
             'bis_admission' => 'Admission',
             'bis_student_affairs' => 'Student Affairs', 
             'bis_finance' => 'Finance',
             'bis_human_resources' => 'Human Resources',
-            'bis_university_manager'=> 'University Menager',
+            'bis_university_manager'=> 'University Manager',
             'bis_academic_lecturer'=> 'Academic Lecturer',
             'head_of_office'=> 'Head of Office',
             'bis_department_secretary'=> 'Department Secretary',
@@ -35,7 +46,7 @@ class AdminController extends Controller
     
         foreach ($roles as $roleKey => $role) {
             $roleIds = DB::table('personnel_roles')->where('bis_role_key', $roleKey)->pluck('id');
-            
+    
             foreach ($roleIds as $roleId) {
                 $personnelId = PersonnelAppointment::query()
                     ->active()->where('personnel_role_id', $roleId)
@@ -51,11 +62,10 @@ class AdminController extends Controller
                 }
             }
         }
-
+    
         $users = User::with('person')->get()->append(['is_student', 'is_bachelor']);
         
-        return view('impersonate', compact('roles', 'personnelForRoles', 'users'));
-        
+        return view('impersonate', compact('roles', 'personnelForRoles', 'users', 'authUrl'));
     }
 
 

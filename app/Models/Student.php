@@ -58,6 +58,7 @@ class Student extends Model
         'mother_phone',
         'mother_profession',
         'mother_current_occupation',
+        'legal_guardian_phone',
         'home_phone',
 
         'address',
@@ -746,13 +747,26 @@ class Student extends Model
         return $grades;
     }
 
-
     public function getAlbanianMaritalStatusAttribute() {
         if ($this->gender) {
             return $this->marital_status ? "I Martuar" : "Beqar";
         } else {
             return $this->marital_status ? "E Martuar" : "Beqare";
         }
+    }
+
+    public function getTranslatedMaritalStatusAttribute() {
+        if (app()->getLocale() == 'en') {
+            return $this->marital_status ? 'Married' : 'Single';
+        }
+        return  $this->albanian_marital_status;
+    }
+
+    public function getTranslatedDocumentTypeAttribute() {
+        if (app()->getLocale() == 'en') {
+            return $this->id_document_type == 'id' ? 'Id card' : 'Passport';
+        }
+        return $this->id_document_type == 'id' ? 'Kartë identiteti' : 'Pasaportë';
     }
 
     public function transferGrades()

@@ -184,13 +184,13 @@ strong {
       ligjit nr. 80/2015 “Për arsimin e lartë dhe kërkimin shkencor në institucionet e arsimit të lartë
       në Republikën e Shqipërisë”, në licencën e dhёnё me VKM nr.286, datë 06.04.2011 (i
       ndryshuar), nё dispozitat ligjore dhe nёnligjore nё fuqi qё kanё tё bёjnё me arsimin e lartё
-      jopublik nё RSH si dhe nё statutin e miratuar nga Ministria e Arsimit, Sportit dhe Rinisë
-      (MASR) dhe rregulloren e brendshme tё Kolegjit Universitar.</p>
+      jopublik nё RSH si dhe nё statutin e miratuar nga Ministria e Arsimit dhe Sportit
+      (MAS) dhe rregulloren e brendshme tё Kolegjit Universitar.</p>
 
     <h2>Neni 2 / Objekti i kontratës</h2>
 
     <p>Zhvillimi me cilësi të lartë i programeve mësimore,
-      të miratuara nga MASR, krijimi i të gjitha kushteve të nevojshme për aplikimin e programeve
+      të miratuara nga MAS, krijimi i të gjitha kushteve të nevojshme për aplikimin e programeve
       të studimeve të larta dhe përfitimit të tyre nga ana e Studentit.</p>
 
     <h2>Neni 3 / Dokumentet e regjistrimit</h2>
@@ -276,7 +276,7 @@ strong {
         dhe/ose marrëveshjes së bursës, ka përfituar zbritjen e tarifës vjetore të studimit në masën
         <strong>{{ $student->scholarship_percent }}%</strong>
         @if ($student->scholarship)
-          @php  
+          {{-- @php  
               if (strpos($student->scholarship->name, '|')) {
                   // Remove "YYYY-YYYY | " from the beginning of the string
                   $scholarshipName = preg_replace('/^\d{4}-\d{4} \| /', '', $student->scholarship->name);
@@ -286,9 +286,9 @@ strong {
               }else {
                 $scholarshipName = $student->scholarship->name;
               }
-          @endphp
-          ({{ $scholarshipName }})
-        @endif
+          @endphp --}}
+          ({{ $student->scholarship->name }})
+        @endif.
         <br>
         <strong>6.3</strong> Në momentin e regjistrimit në Kolegjin Universitar, studenti duhet të paguajë tarifën e
         regjistrimit, sipas aneksit 4, e cila paguhet vetëm një herë gjatë gjithë kohës së studimeve.<br>
@@ -453,10 +453,10 @@ strong {
 
             <li>Për pyetje të tjera në lidhje me kontratën, të cilat sipas Studentit nuk janë trajtuar
               mjaftueshëm nga institucioni, mund t’u drejtohen instancave përgjegjëse pranë
-              Ministrisë së Arsimit, Sportit dhe Rinisë, në faqen www.arsimi.gov.al.</li>
+              Ministrisë së Arsimit dhe Sportit, në faqen www.arsimi.gov.al.</li>
 
             <li>Studenti ka të drejtë të ankohet për institucionin, duke kontaktuar direkt instancat
-              përgjegjëse pranë MASR.</li>
+              përgjegjëse pranë MAS.</li>
           </ol>
 
           <h2>Neni 9 / Zgjidhja e kontratës</h2>
@@ -471,15 +471,15 @@ strong {
                 Kolegji Universitar. Me heqjen dorë nga Kontrata (çregjistrimi), Studenti duhet të depozitojë
                 një kërkesë me shkrim. Nëse kërkesa me shkrim është bërë pasi semestri ka filluar Kolegji
                 Universitar do t’i kthejë Studentit shumën dhe tarifën e shkollimit për semestrat pasardhëse
-                akademike, nëse janë paguar, si dhe do të mbajë tarifën prej 100 (njëqind) euro si
+                akademike, nëse janë paguar, si dhe do të mbajë tarifën prej 11000 (njëmbëdhjetë mijë) lekë si
                 dëmshpërblim për prishjen e njëanshme të Kontratës nga Studenti para afatit;<br>
                 <strong>9.3</strong> me vendim nga Rektorati, kur studenti ka tejkaluar periudhёn maksimale tё studimeve nё
                 njё program;<br>
                 <strong>9.4</strong> kur studenti ёshtё larguar me vendim tё Këshillit të Etikës nё rast tё shkeljeve tё
                 dispozitave pёrkatёse tё rregullores së disiplinës së studentëve;<br>
-                <strong>9.5</strong> kur studenti nuk përtërin regjistrimin për 
+                {{-- <strong>9.5</strong> kur studenti nuk përtërin regjistrimin për 
                   {{ (strpos($student->studyProgram->name, 'Program 2-Vjeçar') !== false || strpos($student->studyProgram->name, 'Profili Mësues') !== false) ? 'tre' : ((strpos($student->studyProgram->name, 'Integruar') !== false) ? 'katër' : 'katër') }}
-                 semestra të njëpasnjëshëm.
+                 semestra të njëpasnjëshëm. --}}
                 <br><br>
                 Në rastin kur Studenti ka detyrime financiare ndaj Kolegjit Universitar, kryerja e pagesave të
                 papaguara (të prapambetura), sipas kësaj Kontrate, është kusht i domosdoshëm për
@@ -495,11 +495,11 @@ strong {
               </li>
               <li>
                 Zgjidhja e njëanshme e Kontratës për shkaqe të arsyeshme nga ana e Kolegjit Universitar:<br>
-                <strong>9.6</strong> Në rast të mosplotësimit nga Studenti të dokumentacionit të kërkuar për regjistrimin
+                <strong>9.5</strong> Në rast të mosplotësimit nga Studenti të dokumentacionit të kërkuar për regjistrimin
                 brenda afatit të kërkuar;<br>
-                <strong>9.7</strong> Në rastet kur Studenti brenda 1 (një) viti nga data e lidhjes së Kontratës nuk ka shlyer
+                <strong>9.6</strong> Në rastet kur Studenti brenda 1 (një) viti nga data e lidhjes së Kontratës nuk ka shlyer
                 asnjë detyrim financiar;<br>
-                <strong>9.8</strong> Me përfundimin e afatit maksimal të studimeve konform ligjit nr.80/2015 dhe rregullores
+                <strong>9.7</strong> Me përfundimin e afatit maksimal të studimeve konform ligjit nr.80/2015 dhe rregullores
                 së Kolegjit Universitar.
                 <br><br>
                 Palët kanë të drejtë për prishje të njëanshme të kontratës pas fillimit të vitit të parë akademik.

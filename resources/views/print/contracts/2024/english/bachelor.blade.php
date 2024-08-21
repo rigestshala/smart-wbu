@@ -172,11 +172,11 @@ strong {
       Law No. 80/2015 "On Higher Education and Scientific Research in Higher Education Institutions in the Republic of Albania," 
       the license granted by DCM no. 286, dated 06.04.2011 (amended), in the legal and sub-legal provisions related to 
       private higher education in the Republic of Albania, as well as in the statute approved by the Ministry of 
-      Education, Sports, and Youth (MESY) and the internal regulations of Bedër University College.</p>
+      Education and Sports (MES) and the internal regulations of Bedër University College.</p>
 
     <h2>Article 2 / Object of the contract</h2>
 
-    <p>High-quality development of educational programs approved by MESY, creating all the necessary conditions for 
+    <p>High-quality development of educational programs approved by MES, creating all the necessary conditions for 
       the application of higher education programs and their benefits by the Student.</p>
 
     <h2>Article 3 / Registration documents</h2>
@@ -230,7 +230,7 @@ strong {
       <p>The tuition fees for the normal duration of studies, except as provided in Article 7 of this contract, will be as follows:<br>
         <strong>6.1</strong>The full annual tuition fee is in the amount of 
 
-        @php
+        {{-- @php
             $official_amount = $student->actual_fee != 0 ? $student->actual_fee : $student->studyProgram->fee->fee;
 
             // Check if the student is not Albanian
@@ -257,12 +257,27 @@ strong {
 
             if($final_euro_value - 1000 > 0 && $final_euro_value - 1000 < 10 ) { $final_euro_value = 1000; }
         
-        @endphp
+        @endphp --}}
 
         <strong>{{ number_format($student->program_fee, 2) }}</strong> lek.<br>
         <strong>6.2</strong>
         Based on the Bedër University College "Tuition Fee Reduction" regulation and/or scholarship agreement, 
-        the Student has received a reduction of the annual tuition fee at a rate of <strong>{{ $student->scholarship_percent }}%</strong>.
+        the Student has received a reduction of the annual tuition fee at a rate of 
+        <strong>{{ $student->scholarship_percent }}%</strong>
+        @if ($student->scholarship)
+          {{-- @php  
+              if (strpos($student->scholarship->name, '|')) {
+                  // Remove "YYYY-YYYY | " from the beginning of the string
+                  $scholarshipName = preg_replace('/^\d{4}-\d{4} \| /', '', $student->scholarship->name);
+              
+                  // Remove "(x%)" from the end of the string
+                  // $scholarshipName = preg_replace('/\s\(\d+%\) -/', ' -', $scholarshipName);
+              }else {
+                $scholarshipName = $student->scholarship->name;
+              }
+          @endphp --}}
+          ({{ $student->scholarship->name_en }})
+        @endif.
         
         <br>
         <strong>6.3</strong> 
@@ -443,11 +458,11 @@ strong {
 
               <li>
                 For other questions regarding the contract, which according to the student have not been adequately addressed by the institution, 
-                they may address the relevant instances at the Ministry of Education, Sports and Youth, on the website www.arsimi.gov.al.
+                they may address the relevant instances at the Ministry of Education and Sports, on the website www.arsimi.gov.al.
               </li>
 
               <li>
-                The student has the right to complain about the institution by directly contacting the responsible instances at MESY (Ministry of Education, Sports, and Youth).
+                The student has the right to complain about the institution by directly contacting the responsible instances at MES (Ministry of Education and Sports).
               </li>
             </ol>
           </p>
@@ -464,16 +479,16 @@ strong {
                 when the student submits a written request to the competent authority for disconnection from the University College. 
                 Upon contract termination (deregistration), the Student must submit a written request. If the written request is made after the 
                 semester has started, the University College will refund to the Student the tuition fee for the subsequent academic semesters, 
-                if paid, and retain a fee of 100 (one hundred) euros as compensation for the unilateral termination of the Contract by 
+                if paid, and retain a fee of 11000 (eleven thousand) lek as compensation for the unilateral termination of the Contract by 
                 the Student before the end of the term;<br>
                 <strong>9.3</strong> 
                 by decision of the Rectorate, when the student has exceeded the maximum study period in a program;<br>
                 <strong>9.4</strong> 
                 when the student departs by the decision of the Ethics Council due to violations of the relevant provisions of the student discipline regulations<br>
-                <strong>9.5</strong>
+                {{-- <strong>9.5</strong>
                 when the student fails to re-register for
                 {{ (strpos($student->studyProgram->name, 'Program 2-Vjeçar') !== false || strpos($student->studyProgram->name, 'Profili Mësues') !== false) ? 'three' : ((strpos($student->studyProgram->name, 'Integruar') !== false) ? 'four' : 'four') }}
-                consecutive semesters.
+                consecutive semesters. --}}
                 <br>
                 In case the Student has financial obligations to the University College, settling the outstanding payments, as per this Contract, 
                 is a necessary condition for contract termination and providing the Student with the relevant documentation from the 
@@ -487,11 +502,11 @@ strong {
               </li>
               <li>
                 Unilateral termination of the Contract for reasonable causes by the University College:<br>
-                <strong>9.6</strong> 
+                <strong>9.5</strong> 
                 In case the Student fails to submit the required documentation for registration within the specified deadline;<br>
-                <strong>9.7</strong>
+                <strong>9.6</strong>
                 In cases where the Student has not settled any financial obligations within 1 (one) year from the date of the Contract conclusion;<br>
-                <strong>9.8</strong> 
+                <strong>9.7</strong> 
                 Upon the completion of the maximum study period according to Law No. 80/2015 and the regulations of the University College.
                 <br>
                 The parties have the right to unilaterally terminate the contract after the start of the first academic year.
@@ -513,7 +528,7 @@ strong {
               <strong>10.2</strong> 
               For all matters not stipulated in the contract, the provisions of the Civil Code of the Republic of Albania shall apply.<br>
               <strong>10.3</strong> 
-              This contract is drafted in Tirana, in two original and authentic copies in the Albanian language, one for the registrar’s office and one for the student.<br>
+              This contract is drafted in Tirana, in two original and authentic copies in the English language, one for the registrar’s office and one for the student.<br>
               <strong>10.4</strong> 
               This contract may be revised if the Ministry responsible for Education and Finance issues instructions that 
               may affect the elements and form of the contract, without compromising its essential elements.<br>

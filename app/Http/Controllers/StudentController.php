@@ -119,6 +119,7 @@ class StudentController extends Controller
         $student->scholarship_percent = $admission->scholarship_percent;
         $student->scholarship_amount = $admission->scholarship_amount;
         $student->email = $student->generate_email(Carbon::now()->year);
+        $student->phone = str_replace(' ', '', $admission->phone);
         $student->note = $admission->note;
         $student->is_albanian = $admission->is_albanian;
 

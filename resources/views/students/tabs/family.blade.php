@@ -36,6 +36,12 @@
     </x-students-inputs::text-input>
 
     <x-students-inputs::text-input 
+        key="legal_guardian_phone"
+        label="Legal Guardian's Phone"
+        :value="$student->legal_guardian_phone">
+    </x-students-inputs::text-input>
+
+    <x-students-inputs::text-input 
         key="home_phone"
         label="Home Phone"
         :value="$student->home_phone">

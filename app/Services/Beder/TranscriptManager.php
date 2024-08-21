@@ -64,7 +64,7 @@ class TranscriptManager
             ];
         }
 
-        $transcriptData = (new \App\Pipelines\DetailedTranscriptPipeline)->run($student);
+        $transcriptData = (new \App\Pipelines\FinalTranscriptPipeline)->run($student);
     
         return [
             'type' => 'current', 

@@ -175,8 +175,8 @@ strong {
     ligjit nr. 80/2015 “Për arsimin e lartë dhe kërkimin shkencor në institucionet e arsimit të lartë
     në Republikën e Shqipërisë”, në licencën e dhёnё me VKM nr.286, datë 06.04.2011 (i
     ndryshuar), nё dispozitat ligjore dhe nёnligjore nё fuqi qё kanё tё bёjnё me arsimin e lartё
-    jopublik nё RSh si dhe nё statutin e miratuar nga Ministria e Arsimit, Sportit dhe Rinisë
-    (MASR) dhe rregulloren e brendshme tё Kolegjit Universitar.</p>
+    jopublik nё RSh si dhe nё statutin e miratuar nga Ministria e Arsimit dhe Sportit
+    (MAS) dhe rregulloren e brendshme tё Kolegjit Universitar.</p>
 
     <h2>Neni 2 / Objekti i kontratës</h2>
 
@@ -234,23 +234,23 @@ strong {
 
     <p>Tarifat për kohëzgjatjen normale të studimeve, me përjashtim të rasteve të parashikuara në nenin 7 
         të kësaj kontrate, do të jenë si më poshtë:<br>
-        <strong>6.1</strong> Tarifa e plotë e studimeve është në vlerën prej <strong>96,000 (nëntëdhjetë e gjashtë mijë)</strong> lekë ose <strong>800 (tetëqind)</strong> euro. <br>
+        <strong>6.1</strong> Tarifa e plotë e studimeve është në vlerën prej <strong>90,000 (nëntëdhjetë mijë)</strong> lekë. <br>
         <strong>6.2</strong> Studenti, bazuar në rregulloren e Kolegjit Universitar “Për zbritjen e tarifës së studimit” dhe/ose marrëveshjes së bursës, 
             ka përfituar zbritjen e tarifës vjetore të studimit në masën 
             {{ intval($student->scholarship_percent) }}%
             @if ($student->scholarship)
-              @php  
+              {{-- @php  
                   if (strpos($student->scholarship->name, '|')) {
                       // Remove "YYYY-YYYY | " from the beginning of the string
                       $scholarshipName = preg_replace('/^\d{4}-\d{4} \| /', '', $student->scholarship->name);
                   }else {
                     $scholarshipName = $student->scholarship->name;
                   }
-              @endphp
-              ({{ $scholarshipName }}).
+              @endphp --}}
+              ({{ $student->scholarship->name }}).
             @endif
             <br>
-        @php
+        {{-- @php
             $official_amount = $student->actual_fee != 0 ? $student->actual_fee : $student->studyProgram->fee->fee;
                                     
             $euro_value = $official_amount;
@@ -266,7 +266,7 @@ strong {
 
             if($final_euro_value - 1000 > 0 && $final_euro_value - 1000 < 10 ) { $final_euro_value = 1000; }
 
-        @endphp
+        @endphp --}}
         <strong>6.3</strong> Në momentin e regjistrimit në Kolegjin Universitar, studenti duhet të paguajë tarifën e
         regjistrimit, sipas aneksit 4, e cila paguhet vetëm një herë gjatë gjithë kohës së studimeve.<br>
         <strong>6.4</strong> Në rast se studenti ka përfituar zbritje të pagesës së studimit, në përputhje me marrëveshjen e bursës, 
@@ -276,20 +276,20 @@ strong {
             <tr>
                 <th>Kësti</th>
                 <th>Sasia Lekë</th>
-                <th>Sasia Euro</th>
+                {{-- <th>Sasia Euro</th> --}}
             </tr>
             <tr>
                 <th colspan="3"></th>
             </tr>
             <tr>
                 <td>Tetor</td>
-                <td>{{ number_format(($final_lek_value / 2), 2) }} Lekë</td>
-                <td>{{ number_format(($final_euro_value / 2), 2) }} Euro</td>
+                <td>{{ number_format(($student->calculated_fee / 2), 2) }} Lekë</td>
+                {{-- <td>{{ number_format(($final_euro_value / 2), 2) }} Euro</td> --}}
             </tr>
             <tr>
                 <td>Dhjetor</td>
-                <td>{{ number_format(($final_lek_value / 2), 2) }} Lekë</td>
-                <td>{{ number_format(($final_euro_value / 2), 2) }} Euro</td>
+                <td>{{ number_format(($student->calculated_fee / 2), 2) }} Lekë</td>
+                {{-- <td>{{ number_format(($final_euro_value / 2), 2) }} Euro</td> --}}
             </tr>
         </table>
     </p>
@@ -387,7 +387,7 @@ strong {
             <li>Në fillim të çdo semestri, Studenti duhet të kryejë regjistrimin dhe të bëjë zgjedhjen e lëndëve në sistemin e brendshëm elektronik.</li>
             
             <li>Për pyetje të tjera në lidhje me kontratën, të cilat sipas Studentit nuk janë trajtuar mjaftueshëm nga institucioni, 
-                mund t’u drejtohen instancave përgjegjëse pranë Ministrisë së Arsimit, Sportit dhe Rinisë, në faqen ëëë.arsimi.gov.al.</li>
+                mund t’u drejtohen instancave përgjegjëse pranë Ministrisë së Arsimit dhe Sportit, në faqen ëëë.arsimi.gov.al.</li>
             
             <li>Studenti ka të drejtë të ankohet për institucionin, duke kontaktuar direkt instancat përgjegjëse pranë MAS.</li>
         </ol>

@@ -18,6 +18,14 @@
                 </form>
             </div>
         </div>
+
+        @if ($authUrl)
+            <div class="mt-6 p-4 border border-gray-300 rounded">
+                <h3 class="text-lg font-semibold mb-2">Authentication Required</h3>
+                <p>Please click the following link to authenticate:</p>
+                <a href="{{ $authUrl }}" class="text-blue-500 hover:underline">{{ $authUrl }}</a>
+            </div>
+        @endif
         {{-- <div x-data="main()" x-cloak class="flex justify-center mb-4">
             <form action="{{ route('impersonate') }}" method="POST" class="bg-gray-100 w-full max-w-xl shadow-md rounded px-8 pt-6 pb-8 mb-4">
                 @csrf

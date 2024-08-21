@@ -47,7 +47,7 @@
                                             <input type="text" hidden x-bind:name="`transferred_courses[${index + existingTransferredCoursesLength}][version_id]`" x-bind:value="course.course_id">
                                         </td>
                                         <td class="whitespace-nowrap py-2 pl-4 pr-3 text-sm text-gray-500 sm:pl-6" x-text="index + existingTransferredCoursesLength + 1"></td>
-                                        <td class="whitespace-nowrap px-2 py-2 text-sm font-medium text-gray-900" x-text="course.course_id"></td>
+                                        <td class="whitespace-nowrap px-2 py-2 text-sm font-medium text-gray-900" x-text="course.code"></td>
                                         <td class="whitespace-nowrap px-2 py-2 text-sm text-gray-900" x-text="course.name"></td>
                                         <td class="whitespace-nowrap px-2 py-2 text-sm text-gray-500" x-text="course.credit"></td>
                                         <td class="whitespace-nowrap px-2 py-2 text-sm text-gray-500" x-text="course.ects"></td>

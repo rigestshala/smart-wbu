@@ -426,7 +426,6 @@ class PrintController extends Controller
 
     public function registrationForm(Student $student, $lang)
     {
-        // dd($lang);
         App::setLocale($lang);
         $studentName = strtolower(str_replace([' ', '/', '\\'], '_',  $student->fullName));
         $fileName = $studentName . '_formulari_regjistrimit_' . date('d_m_Y') . '.pdf';
@@ -435,25 +434,7 @@ class PrintController extends Controller
             $fileName = $studentName . '_registration_form_' . date('d_m_Y') . '.pdf';
         }
 
-        // if ($student->studyProgram->type == 'master') {
-        //     $mpdf = Pdf::loadView('print.student_affairs.registration_form_master', [], compact('student', 'fileName'),
-        //     [
-        //         'format' => 'A4',
-        //         'margin_top' => 15,
-        //         'margin_bottom' => 20,
-        //         'margin_footer' => 5,
-        //     ]);
-        // }else{
-        //     $mpdf = Pdf::loadView('print.student_affairs.registration_form_bachelor', [], compact('student', 'fileName'),
-        //     [
-        //         'format' => 'A4',
-        //         'margin_top' => 15,
-        //         'margin_bottom' => 20,
-        //         'margin_footer' => 5,
-        //     ]);
-        // }
-
-        $mpdf = Pdf::loadView('print.student_affairs.registration_form_bachelor', [], compact('student', 'fileName'),
+        $mpdf = Pdf::loadView('print.student_affairs.registration_form', [], compact('student', 'fileName'),
         [
             'format' => 'A4',
             'margin_top' => 15,

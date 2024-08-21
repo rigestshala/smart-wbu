@@ -32,25 +32,27 @@ class GoogleService
         }
 
         // If there is no previous token or it's expired.
-
-        if(!$skipCheckToken) $this->checkTokenValid();
-
-        return $this->client;
+        if (!$skipCheckToken) {
+            $this->checkTokenValid();
+        }
     }
 
     public function checkTokenValid() {
         if ($this->client->isAccessTokenExpired()) {
-
             // Refresh the token if possible, else fetch a new one.
             if ($refreshToken = $this->client->getRefreshToken()) {
                 $accessTokenResponse = $this->client->fetchAccessTokenWithRefreshToken($refreshToken);
-                if(isset($res['error'])) $this->refreshAuthentication();
-                else $this->saveAccessToken($accessTokenResponse);
+                if (isset($accessTokenResponse['error'])) {
+                    $this->refreshAuthentication();
+                } else {
+                    $this->saveAccessToken($accessTokenResponse);
+                }
             } else {
                 $this->refreshAuthentication();
             }
         }
     }
+    
 
     public function getClient()
     {
@@ -76,15 +78,21 @@ class GoogleService
     {
         if ($code) {
             $authCode = trim($code);
-
+    
             // Exchange authorization code for an access token.
             $accessToken = $this->client->fetchAccessTokenWithAuthCode($authCode);
-            $this->saveAccessToken($accessToken);
+            
+            if (isset($accessToken['error'])) {
+                throw new \Exception('Error fetching access token: ' . $accessToken['error_description']);
+            } else {
+                $this->saveAccessToken($accessToken);
+                echo "Successfully saved new token";
+            }
         }
-        echo "succesfully saved new token";
     }
+    
 
-    private function saveAccessToken($token)
+    public function saveAccessToken($token)
     {
         $this->client->setAccessToken($token);
         if (!file_exists(dirname($this->tokenPath))) {

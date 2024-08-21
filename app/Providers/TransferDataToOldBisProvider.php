@@ -26,7 +26,7 @@ class TransferDataToOldBisProvider extends ServiceProvider
      */
     public function boot()
     {
-        // return;
+        return;
         // if($_SESSION['seeding'] ?? false) return;
         
         DB::listen(function (QueryExecuted $query) {
