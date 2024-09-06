@@ -11,6 +11,8 @@ use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Log;
+use Exception;
 
 class SendStudentGmailAccountConfirmation implements ShouldQueue
 {
@@ -35,6 +37,10 @@ class SendStudentGmailAccountConfirmation implements ShouldQueue
      */
     public function handle()
     {
-        Mail::mailer('bis')->bcc($this->student->personal_email)->send(new StudentGmailAccountConfirmation($this->student));
+        try {
+            Mail::mailer('bis')->bcc($this->student->personal_email)->send(new StudentGmailAccountConfirmation($this->student));
+        } catch (Exception $e) {
+            Log::error('Could not sent email conirmation to student: ' . $e->getMessage());
+        }
     }
 }

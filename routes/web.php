@@ -65,6 +65,8 @@ Route::get('/debug-sentry', function () {
   throw new Exception('My first Sentry error!');
 });
 
+Route::get('/verify-transcript/{transcriptKey}', [StudentTranscriptController::class, 'verifyTranscript'])->name('transcript.verify');
+Route::get('/_vst', [StudentTranscriptController::class, 'redirectOldTranscript']);
 
 Route::get('/change-language/{language}', [LanguageController::class, 'changeLanguage'])->name('change.language');
 
@@ -303,7 +305,7 @@ Route::get('/study-program/{studyProgram}/course/{course}/version/show',[StudyPr
 Route::prefix('{lang}/curriculums')->group(function(){
     Route::get('',[StudyProgramController::class, 'showPrograms'])->name('programs');
     Route::get('/{studyProgram}',[StudyProgramController::class, 'showCourses'])->name("program.courses");
-    Route::get('/{studyProgram}/course/{courseVersion}/versions',[StudyProgramController::class, 'showCourseHistory'])->name("course.versions");
+    Route::get('/{curriculaDefinitionVersion}/course/{courseVersion}/versions',[StudyProgramController::class, 'showCourseHistory'])->name("course.versions");
     Route::get('/{studyProgram}/course/{course}/version/show',[StudyProgramController::class, 'showCourse'])->name("course.version.show");
     Route::get('course/{course}/syllabus', [PrintController::class, 'courseSyllabus'])->name('print.courseSyllabus');
   })->where('lang', 'en|sq');

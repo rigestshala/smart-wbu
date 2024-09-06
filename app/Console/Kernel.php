@@ -27,7 +27,7 @@ class Kernel extends ConsoleKernel
     {
         // $schedule->command('inspire')->hourly();
         // $schedule->command('appointments:check-end-dates')->everyMinute();
-        $schedule->command('google:refresh-token')->hourly();
+        $schedule->command('google:refresh-token')->daily();
     }
 
     /**

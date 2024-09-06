@@ -56,7 +56,7 @@
                         <dt class="sr-only">Program</dt>
                         <dd class="mt-1 truncate text-gray-700">{{ $student->studyProgram->name }}</dd>
                         <dt class="sr-only sm:hidden">Round and Phase</dt>
-                        <dd class="mt-1 truncate text-gray-500 sm:hidden">Reg. date: {{ $student->reg_date->format('d-m-Y') }} &nbsp;&nbsp; Round: 1 &nbsp;  Phase: 2</dd>
+                        <dd class="mt-1 truncate text-gray-500 sm:hidden">Reg. date: {{ $student->reg_date->format('d-m-Y') }} &nbsp;&nbsp; Round: {{ $student->registration_round }} &nbsp;  Phase: {{ $student->registration_phase }}</dd>
                     </dl>
                     </td>
                     <td class="hidden px-3 py-4 text-sm text-gray-500 lg:table-cell">{{ $student->studyProgram->truncated_name }}</td>

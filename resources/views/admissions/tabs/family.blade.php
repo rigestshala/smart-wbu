@@ -35,6 +35,12 @@
         :value="$application->mother_phone">
     </x-admissions-inputs::text-input>
 
+    <x-admissions-inputs::text-input  
+        key="legal_guardian_phone"
+        label="Legal Guardian's Phone"
+        :value="$application->legal_guardian_phone">
+    </x-admissions-inputs::text-input>
+
     <x-admissions-inputs::text-input 
         key="home_phone"
         label="Home Phone"

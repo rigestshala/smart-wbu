@@ -381,30 +381,30 @@
                 @can('student')
                 <ul role="list" class="px-2 gap-y-7 pt-8">
                     <li>
-                        <!-- <div class="text-xs font-semibold leading-6 text-gray-400">Your progress</div> -->
-                        <!-- <ul role="list" class="-mx-2 mt-2 space-y-1">
-                            @if (auth()->user()->person->status === 'ongoing')
+                        <div class="text-xs font-semibold leading-6 text-gray-400">Your progress</div>
+                        <ul role="list" class="-mx-2 mt-2 space-y-1">
+                            {{-- @if (auth()->user()->person->status === 'ongoing')
                             <li>
                                 <a href="#" class="text-gray-400 hover:text-white hover:bg-slate-800 group flex gap-x-3 rounded-md p-2 text-sm leading-6 font-semibold">
                                 <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border border-gray-700 bg-gray-800 text-[0.625rem] font-medium text-gray-400 group-hover:text-white">S</span>
                                 <span class="truncate">Semester</span>
                                 </a>
                             </li>
-                            @endif
-                            @if (auth()->user()->person->status != 'ongoing')
+                            @endif --}}
+                            {{-- @if (auth()->user()->person->status != 'ongoing') --}}
                             <li>
-                                <a href="#" class="text-gray-400 hover:text-white hover:bg-slate-800 group flex gap-x-3 rounded-md p-2 text-sm leading-6 font-semibold">
+                                <a href="{{ route('finance.student.transcript', auth()->user()->person_id) }}" class="text-gray-400 hover:text-white hover:bg-slate-800 group flex gap-x-3 rounded-md p-2 text-sm leading-6 font-semibold">
                                 <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border border-gray-700 bg-gray-800 text-[0.625rem] font-medium text-gray-400 group-hover:text-white">T</span>
                                 <span class="truncate">Transcript</span>
                                 </a>
                             </li>
-                            @endif
-                        </ul> -->
+                            {{-- @endif --}}
+                        </ul>
                     </li>
                 </ul>
                 @endcan
 
-                @canany(['dean_of_students', 'department_head', 'dean', 'chancellor'])
+                @canany(['dean_of_students', 'department_head', 'dean', 'vice_rector', 'chancellor'])
                     <a href="{{ route('registration.statistics') }}"
                         class="text-gray-300 bg-slate-900 hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-lg">
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="text-gray-400 group-hover:text-gray-300 mr-4 flex-shrink-0 h-6 w-6">
@@ -876,7 +876,7 @@
                         </div>
                     </div>
                 @endcan
-                @canany(['dean_of_students', 'department_head', 'dean', 'chancellor'])
+                @canany(['dean_of_students', 'department_head', 'dean', 'vice_rector', 'chancellor'])
                     <a href="{{ route('registration.statistics') }}"
                         class="{{ request()->routeIs('finance.students*') ?
                         'text-white bg-slate-900 bg-slate-800 border border-transparent hover:cursor-pointer group flex items-center px-2 py-2 text-sm font-medium rounded-lg' :
@@ -889,11 +889,11 @@
                 @endcan
 
                 @can('student')
-                <!-- <ul role="list" class="px-2 gap-y-7 pt-6">
+                <ul role="list" class="px-2 gap-y-7 pt-6">
                     <li>
                         <div class="text-xs font-semibold leading-6 text-gray-400">Your progress</div>
                         <ul role="list" class="-mx-2 mt-2 space-y-1">
-                            @if (auth()->user()->person->status === 'ongoing')
+                            {{-- @if (auth()->user()->person->status === 'ongoing')
                             <li>
                                 <a href="{{ route('student.progress') }}" class="text-gray-400 hover:text-white hover:bg-slate-800 group flex gap-x-3 rounded-md p-2 text-sm leading-6 font-semibold">
                                     <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border border-gray-700 bg-gray-800 text-[0.625rem] font-medium text-gray-400 group-hover:text-white">S</span>
@@ -901,14 +901,14 @@
                                 </a>
                             </li>
                             @endif
-                            @if (auth()->user()->person->status != 'ongoing')
+                            @if (auth()->user()->person->status != 'ongoing') --}}
                             <li>
-                                <a href="#" class="text-gray-400 hover:text-white hover:bg-slate-800 group flex gap-x-3 rounded-md p-2 text-sm leading-6 font-semibold">
+                                <a href="{{ route('finance.student.transcript', auth()->user()->person_id) }}" class="text-gray-400 hover:text-white hover:bg-slate-800 group flex gap-x-3 rounded-md p-2 text-sm leading-6 font-semibold">
                                 <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border border-gray-700 bg-gray-800 text-[0.625rem] font-medium text-gray-400 group-hover:text-white">T</span>
                                 <span class="truncate">Transcript</span>
                                 </a>
                             </li>
-                            @endif
+                            {{-- @endif --}}
                         </ul>
                     </li>
                 </ul> -->

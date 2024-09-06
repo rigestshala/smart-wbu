@@ -12,9 +12,9 @@ class TranscriptLayoutPageSemester
             extract($entry);
 
             // ['year' => $year, 'semester_name' => $semester_name, 'key' => $key, ...] = $semester;
-            // dd($semester)
-            $semesterName = __("transcripts/current.semester_names.{$semester['key']}");
-            
+            $semesterName = is_array($semester) ? $semester['semester_name'] : $semester?->semester_name; //__("transcripts/current.semester_names.{$semester['key']}");
+            // $semesterName = __("transcripts/current.semester_names.{$semester['key']}");
+
             // $grades = $grades->merge($grades)->merge($grades);
             // dd($grades);
             return [

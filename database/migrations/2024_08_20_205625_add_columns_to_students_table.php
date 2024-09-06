@@ -14,6 +14,8 @@ return new class extends Migration
     public function up()
     {
         Schema::table('students', function (Blueprint $table) {
+            $table->boolean('birthplace_zone')->default(true)->comment('true => city, false => village');
+            $table->boolean('address_zone')->default(true)->comment('true => city, false => village');
             $table->string('legal_guardian_phone', 30)->nullable()->after('mother_current_occupation');
         });
     }
@@ -27,6 +29,8 @@ return new class extends Migration
     {
         Schema::table('students', function (Blueprint $table) {
             $table->dropColumn('legal_guardian_phone');
+            $table->dropColumn('address_zone');
+            $table->dropColumn('birthplace_zone');
         });
     }
 };

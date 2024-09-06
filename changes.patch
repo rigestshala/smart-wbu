@@ -1,0 +1,955 @@
+diff --git a/app/Console/Commands/RefreshGoogleToken.php b/app/Console/Commands/RefreshGoogleToken.php
+index 34843c0..aefa518 100644
+--- a/app/Console/Commands/RefreshGoogleToken.php
++++ b/app/Console/Commands/RefreshGoogleToken.php
+@@ -37,7 +37,7 @@ public function handle()
+             
+             if ($client->isAccessTokenExpired()) {
+                 $message = 'Access token is expired. Please authenticate again using the link in the impersonate view.';
+-                $this->sendErrorEmail($message);
++                $this->sendNotificationEmail($message);
+ 
+                 $refreshToken = $client->getRefreshToken();
+                 if ($refreshToken) {
+@@ -45,7 +45,7 @@ public function handle()
+                     if (isset($accessTokenResponse['error'])) {
+                         $message = 'Failed to refresh token: ' . json_encode($accessTokenResponse);
+                         $this->error($message);
+-                        $this->sendErrorEmail($message);
++                        $this->sendNotificationEmail($message);
+                         return 1; // Error code
+                     } else {
+                         $googleService->saveAccessToken($accessTokenResponse);
+@@ -55,27 +55,29 @@ public function handle()
+                 } else {
+                     $message = 'No refresh token available.';
+                     $this->error($message);
+-                    $this->sendErrorEmail($message);
++                    $this->sendNotificationEmail($message);
+                     return 1; // Error code
+                 }
+             } else {
+-                $this->info('Google token is still valid.');
++                $message = 'Google token is still valid.';
++                $this->info($message);
++                $this->sendNotificationEmail($message);
+                 return 0; // Success code
+             }
+         } catch (Exception $e) {
+             $message = 'An error occurred: ' . $e->getMessage();
+             $this->error($message);
+-            $this->sendErrorEmail($message);
++            $this->sendNotificationEmail($message);
+             return 1; // Error code
+         }
+     }
+ 
+     /**
+-     * Send error message email.
++     * Send notification email with the given message.
+      *
+      * @return void
+      */
+-    private function sendErrorEmail($message)
++    private function sendNotificationEmail($message)
+     {
+         Mail::mailer('bis')->to('emiraka@beder.edu.al')->send(new TokenRefreshNotification($message));
+     }
+diff --git a/app/Console/Kernel.php b/app/Console/Kernel.php
+index 8403953..5000da6 100644
+--- a/app/Console/Kernel.php
++++ b/app/Console/Kernel.php
+@@ -27,7 +27,7 @@ protected function schedule(Schedule $schedule)
+     {
+         // $schedule->command('inspire')->hourly();
+         // $schedule->command('appointments:check-end-dates')->everyMinute();
+-        $schedule->command('google:refresh-token')->hourly();
++        $schedule->command('google:refresh-token')->daily();
+     }
+ 
+     /**
+diff --git a/app/Http/Controllers/AdminController.php b/app/Http/Controllers/AdminController.php
+index 5e1644d..321316e 100644
+--- a/app/Http/Controllers/AdminController.php
++++ b/app/Http/Controllers/AdminController.php
+@@ -86,11 +86,11 @@ public function impersonate(Request $request)
+ 
+     public function additionals(Request $request)
+     {
+-        $lastAdditionalSemester = Semester::whereNotIn('name_en', ['Spring', 'Fall', 'Summer'])->get()->last();
++        $lastAdditionalSemester = Semester::whereNotIn('name_en', ['Spring', 'Fall'])->get()->last();
+         
+         $additionals = StudentFinalGrade::with(['student','course'])
+             ->where('course_type', 'additional_exam')
+-            ->where('exam_session_id', $lastAdditionalSemester->id)
++            ->where('exam_session_id', 76)
+             ->get()->sortBy('created_at');
+ 
+         return view('admin.additionals.index', compact('additionals'));
+diff --git a/app/Http/Controllers/StudentTranscriptController.php b/app/Http/Controllers/StudentTranscriptController.php
+index ea343a8..5e2314b 100644
+--- a/app/Http/Controllers/StudentTranscriptController.php
++++ b/app/Http/Controllers/StudentTranscriptController.php
+@@ -3,7 +3,10 @@
+ namespace App\Http\Controllers;
+ 
+ use App\Models\Student;
++use App\Models\StudentTranscript;
+ use App\Services\Beder\TranscriptManager;
++use Illuminate\Http\Request;
++
+ 
+ class StudentTranscriptController extends Controller
+ {
+@@ -12,4 +15,30 @@ public function index(Student $student, $lang){
+         app()->setLocale($lang);
+         return TranscriptManager::getTranscriptPdf($student);
+     }
++
++    public function verifyTranscript($transcriptKey)
++    {
++        // Here you can perform validation and look up the transcript using the transcriptKey
++        $transcript = StudentTranscript::where('transcript_key', $transcriptKey)->first();
++
++        if ($transcript) {
++            return view('transcripts.verify', ['transcript' => $transcript]);
++        } else {
++            echo 'Invalid transcript key. Please check the key and try again.';
++            return;
++        }
++    }
++
++    public function redirectOldTranscript(Request $request)
++    {
++        // Retrieve the old transcriptKey from the query string
++        $transcriptKey = $request->query('i');
++
++        if ($transcriptKey) {
++            return redirect()->route('transcript.verify', ['transcriptKey' => urlencode($transcriptKey)]);
++        }
++
++        echo 'Transcript key is missing. Please provide a valid key.';
++        return;
++    }
+ }
+diff --git a/app/Http/Controllers/StudyProgramController.php b/app/Http/Controllers/StudyProgramController.php
+index 853d1a6..24bbdcb 100644
+--- a/app/Http/Controllers/StudyProgramController.php
++++ b/app/Http/Controllers/StudyProgramController.php
+@@ -4,6 +4,7 @@
+ 
+ use App\Models\Course;
+ use App\Models\CourseDefinitionVersion;
++use App\Models\CurriculaDefinitionVersion;
+ use App\Models\StudyProgram;
+ 
+ class StudyProgramController extends Controller
+@@ -21,8 +22,10 @@ public function showPrograms($lang, ){
+         return view('curricula.study_programs', compact('study_programs'));
+     }
+ 
+-    public function showCourses($lang, StudyProgram $studyProgram){
++    public function showCourses($lang, CurriculaVersion $studyProgram){ //StudyProgram $studyProgram){
+ 
++        dd($studyProgram);
++        $studyProgram = $studyProgram->studyProgram;
+         $semester_count = $studyProgram->curricula->semesters;
+         $semesters = range(1, $semester_count);
+         $semesters[] = 0;
+@@ -50,8 +53,9 @@ public function showCurriculaCoursesJson($lang, StudyProgram $studyProgram){
+ 
+     }
+ 
+-    public function showCourseHistory($lang, StudyProgram $studyProgram, CourseDefinitionVersion $courseVersion){
++    public function showCourseHistory($lang, CurriculaDefinitionVersion $curriculaDefinitionVersion, CourseDefinitionVersion $courseVersion){
+ 
++        $studyProgram = $curriculaDefinitionVersion->studyProgram;
+         $courses = Course::where('version_id', $courseVersion->id)->whereHas('students')->orderByDesc('id')->limit(5)->get();
+ 
+         return view('curricula.course_versions', compact('courses', 'courseVersion', 'studyProgram'));
+diff --git a/app/Jobs/RegistrationProcess/SendStudentGmailAccountConfirmation.php b/app/Jobs/RegistrationProcess/SendStudentGmailAccountConfirmation.php
+index fe9074b..fb72183 100644
+--- a/app/Jobs/RegistrationProcess/SendStudentGmailAccountConfirmation.php
++++ b/app/Jobs/RegistrationProcess/SendStudentGmailAccountConfirmation.php
+@@ -11,6 +11,8 @@
+ use Illuminate\Queue\InteractsWithQueue;
+ use Illuminate\Queue\SerializesModels;
+ use Illuminate\Support\Facades\Mail;
++use Illuminate\Support\Facades\Log;
++use Exception;
+ 
+ class SendStudentGmailAccountConfirmation implements ShouldQueue
+ {
+@@ -35,6 +37,10 @@ public function __construct(Student $student)
+      */
+     public function handle()
+     {
+-        Mail::mailer('bis')->bcc($this->student->personal_email)->send(new StudentGmailAccountConfirmation($this->student));
++        try {
++            Mail::mailer('bis')->bcc($this->student->personal_email)->send(new StudentGmailAccountConfirmation($this->student));
++        } catch (Exception $e) {
++            Log::error('Could not sent email conirmation to student: ' . $e->getMessage());
++        }
+     }
+ }
+diff --git a/app/Models/Admission.php b/app/Models/Admission.php
+index 49ae0d3..f3f5ea4 100644
+--- a/app/Models/Admission.php
++++ b/app/Models/Admission.php
+@@ -29,6 +29,7 @@ class Admission extends Model
+         'gender',
+         'photo',
+         'birthdate',
++        'birthplace_zone',
+         'birthplace_district',
+         'birthplace_municipality',
+         'birthplace_city',
+@@ -49,8 +50,10 @@ class Admission extends Model
+         'mother_profession',
+         'mother_current_occupation',
+         'home_phone',
++        'legal_guardian_phone',
+ 
+         'address',
++        'address_zone',
+         'address_city',
+         'address_district',
+         'address_municipality',
+@@ -83,6 +86,13 @@ class Admission extends Model
+     //     });        
+     // }
+ 
++    protected static function booted()
++    {
++        static::created(function () {
++            dispatch(new \App\Jobs\RefreshGoogleTokenJob());
++        });
++    }
++
+     public function languages(): \Illuminate\Database\Eloquent\Relations\HasMany
+     {
+         return $this->hasMany(AdmissionLanguage::class);
+diff --git a/app/Models/Student.php b/app/Models/Student.php
+index f747b53..0a12089 100644
+--- a/app/Models/Student.php
++++ b/app/Models/Student.php
+@@ -16,6 +16,8 @@
+ use Illuminate\Support\Facades\Hash;
+ use Illuminate\Support\Facades\Cache;
+ use Illuminate\Support\Str;
++use App\Jobs\AddGoogleUserJob;
++use App\Jobs\AddUserToOngoingGoogleGroupJob;
+ 
+ class Student extends Model
+ {
+@@ -39,6 +41,7 @@ class Student extends Model
+         'gender',
+         'photo',
+         'birthdate',
++        'birthplace_zone',
+         'birthplace_district',
+         'birthplace_municipality',
+         'birthplace_city',
+@@ -62,6 +65,7 @@ class Student extends Model
+         'home_phone',
+ 
+         'address',
++        'address_zone',
+         'address_city',
+         'address_district',
+         'address_municipality',
+@@ -97,15 +101,16 @@ protected static function booted()
+         static::creating(function ($student) {
+             $student->email = $student->generate_email(Carbon::now()->year);
+             $student->number = $student->generate_number();
+-            if (app('env') == 'production') {
+-                $student->addGoogleUser();
+-                $student->addUserToOngoingGoogleGroup();
+-            }
+         });
+ 
+         static::created(function($student){
+             $student->createUser(); 
+             SendStudentGmailAccountConfirmation::dispatch($student);
++
++            if (app('env') == 'production') {
++                AddGoogleUserJob::dispatch($student);
++                AddUserToOngoingGoogleGroupJob::dispatch($student);
++            }
+         });
+     }
+ 
+@@ -762,6 +767,20 @@ public function getTranslatedMaritalStatusAttribute() {
+         return  $this->albanian_marital_status;
+     }
+ 
++    public function getTranslatedBirthplaceZoneAttribute() {
++        if (app()->getLocale() == 'en') {
++            return $this->birthplace_zone ? 'City' : 'Village';
++        }
++        return $this->birthplace_zone ? 'Qytet' : 'Fshat';
++    }
++
++    public function getTranslatedAddressZoneAttribute() {
++        if (app()->getLocale() == 'en') {
++            return $this->address_zone ? 'City' : 'Village';
++        }
++        return $this->address_zone ? 'Qytet' : 'Fshat';
++    }
++
+     public function getTranslatedDocumentTypeAttribute() {
+         if (app()->getLocale() == 'en') {
+             return $this->id_document_type == 'id' ? 'Id card' : 'Passport';
+diff --git a/app/Models/StudentTranscript.php b/app/Models/StudentTranscript.php
+index 4837af0..c37befa 100644
+--- a/app/Models/StudentTranscript.php
++++ b/app/Models/StudentTranscript.php
+@@ -9,4 +9,6 @@
+ class StudentTranscript extends Model
+ {
+     use HasFactory, SoftDeletes;
++
++    public $dates = ['issue_date'];
+ }
+diff --git a/app/Pipelines/FinalTranscriptPipeline.php b/app/Pipelines/FinalTranscriptPipeline.php
+index cf91bd8..4d45756 100644
+--- a/app/Pipelines/FinalTranscriptPipeline.php
++++ b/app/Pipelines/FinalTranscriptPipeline.php
+@@ -167,7 +167,7 @@ public function separateConditionalCourses($grades)
+         });
+ 
+         return collect([
+-            'transfers' => $grades['transfers'],
++            'transfers' =>  $grades['transfers'],
+             'conditional' => $conditionalGrades,
+             'normal' => $normalGrades,
+         ]);
+diff --git a/app/Services/Beder/Transcript/TranscriptCurrent/Transcript.php b/app/Services/Beder/Transcript/TranscriptCurrent/Transcript.php
+index 1ebdfb6..a726406 100644
+--- a/app/Services/Beder/Transcript/TranscriptCurrent/Transcript.php
++++ b/app/Services/Beder/Transcript/TranscriptCurrent/Transcript.php
+@@ -44,7 +44,7 @@ public function getPdf()
+     }
+ 
+     $hasOverten = $this->student->studyProgram->id === 8;
+-    $backpage = resource_path("views/print/transcripts/backpages/templates/$backpage.pdf");
++    $backpage = view("print.transcripts.backpages.$backpage");
+ 
+     ['text' => $controlNumber, 'order' => $controlOrder] = $this->getTranscriptControlNumber();
+     $transcriptData = [
+@@ -54,7 +54,7 @@ public function getPdf()
+       'pages'   => $pageLayout,
+       'student' => $student,
+       'control_number' => $controlNumber,
+-      'date_issued' => \Carbon\Carbon::now(),
++      'date_issued' => \Carbon\Carbon::parse('2024-08-26'),//\Carbon\Carbon::now(),//\Carbon\Carbon::parse('2024-08-26'),
+       'has_overten' => $hasOverten,
+       'backpage' => $backpage,
+     ];
+@@ -62,20 +62,21 @@ public function getPdf()
+     try{
+       $pdf = PDF::loadView('print.transcripts.current.main', $transcriptData, [], $config);
+   
+-      \DB::table('student_transcripts')
+-        ->insert([
+-            'transcript_key' => $transcriptData['key'],
+-            'control_number' => $transcriptData['control_number'],
+-            'student_id' => $student->id,
+-            'issue_date' => $transcriptData['date_issued'],
+-            'data' => collect([
+-                'student' => $student->toJson(),
+-                'transcript' => collect($this->transcriptData)->toJson(),
+-                'has_overten' => $hasOverten,
+-                'backpage' => $backpage,          
+-            ])->toJson(),
+-            'control_no_order' => $controlOrder,
+-        ]);
++      // \DB::table('student_transcripts')
++      //   ->insert([
++      //       'transcript_key' => $transcriptData['key'],
++      //       'control_number' => $transcriptData['control_number'],
++      //       'student_id' => $student->id,
++      //       'issue_date' => $transcriptData['date_issued'],
++      //       'data' => collect([
++      //           'student' => $student->toJson(),
++      //           'transcript' => collect($this->transcriptData)->toJson(),
++      //           'has_overten' => $hasOverten,
++      //           'backpage' => $backpage,          
++      //       ])->toJson(),
++      //       'control_no_order' => $controlOrder,
++      //       'language' => app()->getLocale(),
++      //   ]);
+     }
+     catch(\Exception $e){
+       dd($e->getMessage() . ' ' . '- Contact IT Office');
+@@ -86,22 +87,10 @@ public function getPdf()
+ 
+ 
+   private function getBackpage() {
+-    $student = $this->student;
+     $locale = app()->getLocale();
+ 
+-    if($student->studyProgram->id === 8) return "master_eng_pro_$locale";
+-
+-    if($student->studyProgram->type === 'bachelor') return "bachelor_$locale";
+-
+-    if($student->studyProgram->type === 'master'){
+-        if($student->studyProgram->master_type === 'science'){
+-            return "master_sci_$locale";
+-        }
+-        else{
+-            return "master_pro_$locale";
+-        }
+-    }
+-    return null;
++    if($locale === 'en') return "backpage_en_new";
++    return "backpage_new";
+   }
+ 
+   private function getTranscriptControlNumber()
+diff --git a/app/Services/Beder/Transcript/TranscriptCurrent/TranscriptLayoutPageSemester.php b/app/Services/Beder/Transcript/TranscriptCurrent/TranscriptLayoutPageSemester.php
+index 5c652a5..433656f 100644
+--- a/app/Services/Beder/Transcript/TranscriptCurrent/TranscriptLayoutPageSemester.php
++++ b/app/Services/Beder/Transcript/TranscriptCurrent/TranscriptLayoutPageSemester.php
+@@ -12,9 +12,9 @@ public static function getSemesterHeightMap($entries)
+             extract($entry);
+ 
+             // ['year' => $year, 'semester_name' => $semester_name, 'key' => $key, ...] = $semester;
+-            // dd($semester)
+-            $semesterName = __("transcripts/current.semester_names.{$semester['key']}");
+-            
++            $semesterName = is_array($semester) ? $semester['semester_name'] : $semester?->semester_name; //__("transcripts/current.semester_names.{$semester['key']}");
++            // $semesterName = __("transcripts/current.semester_names.{$semester['key']}");
++
+             // $grades = $grades->merge($grades)->merge($grades);
+             // dd($grades);
+             return [
+diff --git a/app/Services/Beder/TranscriptManager.php b/app/Services/Beder/TranscriptManager.php
+index 503c9bc..636db1a 100644
+--- a/app/Services/Beder/TranscriptManager.php
++++ b/app/Services/Beder/TranscriptManager.php
+@@ -41,7 +41,6 @@ public static function getTranscriptPdf($student){
+ 
+     public static function getTranscriptDataAndType($student) {
+         if(in_array($student->status, ['graduated', 'terminated'])){
+-
+             $newBisStarted = '2024-06-24';
+             $dateLeftBeder = $student->graduation?->graduation_date ?: $student->termination?->termination_date;
+             
+@@ -53,7 +52,7 @@ public static function getTranscriptDataAndType($student) {
+             }
+             else {
+                 $transcriptData = $student->transcripts()->orderByDesc('issue_date')->first()?->data;
+-            }            
++            }
+ 
+             if($transcriptData === null) throw new \Exception('student never got a transcript');
+             
+@@ -64,7 +63,9 @@ public static function getTranscriptDataAndType($student) {
+             ];
+         }
+ 
+-        $transcriptData = (new \App\Pipelines\FinalTranscriptPipeline)->run($student);
++        $transcriptData = (new \App\Pipelines\DetailedTranscriptPipeline)->run($student);
++
++        dd($transcriptData);
+     
+         return [
+             'type' => 'current', 
+@@ -80,21 +81,34 @@ private static function getTranscriptTypeFromTranscriptData($transcriptData){
+ 
+     private static function parseArchivedTranscriptData($type, $data){
+         if($type === 'pre-reorganisation') return unserialize($data);
+-        return json_decode(json_decode($data)->transcript ?? '', true);
++
++        $data = json_decode(json_decode($data)->transcript ?? '', true);
++
++        return collect($data)->mapWithKeys(function($semester, $name){
++            $semester['grades'] = collect($semester['grades'])->map(function($courseData) {
++                $courseId = $courseData['course']['course_id'] ?? $courseData['course']['id'];
++                $courseData['course'] = \App\Models\Course::find($courseId);
++                return (object) $courseData;
++            });
++            return [$name => $semester];
++        });
+     }
+ 
+     public static function getTranscriptQr($transcriptKey)
+     {
+         try {
++            // Generate a more beautiful and meaningful URI
++            $url = route('transcript.verify', ['transcriptKey' => urlencode($transcriptKey)]);
++
+             // Generate QR code SVG
+-            $qr = QrCode::format('svg')->size(90)->generate('https://bis.beder.edu.al/_vst?i=' . urlencode($transcriptKey));
++            $qr = QrCode::format('svg')->size(90)->generate($url);
+ 
+             // Remove XML declaration
+             $qr = \Str::after($qr, "\n");
+ 
+             // Wrap SVG in HtmlString
+             $qr = new HtmlString($qr);
+-        
++            
+             return $qr;
+         } catch (\Exception $e) {
+             // Log or handle the error appropriately
+diff --git a/database/migrations/2024_08_20_205625_add_legal_guardian_phone_to_students_table.php b/database/migrations/2024_08_20_205625_add_legal_guardian_phone_to_students_table.php
+deleted file mode 100644
+index e2fdfa1..0000000
+--- a/database/migrations/2024_08_20_205625_add_legal_guardian_phone_to_students_table.php
++++ /dev/null
+@@ -1,32 +0,0 @@
+-<?php
+-
+-use Illuminate\Database\Migrations\Migration;
+-use Illuminate\Database\Schema\Blueprint;
+-use Illuminate\Support\Facades\Schema;
+-
+-return new class extends Migration
+-{
+-    /**
+-     * Run the migrations.
+-     *
+-     * @return void
+-     */
+-    public function up()
+-    {
+-        Schema::table('students', function (Blueprint $table) {
+-            $table->string('legal_guardian_phone', 30)->nullable()->after('mother_current_occupation');
+-        });
+-    }
+-
+-    /**
+-     * Reverse the migrations.
+-     *
+-     * @return void
+-     */
+-    public function down()
+-    {
+-        Schema::table('students', function (Blueprint $table) {
+-            $table->dropColumn('legal_guardian_phone');
+-        });
+-    }
+-};
+diff --git a/lang/sq/registration_form.php b/lang/sq/registration_form.php
+index 97b697b..d18965a 100644
+--- a/lang/sq/registration_form.php
++++ b/lang/sq/registration_form.php
+@@ -21,7 +21,7 @@
+     'place_of_birth' => 'Vendlindja',
+     'date_of_birth' => 'Datëlindja',
+     'municipality' => 'Bashkia',
+-    'village_city' => 'Fshati / Qyteti',
++    'village_city' => 'Fshat / Qytet',
+     'id_number' => 'Nr. Personal',
+     'document_type' => 'Lloji i dokumentit',
+     'citizenship' => 'Shtetësia',
+diff --git a/lang/sq/transcripts/current.php b/lang/sq/transcripts/current.php
+index a9a9479..806dc67 100644
+--- a/lang/sq/transcripts/current.php
++++ b/lang/sq/transcripts/current.php
+@@ -26,7 +26,7 @@
+         'program_courses_in_beder' => 'Lëndët e programit të marra në Bedër',
+         'courses_in_beder' => 'Lëndët e marra në Bedër',
+         'program_courses' => 'Lëndët e programit',
+-        'course_code' => 'Kodi Lëndës',
++        'course_code' => 'Kodi I Lëndës',
+         'course_name' => 'Titulli',
+         'ects' => 'ECTS',
+         'credit' => 'Kredite',
+@@ -40,8 +40,8 @@
+         'credits' => 'Kredite',
+         'grade' => 'Mes. Pr.',
+         'cgpa' => 'CGPA',
+-        'institution' => 'Total nga Institucioni ',
+-        'transfer' => 'Total nga Transferta',
++        'institution' => 'Institucioni ',
++        'transfer' => 'Të Transferuara',
+         'overall' => 'Përmbledhja Finale',
+     ],
+     'other' => [
+diff --git a/resources/views/admissions/tabs/family.blade.php b/resources/views/admissions/tabs/family.blade.php
+index 8e19e66..6e1e029 100644
+--- a/resources/views/admissions/tabs/family.blade.php
++++ b/resources/views/admissions/tabs/family.blade.php
+@@ -35,6 +35,12 @@
+         :value="$application->mother_phone">
+     </x-admissions-inputs::text-input>
+ 
++    <x-admissions-inputs::text-input  
++        key="legal_guardian_phone"
++        label="Legal Guardian's Phone"
++        :value="$application->legal_guardian_phone">
++    </x-admissions-inputs::text-input>
++
+     <x-admissions-inputs::text-input 
+         key="home_phone"
+         label="Home Phone"
+diff --git a/resources/views/admissions/tabs/general_info.blade.php b/resources/views/admissions/tabs/general_info.blade.php
+index ec1b5df..50155ca 100644
+--- a/resources/views/admissions/tabs/general_info.blade.php
++++ b/resources/views/admissions/tabs/general_info.blade.php
+@@ -54,13 +54,18 @@ class="@error('birthdate') border-red-500 @enderror bg-gradient-to-t from-cyan-5
+             <div class="flex-1 ml-1 mr-2">
+                 <div class="p-1 bg-white flex flex-col md:flex-row gap-2">
+                     <span class="text-red-500 font-bold">*</span>
+-                    <x-input type="text" name="birthplace_district" placeholder="District"  id="birthplace_district"
++                    <select id="birthplace_zone" name="birthplace_zone" class="block pl-3 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md">
++                        <option value="true" @selected(old('birthplace_zone') === 'true')>Qytet</option>
++                        <option value="false" @selected(old('birthplace_zone') === 'false')>Fshat</option>
++                    </select>
++                    <span class="text-red-500 font-bold">*</span>
++                    <x-input type="text" name="birthplace_district" placeholder="Rrethi"  id="birthplace_district"
+                              :value="$application->birthplace_district"></x-input>
+                     <span class="text-red-500 font-bold">*</span>
+-                    <x-input type="text" name="birthplace_municipality" placeholder="Municipality"  id="birthplace_municipality"
++                    <x-input type="text" name="birthplace_municipality" placeholder="Bashkia"  id="birthplace_municipality"
+                              :value="$application->birthplace_municipality"></x-input>
+                     <span class="text-red-500 font-bold">*</span>
+-                    <x-input type="text" name="birthplace_city" placeholder="City"  id="birthplace_city"
++                    <x-input type="text" name="birthplace_city" placeholder="Emri i qytetit / fshatit"  id="birthplace_city"
+                              :value="$application->birthplace_city"></x-input>
+                 </div>
+             </div>
+diff --git a/resources/views/admissions/tabs/student_address.blade.php b/resources/views/admissions/tabs/student_address.blade.php
+index 3b616b4..b7047bd 100644
+--- a/resources/views/admissions/tabs/student_address.blade.php
++++ b/resources/views/admissions/tabs/student_address.blade.php
+@@ -5,6 +5,19 @@
+         :value="$application->address">
+     </x-admissions-inputs::textarea-input>
+ 
++    <div class="flex flex-col md:flex-row border-b border-gray-200 py-2 my-1.5 pl-1.5 pr-1">
++        <div class="w-1/4 font-semibold text-sm h-6 mx-2 mt-3 text-gray-600">Fshat ose Qytet</div>
++        <div class="flex-1 flex flex-col md:flex-row w-3/4 mx-3">
++            <span class="text-red-500 font-bold">*</span>
++            <div class="w-full pl-2">
++                <select id="address_zone" name="address_zone" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500">
++                    <option value="true" @selected(old('address_zone') === 'true')>Qytet</option>
++                    <option value="false" @selected(old('address_zone') === 'false')>Fshat</option>
++                </select>
++            </div>
++        </div>
++    </div>
++
+     <x-admissions-inputs::text-input 
+         key="address_district"
+         label="District"
+diff --git a/resources/views/print/student_affairs/registration_form.blade.php b/resources/views/print/student_affairs/registration_form.blade.php
+index 8ad3f40..09c7e7e 100644
+--- a/resources/views/print/student_affairs/registration_form.blade.php
++++ b/resources/views/print/student_affairs/registration_form.blade.php
+@@ -151,7 +151,7 @@
+             </tr>
+             <tr>
+                 <th>{{ trans('registration_form.village_city') }}</th>
+-                <td>: {{ $student->birthplace_city }}</td>
++                <td>: {{ $student->translated_birthplace_zone }}</td>
+             </tr>
+             <tr>
+                 <th>{{ trans('registration_form.id_number') }} / {{ trans('registration_form.document_type') }}</th>
+@@ -180,7 +180,7 @@
+             </tr>
+             <tr>
+                 <th>{{ trans('registration_form.village_city') }}</th>
+-                <td>: {{ $student->address_city }}</td>
++                <td>: {{ $student->translated_address_zone }}</td>
+             </tr>
+             <tr>
+                 <th>{{ trans('registration_form.phone') }}</th>
+@@ -234,7 +234,11 @@
+             </tr>
+             <tr>
+                 <th>{{ trans('registration_form.school_type') }}</th>
+-                <td>: {{ ucfirst($student->highSchool?->school_type == 'public' ? "Publike" : "Private") }}</td>
++                @if (app()->getLocale() == 'sq')
++                    <td>: {{ ucfirst($student->highSchool?->school_type == 'public' ? "Publike" : "Private") }}</td>
++                @else
++                    <td>: {{ ucfirst($student->highSchool?->school_type == 'public' ? "Public" : "Private") }}</td>
++                @endif
+             </tr>
+             <tr>
+                 <th>{{ trans('registration_form.city') }}</th>
+diff --git a/resources/views/print/transcripts/current/header.blade.php b/resources/views/print/transcripts/current/header.blade.php
+index ad52b66..bfd2fd0 100644
+--- a/resources/views/print/transcripts/current/header.blade.php
++++ b/resources/views/print/transcripts/current/header.blade.php
+@@ -3,7 +3,31 @@
+         <td align="left"><strong>{{ trans('transcripts/current.top.control_no') }}:</strong> {{ $control_number }}</td>
+         <td align="right" colspan="2">
+             <strong>{{ trans('transcripts/current.top.date_issued') }}:</strong> 
+-            {{ Str::ucfirst(\Carbon\Carbon::parse($date_issued)->locale(app()->getLocale())->isoFormat('DD-MMM-Y')) }}
++            @php
++                $monthMap = [
++                    'Jan' => 'Jan',
++                    'Feb' => 'Shk',
++                    'Mar' => 'Mar',
++                    'Apr' => 'Pri',
++                    'May' => 'Maj',
++                    'Jun' => 'Qer',
++                    'Jul' => 'Korr',
++                    'Aug' => 'Gush',
++                    'Sep' => 'Sht',
++                    'Oct' => 'Tet',
++                    'Nov' => 'Nën',
++                    'Dec' => 'Dhj',
++                ];
++
++                $dateIssued = $date_issued->format('d-M-Y');
++                if(app()->getLocale() == 'sq')
++                {
++                    foreach($monthMap as $k => $sq){
++                        $dateIssued = str_replace($k, $sq, $dateIssued);
++                    }
++                }
++            @endphp
++            {{ $dateIssued }}
+         </td>
+     </tr>
+     <tr>
+diff --git a/resources/views/print/transcripts/current/main.blade.php b/resources/views/print/transcripts/current/main.blade.php
+index 26be478..f52dbcf 100644
+--- a/resources/views/print/transcripts/current/main.blade.php
++++ b/resources/views/print/transcripts/current/main.blade.php
+@@ -4,9 +4,10 @@
+     @foreach($pages as $page)
+         @include('print.transcripts.current.left')
+         @include('print.transcripts.current.right')
+-        
+-        <pagebreak />
+-        <pdf file="{{ $backpage }}" />
++
++        <div class="backpage">
++            {!! $backpage !!}
++        </div>
+ 
+         @if(!$loop->last)
+             <pagebreak />
+diff --git a/resources/views/print/transcripts/current/semesters.blade.php b/resources/views/print/transcripts/current/semesters.blade.php
+index 7a6fd68..c553af2 100644
+--- a/resources/views/print/transcripts/current/semesters.blade.php
++++ b/resources/views/print/transcripts/current/semesters.blade.php
+@@ -107,7 +107,7 @@
+     $grades = $semester['grades'];
+     $totals = $semester['total'];
+ @endphp
+-@if($grades->count() > 0)
++@if(collect($grades)->count() > 0)
+     <table width="100%" cellspacing="0" cellpadding="0" style="margin-bottom:5mm;">
+         <tr>
+             <td class="sname" align="left">{{ $semesterName }}</td>
+@@ -129,6 +129,15 @@
+                 {{-- @foreach($e as $d) --}}
+ 
+                 {{-- @dd(get_class($d) == \App\Models\StudentTransferCourse::class) --}}
++                {{-- @dd($d->code) --}}
++                {{-- @php
++                    $d['course'] = (object) $d['course'];
++                    $d = (object) $d;
++                @endphp --}}
++
++                @if($d->course === null)
++                    @dd($grades)
++                @endif
+ 
+                 <tr>
+                     <td>{{ $d->course->code }}</td>
+@@ -145,11 +154,11 @@
+                         @endif
+                     </td>
+                     <td align="center">
+-                        @if($d->repeat==1 && stripos($d->evaluation['letter'], 'NI')===false)
++                        {{-- @if($d->repeat==1 && stripos($d->evaluation['letter'], 'NI')===false)
+                             (R)
+                         @else
+                             &nbsp;
+-                        @endif
++                        @endif --}}
+                     </td>
+                 </tr>
+                 {{-- @endforeach --}}
+diff --git a/resources/views/print/transcripts/pre-2022/left.blade.php b/resources/views/print/transcripts/pre-2022/left.blade.php
+index 0632d66..194ddae 100644
+--- a/resources/views/print/transcripts/pre-2022/left.blade.php
++++ b/resources/views/print/transcripts/pre-2022/left.blade.php
+@@ -86,6 +86,6 @@
+     </div>
+     <div class="qr">{{ $qr }}</div>
+     <div class="qrkey">{{ $key }}</div>
+-    <div class="signature">Bismiljana Demaj</div>
++    <div class="signature">Gesjana Kaba</div>
+     <div class="signature2">Përgjegjësi i Zyrës së Sekretarisë Mësimore</div>
+ </div>
+\ No newline at end of file
+diff --git a/resources/views/students/show.blade.php b/resources/views/students/show.blade.php
+index 4281563..afb73de 100644
+--- a/resources/views/students/show.blade.php
++++ b/resources/views/students/show.blade.php
+@@ -124,23 +124,23 @@ class="pt-4">
+                                 <div>@svg('icons/pdf', 'h-6 w-6')</div>
+                                 @if ($student->status === 'graduated')
+                                   @if ($student->graduation->graduation_date < '2021-01-01')
+-                                    <a href="https://bis.beder.edu.al/student_affairs?action=print_official_transcript_dkfoiauweroiqjofivsaoiojoqfq&lang=sh&student_id={{ $student->id }}" class="text-gray-600 font-normal text-sm hover:text-blue-500">Transcript - Shqip (Official)</a>
++                                    <a href="https://obis.beder.edu.al/student_affairs?action=print_official_transcript_dkfoiauweroiqjofivsaoiojoqfq&lang=sh&student_id={{ $student->id }}" class="text-gray-600 font-normal text-sm hover:text-blue-500">Transcript - Shqip (Official)</a>
+                                   @else
+                                     <a href="https://bis.staging.beder.edu.al/student/{{ $student->number }}/transcript_kalsdjfoiqwjfoiqjwfoskaflj/final/download/sq" class="text-gray-600 font-normal text-sm hover:text-blue-500">Transcript - Shqip (Official)</a>
+                                   @endif
+                                 @elseif ($student->status === 'terminated')
+                                   @if ($student->termination->date < '2023-01-01')
+-                                    <a href="https://bis.beder.edu.al/student_affairs?action=print_official_transcript_dkfoiauweroiqjofivsaoiojoqfq&lang=sh&student_id={{ $student->id }}" class="text-gray-600 font-normal text-sm hover:text-blue-500">Transcript - Shqip (Official)</a>
++                                    <a href="https://obis.beder.edu.al/student_affairs?action=print_official_transcript_dkfoiauweroiqjofivsaoiojoqfq&lang=sh&student_id={{ $student->id }}" class="text-gray-600 font-normal text-sm hover:text-blue-500">Transcript - Shqip (Official)</a>
+                                   @else
+                                     <a href="https://bis.staging.beder.edu.al/student/{{ $student->number }}/transcript_kalsdjfoiqwjfoiqjwfoskaflj/final/download/sq" class="text-gray-600 font-normal text-sm hover:text-blue-500">Transcript - Shqip (Official)</a>
+                                   @endif
+-                                @else
+-                                  @if ($student->reg_date < '2021-01-01')
+-                                    <a href="https://bis.beder.edu.al/student_affairs?action=print_official_transcript_dkfoiauweroiqjofivsaoiojoqfq&lang=sh&student_id={{ $student->id }}" class="text-gray-600 font-normal text-sm hover:text-blue-500">Transcript - Shqip (Official)</a>
+-                                  @else
+-                                    <a href="https://bis.staging.beder.edu.al/student/{{ $student->number }}/transcript_kalsdjfoiqwjfoiqjwfoskaflj/final/download/sq" class="text-gray-600 font-normal text-sm hover:text-blue-500">Transcript - Shqip (Official)</a>
+-                                  @endif
+-                                @endif
++                                @else --}}
++                                  {{-- @if ($student->reg_date < '2021-01-01')
++                                    <a href="https://obis.beder.edu.al/student_affairs?action=print_official_transcript_dkfoiauweroiqjofivsaoiojoqfq&lang=sh&student_id={{ $student->id }}" class="text-gray-600 font-normal text-sm hover:text-blue-500">Transcript - Shqip (Official)</a>
++                                  @else --}}
++                                    {{-- <a href="https://bis.staging.beder.edu.al/student/{{ $student->number }}/transcript_kalsdjfoiqwjfoiqjwfoskaflj/final/download/sq" class="text-gray-600 font-normal text-sm hover:text-blue-500">Transcript - Shqip (Official)</a> --}}
++                                  {{-- @endif --}}
++                                {{-- @endif
+                             </div> --}}
+                             <div class="flex items-center space-x-2 mb-2.5">
+                                 <div>@svg('icons/pdf', 'h-6 w-6')</div>
+@@ -178,24 +178,24 @@ class="pt-4">
+                                 <div>@svg('icons/pdf', 'h-6 w-6')</div>
+                                 @if ($student->status === 'graduated')
+                                   @if ($student->graduation->graduation_date < '2021-01-01')
+-                                    <a href="https://bis.beder.edu.al/student_affairs?action=print_official_transcript_dkfoiauweroiqjofivsaoiojoqfq&lang=en&student_id={{ $student->id }}" class="text-gray-600 font-normal text-sm hover:text-blue-500">Transcript - English (Official)</a>
++                                    <a href="https://obis.beder.edu.al/student_affairs?action=print_official_transcript_dkfoiauweroiqjofivsaoiojoqfq&lang=en&student_id={{ $student->id }}" class="text-gray-600 font-normal text-sm hover:text-blue-500">Transcript - English (Official)</a>
+                                   @else
+                                     <a href="https://bis.staging.beder.edu.al/student/{{ $student->number }}/transcript_kalsdjfoiqwjfoiqjwfoskaflj/final/download/en" class="text-gray-600 font-normal text-sm hover:text-blue-500">Transcript - English (Official)</a>
+                                   @endif
+                                 @elseif ($student->status === 'terminated')
+                                   @if ($student->termination->date < '2023-01-01')
+-                                    <a href="https://bis.beder.edu.al/student_affairs?action=print_official_transcript_dkfoiauweroiqjofivsaoiojoqfq&lang=en&student_id={{ $student->id }}" class="text-gray-600 font-normal text-sm hover:text-blue-500">Transcript - English (Official)</a>
++                                    <a href="https://obis.beder.edu.al/student_affairs?action=print_official_transcript_dkfoiauweroiqjofivsaoiojoqfq&lang=en&student_id={{ $student->id }}" class="text-gray-600 font-normal text-sm hover:text-blue-500">Transcript - English (Official)</a>
+                                   @else
+                                     <a href="https://bis.staging.beder.edu.al/student/{{ $student->number }}/transcript_kalsdjfoiqwjfoiqjwfoskaflj/final/download/en" class="text-gray-600 font-normal text-sm hover:text-blue-500">Transcript - English (Official)</a>
+                                   @endif
+-                                @else
+-                                  @if ($student->reg_date < '2021-01-01')
+-                                    <a href="https://bis.beder.edu.al/student_affairs?action=print_official_transcript_dkfoiauweroiqjofivsaoiojoqfq&lang=en&student_id={{ $student->id }}" class="text-gray-600 font-normal text-sm hover:text-blue-500">Transcript - English (Official)</a>
+-                                  @else
+-                                    <a href="https://bis.staging.beder.edu.al/student/{{ $student->number }}/transcript_kalsdjfoiqwjfoiqjwfoskaflj/final/download/en" class="text-gray-600 font-normal text-sm hover:text-blue-500">Transcript - English (Official)</a>
+-                                  @endif
+-                                @endif
+-                            </div> --}}
++                                @else --}}
++                                  {{-- @if ($student->reg_date < '2021-01-01')
++                                    <a href="https://obis.beder.edu.al/student_affairs?action=print_official_transcript_dkfoiauweroiqjofivsaoiojoqfq&lang=en&student_id={{ $student->id }}" class="text-gray-600 font-normal text-sm hover:text-blue-500">Transcript - English (Official)</a>
++                                  @else --}}
++                                    {{-- <a href="https://bis.staging.beder.edu.al/student/{{ $student->number }}/transcript_kalsdjfoiqwjfoiqjwfoskaflj/final/download/en" class="text-gray-600 font-normal text-sm hover:text-blue-500">Transcript - English (Official)</a> --}}
++                                  {{-- @endif --}}
++                                {{-- @endif --}}
++                            {{-- </div> --}}
+                             <div class="flex items-center space-x-2 mb-2.5">
+                                 <div>@svg('icons/pdf', 'h-6 w-6')</div>
+                                 <a href="{{ route('print.transcript', ['student' => $student, 'lang' => 'en']) }}" class="text-gray-600 font-normal text-sm hover:text-blue-500">Transcript - English</a>
+diff --git a/resources/views/students/tabs/general_info.blade.php b/resources/views/students/tabs/general_info.blade.php
+index 2ce370f..8abaf1b 100644
+--- a/resources/views/students/tabs/general_info.blade.php
++++ b/resources/views/students/tabs/general_info.blade.php
+@@ -52,11 +52,11 @@ class="@error('birthdate') border-red-500 @enderror bg-gradient-to-t from-cyan-5
+         <div class="flex-1 flex flex-col md:flex-row w-3/4">
+             <div class="flex-1 mx-2">
+                 <div class="p-1 bg-white flex flex-col md:flex-row gap-2">
+-                    {{-- <span class="text-red-500 font-bold">*</span>
+-                    <select id="location" name="location" class="block pl-3 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md">
+-                        <option>Qytet</option>
+-                        <option>Fshat</option>
+-                    </select> --}}
++                    <span class="text-red-500 font-bold">*</span>
++                    <select id="birthplace_zone" name="birthplace_zone" class="block pl-3 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md">
++                        <option value="true" @selected(old('birthplace_zone') === 'true' || ($student->birthplace_zone === true))>Qytet</option>
++                        <option value="false" @selected(old('birthplace_zone') === 'false' || ($student->birthplace_zone === false))>Fshat</option>
++                    </select>
+                     <span class="text-red-500 font-bold">*</span>
+                     <x-input type="text" name="birthplace_district" placeholder="Rrethi"  id="birthplace_district"
+                              :value="$student->birthplace_district"></x-input>
+diff --git a/resources/views/students/tabs/student_address.blade.php b/resources/views/students/tabs/student_address.blade.php
+index daaa2c5..dda5f7c 100644
+--- a/resources/views/students/tabs/student_address.blade.php
++++ b/resources/views/students/tabs/student_address.blade.php
+@@ -1,25 +1,39 @@
+ <x-card title="Student Address">
++
+     <x-students-inputs::textarea-input 
+         key="address"
+         label="Address"
+         :value="$student->address">
+     </x-students-inputs::textarea-input>
+ 
++    <div class="flex flex-col md:flex-row border-b border-gray-200 py-2 my-1.5 pl-1.5 pr-1">
++        <div class="w-1/4 font-semibold text-sm h-6 mx-2 mt-3 text-gray-600">Fshat ose Qytet</div>
++        <div class="flex-1 flex flex-col md:flex-row w-3/4 mx-3">
++            <span class="text-red-500 font-bold">*</span>
++            <div class="w-full pl-2">
++                <select id="address_zone" name="address_zone" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500">
++                    <option value="true" @selected(old('address_zone') === 'true' || ($student->address_zone === true))>Qytet</option>
++                    <option value="false" @selected(old('address_zone') === 'false' || ($student->address_zone === false))>Fshat</option>
++                </select>
++            </div>
++        </div>
++    </div>
++
+     <x-students-inputs::text-input 
+         key="address_district"
+-        label="District"
++        label="District / Rrethi"
+         :value="$student->address_district">
+     </x-students-inputs::text-input>
+ 
+     <x-students-inputs::text-input 
+         key="address_municipality"
+-        label="Municipality"
++        label="Municipality / Bashkia"
+         :value="$student->address_municipality">
+     </x-students-inputs::text-input>
+ 
+     <x-students-inputs::text-input 
+         key="address_city"
+-        label="City"
++        label="Emri i fshatit / qytetit"
+         :value="$student->address_city">
+     </x-students-inputs::text-input>
+ 
+diff --git a/routes/web.php b/routes/web.php
+index 6fa6834..0f44907 100644
+--- a/routes/web.php
++++ b/routes/web.php
+@@ -65,6 +65,8 @@
+   throw new Exception('My first Sentry error!');
+ });
+ 
++Route::get('/verify-transcript/{transcriptKey}', [StudentTranscriptController::class, 'verifyTranscript'])->name('transcript.verify');
++Route::get('/_vst', [StudentTranscriptController::class, 'redirectOldTranscript']);
+ 
+ Route::get('/change-language/{language}', [LanguageController::class, 'changeLanguage'])->name('change.language');
+ 
+@@ -303,7 +305,7 @@
+ Route::prefix('{lang}/curriculums')->group(function(){
+     Route::get('',[StudyProgramController::class, 'showPrograms'])->name('programs');
+     Route::get('/{studyProgram}',[StudyProgramController::class, 'showCourses'])->name("program.courses");
+-    Route::get('/{studyProgram}/course/{courseVersion}/versions',[StudyProgramController::class, 'showCourseHistory'])->name("course.versions");
++    Route::get('/{curriculaDefinitionVersion}/course/{courseVersion}/versions',[StudyProgramController::class, 'showCourseHistory'])->name("course.versions");
+     Route::get('/{studyProgram}/course/{course}/version/show',[StudyProgramController::class, 'showCourse'])->name("course.version.show");
+     Route::get('course/{course}/syllabus', [PrintController::class, 'courseSyllabus'])->name('print.courseSyllabus');
+   })->where('lang', 'en|sq');
+diff --git a/storage/google/token.json b/storage/google/token.json
+index c5ebdca..e258ebe 100755
+--- a/storage/google/token.json
++++ b/storage/google/token.json
+@@ -1 +1 @@
+-{"access_token":"ya29.a0AcM612wFy-mdt5b5816fSKOSEoOgjrDUrMIijJJIzGpHkMEaimh1fWVF1B6Uff83qpA9LXCj8Qn08MqQ9TjsiNu_O5FGLxbOuLeui-3fxmrn7WPTPmGUjX0SaBBHwRhXtqTE0BBjq-_s2lQWcImgx1zf4lwU9lWg5gUaCgYKAfASARASFQHGX2Mi2UXIbKUZRR8B8NNWyxAD3w0170","expires_in":3599,"scope":"https:\/\/www.googleapis.com\/auth\/admin.directory.user https:\/\/www.googleapis.com\/auth\/admin.directory.group","token_type":"Bearer","created":1724235022}
+\ No newline at end of file
++{"access_token":"ya29.a0AcM612wMP9k3aPLnkyOpktkw8YL2AJJ1nXdjF6N5mnIQl3ecGUkgDQ_82-kDAOLGPmvaaIypcrfJbfqvhsdOKYEnZDp1iNoLERQKPAeLtXMssxAblfZZ9DiB3abB1GEliM0ccRAOvflGIq0ww55kAU0-JUrrhVKAuOIaCgYKARISARASFQHGX2Mih0NZ2nHVgyoW6ew6REz7EA0170","expires_in":3599,"scope":"https:\/\/www.googleapis.com\/auth\/admin.directory.user https:\/\/www.googleapis.com\/auth\/admin.directory.group","token_type":"Bearer","created":1724622362}
+\ No newline at end of file

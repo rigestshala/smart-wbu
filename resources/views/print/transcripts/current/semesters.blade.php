@@ -107,7 +107,7 @@
     $grades = $semester['grades'];
     $totals = $semester['total'];
 @endphp
-@if($grades->count() > 0)
+@if(collect($grades)->count() > 0)
     <table width="100%" cellspacing="0" cellpadding="0" style="margin-bottom:5mm;">
         <tr>
             <td class="sname" align="left">{{ $semesterName }}</td>
@@ -129,6 +129,15 @@
                 {{-- @foreach($e as $d) --}}
 
                 {{-- @dd(get_class($d) == \App\Models\StudentTransferCourse::class) --}}
+                {{-- @dd($d->code) --}}
+                {{-- @php
+                    $d['course'] = (object) $d['course'];
+                    $d = (object) $d;
+                @endphp --}}
+
+                @if($d->course === null)
+                    @dd($grades)
+                @endif
 
                 <tr>
                     <td>{{ $d->course->code }}</td>
@@ -145,11 +154,11 @@
                         @endif
                     </td>
                     <td align="center">
-                        @if($d->repeat==1 && stripos($d->evaluation['letter'], 'NI')===false)
+                        {{-- @if($d->repeat==1 && stripos($d->evaluation['letter'], 'NI')===false)
                             (R)
                         @else
                             &nbsp;
-                        @endif
+                        @endif --}}
                     </td>
                 </tr>
                 {{-- @endforeach --}}

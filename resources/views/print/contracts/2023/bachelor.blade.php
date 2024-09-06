@@ -218,7 +218,7 @@ strong {
 
     <p>
         <strong>5.1</strong> Programi i studimit, ka një kohëzgjatje normale prej 
-        {{ (strpos($student->studyProgram->name, 'Program 2-Vjeçar') !== false || strpos($student->studyProgram->name, 'Profili Mësues') !== false) ? '2 (dy)' : ((strpos($student->studyProgram->name, 'Integruar') !== false) ? '5 (pesë)' : '3 (tre)') }}
+        {{ (strpos($student->studyProgram->name, 'Program 2-Vjeçar') !== false || strpos($student->studyProgram->name, 'Profili Mësues') !== false) ? '2 (dy)' : ((strpos($student->studyProgram->name, 'Integruar') !== false) ? '5 (pesë)' : '3 (tre)') }} vite akademike,
         me kohë të plotë dhe realizohet me një total prej 
         {{ $student->studyProgram->ects_total }}
         kreditesh europiane ECTS, sipas planit

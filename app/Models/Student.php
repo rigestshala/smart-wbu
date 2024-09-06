@@ -16,6 +16,8 @@ use App\Models\StudentCourseRegistration;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Str;
+use App\Jobs\AddGoogleUserJob;
+use App\Jobs\AddUserToOngoingGoogleGroupJob;
 
 class Student extends Model
 {
@@ -39,6 +41,7 @@ class Student extends Model
         'gender',
         'photo',
         'birthdate',
+        'birthplace_zone',
         'birthplace_district',
         'birthplace_municipality',
         'birthplace_city',
@@ -62,6 +65,7 @@ class Student extends Model
         'home_phone',
 
         'address',
+        'address_zone',
         'address_city',
         'address_district',
         'address_municipality',
@@ -97,15 +101,16 @@ class Student extends Model
         static::creating(function ($student) {
             $student->email = $student->generate_email(Carbon::now()->year);
             $student->number = $student->generate_number();
-            if (app('env') == 'production') {
-                $student->addGoogleUser();
-                $student->addUserToOngoingGoogleGroup();
-            }
         });
 
         static::created(function($student){
             $student->createUser(); 
             SendStudentGmailAccountConfirmation::dispatch($student);
+
+            if (app('env') == 'production') {
+                AddGoogleUserJob::dispatch($student);
+                AddUserToOngoingGoogleGroupJob::dispatch($student);
+            }
         });
     }
 
@@ -386,7 +391,7 @@ class Student extends Model
             return '-';
         }
     
-        return $this->reg_date < '2023-09-11' ? 1 : 2;
+        return $this->reg_date < '2024-09-14' ? 1 : 2;
     }
 
     /**
@@ -398,8 +403,8 @@ class Student extends Model
             return '-';
         }
 
-        $startDate = $this->registration_round == 1 ? Carbon::create(2023, 8, 28) : Carbon::create(2023, 9, 20);
-        $endDate = $this->registration_round == 1 ? Carbon::create(2023, 9, 10) : Carbon::create(2023, 10, 3);
+        $startDate = $this->registration_round == 1 ? Carbon::create(2024, 8, 30) : Carbon::create(2024, 9, 28);
+        $endDate = $this->registration_round == 1 ? Carbon::create(2024, 9, 13) : Carbon::create(2024, 10, 7);
         
         $registrationDate = Carbon::parse($this->reg_date);
 
@@ -760,6 +765,20 @@ class Student extends Model
             return $this->marital_status ? 'Married' : 'Single';
         }
         return  $this->albanian_marital_status;
+    }
+
+    public function getTranslatedBirthplaceZoneAttribute() {
+        if (app()->getLocale() == 'en') {
+            return $this->birthplace_zone ? 'City' : 'Village';
+        }
+        return $this->birthplace_zone ? 'Qytet' : 'Fshat';
+    }
+
+    public function getTranslatedAddressZoneAttribute() {
+        if (app()->getLocale() == 'en') {
+            return $this->address_zone ? 'City' : 'Village';
+        }
+        return $this->address_zone ? 'Qytet' : 'Fshat';
     }
 
     public function getTranslatedDocumentTypeAttribute() {

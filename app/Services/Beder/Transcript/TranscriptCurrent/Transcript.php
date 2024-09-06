@@ -44,7 +44,7 @@ class Transcript
     }
 
     $hasOverten = $this->student->studyProgram->id === 8;
-    $backpage = resource_path("views/print/transcripts/backpages/templates/$backpage.pdf");
+    $backpage = view("print.transcripts.backpages.$backpage");
 
     ['text' => $controlNumber, 'order' => $controlOrder] = $this->getTranscriptControlNumber();
     $transcriptData = [
@@ -54,7 +54,7 @@ class Transcript
       'pages'   => $pageLayout,
       'student' => $student,
       'control_number' => $controlNumber,
-      'date_issued' => \Carbon\Carbon::now(),
+      'date_issued' => \Carbon\Carbon::now(), //\Carbon\Carbon::parse('2024-08-26'),
       'has_overten' => $hasOverten,
       'backpage' => $backpage,
     ];
@@ -75,33 +75,22 @@ class Transcript
                 'backpage' => $backpage,          
             ])->toJson(),
             'control_no_order' => $controlOrder,
+            'language' => app()->getLocale(),
         ]);
     }
     catch(\Exception $e){
       dd($e->getMessage() . ' ' . '- Contact IT Office');
     }
 
-    return $pdf->stream("Transcript_$this->key.pdf");
+    return $pdf->download("Transcript_$this->key.pdf");
   }
 
 
   private function getBackpage() {
-    $student = $this->student;
     $locale = app()->getLocale();
 
-    if($student->studyProgram->id === 8) return "master_eng_pro_$locale";
-
-    if($student->studyProgram->type === 'bachelor') return "bachelor_$locale";
-
-    if($student->studyProgram->type === 'master'){
-        if($student->studyProgram->master_type === 'science'){
-            return "master_sci_$locale";
-        }
-        else{
-            return "master_pro_$locale";
-        }
-    }
-    return null;
+    if($locale === 'en') return "backpage_en_new";
+    return "backpage_new";
   }
 
   private function getTranscriptControlNumber()

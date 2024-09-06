@@ -52,11 +52,11 @@
         <div class="flex-1 flex flex-col md:flex-row w-3/4">
             <div class="flex-1 mx-2">
                 <div class="p-1 bg-white flex flex-col md:flex-row gap-2">
-                    {{-- <span class="text-red-500 font-bold">*</span>
-                    <select id="location" name="location" class="block pl-3 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md">
-                        <option>Qytet</option>
-                        <option>Fshat</option>
-                    </select> --}}
+                    <span class="text-red-500 font-bold">*</span>
+                    <select id="birthplace_zone" name="birthplace_zone" class="block pl-3 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md">
+                        <option value="true" @selected(old('birthplace_zone') === 'true' || ($student->birthplace_zone === true))>Qytet</option>
+                        <option value="false" @selected(old('birthplace_zone') === 'false' || ($student->birthplace_zone === false))>Fshat</option>
+                    </select>
                     <span class="text-red-500 font-bold">*</span>
                     <x-input type="text" name="birthplace_district" placeholder="Rrethi"  id="birthplace_district"
                              :value="$student->birthplace_district"></x-input>

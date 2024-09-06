@@ -9,4 +9,6 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class StudentTranscript extends Model
 {
     use HasFactory, SoftDeletes;
+
+    public $dates = ['issue_date'];
 }

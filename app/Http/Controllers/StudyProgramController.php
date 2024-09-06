@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Course;
 use App\Models\CourseDefinitionVersion;
+use App\Models\CurriculaDefinitionVersion;
 use App\Models\StudyProgram;
 
 class StudyProgramController extends Controller
@@ -21,8 +22,10 @@ class StudyProgramController extends Controller
         return view('curricula.study_programs', compact('study_programs'));
     }
 
-    public function showCourses($lang, StudyProgram $studyProgram){
+    public function showCourses($lang, CurriculaVersion $studyProgram){ //StudyProgram $studyProgram){
 
+        dd($studyProgram);
+        $studyProgram = $studyProgram->studyProgram;
         $semester_count = $studyProgram->curricula->semesters;
         $semesters = range(1, $semester_count);
         $semesters[] = 0;
@@ -50,8 +53,9 @@ class StudyProgramController extends Controller
 
     }
 
-    public function showCourseHistory($lang, StudyProgram $studyProgram, CourseDefinitionVersion $courseVersion){
+    public function showCourseHistory($lang, CurriculaDefinitionVersion $curriculaDefinitionVersion, CourseDefinitionVersion $courseVersion){
 
+        $studyProgram = $curriculaDefinitionVersion->studyProgram;
         $courses = Course::where('version_id', $courseVersion->id)->whereHas('students')->orderByDesc('id')->limit(5)->get();
 
         return view('curricula.course_versions', compact('courses', 'courseVersion', 'studyProgram'));

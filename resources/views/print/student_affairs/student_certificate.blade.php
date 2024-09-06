@@ -191,12 +191,11 @@
             'department' =>\App::isLocale('en') ? $student->studyProgram->department->name_en : $student->studyProgram->department->name ,
             'study_program' => \App::isLocale('en') ? $student->studyProgram->name_en : $student->studyProgram->name,
             'study_program_ects' => $student->studyProgram->ects_total,
-            'academic_year' => app('currentAcademicYear')->name,
+            'academic_year' => '2023-2024',//app('currentAcademicYear')->name,
         ]) !!}
        
         <div class="sign">
-            {{-- <strong>Bismiljana Demaj</strong><br/> --}}
-            <strong>Gesjana Kaba</strong><br/>
+            <strong>Bismiljana Demaj</strong><br/>
             {{ Str::ucfirst( trans('certificate.office_employer_role') ) }}
         </div>
     </div>

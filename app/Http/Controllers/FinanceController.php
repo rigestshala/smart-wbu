@@ -198,7 +198,7 @@ class FinanceController extends Controller
     }
     
 
-    public function studentTranscript(Student $student)
+    public function studentTranscriptt(Student $student)
     {
         $url = 'https://obis.beder.edu.al/transcript-info-json?code=12jkdfioay8199epdjdsnufvdoiafu8wehugbncoi91r0913uyr09jIDAKJSHFlksdfjias892u31j9eo2idisklhfo819uedqincohd&student_no=' . $student->number;
 
@@ -230,5 +230,33 @@ class FinanceController extends Controller
         $lastSemester = Arr::collapse($lastSemester);
 
         return view('finance.students.transcript', compact('student', 'transcriptData', 'failedCourses', 'lastSemester'));
+    }
+
+    public function studentTranscript(Student $student)
+    {
+        
+        $transcriptData = (new \App\Pipelines\DetailedTranscriptPipeline)->run($student);
+
+        $failedCourses = $transcriptData
+            ->pluck('grades')
+            ->flatten(1)
+            ->groupBy('courseCode')
+            ->map(fn($grades) => $grades->sortByDesc('id')->first())
+            ->filter(fn($grade) => !$grade['evaluation']['passed']);
+        // $passingGrades = ['A', 'A-', 'B+', 'B', 'B-', 'C+', 'C', 'C-', 'D+', 'D', 'S'];
+
+        // $failedCourses = collect();
+
+        // foreach ($transcriptData as $semesterData) {
+        //     foreach ($semesterData['grades'] as $grade) {
+        //         if (!in_array($grade->grade_letter, $passingGrades)) {
+        //             $failedCourses->push($grade);
+        //         }
+        //     }
+        // }
+
+        $lastSemester = $transcriptData->values()->last();
+
+        return view('finance.students.transcript_new', compact('student', 'transcriptData', 'lastSemester', 'failedCourses'));
     }
 }

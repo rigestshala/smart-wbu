@@ -149,7 +149,7 @@ strong {
     <p>Bedër University College, administered by the Hafiz Ali Korça Foundation, with a tax identification number L72003451N, 
       approved by DCM no. 286, dated 06.04.2011 (amended), represented by Ms. Ornela KOLA, the administrator of 
       Bedër University College or the authorized person, Ms. Bismiljana Demaj (with ID no. J65314101D), per letter with 
-      prot. no. 222, dated 23.08.2023, having full legal capacity and authority to act, hereinafter referred to as the University College;</p>
+      prot. no. 201, dated 28.08.2024, having full legal capacity and authority to act, hereinafter referred to as the University College;</p>
 
     <p>and</p>
 
@@ -214,9 +214,8 @@ strong {
 
       <p>
         <strong>5.3</strong> 
-        The Student is required to fulfill all the obligations that enable graduation in the study program within
-        {{ (strpos($student->studyProgram->name, 'Program 2-Vjeçar') !== false || strpos($student->studyProgram->name, 'Profili Mësues') !== false) ? '4' : ((strpos($student->studyProgram->name, 'Integruar') !== false) ? '10' : '6') }}
-        years from the registration date.
+        The student is required to fulfill all obligations that allow graduation from the study program within the maximum duration of 
+        studies, in accordance with law no. 80/2015.
       </p>
 
       <p>

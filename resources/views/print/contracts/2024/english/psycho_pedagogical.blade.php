@@ -148,7 +148,7 @@ strong {
         Bedër University College, administered by the Hafiz Ali Korça Foundation, with a tax identification number L72003451N, 
         approved by DCM no. 286, dated 06.04.2011 (amended), represented by Ms. Ornela KOLA, the administrator of 
         Bedër University College or the authorized person, Ms. Bismiljana Demaj (with ID no. J65314101D), per letter with 
-        prot. no. 222, dated 23.08.2023, having full legal capacity and authority to act, hereinafter referred to as the University College;
+        prot. no. 201, dated 28.08.2024, having full legal capacity and authority to act, hereinafter referred to as the University College;
     </p>
   
     <p>and</p>

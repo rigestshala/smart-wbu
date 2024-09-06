@@ -54,13 +54,18 @@
             <div class="flex-1 ml-1 mr-2">
                 <div class="p-1 bg-white flex flex-col md:flex-row gap-2">
                     <span class="text-red-500 font-bold">*</span>
-                    <x-input type="text" name="birthplace_district" placeholder="District"  id="birthplace_district"
+                    <select id="birthplace_zone" name="birthplace_zone" class="block pl-3 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md">
+                        <option value="true" @selected(old('birthplace_zone') === 'true')>Qytet</option>
+                        <option value="false" @selected(old('birthplace_zone') === 'false')>Fshat</option>
+                    </select>
+                    <span class="text-red-500 font-bold">*</span>
+                    <x-input type="text" name="birthplace_district" placeholder="Rrethi"  id="birthplace_district"
                              :value="$application->birthplace_district"></x-input>
                     <span class="text-red-500 font-bold">*</span>
-                    <x-input type="text" name="birthplace_municipality" placeholder="Municipality"  id="birthplace_municipality"
+                    <x-input type="text" name="birthplace_municipality" placeholder="Bashkia"  id="birthplace_municipality"
                              :value="$application->birthplace_municipality"></x-input>
                     <span class="text-red-500 font-bold">*</span>
-                    <x-input type="text" name="birthplace_city" placeholder="City"  id="birthplace_city"
+                    <x-input type="text" name="birthplace_city" placeholder="Emri i qytetit / fshatit"  id="birthplace_city"
                              :value="$application->birthplace_city"></x-input>
                 </div>
             </div>

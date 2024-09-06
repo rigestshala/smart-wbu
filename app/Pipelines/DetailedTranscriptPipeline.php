@@ -64,7 +64,9 @@ class DetailedTranscriptPipeline extends Pipeline
     $codeChanges = collect(config('courses.code_changes'));
 
     return $grades->map( function($grade) use ($codeChanges, $grades) {
-      $code = $grade->course->course_code;
+      // $code = $grade->course->code;
+      $code = \App\Models\Course::find($grade->course_id)->code;
+
 
       if($codeChanges->has($code))
       {
@@ -83,6 +85,7 @@ class DetailedTranscriptPipeline extends Pipeline
 
   public function resolveRepeats( $grades )
   {
+    // TODO: use course version ids below
     $groupedByCourseCode =  $grades->groupBy('courseCode');
 
     $groupedByCourseCode->transform(function( $grades ){
@@ -115,36 +118,36 @@ class DetailedTranscriptPipeline extends Pipeline
 
   public function groupBySemesters( $grades )
   {
-    // dd($grades);
-    $normalGrades = $grades->pop('normal');
-    // $normalGrades = $grades['normal'];
+    $normalGrades = $grades->get('normal');
+    // $grades->pop('normal');
 
     $groupedBySemesterGrades = $normalGrades->groupBy('exam_session_id');
 
-    $allSemesters = $grades->union($groupedBySemesterGrades);
-
-    // dd($allSemesters);
-
+    // $allSemesters = $grades->union($groupedBySemesterGrades);
+    $allSemesters = collect(['transfers' => $grades->get('transfers')]);
+    
+    $allSemesters = $allSemesters->union($groupedBySemesterGrades);
+    
     return $allSemesters;
   }
 
   public function addSemesterAverages( $grades )
   {
-    // dd($grades);
-    return AverageCalculator::getGradeAverages( $grades , 'credit', ['overfour', 'overten'] );
+    $allSemesters = AverageCalculator::getGradeAverages( $grades->except('transfers') , 'ects', ['overfour', 'overten'] );
+    $transferSemester = AverageCalculator::getGradeAverages( $grades->only('transfers') , 'ects', ['overfour', 'overten'] );
+    return $transferSemester->union($allSemesters);
   }
 
   public function addSemesterInfo( $grades )
   {
-    dd($grades);
     return $grades->map( function($grades, $semester) {
       if($semester == 'transfers' )
       {
         $semesterInfo = new Semester();
         $semesterInfo->year = '';
-        $semesterInfo->name = 'Transfertat';
-        $semesterInfo->semester_name = 'Transfertat';
-        $semesterInfo->semester_name_en = 'Transfers';
+        $semesterInfo->name = 'Lëndët e Transferuara';
+        $semesterInfo->semester_name = 'Lëndët e Transferuara';
+        $semesterInfo->semester_name_en = 'Transfered Courses';
       }
       else {
         $semesterInfo = Semester::find($semester);

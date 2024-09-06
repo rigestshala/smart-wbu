@@ -29,6 +29,7 @@ class Admission extends Model
         'gender',
         'photo',
         'birthdate',
+        'birthplace_zone',
         'birthplace_district',
         'birthplace_municipality',
         'birthplace_city',
@@ -49,8 +50,10 @@ class Admission extends Model
         'mother_profession',
         'mother_current_occupation',
         'home_phone',
+        'legal_guardian_phone',
 
         'address',
+        'address_zone',
         'address_city',
         'address_district',
         'address_municipality',
@@ -82,6 +85,13 @@ class Admission extends Model
     //         (new \App\Services\GoogleService)->checkTokenValid();
     //     });        
     // }
+
+    protected static function booted()
+    {
+        static::created(function () {
+            dispatch(new \App\Jobs\RefreshGoogleTokenJob());
+        });
+    }
 
     public function languages(): \Illuminate\Database\Eloquent\Relations\HasMany
     {

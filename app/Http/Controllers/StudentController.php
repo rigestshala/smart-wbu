@@ -211,14 +211,14 @@ class StudentController extends Controller
 
 
     public function registrations(Request $request, $programId = null, $departmentId = null){
-        if (Gate::denies('department_head') && Gate::denies('dean_of_students') && Gate::denies('dean') && Gate::denies('chancellor')) {
+        if (Gate::denies('department_head') && Gate::denies('dean_of_students') && Gate::denies('dean') && Gate::denies('vice_rector') && Gate::denies('chancellor')) {
             abort(403);
         }
 
         $authUser = Auth::user();
         $currentYear = now()->year;
-        $query = Student::with('studyProgram')->where('reg_date', '>', "2023-08-01");
-        // $query = Student::with('studyProgram')->where('reg_date', '>', "$currentYear-08-01");
+        // $query = Student::with('studyProgram')->where('reg_date', '>', "2023-08-01");
+        $query = Student::with('studyProgram')->where('reg_date', '>', "$currentYear-08-01");
 
         $departments = collect();
         $programs = collect();
@@ -242,7 +242,7 @@ class StudentController extends Controller
                 $departments = Department::with('studyPrograms')->whereIn('id', $departmentIds)->get();
                 $programs = StudyProgram::active()->whereIn('id', $programIds)->orderBy('type')->get();
             }
-        } elseif ($authUser->is_chancellor || $authUser->is_dean_of_students) {
+        } elseif ($authUser->is_chancellor || $authUser->is_dean_of_students || $authUser->is_vice_rector) {
             $programs = StudyProgram::active()->orderBy('type')->get();
             $departments = Department::with('studyPrograms')->where('active', true)->get();
         }

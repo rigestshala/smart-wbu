@@ -92,6 +92,6 @@
         {!! $qr !!}
     </div>
     <div class="qrkey">{{ $key }}</div>
-    <div class="signature">Gesjana Kaba {{-- $user_fullname --}}</div>
+    <div class="signature">Bismiljana Demaj {{-- $user_fullname --}}</div>
     <div class="signature2">{{ trans('transcripts/current.other.head_of_office') }}</div>
 </div>

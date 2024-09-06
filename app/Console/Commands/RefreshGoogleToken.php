@@ -37,7 +37,7 @@ class RefreshGoogleToken extends Command
             
             if ($client->isAccessTokenExpired()) {
                 $message = 'Access token is expired. Please authenticate again using the link in the impersonate view.';
-                $this->sendErrorEmail($message);
+                $this->sendNotificationEmail($message);
 
                 $refreshToken = $client->getRefreshToken();
                 if ($refreshToken) {
@@ -45,7 +45,7 @@ class RefreshGoogleToken extends Command
                     if (isset($accessTokenResponse['error'])) {
                         $message = 'Failed to refresh token: ' . json_encode($accessTokenResponse);
                         $this->error($message);
-                        $this->sendErrorEmail($message);
+                        $this->sendNotificationEmail($message);
                         return 1; // Error code
                     } else {
                         $googleService->saveAccessToken($accessTokenResponse);
@@ -55,27 +55,29 @@ class RefreshGoogleToken extends Command
                 } else {
                     $message = 'No refresh token available.';
                     $this->error($message);
-                    $this->sendErrorEmail($message);
+                    $this->sendNotificationEmail($message);
                     return 1; // Error code
                 }
             } else {
-                $this->info('Google token is still valid.');
+                $message = 'Google token is still valid.';
+                $this->info($message);
+                $this->sendNotificationEmail($message);
                 return 0; // Success code
             }
         } catch (Exception $e) {
             $message = 'An error occurred: ' . $e->getMessage();
             $this->error($message);
-            $this->sendErrorEmail($message);
+            $this->sendNotificationEmail($message);
             return 1; // Error code
         }
     }
 
     /**
-     * Send error message email.
+     * Send notification email with the given message.
      *
      * @return void
      */
-    private function sendErrorEmail($message)
+    private function sendNotificationEmail($message)
     {
         Mail::mailer('bis')->to('emiraka@beder.edu.al')->send(new TokenRefreshNotification($message));
     }

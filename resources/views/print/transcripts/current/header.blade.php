@@ -3,7 +3,31 @@
         <td align="left"><strong>{{ trans('transcripts/current.top.control_no') }}:</strong> {{ $control_number }}</td>
         <td align="right" colspan="2">
             <strong>{{ trans('transcripts/current.top.date_issued') }}:</strong> 
-            {{ Str::ucfirst(\Carbon\Carbon::parse($date_issued)->locale(app()->getLocale())->isoFormat('DD-MMM-Y')) }}
+            @php
+                $monthMap = [
+                    'Jan' => 'Jan',
+                    'Feb' => 'Shk',
+                    'Mar' => 'Mar',
+                    'Apr' => 'Pri',
+                    'May' => 'Maj',
+                    'Jun' => 'Qer',
+                    'Jul' => 'Korr',
+                    'Aug' => 'Gush',
+                    'Sep' => 'Sht',
+                    'Oct' => 'Tet',
+                    'Nov' => 'Nën',
+                    'Dec' => 'Dhj',
+                ];
+
+                $dateIssued = $date_issued->format('d-M-Y');
+                if(app()->getLocale() == 'sq')
+                {
+                    foreach($monthMap as $k => $sq){
+                        $dateIssued = str_replace($k, $sq, $dateIssued);
+                    }
+                }
+            @endphp
+            {{ $dateIssued }}
         </td>
     </tr>
     <tr>

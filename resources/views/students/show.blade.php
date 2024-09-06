@@ -124,23 +124,23 @@
                                 <div>@svg('icons/pdf', 'h-6 w-6')</div>
                                 @if ($student->status === 'graduated')
                                   @if ($student->graduation->graduation_date < '2021-01-01')
-                                    <a href="https://bis.beder.edu.al/student_affairs?action=print_official_transcript_dkfoiauweroiqjofivsaoiojoqfq&lang=sh&student_id={{ $student->id }}" class="text-gray-600 font-normal text-sm hover:text-blue-500">Transcript - Shqip (Official)</a>
+                                    <a href="https://obis.beder.edu.al/student_affairs?action=print_official_transcript_dkfoiauweroiqjofivsaoiojoqfq&lang=sh&student_id={{ $student->id }}" class="text-gray-600 font-normal text-sm hover:text-blue-500">Transcript - Shqip (Official)</a>
                                   @else
                                     <a href="https://bis.staging.beder.edu.al/student/{{ $student->number }}/transcript_kalsdjfoiqwjfoiqjwfoskaflj/final/download/sq" class="text-gray-600 font-normal text-sm hover:text-blue-500">Transcript - Shqip (Official)</a>
                                   @endif
                                 @elseif ($student->status === 'terminated')
                                   @if ($student->termination->date < '2023-01-01')
-                                    <a href="https://bis.beder.edu.al/student_affairs?action=print_official_transcript_dkfoiauweroiqjofivsaoiojoqfq&lang=sh&student_id={{ $student->id }}" class="text-gray-600 font-normal text-sm hover:text-blue-500">Transcript - Shqip (Official)</a>
+                                    <a href="https://obis.beder.edu.al/student_affairs?action=print_official_transcript_dkfoiauweroiqjofivsaoiojoqfq&lang=sh&student_id={{ $student->id }}" class="text-gray-600 font-normal text-sm hover:text-blue-500">Transcript - Shqip (Official)</a>
                                   @else
                                     <a href="https://bis.staging.beder.edu.al/student/{{ $student->number }}/transcript_kalsdjfoiqwjfoiqjwfoskaflj/final/download/sq" class="text-gray-600 font-normal text-sm hover:text-blue-500">Transcript - Shqip (Official)</a>
                                   @endif
-                                @else
-                                  @if ($student->reg_date < '2021-01-01')
-                                    <a href="https://bis.beder.edu.al/student_affairs?action=print_official_transcript_dkfoiauweroiqjofivsaoiojoqfq&lang=sh&student_id={{ $student->id }}" class="text-gray-600 font-normal text-sm hover:text-blue-500">Transcript - Shqip (Official)</a>
-                                  @else
-                                    <a href="https://bis.staging.beder.edu.al/student/{{ $student->number }}/transcript_kalsdjfoiqwjfoiqjwfoskaflj/final/download/sq" class="text-gray-600 font-normal text-sm hover:text-blue-500">Transcript - Shqip (Official)</a>
-                                  @endif
-                                @endif
+                                @else --}}
+                                  {{-- @if ($student->reg_date < '2021-01-01')
+                                    <a href="https://obis.beder.edu.al/student_affairs?action=print_official_transcript_dkfoiauweroiqjofivsaoiojoqfq&lang=sh&student_id={{ $student->id }}" class="text-gray-600 font-normal text-sm hover:text-blue-500">Transcript - Shqip (Official)</a>
+                                  @else --}}
+                                    {{-- <a href="https://bis.staging.beder.edu.al/student/{{ $student->number }}/transcript_kalsdjfoiqwjfoiqjwfoskaflj/final/download/sq" class="text-gray-600 font-normal text-sm hover:text-blue-500">Transcript - Shqip (Official)</a> --}}
+                                  {{-- @endif --}}
+                                {{-- @endif
                             </div> --}}
                             <div class="flex items-center space-x-2 mb-2.5">
                                 <div>@svg('icons/pdf', 'h-6 w-6')</div>
@@ -178,24 +178,24 @@
                                 <div>@svg('icons/pdf', 'h-6 w-6')</div>
                                 @if ($student->status === 'graduated')
                                   @if ($student->graduation->graduation_date < '2021-01-01')
-                                    <a href="https://bis.beder.edu.al/student_affairs?action=print_official_transcript_dkfoiauweroiqjofivsaoiojoqfq&lang=en&student_id={{ $student->id }}" class="text-gray-600 font-normal text-sm hover:text-blue-500">Transcript - English (Official)</a>
+                                    <a href="https://obis.beder.edu.al/student_affairs?action=print_official_transcript_dkfoiauweroiqjofivsaoiojoqfq&lang=en&student_id={{ $student->id }}" class="text-gray-600 font-normal text-sm hover:text-blue-500">Transcript - English (Official)</a>
                                   @else
                                     <a href="https://bis.staging.beder.edu.al/student/{{ $student->number }}/transcript_kalsdjfoiqwjfoiqjwfoskaflj/final/download/en" class="text-gray-600 font-normal text-sm hover:text-blue-500">Transcript - English (Official)</a>
                                   @endif
                                 @elseif ($student->status === 'terminated')
                                   @if ($student->termination->date < '2023-01-01')
-                                    <a href="https://bis.beder.edu.al/student_affairs?action=print_official_transcript_dkfoiauweroiqjofivsaoiojoqfq&lang=en&student_id={{ $student->id }}" class="text-gray-600 font-normal text-sm hover:text-blue-500">Transcript - English (Official)</a>
+                                    <a href="https://obis.beder.edu.al/student_affairs?action=print_official_transcript_dkfoiauweroiqjofivsaoiojoqfq&lang=en&student_id={{ $student->id }}" class="text-gray-600 font-normal text-sm hover:text-blue-500">Transcript - English (Official)</a>
                                   @else
                                     <a href="https://bis.staging.beder.edu.al/student/{{ $student->number }}/transcript_kalsdjfoiqwjfoiqjwfoskaflj/final/download/en" class="text-gray-600 font-normal text-sm hover:text-blue-500">Transcript - English (Official)</a>
                                   @endif
-                                @else
-                                  @if ($student->reg_date < '2021-01-01')
-                                    <a href="https://bis.beder.edu.al/student_affairs?action=print_official_transcript_dkfoiauweroiqjofivsaoiojoqfq&lang=en&student_id={{ $student->id }}" class="text-gray-600 font-normal text-sm hover:text-blue-500">Transcript - English (Official)</a>
-                                  @else
-                                    <a href="https://bis.staging.beder.edu.al/student/{{ $student->number }}/transcript_kalsdjfoiqwjfoiqjwfoskaflj/final/download/en" class="text-gray-600 font-normal text-sm hover:text-blue-500">Transcript - English (Official)</a>
-                                  @endif
-                                @endif
-                            </div> --}}
+                                @else --}}
+                                  {{-- @if ($student->reg_date < '2021-01-01')
+                                    <a href="https://obis.beder.edu.al/student_affairs?action=print_official_transcript_dkfoiauweroiqjofivsaoiojoqfq&lang=en&student_id={{ $student->id }}" class="text-gray-600 font-normal text-sm hover:text-blue-500">Transcript - English (Official)</a>
+                                  @else --}}
+                                    {{-- <a href="https://bis.staging.beder.edu.al/student/{{ $student->number }}/transcript_kalsdjfoiqwjfoiqjwfoskaflj/final/download/en" class="text-gray-600 font-normal text-sm hover:text-blue-500">Transcript - English (Official)</a> --}}
+                                  {{-- @endif --}}
+                                {{-- @endif --}}
+                            {{-- </div> --}}
                             <div class="flex items-center space-x-2 mb-2.5">
                                 <div>@svg('icons/pdf', 'h-6 w-6')</div>
                                 <a href="{{ route('print.transcript', ['student' => $student, 'lang' => 'en']) }}" class="text-gray-600 font-normal text-sm hover:text-blue-500">Transcript - English</a>

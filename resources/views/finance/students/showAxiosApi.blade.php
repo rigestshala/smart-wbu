@@ -108,7 +108,7 @@
                             </div> --}}
                             <div class="flex flex-col sm:flex-row items-center mb-2">
                                 <p class="text-gray-700 font-medium text-sm w-full sm:w-1/2">Course Registration <span class="float-right pr-1 hidden sm:block">: </span></p>
-                                <p class="text-gray-600 text-sm w-full sm:w-1/2">{{ $studentData['course_registration'] ? 'Registered' : 'Not registered' }}</p>
+                                <p class="text-gray-600 text-sm w-full sm:w-1/2">Registered</p>
                             </div>
                             <div class="flex flex-col sm:flex-row items-center mb-2">
                                 <p class="text-gray-700 font-medium text-sm w-full sm:w-1/2">Account Status <span class="float-right pr-1 hidden sm:block">: </span></p>
@@ -355,10 +355,10 @@
     <script>
         function main(){
             return {   
-                student: {{ Js::from($student) }}, 
-                studentAccountStatus: {{ Js::from($student->user->active) }},
-                studentData: {{ Js::from($studentData) }},
-                currentYearFee: {{ Js::from($student->currentYearFee)}},
+                student: @json($student), 
+                studentAccountStatus: @json($student->user->active),
+                studentData: @json($studentData),
+                currentYearFee: @json($student->currentYearFee),
                 openModal: false,
                 loading: false,
                 async changeFinanceStatus() {

@@ -41,7 +41,6 @@ class TranscriptManager
 
     public static function getTranscriptDataAndType($student) {
         if(in_array($student->status, ['graduated', 'terminated'])){
-
             $newBisStarted = '2024-06-24';
             $dateLeftBeder = $student->graduation?->graduation_date ?: $student->termination?->termination_date;
             
@@ -53,7 +52,7 @@ class TranscriptManager
             }
             else {
                 $transcriptData = $student->transcripts()->orderByDesc('issue_date')->first()?->data;
-            }            
+            }
 
             if($transcriptData === null) throw new \Exception('student never got a transcript');
             
@@ -63,8 +62,12 @@ class TranscriptManager
                 'data' => self::parseArchivedTranscriptData($transcriptType, $transcriptData),
             ];
         }
-
+        
+        // $transcriptData = (new \App\Pipelines\FinalTranscriptPipeline)->run($student);
+        // dd($transcriptData);
         $transcriptData = (new \App\Pipelines\FinalTranscriptPipeline)->run($student);
+
+        // dd($transcriptData);
     
         return [
             'type' => 'current', 
@@ -80,21 +83,34 @@ class TranscriptManager
 
     private static function parseArchivedTranscriptData($type, $data){
         if($type === 'pre-reorganisation') return unserialize($data);
-        return json_decode(json_decode($data)->transcript ?? '', true);
+
+        $data = json_decode(json_decode($data)->transcript ?? '', true);
+
+        return collect($data)->mapWithKeys(function($semester, $name){
+            $semester['grades'] = collect($semester['grades'])->map(function($courseData) {
+                $courseId = $courseData['course']['course_id'] ?? $courseData['course']['id'];
+                $courseData['course'] = \App\Models\Course::find($courseId);
+                return (object) $courseData;
+            });
+            return [$name => $semester];
+        });
     }
 
     public static function getTranscriptQr($transcriptKey)
     {
         try {
+            // Generate a more beautiful and meaningful URI
+            $url = route('transcript.verify', ['transcriptKey' => urlencode($transcriptKey)]);
+
             // Generate QR code SVG
-            $qr = QrCode::format('svg')->size(90)->generate('https://bis.beder.edu.al/_vst?i=' . urlencode($transcriptKey));
+            $qr = QrCode::format('svg')->size(90)->generate($url);
 
             // Remove XML declaration
             $qr = \Str::after($qr, "\n");
 
             // Wrap SVG in HtmlString
             $qr = new HtmlString($qr);
-        
+            
             return $qr;
         } catch (\Exception $e) {
             // Log or handle the error appropriately

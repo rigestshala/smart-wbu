@@ -167,7 +167,7 @@ class FinalTranscriptPipeline extends Pipeline
         });
 
         return collect([
-            'transfers' => $grades['transfers'],
+            'transfers' =>  $grades['transfers'],
             'conditional' => $conditionalGrades,
             'normal' => $normalGrades,
         ]);

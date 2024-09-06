@@ -154,7 +154,7 @@ strong {
     <p>Kolegjit Universitar “Bedёr”, administruar nga Fondacioni “Hafiz Ali Korça”, me numër identifikimi të
         personit të tatueshëm L72003451N, e miratuar me VKM. nr. 286, datë 06.04.2011 (i ndryshuar), i përfaqësuar
         nga znj. Ornela KOLA, administrator i Kolegjit Universitar “Bedër” ose personi i autorizuar prej tij, znj.
-        Bismiljana Demaj (me nr. ID J65314101D), me shkresën nr. prot. 222, datë 23.08.2023, me zotёsi tё plotё
+        Bismiljana Demaj (me nr. ID J65314101D), me shkresën nr. prot. 201, datë 28.08.2024, me zotёsi tё plotё
         juridike dhe pёr tё vepruar, i cili kёtu e mё poshtё do tё quhet Kolegji Universitar;</p>
 
     <p>dhe</p>

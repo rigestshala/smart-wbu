@@ -151,7 +151,7 @@
             </tr>
             <tr>
                 <th>{{ trans('registration_form.village_city') }}</th>
-                <td>: {{ $student->birthplace_city }}</td>
+                <td>: {{ $student->translated_birthplace_zone }}</td>
             </tr>
             <tr>
                 <th>{{ trans('registration_form.id_number') }} / {{ trans('registration_form.document_type') }}</th>
@@ -159,7 +159,13 @@
             </tr>
             <tr>
                 <th>{{ trans('registration_form.citizenship') }}</th>
-                <td>: {{ app()->getLocale() === 'sq' ? $student->nationality->nationality_female_sh : $student->nationality->nationality }}</td>
+                <td>: 
+                    {{
+                        app()->getLocale() === 'sq' && $student->nationality->nationality_female_sh 
+                        ? $student->nationality->nationality_female_sh 
+                        : ($student->nationality->nationality ?? $student->nationality->name)
+                    }}
+                </td>
             </tr>
             <tr>
                 <th>{{ trans('registration_form.marital_status') }}</th>
@@ -180,7 +186,7 @@
             </tr>
             <tr>
                 <th>{{ trans('registration_form.village_city') }}</th>
-                <td>: {{ $student->address_city }}</td>
+                <td>: {{ $student->translated_address_zone }}</td>
             </tr>
             <tr>
                 <th>{{ trans('registration_form.phone') }}</th>
@@ -234,7 +240,11 @@
             </tr>
             <tr>
                 <th>{{ trans('registration_form.school_type') }}</th>
-                <td>: {{ ucfirst($student->highSchool?->school_type == 'public' ? "Publike" : "Private") }}</td>
+                @if (app()->getLocale() == 'sq')
+                    <td>: {{ ucfirst($student->highSchool?->school_type == 'public' ? "Publike" : "Private") }}</td>
+                @else
+                    <td>: {{ ucfirst($student->highSchool?->school_type == 'public' ? "Public" : "Private") }}</td>
+                @endif
             </tr>
             <tr>
                 <th>{{ trans('registration_form.city') }}</th>
@@ -291,7 +301,11 @@
                 @foreach ($student->languageInfo as $language)
                 <tr>
                     <th>{{ $loop->iteration }}. {{ $language->language->name }}</th>
-                    <td>: {{ $language->albanian_description }}</td>
+                    @if (app()->getLocale() == 'sq')
+                        <td>: {{ $language->albanian_description }}</td>
+                    @else
+                        <td>: {{ $language->english_description }}</td>
+                    @endif
                 </tr>
                 @endforeach
             @else

@@ -156,7 +156,7 @@ strong {
     <p> Kolegjit Universitar “Bedёr”, administruar nga Fondacioni “Hafiz Ali Korça”, me numër identifikimi të
         personit të tatueshëm L72003451N, e miratuar me VKM. nr. 286, datë 06.04.2011 (i ndryshuar), i përfaqësuar nga
         znj. Ornela KOLA, administrator i Kolegjit Universitar “Bedër” ose personi i autorizuar prej tij, znj. Bismiljana
-        Demaj (me nr. ID J65314101D), me shkresën nr. prot. 222, datë 23.08.2023, me zotёsi tё plotё juridike dhe pёr tё
+        Demaj (me nr. ID J65314101D), me shkresën nr. prot. 201, datë 28.08.2024, me zotёsi tё plotё juridike dhe pёr tё
         vepruar, i cili kёtu e mё poshtё do tё quhet Kolegji Universitar; </p>
 
     <p>dhe</p>
@@ -218,7 +218,7 @@ strong {
 
     <p>
         <strong>5.1</strong> Programi i studimit, ka një kohëzgjatje normale prej 
-        {{ (strpos($student->studyProgram->name, 'Program 2-Vjeçar') !== false || strpos($student->studyProgram->name, 'Profili Mësues') !== false) ? '2 (dy)' : ((strpos($student->studyProgram->name, 'Integruar') !== false) ? '5 (pesë)' : '3 (tre)') }}
+        {{ (strpos($student->studyProgram->name, 'Program 2-Vjeçar') !== false || strpos($student->studyProgram->name, 'Profili Mësues') !== false) ? '2 (dy)' : ((strpos($student->studyProgram->name, 'Integruar') !== false) ? '5 (pesë)' : '3 (tre)') }} vite akademike,
         me kohë të plotë dhe realizohet me një total prej 
         {{ $student->studyProgram->ects_total }}
         kreditesh europiane ECTS, sipas planit
@@ -228,9 +228,9 @@ strong {
         <p><strong>5.2</strong> Në përfundim të programit të studimit
         lëshohet diplomë <strong>{{ $student->studyProgram->name }}</strong>.</p>
 
-      <p><strong>5.3</strong> Studenti është i detyruar të përmbushë, brenda
-        {{ (strpos($student->studyProgram->name, 'Program 2-Vjeçar') !== false || strpos($student->studyProgram->name, 'Profili Mësues') !== false) ? '4' : ((strpos($student->studyProgram->name, 'Integruar') !== false) ? '10' : '6') }}
-        vitesh nga data e regjistrimit, të gjitha detyrimet që i mundësojnë diplomimin në programin e studimit.
+      <p><strong>5.3</strong> 
+        Studenti eshte i detyruar te permbushe te gjitha detyrimet qe i mundesojne diplomimin ne programin e studimit, 
+        brenda kohëzgjatjes maksimale te studimeve konform ligjit nr. 80/2015.
       </p>
 
       <p><strong>5.4</strong> Viti akademik organizohet në dy semestra, të përbëra nga 16 javë. Në raste të nevojshme,
@@ -536,8 +536,6 @@ strong {
               Statut dhe në ligjin për arsimin e lartë dhe kërkimin shkencor në institucionet e arsimit të lartë
               në Republikën e Shqipërisë, nuk konsiderohet ndryshim i kushteve të kontratës.
             </p>
-
-            <br />
 
             {{-- <p text-align="justify"><strong>Kolegji Universitar “Bedër”</strong> përfaqësuar nga znj. Bismiljana Demaj me autorizim të posaçëm nga
               Administratori i Institucionit:</p><br> --}}

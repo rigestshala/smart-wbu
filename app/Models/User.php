@@ -128,6 +128,9 @@ class User extends Authenticatable
     public function getIsDeanOfStudentsAttribute(){
         return $this->hasRoles(['dean_of_students']);
     }
+    public function getIsViceRectorAttribute(){
+        return $this->hasRoles(['vice_rector']);
+    }
 
 
     /**
