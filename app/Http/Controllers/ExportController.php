@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Exports\FinanceReportExport;
 use App\Exports\StudentCardApplicationsExport;
 use App\Exports\StudentRegistrationsExport;
+use App\Jobs\ExportFinanceReport;
 use Maatwebsite\Excel\Facades\Excel;
 
 class ExportController extends Controller
@@ -18,6 +20,13 @@ class ExportController extends Controller
         $currentDate = now()->format('d_m_Y');
         $fileName = "student_registrations_{$currentDate}.xlsx";
         return Excel::download(new StudentRegistrationsExport, $fileName);
+    }
+
+
+    public function export_finance_report() 
+    {
+        ExportFinanceReport::dispatch();
+        return view('finance.students.index')->with('status', ['type' => 'success', 'title' => 'Export job has been dispatched!']);
     }
 
 }
