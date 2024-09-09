@@ -171,7 +171,7 @@
                     </a>
                 @endcan
 
-                @can('finance')
+                @canany(['finance', 'chancellor'])
                     <a href="{{ url('finance/students?query=&filters=status:ongoing') }}"
                         class="{{ request()->routeIs('finance.students*') ?
                         'text-gray-300 bg-slate-800 hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-lg':
@@ -627,7 +627,7 @@
                 </div>
                 @endcan --}}
 
-                @can('finance')
+                @canany(['finance', 'chancellor'])
                     <a href="{{ url('finance/students?query=&filters=status:ongoing') }} "
                         class="{{ request()->routeIs('finance.students*') ?
                         'text-white bg-slate-800 border border-transparent hover:cursor-pointer group flex items-center px-2 py-2 text-sm font-medium rounded-lg' :

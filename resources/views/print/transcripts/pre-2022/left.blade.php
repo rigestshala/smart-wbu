@@ -13,11 +13,13 @@
                 <td style="padding-left:0.9mm;">{{ $student->number }}</td>
             </tr>
 
+            @if ($student->study_program_id != 45) {{-- Not Psiko Pedagogical Formation --}}
             <tr>
                 <td align="left" valign="top" style="width:24mm;font-weight:bold;">{{ __('transcripts/pre-reorganisation.generalities.matriculation_no') }}</td>
                 <td valign="top" style="width:0.3mm;font-weight:bold;">:</td>
                 <td style="padding-left:0.9mm;">{{ $student->matriculation_number }}</td>
             </tr>
+            @endif
 
             <tr>
                 <td align="left" valign="top" style="width:24mm;font-weight:bold;">{{ __('transcripts/pre-reorganisation.generalities.birthdate') }}</td>

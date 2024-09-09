@@ -37,14 +37,14 @@
       height:15mm;
   /*    border:0.5mm solid red;*/
       padding-top:113.9mm;
-      padding-left:13.7mm;
+      padding-left:7.1mm;
       padding-right:2mm;
       padding-bottom:0.5mm;
   }
   
   .qrkey {
       font-size:8pt;
-      padding-left:11.1mm;
+      padding-left:5.1mm;
       padding-right:2mm;
       font-family:consolas;
   

@@ -234,8 +234,12 @@ class FinanceController extends Controller
 
     public function studentTranscript(Student $student)
     {
-        
-        $transcriptData = (new \App\Pipelines\DetailedTranscriptPipeline)->run($student);
+        $transcriptData = (new \App\Pipelines\DetailedTranscriptPipeline)->run($student)->sortKeys();
+
+        $transfers = $transcriptData->pull('transfers');
+        $transcriptData = $transcriptData->prepend($transfers, 'transfers');
+
+        // dd($transcriptData[61]);
 
         $failedCourses = $transcriptData
             ->pluck('grades')
@@ -243,17 +247,7 @@ class FinanceController extends Controller
             ->groupBy('courseCode')
             ->map(fn($grades) => $grades->sortByDesc('id')->first())
             ->filter(fn($grade) => !$grade['evaluation']['passed']);
-        // $passingGrades = ['A', 'A-', 'B+', 'B', 'B-', 'C+', 'C', 'C-', 'D+', 'D', 'S'];
 
-        // $failedCourses = collect();
-
-        // foreach ($transcriptData as $semesterData) {
-        //     foreach ($semesterData['grades'] as $grade) {
-        //         if (!in_array($grade->grade_letter, $passingGrades)) {
-        //             $failedCourses->push($grade);
-        //         }
-        //     }
-        // }
 
         $lastSemester = $transcriptData->values()->last();
 

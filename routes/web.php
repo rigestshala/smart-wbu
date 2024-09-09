@@ -278,6 +278,7 @@ Route::get('google', function (GoogleService $googleService) {
 include( base_path('./routes/print.php') );
 
 Route::get('transcript/{student}/{lang}',[StudentTranscriptController::class, 'index'])->where('lang', 'sq|en')->name('print.transcript');
+Route::get('unofficial-transcript/{student}/{lang}',[StudentTranscriptController::class, 'unofficial'])->where('lang', 'sq|en')->name('print.transcript.unofficial');
 // Route::get('transcript/{student}/{lang}', function(App\Models\Student $student, $lang){
 //   App::setLocale($lang);
 

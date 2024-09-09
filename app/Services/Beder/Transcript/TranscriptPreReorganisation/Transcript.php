@@ -44,8 +44,13 @@ class Transcript
 
     $hasOverten = $this->student->studyProgram->id === 8;
     $backpage = resource_path("views/print/transcripts/backpages/templates/$backpage.pdf");
-
+    
     ['text' => $controlNumber, 'order' => $controlOrder] = $this->getTranscriptControlNumber();
+
+    if (\Route::currentRouteName() === 'print.transcript.unofficial') {
+      $controlNumber = 'unofficial';
+    }
+
     $transcriptData = [
       'key'     => $this->key,
       'qr'      => TranscriptManager::getTranscriptQr($this->key),
@@ -57,30 +62,33 @@ class Transcript
       'has_overten' => $hasOverten,
       'backpage' => $backpage,
     ];
-
+    
     try{
       $pdf = PDF::loadView('print.transcripts.pre-2022.main', $transcriptData, [], $config);
       
-      \DB::table('student_transcripts')
-        ->insert([
+      if (\Route::currentRouteName() !== 'print.transcript.unofficial') {
+        \DB::table('student_transcripts')
+          ->insert([
             'transcript_key' => $transcriptData['key'],
             'control_number' => $transcriptData['control_number'],
             'student_id' => $student->id,
             'issue_date' => $transcriptData['date_issued'],
             'data' => collect([
-                'student' => $student->toJson(),
-                'transcript' => collect($this->transcriptData)->toJson(),
-                'has_overten' => $hasOverten,
-                'backpage' => $backpage,          
+              'student' => $student->toJson(),
+              'transcript' => collect($this->transcriptData)->toJson(),
+              'has_overten' => $hasOverten,
+              'backpage' => $backpage,          
             ])->toJson(),
             'control_no_order' => $controlOrder,
+            'language' => app()->getLocale(),
         ]);
+      }
     }
     catch(\Exception $e){
       echo $e->getMessage() . ' ' . '- Contact IT Office';
     }
 
-    return $pdf->stream("Transcript_$this->key.pdf");
+    return $pdf->download("Transcript_$this->key.pdf");
   }
 
 

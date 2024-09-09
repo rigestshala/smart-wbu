@@ -29,6 +29,12 @@ class StudentTranscriptController extends Controller
         }
     }
 
+    public function unofficial(Student $student, $lang)
+    {
+        app()->setLocale($lang);
+        return TranscriptManager::getTranscriptPdf($student);
+    }
+
     public function redirectOldTranscript(Request $request)
     {
         // Retrieve the old transcriptKey from the query string

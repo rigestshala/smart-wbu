@@ -68,7 +68,8 @@
         <table class="min-w-full divide-y divide-gray-300">
           @foreach ($transcriptData as $data)
           @if(count($data) === 0) @continue @endif
-          <!-- {{-- @dd($data) --}} -->
+          @if($data['grades']->isEmpty()) @continue @endif
+          {{-- @dd($data) --}}
           <thead class="bg-gray-50">
             <tr>
               <th colspan="5" class="border-b py-2 pl-5 bg-yellow-100 text-left text-gray-800 font-semibold">{{ $data['semester']->name }} {{ $data['semester']->academicYear?->name }}</th>
@@ -103,6 +104,7 @@
                   <td class="px-3 py-2 text-sm text-gray-500">{{ $grade->grade_point }}</td>
                   <td class="py-2 px-6 sm:px-3 text-center bg-slate-200 text-sm border-b border-gray-100 font-medium">
                     {{ $grade->grade_letter }}
+                    @if ($grade->repeat)(R)@endif
                   </td>
                 </tr>
               @endforeach
@@ -162,7 +164,7 @@
               <th scope="col" class="hidden px-3 py-3.5 text-center text-sm font-semibold text-gray-900 lg:table-cell">ECTS Attempted</th>
               <th scope="col" class="hidden px-3 py-3.5 text-center text-sm font-semibold text-gray-900 sm:table-cell">ECTS Completed</th>
               <th scope="col" class="px-3 py-3.5 text-center text-sm font-semibold text-gray-900">Points</th>
-              <th scope="col" class="text-center text-sm font-medium">GPA</th>
+              <th scope="col" class="text-center text-sm font-medium">CGPA</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-gray-200 bg-white">
@@ -170,10 +172,10 @@
               <td class="w-full max-w-0 py-2 pl-4 text-sm font-medium text-gray-900 sm:w-auto sm:max-w-none sm:pl-6">
                 Total Institution
                 <dl class="font-normal lg:hidden">
-                  <dt class="sr-only">Credit Attempted</dt>
-                  <dd class="mt-1 truncate text-gray-700">Credit Attempted: {{  $lastSemester['totals']['cummulative']['attempted_credit'] }}</dd>
-                  <dt class="sr-only sm:hidden">Credit Completed</dt>
-                  <dd class="mt-1 truncate text-gray-500 sm:hidden">Credit Completed: {{  $lastSemester['totals']['cummulative']['completed_credit'] }}</dd>
+                  <dt class="sr-only">ECTS Attempted</dt>
+                  <dd class="mt-1 truncate text-gray-700">ECTS Attempted: {{  $lastSemester['totals']['cummulative']['attempted_ects'] }}</dd>
+                  <dt class="sr-only sm:hidden">ECTS Completed</dt>
+                  <dd class="mt-1 truncate text-gray-500 sm:hidden">ECTS Completed: {{  $lastSemester['totals']['cummulative']['completed_ects'] }}</dd>
                 </dl>
               </td>
               <td class="hidden px-3 py-2 text-sm text-center text-gray-500 lg:table-cell">{{ $lastSemester['totals']['cummulative']['attempted_credit'] }}</td>
@@ -186,14 +188,15 @@
               </td>
             </tr>
             
-              <tr>
+            {{-- @if ($transcriptData['transfers']['grades']->isNotEmpty()) --}}
+            <tr>
               <td class="w-full max-w-0 py-2 pl-4 pr-3 text-sm font-medium text-gray-900 sm:w-auto sm:max-w-none sm:pl-6">
                 Total Transfer
                 <dl class="font-normal lg:hidden">
-                  <dt class="sr-only">Credit Attempted</dt>
-                  <dd class="mt-1 truncate text-gray-700">Credit Attempted: {{ $transcriptData['transfers']['totals']['cummulative']['attempted_credit'] }}</dd>
-                  <dt class="sr-only sm:hidden">Credit Completed</dt>
-                  <dd class="mt-1 truncate text-gray-500 sm:hidden">Credit Completed: {{ $transcriptData['transfers']['totals']['cummulative']['completed_credit'] }}</dd>
+                  <dt class="sr-only">ECTS Attempted</dt>
+                  <dd class="mt-1 truncate text-gray-700">ECTS Attempted: {{ $transcriptData['transfers']['totals']['cummulative']['attempted_ects'] }}</dd>
+                  <dt class="sr-only sm:hidden">ECTS Completed</dt>
+                  <dd class="mt-1 truncate text-gray-500 sm:hidden">ECTS Completed: {{ $transcriptData['transfers']['totals']['cummulative']['completed_ects'] }}</dd>
                 </dl>
               </td>
               <td class="hidden px-3 py-2 text-sm text-center text-gray-500 lg:table-cell">{{ $transcriptData['transfers']['totals']['cummulative']['attempted_credit'] }}</td>
@@ -205,14 +208,15 @@
               {{ round($transcriptData['transfers']['totals']['cummulative']['average_completed_overfour'], 2) }}
               </td>
             </tr>
+            {{-- @endif --}}
             <tr>
               <td class="w-full max-w-0 py-2 pl-4 pr-3 text-sm font-medium text-gray-900 sm:w-auto sm:max-w-none sm:pl-6">
                 Overall
                 <dl class="font-normal lg:hidden">
-                  <dt class="sr-only">Credit Attempted</dt>
-                  <dd class="mt-1 truncate text-gray-700">Credit Attempted: {{ $lastSemester['totals']['cummulative']['attempted_credit'] }}</dd>
-                  <dt class="sr-only sm:hidden">Credit Completed</dt>
-                  <dd class="mt-1 truncate text-gray-500 sm:hidden">Credit Completed: {{ $lastSemester['totals']['cummulative']['completed_credit'] }}</dd>
+                  <dt class="sr-only">ECTS Attempted</dt>
+                  <dd class="mt-1 truncate text-gray-700">ECTS Attempted: {{ $lastSemester['totals']['cummulative']['attempted_ects'] }}</dd>
+                  <dt class="sr-only sm:hidden">ECTS Completed</dt>
+                  <dd class="mt-1 truncate text-gray-500 sm:hidden">ECTS Completed: {{ $lastSemester['totals']['cummulative']['completed_ects'] }}</dd>
                 </dl>
               </td>
               <td class="hidden px-3 py-2 text-sm text-center text-gray-500 lg:table-cell">{{ $transcriptData['transfers']['totals']['cummulative']['attempted_credit'] + $lastSemester['totals']['cummulative']['attempted_credit'] }}</td>
@@ -221,14 +225,21 @@
               <td class="hidden px-3 py-2 text-sm text-center text-gray-500 sm:table-cell">{{ $transcriptData['transfers']['totals']['cummulative']['completed_ects'] + $lastSemester['totals']['cummulative']['completed_ects'] }}</td>
               <td class="px-3 py-2 text-sm text-center text-gray-500">{{ $lastSemester['totals']['cummulative']['completed_overfour']  + $transcriptData['transfers']['totals']['cummulative']['completed_overfour'] }}</td>
               <td class="py-2 px-6 sm:px-3 text-center bg-slate-200 text-sm border-b border-gray-100 font-medium">
-                {{ round(
-                  (
-                    $lastSemester['totals']['cummulative']['completed_overfour'] +  $transcriptData['transfers']['totals']['cummulative']['completed_overfour']
-                  )
-                  / 
-                  (
-                    $transcriptData['transfers']['totals']['cummulative']['completed_ects'] + $lastSemester['totals']['cummulative']['completed_ects'] 
-                  ), 2) }}
+                @if(($transcriptData['transfers']['totals']['cummulative']['completed_ects'] + $lastSemester['totals']['cummulative']['completed_ects']) != 0)
+                  {{ round(
+                    (
+                      $lastSemester['totals']['cummulative']['completed_overfour'] + 
+                      $transcriptData['transfers']['totals']['cummulative']['completed_overfour']
+                    )
+                    /
+                    (
+                      $transcriptData['transfers']['totals']['cummulative']['completed_ects'] + 
+                      $lastSemester['totals']['cummulative']['completed_ects']
+                    ), 2) 
+                  }}
+                @else
+                  0
+                @endif
               </td>
             </tr>
           </tbody>

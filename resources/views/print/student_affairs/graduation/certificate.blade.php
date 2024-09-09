@@ -176,7 +176,7 @@ div.sign strong {
         <tr>
             <td width="50%;">
                 <div class="sign">
-                    <strong>Gesjana KABA</strong><br/>
+                    <strong>Bismiljana DEMAJ</strong><br/>
                     {{ trans('graduation_certificate.office_employer_role') }}
                 </div>
             </td>

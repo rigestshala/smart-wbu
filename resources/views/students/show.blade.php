@@ -148,6 +148,10 @@
                             </div>
                             <div class="flex items-center space-x-2 mb-2.5">
                                 <div>@svg('icons/pdf', 'h-6 w-6')</div>
+                                <a href="{{ route('print.transcript.unofficial', ['student' => $student, 'lang' => 'sq']) }}" class="text-gray-600 font-normal text-sm hover:text-blue-500">Transcript - Shqip (Unofficial)</a>
+                            </div>
+                            <div class="flex items-center space-x-2 mb-2.5">
+                                <div>@svg('icons/pdf', 'h-6 w-6')</div>
                                 <a class="text-gray-600 font-normal text-sm hover:text-blue-500 hover:cursor-pointer" target="blank"
                                   @if ($student->status === 'graduated' || $student->status === 'terminated')
                                     x-on:click="showErrorModal('This student cannot have student certificate, </br> because the student has either <strong>graduated</strong> or <strong>terminated</strong> status.')" 
@@ -158,10 +162,10 @@
                                   Student Certificate - Shqip
                                 </a>
                             </div>
-                            <div class="flex items-center space-x-2 mb-2.5">
+                            {{-- <div class="flex items-center space-x-2 mb-2.5">
                               <div>@svg('icons/pdf', 'h-6 w-6')</div>
                               <a href="{{ route('print.progressReport', $student->id) }}" target="blank" class="text-gray-600 font-normal text-sm hover:text-blue-500">Progress Report</a>
-                          </div>
+                          </div> --}}
                         </div>
 
                     
@@ -199,6 +203,10 @@
                             <div class="flex items-center space-x-2 mb-2.5">
                                 <div>@svg('icons/pdf', 'h-6 w-6')</div>
                                 <a href="{{ route('print.transcript', ['student' => $student, 'lang' => 'en']) }}" class="text-gray-600 font-normal text-sm hover:text-blue-500">Transcript - English</a>
+                            </div>
+                            <div class="flex items-center space-x-2 mb-2.5">
+                              <div>@svg('icons/pdf', 'h-6 w-6')</div>
+                              <a href="{{ route('print.transcript.unofficial', ['student' => $student, 'lang' => 'en']) }}" class="text-gray-600 font-normal text-sm hover:text-blue-500">Transcript - English (Unofficial)</a>
                             </div>
                             <div class="flex items-center space-x-2 mb-2.5">
                                 <div>@svg('icons/pdf', 'h-6 w-6')</div>
