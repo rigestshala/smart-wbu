@@ -329,6 +329,7 @@ Route::get('program/{program}/diplomas-register/export', [ExportRegistersControl
 Route::get('program/{program}/basic-register/export', [ExportRegistersController::class, 'export_basic_register'])->name('export.basic.register');
 Route::get('program/{program}/achievements-register/export', [ExportRegistersController::class, 'export_achievements_register'])->name('export.basic.register');
 Route::get('/export-finance-report', [ExportController::class, 'export_finance_report'])->name('export.finance.report');
+Route::get('/export/{programType}/students', [ExportController::class, 'export_students'])->name('export.students');
 
 
 

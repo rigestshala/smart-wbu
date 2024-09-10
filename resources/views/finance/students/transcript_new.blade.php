@@ -2,7 +2,12 @@
   <div>
     <div class="sm:flex sm:items-center">
       <div class="sm:flex-auto">
-        <h1 class="text-xl font-semibold text-gray-900">{{ $student->fullname }} transcript</h1>
+        @cannot('student_affairs')
+          <h1 class="text-xl font-semibold text-gray-900">{{ $student->fullname }} transcript</h1>
+        @endcannot
+        @can('student_affairs')
+          <a href="{{ route('student.show', $student->id) }}" class="text-xl font-semibold text-blue-600 hover:underline hover:text-blue-500">{{ $student->fullname }}</a>
+        @endcan
         <p class="text-sm text-gray-700">A list of all student courses including their code, name, ects and grade.</p>
       </div>
       <div class="sm:mt-0 sm:ml-16 sm:flex-none">

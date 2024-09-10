@@ -251,6 +251,21 @@ class Personnel extends Model
         return !$activeAppointments->isEmpty();
     }
 
+    /**
+     * Check if the personnel is a lecturer or assistant based on active appointments.
+     *
+     * @return bool
+     */
+    public function getIsHeadOfCurriculumAttribute()
+    {
+        $activeAppointments = $this->appointments()
+            ->active()
+            ->where('school_unit_id', 7)
+            ->get();
+
+        return !$activeAppointments->isEmpty();
+    }
+
     public function getIsAdvisorAttribute(){
         return $this->students()->where('status', 'ongoing')->exists();
     }

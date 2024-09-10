@@ -15,7 +15,6 @@ class FinanceReportExport implements FromCollection, WithHeadings
     public function collection()
     {
         $students = Student::query()
-            ->whereNull('deleted_at')
             ->where('status', 'ongoing')
             ->orderBy('number')
             ->get();

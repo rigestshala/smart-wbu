@@ -131,6 +131,9 @@ class User extends Authenticatable
     public function getIsViceRectorAttribute(){
         return $this->hasRoles(['vice_rector']);
     }
+    public function getIsHeadOfCurriculumAttribute(){
+        return $this->person?->is_head_of_curriculum;
+    }
 
 
     /**
