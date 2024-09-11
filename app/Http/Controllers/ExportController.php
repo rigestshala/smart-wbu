@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Exports\StudentCardApplicationsExport;
 use App\Exports\StudentRegistrationsExport;
-use App\Exports\StudentsExport;
+use App\Jobs\ExportStudentsJob;
 use App\Jobs\ExportFinanceReport;
 use Maatwebsite\Excel\Facades\Excel;
 use Illuminate\Support\Facades\Gate;
@@ -36,7 +36,7 @@ class ExportController extends Controller
             abort(403);
         }
         ExportFinanceReport::dispatch();
-        return view('finance.students.index')->with('status', ['type' => 'success', 'title' => 'Export job has been dispatched!']);
+        return view('finance.students.index')->with('status', ['type' => 'success', 'title' => 'Export started!']);
     }
 
     public function export_students($programType) 
@@ -44,9 +44,10 @@ class ExportController extends Controller
         if (Gate::denies('student_affairs')) {
             abort(403);
         }
-        $currentDate = now()->format('d_m_Y');
-        $fileName = "{$programType}_students_{$currentDate}.xlsx";
-        return Excel::download(new StudentsExport($programType), $fileName);
+
+        ExportStudentsJob::dispatch($programType);
+
+        return redirect()->back()->with('status', ['type' => 'success', 'title' => 'Export started. Please wait for the download link.']);
     }
 
 }

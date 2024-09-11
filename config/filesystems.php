@@ -1,3 +1,4 @@
+
 <?php
 
 return [
@@ -42,6 +43,13 @@ return [
             'url' => env('APP_URL').'/storage',
             'visibility' => 'public',
             'throw' => false,
+        ],
+
+        'student_affairs' => [
+            'driver' => 'local',
+            'root' => storage_path('app/student_affairs'),
+            'url' => env('APP_URL') . '/storage/student_affairs',
+            'visibility' => 'public',
         ],
 
         's3' => [

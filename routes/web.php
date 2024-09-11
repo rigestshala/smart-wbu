@@ -50,6 +50,7 @@ use App\Http\Controllers\Personnel\StudentAffairs\CourseUnblock as CourseUnblock
 use App\Http\Controllers\DiplomaController;
 use App\Http\Controllers\ExportController;
 use App\Http\Controllers\ExportRegistersController;
+use App\Http\Controllers\FileController;
 use App\Http\Controllers\Personnel\Advisor\IndexController;
 use App\Http\Controllers\StudentCurriculumController;
 use App\Http\Controllers\StudentExamGradeController;
@@ -332,8 +333,11 @@ Route::get('/export-finance-report', [ExportController::class, 'export_finance_r
 Route::get('/export/{programType}/students', [ExportController::class, 'export_students'])->name('export.students');
 
 
-
-
+Route::prefix('student-affairs')->group(function () {
+  Route::get('/files', [FileController::class, 'index'])->name('files.index');
+  Route::get('/download/{filename}', [FileController::class, 'download'])->name('files.download');
+  Route::delete('/delete/{filename}', [FileController::class, 'delete'])->name('files.delete');
+});
 
 
 Route::get('/authors', function() {print("Proudly built by: <ul><li>Elsid Miraka <strong>(Project Manager/Lead Developer)</strong></li><li>Rigest Shala <strong>(Junior Developer)</strong></li><li>Filan Fisteku <strong>(Junior Developer)</strong></li>");});
