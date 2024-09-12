@@ -33,7 +33,7 @@ class ExportStudentsJob implements ShouldQueue
      */
     public function handle()
     {
-        $fileName = $this->programType .'students_'. '_' . now()->format('d_m_Y') . '.xlsx';
+        $fileName = $this->programType .'_students_' . now()->format('d_m_Y') . '.xlsx';
 
         // Excel::store(new StudentsExport($this->programType), $fileName, 'public');
 

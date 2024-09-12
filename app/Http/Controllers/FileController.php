@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Response;
 
 class FileController extends Controller
 {
@@ -24,8 +25,14 @@ class FileController extends Controller
             abort(403);
         }
 
-        if (Storage::disk('student_affairs')->exists($filename)) {
-            return Storage::disk('student_affairs')->download($filename);
+        $filePath = storage_path('app/student_affairs/' . $filename);
+
+        if (file_exists($filePath)) {
+            // Clear any previous output buffer
+            ob_end_clean();
+    
+            // Create the response and download the file
+            return Response::download($filePath, $filename);
         }
 
         abort(404, 'File not found.');

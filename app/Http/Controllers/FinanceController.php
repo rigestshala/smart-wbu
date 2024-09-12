@@ -8,6 +8,7 @@ use App\Models\Student;
 use Illuminate\Support\Str;
 use Illuminate\Http\Request;
 use GuzzleHttp\Client;
+use App\Services\Beder\TranscriptManager;
 
 class FinanceController extends Controller
 {
@@ -235,6 +236,8 @@ class FinanceController extends Controller
     public function studentTranscript(Student $student)
     {
         $transcriptData = (new \App\Pipelines\DetailedTranscriptPipeline)->run($student)->sortKeys();
+        // $transcriptData = TranscriptManager::getTranscript($student);
+        // dd($transcriptData);
 
         $transfers = $transcriptData->pull('transfers');
         $transcriptData = $transcriptData->prepend($transfers, 'transfers');
