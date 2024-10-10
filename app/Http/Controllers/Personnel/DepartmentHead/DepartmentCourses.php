@@ -34,7 +34,7 @@ class DepartmentCourses extends Controller
         $semesterCourses = Course::query()
             ->where('semester_id', app('currentSemester')->id)
             ->where('department_id', $departmentId)
-            ->has('students')
+            // ->has('students')
             ->orderBy('code', 'asc')
             ->get();
 

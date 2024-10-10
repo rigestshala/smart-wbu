@@ -10,16 +10,17 @@ class TranscriptLayoutPageSemester
             // ['semester_id' => $semester_id, 'course' => $courses, 'totals' => $totals, 'name' => $name, 
             // 'name_sh' => $name_sh, 'year' => $year, 'general_total' => $general_total,] = $entry;
             extract($entry);
-            $grades = collect($courses)->flatten(1);
+            // $grades = collect($courses)->flatten(1);
             // $grades = $grades->merge($grades)->merge($grades);
             // dd($grades);
+            // if($semester->name !== 'Lëndët e Transferuara') dd($semester);
             return [
                 'height'        => self::getSemesterHeight($grades),
-                'semester'      => $year . ' / ' . (app()->getLocale() == 'sq' ? $name_sh : $name),
-                'semesterId'    => $semester_id,
+                'semester'      => $semester?->academicYear?->name . ' / ' . $semester->name, //(app()->getLocale() == 'sq' ? $semester->name_sh : $semester->name),
+                'semesterId'    => $semester->id,
                 'grades'        => $grades,
-                'total'         => $total,
-                'general_total' => $general_total,
+                'total'         => $totals,
+                'general_total' => $totals['cummulative'],
             ];
         });
 

@@ -68,7 +68,7 @@
                                 <tr>
                                     <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900 sm:pl-6">Name</th>
                                     <th scope="col" class="hidden px-3 py-3.5 text-left text-sm font-semibold text-gray-900 sm:table-cell">Program</th>
-                                    <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Year</th>
+                                    <th scope="col" class="hidden px-3 py-3.5 text-left text-sm font-semibold text-gray-900 sm:table-cell">Year</th>
                                     <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Advisor</th>
                                 </tr>
                             </thead>
@@ -135,7 +135,7 @@
                                                 <div class="text-gray-900" x-text="$store.selectedProgram?.name"></div>
                                                 <div class="text-gray-500" x-text="$store.selectedProgram?.department.name"></div>
                                             </td>
-                                            <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
+                                            <td class="whitespace-nowrap px-3 hidden sm:table-cell py-4 text-sm text-gray-500">
                                                 <span class="inline-flex rounded-full bg-green-100 px-2 text-xs font-semibold leading-5 text-green-800" x-text="student?.reg_year"></span>
                                             </td>
                                             <td class="relative whitespace-nowrap py-4 pl-3 pr-4 text-right text-sm font-medium sm:pr-6">
@@ -211,12 +211,17 @@
                         this.students = res.data.map(s => {
                             s.reg_date = new Date(s.reg_date);
                             s.reg_year = s.reg_date.getFullYear();
+                            if (s.advisor) {
+                                this.studentLecturers[s.id] = s.advisor.id;
+                            } else {
+                                this.studentLecturers[s.id] = "empty"; // or null depending on your needs
+                            }
                             return s;
                         });
 
                         // Fetch lecturers after fetching students
                         axios.get('/api/program-lecturers/' + programId).then(res => {
-                            this.$store.lecturers = res.data;
+                            this.$store.lecturers = res.data.filter(lecturer => lecturer !== null);
                             this.loading = false;
                         }).catch(error => {
                             console.error('Error fetching lecturers:', error);
@@ -236,23 +241,27 @@
                     return this.students.filter(s => s.reg_year == this.selectedFilterYear);
                 },
                 submit() {
-                    axios.post('/api/store',
+                    axios.post('/api/store', 
                         Object.entries(this.studentLecturers)
-                            .filter(([studentId, personnelId]) => personnelId !== "empty" && personnelId !== null) // Filter out entries without personnel_id
-                            .map(([studentId, personnelId]) => ({ student_id: Number(studentId), personnel_id: Number(personnelId) }))
-                    )
-                        .then((response) => {
-                            Swal.fire({
-                                position: 'top-end',
-                                icon: 'success',
-                                title: 'Success',
-                                showConfirmButton: false,
-                                timer: 1500
+                            .map(([studentId, personnelId]) => {
+                                return {
+                                    student_id: Number(studentId), 
+                                    personnel_id: personnelId === "empty" ? null : Number(personnelId) // Send null for "empty"
+                                };
                             })
+                    )
+                    .then((response) => {
+                        Swal.fire({
+                            position: 'top-end',
+                            icon: 'success',
+                            title: 'Success',
+                            showConfirmButton: false,
+                            timer: 1500
                         })
-                        .catch((error) => {
-                            console.log(error.response.data);
-                        })
+                    })
+                    .catch((error) => {
+                        console.log(error.response.data);
+                    })
                 },
                 init() {
                     this.$watch('$store.selectedProgram', (program) => {

@@ -357,7 +357,6 @@
             return {   
                 student: @json($student), 
                 studentAccountStatus: @json($student->user->active),
-                studentData: @json($studentData),
                 currentYearFee: @json($student->currentYearFee),
                 openModal: false,
                 loading: false,

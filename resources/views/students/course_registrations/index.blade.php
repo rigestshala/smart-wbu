@@ -188,13 +188,13 @@
 <script>
 function main(){
     return{
-       courses: {{ Js::from($courses) }},
-       studentCourses: {{ Js::from($studentCourses) }},
-       hasPermission: {{ Js::from($hasPermission) }},
-       courseRegistrationStatus: {{ Js::from($courseRegistrationStatus) }},
-       advisorMessage: {{ Js::from($advisorMessage) }},
+       courses: @json($courses),
+       studentCourses: @json($studentCourses),
+       hasPermission: @json($hasPermission),
+       courseRegistrationStatus: @json($courseRegistrationStatus),
+       advisorMessage: @json($advisorMessage),
        selectedCourseId: null,
-       totalEcts: {{ Js::from($totalEcts) }},
+       totalEcts: @json($totalEcts),
        diffForHumans(date) {
             const dateObj = moment(date);
             const relativeTimeString = dateObj.fromNow();

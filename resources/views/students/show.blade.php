@@ -148,7 +148,7 @@
                             </div>
                             <div class="flex items-center space-x-2 mb-2.5">
                                 <div>@svg('icons/pdf', 'h-6 w-6')</div>
-                                <a href="{{ route('print.transcript.unofficial', ['student' => $student, 'lang' => 'sq']) }}" class="text-gray-600 font-normal text-sm hover:text-blue-500">Transcript - Shqip (Unofficial)</a>
+                                <a href="{{ route('print.transcript.unofficial', ['student' => $student, 'lang' => 'sq']) }}" target="_blank" class="text-gray-600 font-normal text-sm hover:text-blue-500">Transcript - Shqip (Unofficial)</a>
                             </div>
                             <div class="flex items-center space-x-2 mb-2.5">
                                 <div>@svg('icons/pdf', 'h-6 w-6')</div>
@@ -523,7 +523,7 @@
     </div>
 
     {{-- Student termination modal --}}
-    <div x-show="openModal" class="relative z-50" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+    <div x-show="openModal" class="relative z-20" aria-labelledby="modal-title" role="dialog" aria-modal="true">
       <div x-show="openModal" 
             x-transition:enter="transition ease-out duration-300"
             x-transition:enter-start="opacity-0"
@@ -532,7 +532,7 @@
             x-transition:leave-start="opacity-100"
             x-transition:leave-end="opacity-0" class="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity">
       </div>
-      <div class="fixed inset-0 z-50 w-screen overflow-y-auto">
+      <div class="fixed inset-0 w-screen overflow-y-auto">
         <div x-show="openModal" class="flex min-h-full items-end justify-center p-4 text-center sm:items-center sm:p-0">
           <div x-show="openModal" 
               x-transition:enter="transition ease-out duration-300"
@@ -667,11 +667,11 @@
                       <div class="flex w-16 flex-shrink-0 items-center justify-center bg-purple-600 rounded-l-md text-sm font-medium text-white">ENG</div>
                       <div class="flex flex-1 items-center justify-between truncate rounded-r-md border-b border-r border-t border-gray-200 bg-white">
                         <div class="flex-1 truncate px-4 py-2 text-sm">
-                          <a href="https://bis.staging.beder.edu.al/student/{{ $student->number }}/supplement/print/en" class="font-medium text-gray-900 hover:text-gray-600">Diploma Supplement (English)</a>
+                          <a href="{{ route('student.supplement.download', ['student_no'=>$student->number, 'lang'=> 'en']) }}" class="font-medium text-gray-900 hover:text-gray-600">Diploma Supplement (English)</a>
                           <p class="text-gray-500">Not Downloaded</p>
                         </div>
                         <div class="flex-shrink-0 pr-2">
-                          <a href="https://bis.staging.beder.edu.al/student/{{ $student->number }}/supplement/print/en" class="inline-flex h-8 w-8 border-2 border-gray-300 items-center justify-center rounded-full bg-transparent bg-white text-gray-400 hover:text-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-none">
+                          <a href="{{ route('student.supplement.download', ['student_no'=>$student->number, 'lang'=> 'en']) }}" class="inline-flex h-8 w-8 border-2 border-gray-300 items-center justify-center rounded-full bg-transparent bg-white text-gray-400 hover:text-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-none">
                             @svg('icons/arrow-down-circle', 'h-5 w-5')
                           </a>
                         </div>
@@ -681,18 +681,18 @@
                       <div class="flex w-16 flex-shrink-0 items-center justify-center bg-purple-600 rounded-l-md text-sm font-medium text-white">ALB</div>
                       <div class="flex flex-1 items-center justify-between truncate rounded-r-md border-b border-r border-t border-gray-200 bg-white">
                         <div class="flex-1 truncate px-4 py-2 text-sm">
-                          <a href="https://bis.staging.beder.edu.al/student/{{ $student->number }}/supplement/print/sq" class="font-medium text-gray-900 hover:text-gray-600">Diploma Supplement (Albanian)</a>
+                          <a href="{{ route('student.supplement.download', ['student_no'=>$student->number, 'lang'=> 'sq']) }}" class="font-medium text-gray-900 hover:text-gray-600">Diploma Supplement (Albanian)</a>
                           <p class="text-gray-500">Not Downloaded</p>
                         </div>
                         <div class="flex-shrink-0 pr-2">
-                          <a href="https://bis.staging.beder.edu.al/student/{{ $student->number }}/supplement/print/sq" class="inline-flex h-8 w-8 border-2 border-gray-300 items-center justify-center rounded-full bg-transparent bg-white text-gray-400 hover:text-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-none">
+                          <a href="{{ route('student.supplement.download', ['student_no'=>$student->number, 'lang'=> 'sq']) }}" class="inline-flex h-8 w-8 border-2 border-gray-300 items-center justify-center rounded-full bg-transparent bg-white text-gray-400 hover:text-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-none">
                             @svg('icons/arrow-down-circle', 'h-5 w-5')
                           </a>
                         </div>
                       </div>
                     </li>
                     <li class="col-span-1 flex rounded-md shadow-sm">
-                      <div class="flex w-16 flex-shrink-0 items-center justify-center bg-yellow-500 rounded-l-md text-sm font-medium text-white">ALB</div>
+                      <div class="flex w-16 flex-shrink-0 items-center justify-center bg-yellow-500 rounded-l-md text-sm font-medium text-white">ENG</div>
                       <div class="flex flex-1 items-center justify-between truncate rounded-r-md border-b border-r border-t border-gray-200 bg-white">
                         <div class="flex-1 truncate px-4 py-2 text-sm">
                           <a href="{{ route('print.graduationCertificate', ['student' => $student, 'lang' => 'en']) }}" class="font-medium text-gray-900 hover:text-gray-600">Graduation Certificate (English)</a>

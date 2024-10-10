@@ -3,7 +3,7 @@
 namespace App\Services\Beder;
 
 use App\Contracts\EvaluationSystem as EvaluationSystemContract;
-use App\Models\StudentTransferGrade;
+use App\Models\StudentTransferCourse;
 
 class EvaluationSystem implements EvaluationSystemContract
 {
@@ -89,16 +89,18 @@ class EvaluationSystem implements EvaluationSystemContract
         if ($customEvaluation) $this->configuration = collect($customEvaluation);
         else $this->configuration = collect($this->getConfiguration());
 
-        if ($grade->is_special) {
+        if ($grade->grade_type === false || get_class($grade) == StudentTransferCourse::class) {
             $entry = $this->getSpecialConfigEntry($grade);
         } else {
             $entry = $this->getNormalConfigEntry($grade);
         }
 
+        $overtenGrade = $entry->get('overten');
+
         $grade->setAttribute('evaluation', [
             'passed' => $entry->get('is_pass'),
             'overfour' => $entry->get('overfour'),
-            'overten' => max(round($entry->get('overten')), 4), // no grades less than ,
+            'overten' => $grade->grade_type === false ?  $overtenGrade : round(max($overtenGrade ?? 0, 4)), // no grades less than 4,
             'excellent' => $grade->grade_point > 97,
             'letter' => $entry->get('letter'),
             'countCredit' => $entry->get('count_credit'),
@@ -133,23 +135,31 @@ class EvaluationSystem implements EvaluationSystemContract
     private function getSpecialConfigEntry($grade)
     {
         $letter = $grade->grade_letter;
+        
         $evalGrade = collect($this->configuration['special'])->filter(function ($level) use ($letter) {
             return $level['letter'] == $letter;
         })->first();
 
-        if ( get_class($grade) == StudentTransferGrade::class) {
+
+        // Ensure evalGrade is an array, initialize if null
+        if (!is_array($evalGrade)) {
+            $evalGrade = [];
+        }
+        // dd([get_class($grade), StudentTransferCourse::class]);
+        if ( get_class($grade) == StudentTransferCourse::class) {
             if ($grade->grade_letter == 'T') {
                 // NOTE: !!!Resolve grade if student had internal transfer!!!
                 // TODO: Should be refactored
 
                 $otherStudent = \App\Models\Student::where([
-                    'student_name' => $grade->student->student_name,
-                    'student_surname' => $grade->student->student_surname,
-                    'student_birthdate' => $grade->student->student_birthdate,
-                    'program_type_id' => $grade->student->program_type_id,
+                    'first_name' => $grade->student->first_name,
+                    'last_name' => $grade->student->last_name,
+                    'birthdate' => $grade->student->birthdate,
+                    // 'program_type_id' => $grade->student->program_type_id,
                 ])
-                    ->where('student_no', '<>', $grade->student->student_no)
-                    ->first();
+                ->where('number', '<>', $grade->student->number)
+                ->first();
+
                 if($otherStudent) {
                     $otherGrade = $otherStudent
                         ->finalGrades
@@ -158,20 +168,46 @@ class EvaluationSystem implements EvaluationSystemContract
                         })
                         ->sortByDesc('final_grade_id')
                         ->first();
+
                     if ($otherGrade) {
-    //                    $grade = $otherGrade;
                         $grade->setAttribute('grade_point', $otherGrade->grade_point);
                         $evalGrade['other'] = $grade;
                     }
                 }
             }
+
+            
             if($grade->grade_letter != 'T'){
-                $evalGrade = $this->getNormalConfigEntryFromLetter($grade)->toArray();
-                $evalGrade['letter'] = $evalGrade['letter'] . ' (T)';
+                $tempEvalGrade = $this->getNormalConfigEntryFromLetter($grade)->toArray();
+                if (empty($tempEvalGrade)) {
+                    // If empty, skip the rest of the code
+                    if (isset($evalGrade['letter'])) {
+                        $evalGrade['letter'] = $evalGrade['letter'] . (strlen($evalGrade['letter']) == 1 ? '&nbsp;' : '') . '&nbsp;(T)';
+                    } else {
+                        // If no letter exists, set it from the grade's letter
+                        $evalGrade['letter'] = $evalGrade->grade_letter . (strlen($evalGrade->grade_letter) == 1 ? '&nbsp;' : '') . '&nbsp;(T)';
+                    }
+    
+                    return collect($evalGrade); // Return whatever evalGrade is at this point
+                }
+
+                if (!isset($tempEvalGrade['letter'])) {
+                    $tempEvalGrade = $evalGrade;
+                }
+            
+                // Assign the tempEvalGrade array to evalGrade
+                $evalGrade = $tempEvalGrade;
+            
+                // If the letter exists, modify it accordingly
+                if (isset($evalGrade['letter'])) {
+                    $evalGrade['letter'] = $evalGrade['letter'] . (strlen($evalGrade['letter']) == 1 ? '&nbsp;' : '') . '&nbsp;(T)';
+                } else {
+                    // If no letter exists, set it from the grade's letter
+                    $evalGrade['letter'] = $evalGrade->grade_letter . (strlen($evalGrade->grade_letter) == 1 ? '&nbsp;' : '') . '&nbsp;(T)';
+                }
             }
         }
-
-        else if ($evalGrade['letter'] == 'NI') {
+        else if (isset($evalGrade['letter']) && $evalGrade['letter'] == 'NI') {
             $evalGrade['letter'] = $this->getNormalConfigEntry($grade)->get('letter') . ' (NI)';
         }
 

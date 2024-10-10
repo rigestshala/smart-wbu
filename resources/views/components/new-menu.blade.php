@@ -111,10 +111,10 @@
                         @svg('icons/credit_card', 'text-gray-400 group-hover:text-gray-300 mr-4 flex-shrink-0 h-6 w-6')
                         Student Cards
                     </a>
-                    <a href="https://obis.beder.edu.al/_report" class="text-gray-300 bg-slate-900 hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-lg">
+                    {{-- <a href="https://obis.beder.edu.al/_report" class="text-gray-300 bg-slate-900 hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-lg">
                         @svg('icons/chart-bar', 'text-gray-400 group-hover:text-gray-300 mr-4 flex-shrink-0 h-6 w-6')
                         Raport
-                    </a>
+                    </a> --}}
                 @endcan
                 @canany(['admission', 'dean_of_students'])
                     <div x-data="{
@@ -174,20 +174,17 @@
                 @canany(['finance', 'chancellor'])
                     <a href="{{ url('finance/students?query=&filters=status:ongoing') }}"
                         class="{{ request()->routeIs('finance.students*') ?
-                        'text-gray-300 bg-slate-800 hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-lg':
-                        'text-gray-300 bg-slate-900 hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-lg'}}">
+                        'text-gray-300 bg-slate-800 hover:text-white group flex items-center px-3 py-2 text-base font-medium rounded-lg':
+                        'text-gray-300 bg-slate-900 hover:text-white group flex items-center px-3 py-2 text-base font-medium rounded-lg'}}">
                         @svg('icons/users', 'text-gray-400 group-hover:text-gray-300 mr-3 flex-shrink-0 h-6 w-6')
-                        Students
+                        {{ trans('sidebar_menu.students') }}
                     </a>
-                @endcan
-
-                @can('finance')
-                    <a href="{{ url('https://bis.beder.edu.al/__course_reg_statistics_642200119165984119875154') }}"
-                        class="{{ request()->routeIs('finance.students*') ?
-                        'text-gray-300 bg-slate-800 hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-lg':
-                        'text-gray-300 bg-slate-900 hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-lg'}}">
+                    <a href="{{ route('course_registration.statistics') }}"
+                        class="{{ request()->routeIs('course_registration*') ?
+                        'text-gray-300 bg-slate-800 hover:text-white group flex items-center px-3 py-2 text-base font-medium rounded-lg':
+                        'text-gray-300 bg-slate-900 hover:text-white group flex items-center px-3 py-2 text-base font-medium rounded-lg'}}">
                         @svg('icons/chart-bar', 'text-gray-400 group-hover:text-gray-300 mr-3 flex-shrink-0 h-6 w-6')
-                        Registration Statistics
+                        {{ trans('sidebar_menu.course_registrations') }}
                     </a>
                 @endcan
                 
@@ -233,6 +230,40 @@
                         @svg('icons/book-open' , 'text-gray-400 group-hover:text-gray-300 mr-3 flex-shrink-0 h-6 w-6')
                         Course Appointments
                     </a>
+                @endcan
+                @can('student')
+                    @if (auth()->user()->person->has_course_registration_period)
+                        <a href="{{ route('course.registration.index') }}" 
+                            class="{{ request()->routeIs('course.registration*') ?
+                            'text-white bg-slate-800 border border-transparent hover:cursor-pointer group flex items-center px-2 py-2 text-sm font-medium rounded-lg my-1' :
+                            'text-gray-300 bg-slate-900 hover:bg-slate-800 hover:cursor-pointer hover:text-white group flex items-center px-2 py-2 text-sm font-medium rounded-lg my-1' }}">
+                            @if (request()->routeIs('course.registration*'))
+                                @svg('icons/pencil-square-solid', 'text-white mr-3 flex-shrink-0 h-6 w-6')
+                            @else
+                                @svg('icons/pencil-square', 'text-gray-400 group-hover:text-gray-300 mr-3 flex-shrink-0 h-6 w-6')
+                            @endif
+                            Course registrations
+                            <span class="ml-auto bg-slate-700 rounded-full">
+                                @svg('icons/clock' , 'text-[#25D366] group-hover:text-lime-400 flex-shrink-0 h-5 w-5 m-0.5')
+                            </span>
+                        </a>
+                    @endif
+                        @if (auth()->user()->person->has_course_add_and_drop_period)
+                            <a href="{{ route('course.addDrop.index') }}" 
+                                class="{{ request()->routeIs('course.addDrop*') ?
+                                'text-white bg-slate-800 border border-transparent hover:cursor-pointer group flex items-center px-2 py-2 text-sm font-medium rounded-lg my-1' :
+                                'text-gray-300 bg-slate-900 hover:bg-slate-800 hover:cursor-pointer hover:text-white group flex items-center px-2 py-2 text-sm font-medium rounded-lg my-1' }}">
+                                @if (request()->routeIs('course.addDrop*'))
+                                    @svg('icons/pencil-square-solid', 'text-white mr-3 flex-shrink-0 h-6 w-6')
+                                @else
+                                    @svg('icons/pencil-square', 'text-gray-400 group-hover:text-gray-300 mr-3 flex-shrink-0 h-6 w-6')
+                                @endif
+                                Add and drop
+                                <span class="ml-auto bg-slate-700 rounded-full">
+                                    @svg('icons/clock' , 'text-[#25D366] group-hover:text-lime-400 flex-shrink-0 h-5 w-5 m-0.5')
+                                </span>
+                            </a>
+                        @endif
                 @endcan
                 @can('_finance')
                     <a href="{{ route('semester.index') }}"
@@ -329,8 +360,9 @@
                             ->where('personnel_role_id', $depHeadRoleId)
                             ->first();
 
-                        $firstProgram = $appointment->schoolUnit->department->studyPrograms->first()?->id;
+                        $firstProgram = $appointment?->schoolUnit?->department?->studyPrograms?->first()?->id;
                     @endphp 
+                    @if ($appointment)
                     <div x-data="{
                         open: true,
                         uri: {{ Js::from(request()->routeIs('dep_head.*')) }},
@@ -376,6 +408,7 @@
                             </div>
                         </div>
                     </div>
+                    @endif
                 @endcan
 
                 @can('student')
@@ -404,7 +437,20 @@
                 </ul>
                 @endcan
 
-                @canany(['dean_of_students', 'department_head', 'dean', 'vice_rector', 'chancellor'])
+                @canany(['vice_rector', 'chancellor'])
+                    <a href="{{ route('personnel.teaching_load.index') }}"
+                        class="text-gray-300 bg-slate-900 hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-lg">
+                        {{-- <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="text-gray-400 group-hover:text-gray-300 mr-4 flex-shrink-0 h-6 w-6">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z" />
+                        </svg> --}}
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="text-gray-400 group-hover:text-gray-300 mr-4 flex-shrink-0 h-6 w-6">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" />
+                        </svg>                          
+                        {{ ucfirst(__('sidebar_menu.teaching_load')) }}
+                    </a>
+                @endcan
+
+                @canany(['dean_of_students', 'department_head', 'dean', 'vice_rector', 'chancellor', 'finance'])
                     <a href="{{ route('registration.statistics') }}"
                         class="text-gray-300 bg-slate-900 hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-lg">
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="text-gray-400 group-hover:text-gray-300 mr-4 flex-shrink-0 h-6 w-6">
@@ -434,6 +480,15 @@
                             <path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" />
                         </svg>  
                         {{ ucfirst(__('sidebar_menu.curriculums')) }}
+                    </a>
+                @endcan
+                @can('it_office')
+                     <a href="{{ route('advisors') }}"
+                        class="text-gray-300 bg-slate-900 hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-lg">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="text-gray-400 group-hover:text-gray-300 mr-4 flex-shrink-0 h-6 w-6">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" />
+                        </svg>  
+                        {{ ucfirst(__('sidebar_menu.advisors')) }}
                     </a>
                 @endcan
             </nav>
@@ -544,10 +599,10 @@
                         @svg('icons/credit_card', 'text-gray-400 group-hover:text-gray-300 mr-3 flex-shrink-0 h-6 w-6')
                         Student Cards
                     </a>
-                    <a href="https://obis.beder.edu.al/_report" class="text-gray-300 bg-slate-900 hover:bg-slate-800 hover:cursor-pointer hover:text-white group flex items-center px-2 py-2 text-sm font-medium rounded-lg">
+                    {{-- <a href="https://obis.beder.edu.al/_report" class="text-gray-300 bg-slate-900 hover:bg-slate-800 hover:cursor-pointer hover:text-white group flex items-center px-2 py-2 text-sm font-medium rounded-lg">
                         @svg('icons/chart-bar', 'text-gray-400 group-hover:text-gray-300 mr-3 flex-shrink-0 h-6 w-6')
                         Raport
-                    </a>
+                    </a> --}}
                 @endcan
 
                 @canany(['admission', 'dean_of_students'])
@@ -643,17 +698,17 @@
                         'text-white bg-slate-800 border border-transparent hover:cursor-pointer group flex items-center px-2 py-2 text-sm font-medium rounded-lg' :
                         'text-gray-300 bg-slate-900 hover:bg-slate-800 hover:cursor-pointer hover:text-white group flex items-center px-2 py-2 text-sm font-medium rounded-lg' }}">
                         @svg('icons/users', 'text-gray-400 group-hover:text-gray-300 mr-3 flex-shrink-0 h-6 w-6')
-                        Students
+                        {{ trans('sidebar_menu.students') }}
                     </a>
-                @endcan
-                @can('finance')
-                    <a href="{{ url('https://bis.beder.edu.al/__course_reg_statistics_642200119165984119875154') }} "
-                        class="text-gray-300 bg-slate-900 border border-transparent hover:cursor-pointer group flex items-center px-2 py-2 text-sm font-medium rounded-lg">
+                    <a href="{{ route('course_registration.statistics') }}"
+                        class="{{ request()->routeIs('course_registration*') ?
+                        'text-white bg-slate-800 border border-transparent hover:cursor-pointer group flex items-center px-2 py-2 text-sm font-medium rounded-lg' :
+                        'text-gray-300 bg-slate-900 hover:bg-slate-800 hover:cursor-pointer hover:text-white group flex items-center px-2 py-2 text-sm font-medium rounded-lg' }}">
                         @svg('icons/chart-bar', 'text-gray-400 group-hover:text-gray-300 mr-3 flex-shrink-0 h-6 w-6')
-                        Registration statistics
+                        {{ trans('sidebar_menu.course_registrations') }}
                     </a>
                 @endcan
-               
+                
                 @can('student')
                     @if (auth()->user()->person->status == 'ongoing') 
                     <a href="{{ route('student.courses') }}"
@@ -837,8 +892,9 @@
                             ->where('personnel_role_id', $depHeadRoleId)
                             ->first();
 
-                        $firstProgram = $appointment->schoolUnit->department->studyPrograms->first()?->id;
+                        $firstProgram = $appointment?->schoolUnit?->department?->studyPrograms->first()?->id;
                     @endphp 
+                    @if ($appointment)
                     <div x-data="{
                             open: true,
                             uri: {{ Js::from(request()->routeIs('dep_head.*')) }},
@@ -885,11 +941,23 @@
                             </a>
                         </div>
                     </div>
+                    @endif
                 @endcan
-                @canany(['dean_of_students', 'department_head', 'dean', 'vice_rector', 'chancellor'])
+                @canany(['vice_rector', 'chancellor'])
+                    <a href="{{ route('personnel.teaching_load.index') }}"
+                        class="{{ request()->routeIs('personnel.teaching_load*') ?
+                        'text-white bg-slate-800 border border-transparent hover:cursor-pointer group flex items-center px-2 py-2 text-sm font-medium rounded-lg' :
+                        'text-gray-300 bg-slate-900 hover:bg-slate-800 hover:cursor-pointer hover:text-white group flex items-center px-2 py-2 text-sm font-medium rounded-lg' }}">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="text-gray-400 group-hover:text-gray-300 mr-3 flex-shrink-0 h-6 w-6">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" />
+                        </svg>                          
+                        {{ ucfirst(__('sidebar_menu.teaching_load')) }}
+                    </a>
+                @endcan
+                @canany(['dean_of_students', 'department_head', 'dean', 'vice_rector', 'chancellor', 'finance'])
                     <a href="{{ route('registration.statistics') }}"
-                        class="{{ request()->routeIs('finance.students*') ?
-                        'text-white bg-slate-900 bg-slate-800 border border-transparent hover:cursor-pointer group flex items-center px-2 py-2 text-sm font-medium rounded-lg' :
+                        class="{{ request()->routeIs('registration.statistics*') ?
+                        'text-white bg-slate-800 border border-transparent hover:cursor-pointer group flex items-center px-2 py-2 text-sm font-medium rounded-lg' :
                         'text-gray-300 bg-slate-900 hover:bg-slate-800 hover:cursor-pointer hover:text-white group flex items-center px-2 py-2 text-sm font-medium rounded-lg' }}">
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="text-gray-400 group-hover:text-gray-300 mr-3 flex-shrink-0 h-6 w-6">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z" />
@@ -921,7 +989,7 @@
                             {{-- @endif --}}
                         </ul>
                     </li>
-                </ul> -->
+                </ul>
 
                 {{-- <ul role="list" class="px-2 gap-y-7 pt-6">
                     <li>
@@ -972,6 +1040,16 @@
                             <path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" />
                         </svg>                          
                         {{ ucfirst(__('sidebar_menu.curriculums')) }}
+                    </a>
+                @endcan
+
+                @can('it_office')
+                    <a href="{{ route('advisors') }}"
+                        class="text-gray-300 bg-slate-900 hover:bg-slate-800 hover:cursor-pointer hover:text-white group flex items-center px-2 py-2 text-sm font-medium rounded-lg my-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="text-gray-400 group-hover:text-gray-300 mr-3 flex-shrink-0 h-6 w-6">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" />
+                        </svg>                          
+                        {{ ucfirst(__('sidebar_menu.advisors')) }}
                     </a>
                 @endcan
             </nav>

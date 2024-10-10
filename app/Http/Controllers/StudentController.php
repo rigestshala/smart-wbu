@@ -211,14 +211,14 @@ class StudentController extends Controller
 
 
     public function registrations(Request $request, $programId = null, $departmentId = null){
-        if (Gate::denies('department_head') && Gate::denies('dean_of_students') && Gate::denies('dean') && Gate::denies('vice_rector') && Gate::denies('chancellor')) {
+        if (Gate::denies('department_head') && Gate::denies('dean_of_students') && Gate::denies('dean') && Gate::denies('vice_rector') && Gate::denies('chancellor') && Gate::denies('finance')) {
             abort(403);
         }
 
         $authUser = Auth::user();
         $currentYear = now()->year;
         // $query = Student::with('studyProgram')->where('reg_date', '>', "2023-08-01");
-        $query = Student::with('studyProgram')->where('reg_date', '>', "$currentYear-08-01");
+        $query = Student::with('studyProgram')->where('reg_date', '>', "$currentYear-08-01")->orderBy('created_at');
 
         $departments = collect();
         $programs = collect();
@@ -364,7 +364,7 @@ class StudentController extends Controller
 
         StudentFee::create([
             'student_id' => $student->id,
-            'year_id' => AcademicYear::all()->last()->id,
+            'year_id' => AcademicYear::orderBy('id', 'desc')->first()->id,
             'scholarship_percent' => $scholarshipPercent ? $scholarshipPercent : 0,
             'scholarship_amount' => $scholarshipAmount ? $scholarshipAmount : 0,
             'official_amount' => $programFee,

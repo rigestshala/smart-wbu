@@ -31,7 +31,7 @@
             <tr>
                 <td class="whitespace-nowrap py-4 pl-4 text-sm text-gray-800 sm:pl-4">{{ $loop->iteration }}</td>
                 <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-6">{{ $course->code }} - {{ $course->section_order }}</td>
-                <td class="hidden whitespace-nowrap px-3 py-4 text-sm text-gray-500 sm:table-cell">{{ $course->name }}</td>
+                <td class="hidden whitespace-nowrap px-3 py-4 text-sm text-gray-500 sm:table-cell">{{ \Illuminate\Support\Str::limit($course->name, 40) }}</td>
                 <td class="whitespace-nowrap px-3 text-sm text-gray-500">
                     <div class="font-medium text-gray-900">{{ $course->lecturer?->fullname }}</div>
                     <div class="text-gray-500">Assistant: <span class="text-gray-700">{{ $course->assistant ? $course->assistant->fullname : "----- -----"   }}</span></div>

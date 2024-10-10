@@ -25,7 +25,7 @@ class CourseRegistrationController extends Controller
 
     public function index()
     {
-        if ( $this->student->has_course_registration_period ) {
+        if ( !$this->student->has_course_registration_period ) {
             abort(403);
         }
 

@@ -9,6 +9,7 @@ use Illuminate\Support\Str;
 use Illuminate\Http\Request;
 use GuzzleHttp\Client;
 use App\Services\Beder\TranscriptManager;
+use Illuminate\Support\Facades\Gate;
 
 class FinanceController extends Controller
 {
@@ -84,16 +85,16 @@ class FinanceController extends Controller
 
         $student = $student->fresh();
 
-        $url = 'https://obis.beder.edu.al/finance?method=get_student_data&student_id='.$student->id.'&code=12jkdfioay8199epdjdsnufvdoiafu8wehugbncoi91r0913uyr09jIDAKJSHFlksdfjias892u31j9eo2idisklhfo819uedqincohd';
-        $client = new Client();
-        $response = $client->get($url);
-        $jsonData = $response->getBody();
+        // $url = 'https://obis.beder.edu.al/finance?method=get_student_data&student_id='.$student->id.'&code=12jkdfioay8199epdjdsnufvdoiafu8wehugbncoi91r0913uyr09jIDAKJSHFlksdfjias892u31j9eo2idisklhfo819uedqincohd';
+        // $client = new Client();
+        // $response = $client->get($url);
+        // $jsonData = $response->getBody();
 
-        $studentData = json_decode($jsonData, true);
+        // $studentData = json_decode($jsonData, true);
 
         $currency = $student->reg_date > '2024-07-01' ? 'ALL' : 'Euro';
 
-        return view('finance.students.showAxiosApi', compact('student', 'studentData', 'lastAcademicYearFee', 'currency'));
+        return view('finance.students.showAxiosApi', compact('student', 'lastAcademicYearFee', 'currency'));
     }
 
     public function updateStatus(Student $student)
@@ -235,14 +236,35 @@ class FinanceController extends Controller
 
     public function studentTranscript(Student $student)
     {
-        $transcriptData = (new \App\Pipelines\DetailedTranscriptPipeline)->run($student)->sortKeys();
-        // $transcriptData = TranscriptManager::getTranscript($student);
-        // dd($transcriptData);
+        
+        if (\Auth::user()->is_student) {
+            if (\Auth::user()->person_id !== $student->id) {
+                abort(403);
+            }
+        }
 
-        $transfers = $transcriptData->pull('transfers');
-        $transcriptData = $transcriptData->prepend($transfers, 'transfers');
+        if (\Auth::user()->is_advisor) {
+            $studentIds = \Auth::user()->person->students->where('status', 'ongoing')->pluck('id');
+            if (!$studentIds->contains($student->id)) {
+                abort(403);
+            }
+        }
 
-        // dd($transcriptData[61]);
+        if (
+            Gate::denies('student') &&
+            Gate::denies('finance') &&
+            Gate::denies('chancellor') &&
+            Gate::denies('vice_rector') &&
+            Gate::denies('academic_advisor') &&
+            Gate::denies('student_affairs')
+        ) {
+            abort(403);
+        }
+
+        $transcript = (new \App\Services\Beder\TranscriptManager)->getTranscript($student, 'detailed');
+
+        $transcriptData = $transcript->getTranscriptData();
+        $transcriptTotals = $transcript->getTranscriptTotals();
 
         $failedCourses = $transcriptData
             ->pluck('grades')
@@ -251,9 +273,11 @@ class FinanceController extends Controller
             ->map(fn($grades) => $grades->sortByDesc('id')->first())
             ->filter(fn($grade) => !$grade['evaluation']['passed']);
 
+        // dd($transcriptData);
+
 
         $lastSemester = $transcriptData->values()->last();
 
-        return view('finance.students.transcript_new', compact('student', 'transcriptData', 'lastSemester', 'failedCourses'));
+        return view('finance.students.transcript_new', compact('student', 'transcriptData', 'transcriptTotals', 'failedCourses'));
     }
 }

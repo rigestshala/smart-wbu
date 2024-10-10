@@ -52,9 +52,12 @@ class AttendanceController extends Controller
                 $query->where('semester_id', $semester->id)
                     ->where('created_at', '<=', $week->start_date);
             })
-            ->orderBy('study_program_id')
-            ->orderBy('first_name')
-            ->get()
+            ->get() 
+            ->filter(fn($s) => $s->has_register_semester_courses)
+            ->unique()
+            ->sortBy('study_program_id')
+            ->sortBy('first_name')
+            ->values()
             ->append(['fullname']);
        
         $uniqueStudyProgramIds = $students->pluck('study_program_id')->unique()->values();
@@ -74,8 +77,12 @@ class AttendanceController extends Controller
                 $query->where('semester_id', $semester->id)
                     ->where('created_at', '<=', $week->start_date);
             })
-            ->orderBy('first_name')
             ->get()
+            ->filter(fn($s) => $s->has_register_semester_courses)
+            ->unique()
+            ->sortBy('study_program_id')
+            ->sortBy('first_name')
+            ->values()
             ->append(['fullname']);
         }
 
@@ -103,12 +110,12 @@ class AttendanceController extends Controller
 
                 // delete all preexisting attendances
                 DB::table('course_attendances')->where(["course_id" => $course->id, "week_id" => $week->id])->delete();
-                DB::connection('vps')->
-                    table('course_attendances')->where(["course_id" => $course->id, "week_id" => $week->id])->delete();
+            //    DB::connection('vps')->
+             //       table('course_attendances')->where(["course_id" => $course->id, "week_id" => $week->id])->delete();
                 
                 DB::table('course_attendance_details')->whereIn('attendance_id', $courseAttendancesIds)->delete();
-                DB::connection('vps')->
-                    table('course_attendance_details')->whereIn('attendance_uuid', $courseAttendancesIds)->delete();
+              //  DB::connection('vps')->
+               //     table('course_attendance_details')->whereIn('attendance_uuid', $courseAttendancesIds)->delete();
 
                 $newAttendanceIds = [];
 
@@ -143,7 +150,7 @@ class AttendanceController extends Controller
                         'attendance_uuid' => $values['id'], 
                     ];
                 })->toArray();
-                DB::connection('vps')->table('course_attendances')->insert($vpsAttendanceData);
+                //DB::connection('vps')->table('course_attendances')->insert($vpsAttendanceData);
 
                 // Bust cache
                 foreach($data as $student) {
@@ -178,7 +185,7 @@ class AttendanceController extends Controller
                     ];
                 })->toArray();
 
-                DB::connection('vps')->table('course_attendance_details')->insert($vpsAttendanceDetailsData);
+                //DB::connection('vps')->table('course_attendance_details')->insert($vpsAttendanceDetailsData);
 
         
             DB::commit();

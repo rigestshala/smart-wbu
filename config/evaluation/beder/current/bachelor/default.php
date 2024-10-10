@@ -70,7 +70,7 @@ return [
         ],
         ['letter' => 'P',
             'description' => '<Not Available>', 'description_en' => '<Not Available>',
-            'count_credit' => false, 'count_point' => false, 'is_pass' => false,
+            'count_credit' => true, 'count_point' => false, 'is_pass' => false,
         ],
         ['letter' => 'EX',
             'description' => '<Not Available>', 'description_en' => '<Not Available>',

@@ -16,6 +16,8 @@ use App\Models\PersonnelRole;
 use App\Models\SchoolUnit;
 use App\Models\StudentAdvisor;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Gate;
 
 class PersonnelController extends Controller
 {
@@ -214,28 +216,38 @@ class PersonnelController extends Controller
 
             $personnelData = $request->except(['education', 'training', 'language', 'appointment', 'publications', 'contact']);
 
-            $hasFile = $request->hasFile('photo');
-            $photo = $request->file('photo');
+            // Check if the request contains a new photo
+            if ($request->hasFile('photo')) {
+                $photo = $request->file('photo');
 
-            if ($personnel->photo) {
-                // Delete the old photo if it exists
-                Storage::disk('local')->delete('photos/personnel/orig/' . $personnel->photo);
-            }
-            
-            if ($hasFile) {
                 // Validate that the uploaded file is an image
                 $request->validate([
                     'photo' => 'image|mimes:jpeg,png,jpg,gif|max:2048',
                 ]);
-            
-                // Save the new photo
+
+                // If a previous photo exists, delete it
+                if ($personnel->photo) {
+                    $dimensions = ['orig', 'big', 'mid', 'detail', 'thumb'];
+
+                    foreach ($dimensions as $dimension) {
+                        // Construct the path for the photo in each dimension folder
+                        $oldPhotoPath = public_path("content/photos/personnel/{$dimension}/{$personnel->photo}");
+                
+                        // Check if the file exists and then delete it
+                        if (file_exists($oldPhotoPath)) {
+                            File::delete($oldPhotoPath);
+                        }
+                    }
+                }
+
+                // Use the PhotoSaverService to save the new photo
                 $photoSaverService
                     ->setAccountType('personnel')
                     ->setPhoto($photo)
                     ->save();
-            
-                // Update the personnel data with the new photo name
-                $personnelData['photo'] = $photoSaverService->getPhotoName();
+
+                // Update the personnel record with the new photo name
+                $personnelData['photo'] = $photoSaverService->getPhotoName() . '.jpg';
             }
             
             $personnel->update($personnelData);
@@ -280,7 +292,7 @@ class PersonnelController extends Controller
             // Something went wrong, rollback the transaction
             DB::rollback();
     
-            return back()->with('status', ['type' => 'error', 'title' => 'Error 976473. Contact IT!']);
+            return back()->with('status', ['type' => 'error', 'title' => $e->getMessage()]);//'Error 976473. Contact IT!']);
         }
     }
     
@@ -298,6 +310,9 @@ class PersonnelController extends Controller
 
     public function teachingLoad()
     {
+        if (Gate::denies('human_resources') && Gate::denies('chancellor') && Gate::denies('vice_rector')) {
+            abort(403);
+        }
         $personnel = Personnel::whereHas('courses', function ($query) {
                 $query->where('semester_id', app('currentSemester')->id);
             })
@@ -312,7 +327,9 @@ class PersonnelController extends Controller
 
     public function showTeachingLoad(Personnel $personnel)
     {
-    
+        if (Gate::denies('human_resources') && Gate::denies('chancellor') && Gate::denies('vice_rector')) {
+            abort(403);
+        }
         return view('personnel.teaching_load.show', compact('personnel'));
     }
 

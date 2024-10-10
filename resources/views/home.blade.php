@@ -298,10 +298,17 @@
           <dt class="text-gray-500">{{ ucfirst(trans('home.student_id')) }}</dt>
           <dd class="text-gray-700">{{ Auth::user()->person->number }}</dd>
         </div>
-        <div class="flex justify-between gap-x-4 py-3">
-          <dt class="text-gray-500">{{ ucfirst(trans('home.gender')) }}</dt>
-          <dd class="text-gray-700">{{ ucfirst(Auth::user()->person->translated_gender) }}</dd>
-        </div>
+        @if (!is_null(Auth::user()->person->matriculation_number))
+          <div class="flex justify-between gap-x-4 py-3">
+            <dt class="text-gray-500">{{ ucfirst(trans('home.matriculation_number')) }}</dt>
+            <dd class="text-gray-700">{{ Auth::user()->person->matriculation_number }}</dd>
+          </div>
+        @else
+          <div class="flex justify-between gap-x-4 py-3">
+            <dt class="text-gray-500">{{ ucfirst(trans('home.gender')) }}</dt>
+            <dd class="text-gray-700">{{ ucfirst(Auth::user()->person->translated_gender) }}</dd>
+          </div>
+        @endif
         <div class="flex justify-between gap-x-4 py-3">
           <dt class="text-gray-500">{{ ucfirst(__('home.birthdate')) }}</dt>
           <dd class="text-gray-700">{{ \Carbon\Carbon::parse(Auth::user()->person->birthdate)->format('d M Y') }}</dd>

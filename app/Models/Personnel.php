@@ -13,7 +13,7 @@ class Personnel extends Model
 {
     use HasFactory, HasFullName, SoftDeletes, Searchable, StringEmploymentType;
 
-    public static $title = ['Prof. Dr.','Assist. Prof. Dr.','Prof. Asoc. Dr.', 'PhD', 'PhD Candidate', 'LLM','MA','MSc', 'Mr.','Ms.'];
+    public static $title = ['Prof. Dr.','Assist. Prof. Dr.','Prof. Asoc. Dr.', 'PhD', 'PhD Candidate', 'LLM','MA','Msc', 'Mr.','Ms.'];
 
     public static $gender = ['Male', 'Female'];
 
@@ -261,6 +261,26 @@ class Personnel extends Model
         $activeAppointments = $this->appointments()
             ->active()
             ->where('school_unit_id', 7)
+            ->get();
+
+        return !$activeAppointments->isEmpty();
+    }
+
+    public function getIsDepartmentHeadAttribute()
+    {
+        $activeAppointments = $this->appointments()
+            ->active()
+            ->where('personnel_role_id', 5)
+            ->get();
+
+        return !$activeAppointments->isEmpty();
+    }
+
+    public function getIsItOfficeAttribute()
+    {
+        $activeAppointments = $this->appointments()
+            ->active()
+            ->where('school_unit_id', 1)
             ->get();
 
         return !$activeAppointments->isEmpty();

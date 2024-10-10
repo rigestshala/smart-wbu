@@ -15,4 +15,7 @@ return [
     'students' => 'Students',
     'curriculums' => 'Curriculums',
     'semester_courses' => 'Semester courses',
+    'advisors' => 'Advisors',
+    'teaching_load' => 'Teaching load',
+    'course_registrations' => 'Course registrations',
 ];

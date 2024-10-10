@@ -11,7 +11,7 @@ class AdvisorController extends Controller
 {
     public function getPrograms()
     {
-        return StudyProgram::query()->active()
+        return StudyProgram::query()//->active()
             ->with('department')
             ->orderBy('type')
             ->get()
@@ -30,6 +30,7 @@ class AdvisorController extends Controller
             ->active()
             ->get()
             ->map(fn ($a) => $a->personnel?->only(['id', 'fullname', 'photo']))
+            ->filter()
             ->unique('id')
             ->values();
     }
@@ -44,19 +45,45 @@ class AdvisorController extends Controller
                 ->put('advisor', $s->advisor?->personnel?->only('id', 'fullname')));
     }
 
+    // public function store(Request $request)
+    // {
+    //     $data = collect($request->all());
+
+    //     // Filter out entries with personnel_id 0 or null
+    //     $filteredData = $data->filter(function ($item) {
+    //         return $item['personnel_id'] !== 0 && $item['personnel_id'] !== null;
+    //     });
+
+    //     $students = $filteredData->pluck('student_id');
+    //     StudentAdvisor::whereIn('student_id', $students)->update(['deleted_at' => now()]);
+
+    //     $filteredData->each(fn ($s) => StudentAdvisor::create($s));
+
+    //     return redirect()->back()->with('status', 'Student advisors updated successfully!');
+    // }
+
     public function store(Request $request)
     {
         $data = collect($request->all());
 
-        // Filter out entries with personnel_id 0 or null
+        // Filter out entries where personnel_id is not provided (allow null for removing advisor)
         $filteredData = $data->filter(function ($item) {
-            return $item['personnel_id'] !== 0 && $item['personnel_id'] !== null;
+            return $item['student_id'] !== 0; // Keep students with IDs
         });
 
+        // Get student IDs
         $students = $filteredData->pluck('student_id');
+
+        // Soft delete current advisors for these students
         StudentAdvisor::whereIn('student_id', $students)->update(['deleted_at' => now()]);
 
-        $filteredData->each(fn ($s) => StudentAdvisor::create($s));
+        // Update advisors for each student (handle null)
+        $filteredData->each(function ($s) {
+            if ($s['personnel_id']) {
+                // Add advisor if personnel_id is provided
+                StudentAdvisor::create($s);
+            }
+        });
 
         return redirect()->back()->with('status', 'Student advisors updated successfully!');
     }

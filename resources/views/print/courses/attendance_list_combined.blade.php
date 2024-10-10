@@ -60,7 +60,7 @@ table.sample td {
             @endfor
         @endforeach
     </tr>
-    @foreach ( $course->students->sortBy('first_name') as $student )
+    @foreach ( $course->approved_students->sortBy('first_name') as $student )
         <tr>
             <td align="center">{{ $loop->iteration }}</td>
             <td>{{ $student->fullname }}</td>

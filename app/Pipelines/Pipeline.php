@@ -18,22 +18,22 @@ class Pipeline
    * 
    * @return mixed 
    */
-  public static function run( $initialArgument )
+  public function run( $initialArgument )
   {
 
-    $class = get_called_class();
-    $obj = new $class;
+    // $class = get_called_class();
+    // $obj = new $class;
 
-    $obj->boot();
+    $this->boot();
 
-    if(!is_array($obj->steps) || count( $obj->steps ) == 0) throw new PipelineEmptyException;
+    if(!is_array($this->steps) || count( $this->steps ) == 0) throw new PipelineEmptyException;
 
     $res = $initialArgument;
 
-    foreach($obj->steps as $index => $step)
+    foreach($this->steps as $index => $step)
     {
       $func = \Str::camel( $step );
-      $res = call_user_func([$obj, $func], $res);
+      $res = call_user_func([$this, $func], $res);
     }
 
     return $res;

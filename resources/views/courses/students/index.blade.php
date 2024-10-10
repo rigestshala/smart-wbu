@@ -79,6 +79,9 @@
                         </thead>
                         <tbody class="divide-y divide-gray-200 bg-white">
                             @foreach($students as $key => $student)
+                                @if (!$student->has_register_semester_courses)
+                                    @continue
+                                @endif
                                 <tr>
                                     <td class="whitespace-nowrap pl-3 py-4 text-sm text-gray-500">
                                         <span class="inline-flex text-xs font-semibold leading-5 text-gray-800">{{ $loop->iteration }}</span>

@@ -111,7 +111,7 @@ class User extends Authenticatable
         return $this->hasRoles(['bis_finance']);
     }
     public function getIsDepartmentHeadAttribute(){
-        return $this->hasRoles(['bis_department_head']);
+        return $this->is_personnel && $this->person->is_department_head;
     }
     public function getIsDeanAttribute(){
         return $this->hasRoles(['dean']);
@@ -134,7 +134,9 @@ class User extends Authenticatable
     public function getIsHeadOfCurriculumAttribute(){
         return $this->person?->is_head_of_curriculum;
     }
-
+    public function getIsItOfficeAttribute(){
+        return $this->person?->is_it_office;
+    }
 
     /**
      * Get the messages for the user suspended.

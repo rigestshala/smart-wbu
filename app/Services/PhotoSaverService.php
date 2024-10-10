@@ -27,10 +27,25 @@ class PhotoSaverService
         return $this;
     }
 
+    // Ensure photo name doesn't start with a dot and also remove the extension.
     public function getPhotoName(): string
     {
-        $hashName = $this->photo->hashName();
-        return Str::beforeLast($hashName, '.');
+        // Get the hash name and strip the extension
+        $fileName = Str::beforeLast($this->photo->hashName(), '.');
+
+        // Ensure the filename doesn't start with a dot or invalid characters
+        if (Str::startsWith($fileName, '.')) {
+            // Regenerate a new hash name or trim the leading dot
+            $fileName = ltrim($fileName, '.');
+        }
+
+        // Add a fallback check to ensure it's not empty or has unexpected characters
+        if (empty($fileName)) {
+            // Optionally regenerate a unique name if something goes wrong
+            $fileName = Str::random(20); // Generate a random 20-character string
+        }
+
+        return $fileName;
     }
 
     public function save(): void
@@ -39,22 +54,51 @@ class PhotoSaverService
             throw new \Exception('Trying to save unspecified photo.');
         }
 
+        // Retrieve image dimensions from config
         $photoDimensions = config('image.dimensions');
         foreach ($photoDimensions as $key => $dimensions) {
+            $width = $dimensions['width'] ?? null;
+            $height = $dimensions['height'] ?? null;
+            $type = $dimensions['type'] ?? 'jpg';
 
-            ['width' => $width, 'height' => $height, 'type' => $type] = $dimensions;
+            // Use Intervention Image to resize while maintaining aspect ratio
+            $img = Image::make($this->photo);
 
-            $img = Image::make($this->photo)
-                ->resize($width, $height)
-                ->encode($type, 75);
+            if ($key === 'orig') {
+                // For 'orig', we do not resize, just save the original image
+                $img->encode($type, 75);
+            } else {
+                // Resize logic for other dimensions
+                if ($width && $height) {
+                    $img->resize($width, $height, function ($constraint) {
+                        $constraint->aspectRatio(); // Maintain aspect ratio
+                    });
+                } elseif ($width) {
+                    $img->resize($width, null, function ($constraint) {
+                        $constraint->aspectRatio(); // Maintain aspect ratio
+                    });
+                } elseif ($height) {
+                    $img->resize(null, $height, function ($constraint) {
+                        $constraint->aspectRatio(); // Maintain aspect ratio
+                    });
+                }
+    
+                // Encode image with specified type and quality
+                $img->encode($type, 75);
+            }
 
-            $savePath = storage_path("app/photos/{$this->accountType}/{$key}/");
-            if (!File::exists($savePath)) File::makeDirectory($savePath, 0777, true);
+            // Define the save path based on account type (personnel or student)
+            $savePath = public_path("content/photos/{$this->accountType}/{$key}/");
 
-            $fileHashName = $this->photo->hashName();
-            $newFileName = preg_replace('/\..+$/', '.jpg', $fileHashName);
+            // Ensure the directory exists
+            if (!File::exists($savePath)) {
+                File::makeDirectory($savePath, 0777, true, true);
+            }
 
-            $img->save($savePath . $newFileName);
+            $fileName = $this->getPhotoName() . '.jpg';
+
+            // Save the resized image in the specified path
+            $img->save($savePath . $fileName);
         }
     }
 }

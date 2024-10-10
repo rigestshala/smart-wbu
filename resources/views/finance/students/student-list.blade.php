@@ -5,7 +5,9 @@
         <table class="min-w-full divide-y divide-gray-300">
           <thead class="bg-gray-50">
             <tr>
-              <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Student No.</th>
+              <th scope="col" class="px-3 text-left text-sm font-semibold text-gray-900">
+                <span class="inline-flex items-center rounded-md bg-gray-50 px-2 py-1 text-sm font-medium text-gray-600 ring-1 ring-inset ring-gray-500/10">Total: {{ $students->total() }}</span>
+              </th>
               <th scope="col" class="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-6">Name</th>
               <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Program</th>
               <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Status</th>
@@ -18,7 +20,7 @@
                 </div>
               </th>
               <th>
-                <span class="inline-flex items-center rounded-md bg-gray-50 px-2 py-1 text-sm font-medium text-gray-600 ring-1 ring-inset ring-gray-500/10">results: {{ $students->total() }}</span>
+                {{-- <span class="inline-flex items-center rounded-md bg-gray-50 px-2 py-1 text-sm font-medium text-gray-600 ring-1 ring-inset ring-gray-500/10">results: {{ $students->total() }}</span> --}}
                 {{-- <span class="inline-flex items-center rounded-md bg-blue-50 px-2 py-1 text-xs font-medium text-blue-700 ring-1 ring-inset ring-blue-700/10">results: {{ $students->total() }}</span> --}}
               </th>
             </tr>
@@ -68,6 +70,7 @@
                         </span>
                     </td>
                     <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $student->reg_date->year }}</td>
+                    @can('finance')
                     <td class="relative whitespace-nowrap py-4 text-right text-sm font-medium">
                       <div class="flex items-center justify-end">
                         @if ($student->status === 'ongoing' )
@@ -79,6 +82,7 @@
                         {{-- <a href="{{ route('finance.student.show', $student) }}" class="text-indigo-600 hover:text-indigo-900">Details</a> --}}
                       </div>
                     </td>
+                    @endcan
                 </tr>
             @endforeach
           </tbody>

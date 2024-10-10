@@ -6,10 +6,11 @@ use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Laravel\Scout\Searchable;
 
 class StudyProgram extends Model
 {
-    use HasFactory, SoftDeletes;
+    use HasFactory, SoftDeletes, Searchable;
 
     // TODO: Add view and controller to allow UI management for super-admin
 
@@ -130,5 +131,19 @@ class StudyProgram extends Model
     public function scopeOrderById($query, $order = [])
     {
         return $query->orderByRaw('array_position(ARRAY[' . implode(',', $order) . ']::integer[], id)');
+    }
+
+    public function isActive()
+    {
+        return now()->between($this->start_date, $this->end_date);
+    }
+
+    public function toSearchableArray()
+    {
+        return array_merge(
+            $this->only('name', 'name_en', 'department_id', 'type'),
+            ['faculty' => $this->department->faculty_id],
+            ['active' => $this->isActive()],
+        );
     }
 }

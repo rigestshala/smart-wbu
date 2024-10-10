@@ -29,7 +29,7 @@ class Semester extends Model
     {
         $locale = \App::getLocale();
         return Attribute::make(
-            get: fn (string $value) => $this->attributes[ $locale == 'en' ? 'name_en' : 'name' ]
+            get: fn ($value) => $this->attributes[$locale == 'en' ? 'name_en' : 'name'] ?? $value
         );
     }
 

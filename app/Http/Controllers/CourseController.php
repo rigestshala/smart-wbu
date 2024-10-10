@@ -29,6 +29,8 @@ class CourseController extends Controller
     public function students(Course $course, StudyProgram $studyProgram = null)
     {
         $students = $course->students()->orderBy('study_program_id')->orderBy('first_name')->get();
+        $approvedStudents = $course->approvedStudents;
+        $students = $approvedStudents;
 
         $uniqueStudyProgramIds = $students->pluck('study_program_id')->unique()->values();
         $uniqueStudyPrograms = StudyProgram::whereIn('id', $uniqueStudyProgramIds)->get();
@@ -41,8 +43,6 @@ class CourseController extends Controller
     
             $students = $course->students()->where('study_program_id', $studyProgram->id)->orderBy('first_name')->get();
         }
-
-        // dd($studyProgram);
 
         return view('courses.students.index', compact('students', 'course', 'studyProgram', 'uniqueStudyPrograms'));
     }

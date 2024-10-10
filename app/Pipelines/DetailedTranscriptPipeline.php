@@ -26,7 +26,13 @@ class DetailedTranscriptPipeline extends Pipeline
 
   private $student;
   private $evaluationSystem;
+  private $calculationMatrix = ['overfour' => 'credit', 'overten' => 'ects'];
 
+  public function setCalculationMatrix($cm)
+  {
+      $this->calculationMatrix = $cm;
+      return $this;
+  }
   
   public function selectEvaluationSystem(Student $student )
   {
@@ -121,20 +127,24 @@ class DetailedTranscriptPipeline extends Pipeline
     $normalGrades = $grades->get('normal');
     // $grades->pop('normal');
 
-    $groupedBySemesterGrades = $normalGrades->groupBy('exam_session_id');
+    $groupedBySemesterGrades = $normalGrades->groupBy('exam_session_id')->sortKeys();
+
+    // $groupedBySemesterGrades = $groupedBySemesterGrades->filter(fn($v, $k) => $k < 77);
 
     // $allSemesters = $grades->union($groupedBySemesterGrades);
     $allSemesters = collect(['transfers' => $grades->get('transfers')]);
+
     
     $allSemesters = $allSemesters->union($groupedBySemesterGrades);
+    // dd($groupedBySemesterGrades);
     
     return $allSemesters;
   }
 
   public function addSemesterAverages( $grades )
   {
-    $allSemesters = AverageCalculator::getGradeAverages( $grades->except('transfers') , 'ects', ['overfour', 'overten'] );
-    $transferSemester = AverageCalculator::getGradeAverages( $grades->only('transfers') , 'ects', ['overfour', 'overten'] );
+    $allSemesters = AverageCalculator::getGradeAverages( $grades->except('transfers') , $this->calculationMatrix);
+    $transferSemester = AverageCalculator::getGradeAverages( $grades->only('transfers') , $this->calculationMatrix);
     return $transferSemester->union($allSemesters);
   }
 

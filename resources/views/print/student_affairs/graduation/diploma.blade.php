@@ -126,6 +126,7 @@
 <div class="data-frame">
     <table class="data-table">
         @php
+            $excludedProgramIds = [5, 6, 26, 27, 28, 30, 36];
             $diplomaData = [
                 'diploma_no' => $student->graduation->graduation_diploma_no,
                 'student_name' => "{$student->first_name} {$student->father_name} {$student->last_name}",
@@ -134,7 +135,7 @@
                 'high_school' => $previousEducation->education_type == 'high school' ? $previousEducation->matriculation_no : null,
                 'bachelor_matriculation' => $previousEducation->education_type == 'bachelor' ? $previousEducation->matriculation_no : null,
                 'bachelor_diploma_no' => $previousEducation->education_type == 'bachelor' ? $previousEducation->diploma_no : null,
-                'registration_date' => $student->reg_date->format('d.m.Y'),
+                'registration_date' => !in_array($student->study_program_id, $excludedProgramIds) ? $student->reg_date->format('d.m.Y') : null,
                 'graduation_date' => $student->graduation->graduation_date->format('d.m.Y'),
                 'thesis_defense_date' => $student->graduation->thesis_defence_date->format('d.m.Y'),
                 'form_of_study' => 'full-time',  
@@ -148,9 +149,9 @@
                 @continue
             @endif
 
-            @if($key == 'registration_date')
+            {{-- @if($key == 'registration_date')
                 @continue
-            @endif
+            @endif --}}
 
             @php
                 $sq_title = trans( "diploma.{$key}", [],  'sq' );
@@ -162,11 +163,19 @@
 
             @if($key == 'form_of_study')
                 @php
+                    $excludedProgramIds = [5, 6, 26, 27, 28, 30, 36];
                     $academicYears =  $student->studyProgram->ects_total / 60;
-                    $sq_title = 'Forma e studimeve dhe kohëzgjatja normale e programit të studimit';
-                    $sq_value = 'Kohë e plotë' . ' / ' . $academicYears . ' ' . ($academicYears > 1 ? 'Vite Akademike' : 'Vit Akademik');
-                    $en_title = 'Form of study and regular duration of studies';
-                    $en_value = 'Full Time' . ' / ' . $academicYears . ' ' . ($academicYears > 1 ? 'Academic Years' : 'Academic Year');
+                    if (in_array($student->study_program_id, $excludedProgramIds) ) {
+                        $sq_title = 'Forma e studimeve dhe kohëzgjatja normale e programit të studimit';
+                        $sq_value = 'Kohë e plotë' . ' / ' . $academicYears . ' ' . ($academicYears > 1 ? 'Vite Akademike' : 'Vit Akademik');
+                        $en_title = 'Form of study and regular duration of studies';
+                        $en_value = 'Full Time' . ' / ' . $academicYears . ' ' . ($academicYears > 1 ? 'Academic Years' : 'Academic Year');
+                    }else {
+                        $sq_title = 'Forma e studimeve';
+                        $sq_value = 'Kohë e plotë';
+                        $en_title = 'Form of study';
+                        $en_value = 'Full Time';
+                    }
                 @endphp
             @endif
 

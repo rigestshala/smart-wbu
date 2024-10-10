@@ -175,6 +175,20 @@ class Course extends Model
     //     return $this->syllabusEn()->first();
     // }
 
+    protected function getTruncatedNameAttribute(): string
+    {
+        $locale = app()->getLocale();
+        $name = $locale == 'en' ? $this->attributes['name_en'] : $this->attributes['name'];
+
+        // Check if the name is longer than 20 characters
+        if (mb_strlen($name) > 40) {
+            // Use mb_substr to properly handle UTF-8 characters
+            return mb_substr($name, 0, 20) . '...' . mb_substr($name, -20);
+        }
+
+        return $name;
+    }
+
     public function getSyllabusLockedAttribute()
     {
         return $this->syllabuses->every(fn($s) => $s->is_locked === true);
@@ -322,6 +336,10 @@ class Course extends Model
     public function students()
     {
         return $this->hasManyThrough(Student::class, StudentCourse::class, 'course_id', 'id', 'id', 'student_id');
+    }
+
+    public function getApprovedStudentsAttribute() {
+        return $this->students->filter(fn($s) => $s->has_register_semester_courses )->unique();
     }
 
     public function studentRegistrations()

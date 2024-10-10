@@ -18,16 +18,29 @@ class Transcript
   private $key;
   private $student;
   private $transcriptData;
+  private $transcriptTotals;
 
-  public function __construct($student, $transcriptData)
+
+  public function __construct($student, $transcriptData, $transcriptTotals)
   {
     // $this->key = (string) Str::uuid();
     // $this->key = Uuid::uuid4()->toString();
     $this->key = app('oldBisHelper')->get_random_letters();
 
     $this->transcriptData = $transcriptData;
+    $this->transcriptTotals = $transcriptTotals;
+
     $this->student = $student;
   }
+
+  public function getTranscriptData() {
+    return $this->transcriptData;
+  }
+
+  public function getTranscriptTotals() {
+    return $this->transcriptTotals;
+  }
+
 
   public function getPdf()
   {
@@ -62,6 +75,7 @@ class Transcript
       'date_issued' => \Carbon\Carbon::now(), //\Carbon\Carbon::parse('2024-08-26'),
       'has_overten' => $hasOverten,
       'backpage' => $backpage,
+      'transcriptTotals' => $this->getTranscriptTotals(),
     ];
 
     try{
@@ -89,7 +103,9 @@ class Transcript
       dd($e->getMessage() . ' ' . '- Contact IT Office');
     }
 
+    // return $pdf->stream();
     return $pdf->download("Transcript_$this->key.pdf");
+
   }
 
 
