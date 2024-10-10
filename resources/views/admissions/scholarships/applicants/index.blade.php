@@ -18,6 +18,7 @@
             <th scope="col" class="hidden px-3 py-3.5 text-left text-sm font-semibold text-gray-900 lg:table-cell">Country</th>
             <th scope="col" class="hidden px-3 py-3.5 text-left text-sm font-semibold text-gray-900 sm:table-cell">Scholarship</th>
             <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Avg</th>
+            <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Date</th>
             <th scope="col" class="relative py-3.5 pl-3 pr-4 sm:pr-6">
               <span class="sr-only">Edit</span>
             </th>
@@ -26,7 +27,7 @@
         <tbody class="divide-y divide-gray-200 bg-white">
             @foreach ($applicants as $applicant)
             <tr>
-                <td class="hidden px-3 py-4 text-sm text-gray-500 sm:table-cell">{{ $applicant->id }}</td>
+                <td class="hidden px-3 py-4 text-sm text-gray-500 sm:table-cell">{{ $loop->iteration }}</td>
                 <td class="w-full max-w-0 py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:w-auto sm:max-w-none sm:pl-6">
                     <a href="{{ route('scholarship.applicant.show', $applicant) }}" class="text-blue-500 hover:underline">{{ $applicant->first_name }} {{ $applicant->last_name }}</a>
                     <dl class="font-normal lg:hidden">
@@ -39,6 +40,7 @@
                 <td class="hidden px-3 py-4 text-sm text-gray-500 lg:table-cell">{{ $applicant->is_albanian ? $applicant->city : $applicant->country?->name }}</td>
                 <td class="hidden px-3 py-4 text-sm text-gray-500 sm:table-cell">{{ Str::limit($applicant->interested_scholarship, 30, '...') }}</td>
                 <td class="px-3 py-4 text-sm text-gray-500">{{ $applicant->school_average }}</td>
+                <td class="px-3 py-4 text-sm text-gray-500">{{ $applicant->created_at->format('d M Y') }}</td>
                 <td class="py-4 pl-3 pr-4 text-right text-sm font-medium sm:pr-6">
                 @if ($applicant->status == 1)
                     <span class="bg-yellow-100 text-yellow-800 text-xs font-medium me-2 px-2.5 py-0.5 rounded dark:bg-gray-700 dark:text-yellow-300 border border-yellow-300">Pending</span>

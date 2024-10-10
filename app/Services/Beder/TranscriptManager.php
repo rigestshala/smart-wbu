@@ -11,89 +11,85 @@ use \App\Services\Beder\Transcript\TranscriptCurrent\Transcript as CurrentTransc
 class TranscriptManager 
 {
 
-    public static function getTranscript($student) {
-        try {
-            ['type' => $transcriptType, 'data' => $transcriptData] = self::getTranscriptDataAndType($student);
+    public static function getTranscript($student, $forceType = null) {
+        $transcriptFormat = 'final';
+        $calculationMatrix = ['overfour' => 'credit', 'overten' => 'ects'];
+
+        // TODO: When did the average calcuation weight change for newly registered students?
+
+        // BACKPAGES
+        // superold
+        //     ->bachelor (D-)
+        //     ->master (C-)
+        // old
+        //     ->bachelor (D-)
+        //     ->master (C-)
+
+
+        // eng pro ->backpage tjeter, supozohet me ECTS, duhet kuptuar, ngel me C-
+        // new ->backpage plot, ngelin te gjithe me D-
+    
+        // if($student->reg_date < '2020-12-31'){
+        //     $calculationMatrix = ['overfour' => 'credit', 'overten' => 'credit'];
+        // }
+        // else if($student->reg_date < '2024-09-20'){
+        //     $calculationMatrix = ['overfour' => 'ects', 'overten' => 'ects'];
+        // }
+        
+        // Check if the student ID is 4387 (Ornela Klosi)
+        if($student->id == 4387) {
+            $calculationMatrix = ['overfour' => 'ects', 'overten' => 'ects'];
         }
-        catch (\Exception $e) {
-            die($e->getMessage());
+    
+        // BASED ON GRADUATIONS
+        if($student->status === 'graduated' && $student->graduation?->graduation_date < '2020-12-31'){
+            $calculationMatrix = ['overfour' => 'credit', 'overten' => 'credit'];
+            $transcriptFormat = 'detailed';
+        }
+        elseif($student->status === 'graduated' && $student->graduation?->graduation_date < '2024-08-15')
+        {
+            $calculationMatrix = ['overfour' => 'ects', 'overten' => 'ects'];
         }
 
-        if($transcriptType === 'pre-reorganisation') {
-            self::translateCourseName($transcriptData);
-            $transcript = new PreReorganisationTranscript($student, $transcriptData);
-            // dd($transcriptData);
+        // BASED ON TERMINATIONS
+        if($student->status === 'terminated' && $student->termination?->date < '2022-12-31'){
+            $calculationMatrix = ['overfour' => 'credit', 'overten' => 'credit'];
+            $transcriptFormat = 'detailed';
+        }
+
+
+        if($forceType) $transcriptFormat = $forceType;
+
+        if($transcriptFormat === 'detailed') {
+            $transcriptData = (new \App\Pipelines\DetailedTranscriptPipeline)
+                ->setCalculationMatrix($calculationMatrix)
+                ->run($student);
+            $transferSemester = $transcriptData->get('transfers');
+            $lastSemester = $transcriptData->last();
+            $transcriptTotals = \App\Services\Beder\AverageCalculator::getTotals($lastSemester, $transferSemester, $calculationMatrix);
+                
+            $transcript = new PreReorganisationTranscript($student, $transcriptData, $transcriptTotals);
             return $transcript;
         }
 
-        if($transcriptType === 'current') {
-            $transcript = new CurrentTranscript($student, $transcriptData);
+        if($transcriptFormat === 'final') {
+            $transcriptData = (new \App\Pipelines\FinalTranscriptPipeline)
+                ->setCalculationMatrix($calculationMatrix)
+                ->run($student);
+            
+            $transferSemester = $transcriptData->get('transfers');
+            $lastSemester = $transcriptData->last();
+            $transcriptTotals = \App\Services\Beder\AverageCalculator::getTotals($lastSemester, $transferSemester, $calculationMatrix);
+
+            $transcript = new CurrentTranscript($student, $transcriptData, $transcriptTotals);
             return $transcript;
         }
         
         throw new \Exception('transcript isn\'t pre-reorganisation nor current.');
-        // TODO: implement for ongoing students
     }
 
     public static function getTranscriptPdf($student){
         return self::getTranscript($student)?->getPdf();   
-    }
-
-    public static function getTranscriptDataAndType($student) {
-        if(in_array($student->status, ['graduated', 'terminated'])){
-            $newBisStarted = '2024-06-24';
-            $dateLeftBeder = $student->graduation?->graduation_date ?: $student->termination?->termination_date;
-            
-            $leftBederBeforeNewBis = $dateLeftBeder < $newBisStarted;
-            if($leftBederBeforeNewBis) {
-                $transcriptData = $student->transcripts()
-                ->where('issue_date', '<', $newBisStarted)
-                ->orderByDesc('issue_date')->first()?->data;
-            }
-            else {
-                $transcriptData = $student->transcripts()->orderByDesc('issue_date')->first()?->data;
-            }
-
-            if($transcriptData === null) throw new \Exception('student never got a transcript');
-            
-            $transcriptType = self::getTranscriptTypeFromTranscriptData($transcriptData);
-            return [
-                'type' => $transcriptType, 
-                'data' => self::parseArchivedTranscriptData($transcriptType, $transcriptData),
-            ];
-        }
-        
-        // $transcriptData = (new \App\Pipelines\FinalTranscriptPipeline)->run($student);
-        // dd($transcriptData);
-        $transcriptData = (new \App\Pipelines\FinalTranscriptPipeline)->run($student);
-
-        // dd($transcriptData);
-    
-        return [
-            'type' => 'current', 
-            'data' => $transcriptData,
-        ];
-    }
-
-
-    private static function getTranscriptTypeFromTranscriptData($transcriptData){
-        if( strpos($transcriptData, 'a:') === 0) return 'pre-reorganisation';
-        return 'current';
-    }
-
-    private static function parseArchivedTranscriptData($type, $data){
-        if($type === 'pre-reorganisation') return unserialize($data);
-
-        $data = json_decode(json_decode($data)->transcript ?? '', true);
-
-        return collect($data)->mapWithKeys(function($semester, $name){
-            $semester['grades'] = collect($semester['grades'])->map(function($courseData) {
-                $courseId = $courseData['course']['course_id'] ?? $courseData['course']['id'];
-                $courseData['course'] = \App\Models\Course::find($courseId);
-                return (object) $courseData;
-            });
-            return [$name => $semester];
-        });
     }
 
     public static function getTranscriptQr($transcriptKey)
@@ -116,28 +112,6 @@ class TranscriptManager
             // Log or handle the error appropriately
             \Log::error('QR code generation failed: ' . $e->getMessage());
             return null;
-        }
-    }
-
-    private static function translateCourseName(&$transcriptData) {
-        $courseIds = [];
-        foreach($transcriptData['transcript']['semesters'] as $semName => $semester){
-            foreach($semester['courses'] as $courseType => $courses){
-                foreach($courses as $key => $course){
-                    $courseIds[] = $course['course_id'];
-                }
-            }
-        }
-
-        $bisCourses = \App\Models\Course::find($courseIds);
-
-        foreach($transcriptData['transcript']['semesters'] as $semName => $semester){
-            foreach($semester['courses'] as $courseType => $courses){
-                foreach($courses as $key => $course){
-                    $course['name'] = $bisCourses->firstWhere('id', $course['course_id'])->translatedName;
-                    $transcriptData['transcript']['semesters'][$semName]['courses'][$courseType][$key] = $course;
-                }
-            }
         }
     }
 }

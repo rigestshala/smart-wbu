@@ -87,13 +87,16 @@ class AdminController extends Controller
     public function additionals(Request $request)
     {
         $lastAdditionalSemester = Semester::whereNotIn('name_en', ['Spring', 'Fall'])->get()->last();
+
+        $semester = Semester::find(77);
+        $prevSemester = Semester::find(77);
         
         $additionals = StudentFinalGrade::with(['student','course'])
             ->where('course_type', 'additional_exam')
             ->where('exam_session_id', 77)
             ->get()->sortBy('created_at');
 
-        return view('admin.additionals.index', compact('additionals'));
+        return view('admin.additionals.index', compact('additionals', 'semester', 'prevSemester'));
     }
 
     public function createAdditionals()

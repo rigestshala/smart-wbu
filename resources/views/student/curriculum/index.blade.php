@@ -3,7 +3,7 @@
     <div class="sm:flex sm:items-center">
         <div class="sm:flex-auto">
             <h1 class="text-xl font-semibold text-gray-900">Curriculum</h1>
-            <p class="text-sm text-gray-700">A list of all courses in <span class="font-medium">{{ $program->name_en }}</span> program.</p>
+            <p class="text-sm text-gray-700">A list of all courses in <span class="font-medium">{{ $program->name }}</span> program.</p>
         </div>
         {{-- <div class="mt-4 sm:mt-0 sm:ml-16 sm:flex-none">
             <div>
@@ -51,9 +51,9 @@
                                     @endphp
                                     @foreach($courses as $index => $course)
                                         @php
-                                            $totalLectureHours += 16 * $course->lecture_hour_per_week;
-                                            $totalSeminarHours += 16 * $course->seminar_hour_per_week;
-                                            $totalLabHours += 16 * $course->lab_hour_per_week;
+                                            $totalLectureHours += 15 * $course->lecture_hour_per_week;
+                                            $totalSeminarHours += 15 * $course->seminar_hour_per_week;
+                                            $totalLabHours += 15 * $course->lab_hour_per_week;
                                             $totalCredits += $course->credit;
                                             $totalEcts += $course->ects;
                                         @endphp
@@ -62,9 +62,9 @@
                                             <td class="whitespace-nowrap px-3 py-2 text-sm text-gray-500">{{ $course->name }}</td>
                                             <td class="whitespace-nowrap px-3 py-2 text-sm text-gray-500">{{ $program->languages->first()->name_sh }}</td>
                                             <td class="whitespace-nowrap px-3 py-2 text-sm text-gray-500">{{ $course->pivot->type }}</td>
-                                            <td class="whitespace-nowrap px-3 py-2 text-sm text-gray-500">{{ 16 * $course->lecture_hour_per_week }}</td>
-                                            <td class="whitespace-nowrap px-3 py-2 text-sm text-gray-500">{{ 16 * $course->seminar_hour_per_week }}</td>
-                                            <td class="whitespace-nowrap px-3 py-2 text-sm text-gray-500">{{ 16 * $course->lab_hour_per_week }}</td>
+                                            <td class="whitespace-nowrap px-3 py-2 text-sm text-gray-500">{{ 15 * $course->lecture_hour_per_week }}</td>
+                                            <td class="whitespace-nowrap px-3 py-2 text-sm text-gray-500">{{ 15 * $course->seminar_hour_per_week }}</td>
+                                            <td class="whitespace-nowrap px-3 py-2 text-sm text-gray-500">{{ 15 * $course->lab_hour_per_week }}</td>
                                             <td class="whitespace-nowrap px-3 py-2 text-sm text-gray-500">{{ $course->credit }}</td>
                                             <td class="whitespace-nowrap px-3 py-2 text-sm text-gray-500">{{ $course->ects }}</td>
                                         </tr>

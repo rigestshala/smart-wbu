@@ -6,12 +6,16 @@ use App\Models\Student;
 use App\Models\StudentTranscript;
 use App\Services\Beder\TranscriptManager;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 
 
 class StudentTranscriptController extends Controller
 {
 
     public function index(Student $student, $lang){
+        if (Gate::denies('student_affairs')) {
+            abort(403);
+        }
         app()->setLocale($lang);
         return TranscriptManager::getTranscriptPdf($student);
     }
@@ -31,6 +35,9 @@ class StudentTranscriptController extends Controller
 
     public function unofficial(Student $student, $lang)
     {
+        if (Gate::denies('student_affairs')) {
+            abort(403);
+        }
         app()->setLocale($lang);
         return TranscriptManager::getTranscriptPdf($student);
     }

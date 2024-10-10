@@ -276,18 +276,18 @@ class PrintController extends Controller
         $academicYear = $semester->academicYear->name;
 
         $schoolUnits = [
-            'Department of Education and English Language' => 59,
-            'Department of Economy and Business' => 61,
-            'Department of Computer Sciences' => 56,
-            'Department of Islamic Sciences' => 42,
-            'Department of Communication Sciences' => 39,
-            'Department of Law' => 43,
+            59 => 'Department of Education and English Language',
+            61 => 'Department of Economy and Business',
+            56 => 'Department of Computer Sciences',
+            42 => 'Department of Islamic Sciences',
+            39 => 'Department of Communication Sciences',
+            43 => 'Department of Law',
         ];
-
-        $schoolUnitId = $schoolUnits[trim($studyProgram->department->name_en)] ?? null;
+    
+        $schoolUnitId = array_search(trim($studyProgram->department->name_en), $schoolUnits) ?? null;
 
         $secretaryRoleId = \DB::table('personnel_roles')->select('id')
-            ->where('bis_role_key', 'bis_department_secretary')
+            ->where('bis_role_key', 'bis_department_coordinator')
             ->first()?->id;
 
         $secretary = PersonnelAppointment::active()
@@ -295,7 +295,7 @@ class PrintController extends Controller
             ->where('school_unit_id', $schoolUnitId)
             ->first();
 
-        $secretaryName = $secretary?->personnel->fullname;
+        $secretaryName = $secretary?->personnel->full_name_with_title;
 
         $mpdf = Pdf::loadView(
             'print.courses.grades.grades_list_points',
@@ -342,7 +342,7 @@ class PrintController extends Controller
         $schoolUnitId = $schoolUnits[trim($studyProgram->department->name_en)] ?? null;
 
         $secretaryRoleId = \DB::table('personnel_roles')->select('id')
-            ->where('bis_role_key', 'bis_department_secretary')
+            ->where('bis_role_key', 'bis_department_coordinator')
             ->first()?->id;
 
         $secretary = PersonnelAppointment::active()

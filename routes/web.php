@@ -57,6 +57,7 @@ use App\Http\Controllers\StudentExamGradeController;
 use App\Http\Controllers\StudentFinanceController;
 use App\Http\Controllers\StudentTranscriptController;
 use App\Http\Controllers\StudentTransferController;
+use App\Http\Controllers\CourseRegistrationStatisticsController;
 use App\Http\Controllers\SurveyController;
 use Illuminate\Support\Facades\Auth;
 use Intervention\Image\Facades\Image;
@@ -114,6 +115,7 @@ Route::middleware(['auth'])->group(function () {
     // Route::post('student', [StudentController::class, 'index'])->name('searchStudents');
     Route::get('/student/{id}/program-courses', [StudentController::class, 'programCourses'])->name('student.program.courses');
     Route::get('/student/{student}/diploma/download', [DiplomaController::class, 'download'])->name('student.diploma.download');
+    Route::get('student/{student_no}/supplement/download/{lang}', [DiplomaController::class, 'printSupplement'])->where('lang', 'en|sq')->name('student.supplement.download');
 
     include( base_path('./routes/offices/human_resources.php') );
     include( base_path('./routes/personnel/department_head.php') );
@@ -172,6 +174,7 @@ Route::middleware(['auth'])->group(function () {
     //academic advisor
     Route::get('advisor/students', [IndexController::class, 'students'])->name('advisor.students');
 
+    Route::get('programs',[StudyProgramController::class, 'index'])->name('program.index');
   });
 
   // IT
@@ -234,9 +237,14 @@ Route::middleware(['auth'])->group(function () {
       Route::get('course/{course}/survey/questions', [SurveyController::class, 'questions'])->name('survey.questions');
       Route::post('course/{course}/survey/store', [SurveyController::class, 'store'])->name('survey.store');
     })->where('lang', 'en|sq');
-
   
   });
+
+  Route::get('/course-registration/statistics', [CourseRegistrationStatisticsController::class, 'index'])->name('course_registration.statistics');
+  Route::get('/course-registration/completed/{programLevel?}', [CourseRegistrationStatisticsController::class, 'completed'])->name('course_registration.completed');
+  Route::get('/course-registration/waiting/{programLevel?}', [CourseRegistrationStatisticsController::class, 'waiting'])->name('course_registration.waiting');
+  Route::get('/course-registration/rejected/{programLevel?}', [CourseRegistrationStatisticsController::class, 'rejected'])->name('course_registration.rejected');
+  Route::get('/course-registration/not-registered/{programLevel?}', [CourseRegistrationStatisticsController::class, 'notRegistered'])->name('course_registration.not_registered');
 
   
   // Route::view('/advisor/students', 'personnel.advisor.students')->name('advisor.students');
@@ -252,7 +260,6 @@ Route::middleware(['auth'])->group(function () {
   Route::post('advisor/course_add_drop/{student:number}/store_course', [App\Http\Controllers\Personnel\Advisor\CourseAddDropController::class, 'storeCourse'])->name('advisor.course.addDrop.storeCourse');
   Route::post('advisor/course_add_drop/{student:number}/store', [App\Http\Controllers\Personnel\Advisor\CourseAddDropController::class, 'storeCourseRegistration']);
   Route::delete('advisor/course_add_drop/{student:number}/{course}',[App\Http\Controllers\Personnel\Advisor\CourseAddDropController::class, 'destroy'])->name('advisor.course.addDrop.delete');;
-  
   
   
 });
@@ -299,6 +306,7 @@ Route::get('unofficial-transcript/{student}/{lang}',[StudentTranscriptController
 
 
 
+
 Route::get('study-programs',[StudyProgramController::class, 'showPrograms'])->name('programs');
 Route::get('/study-program/{id}',[StudyProgramController::class, 'showCourses'])->name("program.courses");
 Route::get('/study-program/{studyProgram}/course/{id}/versions',[StudyProgramController::class, 'showCourseHistory'])->name("course.versions");
@@ -333,11 +341,11 @@ Route::get('/export-finance-report', [ExportController::class, 'export_finance_r
 Route::get('/export/{programType}/students', [ExportController::class, 'export_students'])->name('export.students');
 
 
-Route::prefix('student-affairs')->group(function () {
-  Route::get('/files', [FileController::class, 'index'])->name('files.index');
-  Route::get('/download/{filename}', [FileController::class, 'download'])->name('files.download');
-  Route::delete('/delete/{filename}', [FileController::class, 'delete'])->name('files.delete');
-});
+// Route::prefix('student-affairs')->group(function () {
+//   Route::get('/files', [FileController::class, 'index'])->name('files.index');
+//   Route::get('/download/{filename}', [FileController::class, 'download'])->name('files.download');
+//   Route::delete('/delete/{filename}', [FileController::class, 'delete'])->name('files.delete');
+// });
 
 
 Route::get('/authors', function() {print("Proudly built by: <ul><li>Elsid Miraka <strong>(Project Manager/Lead Developer)</strong></li><li>Rigest Shala <strong>(Junior Developer)</strong></li><li>Filan Fisteku <strong>(Junior Developer)</strong></li>");});

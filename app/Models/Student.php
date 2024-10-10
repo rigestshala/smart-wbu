@@ -822,6 +822,8 @@ class Student extends Model
         foreach ($attendances as $attendance) {
             $currentStudentAttendance += $attendance->lecture_hours + $attendance->seminar_hours + $attendance->lab_hours;
         }
+
+        // dd($weekCount);
      
         $attendancePercent = number_format(($currentStudentAttendance / $maxPossibleAttendance) * 100, 2);
 

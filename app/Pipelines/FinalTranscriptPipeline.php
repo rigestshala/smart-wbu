@@ -28,12 +28,19 @@ class FinalTranscriptPipeline extends Pipeline
 
     private $student;
     private $evaluationSystem;
+    private $calculationMatrix = ['overfour' => 'credit', 'overten' => 'ects'];
 
     public function selectEvaluationSystem(Student $student)
     {
         $this->student = $student;
         $this->evaluationSystem = EvaluationSystem::student($student);
         return $student;
+    }
+
+    public function setCalculationMatrix($cm)
+    {
+        $this->calculationMatrix = $cm;
+        return $this;
     }
 
     public function getFinalGrades(Student $student)
@@ -45,6 +52,7 @@ class FinalTranscriptPipeline extends Pipeline
 
     public function resolveEvaluation($finalGrades)
     {
+
         return $finalGrades->map(function ($grade) {
             return $this->evaluationSystem->grade($grade);
         });
@@ -176,8 +184,16 @@ class FinalTranscriptPipeline extends Pipeline
     public function addAverages($grades)
     {
         // dd(AverageCalculator::getGradeAverages($grades, 'ects', ['overfour', 'overten']));
+
+        // dd($this->setCalculationMatrix);
+        $allSemesters = AverageCalculator::getGradeAverages( $grades->except(['transfers', 'conditional']) , $this->calculationMatrix);
+        $conditionalSemester = AverageCalculator::getGradeAverages( $grades->only('conditional') , $this->calculationMatrix);
+
+        $transferSemester = AverageCalculator::getGradeAverages( $grades->only('transfers') , $this->calculationMatrix);
+        return $transferSemester->union($conditionalSemester)->union($allSemesters);
+
         // dd($grades);
-        return (new AverageCalculator)->getGradeAverages($grades, 'ects', ['overfour', 'overten']);
+        // return (new AverageCalculator)->getGradeAverages($grades, );
     }
 
     public function addSemesterInfo($grades)

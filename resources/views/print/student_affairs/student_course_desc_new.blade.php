@@ -130,11 +130,11 @@ table td {
         <tr>
             <th colspan="9" class="tal big darker" align="left">
                 <strong>{{  Str::ucfirst( trans('course_descriptions.course_name') ) }} : </strong>
-                @if (App::getLocale() === 'sq')
+                {{-- @if (App::getLocale() === 'sq')
                     {{ $course->name }}
-                @else
+                @else --}}
                     {{ $course->name_en }}
-                @endif
+                {{-- @endif --}}
             </th>
           </tr>
         <tr>
@@ -169,12 +169,16 @@ table td {
             <tr>
                 <th colspan="4" align="right">{{  Str::ucfirst( trans('course_descriptions.course_lang') ) }}</th>
                 <td colspan="5">
-                   {{ $course->languages->map->name->join(', ') }}
+                   {{-- {{ $course->languages->map->name->join(', ') }} --}}
+                   Albanian
                 </td>
             </tr>
             <tr>
                 <th colspan="4" align="right">{{  Str::ucfirst( trans('course_descriptions.course_level') ) }}</th>
-                <td colspan="5">{{ ucfirst($course->version->level) }}</td>
+                <td colspan="5">
+                    {{-- {{ ucfirst($course->version->level) }} --}}
+                    Bachelor
+                </td>
             </tr>
             <setpagefooter name="footer"/>
             

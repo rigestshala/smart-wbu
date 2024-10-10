@@ -46,7 +46,7 @@ class StudentTransferController extends Controller
             // 'transferred_courses.*.grade_over_ten' => 'required|numeric',
         ]);
 
-        // dd( $validatedData);
+        $validatedData['transferred_courses'] = $validatedData['transferred_courses'] ?? [];
 
         // Create or update the StudentTransfer record
         $studentTransfer = StudentTransfer::updateOrCreate(
@@ -71,29 +71,32 @@ class StudentTransferController extends Controller
         // Remove any existing courses for this transfer
         $studentTransfer->courses()->delete();
 
-        // Add the transferred courses
-        foreach ($validatedData['transferred_courses'] as $transferredCourse) {
-            $course = Course::where('version_id', $transferredCourse['version_id'])->orderByDesc('id')->first();
+        if (isset($validatedData['transferred_courses']) && is_array($validatedData['transferred_courses'])) {
+            foreach ($validatedData['transferred_courses'] as $transferredCourse) {
+                $course = Course::where('version_id', $transferredCourse['version_id'])->orderByDesc('id')->first();
 
-            // Skip if the course is not found
-            if (!$course) {
-                continue;
+                // dd($course);
+
+                // Skip if the course is not found
+                if (!$course) {
+                    continue;
+                }
+
+                $evalSystem = new EvaluationSystem;
+                $gradeDetails = $evalSystem->pointsFromLetter($student, $transferredCourse['grade_letter'])->toArray();
+
+                $gradeType = in_array($transferredCourse['grade_letter'], ['S', 'T']) ? 2 : 1;
+
+                $studentTransfer->courses()->create([
+                    'course_id' => $course->id,
+                    'student_id' => $student->id,
+                    'grade_type' => $gradeType,
+                    'grade_point' => $gradeDetails['max_point'] ?? 0.00,
+                    'grade_letter' => $transferredCourse['grade_letter'],
+                    'grade_over_four' => $gradeDetails['overfour'] ?? 0.00,
+                    'grade_over_ten' => $gradeDetails['overten'] ?? 0.00,
+                ]);
             }
-
-            $evalSystem = new EvaluationSystem;
-            $gradeDetails = $evalSystem->pointsFromLetter($student, $transferredCourse['grade_letter'])->toArray();
-
-            $gradeType = in_array($transferredCourse['grade_letter'], ['S', 'T']) ? 2 : 1;
-
-            $studentTransfer->courses()->create([
-                'course_id' => $course->id,
-                'student_id' => $student->id,
-                'grade_type' => $gradeType,
-                'grade_point' => $gradeDetails['max_point'] ?? 0.00,
-                'grade_letter' => $transferredCourse['grade_letter'],
-                'grade_over_four' => $gradeDetails['overfour'] ?? 0.00,
-                'grade_over_ten' => $gradeDetails['overten'] ?? 0.00,
-            ]);
         }
 
         return redirect()->route('student.transfer.create', $student->id)->with('status', ['type' => 'success', 'title' => 'Saved successfully!']);;

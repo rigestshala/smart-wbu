@@ -15,4 +15,7 @@ return [
     'students' => 'Studentët',
     'curriculums' => 'Kurrikulat',
     'semester_courses' => 'Lëndët e semestrit',
+    'advisors' => 'Këshilltarët',
+    'teaching_load' => 'Ngarkesa mësimore',
+    'course_registrations' => 'Regjistrimi lëndëve',
 ];

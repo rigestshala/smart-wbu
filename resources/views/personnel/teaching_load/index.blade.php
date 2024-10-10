@@ -2,7 +2,7 @@
 <div class="px-2 sm:px-0">
     <div class="sm:flex sm:items-center">
     <div class="sm:flex-auto">
-        <h1 class="text-xl font-semibold text-gray-900">Teaching Load for {{ app('currentSemester')->name }} ({{ app('currentAcademicYear')->name }})</h1>
+        <h1 class="text-xl font-semibold text-gray-900">Teaching Load for {{ app('currentSemester')->name }} ({{ app('currentSemester')->academicYear?->name }})</h1>
         <p class="text-sm text-gray-700">A table of all lecturers with their semester teaching load.</p>
     </div>
     <div class="mt-4 sm:mt-0 sm:ml-16 sm:flex-none">

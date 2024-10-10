@@ -26,6 +26,11 @@ class StudentCourseRegistration extends Model
         return $this->belongsTo(Semester::class);
     }
 
+    public function student(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    {
+        return $this->belongsTo(Student::class);
+    }
+
     public function messages(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
         return $this->hasMany(StudentCourseRegistrationMessage::class, 'student_course_reg_id');

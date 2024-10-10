@@ -53,6 +53,12 @@ class Curriculums extends Controller
 
         $semesterCourses = $programCurriculum->courses->sortBy('code')->groupBy('pivot.semester');
 
-        return view('personnel.department_head.curriculums', compact('program', 'programId', 'programs', 'semester_count', 'semesterCourses', 'semesters', 'startYears', 'startYear'));
+        $electives = \DB::table('curricula_definition_version_courses')
+            ->where('curricula_definition_version_id', $programCurriculum->id)
+            ->where('course_definition_version_id', null)
+            ->get()
+            ->groupBy('semester');
+
+        return view('personnel.department_head.curriculums', compact('program', 'programId', 'programs', 'semester_count', 'semesterCourses', 'electives', 'semesters', 'startYears', 'startYear'));
     }
 }

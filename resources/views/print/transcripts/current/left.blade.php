@@ -39,9 +39,17 @@
             <td valign="top" style="width:0.3mm;font-weight:bold;">:</td>
             <td style="padding-left:0.9mm;">
                 @if (app()->getLocale() == 'sq')
-                    {{ $student->studyProgram->type === 'bachelor' ? 'Cikli i Parë' : 'Cikli i Dytë' }}
+                    @if ($student->study_program_id != 45) {{-- Not Psiko Pedagogical Formation --}}
+                        {{ $student->studyProgram->type === 'bachelor' ? 'Cikli i Parë' : 'Cikli i Dytë' }}
+                    @else
+                        {{ 'Formim i vazhduar' }}
+                    @endif
                 @else
-                    {{ $student->studyProgram->type === 'bachelor' ? 'First Cycle' : 'Second Cycle' }}
+                    @if ($student->study_program_id != 45) {{-- Not Psiko Pedagogical Formation --}}
+                        {{ $student->studyProgram->type === 'bachelor' ? 'First Cycle' : 'Second Cycle' }}
+                    @else
+                        {{ 'Continuing formation' }}
+                    @endif
                 @endif
             </td>
         </tr>

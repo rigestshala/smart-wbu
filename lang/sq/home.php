@@ -38,4 +38,5 @@ return [
     'transcript' => 'transkripti',
     'curriculum' => 'kurrikula',
     'finance' => 'financa',
+    'matriculation_number' => 'nr matrikullimit',
 ];

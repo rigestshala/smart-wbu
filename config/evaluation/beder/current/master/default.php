@@ -69,7 +69,7 @@ return [
       'count_point' => false,
     ],
     ['letter'=>'P', 'is_pass'=>	false,
-      'description' => '<Not Available>', 'description_en' => '<Not Available>', 'count_credit' => false,
+      'description' => '<Not Available>', 'description_en' => '<Not Available>', 'count_credit' => true,
       'count_point' => false,
     ],
     ['letter'=>'EX', 'is_pass'=>	true,

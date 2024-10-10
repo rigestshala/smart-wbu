@@ -2,11 +2,15 @@
 
     @include('print.transcripts.pre-2022.header')
 
+
     @foreach ($page->semesters as $key => $semester)
-        @include('print.transcripts.pre-2022.semester')
-        
+        @if(count($semester['grades']) > 0)
+            @include('print.transcripts.pre-2022.semester')
+        @endif
+
+
         {{-- Calculate Totals --}}
-        @php
+        {{-- @php
 
             $overall_credit         = number_format(($semester['general_total']['total_credit']), 2);
             $overall_credit_comp    = number_format($semester['general_total']['total_credit_completed'], 2);
@@ -25,12 +29,14 @@
             $transfer_ects          = number_format(($semester['general_total']['transfer_ects']), 2);
             $transfer_points        = number_format(0, 2);
             $transfer_average       = number_format(0, 2);
-        @endphp
+        @endphp --}}
     @endforeach
 
+    @if(false)
     @if($loop->last)
-        @include('print.transcripts.pre-2022.transcript_totals')
+    @include('print.transcripts.pre-2022.transcript_totals')
     @endif
-  
+    @endif
+
     @include('print.transcripts.pre-2022.footer')
 </div>

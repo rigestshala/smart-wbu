@@ -15,17 +15,23 @@ class StudyProgramController extends Controller
         \App::setLocale($lang);
 
     }
-    public function showPrograms($lang, ){
+    public function showPrograms(){
 
         $study_programs = StudyProgram::whereHas('curricula')->where('end_date', '>', now())->get();
 
         return view('curricula.study_programs', compact('study_programs'));
     }
 
-    public function showCourses($lang, CurriculaVersion $studyProgram){ //StudyProgram $studyProgram){
+    public function index(){
 
-        dd($studyProgram);
-        $studyProgram = $studyProgram->studyProgram;
+        $programs = StudyProgram::whereHas('curricula')->get();
+
+        return view('programs.index', compact('programs'));
+    }
+
+    public function showCourses($lang, StudyProgram $studyProgram){ //StudyProgram $studyProgram){
+
+        // dd($studyProgram);
         $semester_count = $studyProgram->curricula->semesters;
         $semesters = range(1, $semester_count);
         $semesters[] = 0;
@@ -54,7 +60,6 @@ class StudyProgramController extends Controller
     }
 
     public function showCourseHistory($lang, CurriculaDefinitionVersion $curriculaDefinitionVersion, CourseDefinitionVersion $courseVersion){
-
         $studyProgram = $curriculaDefinitionVersion->studyProgram;
         $courses = Course::where('version_id', $courseVersion->id)->whereHas('students')->orderByDesc('id')->limit(5)->get();
 
@@ -64,7 +69,7 @@ class StudyProgramController extends Controller
     public function showCourse($lang, StudyProgram $studyProgram, Course $course){
 
         $courseDefinitionVersion = $studyProgram->curricula->courses()->firstWhere('course_definition_version_id', $course->version_id);
-        $semester = $courseDefinitionVersion->pivot->semester;
+        $semester = $courseDefinitionVersion?->pivot->semester;
 
         return view('curricula.course_details', compact('course', 'studyProgram', 'semester'));
     }

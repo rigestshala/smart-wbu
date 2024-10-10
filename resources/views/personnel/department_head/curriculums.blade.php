@@ -31,7 +31,15 @@
                             <thead class="bg-slate-200">
                                 <tr>
                                     <th scope="col" class="py-2 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-6">
-                                        @if ($semesterId == 0) Elective @else Semester {{ $semesterId }} @endif 
+                                        @if ($semesterId == 0) 
+                                            @if ($locale == 'sq')
+                                                Me zgjedhje
+                                            @else
+                                                Elective
+                                            @endif 
+                                        @else 
+                                            Semester {{ $semesterId }} 
+                                        @endif 
                                     </th>
                                     <th scope="col" class="px-3 py-2 text-left text-sm font-semibold text-gray-900">Name</th>
                                     <th scope="col" class="px-3 py-2 text-left text-sm font-semibold text-gray-900">Language</th>
@@ -46,6 +54,7 @@
                             @php
                                 $courses = $semesterCourses->get($semesterId);
                                 $count = 1;
+                                $locale = app()->getLocale();
                             @endphp
                             <tbody class="bg-white">
                                 @if ($courses)
@@ -58,9 +67,9 @@
                                     @endphp
                                     @foreach($courses as $index => $course)
                                         @php
-                                            $totalLectureHours += 16 * $course->lecture_hour_per_week;
-                                            $totalSeminarHours += 16 * $course->seminar_hour_per_week;
-                                            $totalLabHours += 16 * $course->lab_hour_per_week;
+                                            $totalLectureHours += 15 * $course->lecture_hour_per_week;
+                                            $totalSeminarHours += 15 * $course->seminar_hour_per_week;
+                                            $totalLabHours += 15 * $course->lab_hour_per_week;
                                             $totalCredits += $course->credit;
                                             $totalEcts += $course->ects;
                                         @endphp
@@ -69,12 +78,31 @@
                                             <td class="whitespace-nowrap px-3 py-2 text-sm text-gray-500">{{ $course->name }}</td>
                                             <td class="whitespace-nowrap px-3 py-2 text-sm text-gray-500">{{ $program->languages->first()->name_sh }}</td>
                                             <td class="whitespace-nowrap px-3 py-2 text-sm text-gray-500">{{ $course->pivot->type }}</td>
-                                            <td class="whitespace-nowrap px-3 py-2 text-sm text-gray-500">{{ 16 * $course->lecture_hour_per_week }}</td>
-                                            <td class="whitespace-nowrap px-3 py-2 text-sm text-gray-500">{{ 16 * $course->seminar_hour_per_week }}</td>
-                                            <td class="whitespace-nowrap px-3 py-2 text-sm text-gray-500">{{ 16 * $course->lab_hour_per_week }}</td>
+                                            <td class="whitespace-nowrap px-3 py-2 text-sm text-gray-500">{{ 15 * $course->lecture_hour_per_week }}</td>
+                                            <td class="whitespace-nowrap px-3 py-2 text-sm text-gray-500">{{ 15 * $course->seminar_hour_per_week }}</td>
+                                            <td class="whitespace-nowrap px-3 py-2 text-sm text-gray-500">{{ 15 * $course->lab_hour_per_week }}</td>
                                             <td class="whitespace-nowrap px-3 py-2 text-sm text-gray-500">{{ $course->credit }}</td>
                                             <td class="whitespace-nowrap px-3 py-2 text-sm text-gray-500">{{ $course->ects }}</td>
                                         </tr>
+                                    @endforeach
+                                    @foreach(($electives[$semesterId] ?? []) as $index => $elective)
+                                    <tr>
+                                        <td scope="col" class="whitespace-nowrap py-2 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-6">{{  count($courses) + $index + 1 }}. &mdash;</td>
+                                        <td scope="col" class="whitespace-nowrap px-3 py-2 text-sm text-gray-500">
+                                            @if ($locale == 'sq')
+                                                Lëndë me zgjedhje
+                                            @else
+                                                Elective Course
+                                            @endif
+                                        </td>
+                                        <td scope="col" class="whitespace-nowrap px-3 py-2 text-sm text-gray-500">Shqip</td>
+                                        <td scope="col" class="whitespace-nowrap px-3 py-2 text-sm text-gray-500">{{ $elective->type }}</td>
+                                        <td scope="col" class="whitespace-nowrap px-3 py-2 text-sm text-gray-500">&mdash;</td>
+                                        <td scope="col" class="whitespace-nowrap px-3 py-2 text-sm text-gray-500">&mdash;</td>
+                                        <td scope="col" class="whitespace-nowrap px-3 py-2 text-sm text-gray-500">&mdash;</td>
+                                        <td scope="col" class="whitespace-nowrap px-3 py-2 text-sm text-gray-500">&mdash;</td>
+                                        <td scope="col" class="whitespace-nowrap px-3 py-2 text-sm text-gray-500">{{ number_format((30 - $totalEcts) / count($electives[$semesterId]),2) }}</td>
+                                    </tr>
                                     @endforeach
                                     @if ($semesterId != 0) 
                                         <tr class="border-t border-gray-200 bg-lime-200">
@@ -83,7 +111,7 @@
                                             <th scope="col" class="px-3 py-2 text-left text-sm font-semibold text-gray-900">{{ $totalSeminarHours }}</th>
                                             <th scope="col" class="px-3 py-2 text-left text-sm font-semibold text-gray-900">{{ $totalLabHours }}</th>
                                             <th scope="col" class="px-3 py-2 text-left text-sm font-semibold text-gray-900">{{ $totalCredits }}</th>
-                                            <th scope="col" class="px-3 py-2 text-left text-sm font-semibold text-gray-900">{{ $totalEcts }}</th>
+                                            <th scope="col" class="px-3 py-2 text-left text-sm font-semibold text-gray-900">{{ count($electives) > 0 ? 30 : $totalEcts }}</th>
                                         </tr>
                                     @endif
                                 @endif

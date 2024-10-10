@@ -13,6 +13,7 @@ class Courses extends Controller
      */
     public function __invoke()
     {
+
         $authUser = auth()->user()->person;
         $currentSemester = app('currentSemester');
 
@@ -28,7 +29,7 @@ class Courses extends Controller
             ->where('semester_id', $currentSemester->id)
             ->whereNotIn('course_id', $prevCoursesWithZeroStudents)
             ->get()
-            ->append('translatedName');
+            ->append(['translatedName', 'approvedStudents']);
 
         return view('courses.index', compact('courses'));
     }

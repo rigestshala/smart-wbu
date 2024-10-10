@@ -22,7 +22,7 @@
             <th style="font-weight: bold;">Current Address</th>
             <th style="font-weight: bold;">Mobile Phone</th>
             <th style="font-weight: bold;">Personal E-mail</th>
-            <th style="font-weight: bold;">Languages</th>
+            {{-- <th style="font-weight: bold;">Languages</th> --}}
             <th style="font-weight: bold;">Prev. High School</th>
             <th style="font-weight: bold;">Prev. High School - Matriculation No</th>
             <th style="font-weight: bold;">Prev. High School - Diploma No</th>
@@ -54,6 +54,8 @@
             <th style="font-weight: bold;">Graduation - Diploma No</th>
             <th style="font-weight: bold;">Graduation - Diploma Date</th>
             <th style="font-weight: bold;">Diploma Withdrawal</th>
+            <th style="font-weight: bold;">ECTS Completed</th>
+            <th style="font-weight: bold;">CGPA</th>
         </tr>
     </thead>
     <tbody>
@@ -80,7 +82,7 @@
             <td>{{ $student['current_address'] }}</td>
             <td>{{ $student['mobile_phone'] }}</td>
             <td>{{ $student['personal_email'] }}</td>
-            <td>{{ $student['languages'] }}</td>
+            {{-- <td>{{ $student['languages'] }}</td> --}}
             <td>{{ $student['high_school'] }}</td>
             <td>{{ $student['high_school_matriculation_no'] }}</td>
             <td>{{ $student['high_school_diploma_no'] }}</td>
@@ -112,6 +114,8 @@
             <td>{{ $student['graduation_diploma_no'] }}</td>
             <td>{{ $student['graduation_diploma_date'] }}</td>
             <td>{{ $student['diploma_withdrawal'] }}</td>
+            <td>{{ $student['ects_completed'] }}</td>
+            <td>{{ $student['average'] }}</td>
         </tr>
         @endforeach
     </tbody>

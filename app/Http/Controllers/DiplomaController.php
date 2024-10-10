@@ -5,7 +5,11 @@ namespace App\Http\Controllers;
 use App\Models\Student;
 use App\Models\StudentDiploma;
 use Illuminate\Support\Facades\Storage;
+use App\Services\Beder\AverageCalculator;
+use Illuminate\Support\Facades\App;
 use Illuminate\Support\Str;
+use PDF;
+use DB;
 
 
 class DiplomaController extends Controller
@@ -36,6 +40,7 @@ class DiplomaController extends Controller
             ->first();
         // dd($previousEducation);
         $issueDate = \Carbon\Carbon::now()->format('d.m.Y');
+        // $issueDate = \Carbon\Carbon::parse('2024-07-09')->format('d.m.Y');
         $uniqueId = $this->getUniqueId( $student->studyProgram->id ) ?: $student->studyProgram->no;
         $programName = $this->getStudyProgramName($student->studyProgram->id);
 
@@ -148,6 +153,81 @@ class DiplomaController extends Controller
         // );
 
         return $mpdf->Output($fileName, 'D');
+    }
+
+
+    public function printSupplement($student_no, $lang)
+    {
+        // Fetch the student by student number
+        $student = Student::where('number', $student_no)->first();
+        if (!$student) {
+            return response()->json(['message' => 'Student not found'], 404);
+        }
+
+        $studyProgramId = $student->studyProgram->id;
+
+        // Check if the student has graduated
+        if ($student->graduation === null) {
+            return response()->json(['message' => 'Student is not graduated'], 400);
+        }
+
+        // Check if the matriculation register number is available
+        if ($student->matriculation_register_no === null) {
+            return response()->json(['message' => 'Matriculation register number not in database'], 400);
+        }
+
+        // Check if diploma register number is required
+        $hasDiplomaRegister = [5,6,7,8,9,15,16,17,18,19,20,22,26,27,28,30,31,32,33,34,35,36,37,38,39,40,41,42,43];
+        if (in_array($student->studyProgram->program_rel_id, $hasDiplomaRegister)) {
+            if ($student->graduation->diploma_register_no === null) {
+                return response()->json(['message' => 'Diploma register number not in database'], 400);
+            }
+        }
+
+        // Run transcript pipeline
+        $transcript = (new \App\Pipelines\FinalTranscriptPipeline)->run($student);
+        $lastSemester = $transcript->get('normal');
+        $transferSemester = $transcript->get('transfers');
+
+        // Calculate averages
+        $transcriptTotals = AverageCalculator::getTotals($lastSemester, $transferSemester);
+        $studentFinalGradeOverten = $transcriptTotals['overall_overten_average'];
+        $studentFinalGradeOverfour = $transcriptTotals['overall_overfour_average'];
+
+        // Set language for the PDF
+        App::setLocale($lang);
+
+        // Fetch supplement data
+        $supplementData = DB::table('diploma_supplement_data')->select('*')->where([
+            'study_program_id' => $studyProgramId,
+            'language' => $lang,
+        ])->first();
+
+        // PDF configuration
+        $config = [
+            'mode' => 'utf-8',
+            'format' => [210, 297], // A4 size in mm
+            'orientation' => 'P',   // Portrait
+        ];
+
+        // Generate PDF
+        $pdf = PDF::loadView('print.student_affairs.graduation.supplement.supplement', [
+            'student' => $student,
+            'program' => $lang == 'en' ? $student->studyProgram->name_en : $student->studyProgram->name,
+            'supplementData' => $supplementData,
+            'studentFinalGradeOverten' => $studentFinalGradeOverten,
+            'studentFinalGradeOverfour' => $studentFinalGradeOverfour,
+            'instanceConfigurator' => function ($mpdf) {
+                $mpdf->shrink_tables_to_fit = 0;
+            }
+        ], [], $config);
+
+        $randomString = Str::random(8);
+        $fileName = $student->number.'_'.str_replace(' ', '_', Str::of($student->first_name)->lower()).'_'.str_replace(' ', '_', Str::of($student->last_name)->lower()).'_supplement_'.$randomString.'.pdf';
+
+        // Return PDF download
+        // return $pdf->stream();
+        return $pdf->download($fileName);
     }
 
 

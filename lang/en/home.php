@@ -38,4 +38,5 @@ return [
     'transcript' => 'transcript',
     'curriculum' => 'curriculum',
     'finance' => 'finance',
+    'matriculation_number' => 'matriculation no',
 ];

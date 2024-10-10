@@ -17,10 +17,10 @@ return [
 
     'driver' => 'gd',
     'dimensions' => [
-        'orig' => ['height' => '', 'width' => '', 'type' => 'jpg'],
+        'orig' => ['height' => null, 'width' => null, 'type' => 'jpg'],
         'big' => ['height' => '640', 'width' => '800', 'type' => 'jpg'],
-        'mid' => ['height' => '240', 'width' => '300', 'type' => 'jpg'],
         'detail' => ['height' => '320', 'width' => '400', 'type' => 'jpg'],
+        'mid' => ['height' => '240', 'width' => '300', 'type' => 'jpg'],
         'thumb' => ['height' => '100', 'width' => '125', 'type' => 'jpg'],
     ],
 ];

@@ -8,6 +8,10 @@ use Illuminate\Support\ServiceProvider;
 use App\Services\OldBisHelper;
 use App\Services\UniversityService;
 use Illuminate\Support\Facades\Blade;
+use App\Models\StudentFinalGrade;
+use App\Models\StudentTransferCourse;
+use App\Observers\StudentFinalGradeObserver;
+use App\Observers\StudentTransferCourseObserver;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -33,7 +37,7 @@ class AppServiceProvider extends ServiceProvider
 
         $this->app->singleton('currentSemester', function () {
             return \App\Models\Semester::query()
-                ->find(75);
+                ->find(79);
                 // ->where('start_date_bachelor', '<', now())
                 // ->where('end_date_bachelor', '>', now())
                 // ->orderByDesc('id')
@@ -100,6 +104,8 @@ class AppServiceProvider extends ServiceProvider
         });
 
         $this->registerCustomComponentNamespaces();
+        StudentFinalGrade::observe(StudentFinalGradeObserver::class);
+        StudentTransferCourse::observe(StudentTransferCourseObserver::class);
     }
 
     private function registerCustomComponentNamespaces()
