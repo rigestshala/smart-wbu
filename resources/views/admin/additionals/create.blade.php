@@ -152,7 +152,7 @@
             searching: false,
             selectedStudent: null,
             selectedCourseDefinitionVersionId: null,
-            students: {{ Js::from($students) }},
+            students: @json($students),
             points: null,
             calculatingGrade: false,
             startSearch() {

@@ -39,6 +39,7 @@ return [
     "course_level" => "niveli i lëndës",
     "course_desc" => "përshkrimi",
     "course_objectives" => "objektivat",
+    "core_concepts" => "Konceptet Kryesore",
     "course_outline" => "programi i Lëndës",
     "week" => "java",
     "topic" => "tema",

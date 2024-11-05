@@ -54,6 +54,8 @@ class EvaluationController extends Controller
         $data = $request->input();
         $course->update($data);
         $course->final_percent = $finalExamPercent;
+        $course->off_classroom_study_count = 14;
+        $course->assignment_count = $assignment_count;
         $course->save();
         return redirect()->route('course.evaluation.show', $course->id)
             ->with('status', ['type' => 'success', 'title' => 'successfull action!']);

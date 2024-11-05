@@ -14,9 +14,7 @@
             <th scope="col" class="hidden py-3.5 text-left text-sm font-semibold text-gray-900 lg:table-cell">Name</th>
             <th scope="col" class="hidden px-3 py-3.5 text-left text-sm font-semibold text-gray-900 sm:table-cell">Attendance</th>
             <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Points</th>
-            <th scope="col" class="relative py-3.5 pl-3 pr-4 sm:pr-6">
-              <span class="sr-only">Edit</span>
-            </th>
+            <th scope="col" class="px-3 py-3.5 text-right text-sm font-semibold text-gray-900">Grade</th>
           </tr>
         </thead>
         <tbody class="divide-y divide-gray-200 bg-white">
@@ -53,9 +51,9 @@
                             @endif
                         </div>
                     </td>
-                    <td class="px-3 py-4 text-sm text-gray-500">76/100</td>
+                    <td class="px-3 py-4 text-sm text-gray-500">-</td>
                     <td class="py-4 pl-3 pr-4 text-right font-medium sm:pr-6">
-                        <p class="text-gray-700">B+</p>
+                        <p class="text-gray-700">-</p>
                     </td>
                 </tr>
             @endforeach

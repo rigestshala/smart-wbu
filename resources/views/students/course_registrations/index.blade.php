@@ -94,45 +94,6 @@
             </div>
         </template>
     </div>
-    {{-- <div class="mt-2 overflow-hidden shadow ring-1 ring-black ring-opacity-5 sm:-mx-6 md:mx-0 md:rounded-lg">
-      <table class="min-w-full divide-y divide-gray-300">
-        <thead class="bg-gray-50">
-          <tr>
-            <th scope="col" class="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-6">Code</th>
-            <th scope="col" class="hidden px-3 py-3.5 text-left text-sm font-semibold text-gray-900 sm:table-cell">Name</th>
-            <th scope="col" class="text-left text-sm font-semibold text-gray-900 lg:table-cell">Lecturer</th>
-            <th scope="col" class="hidden px-3 py-3.5 text-left text-sm font-semibold text-gray-900 lg:table-cell">Ects</th>
-            <th scope="col" class="hidden px-3 py-3.5 text-left text-sm font-semibold text-gray-900 lg:table-cell">Credit</th>
-            <th scope="col" class="relative py-3.5 pl-3 pr-4 sm:pr-6">
-              <span class="sr-only">Edit</span>
-            </th>
-          </tr>
-        </thead>
-        <tbody class="divide-y divide-gray-200 bg-white">
-            <template x-for="course in studentCourses">
-                <tr>
-                    <td class="w-1/3 sm:w-full max-w-0 py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:w-auto sm:max-w-none sm:pl-6" x-text="course.code +'-'+ course.section_order"></td>
-                    <td class="hidden px-3 py-4 text-sm text-gray-500 sm:table-cell" x-text="course.name"></td>
-                    <td class="text-sm text-gray-500 lg:table-cell" x-text="course.lecturer.first_name +' '+ course.lecturer.last_name +', ' + course.lecturer.title"></td>
-                    <td class="hidden px-3 py-4 text-sm text-gray-500 lg:table-cell" x-text="course.ects"></td>
-                    <td class="hidden px-3 py-4 text-sm text-gray-500 lg:table-cell" x-text="course.credit"></td>
-                    <td class="py-4 pl-3 pr-4 text-right text-sm font-medium">
-                        <template x-if="!hasPermission">
-                            <button disabled class="text-gray-400 p-0.5">
-                                @svg('icons/trash', 'h-5 w-5')
-                            </button>
-                        </template>
-                        <template x-if="hasPermission">
-                            <button x-on:click="deleteCourse(course.id)" type="button" class="text-red-600 p-0.5 rounded-md hover:bg-red-600 hover:text-white">
-                                @svg('icons/trash', 'h-5 w-5')
-                            </button>
-                        </template>
-                    </td>
-                </tr>
-            </template>
-        </tbody>
-      </table>
-    </div> --}}
     <div class="mt-2 overflow-hidden shadow ring-1 ring-black ring-opacity-5 sm:-mx-6 md:mx-0 md:rounded-lg">
         <table class="min-w-full divide-y divide-gray-300">
           <thead class="bg-gray-50">
@@ -188,22 +149,22 @@
 <script>
 function main(){
     return{
-       courses: @json($courses),
-       studentCourses: @json($studentCourses),
-       hasPermission: @json($hasPermission),
-       courseRegistrationStatus: @json($courseRegistrationStatus),
-       advisorMessage: @json($advisorMessage),
-       selectedCourseId: null,
-       totalEcts: @json($totalEcts),
-       diffForHumans(date) {
-            const dateObj = moment(date);
-            const relativeTimeString = dateObj.fromNow();
-            return relativeTimeString;
+        courses: @json($courses),
+        studentCourses: @json($studentCourses),
+        hasPermission: @json($hasPermission),
+        courseRegistrationStatus: @json($courseRegistrationStatus),
+        advisorMessage: @json($advisorMessage),
+        selectedCourseId: null,
+        totalEcts: @json($totalEcts),
+        diffForHumans(date) {
+                const dateObj = moment(date);
+                const relativeTimeString = dateObj.fromNow();
+                return relativeTimeString;
+            },
+        get selectedCourse(){
+                return this.courses.find(course => course.id == this.selectedCourseId);
         },
-       get selectedCourse(){
-            return this.courses.find(course => course.id == this.selectedCourseId);
-       },
-       addCourse() {
+        addCourse() {
             if (this.studentCourses.find(course => course.version_id == this.selectedCourse.version_id)) {
                 Swal.fire({
                     toast: true,

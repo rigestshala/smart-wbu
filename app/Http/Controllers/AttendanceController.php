@@ -154,7 +154,7 @@ class AttendanceController extends Controller
 
                 // Bust cache
                 foreach($data as $student) {
-                    $key = 'attendance_percent_' . $course->id . '_' . $student['id'];
+                    $key = 'attendance_percent_ab' . $course->id . '_' . $student['id'];
                     Cache::forget($key);
                 }
 

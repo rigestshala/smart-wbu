@@ -19,6 +19,7 @@ class StudentCourseRegistration extends Model
         'course_reg_updated_by',
         'add_drop_status',
         'add_drop_updated_by',
+        'created_at',
     ];
 
     public function semester(): \Illuminate\Database\Eloquent\Relations\BelongsTo

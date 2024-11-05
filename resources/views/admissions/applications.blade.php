@@ -56,8 +56,8 @@
 <script>
     function setup(){
         return {
-            query: {{ Js::from($query) }} ??  "",
-            filters: {{ Js::from($filters) }} ?? {'status': null},
+            query: @json($query) ??  "",
+            filters: @json($filters) ?? {'status': null},
             loading: false,
             init() {
                 this.$watch('query', val => this.search())

@@ -1,4 +1,4 @@
-<x-layout :title="'Course Registration for ' . $student->fullName ">
+<x-layout :title="'Add and Drop for ' . $student->fullName ">
 <div x-data="main()">
     {{-- <span x-text="JSON.stringify(hasPermission)"></span> --}}
     <template x-if="addDropStatus == 'approved'">
@@ -19,7 +19,7 @@
             </div>
         </div>
     </template>
-    <template x-if="studentMessage">
+    <template x-if="studentMessage?.message != null">
         <div class="flex p-4 mb-3 text-sm text-blue-800 border border-blue-300 rounded-lg bg-blue-50 dark:bg-gray-800 dark:text-blue-400 dark:border-blue-800" role="alert">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5 mr-2">
                 <path fill-rule="evenodd" d="M12 2.25c-2.429 0-4.817.178-7.152.521C2.87 3.061 1.5 4.795 1.5 6.741v6.018c0 1.946 1.37 3.68 3.348 3.97.877.129 1.761.234 2.652.316V21a.75.75 0 001.28.53l4.184-4.183a.39.39 0 01.266-.112c2.006-.05 3.982-.22 5.922-.506 1.978-.29 3.348-2.023 3.348-3.97V6.741c0-1.947-1.37-3.68-3.348-3.97A49.145 49.145 0 0012 2.25zM8.25 8.625a1.125 1.125 0 100 2.25 1.125 1.125 0 000-2.25zm2.625 1.125a1.125 1.125 0 112.25 0 1.125 1.125 0 01-2.25 0zm4.875-1.125a1.125 1.125 0 100 2.25 1.125 1.125 0 000-2.25z" clip-rule="evenodd" />
@@ -35,26 +35,29 @@
       <div class="sm:flex-auto">
         <template x-if="addDropStatus == 'waiting'">
             <select x-on:change="addCourse()" name="location" x-model="selectedCourseId" class="mt-1 xl:max-w-xl block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md">
-              <template x-if="!selectedCourseId">
-                <option selected disabled>Select Course</option>
-              </template>
-              <template x-for="course in courses">
-                <option x-bind:value="course.id" x-text="course.code+'-'+course.section_order+' / '+course.name"></option>
-              </template>
+                <template x-if="!selectedCourseId">
+                    <option selected disabled>Select Course</option>
+                </template>
+                <template x-for="course in courses">
+                    <option x-bind:value="course.id" x-text="course.code+'-'+course.section_order+' / '+course.name"></option>
+                </template>
             </select>
         </template>
        </div>
       <div class="mt-4 sm:mt-0 sm:ml-16 sm:flex-none">
         <template x-if="addDropStatus == 'waiting'">
-            <div class="flex gap-3">
-                <button x-on:click="updateStatus('approved')" type="button" class="inline-flex items-center justify-center rounded-md border border-transparent bg-lime-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-lime-700 focus:outline-none focus:ring-2 focus:ring-lime-500 focus:ring-offset-2 sm:w-auto">
-                    <span>@svg('icons/check-solid', 'h-5 w-5 mr-1')</span>
-                    Approve
-                </button>
-                <button x-on:click="updateStatus('rejected')" type="button" class="inline-flex items-center justify-center rounded-md border border-transparent bg-red-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 sm:w-auto">
-                    <span>@svg('icons/cross', 'h-5 w-5 mr-1')</span>
-                    Reject
-                </button>
+            <div class="mt-4 sm:mt-0 sm:ml-16 sm:flex-none">
+                <div class="flex gap-3">
+                    <span class="bg-green-100 text-green-800 text-xs font-medium px-3 py-2.5 rounded-lg dark:bg-gray-700 dark:text-green-400 border border-green-400" x-text="totalEcts + ' ECTS'"></span>
+                    <button x-on:click="updateStatus('approved')" type="button" class="inline-flex items-center justify-center rounded-md border border-transparent bg-lime-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-lime-700 focus:outline-none focus:ring-2 focus:ring-lime-500 focus:ring-offset-2 sm:w-auto">
+                        <span>@svg('icons/check-solid', 'h-5 w-5 mr-1')</span>
+                        Approve
+                    </button>
+                    <button x-on:click="updateStatus('rejected')" type="button" class="inline-flex items-center justify-center rounded-md border border-transparent bg-red-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 sm:w-auto">
+                        <span>@svg('icons/cross', 'h-5 w-5 mr-1')</span>
+                        Reject
+                    </button>
+                </div>
             </div>
         </template>
       </div>
@@ -76,18 +79,28 @@
         <tbody class="divide-y divide-gray-200 bg-white">
             <template x-for="course in studentCourses">
                 <tr>
-                    <td class="w-1/3 sm:w-full max-w-0 py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:w-auto sm:max-w-none sm:pl-6" x-text="course.code +'-'+ course.section_order"></td>
-                    <td class="hidden px-3 py-4 text-sm text-gray-500 sm:table-cell" x-text="course.name"></td>
-                    <td class="text-sm text-gray-500 lg:table-cell" x-text="course.lecturer.first_name +' '+ course.lecturer.last_name +', ' + course.lecturer.title"></td>
-                    <td class="hidden px-3 py-4 text-sm text-gray-500 lg:table-cell" x-text="course.ects"></td>
+                    <td class="w-full max-w-0 py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:w-auto sm:max-w-none sm:pl-6">
+                        <span x-text="course.code + '-' + course.section_order"></span>
+                        <dl class="font-normal lg:hidden">
+                            <dt class="sr-only">Name</dt>
+                            <dd class="mt-1 truncate text-gray-700" x-text="course.name"></dd>
+                            <dt class="sr-only sm:hidden">Lecturer</dt>
+                            <dd class="mt-1 truncate text-gray-500 sm:hidden"
+                                x-text="course.lecturer ? (course.lecturer.first_name + ' ' + course.lecturer.last_name + ', ' + course.lecturer.title) : 'No lecturer information'">
+                            </dd>
+                        </dl>
+                    </td>
+                    <td class="hidden px-3 py-4 text-sm text-gray-500 lg:table-cell" x-text="course.name"></td>
+                    <td class="hidden px-3 py-4 text-sm text-gray-500 sm:table-cell" x-text="course.lecturer.first_name +' '+ course.lecturer.last_name +', ' + course.lecturer.title"></td>
+                    <td class="px-3 py-4 text-sm text-gray-500" x-text="course.ects"></td>
                     <td class="hidden px-3 py-4 text-sm text-gray-500 lg:table-cell" x-text="course.credit"></td>
-                    <td class="py-4 pl-3 pr-4 text-right text-sm font-medium">
-                        <template x-if="addDropStatus != 'waiting'">
+                    <td class="py-2 pl-3 pr-4 text-right text-sm font-medium sm:pr-6">
+                        <template x-if="!hasPermission">
                             <button disabled class="text-gray-400 p-0.5">
                                 @svg('icons/trash', 'h-5 w-5')
                             </button>
                         </template>
-                        <template x-if="addDropStatus == 'waiting'">
+                        <template x-if="hasPermission">
                             <button x-on:click="deleteCourse(course.id)" type="button" class="text-red-600 p-0.5 rounded-md hover:bg-red-600 hover:text-white">
                                 @svg('icons/trash', 'h-5 w-5')
                             </button>
@@ -95,7 +108,7 @@
                     </td>
                 </tr>
             </template>
-        </tbody>
+          </tbody>
       </table>
     </div>
 </div>
@@ -103,21 +116,23 @@
 <script>
 function main(){
     return{
-       courses: {{ Js::from($courses) }},
-       studentCourses: {{ Js::from($studentCourses) }},
-       hasPermission: {{ Js::from($hasPermission) }},
-       addDropStatus: {{ Js::from($addDropStatus) }},
-       studentMessage: {{ Js::from($studentMessage) }},
-       selectedCourseId: null,
-       diffForHumans(date) {
-            const dateObj = moment(date);
-            const relativeTimeString = dateObj.fromNow();
-            return relativeTimeString;
+        courses: @json($courses),
+        studentCourses: @json($studentCourses),
+        hasPermission: @json($hasPermission),
+        addDropStatus: @json($addDropStatus),
+        studentMessage: @json($studentMessage),
+        isAddDropSession: @json($isAddDropSession),
+        totalEcts: @json($totalEcts),
+        selectedCourseId: null,
+        diffForHumans(date) {
+                const dateObj = moment(date);
+                const relativeTimeString = dateObj.fromNow();
+                return relativeTimeString;
+            },
+        get selectedCourse(){
+                return this.courses.find(course => course.id == this.selectedCourseId);
         },
-       get selectedCourse(){
-            return this.courses.find(course => course.id == this.selectedCourseId);
-       },
-       addCourse() {
+        addCourse() {
             if (this.studentCourses.find(course => course.version_id == this.selectedCourse.version_id)) {
                 Swal.fire({
                     toast: true,
@@ -127,34 +142,50 @@ function main(){
                     showConfirmButton: false,
                     title: "This course is already added!",
                     icon: 'error',
-                })
+                });
             } else {
-                axios.post("/advisor/course_add_drop/{{ $student->number }}/store_course", {
-                    course_id: this.selectedCourseId
-                })
-                .then(response => {
-                    this.studentCourses = response.data.studentCourses,
-                    console.log(response.data),
+                // Check if adding the new course exceeds the 45 ECTS limit
+                const newTotalEcts = this.totalEcts + parseFloat(this.selectedCourse.ects);
+                if (newTotalEcts > 45) {
                     Swal.fire({
                         toast: true,
                         position: 'top-end',
-                        timer: 2000,
+                        timer: 3000,
                         timerProgressBar: true,
                         showConfirmButton: false,
-                        title: response.data.title,
-                        icon: response.data.type,
+                        title: "Exceeds 45 ECTS limit!",
+                        icon: 'error',
+                    });
+                } else {
+                    // Proceed to add the course
+                    axios.post(`/advisor/course_add_drop/{{ $student->number }}/store_course`, {
+                        course_id: this.selectedCourseId
                     })
-                })
-                .catch(error => {
-                    console.log(error.response.data)
-                })
+                    .then(response => {
+                        this.studentCourses = response.data.studentCourses;
+                        console.log(response.data);
+                        Swal.fire({
+                            toast: true,
+                            position: 'top-end',
+                            timer: 2000,
+                            timerProgressBar: true,
+                            showConfirmButton: false,
+                            title: response.data.title,
+                            icon: response.data.type,
+                        });
+                    })
+                    .catch(error => {
+                        console.log(error.response.data);
+                    });
+                }
             }
-            this.selectedCourseId = null;
+            this.selectedCourseId = null; // Reset selected course ID
         },
         deleteCourse(id) {
             axios.delete(`/advisor/course_add_drop/{{ $student->number }}/${id}`)
             .then(response => {
                 this.studentCourses = response.data.studentCourses,
+                this.updateTotalEcts();
                 Swal.fire({
                     toast: true,
                     position: 'top-end',
@@ -176,23 +207,22 @@ function main(){
                 html: `${status === 'approved' ? "<small>After your approval, you and student won't be able to change courses and attendance period of the student will start by your approval. If you want to approve click <strong>'OK'</strong>, to cancel approval click <strong>'CANCEL'</strong>.</small>" : "<small>After you reject, your student must change the list of courses and send it again.</small>"}`,
                 input: 'textarea',
                 inputPlaceholder: 'Type your message to student here...',
-                inputAttributes: {
-                    'required': true,
-                },
                 showCancelButton: true,
                 inputValidator: (value) => {
-                    if (!value) {
-                        return 'Please enter a message.';
+                    if (value === '') {
+                        return null;
                     }
+                    return null;
                 }
-            })
+            });
+
             if (text != null) {
-                axios.post("/advisor/course_add_drop/{{ $student->number }}/store", {
-                        message: text,
-                        newStatus: status
+                axios.post(`/advisor/course_add_drop/{{ $student->number }}/store`, {
+                    message: text, // Can be empty
+                    newStatus: status
                 })
                 .then(response => {
-                    this.hasPermission = true,
+                    this.hasPermission = false;
                     this.addDropStatus = status;
                     this.studentMessage = null;
                     Swal.fire({
@@ -201,12 +231,15 @@ function main(){
                         showConfirmButton: false,
                         title: response.data.title,
                         icon: response.data.type,
-                    })
+                    });
                 })
                 .catch(error => {
                     console.error(error);
                 });
             }
+        },
+        updateTotalEcts() {
+            this.totalEcts = this.studentCourses.reduce((total, course) => total + parseFloat(course.ects) || 0, 0);
         }
     }
 }

@@ -141,7 +141,7 @@ strong {
     
     <h2>KONTRATË STUDIMI</h2>
     
-    @php $academic_year = '2023-2024'; @endphp
+    @php $academic_year = '2024-2025'; @endphp
 
     <p>Sot mё datё <strong>{{ $student->reg_date->format('d.m.Y') }}</strong> lidhet kjo kontratë studimi dypalëshe ndërmjet:</p>
 
@@ -151,11 +151,11 @@ strong {
     prot. 220, datë 30.08.2021, i nënshkruar nga administratori i Kolegjit Universitar “Bedër”,
     me zotёsi tё plotё juridike dhe pёr tё vepruar, i cili kёtu e mё poshtё do tё
     quhet Kolegji Universitar;</p> --}}
-    <p>Kolegjit Universitar “Bedёr”, administruar nga Fondacioni “Hafiz Ali Korça”, me numër identifikimi të
-        personit të tatueshëm L72003451N, e miratuar me VKM. nr. 286, datë 06.04.2011 (i ndryshuar), i përfaqësuar
-        nga znj. Ornela KOLA, administrator i Kolegjit Universitar “Bedër” ose personi i autorizuar prej tij, znj.
-        Bismiljana Demaj (me nr. ID J65314101D), me shkresën nr. prot. 201, datë 28.08.2024, me zotёsi tё plotё
-        juridike dhe pёr tё vepruar, i cili kёtu e mё poshtё do tё quhet Kolegji Universitar;</p>
+    <p> Kolegjit Universitar “Bedёr”, administruar nga Fondacioni “Hafiz Ali Korça”, me numër identifikimi të
+        personit të tatueshëm L72003451N, e miratuar me VKM. nr. 286, datë 06.04.2011 (i ndryshuar), i përfaqësuar nga
+        znj. Ornela KOLA, administrator i Kolegjit Universitar “Bedër” ose personi i autorizuar prej tij, znj. Bismiljana
+        Demaj (me nr. ID J65314101D), me shkresën nr. prot. 201, datë 28.08.2024, me zotёsi tё plotё juridike dhe pёr tё
+        vepruar, i cili kёtu e mё poshtё do tё quhet Kolegji Universitar; </p>
 
     <p>dhe</p>
 
@@ -182,13 +182,13 @@ strong {
     ligjit nr. 80/2015 “Për arsimin e lartë dhe kërkimin shkencor në institucionet e arsimit të lartë
     në Republikën e Shqipërisë”, në licencën e dhёnё me VKM nr.286, datë 06.04.2011 (i
     ndryshuar), nё dispozitat ligjore dhe nёnligjore nё fuqi qё kanё tё bёjnё me arsimin e lartё
-    jopublik nё RSh si dhe nё statutin e miratuar nga Ministria e Arsimit, Sportit dhe Rinisë
-    (MASR) dhe rregulloren e brendshme tё Kolegjit Universitar.</p>
+    jopublik nё RSh si dhe nё statutin e miratuar nga Ministria e Arsimit dhe Sportit
+    (MAS) dhe rregulloren e brendshme tё Kolegjit Universitar.</p>
 
     <h2>Neni 2 / Objekti i kontratës</h2>
 
     <p>Zhvillimi me cilësi të lartë i programeve mësimore të nivelit të dytë të studimeve universitare,
-    të miratuara nga MASR, krijimi i të gjitha kushteve të nevojshme për aplikimin e programeve
+    të miratuara nga MAS, krijimi i të gjitha kushteve të nevojshme për aplikimin e programeve
     të studimeve të larta dhe përfitimit të tyre nga ana e Studentit.</p>
 
     <h2>Neni 3 / Dokumentet e regjistrimit</h2>
@@ -234,7 +234,7 @@ strong {
     nenin 8 të kësaj kontrate, do të jenë si më poshtë:<br>
     <strong>7.1</strong> Tarifa e plotë vjetore e studimeve është në vlerën prej
 
-    @php
+    {{-- @php
         $official_amount = $student->actual_fee != 0 ? $student->actual_fee : $student->studyProgram->fee->fee;
 
         // Check if the student is not Albanian
@@ -261,22 +261,15 @@ strong {
 
         if($final_euro_value - 1000 > 0 && $final_euro_value - 1000 < 10 ) { $final_euro_value = 1000; }
 
-    @endphp
+    @endphp --}}
 
-    <strong>{{ number_format($lek_value, 2) }} </strong> lekë ose <strong>{{ number_format($euro_value, 2) }}</strong> euro.<br>
+    <strong>{{ number_format($student->program_fee, 2) }}</strong> lekë.<br>
     <strong>6.2</strong> Studenti, bazuar në marrëveshjen e bursës, ka përfituar zbritjen e tarifës vjetore të studimit në masën
-        {{ intval($student->scholarship_percent) }}%
-        @if ($student->scholarship)
-        @php  
-            if (strpos($student->scholarship->name, '|')) {
-                // Remove "YYYY-YYYY | " from the beginning of the string
-                $scholarshipName = preg_replace('/^\d{4}-\d{4} \| /', '', $student->scholarship->name);
-            }else {
-                $scholarshipName = $student->scholarship->name;
-            }
-        @endphp
-        ({{ $scholarshipName }}).
-        @endif
+        <strong>{{ intval($student->scholarship_percent) }}%
+            @if ($student->scholarship)
+            ({{ $student->scholarship->name }}) 
+            @endif
+        </strong>.
     <br>
     <strong>7.3</strong> Në momentin e regjistrimit në Kolegjin Universitar, studenti duhet të paguajë tarifën e
     regjistrimit, sipas aneksit 4, e cila paguhet vetëm një herë gjatë gjithë kohës së studimeve.<br>
@@ -292,36 +285,35 @@ strong {
     <tr>
         <th>Kësti</th>
         <th>Sasia Lekë</th>
-        <th>Sasia Euro</th>
+        {{-- <th>Sasia Euro</th> --}}
     </tr>
     <tr>
         <th colspan="3">Semestri I</th>
     </tr>
     <tr>
         <td>Tetor</td>
-        <td>{{ number_format(($final_lek_value / 4), 2) }} Lekë</td>
-        <td>{{ number_format(($final_euro_value / 4), 2) }} Euro</td>
+        <td>{{ number_format(($student->calculated_fee / 4), 2) }} Lekë</td>
+        {{-- <td>{{ number_format(($final_euro_value / 4), 2) }} Euro</td> --}}
     </tr>
     <tr>
         <td>Dhjetor</td>
-        <td>{{ number_format(($final_lek_value / 4), 2) }} Lekë</td>
-        <td>{{ number_format(($final_euro_value / 4), 2) }} Euro</td>
+        <td>{{ number_format(($student->calculated_fee / 4), 2) }} Lekë</td>
+        {{-- <td>{{ number_format(($final_euro_value / 4), 2) }} Euro</td> --}}
     </tr>
     <tr>
         <th colspan="3">Semestri II</th>
     </tr>
     <tr>
         <td>Shkurt</td>
-        <td>{{ number_format(($final_lek_value / 4), 2) }} Lekë</td>
-        <td>{{ number_format(($final_euro_value / 4), 2) }} Euro</td>
+        <td>{{ number_format(($student->calculated_fee / 4), 2) }} Lekë</td>
+        {{-- <td>{{ number_format(($final_euro_value / 4), 2) }} Euro</td> --}}
     </tr>
     <tr>
         <td>Prill</td>
-        <td>{{ number_format(($final_lek_value / 4), 2) }} Lekë</td>
-        <td>{{ number_format(($final_euro_value / 4), 2) }} Euro</td>
+        <td>{{ number_format(($student->calculated_fee / 4), 2) }} Lekë</td>
+        {{-- <td>{{ number_format(($final_euro_value / 4), 2) }} Euro</td> --}}
     </tr>
     </table>
-
 
     <p>
     <strong>7.7</strong> Tarifa e shkollimit për vitet pasardhëse të studimit paguhet në bazë të kalendarit akademik
@@ -438,10 +430,10 @@ strong {
         
         <li>Për pyetje të tjera në lidhje me kontratën, të cilat sipas Studentit nuk janë trajtuar
         mjaftueshëm nga institucioni, mund t’u drejtohen instancave përgjegjëse pranë
-        Ministrisë së Arsimit, Sportit dhe Rinisë, në faqen www.arsimi.gov.al.</li>
+        Ministrisë së Arsimit dhe Sportit, në faqen www.arsimi.gov.al.</li>
         
         <li>Studenti ka të drejtë të ankohet për institucionin, duke kontaktuar direkt instancat
-        përgjegjëse pranë MASR.</li>
+        përgjegjëse pranë MAS.</li>
         </ol>
 
     <h2>Neni 10 / Zgjidhja e kontratës</h2>
@@ -462,24 +454,26 @@ strong {
         njё program;<br>
         <strong>10.4</strong> kur studenti ёshtё larguar me vendim tё Këshillit të Etikës nё rast tё shkeljeve tё
         dispozitave pёrkatёse tё rregullores së disiplinës së studentëve;<br>
-        <strong>10.5</strong> kur studenti nuk përtërin regjistrimin për katër semestra të njëpasnjëshëm.
+        {{-- <strong>10.5</strong> kur studenti nuk përtërin regjistrimin për katër semestra të njëpasnjëshëm. --}}
         Në rastin kur Studenti ka detyrime financiare ndaj Kolegjit Universitar, kryerja e pagesave të
         papaguara (të prapambetura), sipas kësaj Kontrate, është kusht i domosdoshëm për
         përfundimin e kontratës dhe pajisjen e Studentit me dokumentacionin përkatës nga Kolegji
         Universitar (diplomë, listë notash, vërtetim etj.).
+        <br>
         Pas përfundimit të Kontratës, Studenti është i detyruar t’i kthejë Kolegjit Universitar gjithçka
         që është pronë e Kolegjit Universitar në disponim të tij.
+        <br>
         Në rast të përfundimit të kësaj Kontrate, në respektim të parashikimeve të mësipërme, Kolegji
         Universitar përjashtohet nga përgjegjësia për dëme që mund t’i shkaktohen Studentit, si
         rrjedhojë e përfundimit të Kontratës;
         </li>
         <li>
         Zgjidhja e njëanshme e Kontratës për shkaqe të arsyeshme nga ana e Kolegjit Universitar:<br>
-        <strong>10.6</strong> Në rast të mosplotësimit nga Studenti të dokumentacionit të kërkuar për regjistrimin
+        <strong>10.5</strong> Në rast të mosplotësimit nga Studenti të dokumentacionit të kërkuar për regjistrimin
         brenda afatit të kërkuar;<br>
-        <strong>10.7</strong> Në rastet kur Studenti brenda 1 (një) viti nga data e lidhjes së Kontratës nuk ka shlyer
+        <strong>10.6</strong> Në rastet kur Studenti brenda 1 (një) viti nga data e lidhjes së Kontratës nuk ka shlyer
         asnjë detyrim financiar;<br>
-        <strong>10.8</strong> Me përfundimin e afatit maksimal të studimeve konform ligjit nr.80/2015 dhe rregullores
+        <strong>10.7</strong> Me përfundimin e afatit maksimal të studimeve konform ligjit nr.80/2015 dhe rregullores
         së Kolegjit Universitar. Palët kanë të drejtë për prishje të njëanshme të kontratës pas fillimit të vitit të parë akademik.
         Në rast pamundësie për të përfituar nga programi i studimit, palët diskutojnë termat e
         kontratës, ose e zgjidhin atë.

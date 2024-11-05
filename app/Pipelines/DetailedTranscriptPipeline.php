@@ -154,7 +154,7 @@ class DetailedTranscriptPipeline extends Pipeline
       if($semester == 'transfers' )
       {
         $semesterInfo = new Semester();
-        $semesterInfo->year = '';
+        $semesterInfo->year = \App\Models\AcademicYear::where('end_date', '>', $this->student->reg_date)->orderBy('start_date')->first()->name;
         $semesterInfo->name = 'Lëndët e Transferuara';
         $semesterInfo->semester_name = 'Lëndët e Transferuara';
         $semesterInfo->semester_name_en = 'Transfered Courses';

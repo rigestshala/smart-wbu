@@ -116,9 +116,9 @@
                                     <td class="relative whitespace-nowrap py-4 pl-3 pr-4 text-right text-sm font-medium sm:pr-6">
                                         <button type="button" 
                                             @click="showModal=true; 
-                                            student = {{ Js::from($student) }}; 
-                                            studentAdvisor={{ Js::from($student->advisor->personnel) }}; 
-                                            studentCitizenship={{ Js::from($student->nationality->name) }}"
+                                            student = @json($student); 
+                                            studentAdvisor= @json($student->advisor?->personnel); 
+                                            studentCitizenship= @json($student->nationality?->name)"
                                             class="text-indigo-600 font-medium hover:text-indigo-900">
                                             Details
                                         </button>
@@ -197,8 +197,8 @@
                     student: {}, 
                     studentAdvisor: {}, 
                     studentCitizenship: null,
-                    students: {{ Js::from($students) }},
-                    course: {{ Js::from($course) }},
+                    students: @json($students),
+                    course: @json($course),
                     program: {{ $studyProgram ? $studyProgram->id : 'null' }},
                     loading: false,
                     copyStudentEmails() {

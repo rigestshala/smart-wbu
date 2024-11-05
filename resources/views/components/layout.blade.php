@@ -8,6 +8,7 @@
 
     <link rel="shortcut icon" href="/favicon.png" type="image/x-icon">
     {{-- <link href="{{ vite('css/app.css') }}" rel="stylesheet"> --}}
+    {{-- <script src="https://cdn.tailwindcss.com"></script> --}}
     @vite('resources/assets/css/app.css')
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/fuse.js/dist/fuse.js"></script>
@@ -115,14 +116,17 @@
     <script>
         window.onload = function() {
             const forms = document.querySelectorAll('form');
-        
+            const textareas = document.querySelectorAll('textarea');
+
             forms.forEach(form => {
-                addEventListener ('keypress', function (e) {
-                    if (e.keyCode === 13) {
-                        console.log('handled');
-                    e.preventDefault ();
+                form.addEventListener('keypress', function(e) {
+                    // Allow Enter key only in the currently focused textarea
+                    const activeElement = document.activeElement;
+
+                    if (e.keyCode === 13 && activeElement.tagName.toLowerCase() !== 'textarea') {
+                        e.preventDefault(); // Prevent default action in other inputs
                     }
-                })
+                });
             });
         }
         document.addEventListener('DOMContentLoaded', function() {

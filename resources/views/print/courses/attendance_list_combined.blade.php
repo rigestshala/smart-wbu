@@ -52,7 +52,7 @@ table.sample td {
     </tr>
     <tr>
         <th width="4%" align="center">Nr</th>
-        <th width="16%" align="left">EMËR MBIEMËR</th>
+        <th width="20%" align="left">EMËR MBIEMËR</th>
 
         @foreach ($hourTypes as $hourType)
             @for ($hour = 1; $hour <= $hourType['hours']; $hour++)

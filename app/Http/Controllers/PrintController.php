@@ -221,7 +221,7 @@ class PrintController extends Controller
                 'hourCount',
                 'hourTypes'
             ),
-            ['format' => 'A4-L', 'margin_top' => 20, 'margin_bottom' => 20]
+            ['format' => 'A4-P', 'margin_top' => 20, 'margin_bottom' => 20]
         );
 
         return $mpdf->stream();

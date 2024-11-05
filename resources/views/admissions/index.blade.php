@@ -57,10 +57,10 @@
 <script>
     function setupSearch(){
         return {
-            studyPrograms: {{ Js::from(\App\Models\StudyProgram::select('id', 'name', 'name_en')->get()) }},
-            academicYears: {{ Js::from(\App\Models\AcademicYear::select('id', 'name')->orderBy('id', 'desc')->get()) }},
-            query: {{ Js::from($query) }} ??  "",
-            filters: {{ Js::from($filters) }} ?? {'study_program_id': null, 'program_type': null, 'status': null, 'academic_year': null},
+            studyPrograms: @json(\App\Models\StudyProgram::select('id', 'name', 'name_en')->get()),
+            academicYears: @json(\App\Models\AcademicYear::select('id', 'name')->orderBy('id', 'desc')->get()),
+            query: @json($query) ??  "",
+            filters: @json($filters) ?? {'study_program_id': null, 'program_type': null, 'status': null, 'academic_year': null},
             loading: false,
             init() {
                 this.$watch('query', val => this.search())

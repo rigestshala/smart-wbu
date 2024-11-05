@@ -42,11 +42,12 @@
                                         @endif 
                                     </th>
                                     <th scope="col" class="px-3 py-2 text-left text-sm font-semibold text-gray-900">Name</th>
-                                    <th scope="col" class="px-3 py-2 text-left text-sm font-semibold text-gray-900">Language</th>
+                                    <th scope="col" class="px-3 py-2 text-left text-sm font-semibold text-gray-900">Year</th>
+                                    <th scope="col" class="px-3 py-2 text-left text-sm font-semibold text-gray-900">Lang.</th>
                                     <th scope="col" class="px-3 py-2 text-left text-sm font-semibold text-gray-900">Type</th>
-                                    <th scope="col" class="px-3 py-2 text-left text-sm font-semibold text-gray-900">Lecture Hours</th>
-                                    <th scope="col" class="px-3 py-2 text-left text-sm font-semibold text-gray-900">Seminar Hours</th>
-                                    <th scope="col" class="px-3 py-2 text-left text-sm font-semibold text-gray-900">Lab Hours</th>
+                                    <th scope="col" class="px-3 py-2 text-left text-sm font-semibold text-gray-900">Lect. Hours</th>
+                                    <th scope="col" class="px-3 py-2 text-left text-sm font-semibold text-gray-900">Sem. Hours</th>
+                                    <th scope="col" class="px-3 py-2 text-left text-sm font-semibold text-gray-900">Lab. Hours</th>
                                     <th scope="col" class="px-3 py-2 text-left text-sm font-semibold text-gray-900">Credit</th>
                                     <th scope="col" class="px-3 py-2 text-left text-sm font-semibold text-gray-900">ECTS</th>
                                 </tr>
@@ -76,6 +77,7 @@
                                         <tr class="border-t border-gray-300">
                                             <td class="whitespace-nowrap py-2 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-6">{{ $count++ }}. {{ $course->code }}</td>
                                             <td class="whitespace-nowrap px-3 py-2 text-sm text-gray-500">{{ $course->name }}</td>
+                                            <td class="whitespace-nowrap px-3 py-2 text-sm text-gray-500">{{ $course->start_year }}</td>
                                             <td class="whitespace-nowrap px-3 py-2 text-sm text-gray-500">{{ $program->languages->first()->name_sh }}</td>
                                             <td class="whitespace-nowrap px-3 py-2 text-sm text-gray-500">{{ $course->pivot->type }}</td>
                                             <td class="whitespace-nowrap px-3 py-2 text-sm text-gray-500">{{ 15 * $course->lecture_hour_per_week }}</td>
@@ -95,6 +97,7 @@
                                                 Elective Course
                                             @endif
                                         </td>
+                                        <td scope="col" class="whitespace-nowrap px-3 py-2 text-sm text-gray-500">&mdash;</td>
                                         <td scope="col" class="whitespace-nowrap px-3 py-2 text-sm text-gray-500">Shqip</td>
                                         <td scope="col" class="whitespace-nowrap px-3 py-2 text-sm text-gray-500">{{ $elective->type }}</td>
                                         <td scope="col" class="whitespace-nowrap px-3 py-2 text-sm text-gray-500">&mdash;</td>
@@ -106,7 +109,7 @@
                                     @endforeach
                                     @if ($semesterId != 0) 
                                         <tr class="border-t border-gray-200 bg-lime-200">
-                                            <th colspan="4" scope="colgroup" class="bg-gray-50 px-4 py-2 text-right text-sm font-semibold text-gray-900 sm:px-6">Total:</th>
+                                            <th colspan="5" scope="colgroup" class="bg-gray-50 px-4 py-2 text-right text-sm font-semibold text-gray-900 sm:px-6">Total:</th>
                                             <th scope="col" class="px-3 py-2 text-left text-sm font-semibold text-gray-900">{{ $totalLectureHours }}</th>
                                             <th scope="col" class="px-3 py-2 text-left text-sm font-semibold text-gray-900">{{ $totalSeminarHours }}</th>
                                             <th scope="col" class="px-3 py-2 text-left text-sm font-semibold text-gray-900">{{ $totalLabHours }}</th>

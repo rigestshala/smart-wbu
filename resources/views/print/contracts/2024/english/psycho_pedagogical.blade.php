@@ -140,7 +140,7 @@ strong {
 
     <h2>STUDY CONTRACT</h2>
 
-    @php $academic_year = '2023-2024'; @endphp
+    @php $academic_year = '2024-2025'; @endphp
 
     <p>Today, on this date, <strong>{{ $student->reg_date->format('d.m.Y') }}</strong>, this two-party study contract is concluded between:</p>
 
@@ -235,12 +235,17 @@ strong {
 
     <p>The tuition fees for the normal duration of studies, except as provided in Article 7 of this contract, will be as follows:<br>
         <strong>6.1</strong> 
-        The full annual tuition fee is in the amount of <strong>96,000 </strong> lek or <strong>800</strong> euro.<br>
+        The full annual tuition fee is in the amount of <strong>90,000 lek</strong><br>
         <strong>6.2</strong> 
         Based on the Bedër University College "Tuition Fee Reduction" regulation and/or scholarship agreement, 
-        the Student has received a reduction of the annual tuition fee at a rate of {{ intval($student->scholarship_percent) }}%
+        the Student has received a reduction of the annual tuition fee at a rate of 
+        <strong>{{ intval($student->scholarship_percent) }}%
+            @if ($student->scholarship)
+            ({{ $student->scholarship->name }}) 
+            @endif
+        </strong>.
         <br>
-        @php
+        {{-- @php
             $official_amount = $student->actual_fee != 0 ? $student->actual_fee : $student->studyProgram->fee->fee;
                                     
             $euro_value = $official_amount;
@@ -257,7 +262,7 @@ strong {
 
             if($final_euro_value - 1000 > 0 && $final_euro_value - 1000 < 10 ) { $final_euro_value = 1000; }
 
-        @endphp
+        @endphp --}}
         <strong>6.3</strong> 
         At the time of registration at Bedër University College, the Student must pay the registration fee as specified in Annex 4, 
         which is paid only once during the entire study period.<br>
@@ -269,20 +274,20 @@ strong {
             <tr>
                 <th>Installment</th>
                 <th>Amount in Lek</th>
-                <th>Amount in Euro</th>
+                {{-- <th>Amount in Euro</th> --}}
             </tr>
             <tr>
                 <th colspan="3"></th>
             </tr>
             <tr>
                 <td>October</td>
-                <td>{{ number_format(($final_lek_value / 2), 2) }} Lek</td>
-                <td>{{ number_format(($final_euro_value / 2), 2) }} Euro</td>
+                <td>{{ number_format(($student->calculated_fee / 2), 2) }} Lek</td>
+                {{-- <td>{{ number_format(($final_euro_value / 2), 2) }} Euro</td> --}}
             </tr>
             <tr>
                 <td>December</td>
-                <td>{{ number_format(($final_lek_value / 2), 2) }} Lek</td>
-                <td>{{ number_format(($final_euro_value / 2), 2) }} Euro</td>
+                <td>{{ number_format(($student->calculated_fee / 2), 2) }} Lek</td>
+                {{-- <td>{{ number_format(($final_euro_value / 2), 2) }} Euro</td> --}}
             </tr>
         </table>
     </p>
@@ -390,7 +395,7 @@ strong {
             <strong>9.4</strong> 
             when the student departs by the decision of the Ethics Council due to violations of the relevant provisions of the student discipline regulations;<br>
             <strong>9.5</strong>
-            when the student fails to re-register for three consecutive semesters. <br>
+            {{-- when the student fails to re-register for three consecutive semesters. <br> --}}
             In case the Student has financial obligations to the University College, settling the outstanding payments, as per this Contract, is a 
             necessary condition for contract termination and providing the Student with the relevant documentation from 
             the University College (diploma, grade transcript, certificates, etc.). After the termination of the Contract, the Student is obliged to 

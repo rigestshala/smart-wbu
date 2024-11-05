@@ -253,17 +253,17 @@
 
     function main() {
         return {
-          lectureHoursPerWeek : {{ Js::from($course->lecture_hour_per_week) }},
-          seminarHoursPerWeek : {{ Js::from($course->seminar_hour_per_week) }},
-          labHoursPerWeek : {{ Js::from($course->lab_hour_per_week) }},
-          course: {{ Js::from($course) }},
-          week: {{ Js::from($week) }},
-          students: {{ Js::from($students) }},
+          lectureHoursPerWeek : @json($course->lecture_hour_per_week),
+          seminarHoursPerWeek : @json($course->seminar_hour_per_week),
+          labHoursPerWeek : @json($course->lab_hour_per_week),
+          course: @json($course),
+          week: @json($week),
+          students: @json($students),
           studentsWithAttendance: {},
           program: {{ $studyProgram ? $studyProgram->id : 'null' }},
           loading: false,
           init(){
-            let oldAttendance = {{ Js::from($attendances) }};
+            let oldAttendance = @json($attendances);
 
             this.lectureHoursPerWeek = Math.ceil(this.lectureHoursPerWeek)
             this.seminarHoursPerWeek = Math.ceil(this.seminarHoursPerWeek)

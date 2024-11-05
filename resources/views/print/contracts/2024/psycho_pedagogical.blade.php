@@ -140,7 +140,7 @@ strong {
 
     <h2>KONTRATË STUDIMI</h2>
 
-    @php $academic_year = '2023-2024'; @endphp
+    @php $academic_year = '2024-2025'; @endphp
 
     <p>Sot mё datё <strong>{{ $student->reg_date->format('d.m.Y') }}</strong> lidhet kjo kontratë studimi dypalëshe ndërmjet:</p>
 
@@ -195,7 +195,7 @@ strong {
     <h2>Neni 4 / Afati i kontratës</h2>
 
     <p>
-        Kjo kontratë lidhet në vitin akademik <strong>2023-2024</strong> dhe ka një kohëzgjatje <strong>normale</strong> 
+        Kjo kontratë lidhet në vitin akademik <strong>2024-2025</strong> dhe ka një kohëzgjatje <strong>normale</strong> 
         prej 1 (një) semestri. Në rast se studenti nuk i përfundon studimet brenda kohëzgjatjes normale të
         studimeve atëherë kjo kontratë zgjatet në mënyrë të heshtur nga palët dhe do të aplikohen tarifat sipas aneksit 4, bashkëlidhur kontratës.
     </p>
@@ -236,37 +236,13 @@ strong {
         të kësaj kontrate, do të jenë si më poshtë:<br>
         <strong>6.1</strong> Tarifa e plotë e studimeve është në vlerën prej <strong>90,000 (nëntëdhjetë mijë)</strong> lekë. <br>
         <strong>6.2</strong> Studenti, bazuar në rregulloren e Kolegjit Universitar “Për zbritjen e tarifës së studimit” dhe/ose marrëveshjes së bursës, 
-            ka përfituar zbritjen e tarifës vjetore të studimit në masën 
-            {{ intval($student->scholarship_percent) }}%
+        ka përfituar zbritjen e tarifës vjetore të studimit në masën 
+        <strong>{{ intval($student->scholarship_percent) }}%
             @if ($student->scholarship)
-              {{-- @php  
-                  if (strpos($student->scholarship->name, '|')) {
-                      // Remove "YYYY-YYYY | " from the beginning of the string
-                      $scholarshipName = preg_replace('/^\d{4}-\d{4} \| /', '', $student->scholarship->name);
-                  }else {
-                    $scholarshipName = $student->scholarship->name;
-                  }
-              @endphp --}}
-              ({{ $student->scholarship->name }}).
+            ({{ $student->scholarship->name }}) 
             @endif
-            <br>
-        {{-- @php
-            $official_amount = $student->actual_fee != 0 ? $student->actual_fee : $student->studyProgram->fee->fee;
-                                    
-            $euro_value = $official_amount;
-            if ($euro_value == 800){
-                $lek_value = 96000;
-            }else if ($euro_value == 1000) {
-                $lek_value = 120000;
-            }  else if ($euro_value == 3000) {
-                $lek_value = 360000;
-            }
-            $final_euro_value = $euro_value * (100 - $student->scholarship_percent) / 100;
-            $final_lek_value = $lek_value * (100 - $student->scholarship_percent) / 100;
-
-            if($final_euro_value - 1000 > 0 && $final_euro_value - 1000 < 10 ) { $final_euro_value = 1000; }
-
-        @endphp --}}
+        </strong>.
+        <br>
         <strong>6.3</strong> Në momentin e regjistrimit në Kolegjin Universitar, studenti duhet të paguajë tarifën e
         regjistrimit, sipas aneksit 4, e cila paguhet vetëm një herë gjatë gjithë kohës së studimeve.<br>
         <strong>6.4</strong> Në rast se studenti ka përfituar zbritje të pagesës së studimit, në përputhje me marrëveshjen e bursës, 

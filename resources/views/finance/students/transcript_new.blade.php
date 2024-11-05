@@ -230,9 +230,9 @@
                 Overall
                 <dl class="font-normal lg:hidden">
                   <dt class="sr-only">ECTS Attempted</dt>
-                  <dd class="mt-1 truncate text-gray-700">ECTS Attempted: {{ $transcriptTotals['total_ects'] }}</dd>
+                  <dd class="mt-1 truncate text-gray-700">ECTS Attempted: {{ $transcriptTotals['overall_ects'] }}</dd>
                   <dt class="sr-only sm:hidden">ECTS Completed</dt>
-                  <dd class="mt-1 truncate text-gray-500 sm:hidden">ECTS Completed: {{ $transcriptTotals['total_ects_comp'] }}</dd>
+                  <dd class="mt-1 truncate text-gray-500 sm:hidden">ECTS Completed: {{ $transcriptTotals['overall_ects_comp'] }}</dd>
                 </dl>
               </td>
               {{-- @dd($transcriptData) --}}

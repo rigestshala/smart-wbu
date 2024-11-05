@@ -24,7 +24,7 @@ class CourseAddDropController extends Controller
         });
     }
 
-    public function index(){
+    public function indexx(){
 
         $hasFinishedCourseReg = $this->getHasFinishedCourseRegistration();
         
@@ -66,21 +66,59 @@ class CourseAddDropController extends Controller
         );
     }
 
-   public function storeCourse(Request $request)
-   {
-        // TODO: make required validation for creation of the course
+    public function index(){
+
+        // if ( !$this->student->has_add_and_drop_period ) {
+        //     abort(403);
+        // }
 
         $hasFinishedCourseReg = $this->getHasFinishedCourseRegistration();
+        
+        // $courses = $this->student->studyProgram->curricula->courses
+        //     ->filter(fn($c) => in_array($c->pivot->semester, [2, 0]))
+        //     ->pluck('pivot.course_definition_version_id')
+        //     ->map(fn($version) => Course::where('grades_finalized', 0)
+        //         ->where('version_id', $version)->get())
+        //     ->flatten();
+        $courseVersionIds = $this->student->curriculumCourses->pluck('id');
+        $courses = app('currentSemester')->courses()->whereIn('version_id', $courseVersionIds)->get();
 
-        if (!$hasFinishedCourseReg) {
-            return response()->json(['type' => 'error', 'title' => 'Action Denied', 'studentCourses' => $this->getStudentCourses()]);
-        }
+        $studentCourses = $this->getStudentCourses();
 
         $hasPermission = $this->checkForPermission();
 
-        if(!$hasPermission){
-            return response()->json(['type' => 'error', 'title' => 'Action Denied!']);
+        $addDropStatus = $this->getAddDropStatus();
+
+        $courseRegistration = StudentCourseRegistration::where([
+            'student_id' => $this->student->id,
+            'semester_id' => app('currentSemester')->id,
+            'course_reg_status' => 'approved',
+            'course_reg_updated_by' => 'advisor',
+            'add_drop_updated_by' => 'advisor',
+        ])
+        ->whereIn('add_drop_status', ['approved', 'rejected'])
+        ->orderByDesc('id')
+        ->first();
+
+        $advisorMessage = null;
+        $isAddDropSession = null;
+
+        if($courseRegistration){
+            $advisorMessage =  $courseRegistration->messages->sortByDesc('id')->first();
+        } else {
+            $isAddDropSession = $this->getIsAddDropSession();
         }
+
+        $totalEcts = $studentCourses->sum('ects');
+
+        return view('students.add_and_drop.index', 
+            compact('courses', 'studentCourses', 'hasPermission', 'addDropStatus', 'advisorMessage', 'isAddDropSession', 'hasFinishedCourseReg', 'totalEcts')
+        );
+    }
+
+   public function storeCourse(Request $request)
+   {
+        $this->authorizeAction();
 
         $course_id = $request->input('course_id');
 
@@ -96,17 +134,7 @@ class CourseAddDropController extends Controller
 
    public function storeCourseRegistration(Request $request)
    {
-        $hasFinishedCourseReg = $this->getHasFinishedCourseRegistration();
-
-        if (!$hasFinishedCourseReg) {
-            return response()->json(['type' => 'error', 'title' => 'Action Denied', 'studentCourses' => $this->getStudentCourses()]);
-        }
-    
-        $hasPermission = $this->checkForPermission();
-
-        if(!$hasPermission){
-            return response()->json(['type' => 'error', 'title' => 'Action Denied!']);
-        }
+        $this->authorizeAction();
 
         $addDropStatus = $this->getAddDropStatus();
 
@@ -167,53 +195,44 @@ class CourseAddDropController extends Controller
 
 
 
-   public function destroy(Course $course)
-   {
-        // TODO: make required validation for deletion of the course
-
-        $hasFinishedCourseReg = $this->getHasFinishedCourseRegistration();
-
-        if (!$hasFinishedCourseReg) {
-            return response()->json(['type' => 'error', 'title' => 'Action Denied', 'studentCourses' => $this->getStudentCourses()]);
-        }
-
-        $hasPermission = $this->checkForPermission();
-
-        if(!$hasPermission){
-            return response()->json(['type' => 'error', 'title' => 'Action Denied!']);
-        }
+    public function destroy(Course $course)
+    {
+        $this->authorizeAction();
 
         StudentCourse::where('course_id', $course->id)->where('student_id', $this->student->id,)->delete();
 
         return response()->json(['type' => 'success', 'title' => 'Successfully deleted!', 'studentCourses' => $this->getStudentCourses()]);
-   }
+    }
 
     private function getStudentCourses()
     {
-        return $this->student->courses()->with('lecturer')->where('grades_finalized', 0)->get();
+        return $this->student->courses()->with('lecturer')->where('grades_finalized', false)->get();
     }
 
     private function checkForPermission()
     {
-        $check = StudentCourseRegistration::query()
-            ->where([
-                'student_id' => $this->student->id, 
-                'semester_id' => app('currentSemester')->id,
-                'course_reg_status' => 'approved',
-                'course_reg_updated_by' => 'advisor',
-            ])
+        // Fetch the latest approved registration record by advisor
+        $latestRegistration = StudentCourseRegistration::query()
+            ->where('student_id', $this->student->id)
+            ->where('semester_id', app('currentSemester')->id)
+            ->where('course_reg_status', 'approved')
+            ->where('course_reg_updated_by', 'advisor')
             ->whereIn('add_drop_status', ['waiting', 'approved'])
             ->orderByDesc('id')
             ->first();
-    
-        $hasPermission = false;
 
-        if($check == null){
-            $hasPermission = true;
+        // If there is a latest registration record, permission is denied
+        if ($latestRegistration !== null) {
+            return false;
         }
 
-        return $hasPermission;
+        // Calculate total ECTS for the current semester
+        $totalEcts = $this->getStudentCourses()->sum('ects');
+
+        // Check if total ECTS is less than or equal to 45
+        return $totalEcts <= 45;
     }
+
 
     private function getAddDropStatus()
     {
@@ -230,24 +249,7 @@ class CourseAddDropController extends Controller
 
     private function getIsAddDropSession()
     {
-        $is_new = $this->student->is_new;
-
-        $data = SemesterCourseRegistration::query()
-                ->where('user_type', 'App\Models\Student')
-                ->where('study_program_type', $this->student->studyProgram->type)
-                ->where('is_new', $is_new)
-                ->where('start_date', '<=', now())
-                ->where('end_date', '>', now())
-                ->pluck('type')
-                ->unique();
-
-        $addDropSession = false;
-
-        if(!$data->isEmpty()){
-            $addDropSession = true;
-        }
-
-        return $addDropSession;
+        return $this->student->has_add_and_drop_period;
     }
 
     private function getHasFinishedCourseRegistration(){
@@ -268,5 +270,20 @@ class CourseAddDropController extends Controller
         }
 
         return $hasFinishedCourseReg;
+    }
+
+    private function authorizeAction()
+    {
+        $hasFinishedCourseReg = $this->getHasFinishedCourseRegistration();
+
+        if (!$hasFinishedCourseReg) {
+            return response()->json(['type' => 'error', 'title' => 'Action Denied', 'studentCourses' => $this->getStudentCourses()]);
+        }
+
+        $hasPermission = $this->checkForPermission();
+
+        if(!$hasPermission){
+            return response()->json(['type' => 'error', 'title' => 'Action Denied!', 'studentCourses' => $this->getStudentCourses()]);
+        }
     }
 }

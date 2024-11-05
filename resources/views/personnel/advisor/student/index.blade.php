@@ -2,8 +2,8 @@
 <div x-data="main()" x-init="init()">
     <div class="sm:flex sm:items-center">
       <div class="sm:flex-auto">
-        <h1 class="text-xl font-semibold text-gray-900">Students</h1>
-        <p class="text-sm text-gray-700">Your advised students list.</p>
+        <h1 class="text-xl font-semibold text-gray-900">Students ({{ $students->count() }})</h1>
+        <p class="text-sm text-gray-700">Your students list.</p>
       </div>
       <div class="sm:mt-0 sm:ml-16 sm:flex-none">
         <div class="flex-none sm:flex items-center gap-2">

@@ -16,7 +16,7 @@ class TranscriptLayoutPageSemester
             // if($semester->name !== 'Lëndët e Transferuara') dd($semester);
             return [
                 'height'        => self::getSemesterHeight($grades),
-                'semester'      => $semester?->academicYear?->name . ' / ' . $semester->name, //(app()->getLocale() == 'sq' ? $semester->name_sh : $semester->name),
+                'semester'      => ($semester?->year ?? $semester?->academicYear?->name) . ' / ' . $semester->name, //(app()->getLocale() == 'sq' ? $semester->name_sh : $semester->name),
                 'semesterId'    => $semester->id,
                 'grades'        => $grades,
                 'total'         => $totals,

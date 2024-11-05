@@ -16,6 +16,7 @@ class Kernel extends ConsoleKernel
         \App\Console\Commands\SendTestEmail::class,
         \App\Console\Commands\UpdateUserPasswords::class,
         \App\Console\Commands\RefreshGoogleToken::class,
+        \App\Console\Commands\RemoveStudentsFromOngoingGoogleGroup::class,
     ];
     /**
      * Define the application's command schedule.

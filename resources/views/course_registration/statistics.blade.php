@@ -85,7 +85,7 @@
               </a>
             </td>
             <td class="py-4 pl-3 pr-4 text-right text-sm text-gray-700 sm:pr-6 md:pr-0">
-              <a href="{{ route('course_registration.waiting', 'master') }}" class="text-blue-500 hover:underline">
+              <a href="{{ route('course_registration.waiting') }}" class="text-blue-500 hover:underline">
                 {{ $bachelorWaitingApproval + $masterWaitingApproval }}
               </a>
             </td>
@@ -149,6 +149,37 @@
             <td class="py-4 pl-3 pr-4 text-right text-sm text-gray-700 sm:pr-6 md:pr-0">
               <a href="{{ route('course_registration.not_registered') }}" class="text-blue-500 hover:underline">
                 {{ $notRegisteredBachelor + $notRegisteredMaster}}
+              </a>
+            </td>
+          </tr>
+
+          <tr class="border-b border-gray-200">
+            <td class="py-4 pl-4 pr-3 text-sm sm:pl-6 md:pl-0">
+              <div class="font-medium text-gray-900">Waiting on add & drop</div>
+              <div class="mt-0.5 text-gray-700 sm:hidden">
+                Bachelor: 
+                <a href="{{ route('course_registration.waiting_on_add_and_drop', 'bachelor') }}" class="text-blue-500 hover:underline">
+                  {{ $bachelorWaitingOnAddAndDrop }}
+                </a>,  &nbsp; 
+                Master: 
+                <a href="{{ route('course_registration.waiting_on_add_and_drop', 'master') }}" class="text-blue-500 hover:underline">
+                  {{ $masterWaitingOnAddAndDrop }}
+                </a>
+              </div>
+            </td>
+            <td class="hidden py-4 px-3 text-center text-sm text-gray-700 sm:table-cell">
+              <a href="{{ route('course_registration.waiting_on_add_and_drop', 'bachelor') }}" class="text-blue-500 hover:underline">
+                {{ $bachelorWaitingOnAddAndDrop }}
+              </a>
+            </td>
+            <td class="hidden py-4 px-3 text-center text-sm text-gray-700 sm:table-cell">
+              <a href="{{ route('course_registration.waiting_on_add_and_drop', 'master') }}" class="text-blue-500 hover:underline">
+                {{ $masterWaitingOnAddAndDrop }}
+              </a>
+            </td>
+            <td class="py-4 pl-3 pr-4 text-right text-sm text-gray-700 sm:pr-6 md:pr-0">
+              <a href="{{ route('course_registration.waiting_on_add_and_drop') }}" class="text-blue-500 hover:underline">
+                {{ $bachelorWaitingOnAddAndDrop + $masterWaitingOnAddAndDrop}}
               </a>
             </td>
           </tr>
