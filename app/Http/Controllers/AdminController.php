@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Course;
 use Illuminate\Http\Request;
 use App\Models\User;
+use Illuminate\Support\Facades\Hash;
 use App\Models\Personnel;
 use App\Models\PersonnelAppointment;
 use App\Models\Semester;
@@ -12,6 +13,8 @@ use App\Models\Student;
 use App\Models\StudentFinalGrade;
 use Illuminate\Support\Facades\DB;
 use App\Services\GoogleService;
+use Illuminate\Support\Str;
+use Carbon\Carbon;
 use EvaluationSystem;
 
 class AdminController extends Controller
@@ -137,8 +140,43 @@ class AdminController extends Controller
         return redirect()->route('additionals.index')->with('status', [
             'type' => 'success',
             'message' => 'Student final grade deleted successfully'
-        ]);;
+        ]);
     }
+
+    public function createPersonnelUser()
+    {
+        $personnel = Personnel::doesntHave('user')->get();
+        $defaultPassword = Str::random(12);
+
+        return view('admin.personnel_user_create', compact('personnel', 'defaultPassword'));
+    }
+
+    public function storeUser(Request $request)
+    {
+        $request->validate([
+            'person_id' => 'required|exists:personnel,id',
+            'password' => 'nullable|string|min:8',
+        ]);
+
+        $personnel = Personnel::findOrFail($request->person_id);
+
+        // Use the provided password or the default if none was entered
+        $password = $request->password ?: $request->default_password;
+
+        User::create([
+            'email' => $personnel->email,
+            'password' => Hash::make($password),
+            'person_id' => $personnel->id,
+            'person_type' => 'App\Models\Personnel',
+            'last_login' => Carbon::now(),
+            'notified_email' => true,
+        ]);
+
+        return redirect()->route('user.create')->with('status', ['message' => 'User registered successfully.']);
+    }
+
+
+
 
     public function getStudentCourses(Request $request)
     {

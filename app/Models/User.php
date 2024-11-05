@@ -55,6 +55,11 @@ class User extends Authenticatable
     //     return $this->hasMany(PersonnelAppointment::class);
     // }
 
+    public function isSuperadmin()
+    {
+        return in_array($this->email, config('app.superadmins'));
+    }
+
     protected function roles(): Attribute
     {
         if ($this->person === null) {

@@ -76,22 +76,14 @@ class StudentTransferCourseObserver
         Cache::forget('average_xyz' . $student->id);
         Cache::forget('ects_comp_xyz' . $student->id);
 
-        $transcriptData = (new \App\Pipelines\DetailedTranscriptPipeline)->run($student);
-        if ($transcriptData !== null) {
-            // Fetch last semester and transfer semester
-            $transferSemester = $transcriptData->get('transfers');
-            $lastSemester = $transcriptData->last();
+        $transcript = (new \App\Services\Beder\TranscriptManager)->getTranscript($student, 'detailed');
+        $transcriptTotals = $transcript->getTranscriptTotals();
 
-            // Use the AverageCalculator to compute the average
-            $totals = \App\Services\Beder\AverageCalculator::getTotals($lastSemester, $transferSemester);
-            $averageCGPAFormatted = number_format($totals['overall_overfour_average'] ?? 0, 2);
-            $ectsCompleted = $totals['overall_ects_comp'] ?? 0;
+        $cgpa = $transcriptTotals['overall_overfour_average'];
+        $ectsCompleted = $transcriptTotals['overall_ects_comp'];
 
-            Cache::put('average_xyz' . $student->id, $averageCGPAFormatted);
-            Cache::put('ects_comp_xyz' . $student->id, $ectsCompleted);
-        } else {
-            Cache::put('average_xyz' . $student->id, null);
-            Cache::put('ects_comp_xyz' . $student->id, null);
-        }
+        Cache::put('average_xyz' . $student->id, $cgpa);
+        Cache::put('ects_comp_xyz' . $student->id, $ectsCompleted);
+        
     }
 }

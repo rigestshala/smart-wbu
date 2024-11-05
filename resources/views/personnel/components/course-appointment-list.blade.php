@@ -80,25 +80,32 @@
                                     </div>
                                 </td>
                                 <td class="whitespace-nowrap px-2 py-4 text-sm text-gray-500">
-                                    {{-- <span x-text="JSON.stringify(course.students.length)"></span> --}}
-                                    <template x-if="course.students.length == 0">
+                                    {{-- <span x-text="JSON.stringify(course.students_count)"></span> --}}
+                                    <template x-if="course.students_count == 0">
                                         <span class="bg-red-100 text-red-800 text-xs font-medium me-2 px-2.5 py-0.5 rounded dark:bg-gray-700 dark:text-red-400 border border-red-400">0</span>
-                                        {{-- <span class="inline-flex rounded-full bg-red-100 px-2 text-xs font-semibold leading-5 text-red-800" x-text="course.students.length"></span> --}}
+                                        {{-- <span class="inline-flex rounded-full bg-red-100 px-2 text-xs font-semibold leading-5 text-red-800" x-text="course.students_count"></span> --}}
                                     </template>
-                                    <template x-if="course.students.length != 0">
-                                        <span class="bg-green-100 text-green-800 text-xs font-medium me-2 px-2.5 py-0.5 rounded dark:bg-gray-700 dark:text-green-400 border border-green-400" x-text="course.students.length">Green</span>
-                                        {{-- <span class="inline-flex rounded-full bg-green-100 px-2 text-xs font-semibold leading-5 text-green-800" x-text="course.students.length"></span> --}}
+                                    <template x-if="course.students_count != 0">
+                                        <span class="bg-green-100 text-green-800 text-xs font-medium me-2 px-2.5 py-0.5 rounded dark:bg-gray-700 dark:text-green-400 border border-green-400" x-text="course.students_count">Green</span>
+                                        {{-- <span class="inline-flex rounded-full bg-green-100 px-2 text-xs font-semibold leading-5 text-green-800" x-text="course.students_count"></span> --}}
                                     </template>
                                 </td>
                                 <td class="relative whitespace-nowrap py-4 pl-3 pr-4 text-right font-medium sm:pr-6">
                                     <div class="flex items-baseline justify-end space-x-2">
-                                            <button x-on:click="showDeleteModal(course)" type="button" class="text-red-600 hover:text-red-900">
-                                                @svg('icons/trash')
-                                            </button>                                   
+                                            <template x-if="course.students_count == 0">
+                                                <button x-on:click="showDeleteModal(course)" type="button" class="text-red-600 hover:text-red-900">
+                                                    @svg('icons/trash')
+                                                </button> 
+                                            </template>                                  
+                                            <template x-if="course.students_count > 0">
+                                                <button x-on:click="showAlertModal()" type="button" class="text-red-600 hover:text-red-900">
+                                                    @svg('icons/trash')
+                                                </button> 
+                                            </template> 
 
-                                            {{-- <button x-on:click="showEditModal(course)" type="button" class="text-orange-600 hover:text-orange-900">
+                                            <button x-on:click="openEditModal(course)" type="button" class="text-orange-600 hover:text-orange-900">
                                                 @svg('icons/edit')
-                                            </button> --}}
+                                            </button>
                                         </div>
                                     </div>
                                 </td>

@@ -72,11 +72,6 @@ Route::get('/_vst', [StudentTranscriptController::class, 'redirectOldTranscript'
 
 Route::get('/change-language/{language}', [LanguageController::class, 'changeLanguage'])->name('change.language');
 
-
-
-Route::get('card/{student_no}', [StudentController::class, 'cardApplicationForm']);
-Route::post('card/{student_no}', [StudentController::class, 'cardStore'])->name('card.store');
-Route::get('card-applications', [StudentController::class, 'cardApplications'])->name('card.applications');
 Route::get('student/registration/statistics/{program?}/{department?}', [StudentController::class, 'registrations'])->name('registration.statistics');
 
 
@@ -119,6 +114,7 @@ Route::middleware(['auth'])->group(function () {
 
     include( base_path('./routes/offices/human_resources.php') );
     include( base_path('./routes/personnel/department_head.php') );
+    include( base_path('./routes/personnel/profile.php') );
     include( base_path('./routes/offices/finance.php') );
 
     Route::get('/password', [ResetPasswordController::class, 'changePassword'])->name('changePassword');
@@ -173,6 +169,11 @@ Route::middleware(['auth'])->group(function () {
 
     //academic advisor
     Route::get('advisor/students', [IndexController::class, 'students'])->name('advisor.students');
+
+    Route::get('card/{student_no}', [StudentController::class, 'cardApplicationForm'])->name('card.create');
+    Route::post('card/{student_no}', [StudentController::class, 'cardStore'])->name('card.store');
+    Route::get('card-applications', [StudentController::class, 'cardApplications'])->name('card.applications');
+    Route::post('/update-card-application-dates', [StudentController::class, 'updateCardApplicationDates'])->name('updateCardApplicationDates');
 
     Route::get('programs',[StudyProgramController::class, 'index'])->name('program.index');
   });
@@ -245,6 +246,8 @@ Route::middleware(['auth'])->group(function () {
   Route::get('/course-registration/waiting/{programLevel?}', [CourseRegistrationStatisticsController::class, 'waiting'])->name('course_registration.waiting');
   Route::get('/course-registration/rejected/{programLevel?}', [CourseRegistrationStatisticsController::class, 'rejected'])->name('course_registration.rejected');
   Route::get('/course-registration/not-registered/{programLevel?}', [CourseRegistrationStatisticsController::class, 'notRegistered'])->name('course_registration.not_registered');
+  Route::get('/course-registration/waiting-on-add-and-drop/{programLevel?}', [CourseRegistrationStatisticsController::class, 'waitingOnAddAndDrop'])->name('course_registration.waiting_on_add_and_drop');
+  Route::get('/course-registration/not-registered/{programLevel?}/export', [CourseRegistrationStatisticsController::class, 'exportNotRegistered'])->name('course_registration.not_registered.export');
 
   
   // Route::view('/advisor/students', 'personnel.advisor.students')->name('advisor.students');
@@ -273,6 +276,8 @@ Route::middleware(['admin'])->group(function () {
   Route::get('/additionals/create', [AdminController::class, 'createAdditionals'])->name('additionals.create');
   Route::post('/additionals/store', [AdminController::class, 'storeAdditional'])->name('additionals.store');
   Route::delete('/additionals/{finalGrade}/delete', [AdminController::class, 'deleteAdditional'])->name('additionals.delete');
+  Route::get('/personnel-user/create', [AdminController::class, 'createPersonnelUser'])->name('user.create');
+  Route::post('/personnel-user/store', [AdminController::class, 'storeUser'])->name('user.store');
   Route::post('/get-student-courses', [AdminController::class, 'getStudentCourses']);
   Route::post('/get-letter-grade', [AdminController::class, 'getLetterGrade']);
 });
@@ -339,6 +344,7 @@ Route::get('program/{program}/basic-register/export', [ExportRegistersController
 Route::get('program/{program}/achievements-register/export', [ExportRegistersController::class, 'export_achievements_register'])->name('export.basic.register');
 Route::get('/export-finance-report', [ExportController::class, 'export_finance_report'])->name('export.finance.report');
 Route::get('/export/{programType}/students', [ExportController::class, 'export_students'])->name('export.students');
+Route::get('/courses/export', [ExportController::class, 'export_semester_courses'])->name('export.courses');
 
 
 // Route::prefix('student-affairs')->group(function () {

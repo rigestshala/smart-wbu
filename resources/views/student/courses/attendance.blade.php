@@ -60,6 +60,9 @@
             </thead>
             <tbody class="divide-y divide-gray-200 bg-white">
               @foreach ($weekWithAttendances as $week) 
+                @if ($loop->first)
+                  @continue
+                @endif
                 <tr class="divide-x divide-gray-200">
                   <td class="py-2.5 text-sm font-medium text-gray-900 sm:pl-6">
                     {{ $loop->iteration }}

@@ -32,10 +32,8 @@
         @endphp --}}
     @endforeach
 
-    @if(false)
     @if($loop->last)
-    @include('print.transcripts.pre-2022.transcript_totals')
-    @endif
+        @include('print.transcripts.pre-2022.transcript_totals')
     @endif
 
     @include('print.transcripts.pre-2022.footer')

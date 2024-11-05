@@ -40,71 +40,105 @@ class StudentController extends Controller
 
     public function cardApplicationForm($student_no)
     {
-        $studyPrograms = \App\Models\StudyProgram::select('id', 'name')->get();
-        $student = \App\Models\Student::firstWhere('number', $student_no);
-        if (!$student) abort(404);
+        $studyPrograms = \App\Models\StudyProgram::select('id', 'name', 'name_en')->get();
 
-        $student_ids = StudentCardApplication::all()->pluck('student_id')->toArray();
+        $student = Student::firstWhere('number', $student_no);
 
-        $hasPermission = false;
+        if (!$student) {
+            abort(404);
+        }
 
-        if (in_array($student->id, $student_ids)) {
-            $hasPermission = true;
-            session()->put('warning', true);
+        if ($student->id != Auth::user()->person_id) {
+            abort(403);
+        }
+
+        $hasApplied = StudentCardApplication::where('student_id', $student->id)->exists();
+
+        $hasPermission = !$hasApplied;
+
+        if ($hasApplied) {
+            session()->put('warning', 'You have already applied for a student card.');
         }
 
         return view('students.card_application_form', compact('studyPrograms', 'student', 'hasPermission'));
     }
 
 
+    public function updateCardApplicationDates(Request $request)
+    {
+        $request->validate([
+            'start_date' => 'required|date|date_format:Y-m-d',
+            'end_date' => 'required|date|date_format:Y-m-d|after_or_equal:start_date',
+        ]);
+
+        // Get the validated start and end date
+        $startDate = $request->input('start_date');
+        $endDate = $request->input('end_date');
+
+        // Use the model method to set dates in the JSON file
+        $studentCardApplication = new \App\Models\StudentCardApplication();
+        $studentCardApplication->setDatesInFile($startDate, $endDate);
+
+        // Return a success message or redirect back with a success notification
+        return redirect()->back()->with('status', ['type' => 'success', 'title' => 'Successfull action!']);
+    }
 
     public function cardStore(Request $request, $student_no)
     {
-        $request->validate([
-            'first_name' => 'required|min:1|max:100',
-            'last_name' => 'required|min:1|max:100',
-            'study_program' => 'required',
-            'city' => 'required|min:1|max:255',
+        $validatedData = $request->validate([
+            'first_name'        => 'required|min:1|max:100',
+            'last_name'         => 'required|min:1|max:100',
+            'study_program'     => 'required',
+            'city'              => 'required|min:1|max:255',
             'municipality_unit' => 'required|min:1|max:255',
-            'street' => 'required|min:1|max:255',
+            'street'            => 'required|min:1|max:255',
         ]);
 
         $student = Student::firstWhere('number', $student_no);
-        if (!$student) abort(404);
 
-        $student_ids = StudentCardApplication::all()->pluck('student_id')->toArray();
-
-        if (in_array($student->id, $student_ids)) {
-            session()->put('warning', true);
-            return redirect()->back()->with(['warning', true]);
+        if (!$student) {
+            abort(404, 'Student not found.');
         }
 
-        $city = $request->input('city');
-        $municipality_unit = $request->input('municipality_unit');
-        $street = $request->input('street');
+        $hasApplied = StudentCardApplication::where('student_id', $student->id)->exists();
 
-        // DB::table('student_card_applications')
-        //     ->where('student_id', $student->id)
-        //     ->update([
-        //         'city' => $city,
-        //         'municipality_unit' => $municipality_unit,
-        //         'street' => $street,
-        //     ]);
+        if ($hasApplied) {
+            session()->flash('warning', 'You have already applied for a student card.');
+            return redirect()->back();
+        }
+
         StudentCardApplication::create([
-            'student_id' => $student->id,
-            'city' => $city,
-            'municipality_unit' => $municipality_unit,
-            'street' => $street,
+            'student_id'        => $student->id,
+            'city'              => $validatedData['city'],
+            'municipality_unit' => $validatedData['municipality_unit'],
+            'street'            => $validatedData['street'],
         ]);
-        session()->put('success', true);
-        return redirect()->back()->with(['success', true]);
+
+        session()->flash('success', 'Your student card application has been submitted successfully.');
+        return redirect()->back();
     }
 
-    public function cardApplications()
+    public function cardApplications(Request $request)
     {
-        $cardApplications = StudentCardApplication::with('student')->where('created_at', '>', '2023-02-03')->get();
+        if (Gate::denies('student_affairs')) {
+            abort(403);
+        }
 
-        return view('students.card_applications', compact('cardApplications'));
+        $studentCardApplication = new \App\Models\StudentCardApplication();
+        $dates = $studentCardApplication->getDatesFromFile();
+
+        $startDate = \Carbon\Carbon::parse($dates['start_date']);
+        $endDate =  \Carbon\Carbon::parse($dates['end_date']);
+
+        $isActive = now()->between($startDate, $endDate->endOfDay());
+
+        $open = $request->session()->has('errors');
+        
+        $cardApplications = StudentCardApplication::with('student')
+            ->where('created_at', '>', app('currentAcademicYear')->start_date)
+            ->get();
+
+        return view('students.card_applications', compact('cardApplications', 'dates', 'isActive', 'open'));
     }
 
 
@@ -223,7 +257,7 @@ class StudentController extends Controller
         $departments = collect();
         $programs = collect();
 
-        if ($authUser->is_department_head) {
+        if ($authUser->is_department_head && !$authUser->is_vice_rector) { //Isa Erbas has both roles
             $department = $authUser->department;
             if ($department) {
                 $programIds = $department->studyPrograms->pluck('id')->toArray();

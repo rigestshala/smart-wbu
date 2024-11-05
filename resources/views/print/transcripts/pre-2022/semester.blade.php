@@ -33,17 +33,15 @@
                                 <td align="center">
                                     @if($grade->evaluation['overten'] == 0)
                                         -
-                                    {{-- @elseif($grade->evaluation['overten'] < 4 && $grade->evaluation['grade_over_ten'] > 0)
-                                        4 --}}
                                     @else
-                                        {{ number_format($grade->evaluation['overten'], 0) }}
+                                        {!! $grade->evaluation['overten'] ?? '&ndash;' !!}
                                     @endif
                                 </td>
-                                <td align="left" style="padding-left: 3mm">{{ $grade->evaluation['letter'], 2 }}</td>
+                                <td align="left" style="padding-left: 3mm">{!!  $grade->evaluation['letter'] !!}</td>
                                 <td align="right">
                             @else
                                 <td align="center">{{ $grade->course->credit }}</td>
-                                <td align="left" style="padding-left: 3.3mm">{{ $grade->evaluation['letter'], 2 }}</td>
+                                <td align="left" style="padding-left: 3.3mm">{!!  $grade->evaluation['letter'] !!}</td>
                                 <td align="center">
                             @endif
 

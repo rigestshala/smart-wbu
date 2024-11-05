@@ -185,7 +185,7 @@ class Student extends Model
      */
     public function getAttendancePercent(Course $course)
     {
-        $key = 'attendance_percent_' . $course->id . '_' . $this->id;
+        $key = 'attendance_percent_ab' . $course->id . '_' . $this->id;
 
         return Cache::rememberForever($key, function () use ($course) {
             return $this->generateAttendancePercent($course);
@@ -512,6 +512,11 @@ class Student extends Model
             return 0;
         }
 
+        // $transcript = (new \App\Services\Beder\TranscriptManager)->getTranscript($student, 'detailed');
+        // $transcriptTotals = $transcript->getTranscriptTotals();
+        // $ectsCompleted = $transcriptTotals['overall_ects_comp'];
+        // $class = (int) ceil($ectsCompleted / 30);
+
         $semesters = $this->semesterCount;
 
         $class = (int) ceil($semesters / 2);
@@ -652,7 +657,8 @@ class Student extends Model
             ->where('study_program_type', $studyProgramType)
             ->where('user_type', 'App\Models\Student')
             ->where('type', 'registration')
-            ->first();
+            ->orderBy('id', 'desc')
+            ->first(); 
 
         if ($registrationPeriod) {
             return $registrationPeriod->start_date <= now() && now() <= $registrationPeriod->end_date;
@@ -675,7 +681,8 @@ class Student extends Model
             ->where('study_program_type', $studyProgramType)
             ->where('user_type', 'App\Models\Student')
             ->where('type', 'add_drop')
-            ->first();
+            ->orderBy('id', 'desc')
+            ->first(); 
 
         if ($addAndDropPeriod) {
             return $addAndDropPeriod->start_date <= now() && now() <= $addAndDropPeriod->end_date;
@@ -712,6 +719,19 @@ class Student extends Model
 
         $isWaiting = ($semesterCourseRegistration->course_reg_status === 'waiting' && $semesterCourseRegistration->course_reg_updated_by === 'student') ||
                     ($semesterCourseRegistration->add_drop_status === 'waiting' && $semesterCourseRegistration->add_drop_updated_by === 'student');
+
+        return $isWaiting;
+    }
+
+    public function getIsWaitingOnAddAndDropAttribute()
+    {
+        $semesterCourseRegistration = $this->semesterCourseRegistration;
+        
+        if (!$semesterCourseRegistration) {
+            return false;
+        }
+
+        $isWaiting = ($semesterCourseRegistration->add_drop_status === 'waiting' && $semesterCourseRegistration->add_drop_updated_by === 'student');
 
         return $isWaiting;
     }
@@ -816,15 +836,19 @@ class Student extends Model
 
         $maxPossibleAttendance = ($course->lecture_hour_per_week + $course->seminar_hour_per_week + $course->lab_hour_per_week) * $weekCount;
 
-        $attendances = \DB::table('course_attendances') ->where('student_id', $this->id)->where('course_id', $course->id)->get();
+        if ($maxPossibleAttendance == 0) {
+            return 100.00;
+        }
+        
+        $attendances = \DB::table('course_attendances')->where('student_id', $this->id)->where('course_id', $course->id)->whereNull('deleted_at')->get();
 
         $currentStudentAttendance = 0;
         foreach ($attendances as $attendance) {
             $currentStudentAttendance += $attendance->lecture_hours + $attendance->seminar_hours + $attendance->lab_hours;
         }
 
-        // dd($weekCount);
-     
+        // dd($currentStudentAttendance, $maxPossibleAttendance);
+    
         $attendancePercent = number_format(($currentStudentAttendance / $maxPossibleAttendance) * 100, 2);
 
         return $attendancePercent;
@@ -967,11 +991,20 @@ class Student extends Model
                 $service->members->delete('ongoing-master@beder.edu.al', $this->email);
             }
             return true;
-        } catch (\Exception $e) {
+        } catch (\Google\Service\Exception $e) {
+            if ($e->getCode() == 404) {
+                // Member not found, continue without error
+                return true;
+            }
+            // Log other exceptions if needed
+            \Log::error($e->getMessage());
             app('sentry')->captureException($e);
             return false;
         }
     }
+
+
+
 
     public function isFieldRequired($field)
     {
@@ -990,6 +1023,7 @@ class Student extends Model
         array_merge(
             $this->only('first_name', 'last_name', 'study_program_id', 'status'),
             ['program_type' => $this->studyProgram->type],
+            ['department_id' => $this->studyProgram->department_id],
             ['reg_year' => $this->reg_date->year],
             ['current_class' => $this->current_class],
         );

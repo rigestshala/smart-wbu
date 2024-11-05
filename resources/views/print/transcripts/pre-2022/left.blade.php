@@ -82,7 +82,7 @@
             <tr>
                 <td align="left" valign="top" style="width:24mm;font-weight:bold;">{{ __('transcripts/pre-reorganisation.generalities.graduation_date') }}</td>
                 <td valign="top" style="width:0.3mm;font-weight:bold;">:</td>
-                <td style="padding-left:0.9mm;">{{ $student->graduation->graduation_date->format('d.m.Y') }}</td>
+                <td style="padding-left:0.9mm;">{{ $student->graduation?->graduation_date->format('d.m.Y') ?? '-'}}</td>
             </tr>
         </table>
     </div>

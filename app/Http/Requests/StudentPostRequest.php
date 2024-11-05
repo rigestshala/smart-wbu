@@ -70,8 +70,8 @@ class StudentPostRequest extends FormRequest
     public function rules()
     {
         $rules = [
-            'first_name' => 'required|min:2|max:100|regex:/^[a-zA-ZÀ-ÖØ-öø-ÿ\s]+$/u',
-            'last_name' => 'required|min:2|max:100|regex:/^[a-zA-ZÀ-ÖØ-öø-ÿ\s()]+$/u',
+            'first_name' => 'required|min:2|max:100',
+            'last_name' => 'required|min:2|max:100|',//regex:/^[a-zA-ZÀ-ÖØ-öø-ÿ\s()]+$/u,
             'father_name' => 'required|min:2|max:100',
             'gender' => ['required', Rule::in(array_keys(Student::$gender))],
             'photo' => 'nullable|image',

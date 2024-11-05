@@ -9,6 +9,7 @@ use App\Jobs\ExportFinanceReport;
 use App\Models\Student;
 use Maatwebsite\Excel\Facades\Excel;
 use Illuminate\Support\Facades\Gate;
+use App\Exports\CoursesExport;
 
 class ExportController extends Controller
 {
@@ -28,6 +29,17 @@ class ExportController extends Controller
         $currentDate = now()->format('d_m_Y');
         $fileName = "student_registrations_{$currentDate}.xlsx";
         return Excel::download(new StudentRegistrationsExport, $fileName);
+    }
+
+    public function export_semester_courses() 
+    {
+        if (Gate::denies('human_resources')){
+            abort(403);
+        }
+        
+        $currentDate = now()->format('d_m_Y');
+        $fileName = "semester_courses_{$currentDate}.xlsx";
+        return Excel::download(new CoursesExport, $fileName);
     }
 
 
@@ -147,7 +159,7 @@ class ExportController extends Controller
                 'mobile_phone' => $student->phone,
                 'personal_email' => $student->personal_email,
                 // 'languages' => $languages,
-                'high_school' => $student->highSchool?->name,
+                'high_school' => $student->highSchool?->school_name,
                 'high_school_matriculation_no' => $student->highSchool?->matriculation_no,
                 'high_school_diploma_no' => $student->highSchool?->diploma_no,
                 'high_school_graduation_date' => $student->highSchool?->graduation_date ? $student->highSchool->graduation_date->format('d/m/Y') : 'N/A',

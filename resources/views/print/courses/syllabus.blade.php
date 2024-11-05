@@ -174,6 +174,17 @@
                 </td>
             </tr>
 
+            <tr>
+                <th colspan="3" align="right">{{  Str::ucfirst( trans('course_descriptions.core_concepts') ) }} </th>
+                <td colspan="6">
+                    @if (App::getLocale() === 'sq')
+                        {{ $course->syllabusAlb?->basic_concepts }}
+                    @else
+                        {{ $course->syllabusEn?->basic_concepts }}
+                    @endif
+                </td>
+            </tr>
+
             <!-- Outline -->
             <tr>
                 <th colspan="9" class="darker" align="left">{{  Str::ucfirst( trans('course_descriptions.course_outline') ) }}</th>
@@ -210,7 +221,13 @@
             <!-- Prerequisites -->
             <tr>
                 <th colspan="3" align="right">{{  Str::ucfirst( trans('course_descriptions.prerequisites') ) }}</th>
-                <td colspan="6"></td>
+                <td colspan="6">
+                    @if (App::getLocale() === 'sq')
+                        Studenti duhet të frekuentojë lëndën në masën minimale prej 75%.
+                    @else
+                        The student must attend the course at a minimum rate of 75%.
+                    @endif
+                </td>
             </tr>
 
             <!-- Textbook -->
@@ -242,6 +259,7 @@
             </tr>
 
             <!-- others -->
+            @if (false)
             <tr>
                 <th colspan="3" align="right">{{  Str::ucfirst( trans('course_descriptions.lab_work') ) }}</th>
                 <td colspan="6"></td>
@@ -254,6 +272,7 @@
                 <th colspan="3" align="right">{{  Str::ucfirst( trans('course_descriptions.other') ) }}</th>
                 <td colspan="6"></td>
             </tr>
+            @endif
 
             <!-- Outcomes -->
             @if (App::getLocale() === 'sq')

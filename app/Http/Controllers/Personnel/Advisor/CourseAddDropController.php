@@ -26,12 +26,9 @@ class CourseAddDropController extends Controller
     }
 
     public function show(Student $student){
-        $courses = $student->studyProgram->curricula->courses
-            ->filter(fn($c) => in_array($c->pivot->semester, [2, 0]))
-            ->pluck('pivot.course_definition_version_id')
-            ->map(fn($version) => Course::where('grades_finalized', 0)
-                ->where('version_id', $version)->get())
-            ->flatten();
+
+        $courseVersionIds = $student->curriculumCourses->pluck('id');
+        $courses = app('currentSemester')->courses()->whereIn('version_id', $courseVersionIds)->get();
 
         $studentCourses = $this->getStudentCourses($student);
 
@@ -51,13 +48,33 @@ class CourseAddDropController extends Controller
         ->first();
 
         $studentMessage = null;
+        $isAddDropSession = null;
 
-        if($courseRegistration){
-            $studentMessage = $courseRegistration->messages->sortByDesc('id')->first();
+        if ($courseRegistration) {
+            // Get the latest message from the advisor if a course registration exists
+            $studentMessage = $courseRegistration->messages()
+                ->where('message_from', 'student')
+                ->orderByDesc('id')
+                ->first();
+        } else {
+            // Check if the student is currently in an add/drop session
+            $isAddDropSession = $student->has_add_and_drop_period;
         }
 
-        return view('personnel.advisor.add_and_drop.show', compact('courses', 'studentCourses', 'hasPermission', 'student', 'addDropStatus', 'studentMessage'));
+        // Calculate the total ECTS from the student's courses
+        $totalEcts = $studentCourses->sum('ects');
 
+        // Return the view with the relevant data
+        return view('personnel.advisor.add_and_drop.show', compact(
+            'courses', 
+            'studentCourses', 
+            'hasPermission', 
+            'student', 
+            'addDropStatus', 
+            'studentMessage', 
+            'totalEcts', 
+            'isAddDropSession'
+        ));
     }
 
    public function storeCourse(Request $request, Student $student)
@@ -142,23 +159,26 @@ class CourseAddDropController extends Controller
 
     private function checkForPermission($student)
     {
-        $check = StudentCourseRegistration::query()
-        ->where([
-            'student_id' => $student->id, 
-            'semester_id' => app('currentSemester')->id,
-            'add_drop_status' => 'waiting',
-            'add_drop_updated_by'=> 'student'
-        ])
-        ->orderByDesc('id')
-        ->first();
+        // Fetch the latest approved registration record by advisor
+        $latestRegistration = StudentCourseRegistration::query()
+            ->where('student_id', $student->id)
+            ->where('semester_id', app('currentSemester')->id)
+            ->where('course_reg_status', 'approved')
+            ->where('course_reg_updated_by', 'advisor')
+            ->where('add_drop_status', 'waiting')
+            ->orderByDesc('id')
+            ->first();
 
-        $hasPermission = false;
-
-        if($check != null){
-            $hasPermission = true;
+        // If there is a latest registration record, permission is denied
+        if ($latestRegistration == null) {
+            return false;
         }
 
-        return $hasPermission;
+        // Calculate total ECTS for the current semester
+        $totalEcts = $this->getStudentCourses($student)->sum('ects');
+
+        // Check if total ECTS is less than or equal to 45
+        return $totalEcts <= 45;
     }
 
     private function getAddDropStatus($student)
@@ -169,5 +189,14 @@ class CourseAddDropController extends Controller
             ->first();
 
         return $courseRegistration?->add_drop_status ?: null;
+    }
+
+    private function authorizeAction($student)
+    {
+        $hasPermission = $this->checkForPermission($student);
+
+        if(!$hasPermission){
+            return response()->json(['type' => 'error', 'title' => 'Action Denied!', 'studentCourses' => $this->getStudentCourses()]);
+        }
     }
 }

@@ -38,19 +38,19 @@
         </div>
     </template>
     <div class="sm:flex sm:items-center">
-      <div class="sm:flex-auto">
+        <div class="sm:flex-auto">
+            <template x-if="courseRegistrationStatus == 'waiting'">
+                <select x-on:change="addCourse()" name="location" x-model="selectedCourseId" class="mt-1 xl:max-w-xl block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md">
+                    <template x-if="!selectedCourseId">
+                        <option selected disabled>Select Course</option>
+                    </template>
+                    <template x-for="course in courses">
+                        <option x-bind:value="course.id" x-text="course.code+'-'+course.section_order+' / '+course.name"></option>
+                    </template>
+                </select>
+            </template>
+        </div>
         <template x-if="courseRegistrationStatus == 'waiting'">
-            <select x-on:change="addCourse()" name="location" x-model="selectedCourseId" class="mt-1 xl:max-w-xl block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md">
-              <template x-if="!selectedCourseId">
-                <option selected disabled>Select Course</option>
-              </template>
-              <template x-for="course in courses">
-                <option x-bind:value="course.id" x-text="course.code+'-'+course.section_order+' / '+course.name"></option>
-              </template>
-            </select>
-        </template>
-       </div>
-       <template x-if="courseRegistrationStatus == 'waiting'">
             <div class="mt-4 sm:mt-0 sm:ml-16 sm:flex-none">
                 <div class="flex gap-3">
                     <span class="bg-green-100 text-green-800 text-xs font-medium px-3 py-2.5 rounded-lg dark:bg-gray-700 dark:text-green-400 border border-green-400" x-text="totalEcts + ' ECTS'"></span>

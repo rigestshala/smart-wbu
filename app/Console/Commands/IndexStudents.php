@@ -35,6 +35,7 @@ class IndexStudents extends Command
             ->updateSettings([
                 'filterableAttributes' => [
                     'study_program_id',
+                    'department_id',
                     'program_type',
                     'status',
                     'reg_year',

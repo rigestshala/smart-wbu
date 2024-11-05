@@ -108,7 +108,13 @@
                             </div> --}}
                             <div class="flex flex-col sm:flex-row items-center mb-2">
                                 <p class="text-gray-700 font-medium text-sm w-full sm:w-1/2">Course Registration <span class="float-right pr-1 hidden sm:block">: </span></p>
-                                <p class="text-gray-600 text-sm w-full sm:w-1/2">Registered</p>
+                                <p class="text-gray-600 text-sm w-full sm:w-1/2">
+                                    @if ($student->has_register_semester_courses)
+                                        Registered
+                                    @else
+                                        Not Registered
+                                    @endif
+                                </p>
                             </div>
                             <div class="flex flex-col sm:flex-row items-center mb-2">
                                 <p class="text-gray-700 font-medium text-sm w-full sm:w-1/2">Account Status <span class="float-right pr-1 hidden sm:block">: </span></p>

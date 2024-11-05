@@ -243,7 +243,7 @@ class FinanceController extends Controller
             }
         }
 
-        if (\Auth::user()->is_advisor) {
+        if (\Auth::user()->is_advisor && !\Auth::user()->is_department_head) {
             $studentIds = \Auth::user()->person->students->where('status', 'ongoing')->pluck('id');
             if (!$studentIds->contains($student->id)) {
                 abort(403);
@@ -256,7 +256,8 @@ class FinanceController extends Controller
             Gate::denies('chancellor') &&
             Gate::denies('vice_rector') &&
             Gate::denies('academic_advisor') &&
-            Gate::denies('student_affairs')
+            Gate::denies('student_affairs') &&
+            Gate::denies('department_head')
         ) {
             abort(403);
         }
@@ -272,11 +273,6 @@ class FinanceController extends Controller
             ->groupBy('courseCode')
             ->map(fn($grades) => $grades->sortByDesc('id')->first())
             ->filter(fn($grade) => !$grade['evaluation']['passed']);
-
-        // dd($transcriptData);
-
-
-        $lastSemester = $transcriptData->values()->last();
 
         return view('finance.students.transcript_new', compact('student', 'transcriptData', 'transcriptTotals', 'failedCourses'));
     }

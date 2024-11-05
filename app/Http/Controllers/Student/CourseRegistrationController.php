@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Student;
 
 use App\Models\Course;
 use App\Models\StudentCourse;
+use App\Models\SemesterCourseRegistration;
 use App\Models\StudentCourseRegistration;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -76,11 +77,29 @@ class CourseRegistrationController extends Controller
             return response()->json(['type' => 'success', 'title' => 'Successfully updated!']);
         }
 
+        $semesterCourseReg = SemesterCourseRegistration::where('semester_id', app('currentSemester')->id)
+            ->where('type', 'registration')
+            ->where('study_program_type', $this->student->studyProgram?->type)
+            ->where('user_type', 'App\Models\Student')
+            ->orderBy('id')
+            ->get();
+
+        $createdAt = Carbon::now();
+
+        if ($semesterCourseReg->count() > 1) {
+            $courseRegEndDate = Carbon::parse($semesterCourseReg->first()->end_date);
+    
+            if ($this->student->reg_date <= $courseRegEndDate) {
+                $createdAt = $courseRegEndDate;
+            }
+        }
+
         $courseRegistration = StudentCourseRegistration::create([
             'student_id' => $this->student->id,
             'semester_id' => app('currentSemester')->id,
             'course_reg_status' => 'waiting',
             'course_reg_updated_by' => 'student',
+            'created_at' => $createdAt,
         ]);
 
         $message = $request->input('message');

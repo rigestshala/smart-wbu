@@ -103,14 +103,21 @@
                                     Students
                                 </a>
                             </div>
-                    </div>
-                    <a href="{{ route('card.applications') }}"
-                        class="{{ request()->routeIs('card.applications*') ?
-                        'text-gray-300 bg-slate-800 hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-lg':
-                        'text-gray-300 bg-slate-900 hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-lg'}}">
-                        @svg('icons/credit_card', 'text-gray-400 group-hover:text-gray-300 mr-4 flex-shrink-0 h-6 w-6')
-                        Student Cards
-                    </a>
+                        </div>
+                        <a href="{{ route('card.applications') }}"
+                            class="{{ request()->routeIs('card.applications*') ?
+                            'text-gray-300 bg-slate-800 hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-lg':
+                            'text-gray-300 bg-slate-900 hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-lg'}}">
+                            @svg('icons/credit_card', 'text-gray-400 group-hover:text-gray-300 mr-4 flex-shrink-0 h-6 w-6')
+                            Student Cards
+                        </a>
+                        <a href="{{ route('course_registration.statistics') }}"
+                            class="{{ request()->routeIs('course_registration*') ?
+                            'text-gray-300 bg-slate-800 hover:text-white group flex items-center px-3 py-2 text-base font-medium rounded-lg':
+                            'text-gray-300 bg-slate-900 hover:text-white group flex items-center px-3 py-2 text-base font-medium rounded-lg'}}">
+                            @svg('icons/chart-bar', 'text-gray-400 group-hover:text-gray-300 mr-3 flex-shrink-0 h-6 w-6')
+                            {{ trans('sidebar_menu.course_registrations') }}
+                        </a>
                     {{-- <a href="https://obis.beder.edu.al/_report" class="text-gray-300 bg-slate-900 hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-lg">
                         @svg('icons/chart-bar', 'text-gray-400 group-hover:text-gray-300 mr-4 flex-shrink-0 h-6 w-6')
                         Raport
@@ -171,7 +178,7 @@
                     </a>
                 @endcan
 
-                @canany(['finance', 'chancellor'])
+                @canany(['finance', 'chancellor', 'vice_rector'])
                     <a href="{{ url('finance/students?query=&filters=status:ongoing') }}"
                         class="{{ request()->routeIs('finance.students*') ?
                         'text-gray-300 bg-slate-800 hover:text-white group flex items-center px-3 py-2 text-base font-medium rounded-lg':
@@ -235,20 +242,20 @@
                     @if (auth()->user()->person->has_course_registration_period)
                         <a href="{{ route('course.registration.index') }}" 
                             class="{{ request()->routeIs('course.registration*') ?
-                            'text-white bg-slate-800 border border-transparent hover:cursor-pointer group flex items-center px-2 py-2 text-sm font-medium rounded-lg my-1' :
-                            'text-gray-300 bg-slate-900 hover:bg-slate-800 hover:cursor-pointer hover:text-white group flex items-center px-2 py-2 text-sm font-medium rounded-lg my-1' }}">
+                            'text-white bg-slate-800 border border-transparent hover:cursor-pointer group flex items-center px-2 py-2 text-base font-medium rounded-lg my-1' :
+                            'text-gray-300 bg-slate-900 hover:bg-slate-800 hover:cursor-pointer hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-lg my-1' }}">
                             @if (request()->routeIs('course.registration*'))
                                 @svg('icons/pencil-square-solid', 'text-white mr-3 flex-shrink-0 h-6 w-6')
                             @else
                                 @svg('icons/pencil-square', 'text-gray-400 group-hover:text-gray-300 mr-3 flex-shrink-0 h-6 w-6')
                             @endif
-                            Course registrations
+                            Course Registrations
                             <span class="ml-auto bg-slate-700 rounded-full">
                                 @svg('icons/clock' , 'text-[#25D366] group-hover:text-lime-400 flex-shrink-0 h-5 w-5 m-0.5')
                             </span>
                         </a>
                     @endif
-                        @if (auth()->user()->person->has_course_add_and_drop_period)
+                        @if (auth()->user()->person->has_add_and_drop_period)
                             <a href="{{ route('course.addDrop.index') }}" 
                                 class="{{ request()->routeIs('course.addDrop*') ?
                                 'text-white bg-slate-800 border border-transparent hover:cursor-pointer group flex items-center px-2 py-2 text-sm font-medium rounded-lg my-1' :
@@ -258,7 +265,7 @@
                                 @else
                                     @svg('icons/pencil-square', 'text-gray-400 group-hover:text-gray-300 mr-3 flex-shrink-0 h-6 w-6')
                                 @endif
-                                Add and drop
+                                Add & Drop
                                 <span class="ml-auto bg-slate-700 rounded-full">
                                     @svg('icons/clock' , 'text-[#25D366] group-hover:text-lime-400 flex-shrink-0 h-5 w-5 m-0.5')
                                 </span>
@@ -391,6 +398,13 @@
                         <div x-show="open" x-collapse.duration.500ms>
                             <div class="">
                                 @if ($appointment)
+                                {{-- <a href="{{ route('dep_head.department.students') }}" 
+                                    class="{{ request()->routeIs('dep_head.department.students') ?
+                                    'text-gray-300 bg-slate-800 hover:cursor-pointer hover:text-white group flex items-center px-2 py-2 text-sm ml-1 font-medium rounded-lg':
+                                    'text-gray-300 bg-slate-900 hover:cursor-pointer hover:text-white group flex items-center px-2 py-2 text-sm ml-1 font-medium rounded-lg' }}">
+                                    @svg('icons/right-arrow', 'text-gray-400 animate-pulse group-hover:text-gray-300 mr-4 flex-shrink-0 h-5 w-5')
+                                    {{ trans('sidebar_menu.students') }}
+                                </a> --}}
                                 <a href="{{ route('dep_head.curriculums', $firstProgram) }}" 
                                     class="{{ request()->routeIs('dep_head.curriculums') ?
                                     'text-gray-300 bg-slate-800 hover:cursor-pointer hover:text-white group flex items-center px-2 py-2 text-sm ml-1 font-medium rounded-lg':
@@ -416,14 +430,14 @@
                     <li>
                         <div class="text-xs font-semibold leading-6 text-gray-400">Your progress</div>
                         <ul role="list" class="-mx-2 mt-2 space-y-1">
-                            {{-- @if (auth()->user()->person->status === 'ongoing')
+                            @if (auth()->user()->person->status === 'ongoing' && auth()->user()->person->has_register_semester_courses)
                             <li>
-                                <a href="#" class="text-gray-400 hover:text-white hover:bg-slate-800 group flex gap-x-3 rounded-md p-2 text-sm leading-6 font-semibold">
+                                <a href="{{ route('student.progress') }}" class="text-gray-400 hover:text-white hover:bg-slate-800 group flex gap-x-3 rounded-md p-2 text-sm leading-6 font-semibold">
                                 <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border border-gray-700 bg-gray-800 text-[0.625rem] font-medium text-gray-400 group-hover:text-white">S</span>
                                 <span class="truncate">Semester</span>
                                 </a>
                             </li>
-                            @endif --}}
+                            @endif
                             {{-- @if (auth()->user()->person->status != 'ongoing') --}}
                             <li>
                                 <a href="{{ route('finance.student.transcript', auth()->user()->person_id) }}" class="text-gray-400 hover:text-white hover:bg-slate-800 group flex gap-x-3 rounded-md p-2 text-sm leading-6 font-semibold">
@@ -435,6 +449,49 @@
                         </ul>
                     </li>
                 </ul>
+                    @if (auth()->user()->person->status === 'ongoing')
+                    <ul role="list" class="px-2 gap-y-7 pt-8">
+                        <li>
+                            <div class="text-xs font-semibold leading-6 text-gray-400">Other</div>
+                            @php
+                                $programLevel = auth()->user()->person->studyProgram?->type;
+                                $locale = app()->getLocale();
+                            @endphp
+                            <ul role="list" class="-mx-2 mt-2 space-y-1">
+                                @if ($isCardIntervalActive)
+                                    <li>
+                                        <a href="{{ route('card.create', auth()->user()->person->number) }}" class="text-gray-400 hover:text-white hover:bg-slate-800 group flex gap-x-3 rounded-md p-2 text-sm leading-6 font-semibold">
+                                            <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border border-gray-700 bg-gray-800 text-[0.625rem] font-medium text-gray-400 group-hover:text-white">C</span>
+                                            <span class="truncate">Student Card</span>
+                                        </a>
+                                    </li>
+                                @endif
+                                <li>
+                                    @php
+                                        $pdfPath = "content/academic_calendars/2024-2025/$programLevel/$locale.pdf";
+                                    @endphp
+                                    <a href="{{ asset($pdfPath) }}" 
+                                    class="text-gray-400 hover:text-white hover:bg-slate-800 group flex gap-x-3 rounded-md p-2 text-sm leading-6 font-semibold" 
+                                    target="_blank">
+                                        <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border border-gray-700 bg-gray-800 text-[0.625rem] font-medium text-gray-400 group-hover:text-white">K</span>
+                                        <span class="truncate">Kalendari Akademik</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    @php
+                                        $guidePath = "content/student_guide/guida_e_studentit.pdf";
+                                    @endphp
+                                    <a href="{{ asset($guidePath) }}"
+                                        class="text-gray-400 hover:text-white hover:bg-slate-800 group flex gap-x-3 rounded-md p-2 text-sm leading-6 font-semibold"
+                                        target="_blank">
+                                        <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border border-gray-700 bg-gray-800 text-[0.625rem] font-medium text-gray-400 group-hover:text-white">G</span>
+                                        <span class="truncate">Guida Studentore</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                    @endif
                 @endcan
 
                 @canany(['vice_rector', 'chancellor'])
@@ -593,16 +650,19 @@
                     </div>
                     <a href="{{ route('card.applications') }}"
                         class="{{ request()->routeIs('card.applications*') ?
-                            'text-white bg-slate-900 bg-slate-800 border border-transparent hover:cursor-pointer group flex items-center px-2 py-2 text-sm font-medium rounded-lg' :
+                            'text-white bg-slate-800 border border-transparent hover:cursor-pointer group flex items-center px-2 py-2 text-sm font-medium rounded-lg' :
                             'text-gray-300 bg-slate-900 hover:bg-slate-800 hover:cursor-pointer hover:text-white group flex items-center px-2 py-2 text-sm font-medium rounded-lg' }}"
                         >
                         @svg('icons/credit_card', 'text-gray-400 group-hover:text-gray-300 mr-3 flex-shrink-0 h-6 w-6')
                         Student Cards
                     </a>
-                    {{-- <a href="https://obis.beder.edu.al/_report" class="text-gray-300 bg-slate-900 hover:bg-slate-800 hover:cursor-pointer hover:text-white group flex items-center px-2 py-2 text-sm font-medium rounded-lg">
+                    <a href="{{ route('course_registration.statistics') }}"
+                        class="{{ request()->routeIs('course_registration*') ?
+                        'text-white bg-slate-800 border border-transparent hover:cursor-pointer group flex items-center px-2 py-2 text-sm font-medium rounded-lg' :
+                        'text-gray-300 bg-slate-900 hover:bg-slate-800 hover:cursor-pointer hover:text-white group flex items-center px-2 py-2 text-sm font-medium rounded-lg' }}">
                         @svg('icons/chart-bar', 'text-gray-400 group-hover:text-gray-300 mr-3 flex-shrink-0 h-6 w-6')
-                        Raport
-                    </a> --}}
+                        {{ trans('sidebar_menu.course_registrations') }}
+                    </a>
                 @endcan
 
                 @canany(['admission', 'dean_of_students'])
@@ -692,7 +752,7 @@
                 </div>
                 @endcan --}}
 
-                @canany(['finance', 'chancellor'])
+                @canany(['finance', 'chancellor', 'vice_rector'])
                     <a href="{{ url('finance/students?query=&filters=status:ongoing') }} "
                         class="{{ request()->routeIs('finance.students*') ?
                         'text-white bg-slate-800 border border-transparent hover:cursor-pointer group flex items-center px-2 py-2 text-sm font-medium rounded-lg' :
@@ -848,13 +908,13 @@
                             @else
                                 @svg('icons/pencil-square', 'text-gray-400 group-hover:text-gray-300 mr-3 flex-shrink-0 h-6 w-6')
                             @endif
-                            Course registrations
+                            Course Registrations
                             <span class="ml-auto bg-slate-700 rounded-full">
                                 @svg('icons/clock' , 'text-[#25D366] group-hover:text-lime-400 flex-shrink-0 h-5 w-5 m-0.5')
                             </span>
                         </a>
                     @endif
-                    @if (auth()->user()->person->has_course_add_and_drop_period)
+                    @if (auth()->user()->person->has_add_and_drop_period)
                         <a href="{{ route('course.addDrop.index') }}" 
                             class="{{ request()->routeIs('course.addDrop*') ?
                             'text-white bg-slate-800 border border-transparent hover:cursor-pointer group flex items-center px-2 py-2 text-sm font-medium rounded-lg my-1' :
@@ -864,7 +924,7 @@
                             @else
                                 @svg('icons/pencil-square', 'text-gray-400 group-hover:text-gray-300 mr-3 flex-shrink-0 h-6 w-6')
                             @endif
-                            Add and drop
+                            Add & Drop
                             <span class="ml-auto bg-slate-700 rounded-full">
                                 @svg('icons/clock' , 'text-[#25D366] group-hover:text-lime-400 flex-shrink-0 h-5 w-5 m-0.5')
                             </span>
@@ -924,6 +984,13 @@
                         </div>
                         <div x-show="open" x-collapse.duration.500ms>
                             @if ($appointment)
+                                {{-- <a href="{{ route('dep_head.department.students') }}"
+                                    class="{{ request()->routeIs('dep_head.department.students') ?
+                                    'text-white bg-slate-800 hover:cursor-pointer hover:text-white group flex items-center px-2 py-2.5 text-sm font-medium rounded-lg my-1' :
+                                    'text-gray-300 bg-slate-900 hover:bg-slate-800 hover:cursor-pointer hover:text-white group flex items-center px-2 py-2.5 text-sm font-medium rounded-lg my-1' }}">
+                                    @svg('icons/right-arrow', 'text-gray-100 animate-pulse rounded-full border border-gray-700 bg-gray-800 group-hover:text-gray-300 mr-4 flex-shrink-0 h-5 w-5')
+                                    {{ trans('sidebar_menu.students') }}
+                                </a> --}}
                                 <a href="{{ route('dep_head.curriculums', $firstProgram) }}"
                                     class="{{ request()->routeIs('dep_head.curriculums') ?
                                     'text-white bg-slate-800 hover:cursor-pointer hover:text-white group flex items-center px-2 py-2.5 text-sm font-medium rounded-lg my-1' :
@@ -967,56 +1034,73 @@
                 @endcan
 
                 @can('student')
-                <ul role="list" class="px-2 gap-y-7 pt-6">
-                    <li>
-                        <div class="text-xs font-semibold leading-6 text-gray-400">Your progress</div>
-                        <ul role="list" class="-mx-2 mt-2 space-y-1">
-                            {{-- @if (auth()->user()->person->status === 'ongoing')
-                            <li>
-                                <a href="{{ route('student.progress') }}" class="text-gray-400 hover:text-white hover:bg-slate-800 group flex gap-x-3 rounded-md p-2 text-sm leading-6 font-semibold">
-                                    <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border border-gray-700 bg-gray-800 text-[0.625rem] font-medium text-gray-400 group-hover:text-white">S</span>
-                                    <span class="truncate">Semester</span>
-                                </a>
-                            </li>
-                            @endif
-                            @if (auth()->user()->person->status != 'ongoing') --}}
-                            <li>
-                                <a href="{{ route('finance.student.transcript', auth()->user()->person_id) }}" class="text-gray-400 hover:text-white hover:bg-slate-800 group flex gap-x-3 rounded-md p-2 text-sm leading-6 font-semibold">
-                                <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border border-gray-700 bg-gray-800 text-[0.625rem] font-medium text-gray-400 group-hover:text-white">T</span>
-                                <span class="truncate">Transcript</span>
-                                </a>
-                            </li>
-                            {{-- @endif --}}
-                        </ul>
-                    </li>
-                </ul>
+                    <ul role="list" class="px-2 gap-y-7 pt-6">
+                        <li>
+                            <div class="text-xs font-semibold leading-6 text-gray-400">Your progress</div>
+                            <ul role="list" class="-mx-2 mt-2 space-y-1">
+                                @if (auth()->user()->person->status === 'ongoing' && auth()->user()->person->has_register_semester_courses)
+                                <li>
+                                    <a href="{{ route('student.progress') }}" class="text-gray-400 hover:text-white hover:bg-slate-800 group flex gap-x-3 rounded-md p-2 text-sm leading-6 font-semibold">
+                                        <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border border-gray-700 bg-gray-800 text-[0.625rem] font-medium text-gray-400 group-hover:text-white">S</span>
+                                        <span class="truncate">Semester</span>
+                                    </a>
+                                </li>
+                                @endif
+                                {{-- @if (auth()->user()->person->status != 'ongoing')  --}}
+                                <li>
+                                    <a href="{{ route('finance.student.transcript', auth()->user()->person_id) }}" class="text-gray-400 hover:text-white hover:bg-slate-800 group flex gap-x-3 rounded-md p-2 text-sm leading-6 font-semibold">
+                                    <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border border-gray-700 bg-gray-800 text-[0.625rem] font-medium text-gray-400 group-hover:text-white">T</span>
+                                    <span class="truncate">Transcript</span>
+                                    </a>
+                                </li>
+                                {{-- @endif --}}
+                            </ul>
+                        </li>
+                    </ul>
 
-                {{-- <ul role="list" class="px-2 gap-y-7 pt-6">
-                    <li>
-                        <div class="text-xs font-semibold leading-6 text-gray-400">Other</div>
-                        <ul role="list" class="-mx-2 mt-2 space-y-1">
+                    @if (auth()->user()->person->status === 'ongoing')
+                        <ul role="list" class="px-2 gap-y-7 pt-6">
                             <li>
-                                <!-- Current: "bg-gray-800 text-white", Default: "text-gray-400 hover:text-white hover:bg-gray-800" -->
-                                <a href="#" class="text-gray-400 hover:text-white hover:bg-slate-800 group flex gap-x-3 rounded-md p-2 text-sm leading-6 font-semibold">
-                                    <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border border-gray-700 group-hover:border-blue-500 bg-gray-800 text-[0.625rem] font-medium text-gray-400 group-hover:text-white">C</span>
-                                    <span class="truncate">Student card</span>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="#" class="text-gray-400 hover:text-white hover:bg-slate-800 group flex gap-x-3 rounded-md p-2 text-sm leading-6 font-semibold">
-                                    <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border border-gray-700 bg-gray-800 text-[0.625rem] font-medium text-gray-400 group-hover:text-white">D</span>
-                                    <span class="truncate">Documents</span>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="#" class="text-gray-400 hover:text-white hover:bg-slate-800 group flex gap-x-3 rounded-md p-2 text-sm leading-6 font-semibold">
-                                    <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border border-gray-700 bg-gray-800 text-[0.625rem] font-medium text-gray-400 group-hover:text-white">W</span>
-                                    <span class="truncate">Workcation</span>
-                                </a>
+                                <div class="text-xs font-semibold leading-6 text-gray-400">Other</div>
+                                @php
+                                    $programLevel = auth()->user()->person->studyProgram?->type;
+                                    $locale = app()->getLocale();
+                                @endphp
+                                <ul role="list" class="-mx-2 mt-2 space-y-1">
+                                    @if ($isCardIntervalActive)
+                                        <li>
+                                            <a href="{{ route('card.create', auth()->user()->person->number) }}" class="text-gray-400 hover:text-white hover:bg-slate-800 group flex gap-x-3 rounded-md p-2 text-sm leading-6 font-semibold">
+                                                <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border border-gray-700 bg-gray-800 text-[0.625rem] font-medium text-gray-400 group-hover:text-white">C</span>
+                                                <span class="truncate">Student Card</span>
+                                            </a>
+                                        </li>
+                                    @endif
+                                    <li>
+                                        @php
+                                            $pdfPath = "content/academic_calendars/2024-2025/$programLevel/$locale.pdf";
+                                        @endphp
+                                        <a href="{{ asset($pdfPath) }}" 
+                                        class="text-gray-400 hover:text-white hover:bg-slate-800 group flex gap-x-3 rounded-md p-2 text-sm leading-6 font-semibold" 
+                                        target="_blank">
+                                            <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border border-gray-700 bg-gray-800 text-[0.625rem] font-medium text-gray-400 group-hover:text-white">K</span>
+                                            <span class="truncate">Kalendari Akademik</span>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        @php
+                                            $guidePath = "content/student_guide/guida_e_studentit.pdf";
+                                        @endphp
+                                        <a href="{{ asset($guidePath) }}" 
+                                            class="text-gray-400 hover:text-white hover:bg-slate-800 group flex gap-x-3 rounded-md p-2 text-sm leading-6 font-semibold"
+                                            target="_blank">
+                                            <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border border-gray-700 bg-gray-800 text-[0.625rem] font-medium text-gray-400 group-hover:text-white">G</span>
+                                            <span class="truncate">Guida Studentore</span>
+                                        </a>
+                                    </li>
+                                </ul>
                             </li>
                         </ul>
-                    </li>
-                </ul> --}}
+                    @endif
                 @endcan
 
                 @can('lecturer')

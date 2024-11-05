@@ -126,6 +126,13 @@
                     </a>
                 </div>
             </div>
+            <div class="bg-gray-100 shadow-md rounded mb-4">
+                <div class="mx-8 my-5 bg-gray-500 text-center rounded">
+                    <a href="{{ route('user.create') }}" class="block bg-rose-600 hover:bg-rose-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">
+                        Create Personnel User
+                    </a>
+                </div>
+            </div>
         </div>   
     </section>
 </div>

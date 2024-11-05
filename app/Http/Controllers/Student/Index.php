@@ -30,6 +30,8 @@ class Index extends Controller
 
         $sorts = collect($sort)->filter()->map(fn($v, $k) => "{$k}:{$v}")->values()->toArray();
 
+        // dd($query, $filters);
+
         $students = Student::search($query, function(\MeiliSearch\Endpoints\Indexes $index, $query, $options) use ($filters, $sorts) {
             $options['filter'] = $filters;
             $options['sort'] = $sorts;

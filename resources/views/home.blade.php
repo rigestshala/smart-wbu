@@ -208,7 +208,7 @@
                     @endif
                   </div>
                   <div class="mt-6 sm:flex-1 sm:min-w-0 sm:flex sm:items-center sm:justify-end sm:space-x-6 sm:pb-1">
-                    <div class="sm:hidden 2xl:block mt-6 min-w-0 flex-1">
+                    <div class="hidden lg:block mt-6 min-w-0 flex-1">
                       <h1 class="text-2xl font-bold text-gray-900 truncate">{{ Auth::user()->person->fullname }}</h1>
                     </div>
                     <div class="grid grid-cols-2 gap-2 sm:gap-4 sm:grid-cols-2 pt-5">
@@ -264,7 +264,7 @@
                     </div>
                   </div>
                 </div>
-                <div class="hidden sm:block 2xl:hidden mt-6 min-w-0 flex-1">
+                <div class="hidden sm:block lg:hidden mt-6 min-w-0 flex-1">
                     <h1 class="text-2xl font-bold text-gray-900 truncate">{{ Auth::user()->person->fullname }}</h1>
                 </div>
               </div>

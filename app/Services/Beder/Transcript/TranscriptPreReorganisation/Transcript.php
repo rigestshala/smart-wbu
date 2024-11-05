@@ -77,7 +77,7 @@ class Transcript
     
     try{
       $pdf = PDF::loadView('print.transcripts.pre-2022.main', $transcriptData, [], $config);
-
+      
       if (\Route::currentRouteName() !== 'print.transcript.unofficial') {
         \DB::table('student_transcripts')
           ->insert([
@@ -97,7 +97,7 @@ class Transcript
       }
     }
     catch(\Exception $e){
-      echo $e->getMessage() . ' ' . '- Contact IT Office';
+      die($e->getMessage() . ' ' . '- Contact IT Office');
     }
 
     // return $pdf->stream();

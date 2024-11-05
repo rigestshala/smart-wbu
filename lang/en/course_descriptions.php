@@ -38,6 +38,7 @@ return [
     "course_level" => "course level",
     "course_desc" => "Description",
     "course_objectives" => "Objectives",
+    "core_concepts" => "Core Concepts",
     "course_outline" => "course Outline",
     "week" => "week",
     "topic" => "topic",

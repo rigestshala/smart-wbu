@@ -32,14 +32,27 @@ class PersonnelCourseController extends Controller
         
         $courseAppointments = $this->getCourseAppointments(); 
         
-        $pids = \DB::table('personnel')
+        // $pids = \DB::table('personnel')
+        //     ->join('personnel_appointments', 'personnel.id', '=', 'personnel_appointments.personnel_id')
+        //     ->whereIn('personnel_role_id', [19,20])
+        //     ->where('start_date', '<', now())
+        //     ->where('end_date', '>', now())
+        //     ->pluck('personnel.id');
+                
+        // $lecturers = Personnel::find($pids)->sortBy('first_name');
+
+        // dd($lecturers);
+
+        $lecturers = \DB::table('personnel')
             ->join('personnel_appointments', 'personnel.id', '=', 'personnel_appointments.personnel_id')
-            ->whereIn('personnel_role_id', [19,20])
+            ->whereIn('personnel_role_id', [19, 20])
             ->where('start_date', '<', now())
             ->where('end_date', '>', now())
-            ->pluck('personnel.id');
-                
-        $lecturers = Personnel::find($pids);
+            ->orderBy('personnel.first_name')
+            ->select('personnel.*') 
+            ->get();
+
+        // dd($lecturers);
             
         return view('personnel.course_appointment.course_appointment', compact('courses', 'courseAppointments', 'courseVersions', 'lecturers'));
     }
@@ -97,6 +110,49 @@ class PersonnelCourseController extends Controller
             return response()->json(['status' => 'error', 'title' => 'Error occurred', 'message' => $e->getMessage()]);
         }
     }
+
+    public function update(Request $request, $id) {
+        // Validation
+        $request->validate([
+            'lecturer_id' => 'required|exists:personnel,id',
+            'assistant_id' => 'nullable|exists:personnel,id',
+        ]);
+    
+        $course = Course::findOrFail($id);
+    
+        // Update the lecturer
+        PersonnelCourse::where('course_id', $course->id)
+                    ->where('role_type', 'lecturer')
+                    ->update(['personnel_id' => $request->lecturer_id]);
+    
+        // Check if an assistant exists for the course
+        $existingAssistant = PersonnelCourse::where('course_id', $course->id)
+                                            ->where('role_type', 'assistant')
+                                            ->first();
+        // dd($existingAssistant);
+        if ($request->assistant_id) {
+            if ($existingAssistant) {
+                // Update the existing assistant
+                $existingAssistant->update(['personnel_id' => $request->assistant_id]);
+            } else {
+                // Create a new assistant record if none exists
+                PersonnelCourse::create([
+                    'course_id' => $course->id,
+                    'personnel_id' => $request->assistant_id,
+                    'role_type' => 'assistant',
+                ]);
+            }
+        } else {
+            // If no assistant ID is provided and an assistant exists, remove the assistant
+            if ($existingAssistant) {
+                $existingAssistant->delete();
+            }
+        }
+    
+        return response()->json(['status' => 'success', 'title' => 'Updated successfully', 'appointments' => $this->getCourseAppointments()]);
+    }
+    
+    
 
     private function createNewCourse($courseVersionCode, $courseVersionId, $courseComment)
     {
@@ -174,7 +230,8 @@ class PersonnelCourseController extends Controller
     private function getCourseAppointments()
     {
         return Course::query()
-            ->with(['lecturer', 'assistant', 'version', 'students'])
+            ->with(['lecturer', 'assistant', 'version'])
+            ->withCount('students')
             ->where('semester_id', app()->currentSemester->id)
             ->orderByDesc('id')
             ->get();

@@ -303,7 +303,8 @@ class Personnel extends Model
             ->where('study_program_type', 'bachelor')
             ->where('user_type', 'App\Models\Personnel')
             ->where('type', 'registration')
-            ->first();
+            ->orderBy('id', 'desc')
+            ->first(); 
 
         if ($registrationPeriod) {
             return $registrationPeriod->start_date <= now() && now() <= $registrationPeriod->end_date;
@@ -325,7 +326,8 @@ class Personnel extends Model
             ->where('study_program_type', 'master')
             ->where('user_type', 'App\Models\Personnel')
             ->where('type', 'registration')
-            ->first();
+            ->orderBy('id', 'desc')
+            ->first(); 
 
         if ($registrationPeriod) {
             return $registrationPeriod->start_date <= now() && now() <= $registrationPeriod->end_date;
@@ -347,7 +349,8 @@ class Personnel extends Model
             ->where('study_program_type', 'bachelor')
             ->where('user_type', 'App\Models\Personnel')
             ->where('type', 'add_drop')
-            ->first();
+            ->orderBy('id', 'desc')
+            ->first(); 
 
         if ($addAndDropPeriod) {
             return $addAndDropPeriod->start_date <= now() && now() <= $addAndDropPeriod->end_date;
@@ -369,13 +372,22 @@ class Personnel extends Model
             ->where('study_program_type', 'master')
             ->where('user_type', 'App\Models\Personnel')
             ->where('type', 'add_drop')
-            ->first();
+            ->orderBy('id', 'desc')
+            ->first(); 
 
         if ($addAndDropPeriod) {
             return $addAndDropPeriod->start_date <= now() && now() <= $addAndDropPeriod->end_date;
         }
 
         return false;
+    }
+
+    public function getHasCourseRegistrationOrAddDropPeriodAttribute()
+    {
+        return $this->has_bachelor_course_registration_period 
+            || $this->has_master_course_registration_period 
+            || $this->has_bachelor_add_and_drop_period 
+            || $this->has_master_add_and_drop_period;
     }
 
 

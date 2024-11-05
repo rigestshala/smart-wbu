@@ -15,4 +15,5 @@ Route::get('course_appointment', [PersonnelCourseController::class, 'index'])->n
 Route::post('course_appointment', [PersonnelCourseController::class, 'search'])->name('searchCourseAppointments');
 
 Route::post('course_appointment/store', [PersonnelCourseController::class, 'store'])->name('course.appointment.store');
+Route::post('course_appointment/{course}/update', [PersonnelCourseController::class, 'update'])->name('course.appointment.update');
 Route::delete('course_appointment/{course}',[PersonnelCourseController::class, 'destroy'])->name('course.appointment.destroy');

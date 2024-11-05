@@ -111,6 +111,19 @@ return [
     'faker_locale' => 'en_US',
 
     /*
+    |----------------------------------------------------------------------
+    | Superadmin Email Addresses
+    |----------------------------------------------------------------------
+    |
+    | This value contains the email addresses of superadmins. If no superadmin 
+    | emails are provided in the .env file, a default set of emails will be 
+    | used. The emails should be separated by commas.
+    |
+    */
+
+    'superadmins' => explode(',', env('SUPERADMINS', 'emiraka@beder.edu.al,rshala@beder.edu.al')),
+
+    /*
     |--------------------------------------------------------------------------
     | Number of Weeks in a Normal Semester
     |--------------------------------------------------------------------------

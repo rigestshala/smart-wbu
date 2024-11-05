@@ -388,11 +388,23 @@
                   <div class="font-medium text-base text-gray-500 mb-2">Semester Information</div>
                   <div class="flex flex-col sm:flex-row items-center border-b border-gray-200 mb-2">
                     <p class="text-gray-700 font-medium text-sm w-full sm:w-1/3">Finance Approval <span class="float-right pr-1 hidden sm:block">: </span></p>
-                    <p class="text-gray-600 text-sm w-full sm:w-2/3">Not OK</p>
+                    <p class="text-gray-600 text-sm w-full sm:w-2/3">
+                      @if ($student->currentSemesterPayment?->payment_status)
+                        OK
+                      @else
+                        Not OK
+                      @endif
+                    </p>
                   </div>
                   <div class="flex flex-col sm:flex-row items-center border-b border-gray-200 mb-2">
                     <p class="text-gray-700 font-medium text-sm w-full sm:w-1/3">Course Registration <span class="float-right pr-1 hidden sm:block">: </span></p>
-                    <p class="text-gray-600 text-sm w-full sm:w-2/3">Not Registered</p>
+                    <p class="text-gray-600 text-sm w-full sm:w-2/3">
+                      @if ($student->has_register_semester_courses)
+                        Registered
+                      @else
+                        Not Registered
+                      @endif
+                    </p>
                   </div>
                 </div>
             </div>
