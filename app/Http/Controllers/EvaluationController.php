@@ -18,6 +18,8 @@ class EvaluationController extends Controller
 
     public function show(Course $course)
     {
+        $this->authorize('ownsCourse', $course);
+        
         return view('courses.evaluation.show', compact('course'));
     }
 

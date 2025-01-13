@@ -28,6 +28,8 @@ class CourseController extends Controller
 
     public function students(Course $course, StudyProgram $studyProgram = null)
     {
+        $this->authorize('ownsCourse', $course);
+        
         $students = $course->students()->orderBy('study_program_id')->orderBy('first_name')->get();
         $approvedStudents = $course->approvedStudents;
         $students = $approvedStudents;

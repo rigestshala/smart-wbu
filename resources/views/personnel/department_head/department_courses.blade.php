@@ -3,7 +3,7 @@
     <div class="sm:flex sm:items-center">
       <div class="sm:flex-auto">
         <h1 class="text-xl font-semibold text-gray-900">Semester Courses</h1>
-        <p class="text-sm text-gray-700">A list of all courses in your department including their code, name, lecturer and status.</p>
+        <p class="text-sm text-gray-700">All semester courses in your department.</p>
       </div>
       {{-- <div class="mt-4 sm:mt-0 sm:ml-16 sm:flex-none">
         <a href="#" class="inline-flex items-center justify-center rounded-md border border-transparent bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 sm:w-auto">Grade Statistics</a>
@@ -21,17 +21,19 @@
             <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Syllabus</th>
             <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Evaluation</th>
             <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Status</th>
-            <th scope="col" class="hidden relative py-3.5 pl-3 pr-4 sm:pr-6 sm:table-cell">
+            {{-- <th scope="col" class="hidden relative py-3.5 pl-3 pr-4 sm:pr-6 sm:table-cell">
               <span class="sr-only">Edit</span>
-            </th>
+            </th> --}}
           </tr>
         </thead>
         <tbody class="divide-y divide-gray-200 bg-white">
             @foreach ($semesterCourses as $course)
             <tr>
                 <td class="whitespace-nowrap py-4 pl-4 text-sm text-gray-800 sm:pl-4">{{ $loop->iteration }}</td>
-                <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-6">{{ $course->code }} - {{ $course->section_order }}</td>
-                <td class="hidden whitespace-nowrap px-3 py-4 text-sm text-gray-500 sm:table-cell">{{ \Illuminate\Support\Str::limit($course->name, 40) }}</td>
+                <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium sm:pl-6">
+                  <a href="{{ route('dep_head.course.show', $course) }}" class="text-indigo-600 hover:text-indigo-900 hover:underline">{{ $course->code }} - {{ $course->section_order }}</a>
+                </td>
+                <td class="hidden whitespace-nowrap px-3 py-4 text-sm text-gray-500 sm:table-cell">{{ $course->truncated_name }}</td>
                 <td class="whitespace-nowrap px-3 text-sm text-gray-500">
                     <div class="font-medium text-gray-900">{{ $course->lecturer?->fullname }}</div>
                     <div class="text-gray-500">Assistant: <span class="text-gray-700">{{ $course->assistant ? $course->assistant->fullname : "----- -----"   }}</span></div>
@@ -58,9 +60,9 @@
                   <span class="bg-red-100 text-red-800 text-xs font-medium px-2.5 py-0.5 rounded dark:bg-gray-700 dark:text-red-400 border border-red-400">Not Finished</span>
                 @endif
               </td>
-              <td class="hidden whitespace-nowrap py-4 pl-3 pr-4 text-right text-sm font-medium sm:pr-6 sm:table-cell">
+              {{-- <td class="hidden whitespace-nowrap py-4 pl-3 pr-4 text-right text-sm font-medium sm:pr-6 sm:table-cell">
                 <a href="{{ route('dep_head.course.show', $course) }}" class="text-indigo-600 hover:text-indigo-900">Details<span class="sr-only">, Lindsay Walton</span></a>
-              </td>
+              </td> --}}
             </tr>
             @endforeach
         </tbody>

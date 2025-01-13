@@ -13,6 +13,8 @@ class StudentExamGradeController extends Controller
 {
     public function index(Course $course){
 
+        $this->authorize('ownsCourse', $course);
+
         $totalEvalPercent = 0;
         foreach ($course->exams as $exam) {
             $totalEvalPercent += $exam->percent;
@@ -28,6 +30,9 @@ class StudentExamGradeController extends Controller
     }
 
     public function show(Course $course, CourseExam $exam){
+
+        $this->authorize('ownsCourse', $course);
+
         if($course->grades_finalized){
             return redirect()->back()->with('status', [
                 'type' => 'error',

@@ -157,7 +157,7 @@ div.sign .emptysign {
         </tr>
         <tr>
             <th>Cikli i studimit</th>
-            <td>{{ ucfirst($course->version->level) }}</td>
+            <td>{{ ucfirst($course->translated_level) }}</td>
         </tr>
         <tr>
             <th>Viti Akademik</th>

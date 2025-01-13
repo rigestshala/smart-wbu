@@ -15,6 +15,8 @@ class AttendanceController extends Controller
 {
     public function index(Course $course)
     {
+        $this->authorize('ownsCourse', $course);
+        
         $semeseter = app()->make('currentSemester');
         
         $courseLevel = $course->version->curriculaVersions->first()->studyProgram->type;
@@ -43,6 +45,8 @@ class AttendanceController extends Controller
 
     public function show(Course $course, SemesterWeek $week, StudyProgram $studyProgram = null)
     {
+        $this->authorize('ownsCourse', $course);
+
         $semester = app()->make('currentSemester');
 
         $students = $course->students()
@@ -154,7 +158,7 @@ class AttendanceController extends Controller
 
                 // Bust cache
                 foreach($data as $student) {
-                    $key = 'attendance_percent_ab' . $course->id . '_' . $student['id'];
+                    $key = 'attendance_percent_abc' . $course->id . '_' . $student['id'];
                     Cache::forget($key);
                 }
 

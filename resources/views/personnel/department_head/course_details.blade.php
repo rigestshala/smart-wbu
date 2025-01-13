@@ -2,7 +2,7 @@
   <div class="overflow-hidden bg-white shadow sm:rounded-lg pb-6">
     <div class="px-4 py-6 sm:px-6">
       <h3 class="text-base font-semibold leading-7 text-gray-900">General Information</h3>
-      <p class="max-w-2xl text-sm leading-6 text-gray-500">Personal details and application.</p>
+      <p class="max-w-2xl text-sm leading-6 text-gray-500">{{ $course->name }} - {{ $course->lecturer->fullName }}</p>
     </div>
     <div class="border-t border-gray-100">
       <dl class="divide-y divide-gray-100">
@@ -38,6 +38,46 @@
           <dt class="text-sm font-medium text-gray-900">Description English</dt>
           <dd class="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0">{{ $course->description_en }}</dd>
         </div>
+        <div class="px-4 py-3 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
+          <dt class="text-sm font-medium text-gray-900">Textbooks</dt>
+          <dd class="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0">
+            @if ($course->textbooks)
+              <ul>
+                  @foreach ($course->textbooks as $textbook)
+                      <li> <span class="font-semibold">{{ $loop->iteration }}.</span> {{ $textbook->textbook }}</li>
+                  @endforeach
+              </ul>
+            @endif
+          </dd>
+        </div>
+        <div class="px-4 py-3 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
+          <dt class="text-sm font-medium text-gray-900">References</dt>
+          <dd class="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0">
+            @if ($course->references)
+              <ul>
+                  @foreach ($course->references as $reference)
+                      <li> <span class="font-semibold">{{ $loop->iteration }}.</span> {{ $reference->reference }}</li>
+                  @endforeach
+              </ul>
+            @endif
+          </dd>
+        </div>
+        <div class="px-4 py-3 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
+          <dt class="text-sm font-medium text-gray-900">Objectives Albanian</dt>
+          <dd class="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0">{{ $course->objective_alb }}</dd>
+        </div>
+        <div class="px-4 py-3 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
+          <dt class="text-sm font-medium text-gray-900">Objectives English</dt>
+          <dd class="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0">{{ $course->objective_en }}</dd>
+        </div>
+        <div class="px-4 py-3 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
+          <dt class="text-sm font-medium text-gray-900">Core Concepts Albanian</dt>
+          <dd class="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0">{{ $course->core_concepts_alb }}</dd>
+        </div>
+        <div class="px-4 py-3 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
+          <dt class="text-sm font-medium text-gray-900">Core Concepts English</dt>
+          <dd class="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0">{{ $course->core_concepts_en }}</dd>
+        </div>
       </dl>
     </div>
   </div> 
@@ -46,7 +86,7 @@
     <div class="sm:flex sm:items-center px-4 sm:px-6">
       <div class="sm:flex-auto">
         <h1 class="text-base font-semibold leading-6 text-gray-900">Course Evaluation Methods</h1>
-        <p class="pb-2 text-sm text-gray-700">For work completed from <time datetime="2022-08-01">August 1, 2022</time> to <time datetime="2022-08-31">August 31, 2022</time>.</p>
+        {{-- <p class="pb-2 text-sm text-gray-700">For work completed from <time datetime="2022-08-01">August 1, 2022</time> to <time datetime="2022-08-31">August 31, 2022</time>.</p> --}}
       </div>
     </div>
     <div class="sm:px-6 flow-root">
@@ -139,7 +179,7 @@
     <div class="sm:flex sm:items-center px-4 sm:px-6">
       <div class="sm:flex-auto">
         <h1 class="text-base font-semibold leading-6 text-gray-900">ECTS (Allocated Based on Student) Workload</h1>
-        <p class="pb-2 text-sm text-gray-700">For work completed from <time datetime="2022-08-01">August 1, 2022</time> to <time datetime="2022-08-31">August 31, 2022</time>.</p>
+        {{-- <p class="pb-2 text-sm text-gray-700">For work completed from <time datetime="2022-08-01">August 1, 2022</time> to <time datetime="2022-08-31">August 31, 2022</time>.</p> --}}
       </div>
     </div>
     <div class="sm:px-6 flow-root">
@@ -226,11 +266,42 @@
     </div>
   </div>
 
-  
+
+  <div class="overflow-hidden bg-white shadow sm:rounded-lg pb-6 mt-5">
+    <div class="px-4 py-6 sm:px-6">
+      <h3 class="text-base font-semibold leading-7 text-gray-900">Course Outcomes</h3>
+      <p class="max-w-2xl text-sm leading-6 text-gray-500">Course outcomes in both languages.</p>
+    </div>
+    <div class="px-4 py-3 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
+      <dt class="text-sm font-medium text-gray-900">Albanian</dt>
+      <dd class="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0">
+        @if ($course->syllabusAlb)
+          <ul>
+              @foreach ($course->syllabusAlb?->outcomes as $outcome)
+                  <li> <span class="font-semibold">{{ $loop->iteration }}.</span> {{ $outcome->text }}</li>
+              @endforeach
+          </ul>
+        @endif
+      </dd>
+    </div>
+    <div class="px-4 py-3 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
+      <dt class="text-sm font-medium text-gray-900">English</dt>
+      <dd class="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0">
+        @if ($course->syllabusEn)
+          <ul>
+              @foreach ($course->syllabusEn?->outcomes as $outcome)
+                  <li> <span class="font-semibold">{{ $loop->iteration }}.</span> {{ $outcome->text }}</li>
+              @endforeach
+          </ul>
+        @endif
+      </dd>
+    </div>
+  </div> 
+
   <div class="overflow-hidden bg-white shadow sm:rounded-lg mt-5">
     <div class="px-4 py-6 sm:px-6">
       <h3 class="text-base font-semibold leading-7 text-gray-900">Course outlines</h3>
-      <p class="max-w-2xl text-sm leading-6 text-gray-500">Personal details and application.</p>
+      <p class="max-w-2xl text-sm leading-6 text-gray-500">Course outlines in both languages.</p>
     </div>
     @php
       $englishOutlines = $course->syllabusEn->outlines;

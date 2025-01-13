@@ -14,6 +14,7 @@ class TranscriptManager
     public static function getTranscript($student, $forceType = null) {
         $transcriptFormat = 'final';
         $calculationMatrix = ['overfour' => 'credit', 'overten' => 'ects'];
+        // $forceType = ['overfour' => 'credit', 'overten' => 'credit'];
 
         // TODO: When did the average calcuation weight change for newly registered students?
 
@@ -40,15 +41,22 @@ class TranscriptManager
         if($student->id == 4387) {
             $calculationMatrix = ['overfour' => 'ects', 'overten' => 'ects'];
         }
+        if($student->id == 3201) {
+            $calculationMatrix = ['overfour' => 'ects', 'overten' => 'ects'];
+            $transcriptFormat = 'detailed';
+            // dd('here');
+        }
     
         // BASED ON GRADUATIONS
         if($student->status === 'graduated' && $student->graduation?->graduation_date < '2020-12-31'){
             $calculationMatrix = ['overfour' => 'credit', 'overten' => 'credit'];
             $transcriptFormat = 'detailed';
+            // dd('here');
         }
         elseif($student->status === 'graduated' && $student->graduation?->graduation_date < '2024-08-15')
         {
             $calculationMatrix = ['overfour' => 'ects', 'overten' => 'ects'];
+            // dd('here');
         }
 
         // BASED ON TERMINATIONS
@@ -60,12 +68,19 @@ class TranscriptManager
 
         if($forceType) $transcriptFormat = $forceType;
 
+        // $calculationMatrix = ['overfour' => 'ects', 'overten' => 'ects'];
+
         if($transcriptFormat === 'detailed') {
             $transcriptData = (new \App\Pipelines\DetailedTranscriptPipeline)
                 ->setCalculationMatrix($calculationMatrix)
                 ->run($student);
             $transferSemester = $transcriptData->get('transfers');
-            $lastSemester = $transcriptData->last();
+            // $lastSemester = $transcriptData->last();
+            if ($transcriptData->count() === 1 && isset($transferSemester)) {
+                $lastSemester = null; 
+            } else {
+                $lastSemester = $transcriptData->last();
+            }
             $transcriptTotals = \App\Services\Beder\AverageCalculator::getTotals($lastSemester, $transferSemester, $calculationMatrix);
                 
             $transcript = new PreReorganisationTranscript($student, $transcriptData, $transcriptTotals);

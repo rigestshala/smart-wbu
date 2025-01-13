@@ -14,7 +14,7 @@ class PhotoSaverService
 
     public function setAccountType(string $accountType): PhotoSaverService
     {
-        if (!in_array($accountType, ['student', 'personnel'])) {
+        if (!in_array($accountType, ['students', 'personnel'])) {
             throw new \Exception('Trying to save photo for invalid account type.');
         }
         $this->accountType = $accountType;
@@ -87,7 +87,7 @@ class PhotoSaverService
                 $img->encode($type, 75);
             }
 
-            // Define the save path based on account type (personnel or student)
+            // Define the save path based on account type (personnel or students)
             $savePath = public_path("content/photos/{$this->accountType}/{$key}/");
 
             // Ensure the directory exists

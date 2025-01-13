@@ -51,22 +51,24 @@
   }
   
   .signature {
-      margin-top:42mm;
-  /*    margin-left:1.1mm;*/
+      margin-top:35mm;
+      /*  
+      margin-left:1.1mm;
+      */
       width:74.4mm;
       text-align:center;
       font-size:11pt;
       color:#231f20;
       font-weight:bold;
-  }
-  
-  .signature2 {
-      /*margin-left:1.1mm;*/
-      width:74.4mm;
-      text-align:center;
-      font-size:11pt;
-      color:#231f20;
-  }
+    }
+
+    .signature2 {
+        /*margin-left:1.1mm;*/
+        width:74.4mm;
+        text-align:center;
+        font-size:11pt;
+        color:#231f20;
+    }
   
   .rightmain {
       float:left;

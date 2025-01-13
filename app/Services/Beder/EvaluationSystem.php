@@ -185,7 +185,8 @@ class EvaluationSystem implements EvaluationSystemContract
                         $evalGrade['letter'] = $evalGrade['letter'] . (strlen($evalGrade['letter']) == 1 ? '&nbsp;' : '') . '&nbsp;(T)';
                     } else {
                         // If no letter exists, set it from the grade's letter
-                        $evalGrade['letter'] = $evalGrade->grade_letter . (strlen($evalGrade->grade_letter) == 1 ? '&nbsp;' : '') . '&nbsp;(T)';
+                        // $evalGrade['letter'] = $evalGrade->grade_letter . (strlen($evalGrade->grade_letter) == 1 ? '&nbsp;' : '') . '&nbsp;(T)';
+                        $evalGrade['letter'] = $grade->grade_letter . (strlen($grade->grade_letter) == 1 ? '&nbsp;' : '') . '&nbsp;(T)';
                     }
     
                     return collect($evalGrade); // Return whatever evalGrade is at this point

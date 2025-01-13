@@ -295,12 +295,12 @@ class AverageCalculator
         'overall_credit_comp' => number_format($overall_credit_comp ?? 0, 2),
         'overall_overten_average' => number_format($overall_overten_average ?? 0, 2),
         'overall_overfour_average' => number_format($overall_overfour_average ?? 0, 2),
-        'total_grade_points_overfour' => $total_grade_points_overfour,
-        'transfer_grade_points_overfour' => $transfer_grade_points_overfour,
-        'overall_grade_points_overfour' => $overall_grade_points_overfour,
-        'total_grade_points_overten' => $total_grade_points_overten,
-        'transfer_grade_points_overten' => $transfer_grade_points_overten,
-        'overall_grade_points_overten' => $overall_grade_points_overten,
+        'total_grade_points_overfour' => number_format($total_grade_points_overfour?? 0, 2),
+        'transfer_grade_points_overfour' => number_format($transfer_grade_points_overfour ?? 0, 2),
+        'overall_grade_points_overfour' => number_format($overall_grade_points_overfour ?? 0, 2),
+        'total_grade_points_overten' => number_format($total_grade_points_overten ?? 0, 2),
+        'transfer_grade_points_overten' => number_format($transfer_grade_points_overten ?? 0, 2),
+        'overall_grade_points_overten' => number_format($overall_grade_points_overten ?? 0, 2),
       ];
   }
 }

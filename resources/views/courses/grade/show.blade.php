@@ -52,7 +52,7 @@
                         $student = $courseRegistration->student; 
                         $studentCourseGradeLetter = $student->getFinalGrades($course)->first()?->grade_letter;
                         $studentHasSufficientAttendance = $student->hasSufficientAttendance($course);
-                        $studentAttendancePercent = $student->generateAttendancePercent($course);
+                        $studentAttendancePercent = $student->getAttendancePercent($course);
                       @endphp
                       <tr>
                           <td class="whitespace-nowrap pl-3 py-4 text-sm text-gray-500">

@@ -58,6 +58,7 @@ use App\Http\Controllers\StudentFinanceController;
 use App\Http\Controllers\StudentTranscriptController;
 use App\Http\Controllers\StudentTransferController;
 use App\Http\Controllers\CourseRegistrationStatisticsController;
+use App\Http\Controllers\UniversityDocumentsController;
 use App\Http\Controllers\SurveyController;
 use Illuminate\Support\Facades\Auth;
 use Intervention\Image\Facades\Image;
@@ -264,6 +265,7 @@ Route::middleware(['auth'])->group(function () {
   Route::post('advisor/course_add_drop/{student:number}/store', [App\Http\Controllers\Personnel\Advisor\CourseAddDropController::class, 'storeCourseRegistration']);
   Route::delete('advisor/course_add_drop/{student:number}/{course}',[App\Http\Controllers\Personnel\Advisor\CourseAddDropController::class, 'destroy'])->name('advisor.course.addDrop.delete');;
   
+  Route::get('university/documents', [UniversityDocumentsController::class, 'index'])->name('uniDocs.index');
   
 });
 
@@ -342,7 +344,8 @@ Route::get('student-registrations/export', [ExportController::class, 'student_re
 Route::get('program/{program}/diplomas-register/export', [ExportRegistersController::class, 'export_diplomas_register'])->name('export.diploma.register');
 Route::get('program/{program}/basic-register/export', [ExportRegistersController::class, 'export_basic_register'])->name('export.basic.register');
 Route::get('program/{program}/achievements-register/export', [ExportRegistersController::class, 'export_achievements_register'])->name('export.basic.register');
-Route::get('/export-finance-report', [ExportController::class, 'export_finance_report'])->name('export.finance.report');
+Route::get('/export-finance-report/{programLevel}', [ExportController::class, 'export_finance_report'])->name('export.finance.report');
+Route::get('/finance-report/{programLevel}', [ExportController::class, 'finance_report_view'])->name('finance.report.view');
 Route::get('/export/{programType}/students', [ExportController::class, 'export_students'])->name('export.students');
 Route::get('/courses/export', [ExportController::class, 'export_semester_courses'])->name('export.courses');
 
