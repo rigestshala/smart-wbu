@@ -6,94 +6,104 @@ use App\Models\Student;
 use Maatwebsite\Excel\Concerns\FromCollection;
 use Maatwebsite\Excel\Concerns\WithHeadings;
 use App\Pipelines\DetailedTranscriptPipeline;
+use App\Services\Beder\TranscriptManager;
+use Illuminate\Support\Facades\Cache;
 
 class FinanceReportExport implements FromCollection, WithHeadings
 {
+
+    protected $programLevel;
+
+    public function __construct($programLevel)
+    {
+        $this->programLevel = $programLevel;
+    }
+
     /**
     * @return \Illuminate\Support\Collection
     */
     public function collection()
     {
-        $students = Student::query()
-            ->where('status', 'ongoing')
+        // Get students by program level
+        $students = Student::whereHas('studyProgram', function($query) {
+                $query->where('type', $this->programLevel);
+            })
+            ->with([
+                'studyProgram', 'languageInfo.language', 'highSchool', 
+                'previousUniversity', 'transfer', 'termination', 'graduation'
+            ])
+            ->where('status', 'ongoing') // Only ongoing students
             ->orderBy('number')
-            ->get();
+            ->get()
+            ->map(function ($student) {
 
-        $students = Student::query()
-            ->whereIn('id', [4142, 4613, 4634, 4548, 4029, 4029, 4245, 4585, 4355, 4585, 4029, 4387, 4917, 4729, 4805, 4639, 4155, 4143, 4906, 4978, 4288, 3731, 4622, 4627, 4373, 4684, 4627, 4684, 4373, 4373, 4086, 3078, 3067, 4715, 4684, 4659, 4373, 4644, 4669, 4667, 4651, 4643, 4634, 4613, 4694, 4692, 4636, 4620, 4621, 4693, 4645, 4617, 4630, 4639, 4627, 4708, 4700, 4657, 4629, 4709, 4648, 4065, 4609, 4611, 4072, 4658, 4647, 4656, 4618, 4610, 4356, 4611, 4631, 4607, 4608, 4614, 4393, 4605, 4612, 4628, 4637, 4641, 4646, 4665, 4666, 4670, 4676, 4911, 1681, 1681, 4911, 4511, 1681, 1681])
-            ->orderBy('number')
-            ->get();
+                // Cache keys
+                $average_cache_key = 'average_xyz_' . $student->id;
+                $ects_comp_cache_key = 'ects_comp_xyz_' . $student->id;
 
-        // Map students to add average CGPA
-        return $students->map(function($student) {
-            $transcriptData = (new DetailedTranscriptPipeline)->run($student);
-            if($transcriptData !== null){
-                $lastSemester = $transcriptData->last();
-                $transferSemester = $transcriptData->get('transfers');
-    
-                $totals = \App\Services\Beder\AverageCalculator::getTotals( $lastSemester, $transferSemester);
-                // dd(['student' => $student->id, 'totals' => $totals]);
-                $averageCGPAFormatted = number_format($totals['overall_overfour_average'] ?? 0, 2);
-            }
-            else{
-                $averageCGPAFormatted = null;
-            }
-            // Calculate total attempted credit
-            // $totalAttemptedCredit = 
-            //     $transcriptData['transfers']['totals']['cummulative']['attempted_credit'] +
-            //     $lastSemester['totals']['cummulative']['attempted_credit'] -
-            //     $lastSemester['totals']['cummulative']['not_in_average_attempted_credit'];
+                // Attempt to get data from cache
+                $averageCGPAFormatted = Cache::get($average_cache_key);
+                $ectsCompleted = Cache::get($ects_comp_cache_key);
 
-            // // Initialize $averageCGPA
-            // $averageCGPA = null;
+                // If cache is empty, calculate and cache the values
+                if ($averageCGPAFormatted === null || $ectsCompleted === null) {
+                    $transcript = (new TranscriptManager)->getTranscript($student, 'detailed');
+                    
+                    if ($transcript !== null) {
+                        $totals = $transcript->getTranscriptTotals();
+                        $averageCGPAFormatted = number_format($totals['overall_overfour_average'] ?? 0, 2);
+                        $ectsCompleted = $totals['overall_ects_comp'] ?? 0;
 
-            // if ($totalAttemptedCredit != 0) {
-            //     // Calculate total attempted credits over 4
-            //     $totalAttemptedOverFour = 
-            //         $lastSemester['totals']['cummulative']['attempted_overfour'] + 
-            //         $transcriptData['transfers']['totals']['cummulative']['attempted_overfour'];
+                        // Cache the new values
+                        Cache::put($average_cache_key, $averageCGPAFormatted);
+                        Cache::put($ects_comp_cache_key, $ectsCompleted);
+                    } else {
+                        $averageCGPAFormatted = null;
+                        $ectsCompleted = null;
+                    }
+                }
 
-            //     // Calculate average CGPA
-            //     $averageCGPA = $totalAttemptedOverFour / $totalAttemptedCredit;
-            // }
+                // Fees and scholarship calculations
+                $scholarshipFeesTable = $student->fees()->orderBy('year_id')->latest()->first();
+                $useFeesTable = $scholarshipFeesTable && $scholarshipFeesTable->official_amount != 0;
 
-            // // Format average CGPA or return null
+                $scholarshipPercent = $useFeesTable ? 
+                    ($scholarshipFeesTable->scholarship_percent ?: $scholarshipFeesTable->discount_percent) : 
+                    ($student->scholarship_percent ?: $student->discount_percent ?: 0);
 
-            $useFeesTable = true;
+                $val = [
+                    'student_id' => $student->number,
+                    'emri' => $student->first_name,
+                    'mbiemri' => $student->last_name,
+                    'emri_i_babait' => $student->father_name,
+                    'email' => $student->email,
+                    'datelindja' => $student->birthdate->format('d/m/Y'),
+                    'viti_i_regjistrimit' => $student->reg_date->year,
+                    'nenshtetesia' => $student->nationality->name,
+                    'rrethi' => $student->birthplace_district,
+                    'bashkia' => $student->birthplace_municipality,
+                    'shteti_i_lindjes' => $student->birthplaceCountry->name_sh ?? null,
+                    'statusi' => $student->status,
+                    'tipi_i_programit' => $student->studyProgram->type ?? null,
+                    'programi' => $student->studyProgram->name ?? null,
+                    'gjinia' => $student->gender ? 'Mashkull' : 'Femër',
+                    'departamenti' => $student->studyProgram->department->name ?? null,
+                    'shkolla_e_meparshme' => $student->highSchool->school_name ?? null,
+                    'mesatarja_e_meparshme' => $student->highSchool->average ?? null,
+                    'program_fee' => $student->program_fee,
+                    'burses_percent' => $scholarshipPercent,
+                    'lloji_i_burses' => $student->scholarship->name ?? null,
+                    'shuma_per_tu_paguar' => $useFeesTable ? $scholarshipFeesTable->remaining_amount : $student->calculated_fee,
+                    'finance_status' => $student->currentSemesterPayment?->payment_status ? 'OK' : 'Not OK',
+                    'regjistrimi_lendeve' => $student->has_register_semester_courses ? 'OK' : 'Not OK',
+                    'average_cgpa' => $averageCGPAFormatted,
+                    'completed_ects' => $ectsCompleted,
+                ];
 
-            // $scholarshipPercentStudTable = $student->scholarship_percent ?: $student->discount_percent ?: 0;
-            $scholarshipFeesTable = $student->fees()->orderBy('year_id')->get()->last();
-            // $scholarshipPercentFeesTable = $scholarshipFeesTable->scholarship_percent ?: $scholarshipFeesTable->discount_percent ?: 0;
+                return $val;
+            });
 
-            if($scholarshipFeesTable->official_amount == 0) $useFeesTable = false;
-            
-            $val = [
-                'student_id' => $student->number,
-                'emri' => $student->first_name,
-                'mbiemri' => $student->last_name,
-                'emri_i_babait' => $student->father_name,
-                'datelindja' => $student->birthdate->format('d/m/Y'),
-                'viti_i_regjistrimit' => $student->reg_date->year,
-                'nenshtetesia' => $student->citizenship->name_sh ?? null,
-                'nenshtetesia_2' => $student->secondCitizenship->name_sh ?? null,
-                'birthplace_district' => $student->birthplace_district,
-                'birthplace_municipality' => $student->birthplace_municipality,
-                'shteti_i_lindjes' => $student->birthplaceCountry->name_sh ?? null,
-                'statusi' => $student->status,
-                'tipi_i_programit' => $student->studyProgram->type ?? null,
-                'programi' => $student->studyProgram->name ?? null,
-                'program_fee' => $student->program_fee,
-                'gjinia' => $student->gender ? 'Female' : 'Male',
-                'departamenti' => $student->studyProgram->department->name ?? null,
-                'shkolla_e_meparshme' => $student->highSchool->school_name ?? null,
-                'mesatarja_e_meparshme' => $student->highSchool->average ?? null,
-                'burses_percent' => $useFeesTable ? ($scholarshipFeesTable->scholarship_percent ?: $scholarshipFeesTable->discount_percent) : (($student->scholarship_percent ?: $student->discount_percent) ?: 0),
-                'lloji_i_burses' => $student->scholarship->name ?? null,
-                'shuma_per_tu_paguar' => $useFeesTable ? $scholarshipFeesTable->remaining_amount : $student->calculated_fee,
-                'average_cgpa' => $averageCGPAFormatted,
-            ];
-            return $val;
-        });
+        return $students;
     }
 
     /**
@@ -106,25 +116,28 @@ class FinanceReportExport implements FromCollection, WithHeadings
             'Emri',
             'Mbiemri',
             'Emri i Babait',
+            'Email',
             'Datëlindja',
             'Viti i regjistrimit',
             'Nenshtetesia',
-            'Nenshtetesia 2',
-            'Birthplace District',
-            'Birthplace Municipality',
+            'Rreti',
+            'Bashkia',
             'Shteti i Lindjes',
             'Statusi',
             'Tipi i programit',
             'Programi',
-            'Program Fee',
             'Gjinia',
             'Departamenti',
             'Shkolla e meparshme',
             'Mesatarja e meparshme',
+            'Program Fee',
             '% Burses',
             'Lloji i burses',
             'Shuma për tu paguar',
+            'Statusi Finances',
+            'Regjistrimi Lendeve',
             'Average CGPA',
+            'Completed ECTS',
         ];
     }
 }

@@ -11,6 +11,8 @@ class CourseExamController extends Controller
 {
     public function index(Course $course){
 
+        $this->authorize('ownsCourse', $course);
+
         $examTimes = [];
 
         for ($time=8; $time <21 ; $time++) {

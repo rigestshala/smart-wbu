@@ -12,6 +12,8 @@ class SyllabusController extends Controller
 {
     public function show(Course $course)
     {
+        $this->authorize('ownsCourse', $course);
+        
         $outcomesAlb = $course->syllabusAlb?->outcomes;
         $outcomesEn = $course->syllabusEn?->outcomes;
 

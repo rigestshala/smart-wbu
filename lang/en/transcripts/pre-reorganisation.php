@@ -38,7 +38,7 @@ return [
         'transcript_totals' => 'Transcript Totals',
         'ects' => 'ECS',
         'credits' => 'Credits',
-        'grade' => 'Albanian Grade',
+        'grade' => 'Mes. Pr.',
         'cgpa' => 'CGPA',
         'institution' => 'Institution',
         'transfer' => 'Transfer',

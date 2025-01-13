@@ -185,7 +185,7 @@ class Student extends Model
      */
     public function getAttendancePercent(Course $course)
     {
-        $key = 'attendance_percent_ab' . $course->id . '_' . $this->id;
+        $key = 'attendance_percent_abc' . $course->id . '_' . $this->id;
 
         return Cache::rememberForever($key, function () use ($course) {
             return $this->generateAttendancePercent($course);
@@ -788,10 +788,10 @@ class Student extends Model
     }
 
     public function getTranslatedBirthplaceZoneAttribute() {
-        if (app()->getLocale() == 'en') {
-            return $this->birthplace_zone ? 'City' : 'Village';
+        if ($this->reg_date->year > 2023) {
+            return $this->birthplace_zone ? 'Qytet' : 'Fshat';
         }
-        return $this->birthplace_zone ? 'Qytet' : 'Fshat';
+        return $this->birthplace_district;
     }
 
     public function getTranslatedAddressZoneAttribute() {
@@ -837,7 +837,7 @@ class Student extends Model
         $maxPossibleAttendance = ($course->lecture_hour_per_week + $course->seminar_hour_per_week + $course->lab_hour_per_week) * $weekCount;
 
         if ($maxPossibleAttendance == 0) {
-            return 100.00;
+            return number_format(100.00, 2);
         }
         
         $attendances = \DB::table('course_attendances')->where('student_id', $this->id)->where('course_id', $course->id)->whereNull('deleted_at')->get();

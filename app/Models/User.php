@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\DB;
+use Carbon\Carbon;
 
 class User extends Authenticatable
 {
@@ -62,23 +63,40 @@ class User extends Authenticatable
 
     protected function roles(): Attribute
     {
+        // Default roles for when there's no person assigned.
         if ($this->person === null) {
-            $roles = [];
-        } else if (get_class($this->person) == Personnel::class) {
-
-            $positions = DB::table('personnel_appointments')
-                ->where('personnel_id', $this->person->id)
-                ->where([['start_date', '<',  'now()'], ['end_date', '>', 'now()'],])
-                ->pluck('personnel_role_id')->toArray();
-
-            $roles = DB::table('personnel_roles')->whereIn('id', $positions)->pluck('bis_role_key')->toArray();
-        } else {
-            $roles = ['student'];
+            return Attribute::make(get: fn () => []);
         }
-
-        return Attribute::make(
-            get: fn () => $roles,
-        );
+    
+        // If the person is of type Personnel
+        if (get_class($this->person) == Personnel::class) {
+            // Get the current date
+            $now = Carbon::now();
+    
+            // Get the roles based on the current appointments
+            $roles = DB::table('personnel_appointments')
+                ->where('personnel_id', $this->person->id)
+                ->where('start_date', '<', $now)
+                ->where('end_date', '>', $now)
+                ->whereNull('deleted_at')
+                ->pluck('personnel_role_id')
+                ->toArray();
+    
+            // If roles exist, retrieve the BIS role keys
+            if (!empty($roles)) {
+                return Attribute::make(
+                    get: fn () => DB::table('personnel_roles')
+                        ->whereIn('id', $roles)
+                        ->pluck('bis_role_key')
+                        ->toArray()
+                );
+            }
+    
+            return Attribute::make(get: fn () => []);
+        }
+    
+        // Default to student role if not Personnel
+        return Attribute::make(get: fn () => ['student']);
     }
 
     public function person()

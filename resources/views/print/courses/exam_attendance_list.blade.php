@@ -151,7 +151,7 @@ table.list tr.strikeout{
         </tr>
         <tr>
             <th>Cikli i studimit</th>
-            <td>{{ Str::ucfirst($course->version->level) }}</td>
+            <td>{{ Str::ucfirst($course->translated_level) }}</td>
         </tr>
         <tr>
             <th>Viti Akademik</th>
@@ -215,8 +215,8 @@ table.list tr.strikeout{
                     @continue
                 @endif
                 <tr {!! $student->financeStatus === false ? 'class="strikeout"' : '' !!}>
-                    <td>{!! $student->financeStatus === false ? '*' : '' !!} {{ $student->number }}</td>
                     <td>{{ $count }}.</td>
+                    <td>{!! $student->financeStatus === false ? '*' : '' !!} {{ $student->number }}</td>
                     <td>{{ $student->fullname }}</td>
                     <td>&nbsp;</td>
                     @if (false)

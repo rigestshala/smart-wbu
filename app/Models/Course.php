@@ -70,6 +70,27 @@ class Course extends Model
         return $locale == 'en' ? $this->syllabusEn : $this->syllabusAlb;
     }
 
+    public function getTranslatedLevelAttribute()
+    {
+        $locale = App::getLocale();
+        $programTypes = config('study_programs');
+        $translations = config('study_programs.translations');
+
+        $courseProgramIds = $this->students->pluck('study_program_id')->unique();
+
+        if ($courseProgramIds->isEmpty()) {
+            return $this->version->level;
+        }
+
+        foreach ($programTypes as $type => $programIds) {
+            if ($courseProgramIds->intersect($programIds)->isNotEmpty()) {
+                return $translations[$locale][$type] ?? $type;
+            }
+        }
+
+        return $course->version->level;
+    }
+
 
     public function semester(): \Illuminate\Database\Eloquent\Relations\BelongsTo
     {
@@ -212,6 +233,16 @@ class Course extends Model
     public function getObjectiveEnAttribute()
     {
         return $this->syllabusEn()->where('lang_id', 2)->pluck('course_objective')->first();
+    }
+
+    public function getCoreConceptsAlbAttribute()
+    {
+        return $this->syllabusAlb()->where('lang_id', 1)->pluck('basic_concepts')->first();
+    }
+
+    public function getCoreConceptsEnAttribute()
+    {
+        return $this->syllabusEn()->where('lang_id', 2)->pluck('basic_concepts')->first();
     }
 
 

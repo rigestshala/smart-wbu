@@ -10,4 +10,9 @@ class PersonnelProfileController extends Controller
         
         return view('personnel.profile.index');
     }
+
+    public function externalProfile(){
+        
+        return view('personnel.profile.external');
+    }
 }

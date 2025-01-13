@@ -138,7 +138,7 @@ class PrintController extends Controller
 
         $facultyName = $department->faculty->name;
 
-        $departmentName = $department->name;
+        $departmentName = $course->students->first()?->studyProgram->department->name;
 
         $semester = app('currentSemester');
 
@@ -172,7 +172,7 @@ class PrintController extends Controller
 
         $facultyName = $department->faculty->name;
 
-        $departmentName = $department->name;
+        $departmentName = $course->students->first()?->studyProgram->department->name;
 
         $semester = app('currentSemester');
 
@@ -235,7 +235,7 @@ class PrintController extends Controller
 
         $facultyName = $studyProgram->department->faculty->name;
 
-        $departmentName =  $studyProgram->department->name;
+        $departmentName = $course->students->first()?->studyProgram->department->name;
 
         $semester = app('currentSemester');
 
@@ -267,7 +267,9 @@ class PrintController extends Controller
 
         $facultyName = $studyProgram->department->faculty->name;
 
-        $departmentName =  $studyProgram->department->name;
+        $department = $course->students->first()?->studyProgram->department;
+        $departmentName = $department->name;
+        $departmentNameEn = $department->name_en;
 
         $semester = app('currentSemester');
 
@@ -284,7 +286,7 @@ class PrintController extends Controller
             43 => 'Department of Law',
         ];
     
-        $schoolUnitId = array_search(trim($studyProgram->department->name_en), $schoolUnits) ?? null;
+        $schoolUnitId = array_search(trim($departmentNameEn), $schoolUnits) ?? null;
 
         $secretaryRoleId = \DB::table('personnel_roles')->select('id')
             ->where('bis_role_key', 'bis_department_coordinator')
@@ -322,7 +324,9 @@ class PrintController extends Controller
         
         $facultyName = $studyProgram->department->faculty->name;
         
-        $departmentName =  $studyProgram->department->name;
+        $department = $course->students->first()?->studyProgram->department;
+        $departmentName = $department->name;
+        $departmentNameEn = $department->name_en;
         
         $semester = app('currentSemester');
         
@@ -339,7 +343,7 @@ class PrintController extends Controller
             'Department of Law' => 43,
         ];
 
-        $schoolUnitId = $schoolUnits[trim($studyProgram->department->name_en)] ?? null;
+        $schoolUnitId = $schoolUnits[trim($departmentNameEn)] ?? null;
 
         $secretaryRoleId = \DB::table('personnel_roles')->select('id')
             ->where('bis_role_key', 'bis_department_coordinator')

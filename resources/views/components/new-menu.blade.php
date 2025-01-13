@@ -548,6 +548,24 @@
                         {{ ucfirst(__('sidebar_menu.advisors')) }}
                     </a>
                 @endcan
+
+                @can('personnel')
+                    @if (auth()->user()->person->hasActiveAppointment)
+                    <ul role="list" class="px-2 gap-y-7 pt-8">
+                        <li>
+                            <div class="text-xs font-semibold leading-6 text-gray-400">Other</div>
+                            <ul role="list" class="-mx-2 mt-2 space-y-1">
+                                <li>
+                                    <a href="{{ route('uniDocs.index') }}" class="text-gray-400 hover:text-white hover:bg-slate-800 group flex gap-x-3 rounded-md p-2 text-sm leading-6 font-semibold">
+                                        <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border border-gray-700 bg-gray-800 text-[0.625rem] font-medium text-gray-400 group-hover:text-white">D</span>
+                                        <span class="truncate">Bedër Documents</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                    @endif
+                @endcan
             </nav>
         </div>
     </div>
@@ -1135,6 +1153,26 @@
                         </svg>                          
                         {{ ucfirst(__('sidebar_menu.advisors')) }}
                     </a>
+                @endcan
+
+
+
+                @can('personnel')
+                    @if (auth()->user()->person->hasActiveAppointment)
+                    <ul role="list" class="px-2 gap-y-7 pt-8">
+                        <li>
+                            <div class="text-xs font-semibold leading-6 text-gray-400">Other</div>
+                            <ul role="list" class="-mx-2 mt-2 space-y-1">
+                                <li>
+                                    <a href="{{ route('uniDocs.index') }}" class="text-gray-400 hover:text-white hover:bg-slate-800 group flex gap-x-3 rounded-md p-2 text-sm leading-6 font-semibold">
+                                        <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border border-gray-700 bg-gray-800 text-[0.625rem] font-medium text-gray-400 group-hover:text-white">D</span>
+                                        <span class="truncate">Bedër Documents</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                    @endif
                 @endcan
             </nav>
         </div>

@@ -20,13 +20,15 @@
       <table class="min-w-full divide-y divide-gray-300">
         <thead class="bg-gray-50">
           <tr>
-            <th colspan="5" class="border-b py-2 pl-4 bg-red-200 text-left text-red-600 font-semibold">Failed Courses</th>
+            <th colspan="10" class="border-b py-2 pl-4 bg-red-200 text-left text-red-600 font-semibold">Failed Courses</th>
           </tr>
           <tr>
             <th scope="col" class="py-2 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-6">Code</th>
             <th scope="col" class="hidden px-3 py-2 text-left text-sm font-semibold text-gray-900 lg:table-cell">Name</th>
-            <th scope="col" class="hidden px-3 py-2 text-left text-sm font-semibold text-gray-900 sm:table-cell">ECTS</th>
-            <th scope="col" class="px-3 py-2 text-left text-sm font-semibold text-gray-900">Point</th>
+            <th scope="col" class="hidden px-3 py-2 text-center text-sm font-semibold text-gray-900 sm:table-cell">Credits</th>
+            <th scope="col" class="hidden px-3 py-2 text-center text-sm font-semibold text-gray-900 sm:table-cell">ECTS</th>
+            <th scope="col" class="hidden px-3 py-2 text-center text-sm font-semibold text-gray-900 sm:table-cell">Points</th>
+            <th scope="col" class="px-3 py-2 text-center text-sm font-semibold text-gray-900">Coefficient</th>
             <th scope="col" class="text-center text-sm font-medium">Grade</th>
           </tr>
         </thead>
@@ -46,8 +48,10 @@
               </dl>
             </td>
             <td class="hidden px-3 py-2 text-sm text-gray-500 lg:table-cell">{{ $course->name }}</td>
-            <td class="hidden px-3 py-2 text-sm text-gray-500 sm:table-cell">{{ $course->ects }}</td>
-            <td class="px-3 py-2 text-sm text-gray-500">{{ $failedGrade['evaluation']['overfour'] ?? '-' }}</td>
+            <td class="hidden px-3 py-2 text-center text-sm text-gray-500 sm:table-cell">{{ $course->credit }}</td>
+            <td class="hidden px-3 py-2 text-center text-sm text-gray-500 sm:table-cell">{{ $course->ects }}</td>
+            <td class="hidden px-3 py-2 text-center text-sm text-gray-500 sm:table-cell">{{ $failedGrade->grade_point }}</td>
+            <td class="px-3 py-2 text-center text-sm text-gray-500">{{ number_format($failedGrade['evaluation']['overfour'], 2) ?? '-' }}</td>
             <td class="py-2 px-6 sm:px-3 text-center bg-red-200 text-sm border-b border-gray-100 font-medium">
               {{ $failedGrade->grade_letter }}
             </td>
@@ -89,7 +93,7 @@
               <th scope="col" class="hidden px-3 py-2 text-left text-sm font-semibold text-gray-900 lg:table-cell">Name</th>
               <th scope="col" class="hidden px-3 py-2 text-center text-sm font-semibold text-gray-900 sm:table-cell">Credits</th>
               <th scope="col" class="hidden px-3 py-2 text-center text-sm font-semibold text-gray-900 sm:table-cell">ECTS</th>
-              <th scope="col" class="px-3 py-2 text-center text-sm font-semibold text-gray-900">Points/100</th>
+              <th scope="col" class="px-3 py-2 text-center text-sm font-semibold text-gray-900">Points</th>
               <th scope="col" class="px-3 py-2 text-center text-sm font-semibold text-gray-900">Coefficient</th>
               <th scope="col" class="text-center text-sm font-medium">Grade</th>
             </tr>

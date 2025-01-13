@@ -118,7 +118,7 @@
             <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-4 px-4">
                 <label for="diploma_withdrawn" class="block text-sm font-medium leading-6 text-gray-900 sm:pt-1.5">Diploma Withdrawn?</label>
                 <div class="sm:col-span-2">
-                    <input type="checkbox" name="diploma_withdrawn" id="diploma_withdrawn" @if ($student->graduation?->diploma_withdrawn || old('diploma_withdrawn')) checked @endif class="rounded hover:cursor-pointer">
+                    <input type="checkbox" name="diploma_withdrawn" id="diploma_withdrawn" @if ($student->graduation?->diploma_withdrawn) checked @endif class="rounded hover:cursor-pointer">
                 </div>
             </div>
 
