@@ -88,7 +88,7 @@ class Course extends Model
             }
         }
 
-        return $course->version->level;
+        return $this->version->level;
     }
 
 
@@ -116,6 +116,11 @@ class Course extends Model
     public function finalGrade(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
         return $this->hasMany(StudentFinalGrade::class);
+    }
+
+    public function surveyOverallStatistics(): \Illuminate\Database\Eloquent\Relations\HasOne
+    {
+        return $this->hasOne(CourseSurveyStatistics::class);
     }
 
     /**
@@ -332,10 +337,6 @@ class Course extends Model
         $studyProgram = $this->version->curriculaVersions->first()->studyProgram;
         $languages = $studyProgram->languages;
 
-        // if ($studyProgram->id == 18 ) {
-        //     # code...
-        // }
-
         if ($languages->count() > 1) {
             return $languages->pluck('name_sh')->implode(', ');
         }
@@ -413,6 +414,23 @@ class Course extends Model
         return $studentFinalGrades->isNotEmpty();
     }
 
+    /**
+     * Get the program level (type) of the first student associated with the course.
+     * 
+     * If there are no students enrolled in the course, the method will return null.
+     *
+     * @return string|null The program level type (study program type) if students exist, otherwise null.
+     */
+    public function getProgramLevelAttribute()
+    {
+        if ($this->students->isEmpty()) {
+            return null; 
+        }
+
+        $level = $this->students->first()->studyProgram->type;
+
+        return $level;
+    }
 
     public function getDurationHoursAttribute()
     {

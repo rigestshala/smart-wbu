@@ -94,16 +94,19 @@ class DetailedTranscriptPipeline extends Pipeline
     // TODO: use course version ids below
     $groupedByCourseCode =  $grades->groupBy('courseCode');
 
-    $groupedByCourseCode->transform(function( $grades ){
-        foreach($grades as $index=>$grade)
-        {
-          if($index == 0) $repeat = false;
-          else $repeat = true;
-          
+    $groupedByCourseCode->transform(function ($grades) {
+
+      $grades->transform(function ($grade, $index) {
+          // The first grade in the sorted list is not a repeat
+          $repeat = ($index > 0); // All subsequent grades are repeats
           $grade->setAttribute('repeat', $repeat);
-        }
-        return $grades;
+          return $grade;
       });
+
+      return $grades;
+    });
+
+    // dd($groupedByCourseCode);
 
     return $groupedByCourseCode->flatten();
   }
@@ -129,7 +132,11 @@ class DetailedTranscriptPipeline extends Pipeline
 
     $groupedBySemesterGrades = $normalGrades->groupBy('exam_session_id')->sortKeys();
 
-    // $groupedBySemesterGrades = $groupedBySemesterGrades->filter(fn($v, $k) => $k < 77);
+    if($this->student->reg_date < '2020-01-01'){
+      $semesterIds = $groupedBySemesterGrades->keys();
+      $semesters = Semester::find($semesterIds)->sortBy('start_date_' . $this->student->studyProgram->type);
+      $groupedBySemesterGrades = $semesters->mapWithKeys(fn($s) => [$s->id => $groupedBySemesterGrades[$s->id]]);    // $groupedBySemesterGrades = $groupedBySemesterGrades->filter(fn($v, $k) => $k < 77);
+    }
 
     // $allSemesters = $grades->union($groupedBySemesterGrades);
     $allSemesters = collect(['transfers' => $grades->get('transfers')]);

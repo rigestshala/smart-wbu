@@ -31,4 +31,9 @@ class PersonnelEducationInfo extends Model
     {
         return $this->belongsTo(Personnel::class);
     }
+
+    public function country(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    {
+        return $this->belongsTo(Country::class);
+    }
 }

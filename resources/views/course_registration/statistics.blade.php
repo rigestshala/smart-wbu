@@ -13,7 +13,7 @@
       <table class="min-w-full divide-y divide-gray-300">
         <thead>
           <tr>
-            <th scope="col" class="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-6 md:pl-0">Proces</th>
+            <th scope="col" class="py-3.5 pl-6 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-6 md:pl-0">Proces</th>
             <th scope="col" class="hidden py-3.5 px-3 text-center text-sm font-semibold text-gray-900 sm:table-cell">Bachelor</th>
             <th scope="col" class="hidden py-3.5 px-3 text-center text-sm font-semibold text-gray-900 sm:table-cell">Master</th>
             <th scope="col" class="py-3.5 pl-3 pr-4 text-right text-sm font-semibold text-gray-900 sm:pr-6 md:pr-0">Overall</th>
@@ -194,18 +194,6 @@
             <td class="py-4 pl-3 pr-4 text-right text-sm text-gray-700 sm:pr-6 md:pr-0">{{ $overallPercent }} %</td>
           </tr>
         </tbody>
-        {{-- <tfoot>
-          <tr>
-            <th scope="row" colspan="3" class="hidden pl-6 pr-3 pt-6 text-right text-sm font-normal text-gray-700 sm:table-cell md:pl-0">Total</th>
-            <th scope="row" class="pl-4 pr-3 pt-6 text-left text-sm font-normal text-gray-700 sm:hidden">Total</th>
-            <td class="pl-3 pr-4 pt-6 text-right text-sm text-gray-700 sm:pr-6 md:pr-0">Percent</td>
-          </tr>
-          <tr>
-            <th scope="row" colspan="3" class="hidden pl-6 pr-3 pt-4 text-right text-sm font-semibold text-gray-900 sm:table-cell md:pl-0">Percent</th>
-            <th scope="row" class="pl-4 pr-3 pt-4 text-left text-sm font-semibold text-gray-900 sm:hidden">Percent</th>
-            <td class="pl-3 pr-4 pt-4 text-right text-sm font-semibold text-gray-900 sm:pr-6 md:pr-0">0 %</td>
-          </tr>
-        </tfoot> --}}
       </table>
     </div>
 </div>

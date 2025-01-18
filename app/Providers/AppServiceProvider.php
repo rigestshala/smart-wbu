@@ -3,10 +3,10 @@
 namespace App\Providers;
 
 use App\Custom\Blade\SvgDirective;
-use App\Services\Beder\Transcript\TranscriptPreReorganisationManager;
 use Illuminate\Support\ServiceProvider;
 use App\Services\OldBisHelper;
 use App\Services\UniversityService;
+use App\Services\SurveyService;
 use Illuminate\Support\Facades\Blade;
 use App\Models\StudentFinalGrade;
 use App\Models\StudentTransferCourse;
@@ -31,6 +31,10 @@ class AppServiceProvider extends ServiceProvider
     {
         // Register singletons for services and helpers
         $this->registerSingletons();
+
+        $this->app->bind(SurveyService::class, function ($app) {
+            return new SurveyService();
+        });
     }
 
     /**

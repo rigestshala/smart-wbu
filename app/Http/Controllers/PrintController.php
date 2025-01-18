@@ -138,7 +138,7 @@ class PrintController extends Controller
 
         $facultyName = $department->faculty->name;
 
-        $departmentName = $course->students->first()?->studyProgram->department->name;
+        $departmentName = $department->name;
 
         $semester = app('currentSemester');
 
@@ -172,7 +172,7 @@ class PrintController extends Controller
 
         $facultyName = $department->faculty->name;
 
-        $departmentName = $course->students->first()?->studyProgram->department->name;
+        $departmentName = $department->name;
 
         $semester = app('currentSemester');
 
@@ -235,7 +235,7 @@ class PrintController extends Controller
 
         $facultyName = $studyProgram->department->faculty->name;
 
-        $departmentName = $course->students->first()?->studyProgram->department->name;
+        $departmentName = $studyProgram->department->name;
 
         $semester = app('currentSemester');
 
@@ -267,7 +267,7 @@ class PrintController extends Controller
 
         $facultyName = $studyProgram->department->faculty->name;
 
-        $department = $course->students->first()?->studyProgram->department;
+        $department = $studyProgram->department;
         $departmentName = $department->name;
         $departmentNameEn = $department->name_en;
 
@@ -324,7 +324,7 @@ class PrintController extends Controller
         
         $facultyName = $studyProgram->department->faculty->name;
         
-        $department = $course->students->first()?->studyProgram->department;
+        $department = $studyProgram->department;
         $departmentName = $department->name;
         $departmentNameEn = $department->name_en;
         

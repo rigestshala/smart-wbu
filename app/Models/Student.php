@@ -238,6 +238,19 @@ class Student extends Model
         return $this->hasMany(StudentSurvey::class);
     }
 
+    public function semesterSurvey()
+    {
+        return $this->hasOne(StudentSurvey::class)->where('semester_id', app('currentSemester')->id);
+    }
+
+    /**
+     * Check if the student has completed the survey for a specific course and semester.
+     */
+    public function hasCompletedSurvey($courseId, $semesterId)
+    {
+        return $this->surveys()->where('course_id', $courseId)->where('semester_id', $semesterId)->whereHas('results')->exists();
+    }
+
     /**
      * The semesters that belong to the course.
      */
@@ -259,6 +272,14 @@ class Student extends Model
     public function transcripts(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
         return $this->hasMany(StudentTranscript::class);
+    }
+
+    /**
+     * The last transcript that belongs to the student.
+     */
+    public function lastTranscript(): \Illuminate\Database\Eloquent\Relations\HasOne
+    {
+        return $this->hasOne(StudentTranscript::class)->latestOfMany();
     }
 
     public function advisor(): \Illuminate\Database\Eloquent\Relations\HasOne
@@ -559,6 +580,17 @@ class Student extends Model
         return $this->studyProgram->languages()->wherePivot('start_year', '<=', $curriculaStartYear)->get();
     }
 
+    public function getProgramLanguageAttribute()
+    {
+        $curriculaStartYear = $this->curriculum->start_year;
+        return $this->studyProgram
+            ->languages()
+            ->wherePivot('start_year', '<=', $curriculaStartYear)
+            ->orderBy('start_year', 'desc')
+            ->first();
+    }
+
+
 
     // public function getAdvisorAttribute()
     // {
@@ -635,6 +667,13 @@ class Student extends Model
     public function semesterCourseRegistration(): \Illuminate\Database\Eloquent\Relations\HasOne
     {
         return $this->hasOne(StudentCourseRegistration::class)->where('semester_id', app('currentSemester')->id)->latest('id');
+    }
+
+    public function courseRegistrationForSemester(Semester $semester): \Illuminate\Database\Eloquent\Relations\HasOne
+    {
+        return $this->hasOne(StudentCourseRegistration::class)
+                    ->where('semester_id', $semester->id)
+                    ->latest('id');
     }
 
     public function normalGrades(): \Illuminate\Database\Eloquent\Relations\HasMany
@@ -818,6 +857,11 @@ class Student extends Model
         return $this->belongsToMany(Course::class, 'student_final_grades', 'student_id', 'course_id')->withPivot('course_type', 'grade_point', 'grade_letter', 'grade_over_four', 'grade_type', 'is_na');
     }
 
+    public function finalGrades(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(StudentFinalGrade::class);
+    }
+
     public function getCurriculumAttribute()
     {
         return $this->studyProgram->curriculums()
@@ -828,11 +872,11 @@ class Student extends Model
 
     public function generateAttendancePercent($course)
     {
-        $currentSemester = app('currentSemester'); 
+        $semester = $course->semester;
 
-        $courseRegDate = $this->semesterCourseRegistration->created_at;
+        $courseRegDate = $this->courseRegistrationForSemester($semester)->first()->created_at;
 
-        $weekCount = $currentSemester->weeks()->where('type', $course->version->level)->where('start_date', '>', $courseRegDate)->count();
+        $weekCount = $semester->weeks()->where('type', $course->version->level)->where('start_date', '>', $courseRegDate)->count();
 
         $maxPossibleAttendance = ($course->lecture_hour_per_week + $course->seminar_hour_per_week + $course->lab_hour_per_week) * $weekCount;
 
@@ -846,8 +890,6 @@ class Student extends Model
         foreach ($attendances as $attendance) {
             $currentStudentAttendance += $attendance->lecture_hours + $attendance->seminar_hours + $attendance->lab_hours;
         }
-
-        // dd($currentStudentAttendance, $maxPossibleAttendance);
     
         $attendancePercent = number_format(($currentStudentAttendance / $maxPossibleAttendance) * 100, 2);
 
@@ -873,6 +915,7 @@ class Student extends Model
             ->flatten()
             ->sortByDesc('course_id');
     }
+
 
     public function generate_email($year_orig, $count = 1)
     {

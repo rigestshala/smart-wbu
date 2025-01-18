@@ -28,8 +28,10 @@ class AdminController extends Controller
         $authUrl = null;
     
         // Generate the auth URL if the access token is expired
-        if ($client->isAccessTokenExpired()) {
-            $authUrl = $client->createAuthUrl();
+        if (app()->environment() == 'production') {
+            if ($client->isAccessTokenExpired()) {
+                $authUrl = $client->createAuthUrl();
+            }
         }
     
         $roles = [

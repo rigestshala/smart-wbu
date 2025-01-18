@@ -9,8 +9,7 @@ module.exports = {
     './frontend/**/*.jsx',
     "./node_modules/@themesberg/**/*.js",
   ],
-  content: [
-  ],
+  content: ['./src/**/*.{html,js}'],
   darkMode: false, // or 'media' or 'class'
   theme: {
     fontFamily: {

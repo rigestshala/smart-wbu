@@ -85,7 +85,7 @@ class LoginController extends Controller
             return $e->getMessage();
         }
 
-        $superadmins = explode(',', env('SUPERADMINS'));
+        $superadmins = config('app.superadmins');
         if( in_array($googleUser->email, $superadmins))
         {
             session()->put('superadmin', true);
@@ -103,51 +103,5 @@ class LoginController extends Controller
         return redirect()->route('login')->with([
             'error' => "This google account was not recognized by system. Please try another account!",
         ]);
-
-        // //only for registration process
-        // $allowedEmails = [
-        //     'ekaziu@beder.edu.al',
-        //     'ierbas@beder.edu.al',
-        //     'asalillari@beder.edu.al',
-        //     'bdemaj@beder.edu.al',
-        //     'edema@beder.edu.al',
-        //     'gkaba@beder.edu.al',
-        //     'gkarik@beder.edu.al',
-        //     'okola@beder.edu.al',
-        //     'ehoxhaj@beder.edu.al',
-        //     'ilamaj@beder.edu.al',
-        //     'sshimaj@beder.edu.al',
-        //     'emiraka@beder.edu.al',
-        //     'rshala@beder.edu.al',
-        // ];
-
-        // if (in_array($googleUser->email, $allowedEmails)) { //only for registration process
-        
-        //     $superadmins = explode(',', env('SUPERADMINS'));
-        //     if( in_array($googleUser->email, $superadmins))
-        //     {
-        //         session()->put('superadmin', true);
-        //         return redirect()->route('impersonate');
-        //     }
-
-            
-        
-        //     // $user = User::firstWhere('email', $googleUser->email);
-        //     // if($user)
-        //     // {
-        //     //     Auth::login($user);
-        //     //     return redirect()->route('home');
-        //     // }
-
-
-        //     return redirect()->route('login')->with([
-        //         'error' => "This google account was not recognized by system. Please try another account!",
-        //     ]);
-        // } else { //only for registration process
-        //     return redirect()->route('login')->with([
-        //         'error' => "You are not authorized to access this application.",
-        //     ]);
-        // }
-       
     }
 }

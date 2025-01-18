@@ -23,21 +23,34 @@
                 <span class="font-medium">Please complete the survey for each course in order to continue with the other actions!</span>
             </div>
         </div>
+        <div class="flex items-center p-4 mb-4 text-sm text-blue-800 border border-blue-300 rounded-lg bg-blue-50 dark:bg-gray-800 dark:text-blue-400 dark:border-blue-800" role="alert">
+            <svg class="flex-shrink-0 inline w-4 h-4 me-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M10 .5a9.5 9.5 0 1 0 9.5 9.5A9.51 9.51 0 0 0 10 .5ZM9.5 4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM12 15H8a1 1 0 0 1 0-2h1v-3H8a1 1 0 0 1 0-2h2a1 1 0 0 1 1 1v4h1a1 1 0 0 1 0 2Z"/>
+            </svg>
+            <span class="sr-only">Info</span>
+            <div>
+                <span class="font-medium">Important!</span> Completing this surveys is completely anonymous. Your data will remain 100% private, and no identifying information will be displayed or shared.
+            </div>
+        </div>
     @endif
     <ul role="list" class="mt-3 grid grid-cols-1 gap-5 sm:gap-6 lg:grid-cols-2 xl:grid-cols-3">
         @foreach ($studentSemesterCourses as $key => $course )
         @php
              $existingSurvey = \App\Models\StudentSurvey::where('student_id', \Auth::user()->person->id)
                 ->where('course_id', $course->id)
-                ->where('semester_id', app('currentSemester')->id)
+                ->where('semester_id', app('currentSemester')->id)//app('currentSemester')->id)
                 ->exists();
         @endphp
         <li class="col-span-1 flex shadow rounded-md">
             <div style="background-color: {{ config('courseColors')[$key] }}" class="flex-shrink-0 flex items-center justify-center w-20 text-white text-sm font-medium rounded-l-md"> {{ $course->code }} </div>
             <div class="flex-1 flex items-center justify-between border-t border-r border-b border-gray-200 bg-white rounded-r-md overflow-visible">
               <div class="flex-1 px-4 py-2 text-sm overflow-visible truncate">
-                <p class="text-gray-900 font-medium">{{ Str::limit($course->name, 20, '...') }}</p>
-                <div class="flex items-center gap-1">
+                @if (!$existingSurvey)
+                    <a href="{{ route('survey.questions', $course) }}" class="text-blue-600 hover:underline font-medium">{{ Str::limit($course->name, 20, '...') }}</a>
+                @else
+                    <a href="#" class="text-gray-900 font-medium hover:text-gray-600">{{ Str::limit($course->name, 20, '...') }}</a>
+                @endif
+                    <div class="flex items-center gap-1">
                     <p class="text-gray-500 font-medium">{{ $course->lecturer->fullName }}</p>
                 </div>
               </div>

@@ -18,7 +18,7 @@ class FinanceController extends Controller
         $query = request()->input('query');
         $filters = Str::of(request()->input('filters'))->explode('|');
         $filters = $filters->map(fn($v) => str_replace(':', '=', $v));
-
+        
         $sort = request()->get('sort');
 
         $sorts = collect($sort)->filter()->map(fn($v, $k) => "{$k}:{$v}")->values()->toArray();
@@ -266,7 +266,7 @@ class FinanceController extends Controller
 
         $transcriptData = $transcript->getTranscriptData();
         $transcriptTotals = $transcript->getTranscriptTotals();
-
+        // dd($transcriptData);
         $failedCourses = $transcriptData
             ->pluck('grades')
             ->flatten(1)

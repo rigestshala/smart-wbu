@@ -14,11 +14,12 @@ return new class extends Migration
     public function up()
     {
         Schema::create('publication_types', function (Blueprint $table) {
-            $table->tinyIncrements('id');
-            $table->string('type', 100)->nullable();
-            $table->text('activity')->nullable();
-            $table->string('code', 10)->nullable();
-            $table->smallInteger('point');
+            $table->id();
+            $table->string('type_en'); 
+            $table->string('type_sq');
+            $table->unsignedTinyInteger('order')->default(1);
+            $table->timestamps();
+            $table->softDeletes();
         });
     }
 

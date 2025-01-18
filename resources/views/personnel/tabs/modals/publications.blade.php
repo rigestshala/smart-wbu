@@ -14,7 +14,7 @@
             <select type="text" x-model="pub.pub_type_id" x-bind:name="'publication['+index+'][pub_type_id]'" x-bind:id="'publication['+index+'][pub_type_id]'" autocomplete="off" class="block w-full rounded-md border-0 py-1 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6">
                 <option value="">select</option>
                 @foreach ($pubTypes as $pub )
-                    <option value="{{ $pub->id }}">{{ $pub->type }} ({{ $pub->code }})</option>
+                    <option value="{{ $pub->id }}">{{ $pub->type_en }}</option>
                 @endforeach
             </select>
         </div>

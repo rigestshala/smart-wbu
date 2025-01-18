@@ -30,7 +30,11 @@
             <div class="flex-1 px-4 py-2 text-sm overflow-visible truncate">
               <a href="#" class="text-gray-900 font-medium hover:text-gray-600" x-text="course.name.length > 20 ? course.name.substr(0, 20) + '...' : course.name"></a>
               <div class="flex items-center gap-1">
-                  <p class="text-gray-500" x-text="course.lecturer.title +' '+course.lecturer.first_name +' '+course.lecturer.last_name"></p>
+                <p class="text-gray-500" 
+                  x-text="(course.lecturer.title + ' ' + course.lecturer.first_name + ' ' + course.lecturer.last_name).length > 25 
+                          ? (course.lecturer.title + ' ' + course.lecturer.first_name + ' ' + course.lecturer.last_name).substr(0, 25) + '...' 
+                          : course.lecturer.title + ' ' + course.lecturer.first_name + ' ' + course.lecturer.last_name">
+                </p>
               </div>
             </div>
             <div class="flex-shrink-0 pr-2">

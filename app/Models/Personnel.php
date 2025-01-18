@@ -45,6 +45,8 @@ class Personnel extends Model
         'office_number',
         'citizenship',
         'second_citizenship',
+        'bio',
+        'bio_en',
     ];
 
     public static function booted()
@@ -75,6 +77,11 @@ class Personnel extends Model
     public function languages(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
         return $this->hasMany(PersonnelLanguageInfo::class);
+    }
+
+    public function langs()
+    {
+        return $this->hasManyThrough(PersonnelLanguage::class, PersonnelLanguageInfo::class, 'personnel_id', 'id', 'id', 'language_id');
     }
 
     public function appointments(): \Illuminate\Database\Eloquent\Relations\HasMany

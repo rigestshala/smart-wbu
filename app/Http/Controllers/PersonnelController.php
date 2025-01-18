@@ -68,7 +68,7 @@ class PersonnelController extends Controller
 
         $documentTypes = DB::table('personnel_document_types')->select('id', 'name')->get();
 
-        $pubTypes = DB::table('publication_types')->select('id', 'type', 'code')->get();
+        $pubTypes = DB::table('publication_types')->select('id', 'type_en', 'type_sq')->get();
 
         $education = [];
         $trainings = [];
@@ -170,7 +170,7 @@ class PersonnelController extends Controller
 
         $publications = $personnel->publications()->whereNull('deleted_at')->orderBy('id')->get();
 
-        $pubTypes = DB::table('publication_types')->select('id', 'type', 'code')->get();
+        $pubTypes = DB::table('publication_types')->select('id', 'type_en', 'type_sq')->get();
 
         $appointments = $personnel->appointments()->active()->whereNull('deleted_at')->orderBy('id')->get();
         // dd($appointments);

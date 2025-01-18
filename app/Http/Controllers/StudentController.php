@@ -251,8 +251,14 @@ class StudentController extends Controller
 
         $authUser = Auth::user();
         $currentYear = now()->year;
-        // $query = Student::with('studyProgram')->where('reg_date', '>', "2023-08-01");
-        $query = Student::with('studyProgram')->where('reg_date', '>', "$currentYear-08-01")->orderBy('created_at');
+        $previousYear = $currentYear - 1;
+        
+        $startDate = "$previousYear-08-01";
+        $endDate = "$currentYear-07-29";
+        
+        $query = Student::with('studyProgram')
+            ->whereBetween('reg_date', [$startDate, $endDate])
+            ->orderBy('created_at');
 
         $departments = collect();
         $programs = collect();

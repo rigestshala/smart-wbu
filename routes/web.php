@@ -73,10 +73,6 @@ Route::get('/_vst', [StudentTranscriptController::class, 'redirectOldTranscript'
 
 Route::get('/change-language/{language}', [LanguageController::class, 'changeLanguage'])->name('change.language');
 
-Route::get('student/registration/statistics/{program?}/{department?}', [StudentController::class, 'registrations'])->name('registration.statistics');
-
-
-
 Route::get('/redirect', [LoginController::class, 'redirectGoogleAuth'])->name('redirectGoogleAuth');
 Route::get('/callback', [LoginController::class, 'googleCallback'])->name('googleCallback');
 
@@ -179,6 +175,7 @@ Route::middleware(['auth'])->group(function () {
     Route::get('programs',[StudyProgramController::class, 'index'])->name('program.index');
   });
 
+  Route::get('student/registration/statistics/{program?}/{department?}', [StudentController::class, 'registrations'])->name('registration.statistics');
   // IT
   Route::view('/advisors', 'it.advisors')->name('advisors');
 
@@ -200,7 +197,7 @@ Route::middleware(['auth'])->group(function () {
 
 
 
-  Route::middleware(['student', 'student.account.status', 'survey.active'])->group(function () {
+  Route::middleware(['student', 'student.account.status', 'survey.active'])->group(function () { //'survey.active'
   
     Route::name('student.')->group(function () {
       Route::get('courses', StudentCourses::class)->name('courses');
@@ -234,13 +231,18 @@ Route::middleware(['auth'])->group(function () {
     Route::get('progress', App\Http\Controllers\Student\Progress::class)->name('student.progress');
    
     //surveys routes
-    Route::prefix('{lang}/')->group(function(){
+    // Route::prefix('{lang}/')->group(function(){
       Route::get('surveys', [SurveyController::class, 'index'])->name('survey.index');
-      Route::get('course/{course}/survey/questions', [SurveyController::class, 'questions'])->name('survey.questions');
+      Route::get('/survey/questions/{course}', [SurveyController::class, 'questions'])->name('survey.questions');
       Route::post('course/{course}/survey/store', [SurveyController::class, 'store'])->name('survey.store');
-    })->where('lang', 'en|sq');
+    // })->where('lang', 'en|sq');
   
   });
+
+  Route::get('survey/results/{semesterId?}', [SurveyController::class, 'lecturerSurveyResults'])->name('lecturer.survey.results');
+  Route::get('survey/details/{semester}/course/{course}', [SurveyController::class, 'lecturerSurveyDetails'])->name('lecturer.survey.details');
+  Route::get('student/surveys/results', [SurveyController::class, 'results'])->name('surveys.results');
+
 
   Route::get('/course-registration/statistics', [CourseRegistrationStatisticsController::class, 'index'])->name('course_registration.statistics');
   Route::get('/course-registration/completed/{programLevel?}', [CourseRegistrationStatisticsController::class, 'completed'])->name('course_registration.completed');
@@ -345,8 +347,8 @@ Route::get('program/{program}/diplomas-register/export', [ExportRegistersControl
 Route::get('program/{program}/basic-register/export', [ExportRegistersController::class, 'export_basic_register'])->name('export.basic.register');
 Route::get('program/{program}/achievements-register/export', [ExportRegistersController::class, 'export_achievements_register'])->name('export.basic.register');
 Route::get('/export-finance-report/{programLevel}', [ExportController::class, 'export_finance_report'])->name('export.finance.report');
-Route::get('/finance-report/{programLevel}', [ExportController::class, 'finance_report_view'])->name('finance.report.view');
 Route::get('/export/{programType}/students', [ExportController::class, 'export_students'])->name('export.students');
+Route::get('/finance-report/{programLevel}', [ExportController::class, 'finance_report_view'])->name('finance.report.view');
 Route::get('/courses/export', [ExportController::class, 'export_semester_courses'])->name('export.courses');
 
 

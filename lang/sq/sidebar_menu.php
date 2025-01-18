@@ -8,10 +8,12 @@ return [
     |--------------------------------------------------------------------------
     */
 
-    'survey_results' => 'rezultatet e anketës',
+    'survey_results' => 'rezultatet e anketave',
+    'semester_surveys' => 'anketat semestrale',
     'registration_statistics' => 'Regjistrimet',
     'academic_advisor' => 'Këshilltar akademik',
     'department' => 'Departamenti',
+    'faculty' => 'Fakulteti',
     'students' => 'Studentët',
     'curriculums' => 'Kurrikulat',
     'semester_courses' => 'Lëndët e semestrit',

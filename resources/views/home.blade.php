@@ -20,8 +20,8 @@
               <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="-mt-12 sm:-mt-16 sm:flex sm:items-end sm:space-x-5">
                   <div class="flex">
-                    @if (Auth::user()->person->photo)
-                      <img @click="modalOpen =!modalOpen" class="h-24 w-24 z-10 object-cover object-top transition-shadow duration-300 ease-in-out hover:shadow-lg hover:shadow-black/30 hover:cursor-pointer rounded-full ring-4 ring-white sm:h-36 sm:w-36" src="{{ asset('storage/photos/personnel/orig/' . Auth::user()->person->photo) }}" alt="photo">
+                    @if (Auth::user()->person?->photo)
+                      <img @click="modalOpen =!modalOpen" class="h-24 w-24 z-10 object-cover object-top transition-shadow duration-300 ease-in-out hover:shadow-lg hover:shadow-black/30 hover:cursor-pointer rounded-full ring-4 ring-white sm:h-36 sm:w-36" src="https://bis.beder.edu.al/content/photos/personnel/orig/{{ Auth::user()->person?->photo }}" alt="photo">
                     @else
                       @svg('icons/avatar', 'h-24 w-24 rounded-full ring-4 ring-white sm:h-36 sm:w-36 text-gray-100 bg-blue-200')
                     @endif
@@ -30,11 +30,11 @@
                     <div class="hidden lg:block mt-6 min-w-0 flex-1">
                       <h1 class="text-2xl font-bold text-gray-900 truncate">
                         <span class="hidden xl:inline">{{ ucfirst(__('home.hello')) }}, </span>
-                        {{ Auth::user()->person->fullname }}
+                        {{ Auth::user()->person?->fullname }}
                       </h1>
                     </div>
                     <div class="sm:hidden mt-6 min-w-0 flex-1">
-                      <h1 class="text-2xl font-bold text-gray-900 truncate">{{ ucfirst(__('home.hello')) }}, {{ Auth::user()->person->first_name }}</h1>
+                      <h1 class="text-2xl font-bold text-gray-900 truncate">{{ ucfirst(__('home.hello')) }}, {{ Auth::user()->person?->first_name }}</h1>
                     </div>
                     <div class="mt-6 flex flex-col justify-stretch space-y-3 sm:flex-row sm:space-y-0 sm:space-x-4">
                       <button type="button" class="inline-flex justify-center px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-pink-500">
@@ -54,7 +54,7 @@
                   </div>
                 </div>
                 <div class="hidden sm:block lg:hidden mt-6 min-w-0 flex-1">
-                  <h1 class="text-2xl font-bold text-gray-900 truncate">{{ ucfirst(__('home.hello')) }}, {{ Auth::user()->person->fullname }}</h1>
+                  <h1 class="text-2xl font-bold text-gray-900 truncate">{{ ucfirst(__('home.hello')) }}, {{ Auth::user()->person?->fullname }}</h1>
                 </div>
               </div>
             </div>
@@ -71,32 +71,32 @@
         <dl class="-my-3 divide-y divide-gray-100 px-6 py-4 text-sm leading-6">
           <div class="flex justify-between gap-x-4 py-3">
             <dt class="text-gray-500">{{ ucfirst(__('home.identification_number')) }}</dt>
-            <dd class="text-gray-700">{{ Auth::user()->person->id_personal_number }}</dd>
+            <dd class="text-gray-700">{{ Auth::user()->person?->id_personal_number }}</dd>
           </div>
           <div class="flex justify-between gap-x-4 py-3">
             <dt class="text-gray-500">Email</dt>
             <dd class="flex items-start gap-x-2">
-              <div class="font-medium text-gray-900">{{ Auth::user()->person->email }}</div>
+              <div class="font-medium text-gray-900">{{ Auth::user()->person?->email }}</div>
             </dd>
           </div>
           <div class="flex justify-between gap-x-4 py-3">
             <dt class="text-gray-500">{{ ucfirst(__('home.birthdate')) }}</dt>
-            <dd class="text-gray-700">{{ \Carbon\Carbon::parse(Auth::user()->person->birthdate)->format('d M Y') }}</dd>
+            <dd class="text-gray-700">{{ \Carbon\Carbon::parse(Auth::user()->person?->birthdate)->format('d M Y') }}</dd>
           </div>
           <div class="flex justify-between gap-x-4 py-3">
             <dt class="text-gray-500">{{ ucfirst(__('home.birthplace')) }}</dt>
             <dd class="flex items-start gap-x-2">
-              <div class="font-medium text-gray-900">{{ Auth::user()->person->country->name }}</div>
+              <div class="font-medium text-gray-900">{{ Auth::user()->person?->country->name }}</div>
             </dd>
           </div>
           <div class="flex justify-between gap-x-4 py-3">
             <dt class="text-gray-500">{{ ucfirst(__('home.phone_number')) }}</dt>
-            <dd class="text-gray-700">{{ Auth::user()->person->internal_phone }}</dd>
+            <dd class="text-gray-700">{{ Auth::user()->person?->internal_phone }}</dd>
           </div>
           <div class="flex justify-between gap-x-4 py-3">
             <dt class="text-gray-500">{{ ucfirst(__('home.employment_type')) }}</dt>
             <dd class="flex items-start gap-x-2">
-              <div class="rounded-md py-1 px-2 text-xs font-medium ring-1 ring-inset text-green-700 bg-green-50 ring-green-600/20">{{ Str::ucfirst(Auth::user()->person->string_employment_type) }}</div>
+              <div class="rounded-md py-1 px-2 text-xs font-medium ring-1 ring-inset text-green-700 bg-green-50 ring-green-600/20">{{ Str::ucfirst(Auth::user()->person?->string_employment_type) }}</div>
             </dd>
           </div>
         </dl>
@@ -121,7 +121,7 @@
                   </tr>
                 </thead>
                 <tbody class="divide-y divide-gray-200 bg-transparent">
-                  @foreach (Auth::user()->person->appointments()->active()->orderByDesc('id')->get() as $appointment)
+                  @foreach (Auth::user()->person?->appointments()->active()->orderByDesc('id')->get() as $appointment)
                   <tr>
                     <td class="w-full max-w-0 py-4 pl-4 pr-3 text-sm text-gray-500 sm:w-auto sm:max-w-none sm:pl-6">
                       {{ ucfirst($appointment->roleType) }}
@@ -169,7 +169,7 @@
           x-transition:leave-end="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
           class="relative inline-block align-bottom bg-white rounded-lg text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full">
           <div>
-            <img src="{{ asset('storage/photos/personnel/orig/' . Auth::user()->person->photo) }}" alt="photo">
+            <img src="https://bis.beder.edu.al/content/photos/personnel/orig/{{ Auth::user()->person?->photo }}" alt="photo">
           </div>
       </div>
     </div>
@@ -201,18 +201,18 @@
               <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="-mt-12 sm:-mt-16 sm:flex sm:items-end sm:space-x-5">
                   <div class="flex">
-                    @if (Auth::user()->person->photo)
-                      <img @click="modalOpen =!modalOpen" class="h-24 w-24 z-10 object-cover object-top transition-shadow duration-300 ease-in-out hover:shadow-lg hover:shadow-black/30 hover:cursor-pointer rounded-full ring-4 ring-white sm:h-36 sm:w-36" src="{{ asset('storage/photos/students/orig/' . Auth::user()->person->photo) }}" alt="">
+                    @if (Auth::user()->person?->photo)
+                      <img @click="modalOpen =!modalOpen" class="h-24 w-24 z-10 object-cover object-top transition-shadow duration-300 ease-in-out hover:shadow-lg hover:shadow-black/30 hover:cursor-pointer rounded-full ring-4 ring-white sm:h-36 sm:w-36" src="https://bis.beder.edu.al/content/photos/students/orig/{{ Auth::user()->person?->photo }}" alt="">
                     @else
                       @svg('icons/avatar', 'h-24 w-24 rounded-full ring-4 ring-white sm:h-36 sm:w-36 text-gray-100 bg-blue-200')
                     @endif
                   </div>
                   <div class="mt-6 sm:flex-1 sm:min-w-0 sm:flex sm:items-center sm:justify-end sm:space-x-6 sm:pb-1">
                     <div class="hidden lg:block mt-6 min-w-0 flex-1">
-                      <h1 class="text-2xl font-bold text-gray-900 truncate">{{ Auth::user()->person->fullname }}</h1>
+                      <h1 class="text-2xl font-bold text-gray-900 truncate">{{ Auth::user()->person?->fullname }}</h1>
                     </div>
                     <div class="grid grid-cols-2 gap-2 sm:gap-4 sm:grid-cols-2 pt-5">
-                      @if (Auth::user()->person->status == 'ongoing')
+                      @if (Auth::user()->person?->status == 'ongoing')
                       <div class="flex-1 min-w-0">
                         <a href="{{ route('student.courses') }}" class="inline-flex justify-center w-full px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-pink-500">
                           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="-ml-1 mr-2 h-5 w-5 text-gray-400">
@@ -233,7 +233,7 @@
                       </div>
                       @endif
                       <div class="flex-1 min-w-0">
-                        <a href="{{ route('finance.student.transcript', Auth::user()->person->id) }}" class="inline-flex justify-center w-full px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-pink-500">
+                        <a href="{{ route('finance.student.transcript', Auth::user()->person?->id) }}" class="inline-flex justify-center w-full px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-pink-500">
                           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="-ml-1 mr-2 h-5 w-5 text-gray-400">
                             <path fill-rule="evenodd" d="M9.315 7.584C12.195 3.883 16.695 1.5 21.75 1.5a.75.75 0 0 1 .75.75c0 5.056-2.383 9.555-6.084 12.436A6.75 6.75 0 0 1 9.75 22.5a.75.75 0 0 1-.75-.75v-4.131A15.838 15.838 0 0 1 6.382 15H2.25a.75.75 0 0 1-.75-.75 6.75 6.75 0 0 1 7.815-6.666ZM15 6.75a2.25 2.25 0 1 0 0 4.5 2.25 2.25 0 0 0 0-4.5Z" clip-rule="evenodd" />
                             <path d="M5.26 17.242a.75.75 0 1 0-.897-1.203 5.243 5.243 0 0 0-2.05 5.022.75.75 0 0 0 .625.627 5.243 5.243 0 0 0 5.022-2.051.75.75 0 1 0-1.202-.897 3.744 3.744 0 0 1-3.008 1.51c0-1.23.592-2.323 1.51-3.008Z" />
@@ -241,7 +241,7 @@
                           <p class="text-sm font-medium text-gray-900">{{ ucfirst(trans('home.transcript')) }}</p>
                         </a>
                       </div>
-                      {{-- @if (Auth::user()->person->status == 'ongoing')
+                      {{-- @if (Auth::user()->person?->status == 'ongoing')
                       <div class="flex-1 min-w-0 sm:hidden">
                         <a href="#" class="inline-flex justify-center w-full px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-pink-500">
                           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="-ml-1 mr-2 h-5 w-5 text-gray-400">
@@ -265,7 +265,7 @@
                   </div>
                 </div>
                 <div class="hidden sm:block lg:hidden mt-6 min-w-0 flex-1">
-                    <h1 class="text-2xl font-bold text-gray-900 truncate">{{ Auth::user()->person->fullname }}</h1>
+                    <h1 class="text-2xl font-bold text-gray-900 truncate">{{ Auth::user()->person?->fullname }}</h1>
                 </div>
               </div>
             </div>
@@ -285,43 +285,43 @@
         <div class="flex justify-between gap-x-4 py-3">
           <dt class="text-gray-500">{{ ucfirst(trans('home.full_name')) }}</dt>
           <dd class="flex items-start gap-x-2">
-            <div class="font-medium text-gray-900">{{ Auth::user()->person->full_name }}</div>
+            <div class="font-medium text-gray-900">{{ Auth::user()->person?->full_name }}</div>
           </dd>
         </div>
         <div class="flex justify-between gap-x-4 py-3">
           <dt class="text-gray-500">Email</dt>
           <dd class="flex items-start gap-x-2">
-            <div class="font-medium text-gray-900">{{ Auth::user()->person->email }}</div>
+            <div class="font-medium text-gray-900">{{ Auth::user()->person?->email }}</div>
           </dd>
         </div>
         <div class="flex justify-between gap-x-4 py-3">
           <dt class="text-gray-500">{{ ucfirst(trans('home.student_id')) }}</dt>
-          <dd class="text-gray-700">{{ Auth::user()->person->number }}</dd>
+          <dd class="text-gray-700">{{ Auth::user()->person?->number }}</dd>
         </div>
-        @if (!is_null(Auth::user()->person->matriculation_number))
+        @if (!is_null(Auth::user()->person?->matriculation_number))
           <div class="flex justify-between gap-x-4 py-3">
             <dt class="text-gray-500">{{ ucfirst(trans('home.matriculation_number')) }}</dt>
-            <dd class="text-gray-700">{{ Auth::user()->person->matriculation_number }}</dd>
+            <dd class="text-gray-700">{{ Auth::user()->person?->matriculation_number }}</dd>
           </div>
         @else
           <div class="flex justify-between gap-x-4 py-3">
             <dt class="text-gray-500">{{ ucfirst(trans('home.gender')) }}</dt>
-            <dd class="text-gray-700">{{ ucfirst(Auth::user()->person->translated_gender) }}</dd>
+            <dd class="text-gray-700">{{ ucfirst(Auth::user()->person?->translated_gender) }}</dd>
           </div>
         @endif
         <div class="flex justify-between gap-x-4 py-3">
           <dt class="text-gray-500">{{ ucfirst(__('home.birthdate')) }}</dt>
-          <dd class="text-gray-700">{{ \Carbon\Carbon::parse(Auth::user()->person->birthdate)->format('d M Y') }}</dd>
+          <dd class="text-gray-700">{{ \Carbon\Carbon::parse(Auth::user()->person?->birthdate)->format('d M Y') }}</dd>
         </div>
         <div class="flex justify-between gap-x-4 py-3">
           <dt class="text-gray-500">{{ ucfirst(__('home.birthplace')) }}</dt>
           <dd class="flex items-start gap-x-2">
-            <div class="text-gray-700">{{ Auth::user()->person->birthplaceCountry->name }}</div>
+            <div class="text-gray-700">{{ Auth::user()->person?->birthplaceCountry->name }}</div>
           </dd>
         </div>
         <div class="flex justify-between gap-x-4 py-3">
           <dt class="text-gray-500">{{ ucfirst(__('home.identification_number')) }}</dt>
-          <dd class="text-gray-700">{{ Auth::user()->person->id_personal_number }}</dd>
+          <dd class="text-gray-700">{{ Auth::user()->person?->id_personal_number }}</dd>
         </div>
       </dl>
     </li>
@@ -337,38 +337,38 @@
       <dl class="-my-3 divide-y divide-gray-100 px-6 py-4 text-sm leading-6">
         <div class="sm:flex justify-between gap-x-4 py-3">
           <dt class="text-gray-500">{{ ucfirst(trans('home.study_program')) }}</dt>
-          <dd class="font-medium text-gray-900">{{ Auth::user()->person->studyProgram->truncated_name }}</dd>
+          <dd class="font-medium text-gray-900">{{ Auth::user()->person?->studyProgram->truncated_name }}</dd>
         </div>
         <div class="sm:flex justify-between gap-x-4 py-3">
           <dt class="text-gray-500">{{ ucfirst(trans('home.department')) }}</dt>
           <dd class="flex items-start gap-x-2">
-            <div class="text-gray-700">{{ Auth::user()->person->studyProgram->department->translated_name }}</div>
+            <div class="text-gray-700">{{ Auth::user()->person?->studyProgram->department->translated_name }}</div>
           </dd>
         </div>
         <div class="sm:flex justify-between gap-x-4 py-3">
           <dt class="text-gray-500">{{ ucfirst(trans('home.faculty')) }}</dt>
-          <dd class="text-gray-700">{{ Auth::user()->person->studyProgram->department->faculty->name }}</dd>
+          <dd class="text-gray-700">{{ Auth::user()->person?->studyProgram->department->faculty->name }}</dd>
         </div>
         <div class="sm:flex justify-between gap-x-4 py-3">
           <dt class="text-gray-500">{{ ucfirst(trans('home.program_type')) }}</dt>
-          <dd class="text-gray-700">{{ ucfirst(Auth::user()->person->studyProgram->type) }}</dd>
+          <dd class="text-gray-700">{{ ucfirst(Auth::user()->person?->studyProgram->type) }}</dd>
         </div>
         <div class="sm:flex justify-between gap-x-4 py-3">
           <dt class="text-gray-500">{{ ucfirst(trans('home.enrollment_date')) }}</dt>
           <dd class="flex items-start gap-x-2">
-            <div class="text-gray-700">{{ \Carbon\Carbon::parse(Auth::user()->person->reg_date)->format('d M Y') }}</div>
+            <div class="text-gray-700">{{ \Carbon\Carbon::parse(Auth::user()->person?->reg_date)->format('d M Y') }}</div>
           </dd>
         </div>
         <div class="sm:flex justify-between gap-x-4 py-3">
           <dt class="text-gray-500">{{ ucfirst(trans('home.general_status')) }}</dt>
           <dd class="text-gray-700">
-            <div class="rounded-md inline-flex py-1 px-2 text-xs font-medium ring-1 ring-inset text-green-700 bg-green-50 ring-green-600/20">{{ Str::ucfirst(Auth::user()->person->status) }}</div>
+            <div class="rounded-md inline-flex py-1 px-2 text-xs font-medium ring-1 ring-inset text-green-700 bg-green-50 ring-green-600/20">{{ Str::ucfirst(Auth::user()->person?->status) }}</div>
           </dd>
         </div>
         <div class="sm:flex justify-between gap-x-4 py-3">
           <dt class="text-gray-500">{{ ucfirst(trans('home.academic_advisor')) }}</dt>
           <dd class="flex items-start gap-x-2">
-            <div class="font-medium text-gray-900">{{ Auth::user()->person->advisor?->personnel->full_name }}</div>
+            <div class="font-medium text-gray-900">{{ Auth::user()->person?->advisor?->personnel->full_name }}</div>
           </dd>
         </div>
       </dl>
@@ -397,7 +397,7 @@
           x-transition:leave-end="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
           class="relative inline-block align-bottom bg-white rounded-lg text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full">
           <div>
-            <img src="{{ asset('storage/photos/students/orig/' . Auth::user()->person->photo) }}" alt="">
+            <img src="https://bis.beder.edu.al/content/photos/students/orig/{{ Auth::user()->person?->photo }}" alt="">
           </div>
       </div>
       </div>

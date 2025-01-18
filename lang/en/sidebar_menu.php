@@ -9,9 +9,11 @@ return [
     */
 
     'survey_results' => 'survey results',
+    'semester_surveys' => 'semester surveys',
     'registration_statistics' => 'Registration statistics',
     'academic_advisor' => 'Academic advisor',
     'department' => 'Department',
+    'faculty' => 'Faculty',
     'students' => 'Students',
     'curriculums' => 'Curriculums',
     'semester_courses' => 'Semester courses',

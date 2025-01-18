@@ -19,5 +19,8 @@
         <li>
             <a href="{{ asset('content/beder_docs/Rregullorja mbi Organizimin Administrativ .pdf') }}" target="_blank" class="text-blue-500 hover:text-blue-600 hover:underline">Rregullorja e organizimit administrativ</a>
         </li>
+        <li>
+            <a href="{{ asset('content/student_guide/guida_e_studentit.pdf') }}" target="_blank" class="text-blue-500 hover:text-blue-600 hover:underline">Guida e studentit</a>
+        </li>
     </ul>
 </x-layout>

@@ -9,4 +9,13 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class SurveyQuestion extends Model
 {
     use HasFactory, SoftDeletes;
+
+    public $timestamps = false;
+
+    protected $fillable = [
+        "semester_id",
+        "lang_id",
+        "order",
+        "text",
+    ];
 }

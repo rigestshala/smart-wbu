@@ -68,7 +68,8 @@
             </select>
         </div>
         <div>
-            <select id="status" name="status" x-model="filters.status" x-init="filters.status = $el.options[$el.selectedIndex || 1].value" class="bg-gray-50 block w-full pl-3 pr-10 py-1.5 text-xs border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md">
+            {{-- <select id="status" name="status" x-model="filters.status" x-init="filters.status = $el.options[$el.selectedIndex || 1].value" class="bg-gray-50 block w-full pl-3 pr-10 py-1.5 text-xs border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md"> --}}
+            <select id="status" name="status" x-model="filters.status" class="bg-gray-50 block w-full pl-3 pr-10 py-1.5 text-xs border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md">
                 <option value="all">Status ( All )</option>
                 <option value="ongoing">Ongoing</option>
                 <option value="graduated">Graduated</option>
@@ -76,6 +77,15 @@
                 <option value="exchange">Exchange</option>
             </select>
         </div>
+        {{-- <div>
+            <form method="GET" action="{{ route('finance.students') }}">
+                <select name="status" onchange="this.form.submit()">
+                    <option value="all" {{ request('status') === 'all' ? 'selected' : '' }}>All</option>
+                    <option value="ongoing" {{ request('status') === 'ongoing' ? 'selected' : '' }}>Ongoing</option>
+                    <!-- Add more options as needed -->
+                </select>
+            </form>
+        </div> --}}
         <div>
             <select id="reg_year" name="reg_year" x-model="filters.reg_year" class="bg-gray-50 block w-full pl-3 pr-10 py-1.5 text-xs border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md">
                 <option value="all">Reg. year ( All )</option>

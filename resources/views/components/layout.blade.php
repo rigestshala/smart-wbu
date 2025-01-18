@@ -10,6 +10,7 @@
     {{-- <link href="{{ vite('css/app.css') }}" rel="stylesheet"> --}}
     {{-- <script src="https://cdn.tailwindcss.com"></script> --}}
     @vite('resources/assets/css/app.css')
+    {{-- <script src="https://cdn.jsdelivr.net/npm/chart.js"></script> --}}
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/fuse.js/dist/fuse.js"></script>
 

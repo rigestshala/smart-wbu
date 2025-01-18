@@ -35,11 +35,11 @@
                     @foreach ($allSemesterCourses as $course)
                     <tr>
                         <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-6">
-                          @if (!$course->lecturerHasFinishedGrades || !$course->lecturerHasStartedGrades || !$course->grades_finalized)
+                          {{-- @if (!$course->lecturerHasFinishedGrades || !$course->lecturerHasStartedGrades || !$course->grades_finalized)
                             <span class="text-gray-800">{{ $course->code }}-{{ $course->section_order }}</span>
-                          @else
+                          @else --}}
                             <a href="{{ route('course.grade.overall', $course->id) }}" class="text-indigo-600 hover:text-indigo-700 hover:underline">{{ $course->code }}-{{ $course->section_order }}</a>
-                          @endif
+                          {{-- @endif --}}
                         </td>
                         <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $course->name }}</td>
                         <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $course->lecturer->fullname }}</td>

@@ -10,7 +10,8 @@ use App\Models\Student;
 use Maatwebsite\Excel\Facades\Excel;
 use Illuminate\Support\Facades\Gate;
 use App\Exports\CoursesExport;
-use App\Exports\FinanceReportExport;
+use App\Models\AcademicYear;
+use App\Models\Semester;
 
 class ExportController extends Controller
 {
@@ -305,6 +306,95 @@ class ExportController extends Controller
         });
 
         return view('exports.student_affairs.students', compact('students'));
+    }
+
+
+    public function export_students_new() 
+    {
+        $academicYear = AcademicYear::findOrFail(13);
+        $semesters = Semester::where('year_id', $academicYear->id)->get();
+
+        ini_set('max_execution_time', 300);
+
+        // dd($semesters);
+        $programType = 'bachelor';
+        $students = Student::whereHas('studyProgram', function($query) use ($programType) {
+            $query->where('type', $programType);
+        })
+        ->whereHas('finalGrades', function($query) use ($semesters) {
+            $query->whereIn('exam_session_id', $semesters->pluck('id'));
+        })
+        ->with(['studyProgram', 'transfer', 'termination', 'graduation'])
+        ->get()
+        ->map(function ($student) use ($semesters, $academicYear){
+
+            $transcript = (new \App\Services\Beder\TranscriptManager)->getTranscript($student, 'detailed');
+            // dd($transcript->getTranscriptData());
+            if ($transcript !== null) {
+                $totals = $transcript->getTranscriptTotals();
+                $transcriptData = $transcript->getTranscriptData();
+                $semesterIds = $semesters->pluck('id')->toArray();
+                $filteredData = $transcriptData->filter(function ($value, $key) use ($semesterIds) {
+                    return in_array($key, $semesterIds);
+                });
+                dd($filteredData->toArray());
+                $averageCGPAFormatted = number_format($totals['overall_overfour_average'] ?? 0, 2);
+                $ectsCompleted = $totals['overall_ects_comp'] ?? 0;
+            } else {
+                // If no transcript data available
+                $averageCGPAFormatted = null;
+                $ectsCompleted = null;
+            }
+
+            $semesterRows = $semesters->map(function($semester) use ($student, $academicYear) {
+                // You can adjust the logic to fetch the specific data for each semester if needed
+                return [
+                    'semester_name' => $semester->name . ' / ' . $academicYear->name,
+                    'ects_completed' => 70,//$student->getEctsForSemester($semester), // Assuming you have a method to get ECTS for a student for this semester
+                ];
+            });
+
+            return [
+                'id_number' => $student->number,
+                'faculty_name' => $student->studyProgram->department->faculty->name,
+                'program_name' => $student->studyProgram->name,
+                'year_of_study' => $student->current_class,
+                'matriculation_no' => $student->matriculation_number,
+                'name' => $student->first_name,
+                'father_name' => $student->father_name,
+                'surname' => $student->last_name,
+                'email' => $student->email,
+                'birthdate' => $student->birthdate ? $student->birthdate->format('d/m/Y') : 'N/A',
+                'gender' => $student->translated_gender,
+                'maritial_status' => $student->translated_marital_status,
+                'birth_place_district' => $student->birthplace_district,
+                'birth_place_municipality' => $student->birthplace_municipality,
+                'birth_place_city' => $student->birthplace_city,
+                'birth_place_country' => $student->birthplaceCountry->name,
+                'citizenship' => $student->nationality->name,
+                'id_document_type' => $student->id_document_type,
+                'id_document_no' => $student->id_personal_number,
+                'registration_date' => $student->reg_date ? $student->reg_date->format('d/m/Y') : 'N/A',
+                'transfer_type' => $student->transfer ? ($student->transfer->transfer_type == 1 ? "other university" : "internal transfer") : '',
+                'transfer_old_matriculation_no' => $student->transfer?->matricullation_no,
+                'transfer_university' => $student->transfer?->from_university,
+                'status' => $student->status,
+                'termination_reason' => $student->termination?->reason,
+                'termination_date' => $student->termination?->date ? $student->termination->date->format('d/m/Y') : 'N/A',
+                'graduation_thesis_date' => $student->graduation?->thesis_defence_date ? $student->graduation->thesis_defence_date->format('d/m/Y') : 'N/A',
+                'graduation_graduation_date' => $student->graduation?->graduation_date ? $student->graduation->graduation_date->format('d/m/Y') : 'N/A',
+                'graduation_decision_date' => $student->graduation?->graduation_decision_date ? $student->graduation->graduation_decision_date->format('d/m/Y') : 'N/A',
+                'graduation_decision_no' => $student->graduation?->graduation_decision_number,
+                'graduation_diploma_no' => $student->graduation?->graduation_diploma_no,
+                'graduation_diploma_date' => $student->graduation?->graduation_issue_date ? $student->graduation->graduation_issue_date->format('d/m/Y') : 'N/A',
+                'diploma_withdrawal' => $student->graduation?->diploma_withdrawn,
+                'semesters' => $semesterRows,
+                'ects_completed' => $ectsCompleted,
+                'average' => $averageCGPAFormatted,
+            ];
+        });
+
+        return view('exports.student_affairs.students_new', compact('students', 'semesters', 'academicYear'));
     }
 
 }
