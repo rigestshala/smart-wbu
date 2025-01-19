@@ -9,18 +9,8 @@
             @endif
         </p>
         </div>
-        <div class="mt-4 sm:ml-16 sm:mt-0 sm:flex-none">
-            {{-- <a href="{{ route('survey.questions', ['lang' => (app()->getLocale() === 'en' ? 'sq' : 'en'), $course->id]) }}" class="inline-flex items-center gap-x-1.5 rounded-md bg-slate-500 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-slate-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-500">
-                @if (app()->getLocale() === 'en')
-                    @svg('icons/albanian-flag', '-ml-0.5 h-5 w-5')
-                    Shqip
-                @else
-                    @svg('icons/uk-flag', '-ml-0.5 h-5 w-5')
-                    English
-                @endif
-            </a> --}}
-
-            <div class="space-y-4 flex items-center space-y-0 space-x-6">
+        <div class="my-4 sm:ml-16 sm:mt-0 sm:flex-none">
+            <div class="flex items-center space-y-0 space-x-6">
                 <div class="flex items-center">
                   <input id="shqip" name="notification-method" type="radio" x-model="lang" value="sq" class="focus:ring-indigo-500 hover:cursor-pointer h-4 w-4 text-indigo-600 border-gray-300">
                   <label for="shqip" class="ml-1 block text-sm hover:cursor-pointer font-medium text-gray-700">Shqip</label>

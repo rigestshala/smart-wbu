@@ -16,10 +16,9 @@ class GradesFinalization extends Controller
      */
     public function __invoke($semesterId)
     {
-        $allSemesterCourses = Course::with('students')
+        $allSemesterCourses = Course::withWhereHas('students')
             // ->select('id', 'code', 'name', 'section_order', 'grades_finalized', 'is_locked', 'is_sealed')
             ->where('semester_id', $semesterId)
-            ->has('students')
             ->orderBy('code', 'asc')
             ->get();
 
