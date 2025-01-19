@@ -33,8 +33,12 @@ class BirthdayWishesMail extends Mailable
      */
     public function envelope()
     {
+        $subject = $this->user->person->birthplace_country_id == 3
+            ? 'Gëzuar Ditëlindjen!'
+            : 'Happy Birthday!';   
+
         return new Envelope(
-            subject: 'Happy Birthday from Bedër University College!',
+            subject: $subject,
         );
     }
 
@@ -49,6 +53,8 @@ class BirthdayWishesMail extends Mailable
             view: 'emails.birthday_wishes',
             with: [
                 'name' => $this->user->person->first_name,
+                'is_albanian' => $this->user->person->birthplace_country_id == 3,
+                'is_male' => $this->user->person->gender == true,
             ]
         );
     }

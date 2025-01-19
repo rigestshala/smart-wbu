@@ -16,6 +16,7 @@ class Kernel extends ConsoleKernel
         \App\Console\Commands\SendTestEmail::class,
         \App\Console\Commands\UpdateUserPasswords::class,
         \App\Console\Commands\RefreshGoogleToken::class,
+        \App\Console\Commands\SendBirthdayEmails::class,
         \App\Console\Commands\RemoveStudentsFromOngoingGoogleGroup::class,
     ];
     /**
@@ -28,7 +29,8 @@ class Kernel extends ConsoleKernel
     {
         // $schedule->command('inspire')->hourly();
         // $schedule->command('appointments:check-end-dates')->everyMinute();
-        $schedule->command('google:refresh-token')->daily();
+        // $schedule->command('google:refresh-token')->daily();
+        $schedule->command('send:birthday-emails')->dailyAt('00:30');
     }
 
     /**

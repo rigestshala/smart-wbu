@@ -49,7 +49,7 @@ class SendBirthdayEmails extends Command
         $users = User::whereIn('person_id', $mergedIds)->get();
 
         foreach ($users as $user) {
-            Mail::to('emiraka@beder.edu.al')->send(new BirthdayWishesMail($user));
+            Mail::to($user->email)->send(new BirthdayWishesMail($user));
         }
 
         return Command::SUCCESS;
