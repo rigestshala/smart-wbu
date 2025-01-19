@@ -13,24 +13,24 @@
       <table class="min-w-full divide-y divide-gray-300">
         <thead>
           <tr>
-            <th scope="col" class="py-3.5 pl-6 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-6 md:pl-0">Proces</th>
+            <th scope="col" class="py-3.5 px-3 text-left text-sm font-semibold text-gray-900 sm:pl-4">Proces</th>
             <th scope="col" class="hidden py-3.5 px-3 text-center text-sm font-semibold text-gray-900 sm:table-cell">Bachelor</th>
             <th scope="col" class="hidden py-3.5 px-3 text-center text-sm font-semibold text-gray-900 sm:table-cell">Master</th>
-            <th scope="col" class="py-3.5 pl-3 pr-4 text-right text-sm font-semibold text-gray-900 sm:pr-6 md:pr-0">Overall</th>
+            <th scope="col" class="py-3.5 pl-3 pr-4 text-right text-sm font-semibold text-gray-900 sm:pr-4">Overall</th>
           </tr>
         </thead>
         <tbody>
           <tr class="border-b border-gray-200">
-            <td class="py-4 pl-4 pr-3 text-sm sm:pl-6 md:pl-0">
+            <td class="py-4 px-3 text-sm sm:pl-4">
               <div class="font-medium text-gray-900">Ongoing students</div>
               <div class="mt-0.5 text-gray-700 sm:hidden">Bachelor: {{ $bachelorStudentsCount }},  &nbsp; Master: {{ $masterStudentsCount }}</div>
             </td>
             <td class="hidden py-4 px-3 text-center text-sm text-gray-700 sm:table-cell">{{ $bachelorStudentsCount }}</td>
             <td class="hidden py-4 px-3 text-center text-sm text-gray-700 sm:table-cell">{{ $masterStudentsCount }}</td>
-            <td class="py-4 pl-3 pr-4 text-right text-sm text-gray-700 sm:pr-6 md:pr-0">{{ $bachelorStudentsCount + $masterStudentsCount }}</td>
+            <td class="py-4 pl-3 pr-4 text-right text-sm text-gray-700 sm:pr-4">{{ $bachelorStudentsCount + $masterStudentsCount }}</td>
           </tr>
            <tr class="border-b border-gray-200">
-            <td class="py-4 pl-4 pr-3 text-sm sm:pl-6 md:pl-0">
+            <td class="py-4 px-3 text-sm sm:pl-4">
               <div class="font-medium text-gray-900">Registration completed</div>
               <div class="mt-0.5 text-gray-700 sm:hidden">
                 Bachelor: 
@@ -53,7 +53,7 @@
                 {{ $masterCompleted }}
               </a>
             </td>
-            <td class="py-4 pl-3 pr-4 text-right text-sm text-gray-700 sm:pr-6 md:pr-0">
+            <td class="py-4 pl-3 pr-4 text-right text-sm text-gray-700 sm:pr-4">
               <a href="{{ route('course_registration.completed') }}" class="text-blue-500 hover:underline">
                 {{ $bachelorCompleted + $masterCompleted }}
               </a>
@@ -61,7 +61,7 @@
           </tr>
           
           <tr class="border-b border-gray-200">
-            <td class="py-4 pl-4 pr-3 text-sm sm:pl-6 md:pl-0">
+            <td class="py-4 px-3 text-sm sm:pl-4">
               <div class="font-medium text-gray-900">Waiting for advisor approval</div>
               <div class="mt-0.5 text-gray-700 sm:hidden">
                 Bachelor: 
@@ -84,7 +84,7 @@
                 {{ $masterWaitingApproval }}
               </a>
             </td>
-            <td class="py-4 pl-3 pr-4 text-right text-sm text-gray-700 sm:pr-6 md:pr-0">
+            <td class="py-4 pl-3 pr-4 text-right text-sm text-gray-700 sm:pr-4">
               <a href="{{ route('course_registration.waiting') }}" class="text-blue-500 hover:underline">
                 {{ $bachelorWaitingApproval + $masterWaitingApproval }}
               </a>
@@ -92,7 +92,7 @@
           </tr>
           
           <tr class="border-b border-gray-200">
-            <td class="py-4 pl-4 pr-3 text-sm sm:pl-6 md:pl-0">
+            <td class="py-4 px-3 text-sm sm:pl-4">
               <div class="font-medium text-gray-900">Rejected by advisor</div>
               <div class="mt-0.5 text-gray-700 sm:hidden">
                 Bachelor: 
@@ -115,7 +115,7 @@
                 {{ $masterRejected }}
               </a>
             </td>
-            <td class="py-4 pl-3 pr-4 text-right text-sm text-gray-700 sm:pr-6 md:pr-0">
+            <td class="py-4 pl-3 pr-4 text-right text-sm text-gray-700 sm:pr-4">
               <a href="{{ route('course_registration.rejected') }}" class="text-blue-500 hover:underline">
                 {{ $bachelorRejected + $masterRejected }}
               </a>
@@ -123,7 +123,7 @@
           </tr>
           
           <tr class="border-b border-gray-200">
-            <td class="py-4 pl-4 pr-3 text-sm sm:pl-6 md:pl-0">
+            <td class="py-4 px-3 text-sm sm:pl-4">
               <div class="font-medium text-gray-900">Not registered yet</div>
               <div class="mt-0.5 text-gray-700 sm:hidden">
                 Bachelor: 
@@ -146,7 +146,7 @@
                 {{ $notRegisteredMaster }}
               </a>
             </td>
-            <td class="py-4 pl-3 pr-4 text-right text-sm text-gray-700 sm:pr-6 md:pr-0">
+            <td class="py-4 pl-3 pr-4 text-right text-sm text-gray-700 sm:pr-4">
               <a href="{{ route('course_registration.not_registered') }}" class="text-blue-500 hover:underline">
                 {{ $notRegisteredBachelor + $notRegisteredMaster}}
               </a>
@@ -154,7 +154,7 @@
           </tr>
 
           <tr class="border-b border-gray-200">
-            <td class="py-4 pl-4 pr-3 text-sm sm:pl-6 md:pl-0">
+            <td class="py-4 px-3 text-sm sm:pl-4">
               <div class="font-medium text-gray-900">Waiting on add & drop</div>
               <div class="mt-0.5 text-gray-700 sm:hidden">
                 Bachelor: 
@@ -177,7 +177,7 @@
                 {{ $masterWaitingOnAddAndDrop }}
               </a>
             </td>
-            <td class="py-4 pl-3 pr-4 text-right text-sm text-gray-700 sm:pr-6 md:pr-0">
+            <td class="py-4 pl-3 pr-4 text-right text-sm text-gray-700 sm:pr-4">
               <a href="{{ route('course_registration.waiting_on_add_and_drop') }}" class="text-blue-500 hover:underline">
                 {{ $bachelorWaitingOnAddAndDrop + $masterWaitingOnAddAndDrop}}
               </a>
@@ -185,13 +185,13 @@
           </tr>
 
           <tr class="border-b border-gray-200">
-            <td class="py-4 pl-4 pr-3 text-sm sm:pl-6 md:pl-0">
+            <td class="py-4 px-3 text-sm sm:pl-4">
               <div class="font-medium text-gray-900">Percent</div>
               <div class="mt-0.5 text-gray-700 sm:hidden">Bachelor: {{ $bachelorPercent }} %,  &nbsp; Master: {{ $masterPercent }} %</div>
             </td>
             <td class="hidden py-4 px-3 text-center text-sm text-gray-700 sm:table-cell">{{ $bachelorPercent }} %</td>
             <td class="hidden py-4 px-3 text-center text-sm text-gray-700 sm:table-cell">{{ $masterPercent }} %</td>
-            <td class="py-4 pl-3 pr-4 text-right text-sm text-gray-700 sm:pr-6 md:pr-0">{{ $overallPercent }} %</td>
+            <td class="py-4 pl-3 pr-4 text-right text-sm text-gray-700 sm:pr-4">{{ $overallPercent }} %</td>
           </tr>
         </tbody>
       </table>
