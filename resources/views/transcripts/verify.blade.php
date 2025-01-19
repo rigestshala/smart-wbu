@@ -53,14 +53,16 @@
 <body>
     <div class="container">
         <h1>Transcript Verification</h1>
-        <p>This page confirms the authenticity of a transcript issued by <br> <strong>Beder University College</strong>.</p>
+        <p>This page confirms the authenticity of a transcript issued by <br> <strong>Bedër University College</strong>.</p>
         <div class="transcript-info">
             <p><strong>Transcript Key:</strong> {{ $transcript->transcript_key }}</p>
-            <p><strong>Issue Date:</strong> {{ $transcript->issue_date->format('F d, Y') }}</p>
+            @if ($transcript->student_id != 2579 && $transcript->student_id != 3356)
+                <p><strong>Issue Date:</strong> {{ $transcript->issue_date->format('F d, Y') }}</p>
+            @endif
         </div>
-        <p>This transcript has been officially verified and is recognized by Beder University College. <br> Any modifications or alterations to this transcript will void its authenticity.</p>
+        <p>This transcript has been officially verified and is recognized by Bedër University College. <br> Any modifications or alterations to this transcript will void its authenticity.</p>
         <div class="university-info">
-            <p>Beder University College<br>Official Website: <a href="https://beder.edu.al">beder.edu.al</a></p>
+            <p>Bedër University College<br>Official Website: <a href="https://beder.edu.al">beder.edu.al</a></p>
         </div>
     </div>
 </body>

@@ -150,7 +150,7 @@
                         </div>
                         <div x-show="open" x-collapse.duration.500ms>
                             <div class="">
-                                <a href="{{ url('admission/applications?query=&filters=is_albanian:true|year:2024') }}" class="{{ request()->routeIs('applications*') ?
+                                <a href="{{ url('admission/applications?query=&filters=is_albanian:true|year:' . now()->year) }}" class="{{ request()->routeIs('applications*') ?
                                     'text-gray-300 bg-slate-800 hover:cursor-pointer hover:text-white group flex items-center px-2 py-2 text-sm ml-1 font-medium rounded-lg':
                                     'text-gray-300 bg-slate-900 hover:cursor-pointer hover:text-white group flex items-center px-2 py-2 text-sm ml-1 font-medium rounded-lg' }}">
                                     @svg('icons/right-arrow', 'text-gray-400 animate-pulse group-hover:text-gray-300 mr-4 flex-shrink-0 h-5 w-5')
@@ -767,7 +767,7 @@
                         </div>
                         <div x-show="open" x-collapse.duration.500ms>
                             <div class="">
-                                <a href="{{ url('admission/applications?query=&filters=is_albanian:true|year:2024') }}"
+                                <a href="{{ url('admission/applications?query=&filters=is_albanian:true|year:' . now()->year) }}"
                                     class="{{ (request()->routeIs('applications.index') || request()->routeIs('admission.create')) ?
                                     ' text-white bg-slate-800 border border-transparent hover:cursor-pointer group flex items-center px-2 py-2 text-sm font-medium rounded-lg my-1' :
                                     'text-gray-300 bg-slate-900 hover:bg-slate-800 hover:cursor-pointer hover:text-white group flex items-center px-2 py-2 text-sm font-medium rounded-lg my-1' }}">

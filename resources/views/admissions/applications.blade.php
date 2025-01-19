@@ -2,7 +2,7 @@
 <div x-data="setup()" x-cloak>
     <div class="sm:flex sm:items-center">
         <div class="sm:flex-auto">
-            <h1 class="text-xl font-semibold text-gray-900">Applications</h1>
+            <h1 class="text-xl font-semibold text-gray-900">Applications ({{ $applications->total() }})</h1>
             <p class="mt-1 text-sm text-gray-700 hidden xl:block">A list of all applicants including their name, email, school and average.</p>
         </div>
         <div class="mt-2 sm:mt-4 sm:mt-0 sm:ml-16 sm:flex-none">

@@ -9,6 +9,7 @@ use Illuminate\Support\Str;
 use Illuminate\Http\Request;
 use GuzzleHttp\Client;
 use App\Services\Beder\TranscriptManager;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
 
 class FinanceController extends Controller
@@ -18,7 +19,7 @@ class FinanceController extends Controller
         $query = request()->input('query');
         $filters = Str::of(request()->input('filters'))->explode('|');
         $filters = $filters->map(fn($v) => str_replace(':', '=', $v));
-        
+
         $sort = request()->get('sort');
 
         $sorts = collect($sort)->filter()->map(fn($v, $k) => "{$k}:{$v}")->values()->toArray();
@@ -237,14 +238,14 @@ class FinanceController extends Controller
     public function studentTranscript(Student $student)
     {
         
-        if (\Auth::user()->is_student) {
-            if (\Auth::user()->person_id !== $student->id) {
+        if (Auth::user()->is_student) {
+            if (Auth::user()->person_id !== $student->id) {
                 abort(403);
             }
         }
 
-        if (\Auth::user()->is_advisor && !\Auth::user()->is_department_head) {
-            $studentIds = \Auth::user()->person->students->where('status', 'ongoing')->pluck('id');
+        if (Auth::user()->is_advisor && !Auth::user()->is_department_head) {
+            $studentIds = Auth::user()->person->students->where('status', 'ongoing')->pluck('id');
             if (!$studentIds->contains($student->id)) {
                 abort(403);
             }

@@ -164,7 +164,7 @@ return [
 
     'survey' => [
         'bachelor_start_date' => '2023-08-01',
-        'bachelor_end_date' => '2025-08-30',
+        'bachelor_end_date' => '2023-08-30',
         'master_start_date' => '2024-01-11',
         'master_end_date' => '2024-08-30',
     ],
