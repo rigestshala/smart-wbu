@@ -4,7 +4,7 @@
         <div class="sm:flex sm:items-center">
           <div class="sm:flex-auto">
             <h1 class="text-lg font-semibold leading-6 text-gray-900">Grades Finalization</h1>
-            <p class="mt-1 text-sm text-gray-700">A list of all the courses in this semester including their code, name and lecturer.</p>
+            <p class="mt-1 text-sm text-gray-700">{{ $semester->name }} ({{ $semester->academicYear->name }})</p>
           </div>
           <div class="mt-4 sm:ml-16 sm:mt-0 sm:flex-none">
             <select x-model="semester" x-on:change="handleSemesterChange" name="semester" class="mt-2 block w-full rounded-md border-0 py-1.5 pl-3 pr-10 text-gray-900 ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-indigo-600 sm:text-sm sm:leading-6">

@@ -17,14 +17,15 @@ class GradesFinalization extends Controller
     public function __invoke($semesterId)
     {
         $allSemesterCourses = Course::withWhereHas('students')
-            // ->select('id', 'code', 'name', 'section_order', 'grades_finalized', 'is_locked', 'is_sealed')
             ->where('semester_id', $semesterId)
             ->orderBy('code', 'asc')
             ->get();
 
+        $semester = Semester::find($semesterId);
+
         $threeLastSemesters = Semester::where('type', 'normal')->orderByDesc('id')->limit(3)->get();
 
-        return view('student_affairs.grades_finalization', compact('allSemesterCourses', 'threeLastSemesters', 'semesterId'));
+        return view('student_affairs.grades_finalization', compact('allSemesterCourses', 'threeLastSemesters', 'semesterId', 'semester'));
     }
 
 }
