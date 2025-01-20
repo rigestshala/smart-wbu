@@ -4,20 +4,52 @@ namespace App\Http\Controllers\Student\Courses;
 
 use App\Http\Controllers\Controller;
 use App\Models\Course;
-use App\Models\StudentExamGrade;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class Grades extends Controller
 {
     /**
-     * Handle the incoming request to display courses of current semester for authenticated student.
+     * Handle the incoming request to display grades for a specific course for the authenticated student.
      *
      * @param  \Illuminate\Http\Request  $request
+     * @param  int  $courseId
      * @return \Illuminate\Http\Response
      */
-    public function __invoke($courseId)
+    public function __invoke(Request $request, int $courseId)
     {
+        $student = Auth::user()->person;
         $course = Course::find($courseId);
 
-        return view('student.courses.grades', compact('course'));
+        // dd($student);
+
+        if (!$course) {
+            abort(404);
+        }
+
+        // Check if the student is enrolled in the course
+        if (!$student->courses()->where('course_id', $courseId)->exists()) {
+            abort(404);
+        }
+
+        $allData = json_decode($course->finalGradeData->data, true);
+
+        // Filter data to get the specific student's record
+        $studentData = array_filter($allData, function ($item) use ($student) {
+            return $item['id'] == $student->id;
+        });
+    
+        // If no matching student data is found, return a 404 response
+        if (empty($studentData)) {
+            abort(404, 'Student data not found.');
+        }
+    
+        // Get the first matching record (assuming there's only one match)
+        $studentData = reset($studentData);
+
+        $overall = $studentData['overall'];
+    
+        // Return the view with filtered data
+        return view('student.courses.grades', compact('student', 'course', 'overall'));
     }
 }

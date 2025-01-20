@@ -31,7 +31,7 @@ class GradesFinalizationAction extends Controller
                 StudentFinalGrade::create([
                     'student_id' => $student['id'],
                     'course_id' => $course->id,
-                    'exam_session_id' => 69,
+                    'exam_session_id' => app('currentSemester')->id,
                     'course_type' => 'normal',
                     'grade_type' => $student['overall']['grade_type'],
                     'grade_point' => $student['overall']['points'],

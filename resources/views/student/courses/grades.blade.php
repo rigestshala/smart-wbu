@@ -53,7 +53,7 @@
                     <td class="hidden px-3 py-4 text-sm text-gray-500 sm:table-cell">{{ $exam->percent }} %</td>
                     <td class="px-3 py-4 text-sm font-medium" style="white-space: nowrap;">
                         @php
-                            $points = $exam->getPoints($course, Auth::user()->person);
+                            $points = $exam->getPoints($course, $student);
                         @endphp
                     
                         @if ($points !== 'NA' && $points != 0)
@@ -64,7 +64,7 @@
                     </td>
                     <td class="py-4 pl-3 pr-4 text-left text-sm text-gray-500 sm:pr-6" style="white-space: nowrap;">
                         @php
-                            $pointEffect = $exam->getPointEffect($course, Auth::user()->person);
+                            $pointEffect = $exam->getPointEffect($course, $student);
                         @endphp
                         
                         @if ($points === 'NA' || $points)
@@ -73,16 +73,15 @@
                     </td>
                 </tr>
                 @endforeach
-                @php
-                    $studentCourse = \App\Models\StudentCourse::where('student_id', Auth::user()->person->id)->where('course_id', $course->id)->first();
-                @endphp
                 <tr class="bg-yellow-100">
                     <td class="pl-3 py-4 text-sm text-gray-600 hidden sm:table-cell">Overall</td>
                     <td class="w-full max-w-0 py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:w-auto sm:max-w-none sm:pl-6">Overall Semester Grade</td>
                     <td class="hidden px-3 py-4 text-sm text-gray-500 lg:table-cell">---------------------</td>
                     <td class="hidden px-3 py-4 text-sm sm:table-cell">100 %</td>
-                    <td class="px-3 py-4 text-sm font-medium" style="white-space: nowrap;"></td>
-                    <td class="px-3 py-4 text-sm font-medium" style="white-space: nowrap;">{{ $studentCourse->final_grade }}</td>
+                    <td class="px-3 py-4 text-sm font-medium" style="white-space: nowrap;">---></td>
+                    <td class="px-3 py-4 text-sm font-medium" style="white-space: nowrap;">
+                        {{ $overall['points'] }} <span class="text-base">[ {{ $overall['grade_letter'] }} ]</span> 
+                    </td>
                 </tr>
              </tbody>
          </table>

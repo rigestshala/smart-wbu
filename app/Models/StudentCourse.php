@@ -5,7 +5,6 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use EvaluationSystem;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 
 class StudentCourse extends Model
@@ -17,7 +16,6 @@ class StudentCourse extends Model
         'semester_id',
         'course_id',
         'is_editable',
-        'attendance_percent',
         'attendance_percent',
     ];
 

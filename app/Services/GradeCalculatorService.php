@@ -3,8 +3,7 @@
 namespace App\Services;
 use App\Models\Course;
 use App\Models\StudentCourse;
-use EvaluationSystem;
-
+use App\Facades\EvaluationSystem;
 class GradeCalculatorService
 {
     public function calculateOverallGrades($courseId)

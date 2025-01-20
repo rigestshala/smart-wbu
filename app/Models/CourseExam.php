@@ -109,7 +109,7 @@ class CourseExam extends Model
         }
 
         $pointEffect = ($points / $this->over_point) * $this->percent;
-        return number_format($pointEffect, 1);
+        return number_format($pointEffect, 2);
     }
 
 

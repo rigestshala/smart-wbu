@@ -195,9 +195,6 @@ class StudentExamGradeController extends Controller
 
         $allData = json_decode($course->finalGradeData->data, true);
 
-        // $gradeCalculator = app('gradeCalculator');
-        // $allData = $gradeCalculator->calculateOverallGrades($course->id);
-
         // return $allData;
         return view('courses.grade.overall', compact('allData', 'course'));
     }
