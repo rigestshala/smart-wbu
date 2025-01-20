@@ -5,8 +5,14 @@
         <h1 class="text-xl font-semibold text-gray-900">Teaching Load for {{ app('currentSemester')->name }} ({{ app('currentSemester')->academicYear?->name }})</h1>
         <p class="text-sm text-gray-700">A table of all lecturers with their semester teaching load.</p>
     </div>
-    <div class="mt-4 sm:mt-0 sm:ml-16 sm:flex-none">
-        <button type="button" class="inline-flex items-center justify-center rounded-md border border-transparent bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 sm:w-auto">Export</button>
+    <div class="mt-4 sm:mt-0 sm:ml-16 flex gap-2">
+        <button 
+            type="button" 
+            onclick="window.print()" 
+            class="block rounded-md bg-indigo-600 px-3 py-2 text-center text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
+            Print
+        </button>
+        <button type="button" class="inline-flex items-center justify-center rounded-md border border-transparent bg-gray-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 sm:w-auto">Export</button>
     </div>
     </div>
     <div class="mt-2 flex flex-col">

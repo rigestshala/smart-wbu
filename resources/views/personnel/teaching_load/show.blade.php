@@ -6,7 +6,12 @@
         <p class="mt-1 text-sm text-gray-700">All courses for {{ app('currentSemester')->name }} {{ app('currentAcademicYear')->name }}.</p>
         </div>
         <div class="mt-4 sm:ml-16 sm:mt-0 sm:flex-none">
-        <button type="button" class="block rounded-md bg-indigo-600 px-3 py-2 text-center text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">Print</button>
+            <button 
+                type="button" 
+                onclick="window.print()" 
+                class="block rounded-md bg-indigo-600 px-3 py-2 text-center text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
+                Print
+            </button>
         </div>
     </div>
     <div class="-mx-4 flow-root sm:mx-0 px-6 pb-6">
