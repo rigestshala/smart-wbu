@@ -32,24 +32,27 @@ class Grades extends Controller
             abort(404);
         }
 
-        $allData = json_decode($course->finalGradeData->data, true);
+        $allData = [];
+        $overall = [];
+        if ($course->finalGradeData && !empty($course->finalGradeData->data)) {
+            $allData = json_decode($course->finalGradeData->data, true);
 
-        // Filter data to get the specific student's record
-        $studentData = array_filter($allData, function ($item) use ($student) {
-            return $item['id'] == $student->id;
-        });
-    
-        // If no matching student data is found, return a 404 response
-        if (empty($studentData)) {
-            abort(404, 'Student data not found.');
+            // Filter data to get the specific student's record
+            $studentData = array_filter($allData, function ($item) use ($student) {
+                return $item['id'] == $student->id;
+            });
+        
+            // If no matching student data is found, return a 404 response
+            if (empty($studentData)) {
+                abort(404, 'Student data not found.');
+            }
+        
+            // Get the first matching record (assuming there's only one match)
+            $studentData = reset($studentData);
+
+            $overall = $studentData['overall'];
         }
     
-        // Get the first matching record (assuming there's only one match)
-        $studentData = reset($studentData);
-
-        $overall = $studentData['overall'];
-    
-        // Return the view with filtered data
         return view('student.courses.grades', compact('student', 'course', 'overall'));
     }
 }

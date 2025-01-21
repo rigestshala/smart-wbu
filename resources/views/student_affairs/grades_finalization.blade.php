@@ -23,7 +23,7 @@
                     <tr>
                       <th scope="col" class="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-6">Course Code</th>
                       <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Course Name</th>
-                      <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Lecturer</th>
+                      <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Lecturer / Assistant</th>
                       <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">No. Students</th>
                       <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Printed List</th>
                       <th scope="col" class="relative py-3.5 pl-3 pr-4 sm:pr-6">
@@ -42,7 +42,12 @@
                           {{-- @endif --}}
                         </td>
                         <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $course->name }}</td>
-                        <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $course->lecturer->fullname }}</td>
+                        <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
+                          {{ $course->lecturer->fullname }} 
+                          @if ($course->assistant)
+                            / {{ $course->assistant->fullname }}
+                          @endif 
+                        </td>
                         <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $course->students->count() }}</td>
                         <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
                           @if ($course->grades_finalized && !$course->is_sealed)

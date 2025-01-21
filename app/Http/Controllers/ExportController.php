@@ -4,14 +4,14 @@ namespace App\Http\Controllers;
 
 use App\Exports\StudentCardApplicationsExport;
 use App\Exports\StudentRegistrationsExport;
-use App\Jobs\ExportStudentsJob;
-use App\Jobs\ExportFinanceReport;
+use App\Exports\FinanceReportExport;
 use App\Models\Student;
 use Maatwebsite\Excel\Facades\Excel;
 use Illuminate\Support\Facades\Gate;
 use App\Exports\CoursesExport;
 use App\Models\AcademicYear;
 use App\Models\Semester;
+use Illuminate\Support\Facades\Cache;
 
 class ExportController extends Controller
 {
@@ -77,8 +77,8 @@ class ExportController extends Controller
             // Attempt to get data from cache
             // $averageCGPAFormatted = \Cache::forget($average_cache_key);
             // $ectsCompleted = \Cache::forget($ects_comp_cache_key);
-            $averageCGPAFormatted = \Cache::get($average_cache_key);
-            $ectsCompleted = \Cache::get($ects_comp_cache_key);
+            $averageCGPAFormatted = Cache::get($average_cache_key);
+            $ectsCompleted = Cache::get($ects_comp_cache_key);
 
             // If cache is empty or you want to force refresh, calculate the average and ECTS
             if ($averageCGPAFormatted === null || $ectsCompleted === null) {
@@ -90,8 +90,8 @@ class ExportController extends Controller
                     $ectsCompleted = $totals['overall_ects_comp'] ?? 0;
 
                     // Store the new values in cache
-                    \Cache::put($average_cache_key, $averageCGPAFormatted);
-                    \Cache::put($ects_comp_cache_key, $ectsCompleted);
+                    Cache::put($average_cache_key, $averageCGPAFormatted);
+                    Cache::put($ects_comp_cache_key, $ectsCompleted);
                 } else {
                     // If no transcript data available
                     $averageCGPAFormatted = null;
@@ -213,8 +213,8 @@ class ExportController extends Controller
         // Attempt to get data from cache
         // $averageCGPAFormatted = \Cache::forget($average_cache_key);
         // $ectsCompleted = \Cache::forget($ects_comp_cache_key);
-        $averageCGPAFormatted = \Cache::get($average_cache_key);
-        $ectsCompleted = \Cache::get($ects_comp_cache_key);
+        $averageCGPAFormatted = Cache::get($average_cache_key);
+        $ectsCompleted = Cache::get($ects_comp_cache_key);
 
         // If cache is empty or you want to force refresh, calculate the average and ECTS
         if ($averageCGPAFormatted === null || $ectsCompleted === null) {
@@ -226,8 +226,8 @@ class ExportController extends Controller
                 $ectsCompleted = $totals['overall_ects_comp'] ?? 0;
 
                 // Store the new values in cache
-                \Cache::put($average_cache_key, $averageCGPAFormatted);
-                \Cache::put($ects_comp_cache_key, $ectsCompleted);
+                Cache::put($average_cache_key, $averageCGPAFormatted);
+                Cache::put($ects_comp_cache_key, $ectsCompleted);
             } else {
                 // If no transcript data available
                 $averageCGPAFormatted = null;
