@@ -421,6 +421,26 @@ class Course extends Model
      *
      * @return string|null The program level type (study program type) if students exist, otherwise null.
      */
+    public function getProgramsAttribute()
+    {
+        if ($this->students->isEmpty()) {
+            return null; 
+        }
+
+        $programIds = $this->students->pluck('study_program_id')->unique();
+
+        $programs = StudyProgram::find($programIds);
+
+        return $programs;
+    }
+
+    /**
+     * Get the program level (type) of the first student associated with the course.
+     * 
+     * If there are no students enrolled in the course, the method will return null.
+     *
+     * @return string|null The program level type (study program type) if students exist, otherwise null.
+     */
     public function getProgramLevelAttribute()
     {
         if ($this->students->isEmpty()) {

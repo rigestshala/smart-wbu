@@ -115,7 +115,16 @@
                             </div>
                             <div class="px-4 py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0">
                                 <dt class="text-sm font-medium leading-6 text-gray-900">Course Type</dt>
-                                <dd class="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0">{{ $course->type }}</dd>
+                                <dd class="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0">
+                                    @php
+                                        $courseInCurricula = auth()->user()->person->studyProgram->curricula->courses
+                                            ->where('pivot.course_definition_version_id', $course->version_id)
+                                            ->first();
+                                        
+                                        $type = $courseInCurricula->pivot->type ?? 'N/A';
+                                    @endphp
+                                    {{ $type }}
+                                </dd>
                             </div>
                             <div class="px-4 py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0">
                                 <dt class="text-sm font-medium leading-6 text-gray-900">Lecture Hours</dt>

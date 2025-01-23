@@ -13,9 +13,33 @@
         <p class="text-sm leading-6 text-gray-700 font-semibold w-full sm:w-2/3">{{ $course->code }}</p>
       </div>
       <div class="flex flex-col sm:flex-row items-center border-b border-gray-200 py-3">
-        <p class="text-sm font-medium leading-6 text-gray-900 w-full sm:w-1/3">{{ __('courses/syllabus.course_type') }}<span class="float-right pr-1 hidden sm:block">: </span></p>
-        <p class="text-sm leading-6 text-gray-700 w-full sm:w-2/3">{{ $course->type }}</p>
-      </div>
+        <!-- Label Section -->
+        <p class="text-sm font-medium leading-6 text-gray-900 w-full sm:w-1/3">
+            {{ __('courses/syllabus.course_type') }}
+            {{-- <span class="float-right pr-1 hidden sm:block">:</span> --}}
+        </p>
+        
+        <!-- Content Section -->
+        <div class="text-sm leading-6 text-gray-700 w-full sm:w-2/3">
+            <ul class="list-disc list-inside">
+                @foreach ($course->programs as $program)
+                    @php
+                        // Filter the curriculum courses for the matching course definition version ID
+                        $courseInCurricula = $program->curricula->courses
+                            ->where('pivot.course_definition_version_id', $course->version_id)
+                            ->first();
+                        
+                        $type = $courseInCurricula->pivot->type ?? 'N/A'; // Access pivot type or set default
+                    @endphp
+                    <li>
+                        <span class="font-semibold">{{ $type }}</span>
+                        <span class="text-gray-600">({{ $program->name }})</span>
+                    </li>
+                @endforeach
+            </ul>
+        </div>
+    </div>
+    
         <div class="flex flex-col sm:flex-row items-center border-b border-gray-200 py-3">
           <p class="text-sm font-medium leading-6 text-gray-900 w-full sm:w-1/3">{{ __('courses/syllabus.department') }}<span class="float-right pr-1 hidden sm:block">: </span></p>
           <p class="text-sm leading-6 text-gray-700 w-full sm:w-2/3">{{ $course->department->translated_name }}</p>
