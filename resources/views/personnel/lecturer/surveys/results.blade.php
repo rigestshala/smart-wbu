@@ -84,13 +84,13 @@
                     <canvas x-ref="chart" class="my-4"></canvas>
                 </div>
                 <!-- Show Alert if no surveys have been completed -->
-                @if (!$course->surveyOverallStatistics)
+                @if ($course->surveyOverallStatistics?->completed_count == 0)
                     <div class="bg-yellow-100 border-l-4 border-yellow-500 text-yellow-700 px-4 py-4 sm:py-36 mb-4">
                         <span class="font-semibold">Notice:</span> No students have completed the survey yet.
                     </div>
                 @endif
             </div>
-            @if ($course->surveyOverallStatistics)
+            @if ($course->surveyOverallStatistics?->completed_count != 0)
                 <a href="{{ route('lecturer.survey.details', ['semester' => $semester, 'course' => $course]) }}" class="text-blue-600 hover:text-blue-500 hover:underline text-sm font-medium">{{ $course->code }} - {{ $course->section_order }}</a>
                 <a href="{{ route('lecturer.survey.details', ['semester' => $semester, 'course' => $course]) }}" class="text-blue-600 hover:text-blue-500 hover:underline text-sm font-medium">{{ $course->truncated_name }}</a>
             @else

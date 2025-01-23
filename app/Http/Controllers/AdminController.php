@@ -42,7 +42,8 @@ class AdminController extends Controller
             'bis_university_manager'=> 'University Manager',
             'bis_academic_lecturer'=> 'Academic Lecturer',
             'head_of_office'=> 'Head of Office',
-            'bis_department_secretary'=> 'Department Secretary',
+            // 'bis_department_secretary'=> 'Department Secretary',
+            'bis_department_coordinator'=> 'Department Coordinantor',
             'bis_department_head'=> 'Department Head',
             'dean_of_students'=> 'Dean of Students'
         ];
