@@ -9,10 +9,11 @@
   <div class="flex justify-between">
     <div class="flex items-baseline gap-4">
       <h1 class="text-base font-semibold leading-7 text-gray-900 sm:text-2xl sm:truncate mb-2">{{ $course->name }}</h1>
-      <a href="{{ route('print.courseSyllabus', ['lang' => app()->getLocale(), 'course' => $course]) }}" class="inline-flex items-center gap-x-1.5 rounded-md bg-indigo-600 py-1 px-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500">
-        @svg('icons/pdf', '-ml-0.5 h-4 w-4')
-        Print
-      </a>
+      <a href="{{ route('print.courseSyllabus', ['lang' => app()->getLocale(), 'studyProgram' => $studyProgram->id ?? null, 'course' => $course->id]) }}" 
+        class="inline-flex items-center gap-x-1.5 rounded-md bg-indigo-600 py-1 px-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500">
+         @svg('icons/pdf', '-ml-0.5 h-4 w-4')
+         Print
+     </a>
     </div>
     <h1 class="text-base font-semibold leading-7 text-gray-900 sm:text-2xl sm:truncate mb-2">{{ $course->lecturer->fullname }}, {{ $course->lecturer->title }}</h1>
   </div>

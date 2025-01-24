@@ -326,7 +326,7 @@ Route::prefix('{lang}/curriculums')->group(function(){
     Route::get('/{studyProgram}',[StudyProgramController::class, 'showCourses'])->name("program.courses");
     Route::get('/{curriculaDefinitionVersion}/course/{courseVersion}/versions',[StudyProgramController::class, 'showCourseHistory'])->name("course.versions");
     Route::get('/{studyProgram}/course/{course}/version/show',[StudyProgramController::class, 'showCourse'])->name("course.version.show");
-    Route::get('course/{course}/syllabus', [PrintController::class, 'courseSyllabus'])->name('print.courseSyllabus');
+    Route::get('{studyProgram?}/course/{course}/syllabus', [PrintController::class, 'courseSyllabus'])->name('print.courseSyllabus')->where('studyProgram', '.*');;
   })->where('lang', 'en|sq');
 
 Route::get('/forgot-password', function () {

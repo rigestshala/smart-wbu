@@ -111,7 +111,7 @@
         <tbody>
             <tr>
                 <td align="center" colspan="2">{{ strtoupper($course->code) }}</td>
-                <td align="center">{{ $course->type }}</td>
+                <td align="center">{{ $courseType }}</td>
                 <td align="center" width="100">
                     @if (App::getLocale() === 'sq')
                         {{ $course->semester->name }}

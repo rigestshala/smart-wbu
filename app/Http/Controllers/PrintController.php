@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Admission;
+use App\Models\StudyProgram;
 use App\Models\Course;
 use App\Models\CourseExam;
 use App\Models\PersonnelAppointment;
@@ -118,14 +118,27 @@ class PrintController extends Controller
         return $mpdf->stream($fileName);
     }
 
-    public function courseSyllabus($locale, Course $course)
+    public function courseSyllabus($locale, ?StudyProgram $studyProgram, Course $course)
     {
         App::setLocale($locale);
+    
+        if ($studyProgram) {
+            // Logic when studyProgram is provided
+            $courseInCurricula = $studyProgram->curricula->courses
+                ->where('pivot.course_definition_version_id', $course->version_id)
+                ->first();
+            
+            $courseType = $courseInCurricula->pivot->type ?? 'N/A';
+        } else {
+            // Logic when studyProgram is not provided
+            $courseType = $course->type ?? 'N/A';
+        }
+    
         $fileName = strtolower($course->code . '_syllabus.pdf');
         $fileName = str_replace(' ', '_', $fileName);
-        
-        $pdf = Pdf::loadView('print.courses.syllabus', compact('course', 'fileName'));
-
+    
+        $pdf = Pdf::loadView('print.courses.syllabus', compact('course', 'fileName', 'courseType'));
+    
         return $pdf->stream($fileName);
     }
 
