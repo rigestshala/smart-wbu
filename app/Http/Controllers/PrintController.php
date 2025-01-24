@@ -134,7 +134,7 @@ class PrintController extends Controller
     {
         App::setLocale('sq');
 
-        $department = $course->version->curriculaVersions()->first()->studyProgram->department;
+        $department = $course->department;
 
         $facultyName = $department->faculty->name;
 
@@ -168,7 +168,7 @@ class PrintController extends Controller
     {
         App::setLocale('sq');
 
-        $department = $course->version->curriculaVersions()->first()->studyProgram->department;
+        $department = $course->department;
 
         $facultyName = $department->faculty->name;
 
@@ -235,7 +235,7 @@ class PrintController extends Controller
 
         $facultyName = $studyProgram->department->faculty->name;
 
-        $departmentName = $studyProgram->department->name;
+        $departmentName = $course->department->name;
 
         $semester = app('currentSemester');
 
@@ -267,7 +267,7 @@ class PrintController extends Controller
 
         $facultyName = $studyProgram->department->faculty->name;
 
-        $department = $studyProgram->department;
+        $department = $course->department;
         $departmentName = $department->name;
         $departmentNameEn = $department->name_en;
 
@@ -324,7 +324,7 @@ class PrintController extends Controller
         
         $facultyName = $studyProgram->department->faculty->name;
         
-        $department = $studyProgram->department;
+        $department = $course->department;
         $departmentName = $department->name;
         $departmentNameEn = $department->name_en;
         
