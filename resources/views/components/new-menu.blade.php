@@ -104,6 +104,13 @@
                                 </a>
                             </div>
                         </div>
+                        <a href="{{ route('grades.finalization', app('currentSemester')->id) }}"
+                            class="{{ request()->routeIs('grades.finalization') ?
+                            'text-gray-300 bg-slate-800 hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-lg':
+                            'text-gray-300 bg-slate-900 hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-lg'}}">
+                            @svg('icons/pencil-square', 'text-gray-400 group-hover:text-gray-300 mr-4 flex-shrink-0 h-6 w-6')
+                            Semester Grades
+                        </a>
                         <a href="{{ route('card.applications') }}"
                             class="{{ request()->routeIs('card.applications*') ?
                             'text-gray-300 bg-slate-800 hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-lg':
@@ -721,6 +728,14 @@
                             </div>
                         </div>
                     </div>
+                    <a href="{{ route('grades.finalization', app('currentSemester')->id) }}"
+                        class="{{ request()->routeIs('grades.finalization') ?
+                            'text-white bg-slate-800 border border-transparent hover:cursor-pointer group flex items-center px-2 py-2 text-sm font-medium rounded-lg' :
+                            'text-gray-300 bg-slate-900 hover:bg-slate-800 hover:cursor-pointer hover:text-white group flex items-center px-2 py-2 text-sm font-medium rounded-lg' }}"
+                        >
+                        @svg('icons/pencil-square', 'text-gray-400 group-hover:text-gray-300 mr-3 flex-shrink-0 h-6 w-6')
+                        Semester Grades
+                    </a>
                     <a href="{{ route('card.applications') }}"
                         class="{{ request()->routeIs('card.applications*') ?
                             'text-white bg-slate-800 border border-transparent hover:cursor-pointer group flex items-center px-2 py-2 text-sm font-medium rounded-lg' :

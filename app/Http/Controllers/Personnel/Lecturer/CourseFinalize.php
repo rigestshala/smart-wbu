@@ -4,8 +4,6 @@ namespace App\Http\Controllers\Personnel\Lecturer;
 
 use App\Http\Controllers\Controller;
 use App\Models\Course;
-use Carbon\Carbon;
-use Illuminate\Support\Facades\DB;
 
 class CourseFinalize extends Controller
 {

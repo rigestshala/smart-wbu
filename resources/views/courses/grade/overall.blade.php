@@ -22,15 +22,15 @@
                     Final Evaluation Table
                 </a>
                 @can('lecturer')
-                 <button type="button" x-on:click="finalizeGrades()" x-show="!gradesFinalized" class="px-5 py-2.5 text-sm font-medium text-white inline-flex items-center bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 rounded-lg text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5 text-white me-2">
-                        <path fill-rule="evenodd" d="M12 1.5a5.25 5.25 0 0 0-5.25 5.25v3a3 3 0 0 0-3 3v6.75a3 3 0 0 0 3 3h10.5a3 3 0 0 0 3-3v-6.75a3 3 0 0 0-3-3v-3c0-2.9-2.35-5.25-5.25-5.25Zm3.75 8.25v-3a3.75 3.75 0 1 0-7.5 0v3h7.5Z" clip-rule="evenodd" />
-                    </svg>                      
-                    Finalize Grades
-                </button>
+                    <button type="button" x-on:click="finalizeGrades()" x-show="!gradesFinalized" class="px-5 py-2.5 text-sm font-medium text-white inline-flex items-center bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 rounded-lg text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5 text-white me-2">
+                            <path fill-rule="evenodd" d="M12 1.5a5.25 5.25 0 0 0-5.25 5.25v3a3 3 0 0 0-3 3v6.75a3 3 0 0 0 3 3h10.5a3 3 0 0 0 3-3v-6.75a3 3 0 0 0-3-3v-3c0-2.9-2.35-5.25-5.25-5.25Zm3.75 8.25v-3a3.75 3.75 0 1 0-7.5 0v3h7.5Z" clip-rule="evenodd" />
+                        </svg>                      
+                        Finalize Grades
+                    </button>
                 @endcan
                 @can('student_affairs')
-                    @if (!$course->is_finalized)
+                    @if (!$course->is_finalized && $course->grades_finalized )
                     <a href="{{ route("course.grade.finalize", $course->id) }}" @click="loading=true" x-show="!loading" class="inline-flex items-center gap-x-1.5 rounded-md bg-blue-600 px-2.5 py-1.5 ml-1 text-sm font-semibold text-white shadow-sm hover:bg-blue-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600">
                         @svg('icons/bookmark', '-ml-0.5 h-4 w-4')
                         Finalize
@@ -105,7 +105,7 @@
                                     @endif
                                 @endforeach
                                 <td class="whitespace-nowrap px-2 sm:px-0 py-4 text-center font-medium text-sm text-gray-800 bg-yellow-100 border-x border-gray-200">
-                                    @if ($exam['grades'][0]['grade_letter'] === 'P' || $exam['grades'][0]['grade_letter'] === 'I' || ($exam['type'] === 'final' && !$exam['grades'][0]['student_attended'] && !$student['has_attended_course']))
+                                    @if ($exam['grades'][0]['grade_letter'] === 'P' || $exam['grades'][0]['grade_letter'] === 'I' || ($exam['type'] === 'final' && !$exam['grades'][0]['student_attended'] && !$student['has_attended_course']) || ($exam['type'] === 'final' && !$exam['grades'][0]['student_attended']))
                                         -----
                                     @else
                                         {{ $student['overall']['points'] }} / 100
@@ -128,23 +128,42 @@
             gradesFinalized: {{ Js::from($course->grades_finalized) }},
             loading: false,
             finalizeGrades() {
-                this.loading = true;
-                axios.get("{{ url(route('course.finalize', ['course' => $course->id])) }}")
-                .then(response => {
-                    this.loading = false
-                    this.gradesFinalized = true
-                    Swal.fire({
-                        toast: true,
-                        icon: 'success',
-                        position: 'top-end',
-                        timer: 2000,
-                        timerProgressBar: true,
-                        showConfirmButton: false,
-                        title: response.data.message,
-                    })
-                })
-                .catch(error => {
-                    console.error(error);
+                Swal.fire({
+                    title: 'Are you sure?',
+                    text: 'Once finalized, you will not be able to edit grades without permission.',
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#3085d6',
+                    cancelButtonColor: '#d33',
+                    confirmButtonText: 'Yes, finalize it!',
+                    cancelButtonText: 'Cancel',
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        this.loading = true;
+                        axios.get("{{ url(route('course.finalize', ['course' => $course->id])) }}")
+                            .then(response => {
+                                this.loading = false;
+                                this.gradesFinalized = true;
+                                Swal.fire({
+                                    toast: true,
+                                    icon: 'success',
+                                    position: 'top-end',
+                                    timer: 2000,
+                                    timerProgressBar: true,
+                                    showConfirmButton: false,
+                                    title: response.data.message,
+                                });
+                            })
+                            .catch(error => {
+                                this.loading = false;
+                                console.error(error);
+                                Swal.fire({
+                                    icon: 'error',
+                                    title: 'Oops...',
+                                    text: 'Something went wrong. Please try again.',
+                                });
+                            });
+                    }
                 });
             }
         };
