@@ -50,7 +50,6 @@ use App\Http\Controllers\Personnel\StudentAffairs\CourseUnblock as CourseUnblock
 use App\Http\Controllers\DiplomaController;
 use App\Http\Controllers\ExportController;
 use App\Http\Controllers\ExportRegistersController;
-use App\Http\Controllers\FileController;
 use App\Http\Controllers\Personnel\Advisor\IndexController;
 use App\Http\Controllers\StudentCurriculumController;
 use App\Http\Controllers\StudentExamGradeController;
@@ -58,6 +57,7 @@ use App\Http\Controllers\StudentFinanceController;
 use App\Http\Controllers\StudentTranscriptController;
 use App\Http\Controllers\StudentTransferController;
 use App\Http\Controllers\CourseRegistrationStatisticsController;
+use App\Http\Controllers\PersonnelProfileController;
 use App\Http\Controllers\UniversityDocumentsController;
 use App\Http\Controllers\SurveyController;
 use Illuminate\Support\Facades\Auth;
@@ -358,5 +358,7 @@ Route::get('/courses/export', [ExportController::class, 'export_semester_courses
 //   Route::delete('/delete/{filename}', [FileController::class, 'delete'])->name('files.delete');
 // });
 
+
+Route::get('personnel/{personnel}/profile', [PersonnelProfileController::class, 'external'])->name('personnel.profile.external');
 
 Route::get('/authors', function() {print("Proudly built by: <ul><li>Elsid Miraka <strong>(Project Manager/Lead Developer)</strong></li><li>Rigest Shala <strong>(Junior Developer)</strong></li><li>Filan Fisteku <strong>(Junior Developer)</strong></li>");});

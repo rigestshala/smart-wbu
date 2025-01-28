@@ -53,8 +53,7 @@ class PersonnelProfileController extends Controller
         // return view('personnel.profile.edit', compact('personnel'));
     }
 
-    public function externalProfile(){
-        
-        return view('personnel.profile.external');
+    public function external(Personnel $personnel){
+        return view('personnel.profile.index', compact('personnel'));
     }
 }
