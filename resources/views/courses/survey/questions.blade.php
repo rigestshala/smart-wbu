@@ -68,6 +68,14 @@
             </div>
         </div>
         @endforeach
-        <button type="submit" class="block w-full rounded-md bg-lime-600 px-3 py-3 text-center text-sm font-semibold text-white shadow-sm hover:bg-lime-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime-600">Submit</button>
+        <button 
+            type="submit" 
+            x-data="{ isSubmitting: false }" 
+            x-on:click.prevent="if (!isSubmitting) { isSubmitting = true; $el.closest('form').submit(); }" 
+            x-bind:disabled="isSubmitting"
+            class="block w-full rounded-md bg-lime-600 px-3 py-3 text-center text-sm font-semibold text-white shadow-sm hover:bg-lime-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime-600 disabled:bg-gray-400 disabled:cursor-not-allowed">
+            Submit
+        </button>
+        {{-- <button type="submit" class="block w-full rounded-md bg-lime-600 px-3 py-3 text-center text-sm font-semibold text-white shadow-sm hover:bg-lime-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime-600">Submit</button> --}}
     </form>
 </x-layout>

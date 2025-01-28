@@ -33,7 +33,7 @@ class CheckSurveyActive
         $currentSemester = app('currentSemester');
 
         $studentSemesterCoursesCount = $student->courses()->where('courses.semester_id', $currentSemester->id)->count();
-        $studentSurveyCount = $student->surveys()->where('semester_id', $currentSemester->id)->count();
+        $studentSurveyCount = $student->surveys()->where('semester_id', $currentSemester->id)->pluck('course_id')->unique()->count();
 
         if ($currentDate >= $startDate && $currentDate <= $endDate) {
             // Survey is active, allow access to survey routes
