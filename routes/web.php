@@ -68,6 +68,11 @@ Route::get('/debug-sentry', function () {
   throw new Exception('My first Sentry error!');
 });
 
+Route::post('/clear-bachelor-alert', function () {
+  session()->forget('show_additionals_exams_alert');
+  return response()->json(['status' => 'success']);
+})->name('clear.bachelor.alert');
+
 Route::get('/verify-transcript/{transcriptKey}', [StudentTranscriptController::class, 'verifyTranscript'])->name('transcript.verify');
 Route::get('/_vst', [StudentTranscriptController::class, 'redirectOldTranscript']);
 

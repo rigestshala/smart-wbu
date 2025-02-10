@@ -56,6 +56,10 @@
             <th style="font-weight: bold;">Diploma Withdrawal</th>
             <th style="font-weight: bold;">ECTS Completed</th>
             <th style="font-weight: bold;">CGPA</th>
+            <th style="font-weight: bold;">Program Fee</th>
+            <th style="font-weight: bold;">Scholarship Percent</th>
+            <th style="font-weight: bold;">Scholarship Type</th>
+            <th style="font-weight: bold;">To Be Paid</th>
         </tr>
     </thead>
     <tbody>
@@ -116,6 +120,10 @@
             <td>{{ $student['diploma_withdrawal'] }}</td>
             <td>{{ $student['ects_completed'] }}</td>
             <td>{{ $student['average'] }}</td>
+            <td>{{ $student['program_fee'] }}</td>
+            <td>{{ $student['scholarship_percent'] }}</td>
+            <td>{{ $student['scholarship_type'] }}</td>
+            <td>{{ $student['to_be_paid'] }}</td>
         </tr>
         @endforeach
     </tbody>

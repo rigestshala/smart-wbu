@@ -204,6 +204,7 @@ class ExportController extends Controller
             $query->where('type', $programType);
         })
         ->with(['studyProgram', 'languageInfo.language', 'highSchool', 'previousUniversity', 'transfer', 'termination', 'graduation'])
+        ->orderByDesc('number')
         ->get()
         ->map(function ($student) {
 	
@@ -236,16 +237,41 @@ class ExportController extends Controller
         }
             
 
-            //     $languages = $student->languageInfo->map(function ($languageInfo) {
-            // $language = $languageInfo->language->name ?? 'N/A';
-            // $is_native = $languageInfo->is_native ? 'Yes' : 'No';
-            // $level = $languageInfo->level_albanian ?? 'N/A';
-            // $exam_type = $languageInfo->exam_type ?? 'N/A';
-            // $exam_date = $languageInfo->exam_date ? $languageInfo->exam_date->format('d/m/Y') : 'N/A';
-            // $score = $languageInfo->score ?? 'N/A';
+            $scholarshipFeesTable = $student->fees()->orderBy('year_id')->latest()->first();
+            $useFeesTable = $scholarshipFeesTable && $scholarshipFeesTable->official_amount != 0;
 
-            //             return "$language (Native: $is_native, Level: $level, Exam Type: $exam_type, Exam Date: $exam_date, Score: $score)";
-            //         })->implode(', ');
+            // $scholarshipPercent = $useFeesTable ? 
+            //     ($scholarshipFeesTable->scholarship_percent ?: $scholarshipFeesTable->discount_percent) : 
+            //     ($student->scholarship_percent ?: $student->discount_percent ?: 0);
+
+            // Determine scholarship percent from the scholarship fees table or student model
+            if ($useFeesTable) {
+                // If the scholarship percentage is not zero, use it
+                if ($scholarshipFeesTable->scholarship_percent != 0.00) {
+                    $scholarshipPercent = $scholarshipFeesTable->scholarship_percent;
+                }
+                // If the scholarship percentage is zero and discount percent is not zero, use the discount percent
+                elseif ($scholarshipFeesTable->discount_percent != 0) {
+                    $scholarshipPercent = $scholarshipFeesTable->discount_percent;
+                }
+                // If both are zero, set scholarship percent to 0
+                else {
+                    $scholarshipPercent = 0;
+                }
+            } else {
+                // If no fees table is available, check the student model directly
+                if ($student->scholarship_percent != 0.00) {
+                    $scholarshipPercent = $student->scholarship_percent;
+                }
+                // If scholarship percent is zero and discount percent is not zero, use the discount percent
+                elseif ($student->discount_percent != 0) {
+                    $scholarshipPercent = $student->discount_percent;
+                }
+                // If both are zero, set scholarship percent to 0
+                else {
+                    $scholarshipPercent = 0;
+                }
+            }
     
             return [
                 'id_number' => $student->number,
@@ -302,6 +328,10 @@ class ExportController extends Controller
                 'diploma_withdrawal' => $student->graduation?->diploma_withdrawn,
 		        'ects_completed' => $ectsCompleted,
 		        'average' => $averageCGPAFormatted,
+                'program_fee' => $student->program_fee,
+                'scholarship_percent' => $scholarshipPercent,
+                'scholarship_type' => $student->scholarship->name ?? null,
+                'to_be_paid' => $useFeesTable ? $scholarshipFeesTable->remaining_amount : $student->calculated_fee,
             ];
         });
 

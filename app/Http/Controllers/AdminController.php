@@ -86,6 +86,8 @@ class AdminController extends Controller
         if ($user === null) abort(404);
 
         \Auth::login($user);
+        session()->put('show_additionals_exams_alert', true);
+
         return redirect()->route('login')->with('status', ['type' => 'success', 'message' => 'You impersonated successfully!']);
     }
 

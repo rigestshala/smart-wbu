@@ -9,7 +9,6 @@ use Laravel\Socialite\Facades\Socialite;
 use Illuminate\Support\Facades\Auth;
 use App\Models\User;
 use App\Services\GoogleService;
-use Illuminate\Http\Request;
 
 class LoginController extends Controller
 {
@@ -97,6 +96,7 @@ class LoginController extends Controller
         if($user)
         {
             Auth::login($user);
+            session()->put('show_additionals_exams_alert', true);
             return redirect()->route('home');
         }
 

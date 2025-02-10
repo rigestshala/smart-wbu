@@ -116,6 +116,31 @@
 
     <script>
         window.onload = function() {
+
+            @if (auth()->user()->isStudent)
+                @if (session()->has('show_additionals_exams_alert') && auth()->user()->person->studyProgram->type === 'bachelor' && auth()->user()->person->status === 'ongoing')
+                    @if (auth()->user()->person->birthplace_country_id == 3)
+                        Swal.fire({
+                            title: 'Njoftim i Rëndësishëm!',
+                            html: 'Aplikimet për provimet shtesë për studentët Bachelor, të cilët kanë lëndë të mbartura me nota <b>D-</b> ose <b>F</b>, do të realizohen nga data <b>10 deri më 13 Shkurt</b>, pranë Zyrës së Sekretarisë Mësimore.<br> Ju mund të aplikoni deri në <b>3 lëndë</b>, ndërsa provimet do të zhvillohen më <b>14 Shkurt</b>.<br> Pagesa është <b>75 euro për lëndë</b>.',
+                            icon: 'info',
+                            confirmButtonText: 'OK'
+                        }).then(() => {
+                            fetch("{{ route('clear.bachelor.alert') }}", { method: "POST", headers: {'X-CSRF-TOKEN': '{{ csrf_token() }}'} });
+                        });
+                    @else
+                        Swal.fire({
+                            title: 'Important Notification!',
+                            html: 'Applications for additional exams for Bachelor students, who have failed courses with grades <b>D-</b> or <b>F</b>, will be accepted from <b>10th to 13th February</b> at the Registrar\'s Office.<br> You can apply for up to <b>3 courses</b>, and the exams will take place on <b>14th February</b>.<br> The fee is <b>75 euros per course</b>.',
+                            icon: 'info',
+                            confirmButtonText: 'OK'
+                        }).then(() => {
+                            fetch("{{ route('clear.bachelor.alert') }}", { method: "POST", headers: {'X-CSRF-TOKEN': '{{ csrf_token() }}'} });
+                        });
+                    @endif
+                @endif
+            @endif
+
             const forms = document.querySelectorAll('form');
             const textareas = document.querySelectorAll('textarea');
 

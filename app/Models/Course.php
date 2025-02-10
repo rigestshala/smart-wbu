@@ -72,7 +72,7 @@ class Course extends Model
 
     public function getTranslatedLevelAttribute()
     {
-        $locale = App::getLocale();
+        $locale = 'sq';
         $programTypes = config('study_programs');
         $translations = config('study_programs.translations');
 
