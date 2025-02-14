@@ -601,6 +601,16 @@
                         {{ ucfirst(__('sidebar_menu.curriculums')) }}
                     </a>
                 @endcan
+
+                @can('department_coordinator')
+                    <a href="{{ route('dep_coordinator.students') }}"
+                        class="text-gray-300 bg-slate-900 hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-lg">
+                        @svg('icons/users', 'text-gray-400 group-hover:text-gray-300 mr-4 flex-shrink-0 h-6 w-6') 
+                        {{ ucfirst(__('sidebar_menu.students')) }}
+                    </a>
+                @endcan
+
+
                 @can('it_office')
                      <a href="{{ route('advisors') }}"
                         class="text-gray-300 bg-slate-900 hover:text-white group flex items-center px-2 py-2 text-base font-medium rounded-lg">
@@ -1275,6 +1285,16 @@
                             <path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" />
                         </svg>                          
                         {{ ucfirst(__('sidebar_menu.curriculums')) }}
+                    </a>
+                @endcan
+
+                @can('department_coordinator')
+                    <a href="{{ route('dep_coordinator.students') }}"
+                        class="{{ request()->routeIs('dep_head.department.students*') ?
+                        'text-white bg-slate-800 border border-transparent hover:cursor-pointer group flex items-center px-2 py-2 text-sm font-medium rounded-lg' :
+                        'text-gray-300 bg-slate-900 hover:bg-slate-800 hover:cursor-pointer hover:text-white group flex items-center px-2 py-2 text-sm font-medium rounded-lg' }}">
+                        @svg('icons/users', 'text-gray-400 group-hover:text-gray-300 mr-3 flex-shrink-0 h-6 w-6')
+                        {{ trans('sidebar_menu.students') }}
                     </a>
                 @endcan
 

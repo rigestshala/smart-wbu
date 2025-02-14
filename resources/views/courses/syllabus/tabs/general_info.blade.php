@@ -21,22 +21,26 @@
         
         <!-- Content Section -->
         <div class="text-sm leading-6 text-gray-700 w-full sm:w-2/3">
+          @if (!is_null($course->programs))
             <ul class="list-disc list-inside">
-                @foreach ($course->programs as $program)
-                    @php
-                        // Filter the curriculum courses for the matching course definition version ID
-                        $courseInCurricula = $program->curricula->courses
-                            ->where('pivot.course_definition_version_id', $course->version_id)
-                            ->first();
-                        
-                        $type = $courseInCurricula->pivot->type ?? 'N/A'; // Access pivot type or set default
-                    @endphp
-                    <li>
-                        <span class="font-semibold">{{ $type }}</span>
-                        <span class="text-gray-600">({{ $program->name }})</span>
-                    </li>
-                @endforeach
+              @foreach ($course->programs as $program)
+                @php
+                    // Filter the curriculum courses for the matching course definition version ID
+                    $courseInCurricula = $program->curricula->courses
+                        ->where('pivot.course_definition_version_id', $course->version_id)
+                        ->first();
+                    
+                    $type = $courseInCurricula->pivot->type ?? 'N/A'; // Access pivot type or set default
+                @endphp
+                <li>
+                    <span class="font-semibold">{{ $type }}</span>
+                    <span class="text-gray-600">({{ $program->name }})</span>
+                </li>
+              @endforeach
             </ul>
+          @else
+            <p class="text-sm leading-6 text-gray-700 font-semibold w-full sm:w-2/3">{{ $course->type }}</p>
+          @endif
         </div>
     </div>
     

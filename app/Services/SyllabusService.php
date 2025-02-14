@@ -3,12 +3,6 @@
 namespace App\Services;
 use App\Models\Course;
 use App\Models\Personnel;
-use Illuminate\Http\Request;
-use App\Models\CourseDefinition;
-use App\Models\CourseDefinitionVersion;
-use App\Models\PersonnelCourse;
-use App\Services\SyllabusService;
-use Illuminate\Support\Facades\DB;
 
 class SyllabusService
 {

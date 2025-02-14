@@ -14,9 +14,11 @@ use App\Models\Student;
 class CourseRegistrationController extends Controller
 {
     protected $advisor;
+    protected $currentSemester;
 
     public function __construct()
     {
+        $this->currentSemester = app('latestSemester');
         $this->middleware('auth');
         $this->middleware(function ($request, $next) {
             $this->advisor = Auth::user()->person;
@@ -28,7 +30,7 @@ class CourseRegistrationController extends Controller
     public function show(Student $student){
 
         $courseVersionIds = $student->curriculumCourses->pluck('id');
-        $courses = app('currentSemester')->courses()->whereIn('version_id', $courseVersionIds)->get();
+        $courses = $this->currentSemester->courses()->whereIn('version_id', $courseVersionIds)->get();
 
         $studentCourses = $this->getStudentCourses($student);
 
@@ -40,7 +42,7 @@ class CourseRegistrationController extends Controller
 
         $courseRegistration = StudentCourseRegistration::where([
             'student_id' => $student->id,
-            'semester_id' => app('currentSemester')->id,
+            'semester_id' => $this->currentSemester->id,
             'course_reg_status'=> 'waiting',
             'course_reg_updated_by' => 'student',
         ])
@@ -68,7 +70,7 @@ class CourseRegistrationController extends Controller
 
         StudentCourse::create([
             'student_id' => $student->id,
-            'semester_id' => app('currentSemester')->id,
+            'semester_id' => $this->currentSemester->id,
             'course_id' => $course_id,
             'is_editable' => false,
         ]);
@@ -88,7 +90,7 @@ class CourseRegistrationController extends Controller
 
         $courseRegistration = StudentCourseRegistration::where([
             'student_id' => $student->id,
-            'semester_id' => app('currentSemester')->id,
+            'semester_id' => $this->currentSemester->id,
             'course_reg_status' => 'waiting',
             'course_reg_updated_by' => 'student',
         ])
@@ -132,7 +134,7 @@ class CourseRegistrationController extends Controller
 
     private function getStudentCourses($student)
     {
-        return $student->courses()->with('lecturer')->where('grades_finalized', false)->get();
+        return $student->courses()->with('lecturer')->where('courses.semester_id', app('latestSemester')->id)->where('grades_finalized', false)->get();
     }
 
     private function checkForPermission($student)
@@ -141,7 +143,7 @@ class CourseRegistrationController extends Controller
         $latestRegistration = StudentCourseRegistration::query()
             ->where([
                 'student_id' => $student->id, 
-                'semester_id' => app('currentSemester')->id,
+                'semester_id' => $this->currentSemester->id,
                 'course_reg_status' => 'waiting',
                 'course_reg_updated_by'=> 'student'
             ])
@@ -162,7 +164,7 @@ class CourseRegistrationController extends Controller
     private function getCourseRegistrationStatus($student)
     {
         $courseRegistration = StudentCourseRegistration::query()
-            ->where(['student_id' => $student->id, 'semester_id' => app('currentSemester')->id])
+            ->where(['student_id' => $student->id, 'semester_id' => $this->currentSemester->id])
             ->orderByDesc('id')
             ->first();
 

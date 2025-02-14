@@ -14,9 +14,11 @@ use App\Models\Student;
 class CourseAddDropController extends Controller
 {
     protected $advisor;
+    protected $currentSemester;
 
     public function __construct()
     {
+        $this->currentSemester = app('latestSemester');
         $this->middleware('auth');
         $this->middleware(function ($request, $next) {
             $this->advisor = Auth::user()->person;
@@ -28,7 +30,7 @@ class CourseAddDropController extends Controller
     public function show(Student $student){
 
         $courseVersionIds = $student->curriculumCourses->pluck('id');
-        $courses = app('currentSemester')->courses()->whereIn('version_id', $courseVersionIds)->get();
+        $courses = $this->currentSemester->courses()->whereIn('version_id', $courseVersionIds)->get();
 
         $studentCourses = $this->getStudentCourses($student);
 
@@ -38,7 +40,7 @@ class CourseAddDropController extends Controller
 
         $courseRegistration = StudentCourseRegistration::where([
             'student_id' => $student->id,
-            'semester_id' => app('currentSemester')->id,
+            'semester_id' => $this->currentSemester->id,
             'course_reg_status' => 'approved',
             'course_reg_updated_by' => 'advisor',
             'add_drop_status' => 'waiting',
@@ -91,7 +93,7 @@ class CourseAddDropController extends Controller
 
         StudentCourse::create([
             'student_id' => $student->id,
-            'semester_id' => app('currentSemester')->id,
+            'semester_id' => $this->currentSemester->id,
             'course_id' => $course_id,
             'is_editable' => false,
         ]);
@@ -111,7 +113,7 @@ class CourseAddDropController extends Controller
 
         $courseRegistration = StudentCourseRegistration::where([
             'student_id' => $student->id,
-            'semester_id' => app('currentSemester')->id,
+            'semester_id' => $this->currentSemester->id,
             'course_reg_status' => 'approved',
             'course_reg_updated_by' => 'advisor',
             'add_drop_status' => 'waiting',
@@ -162,7 +164,7 @@ class CourseAddDropController extends Controller
         // Fetch the latest approved registration record by advisor
         $latestRegistration = StudentCourseRegistration::query()
             ->where('student_id', $student->id)
-            ->where('semester_id', app('currentSemester')->id)
+            ->where('semester_id', $this->currentSemester->id)
             ->where('course_reg_status', 'approved')
             ->where('course_reg_updated_by', 'advisor')
             ->where('add_drop_status', 'waiting')
@@ -184,7 +186,7 @@ class CourseAddDropController extends Controller
     private function getAddDropStatus($student)
     {
         $courseRegistration = StudentCourseRegistration::query()
-            ->where(['student_id' => $student->id, 'semester_id' => app('currentSemester')->id])
+            ->where(['student_id' => $student->id, 'semester_id' => $this->currentSemester->id])
             ->orderByDesc('id')
             ->first();
 

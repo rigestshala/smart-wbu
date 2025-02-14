@@ -107,6 +107,7 @@
                     })
                     .then((response) => {
                         this.loading = false;
+                        console.log(filtersString);
                         history.pushState(null, '', `students?query=${this.query}&filters=${filtersString}`);
                         document.getElementById('students').innerHTML = response.data;
                     })

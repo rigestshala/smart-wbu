@@ -224,6 +224,14 @@ class Student extends Model
         return $this->hasOne(StudentRegistrationPayment::class)->where('semester_id', app('currentSemester')->id);
     }
 
+    /**
+     * Course registrations payment for current semester that belong to the student.
+     */
+    public function latestSemesterPayment()
+    {
+        return $this->hasOne(StudentRegistrationPayment::class)->where('semester_id', app('latestSemester')->id);
+    }
+
     
     public function transfer()
     {
@@ -452,7 +460,7 @@ class Student extends Model
         $financeStatus = optional($this->currentSemesterPayment)->payment_status;
         if (!$financeStatus) {
             $blocks[] = [
-                'message' => "Finance problem: Contact the finance office.",
+                'message' => "Finance problem: Contact the finance office (finance@beder.edu.al).",
                 'status' => "finance problem"
             ];
         }
@@ -460,7 +468,7 @@ class Student extends Model
         // Check if all required documents are available
         if (!$this->document_status) {
             $blocks[] = [
-                'message' => "Document problem: Contact the registrar's office.",
+                'message' => "Document problem: Contact the registrar's office (registrar@beder.edu.al).",
                 'status' => "document problem"
             ];
         }
@@ -669,6 +677,11 @@ class Student extends Model
         return $this->hasOne(StudentCourseRegistration::class)->where('semester_id', app('currentSemester')->id)->latest('id');
     }
 
+    public function latestSemesterCourseRegistration(): \Illuminate\Database\Eloquent\Relations\HasOne
+    {
+        return $this->hasOne(StudentCourseRegistration::class)->where('semester_id', app('latestSemester')->id)->latest('id');
+    }
+
     public function courseRegistrationForSemester(Semester $semester): \Illuminate\Database\Eloquent\Relations\HasOne
     {
         return $this->hasOne(StudentCourseRegistration::class)
@@ -688,7 +701,7 @@ class Student extends Model
             return false;
         }
 
-        $currentSemesterId = app('currentSemester')->id;
+        $currentSemesterId = app('latestSemester')->id;
         $studyProgramType = $this->studyProgram->type;
         
         $registrationPeriod = SemesterCourseRegistration::query()
@@ -712,7 +725,7 @@ class Student extends Model
             return false;
         }
         
-        $currentSemesterId = app('currentSemester')->id;
+        $currentSemesterId = app('latestSemester')->id;
         $studyProgramType = $this->studyProgram->type;
         
         $addAndDropPeriod = SemesterCourseRegistration::query()
@@ -734,6 +747,9 @@ class Student extends Model
     public function getHasRegisterSemesterCoursesAttribute()
     {
         $semesterCourseRegistration = $this->semesterCourseRegistration;
+        if ($this->studyProgram->type === 'bachelor') {
+            $semesterCourseRegistration = $this->latestSemesterCourseRegistration;
+        }
     
         if (!$semesterCourseRegistration) {
             return false;
@@ -898,6 +914,13 @@ class Student extends Model
 
     public function hasSufficientAttendance($course)
     {
+        $studentCourse = StudentCourse::firstWhere(['student_id' => $this->id, 'course_id' => $course->id]);
+        $hasAttendedCourse = $course->version->is_thesis ? true : $studentCourse->isAttended;
+
+        if ($hasAttendedCourse) {
+           return $hasAttendedCourse;
+        }
+        
         if ($course->version->level === 'bachelor') {
             return $this->getAttendancePercent($course) >= config('app.attendance_required_percent_bachelor');
         }
@@ -1068,7 +1091,7 @@ class Student extends Model
             ['program_type' => $this->studyProgram->type],
             ['department_id' => $this->studyProgram->department_id],
             ['reg_year' => $this->reg_date->year],
-            ['current_class' => $this->current_class],
+            // ['current_class' => $this->current_class],
         );
     }
 }

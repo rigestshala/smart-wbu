@@ -117,7 +117,7 @@
     <script>
         window.onload = function() {
 
-            @if (auth()->user()->isStudent)
+            /*@if (auth()->user()->isStudent)
                 @if (session()->has('show_additionals_exams_alert') && auth()->user()->person->studyProgram->type === 'bachelor' && auth()->user()->person->status === 'ongoing')
                     @if (auth()->user()->person->birthplace_country_id == 3)
                         Swal.fire({
@@ -139,7 +139,7 @@
                         });
                     @endif
                 @endif
-            @endif
+            @endif */
 
             const forms = document.querySelectorAll('form');
             const textareas = document.querySelectorAll('textarea');

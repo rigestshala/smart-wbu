@@ -283,6 +283,16 @@ class Personnel extends Model
         return !$activeAppointments->isEmpty();
     }
 
+    public function getIsDepartmentCoordinatorAttribute()
+    {
+        $activeAppointments = $this->appointments()
+            ->active()
+            ->where('personnel_role_id', 6)
+            ->get();
+
+        return !$activeAppointments->isEmpty();
+    }
+
     public function getIsItOfficeAttribute()
     {
         $activeAppointments = $this->appointments()
@@ -303,7 +313,7 @@ class Personnel extends Model
             return false;
         }
 
-        $currentSemesterId = app('currentSemester')->id;
+        $currentSemesterId = app('latestSemester')->id;
         
         $registrationPeriod = SemesterCourseRegistration::query()
             ->where('semester_id', $currentSemesterId)

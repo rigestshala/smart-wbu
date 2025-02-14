@@ -18,16 +18,16 @@ class Courses extends Controller
         $currentSemester = app('currentSemester');
 
         // Get previous courses with zero students
-        $prevCoursesWithZeroStudents = $authUser->activeCourses()
-            ->where('semester_id', '!=', $currentSemester->id)
-            ->doesntHave('students')
-            ->pluck('course_id')
-            ->toArray();
+        // $prevCoursesWithZeroStudents = $authUser->activeCourses()
+        //     ->where('semester_id', '!=', $currentSemester->id)
+        //     ->doesntHave('students')
+        //     ->pluck('course_id')
+        //     ->toArray();
 
         $courses = $authUser->activeCourses()
             ->with('students')
-            ->where('semester_id', $currentSemester->id)
-            ->whereNotIn('course_id', $prevCoursesWithZeroStudents)
+            ->whereIn('semester_id', [$currentSemester->id, app('latestSemester')->id])
+            // ->whereNotIn('course_id', $prevCoursesWithZeroStudents)
             ->get()
             ->append(['translatedName', 'approvedStudents']);
 

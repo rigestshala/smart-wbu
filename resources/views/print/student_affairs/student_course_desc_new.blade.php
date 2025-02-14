@@ -149,26 +149,26 @@ table td {
         </tr>
         <tbody>
             <tr class="tac">
-                <td colspan="2">{{ strtoupper($course->code) }}</td>
-                <td>{{ $course->type }}</td>
-                <td width="100">{{ $currentSemester }}</td>
-                <td>{{ $course->lecture_hour_per_week }}</td>
-                <td>{{ $course->seminar_hour_per_week }}</td>
-                <td>{{ $course->lab_hour_per_week }}</td>
-                <td>{{ $course->credit }}</td>
-                <td>{{ $course->ects }}</td>
+                <td style="text-align: center;" colspan="2">{{ strtoupper($course->code) }}</td>
+                <td style="text-align: center;">{{ $course->type }}</td>
+                <td style="text-align: center;">{{ $currentSemester }}</td>
+                <td style="text-align: center;">{{ $course->lecture_hour_per_week }}</td>
+                <td style="text-align: center;">{{ $course->seminar_hour_per_week }}</td>
+                <td style="text-align: center;">{{ $course->lab_hour_per_week }}</td>
+                <td style="text-align: center;">{{ $course->credit }}</td>
+                <td style="text-align: center;">{{ $course->ects }}</td>
             </tr>
-            <tr>
+            {{-- <tr>
                 <th colspan="4" align="right">{{  Str::ucfirst( trans('course_descriptions.lecturer') ) }}</th>
                 <td colspan="5">{{ $course->lecturer->fullname }}, {{ $course->lecturer->title }}</td>
-            </tr>
-            <tr>
+            </tr> --}}
+            {{-- <tr>
                 <th colspan="4" align="right">{{  Str::ucfirst( trans('course_descriptions.assistant') ) }}</th>
                 <td colspan="5">{{ $course->assistant ? $course->assistant->fullname . ', ' . $course->assistant->title : '' }}</td>
-            </tr>
+            </tr> --}}
             <tr>
-                <th colspan="4" align="right">{{  Str::ucfirst( trans('course_descriptions.course_lang') ) }}</th>
-                <td colspan="5">
+                <th colspan="3" align="right">{{  Str::ucfirst( trans('course_descriptions.course_lang') ) }}</th>
+                <td colspan="6">
                     @if (App::getLocale() === 'sq')
                         {{ $student->program_language->name_sh }}
                     @else
@@ -177,8 +177,8 @@ table td {
                 </td>
             </tr>
             <tr>
-                <th colspan="4" align="right">{{  Str::ucfirst( trans('course_descriptions.course_level') ) }}</th>
-                <td colspan="5">
+                <th colspan="3" align="right">{{  Str::ucfirst( trans('course_descriptions.course_level') ) }}</th>
+                <td colspan="6">
                     {{ $course->translated_level }}
                 </td>
             </tr>
@@ -186,8 +186,8 @@ table td {
             
             <!-- Description & Objectives -->
             <tr>
-                <th colspan="4" align="right">{{  Str::ucfirst( trans('course_descriptions.course_desc') ) }}</th>
-                <td colspan="5">
+                <th colspan="3" align="right">{{  Str::ucfirst( trans('course_descriptions.course_desc') ) }}</th>
+                <td colspan="6">
                     @if (App::getLocale() === 'sq')
                         {{ $course->description_alb }}
                     @else
@@ -196,8 +196,8 @@ table td {
                 </td>
             </tr>
             <tr>
-                <th colspan="4" align="right">{{  Str::ucfirst( trans('course_descriptions.course_objectives') ) }} </th>
-                <td colspan="5">
+                <th colspan="3" align="right">{{  Str::ucfirst( trans('course_descriptions.course_objectives') ) }} </th>
+                <td colspan="6">
                 @if (App::getLocale() === 'sq')
                     {{ $course->objective_alb }}
                 @else
@@ -250,8 +250,8 @@ table td {
 
             <!-- Textbook -->
             <tr>
-                <th colspan="4" align="right">{{  Str::ucfirst( trans('course_descriptions.literature') ) }}</th>
-                <td colspan="5">
+                <th colspan="3" align="right">{{  Str::ucfirst( trans('course_descriptions.literature') ) }}</th>
+                <td colspan="6">
                     @if ($course->textbooks)
                     <ul>
                         @foreach ($course->textbooks as $textbook)
@@ -264,8 +264,8 @@ table td {
 
             <!-- Other References -->
             <tr>
-                <th colspan="4" align="right">{{  Str::ucfirst( trans('course_descriptions.references') ) }}</th>
-                <td colspan="5">
+                <th colspan="3" align="right">{{  Str::ucfirst( trans('course_descriptions.references') ) }}</th>
+                <td colspan="6">
                     @if ($course->references)
                     <ul>
                         @foreach ($course->references as $reference)
@@ -332,12 +332,12 @@ table td {
             <tr><td colspan="6">{{  Str::ucfirst( trans('course_descriptions.class_participation') ) }} </td><td class="tac">{{ $course->attendance_count }}</td><td colspan="2" class="tac">{{ $course->attendance_count * $course->attendance_percent }}</td></tr>
             <tr><th colspan="7">{{  Str::ucfirst( trans('course_descriptions.total_eval_percent') ) }}</th><th colspan="2">{{  $course->midterm_count*$course->midterm_percent+$course->quiz_count*$course->quiz_percent+$course->project_count*$course->project_percent+$course->term_project_count*$course->term_project_percent+$course->lab_count*$course->lab_percent+$course->attendance_count*$course->attendance_percent }}</th></tr>
             <tr><th colspan="7">{{  Str::ucfirst( trans('course_descriptions.total_final_percent') ) }}</th><th colspan="2">{{ $course->final_percent }}</th></tr>
-            <tr><th colspan="7">Total</th><td colspan="2" class="tac">{{  $course->midterm_count*$course->midterm_percent+$course->quiz_count*$course->quiz_percent+$course->project_count*$course->project_percent+$course->term_project_count*$course->term_project_percent+$course->lab_count*$course->lab_percent+$course->attendance_count*$course->attendance_percent + $course->final_percent }}</td></tr>
+            <tr><th colspan="7">Total</th><th colspan="2">{{  $course->midterm_count*$course->midterm_percent+$course->quiz_count*$course->quiz_percent+$course->project_count*$course->project_percent+$course->term_project_count*$course->term_project_percent+$course->lab_count*$course->lab_percent+$course->attendance_count*$course->attendance_percent + $course->final_percent }}</th></tr>
 
 
 
             <!-- ECTS -->
-            <tr>
+            {{-- <tr>
                 <th colspan="9" class="darker" align="left">{{  Str::ucfirst( trans('course_descriptions.course_workload') ) }}</th>
             </tr>
             <tr>
@@ -381,7 +381,7 @@ table td {
             <tr>
                 <th colspan="7">ECTS</th>
                 <th colspan="2">{{ $course->ects }}</th>
-            </tr>
+            </tr> --}}
 
 
         </tbody>

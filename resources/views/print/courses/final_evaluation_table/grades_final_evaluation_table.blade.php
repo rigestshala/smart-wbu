@@ -225,7 +225,7 @@ div.sign .emptysign {
                             $grade = '?';
                             $class = 'empty';
                         } elseif ($examGrade['grade_type'] === false) {
-                            $grade = $examGrade['grade_point'];
+                            $grade = $examGrade['grade_letter'] === 'NA' ? 'NA' : $examGrade['grade_point'];
                             $class = 'warn';
                         } else {
                             $grade = $examGrade['grade_point'];

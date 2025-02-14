@@ -180,6 +180,8 @@ Route::middleware(['auth'])->group(function () {
     Route::get('programs',[StudyProgramController::class, 'index'])->name('program.index');
   });
 
+  include( base_path('./routes/offices/department_coordinator.php') );
+
   Route::get('student/registration/statistics/{program?}/{department?}', [StudentController::class, 'registrations'])->name('registration.statistics');
   // IT
   Route::view('/advisors', 'it.advisors')->name('advisors');

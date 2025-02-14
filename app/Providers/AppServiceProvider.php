@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Custom\Blade\SvgDirective;
+use App\Models\Semester;
 use Illuminate\Support\ServiceProvider;
 use App\Services\OldBisHelper;
 use App\Services\UniversityService;
@@ -12,6 +13,7 @@ use App\Models\StudentFinalGrade;
 use App\Models\StudentTransferCourse;
 use App\Observers\StudentFinalGradeObserver;
 use App\Observers\StudentTransferCourseObserver;
+use App\Services\Beder\TranscriptManager;
 use Illuminate\Support\Facades\View;
 use Carbon\Carbon;
 
@@ -72,9 +74,29 @@ class AppServiceProvider extends ServiceProvider
         $this->app->singleton('transcriptManager', TranscriptManager::class);
         $this->app->singleton('oldBisHelper', OldBisHelper::class);
 
+        // Register the latest semester singleton first
+        $this->app->singleton('latestSemester', function () {
+            // return Semester::where('type', 'normal')->latest('id')->first();
+            return Semester::find(81);
+        });
+
         // Register the current semester singleton
         $this->app->singleton('currentSemester', function () {
-            return \App\Models\Semester::find(79);
+            $semester = Semester::find(79); // Default semester
+            if (auth()->check()) {
+                $user = auth()->user();
+        
+                // Apply latest semester for bachelor students
+                if (optional($user->person->studyProgram)->type === 'bachelor') {
+                    $semester = app('currentSemester');
+                }
+        
+                // Apply latest semester for HR users
+                if ($user->is_human_resources || $user->is_finance) {
+                    $semester = app('latestSemester');
+                }
+            }
+            return $semester;
         });
 
         // Register the current academic year singleton
@@ -99,7 +121,7 @@ class AppServiceProvider extends ServiceProvider
 
         // Custom 'roles' directive
         Blade::if('roles', function ($roles) {
-            return \Auth::user()->hasRoles($roles);
+            return auth()->user->hasRoles($roles);
         });
     }
 

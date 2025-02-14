@@ -16,15 +16,18 @@ class AttendanceController extends Controller
     public function index(Course $course)
     {
         $this->authorize('ownsCourse', $course);
-        
-        $semeseter = app()->make('currentSemester');
+
+        $semester = app()->make('currentSemester');
+        if ($course->semester_id === app('latestSemester')->id) {
+            $semester = app('latestSemester');
+        }
         
         $courseLevel = $course->version->curriculaVersions->first()->studyProgram->type;
 
-        $weeks = $semeseter->weeks()->where('type', 'bachelor')->get();
+        $weeks = $semester->weeks()->where('type', 'bachelor')->get();
 
         if($courseLevel === 'master'){
-            $weeks = $semeseter->weeks()->where('type', 'master')->get();
+            $weeks = $semester->weeks()->where('type', 'master')->get();
         }
         
         $hourTypes = [];
@@ -48,6 +51,9 @@ class AttendanceController extends Controller
         $this->authorize('ownsCourse', $course);
 
         $semester = app()->make('currentSemester');
+        if ($course->semester_id === app('latestSemester')->id) {
+            $semester = app('latestSemester');
+        }
 
         $students = $course->students()
             ->with('courseRegistrations')
@@ -106,7 +112,7 @@ class AttendanceController extends Controller
     public function store(Request $request, Course $course, SemesterWeek $week)
     {
         $data = collect($request->input('data'));
-
+        
         try {
             DB::beginTransaction();
 
@@ -114,16 +120,17 @@ class AttendanceController extends Controller
 
                 // delete all preexisting attendances
                 DB::table('course_attendances')->where(["course_id" => $course->id, "week_id" => $week->id])->delete();
-            //    DB::connection('vps')->
-             //       table('course_attendances')->where(["course_id" => $course->id, "week_id" => $week->id])->delete();
                 
                 DB::table('course_attendance_details')->whereIn('attendance_id', $courseAttendancesIds)->delete();
-              //  DB::connection('vps')->
-               //     table('course_attendance_details')->whereIn('attendance_uuid', $courseAttendancesIds)->delete();
+
+                $semester = app()->make('currentSemester');
+                if ($course->semester_id === app('latestSemester')->id) {
+                    $semester = app('latestSemester');
+                }
 
                 $newAttendanceIds = [];
 
-                $attendanceData = $data->map(function ($item) use ($course, $week, &$newAttendanceIds) {
+                $attendanceData = $data->map(function ($item) use ($course, $week, $semester, &$newAttendanceIds) {
                     $attendanceId = (string) Str::uuid();
                     $newAttendanceIds[$item['id']] = $attendanceId;
 
@@ -132,7 +139,7 @@ class AttendanceController extends Controller
                         'student_id' => $item['id'],
                         'course_id' => $course->id,
                         'week_id' => $week->id,
-                        'semester_id' => app('currentSemester')->id, 
+                        'semester_id' => $semester->id, 
                         'lecture_hours' => $this->countAttendanceHours($item['attendance']['lecture']),
                         'seminar_hours' => $this->countAttendanceHours($item['attendance']['seminar']),
                         'lab_hours' => $this->countAttendanceHours($item['attendance']['lab']),
@@ -140,21 +147,6 @@ class AttendanceController extends Controller
                 })->toArray();
 
                 DB::table('course_attendances')->insert($attendanceData);
-
-                $vpsAttendanceData = collect($attendanceData)->map(function($values) {
-                    return [
-                        'week_id' => $values['week_id'], 
-                        'course_id' => $values['course_id'], 
-                        'semester_id' => $values['semester_id'], 
-                        'student_id' => $values['student_id'], 
-                        'lecture_hours' => $values['lecture_hours'], 
-                        'seminar_hours' => $values['seminar_hours'], 
-                        'lab_hours' => $values['lab_hours'], 
-                        'total_hours' => $values['lecture_hours'] + $values['seminar_hours'] + $values['lab_hours'], 
-                        'attendance_uuid' => $values['id'], 
-                    ];
-                })->toArray();
-                //DB::connection('vps')->table('course_attendances')->insert($vpsAttendanceData);
 
                 // Bust cache
                 foreach($data as $student) {
@@ -179,19 +171,7 @@ class AttendanceController extends Controller
                 })->toArray();
 
                 DB::table('course_attendance_details')->insert($attendanceDetailsData);
-
-                $vpsAttendanceDetailsData = collect($attendanceDetailsData)->map(function($values){
-                    return [
-                        'hour_order' => $values['hour_order'], 
-                        'hour_type' => $values['hour_type'], 
-                        'attendance_uuid' => $values['attendance_id'], 
-                        'attendance_detail_uuid' => $values['id'], 
-                    ];
-                })->toArray();
-
-                //DB::connection('vps')->table('course_attendance_details')->insert($vpsAttendanceDetailsData);
-
-        
+                
             DB::commit();
             return response()->json(['success' => true, 'message' => 'Successfully saved!']);
         } catch (\Exception $e) {

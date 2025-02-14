@@ -30,6 +30,8 @@ class CourseRegistrationController extends Controller
             abort(403);
         }
 
+        // dd(app('currentSemester'));
+
         if (!$this->student->canRegister) {
             $alertMessages = collect($this->student->registration_blocks);
             return view('students.course_registrations.index', compact('alertMessages'));
@@ -127,7 +129,7 @@ class CourseRegistrationController extends Controller
 
     private function getStudentCourses()
     {
-        return $this->student->courses()->with('lecturer')->where('grades_finalized', false)->get();
+        return $this->student->courses()->with('lecturer')->where('courses.semester_id', app('currentSemester')->id)->where('grades_finalized', false)->get();
     }
 
     private function checkForPermission()

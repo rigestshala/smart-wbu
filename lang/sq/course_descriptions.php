@@ -27,7 +27,7 @@ return [
     "office_employer_role" => "Përgjegjëse e Zyrës së Sekretarisë Mësimore",
     "course_name" => "emri i Lëndës",
     "course_code" => "kodi",
-    "course_type" => "tipi i lëndës",
+    "course_type" => "tipi",
     "semester" => "semestri",
     "lectures" => "leksione (orë/javë)",
     "seminars" => "seminare (orë/javë)",

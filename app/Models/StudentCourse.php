@@ -90,15 +90,19 @@ class StudentCourse extends Model
 
     public function getAttendancePercentAttribute()
     {
-        $currentSemester = app('currentSemester'); 
+        $currentSemester = $this->course->semester; 
 
-        $courseRegDate = $this->student->semesterCourseRegistration->created_at;
+        $courseRegDate = $this->student->courseRegistrationForSemester($currentSemester)->first()->created_at;
 
         $weekCount = $currentSemester->weeks()->where('type', $this->course->version->level)->where('start_date', '>', $courseRegDate)->count();
         
         $maxPossibleAttendance = ($this->course->lecture_hour_per_week + $this->course->seminar_hour_per_week + $this->course->lab_hour_per_week) * $weekCount;
         
-        $attendances = \DB::table('course_attendances')->where('student_id', $this->student->id)->where('course_id', $this->course->id)->get();
+        if ($maxPossibleAttendance == 0) {
+            return number_format(100.00, 2);
+        }
+
+        $attendances = \DB::table('course_attendances')->where('student_id', $this->student->id)->where('course_id', $this->course->id)->whereNull('deleted_at')->get();
 
         $currentStudentAttendance = 0;
         foreach ($attendances as $attendance) {

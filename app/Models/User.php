@@ -136,6 +136,9 @@ class User extends Authenticatable
     public function getIsDepartmentHeadAttribute(){
         return $this->is_personnel && $this->person->is_department_head;
     }
+    public function getIsDepartmentCoordinatorAttribute(){
+        return $this->is_personnel && $this->person->is_department_coordinator;
+    }
     public function getIsDeanAttribute(){
         return $this->hasRoles(['dean']);
     }
