@@ -16,7 +16,7 @@
                 <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Program</th>
                 <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Curricula</th>
                 <th scope="col" class="px-3 py-3.5 text-center text-sm font-semibold text-gray-900">Status</th>
-                <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Class</th>
+                <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Desc</th>
                 <th scope="col" class="pl-3 py-3.5 text-right text-sm font-semibold text-gray-900">
                   <div @click="sortWays()" class="flex items-baseline rounded hover:cursor-pointer">
                     <span>Year</span>  
@@ -33,8 +33,9 @@
             <tbody class="divide-y divide-gray-200 bg-white">
               @foreach($students as $student)
                   <tr>
-                      <td class="whitespace-nowrap px-3 py-4 text-sm text-blue-700">
-                        <a href="{{ route('finance.student.transcript', $student->id) }}" class="hover:underline">{{ $student->number }}</a>
+                      <td class="whitespace-nowrap px-3 py-4 text-sm">
+                        {{-- <a href="{{ route('finance.student.transcript', $student->id) }}" class="hover:underline">{{ $student->number }}</a> --}}
+                        <div class="text-gray-600">{{ $student->number }}</div>
                       </td>
                       <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm sm:pl-6">
                         <div class="flex items-center">
@@ -80,33 +81,9 @@
                           </span>
                       </td>
                       <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
-                        @php
-                          switch ($student->current_class) {
-                            case 1:
-                              $currentClass = 'first';
-                              break;
-                            case 2:
-                              $currentClass = 'second';
-                              break;
-                            case 3:
-                              $currentClass = 'third';
-                              break;
-                            case 4:
-                              $currentClass = 'fourth';
-                              break;
-                            case 5:
-                              $currentClass = 'fifth';
-                              break;
-                            default:
-                              $currentClass = 'other';
-                              break;
-                          }
-                        @endphp
-                        @if ($currentClass !== 'other')
-                          <span class="inline-flex rounded-full px-2 text-xs font-semibold leading-5 bg-green-100 text-green-800">{{ $currentClass }}</span>
-                        @else
-                          <span class="inline-flex rounded-full px-2 text-xs font-semibold leading-5 bg-yellow-100 text-yellow-800">{{ $currentClass }}</span>
-                        @endif
+                          <a href="{{ route('print.courseDesc', ['student' => $student, 'lang' => 'sq']) }}" target="blank" class="hover:cursor-pointer">
+                              @svg('icons/pdf', 'h-6 w-6')
+                          </a>
                       </td>
                       <td class="whitespace-nowrap px-3 text-center py-4 text-sm text-gray-500">{{ $student->reg_date->year }}</td>
                       {{-- <td class="relative whitespace-nowrap py-4 pl-3 pr-4 text-right text-sm font-medium sm:pr-6">

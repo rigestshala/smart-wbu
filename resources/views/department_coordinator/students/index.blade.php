@@ -67,7 +67,7 @@
         </div>
         
         <div id="students">
-            @include('personnel.department_head.students.student_list')
+            @include('department_coordinator.students.student_list')
         </div>
     </div>
       

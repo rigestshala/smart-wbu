@@ -85,4 +85,9 @@ class DepartmentCoordinatorController extends Controller
 
         return view('department_coordinator.students.index', compact('students', 'query', 'filters', 'studyPrograms'));
     }
+
+    public function studentCurriculum(Student $student)
+    {
+
+    }
 }
