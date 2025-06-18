@@ -24,7 +24,7 @@
                 <th style="width:3.78mm" class="tborder">&nbsp;</th>
                 </tr>
 
-                @foreach($grades as $d)
+                @foreach($grades->sortBy('exam_session_id') as $d)
                 {{-- @foreach($e as $d) --}}
 
                 {{-- @dd(get_class($d) == \App\Models\StudentTransferCourse::class) --}}

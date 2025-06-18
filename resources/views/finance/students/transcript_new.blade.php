@@ -3,7 +3,7 @@
     <div class="sm:flex sm:items-center">
       <div class="sm:flex-auto">
         @cannot('student_affairs')
-          <h1 class="text-xl font-semibold text-gray-900">{{ $student->fullname }} transcript</h1>
+          <h1 class="text-xl font-semibold text-gray-900">{{ $student->fullname }} Student transcript</h1>
         @endcannot
         @can('student_affairs')
           <a href="{{ route('student.show', $student->id) }}" class="text-xl font-semibold text-blue-600 hover:underline hover:text-blue-500">{{ $student->fullname }}</a>
@@ -11,7 +11,11 @@
         <p class="text-sm text-gray-700">A list of all student courses including their code, name, ects and grade.</p>
       </div>
       <div class="sm:mt-0 sm:ml-16 sm:flex-none">
-        {{-- <button type="button" class="inline-flex items-center justify-center rounded-md border border-transparent bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 sm:w-auto">Add user</button> --}}
+        @can('student')
+        @if ($student->status == 'ongoing')
+          <a href="{{ route('print.transcript.unofficial', ['student' => $student, 'lang' => 'sq']) }}" class="inline-flex items-center justify-center rounded-md border border-transparent bg-slate-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-500 focus:ring-offset-2 sm:w-auto">Download unofficial transcript</a>
+        @endif
+        @endcan
       </div>
     </div>
     

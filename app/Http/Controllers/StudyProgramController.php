@@ -61,7 +61,9 @@ class StudyProgramController extends Controller
 
     public function showCourseHistory($lang, CurriculaDefinitionVersion $curriculaDefinitionVersion, CourseDefinitionVersion $courseVersion){
         $studyProgram = $curriculaDefinitionVersion->studyProgram;
-        $courses = Course::where('version_id', $courseVersion->id)->whereHas('students')->orderByDesc('id')->limit(5)->get();
+        $courses = Course::where('version_id', $courseVersion->id)->whereHas('students')->orderByDesc('id')->get();
+
+        // dd($courseVersion);
 
         return view('curricula.course_versions', compact('courses', 'courseVersion', 'studyProgram'));
     }

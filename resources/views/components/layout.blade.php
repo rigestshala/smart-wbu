@@ -117,12 +117,13 @@
     <script>
         window.onload = function() {
 
-            /*@if (auth()->user()->isStudent)
+            /*
+           @if (auth()->user()->isStudent)
                 @if (session()->has('show_additionals_exams_alert') && auth()->user()->person->studyProgram->type === 'bachelor' && auth()->user()->person->status === 'ongoing')
                     @if (auth()->user()->person->birthplace_country_id == 3)
                         Swal.fire({
                             title: 'Njoftim i Rëndësishëm!',
-                            html: 'Aplikimet për provimet shtesë për studentët Bachelor, të cilët kanë lëndë të mbartura me nota <b>D-</b> ose <b>F</b>, do të realizohen nga data <b>10 deri më 13 Shkurt</b>, pranë Zyrës së Sekretarisë Mësimore.<br> Ju mund të aplikoni deri në <b>3 lëndë</b>, ndërsa provimet do të zhvillohen më <b>14 Shkurt</b>.<br> Pagesa është <b>75 euro për lëndë</b>.',
+                            html: 'Ju njoftojmë se aplikimet për provimet shtesë për studentët Bachelor, të cilët kanë lëndë të mbartura me <b>D-</b> ose <b>F</b>, janë në datat <b>12 qershor</b>, pranë Zyrës së Sekretarisë Mësimore.<br><br>Ju mund të aplikoni deri në <b>3 lëndë</b> dhe duhet të paraqiteni fizikisht pranë zyrës për të plotësuar formularin, pasi aplikimi nëpërmjet emailit nuk pranohet.<br><br>Provimet do të zhvillohen në datë <b>13 qershor</b> dhe kanë një pagesë <b>50 euro për lëndë</b>.<br><br>Studentët që janë në prag diplomimi, kanë deri në 3 lëndë të mbartura dhe nuk e kanë shfrytëzuar më parë mundësinë e provimeve shtesë, nuk kryejnë pagesë për këtë aplikim.',
                             icon: 'info',
                             confirmButtonText: 'OK'
                         }).then(() => {
@@ -131,7 +132,7 @@
                     @else
                         Swal.fire({
                             title: 'Important Notification!',
-                            html: 'Applications for additional exams for Bachelor students, who have failed courses with grades <b>D-</b> or <b>F</b>, will be accepted from <b>10th to 13th February</b> at the Registrar\'s Office.<br> You can apply for up to <b>3 courses</b>, and the exams will take place on <b>14th February</b>.<br> The fee is <b>75 euros per course</b>.',
+                            html: 'We would like to inform you that the applications for additional exams for Bachelor students, who have failed courses with <b>D-</b> or <b>F</b>, are on <b>June 12th</b>, at the Registrar\'s Office.<br><br>You can sign for up to <b>3 courses</b> and be physically present at the office to fill the form, as the application via email is not accepted.<br><br>The exams will take place on <b>June 13th</b>, with a fee of <b>50 euros per course</b>.<br><br>Students who are on the verge of graduation, have up to 3 failed courses, and did not enter additional exams before, do not have to pay for this application.',
                             icon: 'info',
                             confirmButtonText: 'OK'
                         }).then(() => {
@@ -139,7 +140,12 @@
                         });
                     @endif
                 @endif
-            @endif */
+            @endif 
+            */
+
+
+            
+
 
             const forms = document.querySelectorAll('form');
             const textareas = document.querySelectorAll('textarea');

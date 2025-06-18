@@ -11,6 +11,8 @@ use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use App\Exports\CurriculumExport;
+use Maatwebsite\Excel\Facades\Excel;
 
 class DepartmentHeadController extends Controller
 {
@@ -72,5 +74,36 @@ class DepartmentHeadController extends Controller
         }
 
         return view('personnel.department_head.students.index', compact('students', 'query', 'filters', 'studyPrograms'));
+    }
+
+
+    public function export_curriculum(StudyProgram $program, $startYear = null)
+    {
+        $semester_count = $program->curricula->semesters;
+        $semesters = range(1, $semester_count);
+        $semesters[] = 0;
+
+        $startYears = $program->curriculums()->orderByDesc('start_year')->pluck('start_year');
+
+        if ($startYear && !in_array($startYear, $startYears->toArray())) {
+            abort(403);
+        }
+
+        $programCurriculum = $startYear
+            ? $program->curriculums()->where('start_year', $startYear)->first()
+            : $program->curricula;
+
+        $semesterCourses = $programCurriculum->courses->sortBy('code')->groupBy('pivot.semester');
+
+        $electives = \DB::table('curricula_definition_version_courses')
+            ->where('curricula_definition_version_id', $programCurriculum->id)
+            ->whereNull('course_definition_version_id')
+            ->get()
+            ->groupBy('semester');
+
+            $programName = strtolower(str_replace([' ', '/', '\\'], ['_', '-', ''], $program->name));
+            $fileName = $startYear ? "{$programName}_({$startYear}).xlsx" : "{$programName}.xlsx";
+
+        return Excel::download(new CurriculumExport($program, $startYear, $semesterCourses, $electives, $semesters), $fileName);
     }
 }

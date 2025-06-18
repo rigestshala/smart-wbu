@@ -19,4 +19,9 @@ class StudentTermination extends Model
         'decision_date',
         'decision_number',
     ];
+
+    public function student()
+    {
+        return $this->belongsTo(Student::class);
+    }
 }

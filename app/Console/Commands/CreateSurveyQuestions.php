@@ -30,11 +30,12 @@ class CreateSurveyQuestions extends Command
      */
     public function handle()
     {
-        $currentSemesterId = app('currentSemester')->id;
-        $previousSemester = Semester::where('type', 'normal')
-            ->where('id', '<', $currentSemesterId)
-            ->orderBy('id', 'desc')
-            ->first();
+        $currentSemesterId = Semester::find(81)->id; //app('currentSemester')->id;
+        $previousSemester = Semester::find(79);
+        // $previousSemester = Semester::where('type', 'normal')
+        //     ->where('id', '<', $currentSemesterId)
+        //     ->orderBy('id', 'desc')
+        //     ->first();
 
         if (!$previousSemester) {
             $this->error('No previous normal type semester found.');

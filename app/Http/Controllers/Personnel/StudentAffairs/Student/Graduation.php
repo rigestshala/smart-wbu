@@ -55,7 +55,7 @@ class Graduation extends Controller
         
         } catch (\Exception $e) {
             DB::rollBack();
-            return redirect()->back()->with('status', ['type' => 'error', 'title' => 'Error, contact IT office']);
+            return redirect()->back()->with('status', ['type' => 'error', 'title' => $e->getMessage()]);//'Error, contact IT office']);
         }
     }
 }

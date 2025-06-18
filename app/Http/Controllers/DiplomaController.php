@@ -47,7 +47,7 @@ class DiplomaController extends Controller
         $check = [
             'Student Birthplace City' => $student->birthplace_city,
             'Student Birthdate' => $student->birthdate,
-            'Student Matriculation' => $student->matriculation_number,
+            // 'Student Matriculation' => $student->matriculation_number,
             'School Type' => $previousEducation->education_type,
             'Previous Matriculation' => $previousEducation->matriculation_no,
             'Previous Diploma Number' => $previousEducation->diploma_no,
@@ -56,6 +56,10 @@ class DiplomaController extends Controller
             'Graduation Date' => $student->graduation->graduation_date,
             'Thesis Defense Date' => $student->graduation->thesis_defence_date,
         ];
+
+        if ($student->study_program_id !== 45) {
+            $check['Student Matriculation'] = $student->matriculation_number;
+        }
 
         // Check
         foreach($check as $key => $c)
@@ -198,10 +202,19 @@ class DiplomaController extends Controller
         App::setLocale($lang);
 
         // Fetch supplement data
+        $programLangs = ['Shqip' => 'Albanian', 'Anglisht'=> 'English', 'Turqisht' => 'Turkish'];
+
         $supplementData = DB::table('diploma_supplement_data')->select('*')->where([
             'study_program_id' => $studyProgramId,
             'language' => $lang,
         ])->first();
+
+        if (App::getLocale() == 'en') {
+            // Check if the language exists in the programLangs array
+            if (array_key_exists($supplementData->study_program_language, $programLangs)) {
+                $supplementData->study_program_language = $programLangs[$supplementData->study_program_language];
+            }
+        }
 
         // PDF configuration
         $config = [
@@ -310,8 +323,8 @@ class DiplomaController extends Controller
                 'eng' => '"Bachelor" in "Turkish Language and Literature"',
             ],
             33  => [
-                'alb' => '"Bachelor" në "Informatikë Ekonomike"',
-                'eng' => '"Bachelor" në "Informatikë Ekonomike"',
+                'alb' => '“Bachelor” në “Informatikë Ekonomike”',
+                'eng' => '“Bachelor” in “Economic Informatics”',
             ],
             26  => [
                 'alb' => '"Bachelor" në "Marrëdhënie Publike dhe Komunikim Marketingu"',
@@ -362,12 +375,12 @@ class DiplomaController extends Controller
                 'eng' => '"Master of Sciences" in "Counseling Psychology and Pedagogy"',
             ],
             31  => [
-                'alb' => '"Master i Shkencave" në "Shkenca Islame"',
-                'eng' => '"Master of Science" in "Islamic Sciences"',
+                'alb' => '“Master i Shkencave” në “Shkenca Islame”',
+                'eng' => '“Master of Science” in “Islamic Sciences”',
             ],
             38  => [
-                'alb' => '"Master i Shkencave" në "Shkenca Kompjuterike"',
-                'eng' => '"Master of Science" in "Computer Sciences"',
+                'alb' => '“Master i Shkencave” në “Shkenca Kompjuterike”',
+                'eng' => '“Master of Science” in “Computer Sciences”',
             ],
             16  => [
                 'alb' => '"Master i Shkencave" në "Shkenca Komunikimi", profili: "Gazetari"',
@@ -378,24 +391,24 @@ class DiplomaController extends Controller
                 'eng' => '"Master of Science" in "Communication Sciences" with a concentration in "Public Relations"',
             ],
             20  => [
-                'alb' => '"Master i Shkencave" në "Shkenca Moderne Islame"',
-                'eng' => '"Master of Science" in "Modern Islamic Sciences"',
+                'alb' => '“Master i Shkencave” në “Shkenca Moderne Islame”',
+                'eng' => '“Master of Science” in “Modern Islamic Sciences”',
             ],
             19  => [
-                'alb' => '"Master i Shkencave" në "Shkenca Themelore Islame"',
-                'eng' => '"Master of Science" in "Basic Islamic Sciences"',
+                'alb' => '“Master i Shkencave” në “Shkenca Themelore Islame”',
+                'eng' => '“Master of Science” in “Basic Islamic Sciences”',
             ],
             37  => [
-                'alb' => '"Master i Shkencave" në "Studime Religjioze", profili: "Dialogu Ndërfetar"',
-                'eng' => '"Master of Science" in "Religious Studies" with a concentration in "Interfaith Dialogue"',
+                'alb' => '“Master i Shkencave” në “Studime Religjioze”, profili: “Dialogu Ndërfetar”',
+                'eng' => '“Master of Science” in “Religious Studies” with a concentration in “Interfaith Dialogue”',
             ],
             39  => [
-                'alb' => '"Master i Shkencave" në "Studime Religjioze", profili: "Edukim Fetar"',
-                'eng' => '"Master of Science" in "Religious Studies" with a concentration in "Religious Education"',
+                'alb' => '“Master i Shkencave” në “Studime Religjioze”, profili: “Edukim Fetar”',
+                'eng' => '“Master of Science” in “Religious Studies” with a concentration in “Religious Education”',
             ],
             40  => [
-                'alb' => '"Master i Shkencave" në "Studime Religjioze", profili: "Lidershipi Fetar"',
-                'eng' => '"Master of Science" in "Religious Studies" with a concentration in "Religious Leadership"',
+                'alb' => '“Master i Shkencave” në “Studime Religjioze”, profili: “Lidershipi Fetar”',
+                'eng' => '“Master of Science” in “Religious Studies” with a concentration in “Religious Leadership”',
             ],
             30  => [
                 'alb' => '"Master Profesional" në "Komunikim Marketingu"',
@@ -410,32 +423,32 @@ class DiplomaController extends Controller
                 'eng' => '"Professional Master" in "English Teaching for High Schools"',
             ],
             41  => [
-                'alb' => '"Master Profesional" në "Mësuesi, Gjuhë Angleze / Profili Mësues për Arsimin e Mesëm të Lartë',
-                'eng' => '"Professional Master" in “English Teaching for High Schools”',
+                'alb' => '“Master Profesional” në “Mësuesi, Gjuhë Angleze”, profili: “Mësues për Arsimin e Mesëm të Lartë”',
+                'eng' => '“Professional Master” in “English Language Teaching” with a concentration in “Teacher for Upper Secondary Education”',
             ],
             42  => [
-                'alb' => '"Master Profesional" në "Mësuesi, Gjuhë Angleze / Profili Mësues për Arsimin e Mesëm të Ulët',
-                'eng' => 'Professional "Master in English Language Teaching / Profile Teacher for Lower Secondary Education',
+                'alb' => '“Master Profesional” në “Mësuesi, Gjuhë Angleze” profili: “Mësues për Arsimin e Mesëm të Ulët”',
+                'eng' => '“Professional Master” in “English Language Teaching” with a concentration in “Teacher for Lower Secondary Education”',
             ],
             2   => [
                 'alb' => '"Master Profesional" në "Mësuesi, Gjuhë Turke për Arsimin e Mesëm',
                 'eng' => '"Master of Profesional Studies in Teaching: Turkish Language for High Schools',
             ],
             32  => [
-                'alb' => '"Master Profesional" në "Teknologji Informacioni në Edukim',
-                'eng' => '"Professional Master" in "Information Technology in Education',
+                'alb' => '"Master Profesional" në "Teknologji Informacioni në Edukim"',
+                'eng' => '"Professional Master" in "Information Technology in Education"',
             ],
             36  => [
-                'alb' => '"Program 2-Vjeçar" në "Multimedia dhe Dizajn Grafik',
+                'alb' => '"Program 2-Vjeçar" në "Multimedia dhe Dizajn Grafik"',
                 'eng' => '"Professional Program" in "Multimedia and Graphic Design"',
             ],
             35  => [
-                'alb' => '"Program 2-Vjeçar Programim" në "Web',
-                'eng' => '"Professional Program" in "Web Development"',
+                'alb' => '"Diplomë Profesionale" në "Programim në Web"',
+                'eng' => '"Professional Degree" in "Web Development"',
             ],
             45  => [
-                'alb' => 'Formim Psiko - Pedagogjik',
-                'eng' => 'Psycho - Pedagogical Formation',
+                'alb' => '“Formim Psiko - Pedagogjik”',
+                'eng' => '“Psycho - Pedagogical Formation”',
             ],
         ];
 

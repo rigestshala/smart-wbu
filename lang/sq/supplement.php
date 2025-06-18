@@ -38,6 +38,7 @@
       'institution_and_status' => 'Kolegji Universitar "Bedër", i akredituar nga ' .
           'Agjencia e Sigurimit të Cilësisë së Arsimit të Lartë (ASCAL), ' .
           'me vendimin nr. :decisionNumber, datë :decisionDate.',
+      'name_and_status' => 'Kolegji Universitar "Bedër"'
   ]
 ;
 ?>

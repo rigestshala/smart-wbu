@@ -63,9 +63,9 @@
         'rows' => [
           ['num' => '2.1', 'subtitle' => __('supplement.2.1'), 'value' => $program, 'height' => '10mm', 'top' => true],
           ['num' => '2.2', 'subtitle' => __('supplement.2.2'), 'value' => $supplementData->main_qualification_areas ?: '<NOT SPECIFIED>'],
-          ['num' => '2.3', 'subtitle' => __('supplement.2.3'), 'value' => __('supplement.institution_and_status',
+          ['num' => '2.3', 'subtitle' => __('supplement.2.3'), 'value' => __('supplement.name_and_status',
             ['decisionNumber'=> '57', 'decisionDate' => '16.12.2021'])],
-          ['num' => '2.4', 'subtitle' => __('supplement.2.4'), 'value' => __('Kolegji Universitar "Bedër"')],
+          ['num' => '2.4', 'subtitle' => __('supplement.2.4'), 'value' => __('supplement.name_and_status')],
           ['num' => '2.5', 'subtitle' => __('supplement.2.5'), 'value' => __($supplementData->study_program_language) ?: '<NOT SPECIFIED>'],
         ]])
 

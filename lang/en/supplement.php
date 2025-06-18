@@ -36,7 +36,7 @@ return [
     '8' => '8.  Information on the national higher education system',
 
     'institution_and_status' => 'University College "Bedër", accredited by the Quality Assurance Agency in Higher Education (ASCAL) ' .
-        'with the decision no. :decisionNumber, dated :decisionDate.'
-
+        'with the decision no. :decisionNumber, dated :decisionDate.',
+    'name_and_status' => 'University College "Bedër"'
 ];
 ?>

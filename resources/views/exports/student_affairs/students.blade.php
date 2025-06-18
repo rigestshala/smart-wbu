@@ -7,6 +7,7 @@
             <th style="font-weight: bold;">Program Name</th>
             <th style="font-weight: bold;">Current Year of Study</th>
             <th style="font-weight: bold;">Matricullation No</th>
+            <th style="font-weight: bold;">Matricullation Register No</th>
             <th style="font-weight: bold;">Student Name</th>
             <th style="font-weight: bold;">Father Name</th>
             <th style="font-weight: bold;">Student Surname</th>
@@ -53,6 +54,7 @@
             <th style="font-weight: bold;">Graduation - Decision No</th>
             <th style="font-weight: bold;">Graduation - Diploma No</th>
             <th style="font-weight: bold;">Graduation - Diploma Date</th>
+            <th style="font-weight: bold;">Graduation - Diploma Register No</th>
             <th style="font-weight: bold;">Diploma Withdrawal</th>
             <th style="font-weight: bold;">ECTS Completed</th>
             <th style="font-weight: bold;">CGPA</th>
@@ -71,6 +73,7 @@
             <td>{{ $student['program_name'] }}</td>
             <td>{{ $student['year_of_study'] }}</td>
             <td>{{ $student['matriculation_no'] }}</td>
+            <td>{{ $student['matriculation_register_no'] }}</td>
             <td>{{ $student['name'] }}</td>
             <td>{{ $student['father_name'] }}</td>
             <td>{{ $student['surname'] }}</td>
@@ -117,6 +120,7 @@
             <td>{{ $student['graduation_decision_no'] }}</td>
             <td>{{ $student['graduation_diploma_no'] }}</td>
             <td>{{ $student['graduation_diploma_date'] }}</td>
+            <td>{{ $student['graduation_diploma_register_no'] }}</td>
             <td>{{ $student['diploma_withdrawal'] }}</td>
             <td>{{ $student['ects_completed'] }}</td>
             <td>{{ $student['average'] }}</td>

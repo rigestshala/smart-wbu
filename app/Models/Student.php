@@ -224,9 +224,6 @@ class Student extends Model
         return $this->hasOne(StudentRegistrationPayment::class)->where('semester_id', app('currentSemester')->id);
     }
 
-    /**
-     * Course registrations payment for current semester that belong to the student.
-     */
     public function latestSemesterPayment()
     {
         return $this->hasOne(StudentRegistrationPayment::class)->where('semester_id', app('latestSemester')->id);
@@ -457,10 +454,10 @@ class Student extends Model
         $blocks = [];
 
         // Check if the current semester payment status is available and if it's not paid
-        $financeStatus = optional($this->currentSemesterPayment)->payment_status;
+        $financeStatus = optional($this->latestSemesterPayment)->payment_status;
         if (!$financeStatus) {
             $blocks[] = [
-                'message' => "Finance problem: Contact the finance office (finance@beder.edu.al).",
+                'message' => "Finance problem: Contact the finance office.",
                 'status' => "finance problem"
             ];
         }
@@ -468,7 +465,7 @@ class Student extends Model
         // Check if all required documents are available
         if (!$this->document_status) {
             $blocks[] = [
-                'message' => "Document problem: Contact the registrar's office (registrar@beder.edu.al).",
+                'message' => "Document problem: Contact the registrar's office.",
                 'status' => "document problem"
             ];
         }
@@ -518,8 +515,10 @@ class Student extends Model
      */
     public function getSemesterCountAttribute()
     {
-        $courseDefinitionVersionSemesters = $this->studyProgram->curricula->courses
+        $courseDefinitionVersionSemesters = $this->curriculum->courses
             ->mapWithKeys(fn($c) => [$c->id => $c->pivot->semester]);
+
+        // dd($courseDefinitionVersionSemesters);
             
         $allAttendedSemesters = $this->courses->map(function($c) use ($courseDefinitionVersionSemesters) {
             $courseId = $c->version_id;
@@ -701,7 +700,7 @@ class Student extends Model
             return false;
         }
 
-        $currentSemesterId = app('latestSemester')->id;
+        $currentSemesterId = app('currentSemester')->id;
         $studyProgramType = $this->studyProgram->type;
         
         $registrationPeriod = SemesterCourseRegistration::query()
@@ -725,7 +724,7 @@ class Student extends Model
             return false;
         }
         
-        $currentSemesterId = app('latestSemester')->id;
+        $currentSemesterId = app('currentSemester')->id;
         $studyProgramType = $this->studyProgram->type;
         
         $addAndDropPeriod = SemesterCourseRegistration::query()
@@ -747,9 +746,23 @@ class Student extends Model
     public function getHasRegisterSemesterCoursesAttribute()
     {
         $semesterCourseRegistration = $this->semesterCourseRegistration;
-        if ($this->studyProgram->type === 'bachelor') {
-            $semesterCourseRegistration = $this->latestSemesterCourseRegistration;
+    
+        if (!$semesterCourseRegistration) {
+            return false;
         }
+    
+        $isCourseRegistrationApproved = $semesterCourseRegistration->course_reg_status === 'approved' 
+                                        && $semesterCourseRegistration->course_reg_updated_by === 'advisor';
+    
+        $isAddDropApproved = $semesterCourseRegistration->add_drop_status === 'approved' 
+                             && $semesterCourseRegistration->add_drop_updated_by === 'advisor';
+    
+        return $isCourseRegistrationApproved || $isAddDropApproved;
+    }
+
+    public function getHasRegisterLatestSemesterCoursesAttribute()
+    {
+        $semesterCourseRegistration = $this->latestSemesterCourseRegistration;
     
         if (!$semesterCourseRegistration) {
             return false;
@@ -766,7 +779,7 @@ class Student extends Model
 
     public function getIsWaitingForAdvisorApprovalAttribute()
     {
-        $semesterCourseRegistration = $this->semesterCourseRegistration;
+        $semesterCourseRegistration = $this->latestSemesterCourseRegistration;
         
         if (!$semesterCourseRegistration) {
             return false;
@@ -780,7 +793,7 @@ class Student extends Model
 
     public function getIsWaitingOnAddAndDropAttribute()
     {
-        $semesterCourseRegistration = $this->semesterCourseRegistration;
+        $semesterCourseRegistration = $this->latestSemesterCourseRegistration;
         
         if (!$semesterCourseRegistration) {
             return false;
@@ -793,7 +806,7 @@ class Student extends Model
 
     public function getIsRejectedByAdvisorAttribute()
     {
-        $semesterCourseRegistration = $this->semesterCourseRegistration;
+        $semesterCourseRegistration = $this->latestSemesterCourseRegistration;
         
         if (!$semesterCourseRegistration) {
             return false;
@@ -914,13 +927,6 @@ class Student extends Model
 
     public function hasSufficientAttendance($course)
     {
-        $studentCourse = StudentCourse::firstWhere(['student_id' => $this->id, 'course_id' => $course->id]);
-        $hasAttendedCourse = $course->version->is_thesis ? true : $studentCourse->isAttended;
-
-        if ($hasAttendedCourse) {
-           return $hasAttendedCourse;
-        }
-        
         if ($course->version->level === 'bachelor') {
             return $this->getAttendancePercent($course) >= config('app.attendance_required_percent_bachelor');
         }
@@ -1091,7 +1097,7 @@ class Student extends Model
             ['program_type' => $this->studyProgram->type],
             ['department_id' => $this->studyProgram->department_id],
             ['reg_year' => $this->reg_date->year],
-            // ['current_class' => $this->current_class],
+            ['current_class' => $this->current_class],
         );
     }
 }

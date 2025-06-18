@@ -29,12 +29,23 @@ class SendTestEmail extends Command
      */
     public function handle()
     {
-        $details = [
-            'title' => 'Test Email from Laravel',
-            'body' => 'This is a test email.'
-        ];
-        Mail::mailer('bis')->Bcc('elssidmiraka@gmail.com')->send(new TestMail($details));
+        // $details = [
+        //     'title' => 'Test Email from Laravel',
+        //     'body' => 'This is a test email.'
+        // ];
+        // Mail::mailer('bis')->Bcc('elssidmiraka@gmail.com')->send(new TestMail($details));
         // Mail::mailer('admission')->Bcc('elssidmiraka@gmail.com')->send(new TestMail($details));
+
+
+        $subject = 'Test Email from Laravel';
+        $body = 'This is a test email sent without a view.';
+
+        Mail::mailer('admission')->raw($body, function ($message) use ($subject) {
+            $message->to('elssidmiraka@gmail.com')
+                    ->subject($subject);
+        });
+
+        $this->info('Test email sent successfully.');
 
         return Command::SUCCESS;
     }

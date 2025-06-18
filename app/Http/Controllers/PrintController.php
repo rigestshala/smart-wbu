@@ -71,7 +71,7 @@ class PrintController extends Controller
     {
         App::setLocale($locale);
 
-        $semesterCourses = $student->courses->groupBy('code')
+        $semesterCourses = $student->courses->where('is_sealed')->groupBy('code')
             ->map(fn($cList) => $cList->sortBy('semester_id')->first())
             ->sortBy('id')
             ->groupBy('semester_id');

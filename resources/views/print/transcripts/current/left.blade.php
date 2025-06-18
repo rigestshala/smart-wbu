@@ -98,10 +98,21 @@
         </tr>
     </table>
     </div>
-    <div class="qr">
-        {!! $qr !!}
-    </div>
-    <div class="qrkey">{{ $key }}</div>
-    <div class="signature">Bismiljana Demaj {{-- $user_fullname --}}</div>
-    <div class="signature2">{{ trans('transcripts/current.other.head_of_office') }}</div>
+   
+    
+    @if ($control_number === 'unofficial')
+        <div class="qr">
+            UNOFFICIAL
+        </div>
+        {{-- <div class="qrkey">{{ $key }}</div> --}}
+        <div class="signature">UNOFFICIAL</div>
+    @else
+        <div class="qr">
+            {!! $qr !!}
+        </div>
+        <div class="qrkey">{{ $key }}</div>
+
+        <div class="signature">Bismiljana Demaj {{-- $user_fullname --}}</div>
+        <div class="signature2">{{ trans('transcripts/current.other.head_of_office') }}</div>
+    @endif
 </div>

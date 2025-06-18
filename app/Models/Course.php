@@ -371,6 +371,9 @@ class Course extends Model
     }
 
     public function getApprovedStudentsAttribute() {
+        if ($this->semester_id == app('latestSemester')->id) {
+            return $this->students->filter(fn($s) => $s->has_register_latest_semester_courses )->unique();        
+        }
         return $this->students->filter(fn($s) => $s->has_register_semester_courses )->unique();
     }
 

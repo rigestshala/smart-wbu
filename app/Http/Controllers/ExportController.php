@@ -71,7 +71,7 @@ class ExportController extends Controller
         ->get()
         ->map(function ($student) {
 	
-            $average_cache_key = 'average_xyz' . $student->id;
+            $average_cache_key = 'average_xzy' . $student->id;
             $ects_comp_cache_key = 'ects_comp_xyz' . $student->id;
 
             // Attempt to get data from cache
@@ -208,7 +208,7 @@ class ExportController extends Controller
         ->get()
         ->map(function ($student) {
 	
-        $average_cache_key = 'average_xyz' . $student->id;
+        $average_cache_key = 'average_xzy' . $student->id;
         $ects_comp_cache_key = 'ects_comp_xyz' . $student->id;
 
         // Attempt to get data from cache
@@ -279,6 +279,7 @@ class ExportController extends Controller
                 'program_name' => $student->studyProgram->name,
                 'year_of_study' => $student->current_class,
                 'matriculation_no' => $student->matriculation_number,
+                'matriculation_register_no' => $student->matriculation_register_no,
                 'name' => $student->first_name,
                 'father_name' => $student->father_name,
                 'surname' => $student->last_name,
@@ -325,6 +326,7 @@ class ExportController extends Controller
                 'graduation_decision_no' => $student->graduation?->graduation_decision_number,
                 'graduation_diploma_no' => $student->graduation?->graduation_diploma_no,
                 'graduation_diploma_date' => $student->graduation?->graduation_issue_date ? $student->graduation->graduation_issue_date->format('d/m/Y') : 'N/A',
+                'graduation_diploma_register_no' => $student->graduation?->diploma_register_no,
                 'diploma_withdrawal' => $student->graduation?->diploma_withdrawn,
 		        'ects_completed' => $ectsCompleted,
 		        'average' => $averageCGPAFormatted,

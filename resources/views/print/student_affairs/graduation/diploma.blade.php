@@ -126,7 +126,7 @@
 <div class="data-frame">
     <table class="data-table">
         @php
-            $excludedProgramIds = [5, 6, 26, 27, 28, 30, 36];
+            $excludedProgramIds = [5, 6, 26, 27, 28, 30, 31, 33, 35, 36, 37, 38, 39, 40, 41, 42];
             $diplomaData = [
                 'diploma_no' => $student->graduation->graduation_diploma_no,
                 'student_name' => "{$student->first_name} {$student->father_name} {$student->last_name}",
@@ -163,7 +163,7 @@
 
             @if($key == 'form_of_study')
                 @php
-                    $excludedProgramIds = [5, 6, 26, 27, 28, 30, 36];
+                    $excludedProgramIds = [5, 6, 26, 27, 28, 30, 31, 33, 35, 36, 37, 38, 39, 40, 41, 42];
                     $academicYears =  $student->studyProgram->ects_total / 60;
                     if (in_array($student->study_program_id, $excludedProgramIds) ) {
                         $sq_title = 'Forma e studimeve dhe kohëzgjatja normale e programit të studimit';

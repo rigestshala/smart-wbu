@@ -77,9 +77,31 @@ class StudentCourse extends Model
 
     public function getIsAttendedAttribute()
     {
-        if ($this->course->version->is_thesis || $this->isRepeat) {
+        if ($this->course->version->is_thesis){ //|| $this->isRepeat) {
             return true;
         }
+
+        
+        // Uncomment the block below if you want to apply logic for repeaters (students repeating a course).
+        // It checks if the student has previously taken the same course and handles 'NA' grades specifically.
+
+        if ($this->isRepeat) {
+            $prevFinalGrade = StudentFinalGrade::with('course')
+                ->where('student_id', $this->student_id)
+                ->whereHas('course', function ($query) {
+                    $query->where('code', $this->course->code);
+                })
+                ->latest()
+                ->first();
+
+            if ($prevFinalGrade && $prevFinalGrade->grade_letter != 'NA') {
+                // Student had a previous grade of not 'NA' — consider them as attended.
+                return true;
+            }
+
+            // Optionally, you can apply additional attendance rules here for repeaters if needed.
+        }
+        
 
         if ($this->course->version->level === 'bachelor') {
             return $this->attendancePercent >= config('app.attendance_required_percent_bachelor');

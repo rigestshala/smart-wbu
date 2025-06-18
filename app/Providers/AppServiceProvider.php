@@ -82,20 +82,27 @@ class AppServiceProvider extends ServiceProvider
 
         // Register the current semester singleton
         $this->app->singleton('currentSemester', function () {
-            $semester = Semester::find(79); // Default semester
-            if (auth()->check()) {
-                $user = auth()->user();
+            $semester = Semester::find(81); // Default semester
+            // if (auth()->check()) {
+            //     $user = auth()->user();
+
+            //     // if (in_array($user->id, [1802, 1807, 3197])) {
+            //     //     $semester = Semester::find(79); // Set semester to 79
+            //     // }
         
-                // Apply latest semester for bachelor students
-                if (optional($user->person->studyProgram)->type === 'bachelor') {
-                    $semester = app('currentSemester');
-                }
+            //     // Check if the user is a student
+            //     // if ($user->isStudent) {
+            //     //     // Check if the student's study program type is 'bachelor'
+            //     //     if ($user->person->studyProgram?->type === 'bachelor') {
+            //     //         $semester = app('latestSemester'); // Apply latest semester
+            //     //     }
+            //     // }
         
-                // Apply latest semester for HR users
-                if ($user->is_human_resources || $user->is_finance) {
-                    $semester = app('latestSemester');
-                }
-            }
+            //     // // Apply latest semester for HR users
+            //     // if ($user->is_human_resources || $user->is_finance) {
+            //     //     $semester = app('latestSemester');
+            //     // }
+            // }
             return $semester;
         });
 

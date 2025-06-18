@@ -36,7 +36,7 @@ return [
     ],
     'totals' => [
         'transcript_totals' => 'Transcript Totals',
-        'ects' => 'ECS',
+        'ects' => 'ECTS',
         'credits' => 'Credits',
         'grade' => 'Albanian Grade',
         'cgpa' => 'CGPA',

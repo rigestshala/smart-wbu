@@ -103,7 +103,7 @@ class Transcript
       dd($e->getMessage() . ' ' . '- Contact IT Office');
     }
 
-    // return $pdf->stream();
+    //return $pdf->stream();
     return $pdf->download("Transcript_$this->key.pdf");
 
   }

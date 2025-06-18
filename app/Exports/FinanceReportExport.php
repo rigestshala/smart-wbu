@@ -38,7 +38,7 @@ class FinanceReportExport implements FromCollection, WithHeadings
             ->map(function ($student) {
 
                 // Cache keys
-                $average_cache_key = 'average_xyz_' . $student->id;
+                $average_cache_key = 'average_xzy_' . $student->id;
                 $ects_comp_cache_key = 'ects_comp_xyz_' . $student->id;
 
                 // Attempt to get data from cache
@@ -86,6 +86,7 @@ class FinanceReportExport implements FromCollection, WithHeadings
                     'statusi' => $student->status,
                     'tipi_i_programit' => $student->studyProgram->type ?? null,
                     'programi' => $student->studyProgram->name ?? null,
+                    'kurrikula' => $student->curriculum?->start_year,
                     'gjinia' => $student->gender ? 'Mashkull' : 'Femër',
                     'departamenti' => $student->studyProgram->department->name ?? null,
                     'shkolla_e_meparshme' => $student->highSchool->school_name ?? null,
@@ -126,6 +127,7 @@ class FinanceReportExport implements FromCollection, WithHeadings
             'Statusi',
             'Tipi i programit',
             'Programi',
+            'Kurrikula',
             'Gjinia',
             'Departamenti',
             'Shkolla e meparshme',

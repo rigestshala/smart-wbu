@@ -38,7 +38,7 @@
                         <span class="bg-yellow-100 text-yellow-800 text-xs font-medium me-2 px-2.5 py-0.5 rounded border border-yellow-300">Waiting (add & drop)</span>
                     @endif
                 @else
-                    @if ($student->has_register_semester_courses)
+                    @if ($student->has_register_latest_semester_courses)
                         <a href="{{ route('advisor.course.registration.show', $student->number) }}" class="bg-green-100 hover:bg-green-200 text-green-800 text-xs font-semibold me-2 px-2.5 py-0.5 rounded border border-green-400 inline-flex items-center justify-center">Approved</a>
                     @elseif ($student->is_waiting_for_advisor_approval)
                         @if ($student->studyProgram->type === 'bachelor' && auth()->user()->person->has_bachelor_course_registration_period)

@@ -100,7 +100,7 @@ class SurveyController extends Controller
         $semesterIds = $lecturer->courses()->pluck('semester_id')->unique();
         $semesters = Semester::whereIn('id', $semesterIds)
                          ->orderByDesc('id')
-                         ->take(5) // Limit to 5 semesters
+                         ->take(6) // Limit to 5 semesters
                          ->get();
 
         return view('personnel.lecturer.surveys.results', compact('courses', 'semesters', 'semester', 'surveyAnswerPercentages'));

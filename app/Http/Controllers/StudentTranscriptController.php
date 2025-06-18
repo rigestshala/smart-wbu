@@ -35,7 +35,7 @@ class StudentTranscriptController extends Controller
 
     public function unofficial(Student $student, $lang)
     {
-        if (Gate::denies('student_affairs')) {
+        if (Gate::denies('student_affairs') && Gate::denies('student')) {
             abort(403);
         }
         app()->setLocale($lang);

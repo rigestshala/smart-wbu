@@ -42,6 +42,11 @@ class Pdf {
 
 		$this->mpdf->shrink_tables_to_fit=1;
 
+		if (\Route::currentRouteName() === 'print.transcript.unofficial') {
+			$this->mpdf->SetWatermarkText("Unofficial");
+			$this->mpdf->showWatermarkText = true;
+		}
+
 		// If you want to change your document title,
 		// please use the <title> tag.
 		$this->mpdf->SetTitle('Document');

@@ -18,9 +18,11 @@
     }
     
     .date-bottom{
-        font-size: 0.55cm;
+        /* font-size: 0.55cm;
         text-align: center;
-        width: 100%;
+        width: 100%; */
+        font-size: 0.55cm;
+        margin-top: 12mm;
     }
     
     .student-name{
@@ -157,7 +159,7 @@
 
 <div class="program-type"><b>Certifikatë</b> / Certificate</div>
 
-<div class="program-type"><b>Formim i vazhduar</b> / Continuing formation</div>
+<div class="program-type"><b>Formim i Vazhduar</b> / Continuing Formation</div>
 
 <div style="height: 5mm;"></div>
 
@@ -168,10 +170,10 @@
                 'certificate_no' => $student->graduation->graduation_diploma_no,
                 'student_name' => "{$student->first_name} {$student->father_name} {$student->last_name}",
                 'birthplace_and_birthday' => $student->birthplace_city . ', ' . $student->birthdate->format('d.m.Y'),
-                'matriculation_no_in_second_cycle' => $previousEducation->education_type == 'bachelor' ? $previousEducation->matriculation_no : null,
+                // 'matriculation_no_in_second_cycle' => $previousEducation->education_type == 'bachelor' ? $previousEducation->matriculation_no : null,
                 'diploma_no_in_second_cycle' => $previousEducation->education_type == 'bachelor' ? $previousEducation->diploma_no : null,
                 'graduation_date' => $student->graduation->graduation_date->format('d.m.Y'),
-                'final_exam_date' => $student->graduation->thesis_defence_date->format('d.m.Y'),
+                // 'final_exam_date' => $student->graduation->thesis_defence_date->format('d.m.Y'),
                 'form_of_study' => 'full-time',  
                 'ects' => $student->studyProgram->ects_total,
                 'unique_id' => $uniqueId,
@@ -227,10 +229,10 @@
 
 <div class="separator"></div>
 <div class="text-center student-affairs">University Registrar / Sekretaria Mësimore</div>
-
+{{-- 
 <pagefooter
     name="accompanied_by_supplement"
     content-left="This certificate is accompanied by its supplement"
     content-right="Kjo certifikatë shoqërohet nga suplementi i saj"/>
 
-<setpagefooter name="accompanied_by_supplement"/>
+<setpagefooter name="accompanied_by_supplement"/> --}}
