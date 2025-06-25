@@ -250,7 +250,7 @@ class DiplomaController extends Controller
             7 => 'BE2226221426', //'Bachelor në Gjuhë dhe Letërsi Angleze'
             4 => 'BE3806221427', //'Bachelor në Drejtësi' 
             15 => 'BE3216221428', //'Bachelor në Shkenca Komunikimi'
-            18 => 'BE2216221429', //'Bachelor në Shkenca Islame'
+            18 => 'BE2216252261', //'Bachelor në Shkenca Islame'
             12 => 'BE1446221430', //'Bachelor në Arsimin Parashkollor dhe Fillor'
             11 => 'BE3116221431', //'Bachelor në Psikologji Këshillimi dhe Pedagogji' 
 
@@ -268,6 +268,7 @@ class DiplomaController extends Controller
             26 => 'BE3426221575', //'Bachelor në Marrëdhënie Publike dhe Komunikim Marketingu'
             28 => 'BE4826221576', //'Bachelor në Teknologji Informacioni dhe Komunikimi'
             30 => 'BE3427221577', //'Master Profesional në Komunikim Marketingu'
+            33 => 'BE4816252262', //'Bachelor në Informatikë Ekonomike'
 
             27 => 'BE4816231781', //'Bachelor në Shkenca Kompjuterike'
             36 => 'BE2135231778', //'Program 2-Vjeçar në Multimedia dhe Dizajn Grafik'
