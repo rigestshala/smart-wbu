@@ -260,8 +260,8 @@
                     <div class="border-b border-gray-300 text-gray-500 font-medium text-sm mb-4">Student Progress</div>
                     <ul class="list-disc">
                         <li class="ml-5 text-red-800"><a href="{{ route('finance.student.transcript', $student->id) }}" class="text-gray-600 font-normal text-sm hover:text-blue-500">Current Transcript</a></li>
-                        <li class="ml-5 text-red-800"><a href="#" class="text-gray-600 font-normal text-sm hover:text-blue-500">Semester Courses</a></li>
-                        <li class="ml-5 text-red-800"><a href="#" class="text-gray-600 font-normal text-sm hover:text-blue-500">Semester Attendance</a></li>
+                        <li class="ml-5 text-red-800"><a href="{{ route('course_syllabus_recover.student_courses', $student->id) }}" class="text-gray-600 font-normal text-sm hover:text-blue-500">Student Courses</a></li>
+                        <li class="ml-5 text-red-800"><a href="{{ route('course_syllabus_recover.studentCurriculum', [$student->studyProgram->id, $student->curriculum->start_year]) }}" class="text-gray-600 font-normal text-sm hover:text-blue-500">Student Curriculum</a></li>
                     </ul>
                 </div>
             </div>

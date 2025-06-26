@@ -93,6 +93,26 @@
                                     Current Transcript
                                 </a>
                             </div>
+                            <div class="flex items-center space-x-2 mb-2.5">
+                                <div>
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6 text-red-900">
+                                        <path fill-rule="evenodd" d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25zm4.28 10.28a.75.75 0 000-1.06l-3-3a.75.75 0 10-1.06 1.06l1.72 1.72H8.25a.75.75 0 000 1.5h5.69l-1.72 1.72a.75.75 0 101.06 1.06l3-3z" clip-rule="evenodd" />
+                                    </svg>   
+                                </div>
+                                <a href="{{ route('course_syllabus_recover.student_courses', $student->id) }}" class="text-gray-600 font-normal text-sm hover:text-blue-500">
+                                    Student Courses
+                                </a>
+                            </div>
+                            <div class="flex items-center space-x-2 mb-2.5">
+                                <div>
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6 text-red-900">
+                                        <path fill-rule="evenodd" d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25zm4.28 10.28a.75.75 0 000-1.06l-3-3a.75.75 0 10-1.06 1.06l1.72 1.72H8.25a.75.75 0 000 1.5h5.69l-1.72 1.72a.75.75 0 101.06 1.06l3-3z" clip-rule="evenodd" />
+                                    </svg>   
+                                </div>
+                                <a href="{{ route('course_syllabus_recover.studentCurriculum', [$student->studyProgram->id, $student->curriculum->start_year]) }}" class="text-gray-600 font-normal text-sm hover:text-blue-500">
+                                    Student Curriculum
+                                </a>
+                            </div>
                         </div>
                     </div>
                     @if ($student->status === 'ongoing')

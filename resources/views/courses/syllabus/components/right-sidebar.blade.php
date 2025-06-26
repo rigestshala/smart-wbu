@@ -61,7 +61,8 @@ $elements = [
 
 <div class="_rounded-lg sticky top-20 overflow-hidden _shadow">
     <x-right-sidebar :elements="$elements"></x-right-sidebar>
-
+    
+    @if (!request()->is('course-syllabus-recover*'))
     <div class="mt-2 sm:mt-3">
         <button onclick="window.location.href='{{ route('course.evaluation.show', $course) }}'" type="button" class="text-white bg-green-700 hover:bg-green-800 focus:outline-none focus:ring-4 focus:ring-green-300 font-medium rounded-full text-sm px-5 py-2.5 text-center me-2 mb-2 dark:bg-green-600 dark:hover:bg-green-700 dark:focus:ring-green-800">{{ __('quick_links.evaluation') }}</button>
     
@@ -73,4 +74,5 @@ $elements = [
     
         <button onclick="window.location.href='{{ route('course.grade.index', $course) }}'" type="button" class="text-white bg-blue-700 hover:bg-blue-800 focus:outline-none focus:ring-4 focus:ring-blue-300 font-medium rounded-full text-sm px-5 py-2.5 text-center me-2 mb-2 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">{{ __('quick_links.grades') }}</button>
     </div>
+    @endif
 </div>

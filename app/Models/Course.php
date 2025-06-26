@@ -437,6 +437,56 @@ class Course extends Model
         return $programs;
     }
 
+
+    public function getSyllabusStatusAttribute(): array
+    {
+        $errors = [];
+
+        $syllabusAlb = $this->syllabusAlb()->first();
+        $syllabusEn = $this->syllabusEn()->first();
+
+        // dd(trim($syllabusAlb->course_desc) === '');
+
+        // Check if both syllabuses exist
+        if (!$syllabusAlb || !$syllabusEn) {
+            $errors[] = 'Syllabus missing (Albanian or English)';
+            return $errors; // Early return since we can't check further
+        }
+
+        // Helper function
+        $isEmpty = fn($value) => is_null($value) || trim($value) === '';
+
+        // Check descriptions
+        if ($isEmpty($syllabusAlb->course_desc) || $isEmpty($syllabusEn->course_desc)) {
+            // dd(1);
+            $errors[] = 'Course description missing (AL or EN)';
+        }
+
+        // Check objectives
+        if ($isEmpty($syllabusAlb->course_objective) || $isEmpty($syllabusEn->course_objective)) {
+            $errors[] = 'Course objectives missing (AL or EN)';
+        }
+
+        // Check outcomes (must have at least one with non-empty text)
+        $hasValidOutcomesAlb = $syllabusAlb->outcomes->contains(fn($o) => !$isEmpty($o->text));
+        $hasValidOutcomesEn = $syllabusEn->outcomes->contains(fn($o) => !$isEmpty($o->text));
+
+        if (!$hasValidOutcomesAlb || !$hasValidOutcomesEn) {
+            $errors[] = 'Learning outcomes missing or empty (AL or EN)';
+        }
+
+        // Check outlines (must have at least one with non-empty text)
+        $hasValidOutlinesAlb = $syllabusAlb->outlines->contains(fn($o) => !$isEmpty($o->text));
+        $hasValidOutlinesEn = $syllabusEn->outlines->contains(fn($o) => !$isEmpty($o->text));
+
+        if (!$hasValidOutlinesAlb || !$hasValidOutlinesEn) {
+            $errors[] = 'Weekly outlines missing or empty (AL or EN)';
+        }
+
+        return empty($errors) ? ['ok'] : $errors;
+    }
+
+
     /**
      * Get the program level (type) of the first student associated with the course.
      * 

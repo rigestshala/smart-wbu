@@ -179,6 +179,13 @@ class SyllabusController extends Controller
 
         $title = __('status.success_title');
 
+        $previousUrl = url()->previous();
+
+        if (\Str::contains($previousUrl, 'course-syllabus-recover')) {
+            // return redirect()->route('course_syllabus_recover.course.edit', compact('course', 'outcomesAlb', 'outcomesEn'));
+            return redirect()->route('course_syllabus_recover.course.edit', $course->id)->with('status', ['type' => 'success', 'title' => $title]);
+        }
+
         return redirect()->route('course.syllabus.show', $course->id)->with('status', ['type' => 'success', 'title' => $title]);
     }
 

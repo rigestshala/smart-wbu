@@ -63,6 +63,7 @@ use App\Http\Controllers\SurveyController;
 use Illuminate\Support\Facades\Auth;
 use Intervention\Image\Facades\Image;
 use App\Services\GoogleService;
+use App\Http\Controllers\CourseSyllabusRecoverController;
 
 Route::get('/debug-sentry', function () {
   throw new Exception('My first Sentry error!');
@@ -364,6 +365,17 @@ Route::get('/courses/export', [ExportController::class, 'export_semester_courses
 //   Route::get('/download/{filename}', [FileController::class, 'download'])->name('files.download');
 //   Route::delete('/delete/{filename}', [FileController::class, 'delete'])->name('files.delete');
 // });
+
+
+
+Route::get('/course-syllabus-recover', [CourseSyllabusRecoverController::class, 'index'])->name('course_syllabus_recover.index');
+Route::get('/course-syllabus-recover/students', [CourseSyllabusRecoverController::class, 'students'])->name('course_syllabus_recover.students');
+Route::get('/course-syllabus-recover/program/{program}/curriculum/{startYear}', [CourseSyllabusRecoverController::class, 'studentCurriculum'])->name('course_syllabus_recover.studentCurriculum');
+Route::get('/course-syllabus-recover/version/{version}', [CourseSyllabusRecoverController::class, 'coursesByVersion'])->name('course_syllabus_recover.coursesByVersion');
+Route::post('students', [CourseSyllabusRecoverController::class, 'students'])->name('course_syllabus_recover.searchStudents');
+Route::get('/course-syllabus-recover/{student}', [CourseSyllabusRecoverController::class, 'showStudentCourses'])->name('course_syllabus_recover.student_courses');
+Route::get('/course-syllabus-recover/course/{course}/edit', [CourseSyllabusRecoverController::class, 'edit'])->name('course_syllabus_recover.course.edit');
+Route::put('/course-syllabus-recover/course/{course}', [CourseSyllabusRecoverController::class, 'update'])->name('course_syllabus_recover.course.update');
 
 
 Route::get('personnel/{personnel}/profile', [PersonnelProfileController::class, 'external'])->name('personnel.profile.external');
