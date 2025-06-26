@@ -5,6 +5,13 @@
         <div class="sm:flex sm:items-center">
             <div class="sm:flex-auto">
                 <h1 class="text-xl font-semibold leading-6 text-gray-900">{{ $course->code }}-{{ $course->section_order }} {{ __('courses/syllabus.syllabus') }}</h1>
+                <p class="text-sm text-gray-700">
+                    Lecturer: <span class="font-medium">{{ $course->lecturer?->fullName }}</span>
+                    @if ($course->assistant)
+                        &nbsp;
+                        Assistant: <span class="font-medium">{{ $course->assistant?->fullName }}</span>
+                    @endif
+                </p>
             </div>
             <div class="mt-4 mb-1 sm:ml-16 sm:mt-0 sm:flex-none">
                 {{-- <template x-if="!syllabusLocked"> --}}

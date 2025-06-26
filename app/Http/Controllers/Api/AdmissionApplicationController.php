@@ -13,6 +13,7 @@ use App\Jobs\RegistrationProcess\SendScholarshipApplicationEmail;
 use App\Jobs\RegistrationProcess\SendAdmissionConfirmationEmail;
 use App\Models\Scholarship;
 use App\Models\ScholarshipApplication;
+use Illuminate\Validation\Rule;
 
 class AdmissionApplicationController extends Controller
 {
@@ -133,6 +134,42 @@ class AdmissionApplicationController extends Controller
             'phone' => 'required|min:1|max:20',
             'email' => 'required|email',
             'isForeigner' => 'required|boolean',
+            'passportFile' => [
+                Rule::requiredIf(fn () => $request->input('isForeigner') == true),
+                'file', 'mimes:pdf,jpg,jpeg,png', 'max:4096',
+            ],
+            'photoFile' => [
+                Rule::requiredIf(fn () => $request->input('isForeigner') == true),
+                'file', 'mimes:pdf,jpg,jpeg,png', 'max:4096',
+            ],
+            'highSchoolDiplomaFile' => [
+                Rule::requiredIf(fn () => $request->input('isForeigner') == true),
+                'file', 'mimes:pdf,jpg,jpeg,png', 'max:4096',
+            ],
+            'academicTranscriptFile' => [
+                Rule::requiredIf(fn () => $request->input('isForeigner') == true),
+                'file', 'mimes:pdf,jpg,jpeg,png', 'max:4096',
+            ],
+            'motivationLetterFile' => [
+                Rule::requiredIf(fn () => $request->input('isForeigner') == true),
+                'file', 'mimes:pdf,jpg,jpeg,png', 'max:4096',
+            ],
+
+            'recommendationLetterFile' => [
+                Rule::requiredIf(fn () => $request->input('isForeigner') == true),
+                'array', 'max:2'
+            ],
+            'recommendationLetterFile.*' => [
+                'file', 'mimes:pdf,jpg,jpeg,png', 'max:4096',
+            ],
+
+            'additionalDocumentsFile' => [
+                Rule::requiredIf(fn () => $request->input('isForeigner') == true),
+                'array', 'max:5'
+            ],
+            'additionalDocumentsFile.*' => [
+                'file', 'mimes:pdf,jpg,jpeg,png', 'max:4096',
+            ],
         ];
 
         // Validate the request
@@ -147,6 +184,50 @@ class AdmissionApplicationController extends Controller
         // Create the application
         $application = new AdmissionApplication($validatedData);
         $application->status = 'waiting'; // only for search index purposes
+        $application->save();
+
+
+        $documents = [];
+        $storeDir    = 'admissions';
+        $singleFiles = [
+            'passportFile',
+            'photoFile',
+            'highSchoolDiplomaFile',
+            'academicTranscriptFile',
+            'motivationLetterFile',
+        ];
+
+        foreach ($singleFiles as $key) {
+            if ($request->hasFile($key)) {
+                $file     = $request->file($key);
+                $filename = $application->id . '_' . $key . '.' . $file->getClientOriginalExtension();
+                $path     = $file->storeAs($storeDir, $filename);   // default “local” disk
+                $documents[$key] = $path;                           // e.g. admissions/1234_passportFile.pdf
+            }
+        }
+
+        // ◾ Up to two recommendation letters
+        if ($request->hasFile('recommendationLetterFile')) {
+            $documents['recommendationLetterFile'] = [];
+
+            foreach ($request->file('recommendationLetterFile') as $i => $file) {
+                $filename = $application->id . "_recommendationLetterFile_{$i}." . $file->getClientOriginalExtension();
+                $path     = $file->storeAs($storeDir, $filename);
+                $documents['recommendationLetterFile'][] = $path;
+            }
+        }
+
+        if ($request->hasFile('additionalDocumentsFile')) {
+            $documents['additionalDocumentsFile'] = [];
+
+            foreach ($request->file('additionalDocumentsFile') as $i => $file) {
+                $filename = $application->id . "_additionalDocumentsFile_{$i}." . $file->getClientOriginalExtension();
+                $path = $file->storeAs($storeDir, $filename);
+                $documents['additionalDocumentsFile'][] = $path;
+            }
+        }
+
+        $application->documents = $documents;
         $application->save();
 
         // Dispatch the job to send the new application received email

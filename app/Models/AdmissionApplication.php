@@ -25,6 +25,10 @@ class AdmissionApplication extends Model
         'visit',
     ];
 
+    protected $casts = [
+        'documents' => 'array',
+    ];
+
     public function admissionStudyPrograms()
     {
         return $this->belongsToMany(StudyProgram::class, 'admission_study_programs', 'admission_application_id', 'program_id');

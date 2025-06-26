@@ -25,6 +25,7 @@ return new class extends Migration
             $table->boolean('is_albanian')->default(true);
             $table->string('status')->default('waiting');
             $table->boolean('visit')->nullable();
+            $table->json('documents')->nullable();
 
             $table->softDeletes();
             $table->timestamps();
