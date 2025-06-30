@@ -148,7 +148,7 @@
                             <button x-on:click="open=!open" class="flex flex-grow items-center justify-between py-2">
                                 <div class="flex items-center">
                                     @svg('icons/users', 'text-gray-400 group-hover:text-gray-300 mr-4 flex-shrink-0 h-6 w-6')
-                                    <div class="font-semibold text-base">Students</div>
+                                    <div class="font-semibold text-base">Admissions</div>
                                 </div>
                                 <span class="bg-slate-700 rounded-md">
                                     <svg fill="currentColor" viewBox="0 0 20 20" :class="{'rotate-180': open, 'rotate-0': !open}" class="inline w-5 h-5 transition-transform rounded p-0.5 duration-200 transform md:-mt-1"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
@@ -783,7 +783,7 @@
                             <button x-on:click="open=!open" class="flex flex-grow items-center justify-between py-2">
                                 <div class="flex items-center">
                                     @svg('icons/users', 'text-gray-400 group-hover:text-gray-300 mr-3 flex-shrink-0 h-6 w-6')
-                                    <div class="font-semibold">Students</div>
+                                    <div class="font-semibold">Admissions</div>
                                 </div>
                                 <span class="bg-slate-700 rounded-md">
                                     <svg fill="currentColor" viewBox="0 0 20 20" :class="{'rotate-180': open, 'rotate-0': !open}" class="inline w-5 h-5 transition-transform rounded p-0.5 duration-200 transform md:-mt-1"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
