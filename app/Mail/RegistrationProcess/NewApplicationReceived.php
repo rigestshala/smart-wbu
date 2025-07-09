@@ -44,7 +44,7 @@ class NewApplicationReceived extends Mailable
     public function envelope()
     {
         return new Envelope(
-            subject: 'New Application Received',
+            subject: 'New Application Received: ' . $this->application->name . ' ' . $this->application->surname,
         );
     }
 

@@ -34,11 +34,22 @@ class SendNewApplicationEmail implements ShouldQueue
      */
     public function handle()
     {
-        $newApplicationEmails = config('notify.new_application_received');
-        //check for "Continuing Psycho-Pedagogical Formation" program with id 45.
-        if ($this->application->studyPrograms->pluck('id')->contains(45)) {
-            $newApplicationEmails[] = 'fvpp@beder.edu.al';
+        // $newApplicationEmails = config('notify.new_application_received');
+        // //check for "Continuing Psycho-Pedagogical Formation" program with id 45.
+        // if ($this->application->studyPrograms->pluck('id')->contains(45)) {
+        // $newApplicationEmails[] = 'fvpp@beder.edu.al';
+        // }
+
+        // Add primary recipient based on nationality
+        if ($this->application->is_albanian) {
+            $primaryRecipient = 'admissions@beder.edu.al';
+        } else {
+            $primaryRecipient = 'international@beder.edu.al';
         }
-        Mail::mailer('admission')->bcc($newApplicationEmails)->send(new NewApplicationReceived($this->application));
-    }
+
+        // Send the email
+        Mail::mailer('bis')
+            ->bcc($primaryRecipient)
+            ->send(new NewApplicationReceived($this->application));
+        }
 }

@@ -6,6 +6,7 @@ use App\Models\Course;
 use App\Models\Student;
 use App\Models\StudentTransfer;
 use App\Models\StudyProgram;
+use App\Models\CourseDefinitionVersion;
 use Illuminate\Http\Request;
 use App\Services\Beder\EvaluationSystem;
 
@@ -79,8 +80,33 @@ class StudentTransferController extends Controller
 
                 // Skip if the course is not found
                 if (!$course) {
-                    continue;
+                    // Fetch the CourseDefinitionVersion by version_id
+                    $courseDefinitionVersion = CourseDefinitionVersion::firstWhere('id', $transferredCourse['version_id']);
+
+                    if ($courseDefinitionVersion) {
+                        // Create a new Course using data from CourseDefinitionVersion
+                        $course = Course::create([
+                            'semester_id' => app('latestSemester')->id ?? app('currentSemester')->id,
+                            'department_id' => $courseDefinitionVersion->department_id,
+                            'code' => $courseDefinitionVersion->code,  
+                            'name' => $courseDefinitionVersion->name,  
+                            'name_en' => $courseDefinitionVersion->name_en,  
+                            'lecture_hour_per_week' => $courseDefinitionVersion->lecture_hour_per_week,  
+                            'seminar_hour_per_week' => $courseDefinitionVersion->seminar_hour_per_week, 
+                            'lab_hour_per_week' => $courseDefinitionVersion->lab_hour_per_week,  
+                            'credit' => $courseDefinitionVersion->credit,  
+                            'ects' => $courseDefinitionVersion->ects,  
+                            'is_sealed' => true,  
+                            'is_locked' => true,  
+                            'grades_finalized' => true,  
+                            'semester_order' => -1,  
+                            'version_id' => $courseDefinitionVersion->id, 
+                        ]);
+                    } else {
+                        continue;
+                    }
                 }
+
 
                 $evalSystem = new EvaluationSystem;
                 $gradeDetails = $evalSystem->pointsFromLetter($student, $transferredCourse['grade_letter'])->toArray();

@@ -28,4 +28,9 @@ class CourseDefinitionVersion extends Model
     {
         return $this->hasManyThrough(CurriculaDefinitionVersion::class, CurriculaDefinitionVersionCourse::class, 'course_definition_version_id', 'id', 'id', 'curricula_definition_version_id');
     }
+
+    public function courseDefinition()
+    {
+        return $this->hasOne(CourseDefinition::class, 'code', 'code');
+    }
 }

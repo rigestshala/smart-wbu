@@ -21,7 +21,9 @@
                             <span class="font-medium">{{ $application->id }}</span>
                             <dl class="font-normal lg:hidden">
                                 <dt class="sr-only">Name & Surname</dt>
-                                <dd class="mt-1 truncate text-gray-700">{{ $application->name }} {{ $application->surname }}</dd>
+                                <dd class="mt-1 truncate text-gray-700">
+                                    {{ $application->name }} {{ $application->surname }}
+                                </dd>
                                 <dt class="sr-only sm:hidden">Email</dt>
                                 <dd class="mt-1 truncate text-gray-500 sm:hidden">{{ $application->email }}</dd>
                             </dl>
@@ -33,6 +35,10 @@
                                         {{ $application->name }} {{ $application->surname }}
                                         @if ($application->created_at < \Carbon\Carbon::now() && $application->created_at > \Carbon\Carbon::now()->subDays(2))
                                             <span class="bg-green-100 text-green-800 text-xs font-medium ml-2 px-2 py-0.5 rounded border border-green-400">New</span>
+                                        @endif
+                                        @if (!$application->is_albanian)
+                                            &nbsp;
+                                            <a href="{{ route('applications.documents', $application) }}" class="text-blue-500 hover:underline">(Docs)</a>
                                         @endif
                                     </div>
                                     <div class="text-gray-500">{{ $application->email }}</div>

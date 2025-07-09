@@ -156,25 +156,28 @@ class AdmissionApplicationController extends Controller
             ],
 
             'recommendationLetterFile' => [
-                Rule::requiredIf(fn () => $request->input('isForeigner') == true),
+                // Rule::requiredIf(fn () => $request->input('isForeigner') == true),
                 'array', 'max:2'
             ],
             'recommendationLetterFile.*' => [
+                // Rule::requiredIf(fn () => $request->input('isForeigner') == true),
                 'file', 'mimes:pdf,jpg,jpeg,png', 'max:4096',
             ],
 
             'additionalDocumentsFile' => [
-                Rule::requiredIf(fn () => $request->input('isForeigner') == true),
+                // Rule::requiredIf(fn () => $request->input('isForeigner') == true),
                 'array', 'max:5'
             ],
             'additionalDocumentsFile.*' => [
+                // Rule::requiredIf(fn () => $request->input('isForeigner') == true),
                 'file', 'mimes:pdf,jpg,jpeg,png', 'max:4096',
             ],
         ];
 
+        
         // Validate the request
         $validatedData = $request->validate($validationRules);
-
+        
         // Capitalize the first letter of the name, surname, and city
         $validatedData['name'] = ucfirst($validatedData['firstName']);
         $validatedData['surname'] = ucfirst($validatedData['lastName']);
@@ -201,7 +204,7 @@ class AdmissionApplicationController extends Controller
             if ($request->hasFile($key)) {
                 $file     = $request->file($key);
                 $filename = $application->id . '_' . $key . '.' . $file->getClientOriginalExtension();
-                $path     = $file->storeAs($storeDir, $filename);   // default “local” disk
+                $path     = $file->storeAs($storeDir, $filename, 'public');
                 $documents[$key] = $path;                           // e.g. admissions/1234_passportFile.pdf
             }
         }
@@ -212,7 +215,7 @@ class AdmissionApplicationController extends Controller
 
             foreach ($request->file('recommendationLetterFile') as $i => $file) {
                 $filename = $application->id . "_recommendationLetterFile_{$i}." . $file->getClientOriginalExtension();
-                $path     = $file->storeAs($storeDir, $filename);
+                $path     = $file->storeAs($storeDir, $filename, 'public');
                 $documents['recommendationLetterFile'][] = $path;
             }
         }
@@ -222,7 +225,7 @@ class AdmissionApplicationController extends Controller
 
             foreach ($request->file('additionalDocumentsFile') as $i => $file) {
                 $filename = $application->id . "_additionalDocumentsFile_{$i}." . $file->getClientOriginalExtension();
-                $path = $file->storeAs($storeDir, $filename);
+                $path = $file->storeAs($storeDir, $filename, 'public');
                 $documents['additionalDocumentsFile'][] = $path;
             }
         }
@@ -231,17 +234,28 @@ class AdmissionApplicationController extends Controller
         $application->save();
 
         // Dispatch the job to send the new application received email
-        // try {
-        //     SendNewApplicationEmail::dispatch($application);
-        // } catch (\Exception $e) {
-        //     // Log the error message if needed
-        //     \Log::error('Failed to dispatch SendNewApplicationEmail job: ' . $e->getMessage());
-        // }
+        try {
+            SendNewApplicationEmail::dispatch($application);
+        } catch (\Exception $e) {
+            // Log the error message if needed
+            \Log::error('Failed to dispatch SendNewApplicationEmail job: ' . $e->getMessage());
+        }
 
         $program_ids = $validatedData['selectedPrograms'];
         $application->admissionStudyPrograms()->attach($program_ids);
 
         return response()->json(['success' => 'Aplikimi u krye me sukses!']);
+    }
+
+
+    public function showDocuments(AdmissionApplication $application)
+    {
+        $documents = $application->documents ?? [];
+
+        return view('admissions.application_docs', [
+            'application' => $application,
+            'documents' => $documents,
+        ]);
     }
 
     

@@ -13,6 +13,7 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
+use App\Http\Controllers\Api\AdmissionApplicationController;
 use App\Http\Controllers\PersonnelController;
 use App\Http\Controllers\StudentController;
 use App\Http\Controllers\AdminController;
@@ -276,6 +277,8 @@ Route::middleware(['auth'])->group(function () {
   Route::delete('advisor/course_add_drop/{student:number}/{course}',[App\Http\Controllers\Personnel\Advisor\CourseAddDropController::class, 'destroy'])->name('advisor.course.addDrop.delete');;
   
   Route::get('university/documents', [UniversityDocumentsController::class, 'index'])->name('uniDocs.index');
+
+  Route::get('/applications/{application}/documents', [AdmissionApplicationController::class, 'showDocuments'])->name('applications.documents');
   
 });
 
