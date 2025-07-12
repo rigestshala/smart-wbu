@@ -13,7 +13,7 @@
         </p>
       </div>
       <div class="m-1 sm:mt-0 sm:ml-16 sm:flex-none">
-        <button @click="open = true" class="inline-flex items-center justify-center rounded-md border border-transparent bg-slate-600 px-2.5 py-1.5 text-xs font-medium text-white shadow-sm hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-500 focus:ring-offset-2 sm:w-auto">
+        <button @click="open = true" class="inline-flex items-center justify-center rounded-md border border-transparent bg-slate-600 px-2.5 py-1.5 text-xs font-medium text-white shadow-sm hover:bg-primary-darker focus:outline-none focus:ring-2 focus:ring-slate-500 focus:ring-offset-2 sm:w-auto">
           See Calculation Method
         </button>
         <button type="button" class="inline-flex items-center justify-center rounded-md border border-transparent bg-indigo-600 px-2.5 py-1.5 text-xs font-medium text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 sm:w-auto" onclick="window.print();">Print</button>

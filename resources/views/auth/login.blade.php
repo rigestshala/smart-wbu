@@ -112,7 +112,7 @@
         </div>
 
         <div class="mt-10">
-          <a href="{{ route('redirectGoogleAuth') }}" class="flex w-full shadow-md items-center justify-center gap-3 rounded-md bg-primary hover:brightness-90 px-3 py-1.5 text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+          <a href="{{ route('redirectGoogleAuth') }}" class="flex w-full shadow-md items-center justify-center gap-3 rounded-md bg-primary hover:bg-primary-dark transition-colors duration-300 ease-in-out px-3 py-1.5 text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
             @svg('icons/google-mono', 'h-5 w-5 fill-white')
             <span class="text-sm font-semibold leading-6">Continue with WBU mail</span>
           </a>
@@ -153,8 +153,5 @@
 
 
   <script src="{{ asset('js/app.js') }}"></script>
-  <script>
-    document.getElementById("year").innerHTML = new Date().getFullYear();
-  </script>
 </body>
 </html>

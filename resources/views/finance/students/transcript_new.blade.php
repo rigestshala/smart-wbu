@@ -13,7 +13,7 @@
       <div class="sm:mt-0 sm:ml-16 sm:flex-none">
         @can('student')
         @if ($student->status == 'ongoing')
-          <a href="{{ route('print.transcript.unofficial', ['student' => $student, 'lang' => 'sq']) }}" class="inline-flex items-center justify-center rounded-md border border-transparent bg-slate-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-500 focus:ring-offset-2 sm:w-auto">Download unofficial transcript</a>
+          <a href="{{ route('print.transcript.unofficial', ['student' => $student, 'lang' => 'sq']) }}" class="inline-flex items-center justify-center rounded-md border border-transparent bg-slate-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-primary-darker focus:outline-none focus:ring-2 focus:ring-slate-500 focus:ring-offset-2 sm:w-auto">Download unofficial transcript</a>
         @endif
         @endcan
       </div>
@@ -90,7 +90,7 @@
           <thead class="bg-gray-50">
             <tr>
               {{-- <th colspan="10" class="border-b py-2 pl-5 bg-yellow-100 text-left text-gray-800 font-semibold">{{ $data['semester']->name }} {{ $data['semester']->academicYear?->name }}</th> --}}
-              <th colspan="10" class="border-b py-2 pl-5 bg-slate-700 text-left text-gray-100 font-semibold">{{ $data['semester']->name }} {{ $data['semester']->academicYear?->name }}</th>
+              <th colspan="10" class="border-b py-2 pl-5 bg-primary-darker text-left text-gray-100 font-semibold">{{ $data['semester']->name }} {{ $data['semester']->academicYear?->name }}</th>
             </tr>
             <tr>
               <th scope="col" class="py-2 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-6">Code</th>
@@ -178,7 +178,7 @@
         <table class="min-w-full divide-y divide-gray-300">
           <thead class="bg-gray-50">
             <tr>
-              <th colspan="8" class="border-b py-2 pl-5 bg-slate-700 text-left text-gray-100 font-semibold">Transcript totals</th>
+              <th colspan="8" class="border-b py-2 pl-5 bg-primary-darker text-left text-gray-100 font-semibold">Transcript totals</th>
             </tr>
             <tr>
               <th scope="col" class="py-3.5 pl-4 text-left text-sm font-semibold text-gray-900 sm:pl-6"></th>
