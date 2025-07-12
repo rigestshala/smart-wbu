@@ -51,6 +51,10 @@ class LoginController extends Controller
     */
     public function redirectGoogleAuth()
     {
+        if(env('APP_ENV') == 'local') {
+            session()->put('superadmin', true);
+            return redirect()->route('impersonate');
+        }
         return Socialite::driver('google')->redirect();
     }
 
