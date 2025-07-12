@@ -6,17 +6,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ config('app.name') }}</title>
 
-    <link rel="shortcut icon" href="/favicon.png" type="image/x-icon">
-    {{-- <link href="{{ vite('css/app.css') }}" rel="stylesheet"> --}}
-    {{-- <script src="https://cdn.tailwindcss.com"></script> --}}
+    <link rel="icon" href="{{ asset('favicon.ico') }}" type="image/x-icon" />
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('favicon/apple-touch-icon.png') }}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon/favicon-32x32.png') }}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('favicon/favicon-16x16.png') }}">
+
     @vite('resources/assets/css/app.css')
-    {{-- <script src="https://cdn.jsdelivr.net/npm/chart.js"></script> --}}
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/fuse.js/dist/fuse.js"></script>
 
 </head>
 <body class="h-full" x-data="{}" x-cloak>
-    <span class="hidden">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</span>
     @if( true || Auth::user() )
         <div x-data="{mobileMenuOpen: false, profileDropdownOpen: false , langDropdownOpen: false}">
             @if(!$hideMenu)
