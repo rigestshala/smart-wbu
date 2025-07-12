@@ -83,15 +83,24 @@ $medical_trivia = [
     <div class="flex flex-1 flex-col items-center justify-center px-4 pt-12 pb-4 sm:px-6 lg:flex-none lg:px-20 xl:px-24">
       <div class="grow mx-auto w-full max-w-sm lg:w-96 flex flex-col justify-center">
         <div>
-          @svg('icons/logo-h', 'h-24 w-auto text-primary')
+          @svg('icons/logo-h', 'h-20 w-auto text-primary')
           <h2 class="mt-8 text-2xl font-bold leading-9 tracking-tight text-gray-900">WBU Information System</h2>
         </div>
 
-        <div class="mt-10">
-          <a href="{{ route('redirectGoogleAuth') }}" class="flex w-full shadow-md items-center justify-center gap-3 rounded-md bg-primary hover:bg-primary-dark transition-colors duration-300 ease-in-out px-3 py-1.5 text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+        <div class="mt-10 flex flex-col gap-4">
+          <a href="{{ route('redirectGoogleAuth') }}" class="flex w-full shadow-md items-center justify-center gap-3 rounded-md bg-primary hover:bg-primary-dark transition-colors duration-300 ease-in-out px-3 py-3 text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
             @svg('icons/google-mono', 'h-5 w-5 fill-white')
-            <span class="text-sm font-semibold leading-6">Continue with WBU mail</span>
+            <span class="text-base font-semibold leading-6">Continue with WBU mail</span>
           </a>
+
+          <div class="flex text-xs justify-end items-center gap-2">
+            <div class="leading-6 flex items-center gap-1">Experiencing issues logging in? <a href="mailto:support@wbu.edu.al" class="text-primary font-semibold flex items-center gap-1">
+              <span>Contact Support</span>
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-3 w-3">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+              </svg></a>
+            </div>
+          </div>
         </div>
 
         @if(session()->has('error'))
