@@ -20,6 +20,8 @@ module.exports = {
         gray: colors.neutral,
         primary: {
           DEFAULT: '#0eb1ad',
+          'dark': '#218584',
+          'darker': '#265B5A',
         },
       },
       inset: {

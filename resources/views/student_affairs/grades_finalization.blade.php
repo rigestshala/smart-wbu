@@ -51,8 +51,8 @@
                         <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $course->students->count() }}</td>
                         <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
                           @if ($course->grades_finalized && !$course->is_sealed)
-                              {{-- <a href="{{ route('course.unblock', $course->id) }}" class="rounded-full bg-slate-700 px-2.5 py-1 text-xs font-semibold text-white shadow-sm hover:bg-slate-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-600">Unblock</a> --}}
-                              <button type="button" x-on:click="unblockCourse({{ $course->id }})" class="rounded-full bg-slate-700 px-2.5 py-1 text-xs font-semibold text-white shadow-sm hover:bg-slate-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-600">Unblock</a>
+                              {{-- <a href="{{ route('course.unblock', $course->id) }}" class="rounded-full bg-primary-darker px-2.5 py-1 text-xs font-semibold text-white shadow-sm hover:bg-slate-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-600">Unblock</a> --}}
+                              <button type="button" x-on:click="unblockCourse({{ $course->id }})" class="rounded-full bg-primary-darker px-2.5 py-1 text-xs font-semibold text-white shadow-sm hover:bg-slate-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-600">Unblock</a>
                           @else
                             ---
                           @endif
