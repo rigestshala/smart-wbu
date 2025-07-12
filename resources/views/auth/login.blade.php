@@ -80,8 +80,8 @@ $medical_trivia = [
 </head>
 <body class="h-full sans">
   <div class="flex min-h-full">
-    <div class="flex flex-1 flex-col justify-center px-4 py-12 sm:px-6 lg:flex-none lg:px-20 xl:px-24">
-      <div class="mx-auto w-full max-w-sm lg:w-96">
+    <div class="flex flex-1 flex-col items-center justify-center px-4 pt-12 pb-4 sm:px-6 lg:flex-none lg:px-20 xl:px-24">
+      <div class="grow mx-auto w-full max-w-sm lg:w-96 flex flex-col justify-center">
         <div>
           @svg('icons/logo-h', 'h-24 w-auto text-primary')
           <h2 class="mt-8 text-2xl font-bold leading-9 tracking-tight text-gray-900">WBU Information System</h2>
@@ -113,7 +113,7 @@ $medical_trivia = [
         @endif
       </div>
 
-      <footer class="flex max-w-sm w-full mx-auto justify-center text-xs leading-6 rounded-md bg-gray-100 py-2 mt-10">
+      <footer class="flex max-w-sm w-full mx-auto justify-center text-xs leading-6 rounded-md _bg-gray-100 py-2 mt-10">
         <p class="text-gray-500">&copy; Western Balkans University <span id="year">{{ date('Y') }}</span></p>
       </footer>
     </div>
