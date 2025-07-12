@@ -18,14 +18,14 @@
                     <div class="flex items-center">
                         <input id="graduated_from_beder-1" type="radio" value="true" name="graduated_from_beder" 
                                class="w-4 h-4 text-primary bg-gray-100 border-gray-300 focus:ring-blue-500 
-                                      dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600"
+                                      _dark:focus:ring-blue-600 _dark:ring-offset-gray-800 focus:ring-2 _dark:bg-gray-700 dark:border-gray-600"
                                {{ (old('graduated_from_beder') === 'true') ? 'checked' : ((old('graduated_from_beder') === null) ? '' : 'checked') }}>
                         <label for="graduated_from_beder-1" class="ml-2 text-sm hover:cursor-pointer font-medium text-gray-900 dark:text-gray-300">Yes</label>
                     </div>
                     <div class="flex items-center">
                         <input id="graduated_from_beder-2" type="radio" value="false" name="graduated_from_beder" 
                                class="w-4 h-4 text-primary bg-gray-100 border-gray-300 focus:ring-blue-500 
-                                      dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600"
+                                      _dark:focus:ring-blue-600 _dark:ring-offset-gray-800 focus:ring-2 _dark:bg-gray-700 dark:border-gray-600"
                                {{ (old('graduated_from_beder') === 'false' || old('graduated_from_beder') === null) ? 'checked' : '' }}>
                         <label for="graduated_from_beder-2" class="ml-2 text-sm hover:cursor-pointer font-medium text-gray-900 dark:text-gray-300">No</label>
                     </div>

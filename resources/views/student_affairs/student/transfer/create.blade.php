@@ -10,7 +10,7 @@
                 <p class="mb-1.5 mt-0.5 text-sm text-gray-700">Here you can add transfer courses for the student.</p>
             </div>
             <div class="mb-2 sm:mt-0 sm:ml-16 sm:flex-none pr-3">
-                <button type="submit" class="text-white bg-gradient-to-r from-green-400 via-green-500 to-green-600 hover:bg-gradient-to-br focus:ring-4 focus:outline-none focus:ring-green-300 dark:focus:ring-green-800 font-medium rounded-lg text-sm px-5 py-2.5 text-center me-2 mb-2">Save all</button>
+                <button type="submit" class="text-white bg-gradient-to-r from-green-400 via-green-500 to-green-600 hover:bg-gradient-to-br focus:ring-4 focus:outline-none focus:ring-green-300 _dark:focus:ring-green-800 font-medium rounded-lg text-sm px-5 py-2.5 text-center me-2 mb-2">Save all</button>
             </div>
         </div>
         @if ($errors->any())

@@ -37,12 +37,12 @@
                     </div>
                 </div>
                 <div class="sm:flex-none ml-2">
-                    <button type="submit" class="text-white bg-gradient-to-r from-green-400 via-green-500 to-green-600 hover:bg-gradient-to-br focus:ring-4 focus:outline-none focus:ring-green-300 dark:focus:ring-green-800 font-medium rounded-lg text-sm px-4 py-2 text-center">Save changes</button>
+                    <button type="submit" class="text-white bg-gradient-to-r from-green-400 via-green-500 to-green-600 hover:bg-gradient-to-br focus:ring-4 focus:outline-none focus:ring-green-300 _dark:focus:ring-green-800 font-medium rounded-lg text-sm px-4 py-2 text-center">Save changes</button>
                 </div>
             </div>
         </div>
         @if ($errors->any())
-            <div class="flex items-center p-3 mb-3 mt-1 text-sm text-yellow-800 border border-yellow-300 rounded-lg bg-yellow-50 dark:bg-gray-800 dark:text-yellow-300 dark:border-yellow-800" role="alert">
+            <div class="flex items-center p-3 mb-3 mt-1 text-sm text-yellow-800 border border-yellow-300 rounded-lg bg-yellow-50 _dark:bg-gray-800 _dark:text-yellow-300 _dark:border-yellow-800" role="alert">
                 <ul class="list-disc list-inside">
                         <li class="font-medium">Ju lutem sigurohuni që të gjitha fushat e kerkuara (<span class="text-red-600">*</span>) të jenë plotësuar për çdo provim. Kontrolloni fushat me border te kuq.</li>
                         <li class="font-medium">Please ensure all required fields (<span class="text-red-600">*</span>) are filled out for each exam. Check the fields marked with a red border.</li>
@@ -94,7 +94,7 @@
                                                     <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
                                                         @svg('icons/calendar-icon', 'w-4 h-4 text-gray-500 dark:text-gray-400')
                                                     </div>
-                                                    <input datepicker datepicker-autohide datepicker-format="yyyy-mm-dd" name="data[{{ $exam->id }}][date]" value="{{ $oldValue }}" type="text" class="bg-gray-50 border sm:-mr-4 xl:-mr-6 2xl:-mr-8 border-gray-300 text-gray-900 text-xs rounded-lg focus:ring-blue-500 focus:border-blue-500 block pl-10 p-2 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500 {{ $errorClass }}" placeholder="{{ $exam->type }} date">
+                                                    <input datepicker datepicker-autohide datepicker-format="yyyy-mm-dd" name="data[{{ $exam->id }}][date]" value="{{ $oldValue }}" type="text" class="bg-gray-50 border sm:-mr-4 xl:-mr-6 2xl:-mr-8 border-gray-300 text-gray-900 text-xs rounded-lg focus:ring-blue-500 focus:border-blue-500 block pl-10 p-2 _dark:bg-gray-700 _dark:border-gray-600 _dark:placeholder-gray-400 _dark:text-white _dark:focus:ring-blue-500 _dark:focus:border-blue-500 {{ $errorClass }}" placeholder="{{ $exam->type }} date">
                                                 </div>
                                             @endif
                                         </td>

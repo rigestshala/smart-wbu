@@ -23,9 +23,9 @@
         <div class="w-1/5 font-semibold text-sm h-6 text-gray-600">Is native?</div>
         <div class="flex flex-col flex-grow w-4/5">
             <div class="flex items-center">
-                <input type="radio" x-model="lang.is_native" value="1" x-bind:name="'language['+index+'][is_native]'" class="w-4 h-4 text-primary bg-gray-100 border-gray-300 focus:ring-primary _dark:focus:ring-primary _dark:ring-offset-gray-800 focus:ring-2 _dark:bg-gray-700 _dark:border-gray-600">
+                <input type="radio" x-model="lang.is_native" value="1" x-bind:name="'language['+index+'][is_native]'" class="w-4 h-4 text-primary bg-gray-100 border-gray-300 focus:ring-primary __dark:focus:ring-primary __dark:ring-offset-gray-800 focus:ring-2 __dark:bg-gray-700 _dark:border-gray-600">
                 <label :for="'language['+index+'][is_native]'" class="ml-2 text-sm font-medium text-gray-900 _dark:text-gray-300">Yes</label>
-                <input type="radio" x-model="lang.is_native" value="0" x-bind:name="'language['+index+'][is_native]'" class="w-4 h-4 text-primary bg-gray-100 border-gray-300 focus:ring-primary _dark:focus:ring-primary _dark:ring-offset-gray-800 focus:ring-2 _dark:bg-gray-700 _dark:border-gray-600 ml-4">
+                <input type="radio" x-model="lang.is_native" value="0" x-bind:name="'language['+index+'][is_native]'" class="w-4 h-4 text-primary bg-gray-100 border-gray-300 focus:ring-primary __dark:focus:ring-primary __dark:ring-offset-gray-800 focus:ring-2 __dark:bg-gray-700 __dark:border-gray-600 ml-4">
                 <label :for="'language['+index+'][is_native]'" class="ml-2 text-sm font-medium text-gray-900 _dark:text-gray-300">No</label>
             </div>
             <template x-for="error of getLanguageError(index,'is_native')">

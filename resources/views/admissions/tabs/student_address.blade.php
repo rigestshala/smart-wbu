@@ -10,7 +10,7 @@
         <div class="flex-1 flex flex-col md:flex-row w-3/4 mx-3">
             <span class="text-red-500 font-bold">*</span>
             <div class="w-full pl-2">
-                <select id="address_zone" name="address_zone" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500">
+                <select id="address_zone" name="address_zone" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2 _dark:bg-gray-700 _dark:border-gray-600 _dark:placeholder-gray-400 _dark:text-white _dark:focus:ring-blue-500 dark:focus:border-blue-500">
                     <option value="true" @selected(old('address_zone') === 'true')>Qytet</option>
                     <option value="false" @selected(old('address_zone') === 'false')>Fshat</option>
                 </select>

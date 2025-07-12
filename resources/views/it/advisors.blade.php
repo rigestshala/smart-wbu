@@ -37,7 +37,7 @@
     <div x-data="setupStudents()">
         <template x-teleport="#studentYears">
             <div>
-                <label for="years" class="block mb-1 text-sm font-medium text-gray-900 dark:text-gray-400">Filter students by year</label>
+                <label for="years" class="block mb-1 text-sm font-medium text-gray-900 _dark:text-gray-400">Filter students by year</label>
                 <select id="years" class="w-full rounded-md border border-gray-300 bg-white py-2 pl-3 pr-12 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500 sm:text-sm"
                     x-model="selectedFilterYear">
                     <option selected disabled>Choose a year</option>
@@ -55,7 +55,7 @@
                 <p class="hidden sm:block text-sm text-gray-700">A list of all the students including their name and email.</p>
             </div>
             <div class="mt-4 sm:mt-0 sm:ml-16 sm:flex-none">
-                <button @click="submit" type="button" class="text-white bg-gradient-to-r from-green-400 via-green-500 to-green-600 hover:bg-gradient-to-br focus:ring-4 focus:outline-none focus:ring-green-300 dark:focus:ring-green-800 font-medium rounded-lg text-sm px-5 py-2.5 text-center me-2 mb-2">Update All</button>
+                <button @click="submit" type="button" class="text-white bg-gradient-to-r from-green-400 via-green-500 to-green-600 hover:bg-gradient-to-br focus:ring-4 focus:outline-none focus:ring-green-300 _dark:focus:ring-green-800 font-medium rounded-lg text-sm px-5 py-2.5 text-center me-2 mb-2">Update All</button>
             </div>
         </div>
 

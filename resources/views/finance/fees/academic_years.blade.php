@@ -18,7 +18,7 @@
                             {{ $academicYear->id }}
                         </td>
                         <td class="px-10 py-1">
-                            <span class="bg-yellow-100 text-yellow-800 text-xs font-semibold mr-2 px-2.5 py-0.5 rounded dark:bg-yellow-200 dark:text-yellow-900">{{ $academicYear->name }}</span>
+                            <span class="bg-yellow-100 text-yellow-800 text-xs font-semibold mr-2 px-2.5 py-0.5 rounded _dark:bg-yellow-200 _dark:text-yellow-900">{{ $academicYear->name }}</span>
                         </td>
                         <td class="px-10 py-1">
                             {{ $academicYear->start_date }}
@@ -27,7 +27,7 @@
                             {{ $academicYear->end_date }}
                         </td>
                         <td class="px-10 py-1">
-                            <span class="bg-green-100 text-green-800 text-xs font-semibold mr-2 px-2.5 py-0.5 rounded dark:bg-green-200 dark:text-green-900">{{ $academicYear->students->count() }}</span>
+                            <span class="bg-green-100 text-green-800 text-xs font-semibold mr-2 px-2.5 py-0.5 rounded _dark:bg-green-200 _dark:text-green-900">{{ $academicYear->students->count() }}</span>
                         </td>
                         <td class="px-10 py-1 float-right">
                             @if ( ! ($academicYear->fees())->exists() && ! isset($students[$academicYear->id]))
@@ -72,7 +72,7 @@
                                 @foreach ($fees as $fee)
                                     <ul class="flex justify-between items-center px-4 py-1 border-b border-gray-150">
                                         <li>{{ $fee->name }}</li>
-                                        <li><span class="border-b border-gray-500 bg-yellow-100 text-yellow-800 text-xs font-semibold mr-2 px-2.5 py-0.5 rounded dark:bg-yellow-200 dark:text-yellow-900">{{ $fee->fee }} €</span></li>
+                                        <li><span class="border-b border-gray-500 bg-yellow-100 text-yellow-800 text-xs font-semibold mr-2 px-2.5 py-0.5 rounded _dark:bg-yellow-200 _dark:text-yellow-900">{{ $fee->fee }} €</span></li>
                                     </ul>
                                 @endforeach
                             </div>

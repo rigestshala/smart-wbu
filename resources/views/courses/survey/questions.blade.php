@@ -31,38 +31,38 @@
                 <fieldset class="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2 sm:gap-4 2xl:gap-6 lg:grid-cols-3 2xl:grid-cols-5">
                     <legend class="sr-only">Notification method</legend>
                     <div class="col-span-1 flex rounded-md shadow-sm flex items-center pl-4 border border-gray-200 rounded dark:border-gray-700">
-                        <input id="question_{{ $question->id }}_1" required type="radio" value="1" name="{{ $question->id }}" class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 hover:cursor-pointer focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600">
-                        <label for="question_{{ $question->id }}_1" class="w-full py-3 ml-2 text-sm font-medium text-gray-900 dark:text-gray-300 hover:cursor-pointer">
+                        <input id="question_{{ $question->id }}_1" required type="radio" value="1" name="{{ $question->id }}" class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 hover:cursor-pointer focus:ring-blue-500 _dark:focus:ring-blue-600 _dark:ring-offset-gray-800 focus:ring-2 _dark:bg-gray-700 dark:border-gray-600">
+                        <label for="question_{{ $question->id }}_1" class="w-full py-3 ml-2 text-sm font-medium text-gray-900 _dark:text-gray-300 hover:cursor-pointer">
                             @if ($lang == 'sq') Aspak dakord @else Never agree  @endif
                         </label>
                     </div>
                     <div class="col-span-1 flex rounded-md shadow-sm flex items-center pl-4 border border-gray-200 rounded dark:border-gray-700">
-                        <input id="question_{{ $question->id }}_2" required type="radio" value="2" name="{{ $question->id }}" class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 hover:cursor-pointer focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600">
-                        <label for="question_{{ $question->id }}_2" class="w-full py-3 ml-2 text-sm font-medium text-gray-900 dark:text-gray-300 hover:cursor-pointer">
+                        <input id="question_{{ $question->id }}_2" required type="radio" value="2" name="{{ $question->id }}" class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 hover:cursor-pointer focus:ring-blue-500 _dark:focus:ring-blue-600 _dark:ring-offset-gray-800 focus:ring-2 _dark:bg-gray-700 dark:border-gray-600">
+                        <label for="question_{{ $question->id }}_2" class="w-full py-3 ml-2 text-sm font-medium text-gray-900 _dark:text-gray-300 hover:cursor-pointer">
                             @if ($lang == 'sq') Nuk jam dakord @else Not agree  @endif
                         </label>
                     </div>
                     <div class="col-span-1 flex rounded-md shadow-sm flex items-center pl-4 border border-gray-200 rounded dark:border-gray-700">
-                        <input id="question_{{ $question->id }}_3" required type="radio" value="3" name="{{ $question->id }}" class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 hover:cursor-pointer focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600">
-                        <label for="question_{{ $question->id }}_3" class="w-full py-3 ml-2 text-sm font-medium text-gray-900 dark:text-gray-300 hover:cursor-pointer">
+                        <input id="question_{{ $question->id }}_3" required type="radio" value="3" name="{{ $question->id }}" class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 hover:cursor-pointer focus:ring-blue-500 _dark:focus:ring-blue-600 _dark:ring-offset-gray-800 focus:ring-2 _dark:bg-gray-700 dark:border-gray-600">
+                        <label for="question_{{ $question->id }}_3" class="w-full py-3 ml-2 text-sm font-medium text-gray-900 _dark:text-gray-300 hover:cursor-pointer">
                             @if ($lang == 'sq') I/E pavendosur @else Indecisive  @endif
                         </label>
                     </div>
                     <div class="col-span-1 flex rounded-md shadow-sm flex items-center pl-4 border border-gray-200 rounded dark:border-gray-700">
-                        <input id="question_{{ $question->id }}_4" required type="radio" value="4" name="{{ $question->id }}" class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 hover:cursor-pointer focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600">
-                        <label for="question_{{ $question->id }}_4" class="w-full py-3 ml-2 text-sm font-medium text-gray-900 dark:text-gray-300 hover:cursor-pointer">
+                        <input id="question_{{ $question->id }}_4" required type="radio" value="4" name="{{ $question->id }}" class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 hover:cursor-pointer focus:ring-blue-500 _dark:focus:ring-blue-600 _dark:ring-offset-gray-800 focus:ring-2 _dark:bg-gray-700 dark:border-gray-600">
+                        <label for="question_{{ $question->id }}_4" class="w-full py-3 ml-2 text-sm font-medium text-gray-900 _dark:text-gray-300 hover:cursor-pointer">
                             @if ($lang == 'sq') Jam dakord @else Agree  @endif
                         </label>
                     </div>
                     <div class="col-span-1 flex rounded-md shadow-sm flex items-center pl-4 border border-gray-200 rounded dark:border-gray-700">
-                        <input id="question_{{ $question->id }}_5" required type="radio" value="5" name="{{ $question->id }}" class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 hover:cursor-pointer focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600">
-                        <label for="question_{{ $question->id }}_5" class="w-full py-3 ml-2 text-sm font-medium text-gray-900 dark:text-gray-300 hover:cursor-pointer">
+                        <input id="question_{{ $question->id }}_5" required type="radio" value="5" name="{{ $question->id }}" class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 hover:cursor-pointer focus:ring-blue-500 _dark:focus:ring-blue-600 _dark:ring-offset-gray-800 focus:ring-2 _dark:bg-gray-700 dark:border-gray-600">
+                        <label for="question_{{ $question->id }}_5" class="w-full py-3 ml-2 text-sm font-medium text-gray-900 _dark:text-gray-300 hover:cursor-pointer">
                             @if ($lang == 'sq') Plotësisht dakord @else Completely agree  @endif
                         </label>
                     </div>
                     {{-- <div class="col-span-1 flex rounded-md shadow-sm flex items-center pl-4 border border-gray-200 rounded dark:border-gray-700">
-                        <input id="question_{{ $question->id }}_6" required type="radio" value="6" name="{{ $question->id }}" class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 hover:cursor-pointer focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600">
-                        <label for="question_{{ $question->id }}_6" class="w-full py-3 ml-2 text-sm font-medium text-gray-900 dark:text-gray-300 hover:cursor-pointer">{{  Str::ucfirst( trans('survey_answers.not_available') ) }}</label>
+                        <input id="question_{{ $question->id }}_6" required type="radio" value="6" name="{{ $question->id }}" class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 hover:cursor-pointer focus:ring-blue-500 _dark:focus:ring-blue-600 _dark:ring-offset-gray-800 focus:ring-2 _dark:bg-gray-700 dark:border-gray-600">
+                        <label for="question_{{ $question->id }}_6" class="w-full py-3 ml-2 text-sm font-medium text-gray-900 _dark:text-gray-300 hover:cursor-pointer">{{  Str::ucfirst( trans('survey_answers.not_available') ) }}</label>
                     </div> --}}
                 </fieldset>
             </div>

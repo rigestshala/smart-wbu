@@ -51,9 +51,9 @@
                     @elseif ($student->is_rejected_by_advisor)  
                         <a href="{{ route('advisor.course.registration.show', $student->number) }}" class="bg-red-100 hover:bg-red-200 text-red-800 text-xs font-semibold me-2 px-2.5 py-0.5 rounded border border-red-400 inline-flex items-center justify-center">Rejected</a>
                     @elseif (!$student->can_register) 
-                        <span class="bg-red-100 text-red-800 text-xs font-medium me-2 px-2.5 py-0.5 rounded dark:bg-gray-700 dark:text-red-400 border border-red-400">{{ ucfirst($student->registrationBlocks[0]['status']) }}</span>
+                        <span class="bg-red-100 text-red-800 text-xs font-medium me-2 px-2.5 py-0.5 rounded _dark:bg-gray-700 _dark:text-red-400 border border-red-400">{{ ucfirst($student->registrationBlocks[0]['status']) }}</span>
                     @else
-                        <span class="bg-blue-100 text-blue-800 text-xs font-medium me-2 px-2.5 py-0.5 rounded dark:bg-gray-700 dark:text-blue-400 border border-blue-400">Can register</span>
+                        <span class="bg-blue-100 text-blue-800 text-xs font-medium me-2 px-2.5 py-0.5 rounded _dark:bg-gray-700 _dark:text-blue-400 border border-blue-400">Can register</span>
                     @endif
                 @endif
             </td>

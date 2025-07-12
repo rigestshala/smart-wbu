@@ -107,7 +107,7 @@
                                         {{ $course->surveyOverallStatistics?->percentage }} % 
                                     </div>
                                 @else
-                                    <span class="bg-yellow-100 text-yellow-800 text-xs font-medium me-2 px-2.5 py-0.5 rounded dark:bg-gray-700 dark:text-yellow-300 border border-yellow-300">Uncompleted</span>
+                                    <span class="bg-yellow-100 text-yellow-800 text-xs font-medium me-2 px-2.5 py-0.5 rounded _dark:bg-gray-700 _dark:text-yellow-300 border border-yellow-300">Uncompleted</span>
                                 @endif
                             </dd>
                         </dl>
@@ -131,7 +131,7 @@
                                 <div class="absolute left-[100%] top-0 bg-red-500 h-full"></div>
                             </div>
                         @else
-                            <span class="bg-yellow-100 text-yellow-800 text-xs font-medium me-2 px-2.5 py-0.5 rounded dark:bg-gray-700 dark:text-yellow-300 border border-yellow-300">Uncompleted</span>
+                            <span class="bg-yellow-100 text-yellow-800 text-xs font-medium me-2 px-2.5 py-0.5 rounded _dark:bg-gray-700 _dark:text-yellow-300 border border-yellow-300">Uncompleted</span>
                         @endif
                         {{-- <a href="#" class="text-indigo-600 hover:text-indigo-900">Edit<span class="sr-only">, Lindsay Walton</span></a> --}}
                     </td>

@@ -64,7 +64,7 @@
                       <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
                         {{ $week->order }} 
                         @if($currentDate > $week->start_date && $currentDate < $week->end_date ) 
-                        <span class="bg-green-100 text-green-800 text-xs font-medium px-2.5 py-0.5 rounded dark:bg-gray-700 dark:text-green-400 border border-green-400">current week</span>
+                        <span class="bg-green-100 text-green-800 text-xs font-medium px-2.5 py-0.5 rounded _dark:bg-gray-700 _dark:text-green-400 border border-green-400">current week</span>
                         @endif
                       </td>
                       <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm sm:pl-6">
