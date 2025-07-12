@@ -13,7 +13,8 @@ module.exports = {
   darkMode: false, // or 'media' or 'class'
   theme: {
     fontFamily: {
-      'sans': ['"Source Sans Pro"', ...defaultTheme.fontFamily.sans]
+      'sans': ['"Source Sans 3"', '"Source Sans Pro"', ...defaultTheme.fontFamily.sans],
+      'serif': ['"DM Serif Text"', ...defaultTheme.fontFamily.serif]
     },
     extend: {
       colors: {
