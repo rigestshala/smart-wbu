@@ -45,9 +45,9 @@
             <td class="hidden px-3 py-4 text-sm text-gray-500 lg:table-cell">{{ $student->reg_date->year }}</td>
             {{-- <td class="px-3 py-4 text-sm text-gray-500">
               @if (!$student->can_register) 
-                  <span class="bg-red-100 text-red-800 text-xs font-medium me-2 px-2.5 py-0.5 rounded dark:bg-gray-700 dark:text-red-400 border border-red-400">{{ ucfirst($student->registrationBlocks[0]['status']) }}</span>
+                  <span class="bg-red-100 text-red-800 text-xs font-medium me-2 px-2.5 py-0.5 rounded _dark:bg-gray-700 _dark:text-red-400 border border-red-400">{{ ucfirst($student->registrationBlocks[0]['status']) }}</span>
               @else
-                  <span class="bg-blue-100 text-blue-800 text-xs font-medium me-2 px-2.5 py-0.5 rounded dark:bg-gray-700 dark:text-blue-400 border border-blue-400">Can register</span>
+                  <span class="bg-blue-100 text-blue-800 text-xs font-medium me-2 px-2.5 py-0.5 rounded _dark:bg-gray-700 _dark:text-blue-400 border border-blue-400">Can register</span>
               @endif
             </td> --}}
             <td class="py-4 pl-3 pr-4 text-right text-sm font-medium sm:pr-6">
@@ -61,11 +61,11 @@
                   $combinedStatus = implode('/', array_map('trim', $cleanedStatuses));
                 @endphp
 
-                <span class="bg-red-100 text-red-800 text-xs font-medium me-2 px-2.5 py-0.5 rounded dark:bg-gray-700 dark:text-red-400 border border-red-400 whitespace-nowrap">
+                <span class="bg-red-100 text-red-800 text-xs font-medium me-2 px-2.5 py-0.5 rounded _dark:bg-gray-700 _dark:text-red-400 border border-red-400 whitespace-nowrap">
                     {{ $combinedStatus }}
                 </span>
               @else
-                <span class="bg-blue-100 text-blue-800 text-xs font-medium me-2 px-2.5 py-0.5 rounded dark:bg-gray-700 dark:text-blue-400 border border-blue-400 whitespace-nowrap">Can Register</span>
+                <span class="bg-blue-100 text-blue-800 text-xs font-medium me-2 px-2.5 py-0.5 rounded _dark:bg-gray-700 _dark:text-blue-400 border border-blue-400 whitespace-nowrap">Can Register</span>
               @endif
             </td>
           </tr>

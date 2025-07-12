@@ -76,7 +76,7 @@
                         @if ($student->status === 'ongoing' )
                           <label x-data="{ checked: {{ Js::from($student->currentSemesterPayment?->payment_status) }} }" class="relative inline-flex items-center mr-5 cursor-pointer">
                             <input type="checkbox" x-model="checked" @change="changeFinanceStatus($event, {{ $student->id }})" :data-student-id="{{ $student->id }}" class="sr-only peer">
-                            <div class="w-11 h-6 bg-gray-200 rounded-full peer dark:bg-gray-700 peer-focus:ring-4 peer-focus:ring-green-300 dark:peer-focus:ring-green-800 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-green-600"></div>
+                            <div class="w-11 h-6 bg-gray-200 rounded-full peer _dark:bg-gray-700 peer-focus:ring-4 peer-focus:ring-green-300 _dark:peer-focus:ring-green-800 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all _dark:border-gray-600 peer-checked:bg-green-600"></div>
                           </label>
                         @endif
                         {{-- <a href="{{ route('finance.student.show', $student) }}" class="text-indigo-600 hover:text-indigo-900">Details</a> --}}
@@ -88,7 +88,7 @@
           </tbody>
         </table>
         @if ($students->total() == 0)
-         <div class="flex px-4 py-10 text-sm text-yellow-700 bg-yellow-100 rounded-lg dark:bg-yellow-200 dark:text-yellow-800" role="alert">
+         <div class="flex px-4 py-10 text-sm text-yellow-700 bg-yellow-100 rounded-lg _dark:bg-yellow-200 _dark:text-yellow-800" role="alert">
           <svg aria-hidden="true" class="flex-shrink-0 inline w-5 h-5 mr-3" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
           <span class="sr-only">Info</span>
           <div>

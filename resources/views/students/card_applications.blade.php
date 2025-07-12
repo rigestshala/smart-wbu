@@ -109,9 +109,9 @@ function commandPalette() {
         <h1 class="text-xl font-semibold text-gray-900">
           Card applications
           @if ($isActive)
-            <span class="bg-green-100 text-green-800 text-xs font-medium me-2 px-2.5 py-0.5 rounded dark:bg-gray-700 dark:text-green-400 border border-green-400">Active</span>
+            <span class="bg-green-100 text-green-800 text-xs font-medium me-2 px-2.5 py-0.5 rounded _dark:bg-gray-700 _dark:text-green-400 border border-green-400">Active</span>
           @else
-            <span class="bg-yellow-100 text-yellow-800 text-xs font-medium me-2 px-2.5 py-0.5 rounded dark:bg-gray-700 dark:text-yellow-300 border border-yellow-300">Inactive</span>
+            <span class="bg-yellow-100 text-yellow-800 text-xs font-medium me-2 px-2.5 py-0.5 rounded _dark:bg-gray-700 _dark:text-yellow-300 border border-yellow-300">Inactive</span>
           @endif
         </h1>        
         <p class="text-sm text-gray-700">From <span class="font-medium italic">{{ $dates['start_date'] }}</span> to <span class="font-medium italic">{{ $dates['end_date'] }}</span></p>

@@ -43,7 +43,7 @@
             <td class="hidden px-3 py-4 text-sm text-gray-500 sm:table-cell">{{ $registration->student?->studyProgram->truncated_name }}</td>
             <td class="hidden px-3 py-4 text-sm text-gray-500 lg:table-cell">{{ $registration->student?->reg_date->year }}</td>
             <td class="py-4 pl-3 pr-4 text-right text-sm font-medium sm:pr-6">
-                <span class="bg-green-100 text-green-800 text-xs font-medium me-2 px-2.5 py-0.5 rounded dark:bg-gray-700 dark:text-green-400 border border-green-400 whitespace-nowrap">Approved</span>
+                <span class="bg-green-100 text-green-800 text-xs font-medium me-2 px-2.5 py-0.5 rounded _dark:bg-gray-700 _dark:text-green-400 border border-green-400 whitespace-nowrap">Approved</span>
             </td>
           </tr>
         @empty

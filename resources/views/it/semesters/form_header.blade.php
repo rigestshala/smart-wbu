@@ -54,7 +54,7 @@
                     <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
                       @svg('icons/calendar-icon', 'w-5 h-5 text-gray-500 dark:text-gray-400')
                     </div>
-                    <input datepicker datepicker-autohide datepicker-format="yyyy-mm-dd" name="start_date_bachelor" value="{{ old('start_date_bachelor') }}" type="text" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full pl-10 p-2 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Start date bachelor">
+                    <input datepicker datepicker-autohide datepicker-format="yyyy-mm-dd" name="start_date_bachelor" value="{{ old('start_date_bachelor') }}" type="text" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full pl-10 p-2 _dark:bg-gray-700 _dark:border-gray-600 _dark:placeholder-gray-400 _dark:text-white _dark:focus:ring-blue-500 _dark:focus:border-blue-500" placeholder="Start date bachelor">
                 </div>
             </div>
             <div class="sm:col-span-5 lg:col-span-2">
@@ -62,7 +62,7 @@
                   <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
                     @svg('icons/calendar-icon', 'w-5 h-5 text-gray-500 dark:text-gray-400')
                   </div>
-                  <input datepicker datepicker-autohide datepicker-format="yyyy-mm-dd" name="end_date_bachelor" value="{{ old('end_date_bachelor') }}" type="text" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full pl-10 p-2 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="End date bachelor">
+                  <input datepicker datepicker-autohide datepicker-format="yyyy-mm-dd" name="end_date_bachelor" value="{{ old('end_date_bachelor') }}" type="text" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full pl-10 p-2 _dark:bg-gray-700 _dark:border-gray-600 _dark:placeholder-gray-400 _dark:text-white _dark:focus:ring-blue-500 _dark:focus:border-blue-500" placeholder="End date bachelor">
               </div>
             </div>
             <div class="sm:col-span-5 lg:col-span-2">
@@ -70,7 +70,7 @@
                   <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
                     @svg('icons/calendar-icon', 'w-5 h-5 text-gray-500 dark:text-gray-400')
                   </div>
-                  <input datepicker datepicker-autohide datepicker-format="yyyy-mm-dd" name="start_date_master" value="{{ old('start_date_master') }}" type="text" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full pl-10 p-2 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Start date master">
+                  <input datepicker datepicker-autohide datepicker-format="yyyy-mm-dd" name="start_date_master" value="{{ old('start_date_master') }}" type="text" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full pl-10 p-2 _dark:bg-gray-700 _dark:border-gray-600 _dark:placeholder-gray-400 _dark:text-white _dark:focus:ring-blue-500 _dark:focus:border-blue-500" placeholder="Start date master">
                 </div>
             </div>
             <div class="sm:col-span-5 lg:col-span-2">
@@ -78,7 +78,7 @@
                 <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
                   @svg('icons/calendar-icon', 'w-5 h-5 text-gray-500 dark:text-gray-400')
                 </div>
-                <input datepicker datepicker-autohide datepicker-format="yyyy-mm-dd" name="end_date_master" value="{{ old('end_date_master') }}" type="text" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full pl-10 p-2 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="End date master">
+                <input datepicker datepicker-autohide datepicker-format="yyyy-mm-dd" name="end_date_master" value="{{ old('end_date_master') }}" type="text" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full pl-10 p-2 _dark:bg-gray-700 _dark:border-gray-600 _dark:placeholder-gray-400 _dark:text-white _dark:focus:ring-blue-500 _dark:focus:border-blue-500" placeholder="End date master">
               </div>
             </div>
             <div class="sm:col-span-10 lg:col-span-2">

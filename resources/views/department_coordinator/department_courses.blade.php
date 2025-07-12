@@ -41,23 +41,23 @@
               <td class="hidden whitespace-nowrap px-3 py-4 text-sm text-gray-500 lg:table-cell">{{ $course->students->count() }}</td>
               <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
                 @if ($course->syllabus_locked)
-                    <span class="bg-green-100 text-green-800 text-xs font-medium px-2.5 py-0.5 rounded dark:bg-gray-700 dark:text-green-400 border border-green-400">Finalized</span>
+                    <span class="bg-green-100 text-green-800 text-xs font-medium px-2.5 py-0.5 rounded _dark:bg-gray-700 _dark:text-green-400 border border-green-400">Finalized</span>
                   @else
-                    <span class="bg-red-100 text-red-800 text-xs font-medium px-2.5 py-0.5 rounded dark:bg-gray-700 dark:text-red-400 border border-red-400">Not Finalized</span>
+                    <span class="bg-red-100 text-red-800 text-xs font-medium px-2.5 py-0.5 rounded _dark:bg-gray-700 _dark:text-red-400 border border-red-400">Not Finalized</span>
                 @endif
               </td>
               <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
                 @if ($course->is_locked)
-                  <span class="bg-green-100 text-green-800 text-xs font-medium px-2.5 py-0.5 rounded dark:bg-gray-700 dark:text-green-400 border border-green-400">Finalized</span>
+                  <span class="bg-green-100 text-green-800 text-xs font-medium px-2.5 py-0.5 rounded _dark:bg-gray-700 _dark:text-green-400 border border-green-400">Finalized</span>
                 @else
-                  <span class="bg-red-100 text-red-800 text-xs font-medium px-2.5 py-0.5 rounded dark:bg-gray-700 dark:text-red-400 border border-red-400">Not Finalized</span>
+                  <span class="bg-red-100 text-red-800 text-xs font-medium px-2.5 py-0.5 rounded _dark:bg-gray-700 _dark:text-red-400 border border-red-400">Not Finalized</span>
                 @endif
               </td>
               <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
                 @if ($course->is_sealed)
-                  <span class="bg-green-100 text-green-800 text-xs font-medium px-2.5 py-0.5 rounded dark:bg-gray-700 dark:text-green-400 border border-green-400">Finished</span>
+                  <span class="bg-green-100 text-green-800 text-xs font-medium px-2.5 py-0.5 rounded _dark:bg-gray-700 _dark:text-green-400 border border-green-400">Finished</span>
                 @else
-                  <span class="bg-red-100 text-red-800 text-xs font-medium px-2.5 py-0.5 rounded dark:bg-gray-700 dark:text-red-400 border border-red-400">Not Finished</span>
+                  <span class="bg-red-100 text-red-800 text-xs font-medium px-2.5 py-0.5 rounded _dark:bg-gray-700 _dark:text-red-400 border border-red-400">Not Finished</span>
                 @endif
               </td>
               {{-- <td class="hidden whitespace-nowrap py-4 pl-3 pr-4 text-right text-sm font-medium sm:pr-6 sm:table-cell">

@@ -83,7 +83,7 @@
                                 <p class="text-gray-700 font-medium text-sm w-full sm:w-1/2">Finance Approval <span class="float-right pr-1 hidden sm:block">: </span></p>
                                 <label x-data="{ checked: {{ Js::from($student->financeStatus?->status) }} }" class="relative inline-flex items-center mr-5 cursor-pointer">
                                     <input type="checkbox" x-model="checked" @change="changeFinanceStatus()" class="sr-only peer">
-                                    <div class="w-11 h-6 bg-gray-200 rounded-full peer dark:bg-gray-700 peer-focus:ring-4 peer-focus:ring-green-300 dark:peer-focus:ring-green-800 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-green-600"></div>
+                                    <div class="w-11 h-6 bg-gray-200 rounded-full peer _dark:bg-gray-700 peer-focus:ring-4 peer-focus:ring-green-300 _dark:peer-focus:ring-green-800 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all _dark:border-gray-600 peer-checked:bg-green-600"></div>
                                 </label>   
                             </div>
                             <div class="flex flex-col sm:flex-row items-center mb-2">
@@ -94,7 +94,7 @@
                                 <p class="text-gray-700 font-medium text-sm w-full sm:w-1/2">Account Status <span class="float-right pr-1 hidden sm:block">: </span></p>
                                 <label class="relative inline-flex items-center cursor-pointer">
                                     <input type="checkbox" x-model="studentAccountStatus" x-on:click="changeAccountStatus($event)" value="" class="sr-only peer">
-                                    <div class="w-11 h-6 bg-gray-200 rounded-full peer dark:bg-gray-700 peer-focus:ring-4 peer-focus:ring-green-300 dark:peer-focus:ring-green-800 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-green-600"></div>
+                                    <div class="w-11 h-6 bg-gray-200 rounded-full peer _dark:bg-gray-700 peer-focus:ring-4 peer-focus:ring-green-300 _dark:peer-focus:ring-green-800 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all _dark:border-gray-600 peer-checked:bg-green-600"></div>
                                 </label>
                             </div>
                         </div>

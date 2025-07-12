@@ -50,7 +50,7 @@
             }"
             >
             <div class="col-span-full -mt-4">
-                <span class="relative -bottom-5 ml-4 bg-green-100 text-green-800 text-sm font-medium px-2.5 py-0.5 rounded dark:bg-gray-700 dark:text-green-400 border border-green-400">Albanian</span>
+                <span class="relative -bottom-5 ml-4 bg-green-100 text-green-800 text-sm font-medium px-2.5 py-0.5 rounded _dark:bg-gray-700 _dark:text-green-400 border border-green-400">Albanian</span>
                 <div class="mt-2 rounded-lg border border-dashed border-gray-900/25 p-5">
                     <template x-for="(otc, index) in outcomesAlb">
                         @include('courses.syllabus.tabs.modals.outcomes_albanian')
@@ -58,7 +58,7 @@
                 </div>
             </div>
             <div class="col-span-full">
-                <span class="relative -bottom-5 ml-4 bg-green-100 text-green-800 text-sm font-medium px-2.5 py-0.5 rounded dark:bg-gray-700 dark:text-green-400 border border-green-400">English</span>
+                <span class="relative -bottom-5 ml-4 bg-green-100 text-green-800 text-sm font-medium px-2.5 py-0.5 rounded _dark:bg-gray-700 _dark:text-green-400 border border-green-400">English</span>
                 <div class="mt-2 rounded-lg border border-dashed border-gray-900/25 p-5">
                     <template x-for="(otc, index) in outcomesEn">
                         @include('courses.syllabus.tabs.modals.outcomes_english')
@@ -67,7 +67,7 @@
             </div>
             <template x-if="!syllabusLocked">
                 <template x-teleport="#addOutcomeButton">
-                    <button type="button" @click="addOutcome()" class="text-white bg-gradient-to-r from-green-400 via-green-500 to-green-600 hover:bg-gradient-to-br focus:ring-4 focus:outline-none focus:ring-green-300 dark:focus:ring-green-800 font-medium rounded-lg text-xs px-3 py-1.5 text-center">Add New Outcome</button>
+                    <button type="button" @click="addOutcome()" class="text-white bg-gradient-to-r from-green-400 via-green-500 to-green-600 hover:bg-gradient-to-br focus:ring-4 focus:outline-none focus:ring-green-300 _dark:focus:ring-green-800 font-medium rounded-lg text-xs px-3 py-1.5 text-center">Add New Outcome</button>
                 </template>
             </template>
         </div>

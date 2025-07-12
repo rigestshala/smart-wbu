@@ -41,7 +41,7 @@
             <td class="hidden px-3 py-4 text-sm text-gray-500 lg:table-cell">{{ $registration->student?->advisor->personnel->full_name_with_title ?? 'No Advisor' }}</td>
             <td class="hidden px-3 py-4 text-sm text-gray-500 sm:table-cell">{{ $registration->student?->studyProgram->truncated_name }}</td>
             <td class="py-4 pl-3 pr-4 text-right text-sm font-medium sm:pr-6">
-              <span class="bg-red-100 text-red-800 text-xs font-medium me-2 px-2.5 py-0.5 rounded dark:bg-gray-700 dark:text-red-400 border border-red-400 whitespace-nowrap">Rejected</span>
+              <span class="bg-red-100 text-red-800 text-xs font-medium me-2 px-2.5 py-0.5 rounded _dark:bg-gray-700 _dark:text-red-400 border border-red-400 whitespace-nowrap">Rejected</span>
             </td>
           </tr>
         @empty
