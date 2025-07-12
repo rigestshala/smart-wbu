@@ -93,12 +93,12 @@
                                 <td class="relative whitespace-nowrap py-4 pl-3 pr-4 text-right font-medium sm:pr-6">
                                     <div class="flex items-baseline justify-end space-x-2">
                                             <template x-if="course.students_count == 0">
-                                                <button x-on:click="showDeleteModal(course)" type="button" class="text-red-600 hover:text-red-900">
+                                                <button x-on:click="showDeleteModal(course)" type="button" class="text-red-600 hover:text-primary">
                                                     @svg('icons/trash')
                                                 </button> 
                                             </template>                                  
                                             <template x-if="course.students_count > 0">
-                                                <button x-on:click="showAlertModal()" type="button" class="text-red-600 hover:text-red-900">
+                                                <button x-on:click="showAlertModal()" type="button" class="text-red-600 hover:text-primary">
                                                     @svg('icons/trash')
                                                 </button> 
                                             </template> 

@@ -5,7 +5,7 @@
         <div class="border-1 shadow shadow-gray-700 rounded-lg">
     
             <!-- top content -->
-            <div class="flex rounded-t-lg bg-red-900 sm:px-2 w-full">
+            <div class="flex rounded-t-lg bg-primary sm:px-2 w-full">
                 <div class="h-40 w-40 overflow-hidden sm:shadow-md sm:shadow-black/30 sm:ring-2 sm:ring-white sm:rounded-full sm:relative sm:p-0 top-10 left-5 p-3">
                     @if ($personnel->photo)
                         <img src="https://bis.beder.edu.al/content/photos/personnel/orig/{{ $personnel->photo }}" alt="photo"/>
@@ -36,8 +36,8 @@
                     <div class="flex flex-col sm:w-1/3">
                         <!-- My contact -->
                         <div class="py-3 sm:order-none order-3">
-                            <h2 class="text-lg font-poppins font-bold text-red-900">Contact</h2>
-                            <div class="border-2 w-20 border-red-900 my-3"></div>
+                            <h2 class="text-lg font-poppins font-bold text-primary">Contact</h2>
+                            <div class="border-2 w-20 border-primary my-3"></div>
     
                             <div>
                                 <div class="flex items-center my-1">
@@ -88,8 +88,8 @@
                         </div>
                         <!-- Skills -->
                         <div class="py-3 sm:order-none order-2">
-                            <h2 class="text-lg font-poppins font-bold text-red-900">Languages</h2>
-                            <div class="border-2 w-20 border-red-900 my-3"></div>
+                            <h2 class="text-lg font-poppins font-bold text-primary">Languages</h2>
+                            <div class="border-2 w-20 border-primary my-3"></div>
     
                             <div>
                                 @if ($personnel->langs->isNotEmpty())
@@ -115,8 +115,8 @@
                         </div>
                         <!-- Education Background -->
                         <div class="py-3 sm:order-none order-1">
-                            <h2 class="text-lg font-poppins font-bold text-red-900">Trainings</h2>
-                            <div class="border-2 w-20 border-red-900 my-3"></div>
+                            <h2 class="text-lg font-poppins font-bold text-primary">Trainings</h2>
+                            <div class="border-2 w-20 border-primary my-3"></div>
     
                             <div class="flex flex-col space-y-1">
                                 @if ($personnel->trainings->isNotEmpty())
@@ -155,8 +155,8 @@
     
                         <!-- About me -->
                         <div class="py-3">
-                            <h2 class="text-lg font-poppins font-bold text-red-900">Biography</h2>
-                            <div class="border-2 w-20 border-red-900 my-3"></div>
+                            <h2 class="text-lg font-poppins font-bold text-primary">Biography</h2>
+                            <div class="border-2 w-20 border-primary my-3"></div>
                             <p>
                                 @if ($personnel->bio)
                                     {{ $personnel->bio }}
@@ -168,8 +168,8 @@
     
                         <!-- Professional Experience -->
                         <div class="py-3">
-                            <h2 class="text-lg font-poppins font-bold text-red-900">Education</h2>
-                            <div class="border-2 w-20 border-red-900 my-3"></div>
+                            <h2 class="text-lg font-poppins font-bold text-primary">Education</h2>
+                            <div class="border-2 w-20 border-primary my-3"></div>
     
                             <div class="flex flex-col">
                                 @if ($personnel->education->isNotEmpty())
@@ -207,8 +207,8 @@
     
                         <!-- Projects -->
                         <div class="py-3">
-                            <h2 class="text-lg font-poppins font-bold text-red-900">Projects</h2>
-                            <div class="border-2 w-20 border-red-900 my-3"></div>
+                            <h2 class="text-lg font-poppins font-bold text-primary">Projects</h2>
+                            <div class="border-2 w-20 border-primary my-3"></div>
     
                             <div class="flex flex-col">
     
@@ -258,7 +258,7 @@
         <div class="border-1 shadow shadow-gray-700 rounded-lg">
     
             <!-- top content -->
-            <div class="flex rounded-t-lg bg-red-900 sm:px-2 w-full">
+            <div class="flex rounded-t-lg bg-primary sm:px-2 w-full">
                 <div class="h-40 w-40 overflow-hidden sm:shadow-md sm:shadow-black/30 sm:ring-2 sm:ring-white sm:rounded-full sm:relative sm:p-0 top-10 left-5 p-3">
                     @if ($personnel->photo)
                         <img src="https://bis.beder.edu.al/content/photos/personnel/orig/{{ $personnel->photo }}" alt="photo"/>
@@ -285,8 +285,8 @@
                     <div class="flex flex-col sm:w-1/3">
                         <!-- My contact -->
                         <div class="py-3 sm:order-none order-3">
-                            <h2 class="text-lg font-poppins font-bold text-red-900">Contact</h2>
-                            <div class="border-2 w-20 border-red-900 my-3"></div>
+                            <h2 class="text-lg font-poppins font-bold text-primary">Contact</h2>
+                            <div class="border-2 w-20 border-primary my-3"></div>
     
                             <div>
                                 <div class="flex items-center my-1">
@@ -337,8 +337,8 @@
                         </div>
                         <!-- Skills -->
                         <div class="py-3 sm:order-none order-2">
-                            <h2 class="text-lg font-poppins font-bold text-red-900">Languages</h2>
-                            <div class="border-2 w-20 border-red-900 my-3"></div>
+                            <h2 class="text-lg font-poppins font-bold text-primary">Languages</h2>
+                            <div class="border-2 w-20 border-primary my-3"></div>
     
                             <div>
                                 @if ($personnel->langs->isNotEmpty())
@@ -364,8 +364,8 @@
                         </div>
                         <!-- Education Background -->
                         <div class="py-3 sm:order-none order-1">
-                            <h2 class="text-lg font-poppins font-bold text-red-900">Trainings</h2>
-                            <div class="border-2 w-20 border-red-900 my-3"></div>
+                            <h2 class="text-lg font-poppins font-bold text-primary">Trainings</h2>
+                            <div class="border-2 w-20 border-primary my-3"></div>
     
                             <div class="flex flex-col space-y-1">
                                 @if ($personnel->trainings->isNotEmpty())
@@ -404,8 +404,8 @@
     
                         <!-- About me -->
                         <div class="py-3">
-                            <h2 class="text-lg font-poppins font-bold text-red-900">Biography</h2>
-                            <div class="border-2 w-20 border-red-900 my-3"></div>
+                            <h2 class="text-lg font-poppins font-bold text-primary">Biography</h2>
+                            <div class="border-2 w-20 border-primary my-3"></div>
                             <p>
                                 @if ($personnel->bio)
                                     {{ $personnel->bio }}
@@ -417,8 +417,8 @@
     
                         <!-- Professional Experience -->
                         <div class="py-3">
-                            <h2 class="text-lg font-poppins font-bold text-red-900">Education</h2>
-                            <div class="border-2 w-20 border-red-900 my-3"></div>
+                            <h2 class="text-lg font-poppins font-bold text-primary">Education</h2>
+                            <div class="border-2 w-20 border-primary my-3"></div>
     
                             <div class="flex flex-col">
                                 @if ($personnel->education->isNotEmpty())
@@ -456,8 +456,8 @@
     
                         <!-- Projects -->
                         <div class="py-3">
-                            <h2 class="text-lg font-poppins font-bold text-red-900">Projects</h2>
-                            <div class="border-2 w-20 border-red-900 my-3"></div>
+                            <h2 class="text-lg font-poppins font-bold text-primary">Projects</h2>
+                            <div class="border-2 w-20 border-primary my-3"></div>
     
                             <div class="flex flex-col">
     

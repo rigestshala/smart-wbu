@@ -270,7 +270,7 @@
 
                                                 <div x-data="{ course_id: {{ $course->id }} }">
                                                     <input type="hidden" x-model="course_id" name="course_id" x-bind:value="course_id">
-                                                    <button x-on:click="showDeleteModal()" type="button" class="text-red-600 hover:text-red-900">
+                                                    <button x-on:click="showDeleteModal()" type="button" class="text-red-600 hover:text-primary">
                                                         @svg('icons/trash')
                                                     </button>
                                                 </div>

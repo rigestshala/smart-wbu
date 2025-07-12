@@ -1,8 +1,8 @@
-<ul class="flex flex-col md:min-h-screen overflow-hidden w-full md:w-auto fixed md:relative bg-slate-900 list-none text-sm text-gray-500 select-none font-medium shadow-md md:shadow-none z-20"
+<ul class="flex flex-col md:min-h-screen overflow-hidden w-full md:w-auto fixed md:relative bg-primary/100 list-none text-sm text-gray-500 select-none font-medium shadow-md md:shadow-none z-20"
   x-data="{open: false}" :class="{'min-h-screen': open}">
   <li class="border-b border-gray-300 md:border-none bg-gray-50 md:bg-transparent">
-    <div class="w-full p-3 md:p-4 flex justify-between text-slate-900">
-      <a href="/" class="text-red-900 md:text-gray-50">
+    <div class="w-full p-3 md:p-4 flex justify-between text-primary/100">
+      <a href="/" class="text-primary md:text-gray-50">
         @svg('icons/logo-h', 'w-52 md:w-1.2')
       </a>
       <div @click="()=>open = !open" class="md:hidden flex items-center">
@@ -25,7 +25,7 @@
     <div @click.away="open = false" class="flex flex-col w-full md:w-64 text-gray-700 _dark-mode:text-gray-200 _dark-mode:bg-gray-800 flex-shrink-0" x-data="{ open: false }">
       <nav :class="{'block': open, 'hidden': !open}" class="flex-grow md:block p-2">
         <div @click.away="open = false" class="relative" x-data="{ open: false }" @mouseover.away = "show = false">
-          <button @click="open = !open" @mouseover="show = true" class="flex flex-row items-center w-full md:block px-4 py-3 mt-2 text-sm font-semibold text-left text-gray-200 bg-slate-800 hover:bg-slate-800 rounded-lg">
+          <button @click="open = !open" @mouseover="show = true" class="flex flex-row items-center w-full md:block px-4 py-3 mt-2 text-sm font-semibold text-left text-gray-200 bg-primary/100 brightness-90 hover:bg-primary/100 brightness-90 rounded-lg">
             <span class="uppercase">Dropdown</span>
             <span class="float-right bg-slate-700 rounded" x-show="show" @mouseout="show = false">
                 <svg fill="currentColor" viewBox="0 0 20 20" :class="{'rotate-180': open, 'rotate-0': !open}" class="inline w-5 h-5 transition-transform rounded p-0.5 duration-200 transform md:-mt-1"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
@@ -33,9 +33,9 @@
           </button>
           <div x-show="open" x-collapse.duration.500ms style="display: none;">
             <div>
-              <a class="block px-4 py-3 mt-2 text-sm text-gray-200 font-semibold bg-transparent rounded-lg md:mt-0 border border-transparent hover:bg-slate-800 hover:border-red-800 rounded-lg capitalize" href="#">Subject #1</a>
-              <a class="block px-4 py-3 mt-2 text-sm text-gray-200 font-semibold bg-transparent rounded-lg md:mt-0 border border-transparent hover:bg-slate-800 hover:border-red-800 rounded-lg capitalize" href="#">Subject #2</a>
-              <a class="block px-4 py-3 mt-2 text-sm text-gray-200 font-semibold bg-transparent rounded-lg md:mt-0 border border-transparent hover:bg-slate-800 hover:border-red-800 rounded-lg capitalize" href="#">Subject #3</a>
+              <a class="block px-4 py-3 mt-2 text-sm text-gray-200 font-semibold bg-transparent rounded-lg md:mt-0 border border-transparent hover:bg-primary/100 brightness-90 hover:border-red-800 rounded-lg capitalize" href="#">Subject #1</a>
+              <a class="block px-4 py-3 mt-2 text-sm text-gray-200 font-semibold bg-transparent rounded-lg md:mt-0 border border-transparent hover:bg-primary/100 brightness-90 hover:border-red-800 rounded-lg capitalize" href="#">Subject #2</a>
+              <a class="block px-4 py-3 mt-2 text-sm text-gray-200 font-semibold bg-transparent rounded-lg md:mt-0 border border-transparent hover:bg-primary/100 brightness-90 hover:border-red-800 rounded-lg capitalize" href="#">Subject #3</a>
             </div>
           </div>
         </div>
@@ -47,7 +47,7 @@
     <div @click.away="open = false" class="flex flex-col w-full md:w-64 text-gray-700 _dark-mode:text-gray-200 _dark-mode:bg-gray-800 flex-shrink-0" x-data="{ open: false }">
       <nav :class="{'block': open, 'hidden': !open}" class="flex-grow md:block px-2 mb-2">
         <div @click.away="open = false" class="relative" x-data="{ open: false }" @mouseover.away = "show = false">
-          <button @click="open = !open" @mouseover="show = true" class="flex flex-row items-center w-full md:block px-4 py-3 text-sm font-semibold text-left text-gray-200 bg-slate-800 hover:bg-slate-800 rounded-lg">
+          <button @click="open = !open" @mouseover="show = true" class="flex flex-row items-center w-full md:block px-4 py-3 text-sm font-semibold text-left text-gray-200 bg-primary/100 brightness-90 hover:bg-primary/100 brightness-90 rounded-lg">
             <span class="uppercase">Course</span>
             <span class="float-right bg-slate-700 rounded" x-show="show" @mouseout="show = false">
                 <svg fill="currentColor" viewBox="0 0 20 20" :class="{'rotate-180': open, 'rotate-0': !open}" class="inline w-5 h-5 transition-transform rounded p-0.5 duration-200 transform md:-mt-1"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
@@ -55,9 +55,9 @@
           </button>
           <div x-show="open" x-collapse.duration.500ms style="display: none;">
             <div>
-              <a class="block px-4 py-3 mt-2 text-sm text-gray-200 font-semibold bg-transparent rounded-lg md:mt-0 border border-transparent hover:bg-slate-800 hover:border-red-800 rounded-lg" href="{{ route('syllabus.index') }}">Syllabus</a>
-              <a class="block px-4 py-3 mt-2 text-sm text-gray-200 font-semibold bg-transparent rounded-lg md:mt-0 border border-transparent hover:bg-slate-800 hover:border-red-800 rounded-lg" href="{{ route('evaluation.index') }}">Evaluation</a>
-              <a class="block px-4 py-3 mt-2 text-sm text-gray-200 font-semibold bg-transparent rounded-lg md:mt-0 border border-transparent hover:bg-slate-800 hover:border-red-800 rounded-lg" href="{{ route('course.index') }}">Students</a>
+              <a class="block px-4 py-3 mt-2 text-sm text-gray-200 font-semibold bg-transparent rounded-lg md:mt-0 border border-transparent hover:bg-primary/100 brightness-90 hover:border-red-800 rounded-lg" href="{{ route('syllabus.index') }}">Syllabus</a>
+              <a class="block px-4 py-3 mt-2 text-sm text-gray-200 font-semibold bg-transparent rounded-lg md:mt-0 border border-transparent hover:bg-primary/100 brightness-90 hover:border-red-800 rounded-lg" href="{{ route('evaluation.index') }}">Evaluation</a>
+              <a class="block px-4 py-3 mt-2 text-sm text-gray-200 font-semibold bg-transparent rounded-lg md:mt-0 border border-transparent hover:bg-primary/100 brightness-90 hover:border-red-800 rounded-lg" href="{{ route('course.index') }}">Students</a>
             </div>
           </div>
         </div>
@@ -93,8 +93,8 @@
 
   @foreach($menuItems as $itemName=>$item)
     @roles($item['roles'])
-      <li :class="{'hidden': !open}" class="md:block text-gray-50 hover:bg-slate-800 text-sm border border-transparent hover:border-red-800 transition delay-100 duration-300 cursor-pointer rounded-xl mx-2
-        {{ '/'.Route::current()->uri === $item["link"]?'text-red-900 border-red-900 bg-white':'' }}" x-cloak>
+      <li :class="{'hidden': !open}" class="md:block text-gray-50 hover:bg-primary/100 brightness-90 text-sm border border-transparent hover:border-red-800 transition delay-100 duration-300 cursor-pointer rounded-xl mx-2
+        {{ '/'.Route::current()->uri === $item["link"]?'text-primary border-primary bg-white':'' }}" x-cloak>
         <a href="{{ $item['link'] }}" class="flex p-3 items-center space-x-2">
           @svg($item['icon'], 'h-6 w-6')
           <span>{{ $itemName }}</span>
@@ -106,9 +106,9 @@
   <li class="md:hidden flex-grow"></li>
   <li class="md:hidden p-5" :class="{'hidden': !open}" x-cloak>
       <!-- Logout -->
-    <a class="border-2 border-red-900 my-3 rounded-lg px-5 py-3 flex justify-center items-center font-medium space-x-2 text-sm transition-colors text-red-900 hover:bg-red-100 cursor-pointer group"
+    <a class="border-2 border-primary my-3 rounded-lg px-5 py-3 flex justify-center items-center font-medium space-x-2 text-sm transition-colors text-primary hover:bg-red-100 cursor-pointer group"
       href="/logout">
-      @svg('icons/unlock', 'transition-transform transform group-hover:scale-125 text-red-900')
+      @svg('icons/unlock', 'transition-transform transform group-hover:scale-125 text-primary')
       <span>Log out</span>
     </a>
   </li>
