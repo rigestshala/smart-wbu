@@ -1,87 +1,62 @@
-@php
-  $medical_quotes = [
-      [
-          "quote" => "The good physician treats the disease; the great physician treats the patient who has the disease.",
-          "author" => "William Osler"
-      ],
-      [
-          "quote" => "To cure sometimes, to relieve often, to comfort always.",
-          "author" => "Hippocrates"
-      ],
-      [
-          "quote" => "Wherever the art of Medicine is loved, there is also a love of Humanity.",
-          "author" => "Hippocrates"
-      ],
-      [
-          "quote" => "Listen to your patient – he is telling you the diagnosis.",
-          "author" => "William Osler"
-      ],
-      [
-          "quote" => "Kindness is the most important word in medicine.",
-          "author" => "Unknown (Surgeon at retirement)"
-      ],
-      [
-          "quote" => "Medicine is not only a science; it is also an art.",
-          "author" => "Paracelsus"
-      ],
-      [
-          "quote" => "Medicine is a science of uncertainty and an art of probability.",
-          "author" => "William Osler"
-      ],
-      [
-          "quote" => "The art of medicine consists in amusing the patient while nature cures the disease.",
-          "author" => "Voltaire"
-      ],
-      [
-          "quote" => "Let food be thy medicine and medicine be thy food.",
-          "author" => "Hippocrates"
-      ],
-      [
-          "quote" => "Walking is man’s best medicine.",
-          "author" => "Hippocrates"
-      ],
-      [
-          "quote" => "The greatest medicine of all is teaching people how not to need it.",
-          "author" => "Hippocrates"
-      ],
-      [
-          "quote" => "Healing is a matter of time, but it is sometimes also a matter of opportunity.",
-          "author" => "Hippocrates"
-      ],
-      [
-          "quote" => "Life is short, the art long.",
-          "author" => "Hippocrates"
-      ],
-      [
-          "quote" => "Half of what you learn in medical school is dead wrong.",
-          "author" => "David L. Sackett"
-      ],
-      [
-          "quote" => "In the last analysis, we see only what we are ready to see… we eliminate and ignore everything that is not part of our prejudices.",
-          "author" => "Jean-Martin Charcot"
-      ],
-      [
-          "quote" => "Symptoms… are in reality nothing but a cry from suffering organs.",
-          "author" => "Jean-Martin Charcot"
-      ],
-      [
-          "quote" => "Physician, heal thyself.",
-          "author" => "Biblical Proverb (Luke 4:23)"
-      ],
-      [
-          "quote" => "Medicines cure diseases, but only doctors can cure patients.",
-          "author" => "Carl Jung"
-      ],
-      [
-          "quote" => "Words are, of course, the most powerful drug used by mankind.",
-          "author" => "Rudyard Kipling"
-      ],
-      [
-          "quote" => "What you do in response to the ocean of suffering… may seem insignificant, but it is very important that you do it.",
-          "author" => "Mahatma Gandhi"
-      ]
-  ];
-@endphp
+<?php
+
+$medical_trivia = [
+  [
+      "fact" => "Hemoglobin can bind up to four molecules of oxygen, making it essential for oxygen transport in the blood.",
+      "image" => "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/1GZX_Haemoglobin.png/500px-1GZX_Haemoglobin.png",
+      "source" => "Wikipedia",
+      "source_url" => "https://en.wikipedia.org/wiki/Hemoglobin"
+  ],
+  [
+      "fact" => "The human brain contains approximately 86 billion neurons.",
+      "image" => "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Brain_autopsy_lateral_view.jpg/960px-Brain_autopsy_lateral_view.jpg",
+      "source" => "Wikipedia",
+      "source_url" => "https://en.wikipedia.org/wiki/Human_brain"
+  ],
+  [
+      "fact" => "The liver is the only human organ that can regenerate itself.",
+      "image" => "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Human_Hepar.jpg/500px-Human_Hepar.jpg",
+      "source" => "Wikipedia",
+      "source_url" => "https://en.wikipedia.org/wiki/Liver"
+  ],
+  [
+      "fact" => "The average adult human body contains about 5 liters of blood.",
+      "image" => "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Bloodbags.jpg/500px-Bloodbags.jpg",
+      "source" => "Wikipedia",
+      "source_url" => "https://en.wikipedia.org/wiki/Blood"
+  ],
+  [
+      "fact" => "Laughing 100 times is roughly equivalent to 10 minutes on a rowing machine in terms of cardiovascular workout.",
+      "image" => "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Laughing_boy_at_golden_hour.jpg/500px-Laughing_boy_at_golden_hour.jpg",
+      "source" => "Mayo Clinic via Wikipedia",
+      "source_url" => "https://en.wikipedia.org/wiki/Laughter"
+  ],
+  [
+      "fact" => "The smallest bones in the human body are found in the ear.",
+      "image" => "https://upload.wikimedia.org/wikipedia/commons/5/5f/Gray919.png",
+      "source" => "Wikipedia",
+      "source_url" => "https://en.wikipedia.org/wiki/Ear"
+  ],
+  [
+      "fact" => "Skin is the largest organ of the human body.",
+      "image" => "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Elephant_skin_%283689577529%29.jpg/960px-Elephant_skin_%283689577529%29.jpg",
+      "source" => "Wikipedia",
+      "source_url" => "https://en.wikipedia.org/wiki/Human_skin"
+  ],
+  [
+      "fact" => "“Wherever the art of Medicine is loved, there is also a love of Humanity.”",
+      "image" => "https://upload.wikimedia.org/wikipedia/commons/7/7c/Hippocrates.jpg",
+      "source" => "Hippocrates",
+      "source_url" => "https://en.wikipedia.org/wiki/Hippocrates"
+  ],
+  [
+      "fact" => "Sneezes can travel at speeds of up to 100 miles per hour.",
+      "image" => "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Sneeze.JPG/500px-Sneeze.JPG",
+      "source" => "Wikipedia",
+      "source_url" => "https://en.wikipedia.org/wiki/Sneeze"
+  ]
+];
+?>
 <!DOCTYPE html>
 <html lang="{{ app()->getLocale() }}" class="h-full bg-white">
 <head>
@@ -95,20 +70,21 @@
     <link rel="icon" type="image/png" sizes="32x32" href="https://wbu.edu.al/assets/favicon/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="https://wbu.edu.al/assets/favicon/favicon-16x16.png">
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Text:ital@0;1&family=Source+Sans+3:ital,wght@0,200..900;1,200..900&display=swap" rel="stylesheet">
+
+
     @vite('resources/assets/css/app.css')
 
 </head>
-<body class="h-full">
+<body class="h-full sans">
   <div class="flex min-h-full">
     <div class="flex flex-1 flex-col justify-center px-4 py-12 sm:px-6 lg:flex-none lg:px-20 xl:px-24">
       <div class="mx-auto w-full max-w-sm lg:w-96">
         <div>
           @svg('icons/logo-h', 'h-24 w-auto text-primary')
           <h2 class="mt-8 text-2xl font-bold leading-9 tracking-tight text-gray-900">WBU Information System</h2>
-          {{-- <p class="mt-2 text-sm leading-6 text-gray-500">
-            Not a member?
-            <a href="#" class="font-semibold text-indigo-600 hover:text-indigo-500">Start a 14 day free trial</a>
-          </p> --}}
         </div>
 
         <div class="mt-10">
@@ -137,15 +113,27 @@
         @endif
       </div>
 
-      <footer class="flex justify-center text-xs leading-6 rounded-md bg-gray-100 py-2 mt-10">
+      <footer class="flex max-w-sm w-full mx-auto justify-center text-xs leading-6 rounded-md bg-gray-100 py-2 mt-10">
         <p class="text-gray-500">&copy; Western Balkans University <span id="year">{{ date('Y') }}</span></p>
       </footer>
     </div>
-    <div class="relative hidden w-0 flex-1 lg:block">
+    <div class="relative hidden w-0 flex-1 xl:block">
+      <div class="absolute bg-gradient-to-r from-primary-darker/90 to-50% to-primary/60  h-full w-full z-20"></div>
       <img class="absolute inset-0 h-full w-full object-cover brightness-90 hue-rotate-50 saturate-150" src="{{ asset('wbu.jpg') }}" alt="">
-      <div class="absolute top-10 left-10 white-space-pre-line text-left mt-10 text-xs flex flex-col bg-gray-100/80 p-2 rounded-md max-w-md mx-auto w-full">
-            <div class="italic text-gray-700">{{ Arr::random($medical_quotes)['quote'] }}</div>
-            <small class="text-gray-500 self-end">&mdash; {{ Arr::random($medical_quotes)['author'] }}</small>
+      <div class="drop-shadow-[2px_4px_2px_rgba(0,0,0,0.3)] z-30 _bg-white/50 flex absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 white-space-pre-line text-left mt-10 text-xs items-center gap-8 p-4 rounded-2xl max-w-2xl mx-auto w-full z-10">
+        @php $currentTrivia = Arr::random($medical_trivia); @endphp
+        <div class="shrink-0 rounded-full overflow-hidden bg-white border-2 border-gray-200">
+          <img class="h-24 w-24 object-cover object-center shadow-lg" src="{{ $currentTrivia['image'] }}" alt="">
+        </div>
+        <div class="flex flex-col gap-2">
+          <div class="text-2xl text-white _text-gray-900 font-semibold font-serif">{{ $currentTrivia['fact'] }}</div>
+          <a href="{{ $currentTrivia['source_url'] }}" target="_blank" class="text-white drop-shadow-xl _text-blue-800 font-bold hover:underline self-end flex items-center gap-1">
+              <span>&mdash; {{ $currentTrivia['source'] }}</span> 
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-3 w-3">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+              </svg>
+          </a>
+        </div>
       </div>
       
     </div>

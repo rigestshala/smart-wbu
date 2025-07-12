@@ -15,8 +15,12 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/fuse.js/dist/fuse.js"></script>
 
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Text:ital@0;1&family=Source+Sans+3:ital,wght@0,200..900;1,200..900&display=swap" rel="stylesheet">
 </head>
-<body class="h-full" x-data="{}" x-cloak>
+<body class="h-full sans" x-data="{}" x-cloak>
     @if( true || Auth::user() )
         <div x-data="{mobileMenuOpen: false, profileDropdownOpen: false , langDropdownOpen: false}">
             @if(!$hideMenu)
