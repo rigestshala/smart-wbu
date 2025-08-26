@@ -40,13 +40,13 @@ class ModifyAdmissionRequestData
             $data['gender'] = 0;
         }
         
-        if(isset($data['marital_status']) && $data['marital_status'] == 'Single') {
+        if(isset($data['marital_status']) && $data['marital_status'] == 'single') {
             $data['marital_status'] = 1;
-        } else if(isset($data['marital_status']) && $data['marital_status'] == 'Married') {
+        } else if(isset($data['marital_status']) && $data['marital_status'] == 'married') {
             $data['marital_status'] = 2;
-        } else if(isset($data['marital_status']) && $data['marital_status'] == 'Divorced') {
+        } else if(isset($data['marital_status']) && $data['marital_status'] == 'divorced') {
             $data['marital_status'] = 3;
-        } else if(isset($data['marital_status']) && $data['marital_status'] == 'Widowed') {
+        } else if(isset($data['marital_status']) && $data['marital_status'] == 'widowed') {
             $data['marital_status'] = 4;
         }
         
@@ -96,7 +96,7 @@ class ModifyAdmissionRequestData
         $countryFields = [
             'birthplace_country_id',
             'citizenship',
-            'second_citizenship',
+            'secondary_citizenship',
             'address_country_id',
             'family_address_country_id',
             'high_school.school_country_id',
