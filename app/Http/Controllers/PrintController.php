@@ -46,6 +46,8 @@ class PrintController extends Controller
             }
         }
 
+        $view = 'print.contracts.2025.PIND_with_excellence_scholarship';
+
         $fileName = $student->fullname . ' - Contract.pdf';
 
         $mpdf = Pdf::loadView($view, compact('student', 'fileName'));
