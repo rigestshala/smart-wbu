@@ -96,7 +96,7 @@ class ModifyAdmissionRequestData
         $countryFields = [
             'birthplace_country_id',
             'citizenship',
-            'secondary_citizenship',
+            'second_citizenship',
             'address_country_id',
             'family_address_country_id',
             'high_school.school_country_id',
