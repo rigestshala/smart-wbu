@@ -71,5 +71,6 @@ class Kernel extends HttpKernel
         'survey.active' => \App\Http\Middleware\CheckSurveyActive::class,
         'language' => \App\Http\Middleware\LanguageMiddleware::class,
         'api.token' => \App\Http\Middleware\VerifyApiToken::class,
+        'api.modify-admission-request-data' => \App\Http\Middleware\ModifyAdmissionRequestData::class,
     ];
 }
