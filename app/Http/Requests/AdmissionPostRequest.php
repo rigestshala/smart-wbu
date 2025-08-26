@@ -7,6 +7,10 @@ use Illuminate\Validation\Rule;
 use App\Models\Admission;
 use App\Models\AdmissionLanguage;
 use App\Models\AdmissionPreviousEducation;
+use Illuminate\Contracts\Validation\Validator;
+use Illuminate\Validation\ValidationException;
+use Illuminate\Http\Exceptions\HttpResponseException;
+
 
 class AdmissionPostRequest extends FormRequest
 {
@@ -18,6 +22,24 @@ class AdmissionPostRequest extends FormRequest
     public function authorize()
     {
         return true;
+    }
+
+    protected function failedValidation(Validator $validator)
+    {
+        if(request()->isJson()){
+            throw new HttpResponseException(response()->json([
+                'success' => false,
+                'message' => 'Validation errors',
+                'errors' => $validator->errors()
+            ], 422));
+                throw new HttpResponseException(response()->json([
+            'success' => false,
+            'message' => 'Validation errors',
+            'errors' => $validator->errors()
+        ], 422));
+}
+
+        parent::failedValidation($validator);
     }
 
 
@@ -144,7 +166,8 @@ class AdmissionPostRequest extends FormRequest
             'scholarship_percent' => 'required_with:scholarship_id|numeric|min:0|max:100',
 
             'study_program_id'  => 'required',
-            'graduated_from_beder'  => 'required',
+            'is_alumni' => 'required',
+            'graduated_from_beder'  => 'required_if:is_alumni,null',
             'note'  => 'nullable|min:2|max:255',
         ];
 
