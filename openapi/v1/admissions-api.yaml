@@ -1,0 +1,310 @@
+openapi: 3.0.3
+info:
+  title: Admissions API
+  version: 1.0.0
+  description: API endpoint for creating student admissions.
+
+servers:
+  - url: https://wis.wbu.edu.al/api
+    description: Production Server
+
+paths:
+  /admissions:
+    post:
+      tags:
+        - Admissions
+      summary: Create a new admission
+      operationId: createAdmission
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdmissionRequest'
+      responses:
+        '201':
+          description: Admission created successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  message:
+                    type: string
+                    example: Admission created successfully.
+                  admission_id:
+                    type: integer
+                    example: 123
+        '422':
+          description: Validation failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationError'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: error
+                  message:
+                    type: string
+                    example: An error occurred. Please contact support.
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+    AdmissionRequest:
+      type: object
+      required:
+        - first_name
+        - last_name
+        - father_name
+        - gender
+        - birthdate
+        - birthplace_district
+        - birthplace_municipality
+        - birthplace_city
+        - birthplace_country_id
+        - id_document_type
+        - id_personal_number
+        - marital_status
+        - citizenship
+        - personal_email
+        - phone
+        - father_profession
+        - father_current_occupation
+        - mother_profession
+        - mother_current_occupation
+        - home_phone
+        - address
+        - address_city
+        - address_district
+        - address_municipality
+        - address_country_id
+        - family_address
+        - family_address_city
+        - family_address_district
+        - family_address_municipality
+        - family_address_country_id
+        - high_school
+        - study_program_id
+        - is_alumni
+        - scholarship_id
+        - note
+      properties:
+        first_name:
+          type: string
+        last_name:
+          type: string
+        father_name:
+          type: string
+        gender:
+          type: string
+          enum: [female, male]
+        birthdate:
+          type: string
+          format: date
+        birthplace_district:
+          type: string
+        birthplace_municipality:
+          type: string
+        birthplace_city:
+          type: string
+        birthplace_country_id:
+          type: string
+          description: ISO 3166-1 alpha-2 country code (e.g., "AL", "US", "FR")
+        id_document_type:
+          type: string
+          enum: [passport, id]
+        id_personal_number:
+          type: string
+        marital_status:
+          type: string
+          enum: [single, married]
+        blood:
+          type: string
+          enum: ['A Rh+', 'A Rh-', 'B Rh+', 'B Rh-', 'AB Rh+', 'AB Rh-', '0 Rh+', '0 Rh-']
+        citizenship:
+          type: string
+          description: ISO 3166-1 alpha-2 country code
+        secondary_citizenship:
+          type: string
+          description: ISO 3166-1 alpha-2 country code
+        personal_email:
+          type: string
+          format: email
+        phone:
+          type: string
+        father_phone:
+          type: string
+        father_profession:
+          type: string
+        father_current_occupation:
+          type: string
+        mother_phone:
+          type: string
+        mother_profession:
+          type: string
+        mother_current_occupation:
+          type: string
+        home_phone:
+          type: string
+        address:
+          type: string
+        address_city:
+          type: string
+        address_district:
+          type: string
+        address_municipality:
+          type: string
+        address_country_id:
+          type: string
+          description: ISO 3166-1 alpha-2 country code
+        family_address:
+          type: string
+        family_address_city:
+          type: string
+        family_address_district:
+          type: string
+        family_address_municipality:
+          type: string
+        family_address_country_id:
+          type: string
+          description: ISO 3166-1 alpha-2 country code
+        language:
+          type: array
+          items:
+            type: object
+            required:
+              - language_id
+            properties:
+              language_id:
+                type: string
+                description: ISO 639-1 language code (e.g., "en", "sq", "fr")
+              is_native:
+                type: boolean
+              level:
+                type: string
+                enum: [A1, A2, B1, B2, C1, C2]
+              exam_type:
+                type: string
+              exam_date:
+                type: string
+                format: date
+              score:
+                type: number
+        high_school:
+          type: object
+          required:
+            - school_name
+            - school_type
+            - school_city
+            - school_country_id
+            - average
+            - study_language_id
+            - diploma_no
+          properties:
+            school_name:
+              type: string
+            school_type:
+              type: string
+              enum: [public, private]
+            school_city:
+              type: string
+            school_country_id:
+              type: string
+              description: ISO 3166-1 alpha-2 country code
+            graduation_date:
+              type: string
+              format: date
+            average:
+              type: number
+              format: float
+            average_vkm:
+              type: number
+              format: float
+            study_language_id:
+              type: string
+              description: ISO 639-1 language code
+            diploma_no:
+              type: string
+            matriculation_no:
+              type: string
+        university:
+          type: object
+          properties:
+            school_name:
+              type: string
+            school_type:
+              type: string
+              enum: [public, private]
+            education_type:
+              type: string
+              enum: [bachelor, master]
+            faculty:
+              type: string
+            department:
+              type: string
+            program:
+              type: string
+            school_city:
+              type: string
+            school_country_id:
+              type: string
+              description: ISO 3166-1 alpha-2 country code
+            graduation_date:
+              type: string
+              format: date
+            matriculation_no:
+              type: string
+            diploma_no:
+              type: string
+            average:
+              type: number
+              format: float
+            study_language_id:
+              type: string
+              description: ISO 639-1 language code
+        discount_percent:
+          type: number
+        scholarship_percent:
+          type: number
+        scholarship_id:
+          type: integer
+        study_program_id:
+          type: integer
+        is_alumni:
+          type: boolean
+        note:
+          type: string
+
+    ValidationError:
+      type: object
+      properties:
+        status:
+          type: string
+          example: error
+        message:
+          type: string
+          example: Validation failed
+        errors:
+          type: object
+          additionalProperties:
+            type: array
+            items:
+              type: string

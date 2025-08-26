@@ -70,5 +70,6 @@ class Kernel extends HttpKernel
         'student.account.status' => \App\Http\Middleware\CheckStudentAccountStatus::class,
         'survey.active' => \App\Http\Middleware\CheckSurveyActive::class,
         'language' => \App\Http\Middleware\LanguageMiddleware::class,
+        'api.token' => \App\Http\Middleware\VerifyApiToken::class,
     ];
 }

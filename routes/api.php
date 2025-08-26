@@ -7,6 +7,7 @@ use App\Http\Controllers\StudentExamGradeController;
 use App\Http\Controllers\StudyProgramController;
 use App\Models\Course;
 use Illuminate\Support\Facades\DB;
+use App\Http\Requests\AdmissionPostRequest;
 
 /*
 |--------------------------------------------------------------------------
@@ -26,6 +27,11 @@ Route::get('/{lang}/study-program/{studyProgram}/curriculums', [StudyProgramCont
 Route::post('apliko', [AdmissionApplicationController::class, 'createApplication']);
 
 Route::post('admissions/application', [AdmissionApplicationController::class, 'createApplicationFromNewWeb']);
+
+Route::middleware('api.token')->group(function () {
+    Route::post('admissions', [\App\Http\Controllers\Api\AdmissionController::class, 'store']);
+});
+
 
 Route::post('scholarship/application', [AdmissionApplicationController::class, 'createScholarshipApplication']);
 

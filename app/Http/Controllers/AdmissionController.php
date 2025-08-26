@@ -131,10 +131,11 @@ class AdmissionController extends Controller
         return response()->json("Application by {$admissionApplication->name} {$admissionApplication->surname} was successfully deleted");
     }
 
-    public function store(AdmissionPostRequest $request, AdmissionApplication $application)
+    public function store(AdmissionPostRequest $request, AdmissionApplication $application = null)
     {
         try {
-            \DB::transaction(function () use ($request, $application) {
+            $admission = null;
+            \DB::transaction(function () use ($request, $application, &$admission) {
                 $admission = $this->createAdmissionDetails($request);
     
                 $this->createAdmissionLanguage($request, $admission);
@@ -146,10 +147,15 @@ class AdmissionController extends Controller
                 $admission->status = 'waiting';
                 $admission->save();
     
-                $application->status = 'admitted';
-                $application->save();
+                if($application){
+                    $application->status = 'admitted';
+                    $application->save();
+                }
             });
-    
+
+            if(request()->isJson()){
+                return $admission;
+            }
             return redirect()->route('admissions.index')
                 ->with('status', ['type' => 'success', 'title' => 'Created successfully!']);
 
@@ -172,6 +178,9 @@ class AdmissionController extends Controller
         $applicantData['birthplace_municipality'] = ucfirst($applicantData['birthplace_municipality']);
         $applicantData['birthplace_city'] = ucfirst($applicantData['birthplace_city']);
 
+        // TODO: change 'graduated_from_beder' to 'is_alumni' in migration and elsewhere
+        $applicantData['graduated_from_beder'] = $request->input('is_alumni') ?? $request->input('graduated_from_beder');
+
         $admission = Admission::create($applicantData);
 
         return $admission;
@@ -191,7 +200,7 @@ class AdmissionController extends Controller
         $highSchoolData = $request->input('high_school');
         $highSchoolData['admission_id'] = $admission->id;
         $highSchoolData['education_type'] = 'high school';
-
+        
         $admission->highSchool()->create($highSchoolData);
     }
 
@@ -200,7 +209,7 @@ class AdmissionController extends Controller
         $universityData = $request->input('university');
         
         if (isset($universityData['school_name'])) {
-             // TODO: IMPLEMENT MASTER AS WELL
+            // TODO: IMPLEMENT MASTER AS WELL
             $universityData['admission_id'] = $admission->id;
             $universityData['education_type'] = 'bachelor';
             $admission->previousUniversity()->create($universityData);
