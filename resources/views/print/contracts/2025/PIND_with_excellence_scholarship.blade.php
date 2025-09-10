@@ -27,7 +27,7 @@ h2 {
     margin-bottom: 0pt;
     text-align: left;
     margin-top: 0;
-    padding-left: 9px;
+    padding-left: 10px;
 }
 
 h4 {
@@ -243,11 +243,11 @@ strong {
     <ol type="1">
       <li>Objekti i kësaj kontrate është ofrimi me cilësi të lartë i programit të integruar të studimit të ciklit të dytë nga ana e Universitetit Western Balkans. Programet e studimeve të ciklit të dytë, synojnë pajisjen me njohuritë bazë, mbi metoda, parime shkencore të përgjithshme, formimin e shprehive të veçanta në një llojshmëri të gjerë profesionesh e specialitetesh, si dhe krijimin e të gjitha kushteve të nevojshme për përfitimin maksimal të Studentit.</li>
 
-      <li>Studenti ka fituar të drejtën për të ndjekur Programin e Integruar të studimeve të Ciklit të Dytë Master i Shkencave në .......................... në Departamentin e ....................., në Fakultetin e ..........................., gjatë viteve akademike 2025-202...</li>
+      <li>Studenti ka fituar të drejtën për të ndjekur Programin e Integruar të studimeve të Ciklit të Dytë {{ $student->studyProgram->name }}, në Fakultetin e ..........................., gjatë viteve akademike 2025-202...</li>
 
       <li>Programi i studimit të ciklit të parë, i parashikuar në pikën 1.3 të kësaj kontrate, ka një kohëzgjatje normale të barabartë me ....... (.........) vite akademike me kohë të plotë dhe realizohet me një total prej ....... kreditesh ECTS, sipas planit mësimor përkatës të publikuar në Guidën e Studentit.</li>
 
-      <li>Në përfundim të programit të studimit të ciklit të parë të studimeve lëshohet diploma Master i Shkencave në ...........................</li>
+      <li>Në përfundim të programit të studimit të ciklit të parë të studimeve lëshohet diploma {{ $student->studyProgram->name }}</li>
 
       <li>Studenti është i detyruar të përmbushë brenda .......... ( ........... ) viteve akademike nga data e regjistrimit të gjitha detyrimet që i mundësojnë diplomimin në programin e integruar të studimit të ciklit të dytë.</li>
 
@@ -300,7 +300,7 @@ strong {
     <h2>Neni 4 / Tarifa e shkollimit dhe tarifa të tjera</h2>
     <p><strong>4.1</strong> Tarifa për kohëzgjatjen normale të studimeve</p>
 
-    <p><strong>4.1.1</strong> Tarifa vjetore e shkollimit është e barabartë me një shumë prej _____________ (..........................) Euro.</p>
+    <p><strong>4.1.1</strong> Tarifa vjetore e shkollimit është e barabartë me një shumë prej _____________ (.............) Euro<sup>1</sup>.</p>
 
     <p><strong>4.1.2</strong> Tarifa vjetore e shkollimit përcaktohet pas zbritjes së tarifës së shkollimit, sipas bursës ekselence të përfituar nga studenti në bazë të marrëveshjes së bursës ekselence, në masën (..............), në përputhje dhe me vendimet e autoriteteve kompetente të Universitetit.<br>
     <strong>Shënim:</strong><em> Studenti që përfiton bursë ekselence, e humbet të drejtën e përfitimit të bursës së ekselencës gjatë viteve të studimit nëse mesatarja e tij e përgjithshme vjetore zbret nën 8.5/10.</em></p>
@@ -352,6 +352,15 @@ strong {
     <p><strong>4.1.7</strong> Studenti që nuk regjistrohet për herë të parë ka të drejtë të heqë dorë nga kontrata dhe t’i rimbursohet plotësisht pagesa për tarifën e shkollimit për semestrin përkatës e bërë deri në ditën e fundit të punës së javës së parë të semestrit në fjalë.</p>
 
     <p><strong>4.1.8</strong> Përveç rasteve të rregulluara nga pika 4.1.6 e kësaj kontrate, në rast të ndërprerjes së marrëdhënieve të studentit me Universitetin para diplomimit, për arsye të transferimit, ndërprerjes së studimeve ose përjashtimit për shkak të masës përkatëse disiplinore të dhënë nga organi kompetent i Universitetit, tarifat e shkollimit të paguara deri në atë moment janë të parimbursueshme. Në këtë rast, tarifa e shkollimit që do të paguhet nga Studenti do të jetë vetëm për semestrin e fundit që ka ndjekur ose është duke ndjekur Studenti.</p>
+
+    {{-- <p style="padding-left:12px; padding-top:-15px;">_______________________</p>
+    <p style="font-size:7px; text-align:justify; margin-left:20px; padding-top:-8px;">
+      <sup>1</sup>Mbështetur në dispozitat e legjislacionit në fuqi në momentin e nënshkrimit të kësaj kontrate, 
+      tarifat që kanë të bëjnë me arsimin e lartë në Republikën e Shqipërisë janë të përjashtuara 
+      nga Tatimi i Vlerës së Shtuar (TVSH). Në rast se tarifat që kanë të bëjnë me arsimin e lartë 
+      në Republikën e Shqipërisë i nënshtrohen pagesës së TVSH-së, Universiteti “Western Balkans” 
+      rezervon të drejtën të pasqyrojë shumën e TVSH-së në tarifat në fjalë të cilat paguhen nga Studenti.
+    </p> --}}
 
     <p><strong>4.2</strong> Tarifa e Aplikimit<br>
     Një Tarifë Aplikimi prej 300 Euro paguhet nga studentët që regjistrohen për herë të parë në një nga programet e studimit të ofruar nga Universiteti “Western Balkans” në momentin e aplikimit. Tarifa e Aplikimit është e parimbursueshme.</p>

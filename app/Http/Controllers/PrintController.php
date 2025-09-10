@@ -47,6 +47,8 @@ class PrintController extends Controller
         }
 
         $view = 'print.contracts.2025.PIND_with_excellence_scholarship';
+        // $view = 'print.contracts.2025.PIND_with_institutional_discount';
+        // $view = 'print.contracts.2025.first_cycle_with_excellence_scholarship';
 
         $fileName = $student->fullname . ' - Contract.pdf';
 
