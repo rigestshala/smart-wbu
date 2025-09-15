@@ -13,7 +13,8 @@ class TranscriptManager
 
     public static function getTranscript($student, $forceType = null) {
         $transcriptFormat = 'final';
-        $calculationMatrix = ['overfour' => 'credit', 'overten' => 'ects'];
+        $transcriptFormat = 'detailed';
+        $calculationMatrix = ['overfour' => 'ects', 'overten' => 'ects'];
         // $forceType = ['overfour' => 'credit', 'overten' => 'credit'];
 
         // TODO: When did the average calcuation weight change for newly registered students?

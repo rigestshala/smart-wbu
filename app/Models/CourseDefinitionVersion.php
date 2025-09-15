@@ -11,6 +11,23 @@ class CourseDefinitionVersion extends Model
 {
     use HasFactory, SoftDeletes;
 
+    protected $fillable = [
+        'code',
+        'name',
+        'name_en',
+        'language',
+        'level',
+        'department_id',
+        'lecture_hour_per_week',
+        'seminar_hour_per_week',
+        'lab_hour_per_week',
+        'credit',
+        'ects',
+        'start_year',
+        'is_thesis',
+        'evaluation',
+        'syllabus',
+    ];
     
     protected function name() :Attribute
     {

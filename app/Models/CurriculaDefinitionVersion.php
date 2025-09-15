@@ -10,6 +10,11 @@ class CurriculaDefinitionVersion extends Model
 {
     use HasFactory, SoftDeletes;
 
+    protected $fillable = [
+        'study_program_id',
+        'start_year',
+        'semesters',
+    ];
     /**
      * Get the curriculums for the study program.
      */

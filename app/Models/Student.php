@@ -81,8 +81,7 @@ class Student extends Model
         'matriculation_number',
         'matriculation_register_no',
         'reg_date',
-        'reg_reason',
-        'reg_score',
+        // 'reg_reason',
         'graduated_from_beder',
 
         'discount_percent',
@@ -99,15 +98,17 @@ class Student extends Model
     protected static function booted()
     {
         static::creating(function ($student) {
-            $student->email = $student->generate_email(Carbon::now()->year);
-            $student->number = $student->generate_number();
+            // $student->email = $student->generate_email(Carbon::now()->year);
+            // $student->number = $student->generate_number();
         });
 
         static::created(function($student){
-            $student->createUser(); 
-            SendStudentGmailAccountConfirmation::dispatch($student);
-
+            // $student->createUser();
+            echo "Student created: " . $student->first_name . " " . $student->last_name . "\n";
+            if($student->first_name == 'Andraeva') dd($student->attributes);
+            
             if (app('env') == 'production') {
+                SendStudentGmailAccountConfirmation::dispatch($student);
                 AddGoogleUserJob::dispatch($student);
                 AddUserToOngoingGoogleGroupJob::dispatch($student);
             }
@@ -515,7 +516,7 @@ class Student extends Model
      */
     public function getSemesterCountAttribute()
     {
-        $courseDefinitionVersionSemesters = $this->curriculum->courses
+        $courseDefinitionVersionSemesters = $this->curriculum?->courses
             ->mapWithKeys(fn($c) => [$c->id => $c->pivot->semester]);
 
         // dd($courseDefinitionVersionSemesters);
@@ -972,7 +973,7 @@ class Student extends Model
         $first_name = str_replace($doubleLetters, array_keys($doubleLetters), $first_name);
         $first_name_short = \Str::of($first_name)->substr(0, $count);
 
-        $email = str_replace(array_keys($doubleLetters), $doubleLetters, $first_name_short) . $last_name . $year . '@beder.edu.al';
+        $email = str_replace(array_keys($doubleLetters), $doubleLetters, $first_name_short) . '.' . $last_name . $year . '@wbu.edu.al';
 
         $emailExists = Student::where('email', $email)->count() > 0;
 

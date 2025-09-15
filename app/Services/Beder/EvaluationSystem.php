@@ -77,7 +77,7 @@ class EvaluationSystem implements EvaluationSystemContract
         ])->merge($entry);
     }
 
-        public function grade($grade, $customEvaluation = null)
+    public function grade($grade, $customEvaluation = null)
     {
         $student = $this->student ?: $grade->student;
         $curriculum = $this->curriculum ?: $student->curriculum;
@@ -222,7 +222,7 @@ class EvaluationSystem implements EvaluationSystemContract
 
         // evaluation.beder.<version>.<bachelor|master>.<program_id>.<year>
         $granularityLevels = collect([
-            'evaluation.beder.current',
+            'evaluation.wbu.current',
             $this->programType,
             $this->studyProgramId,
             $this->curriculaYear

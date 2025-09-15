@@ -100,7 +100,7 @@ class Transcript
       die($e->getMessage() . ' ' . '- Contact IT Office');
     }
 
-    // return $pdf->stream();
+    return $pdf->stream();
     return $pdf->download("Transcript_" . $this->key .".pdf");
   }
 
@@ -129,7 +129,7 @@ class Transcript
     $transcriptSequenceStart = config('transcript.student_transcript_control_no_begin');
     $lastTranscript = StudentTranscript::orderByDesc('id')->limit(1)->first();
     // $continueOldSequence = !Str::startsWith($lastTranscript->control_number, $transcriptSequenceStart);
-    $continueOldSequence = \Str::startsWith($lastTranscript->control_number, $transcriptSequenceStart);
+    $continueOldSequence = \Str::startsWith($lastTranscript?->control_number, $transcriptSequenceStart);
 
     $controlNumber = config('transcript.student_transcript_control_no_begin');
 

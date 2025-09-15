@@ -10,6 +10,15 @@ class CurriculaDefinitionVersionCourse extends Model
 {
     use HasFactory, SoftDeletes;
 
+    protected $fillable = [
+        'curricula_definition_version_id',
+        'course_definition_version_id',
+        'semester',
+        'type',
+        'elective',
+        'language',
+    ];
+
      /**
      * The courses that belong to the curricula.
      */

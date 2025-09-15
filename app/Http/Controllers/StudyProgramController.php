@@ -11,7 +11,7 @@ class StudyProgramController extends Controller
 {
     public function __construct()
     {
-        $lang = \Route::current()->parameter('lang');
+        $lang = \Route::current()?->parameter('lang') ?? 'en';
         \App::setLocale($lang);
 
     }
@@ -39,14 +39,14 @@ class StudyProgramController extends Controller
         // dd($studyProgram->curricula->courses);
 
         $semesterCourses = $studyProgram->curricula->courses->sortBy('code')->groupBy('pivot.semester');
-        // $electiveCourses = CurriculaDefinitionVersionCourse::query()
-        //     ->where('curricula_definition_version_id', $studyProgram->curricula->id)
-        //     ->whereNull('course_definition_version_id')
-        //     ->get()
-        //     ->groupBy('semester');
+        $electiveCourses = CurriculaDefinitionVersionCourse::query()
+            ->where('curricula_definition_version_id', $studyProgram->curricula->id)
+            ->whereNull('course_definition_version_id')
+            ->get()
+            ->groupBy('semester');
 
         return view('curricula.program_courses',
-            compact('semester_count', 'semesterCourses', 'semesters', 'studyProgram'));
+            compact('semester_count', 'semesterCourses', 'semesters', 'studyProgram', 'electiveCourses'));
     }
 
     public function showCurriculaCoursesJson($lang, StudyProgram $studyProgram){
