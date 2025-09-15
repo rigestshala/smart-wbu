@@ -116,7 +116,7 @@
                         $course = \App\Models\Course::find($grade->course_id)
                       @endphp
                       <tr>
-                        <td class="w-full max-w-0 py-2 pl-4 pr-3 text-sm font-medium text-gray-900 sm:max-w-none sm:pl-6 w-[90px]">
+                        <td class="max-w-0 py-2 pl-4 pr-3 text-sm font-medium text-gray-900 sm:max-w-none sm:pl-6 w-[90px]">
                           {{ $course['code'] }}
                           <dl class="font-normal lg:hidden">
                             <dt class="sr-only">Name</dt>
