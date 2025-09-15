@@ -1,7 +1,7 @@
 <table>
     <thead>
         <tr>
-            <td colspan="6">2. Emërtimi i IAL: Kolegji Universitar Bedër<td>
+            <td colspan="6">2. Emërtimi i IAL: Universiteti WESTERN BALKANS<td>
         </tr>
         <tr>
             <td colspan="6">3. Emërtimi i Njësisë Kryesore: {{ $program->department->faculty->name }}</td>

@@ -3,7 +3,7 @@
 <div class="">
     <div class="sm:flex sm:items-center">
       <div class="sm:flex-auto">
-        <h1 class="text-xl font-semibold text-gray-900">Bedër Programs</h1>
+        <h1 class="text-xl font-semibold text-gray-900">WBU Programs</h1>
         <p class="text-sm text-gray-700">A list of all the programs.</p>
       </div>
       <div class="mt-4 sm:mt-0 sm:ml-16 sm:flex-none">

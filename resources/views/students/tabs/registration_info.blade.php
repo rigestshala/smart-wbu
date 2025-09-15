@@ -35,7 +35,7 @@
             </div>
         </div>
         <div class="flex flex-col md:flex-row border-b border-gray-200 py-1 my-1 px-2">
-            <div class="w-1/4 font-semibold text-sm h-6 mx-2 my-2.5 text-gray-600">Graduated From Beder?</div>
+            <div class="w-1/4 font-semibold text-sm h-6 mx-2 my-2.5 text-gray-600">Is Alumni?</div>
             <div class="flex-1 flex flex-col space-x-5 md:flex-row w-3/4 ml-7">
                 <div class="flex items-center">
                     <input type="radio" value="true" @if(Route::currentRouteName() == 'student.create' ? $admission->graduated_from_beder : $student->graduated_from_beder) checked @endif name="graduated_from_beder" class="w-4 h-4 text-red-800 bg-gray-100 border-gray-300 focus:ring-red-700 __dark:focus:ring-blue-600 __dark:ring-offset-gray-800 focus:ring-2 __dark:bg-gray-700 _dark:border-gray-600">

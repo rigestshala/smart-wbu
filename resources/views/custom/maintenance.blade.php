@@ -16,6 +16,6 @@
             Sorry for the inconvenience but we&rsquo;re performing some maintenance at the moment. 
             We expect to be back online shortly. If you need assistance, please don&rsquo;t hesitate to contact us. Thank you for your patience!"
         </p>
-        <p>&mdash; Bedër IT</p>
+        <p>&mdash; WBU IT</p>
     </div>
 </article>

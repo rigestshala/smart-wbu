@@ -109,8 +109,8 @@ return [
     */
 
     'from' => [
-        'address' => env('MAIL_FROM_ADDRESS', 'emiraka@beder.edu.al'),
-        'name' => env('MAIL_FROM_NAME', 'Bedër Information System'),
+        'address' => env('MAIL_FROM_ADDRESS', 'emiraka@wbu.edu.al'),
+        'name' => env('MAIL_FROM_NAME', 'WBU Information System'),
     ],
 
     /*

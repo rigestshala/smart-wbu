@@ -148,12 +148,12 @@ strong {
     {{-- <p>Kolegjit Universitar “Bedёr”, administruar nga Fondacioni “Hafiz Ali Korça”, me numër
     identifikimi të personit të tatueshëm L72003451N, e miratuar me VKM. nr. 286, datë
     06.04.2011 (i ndryshuar), i përfaqësuar nga znj. Bismiljana Demaj (me nr. ID J65314101D), me urdhër delegim kompetencash nr.
-    prot. 220, datë 30.08.2021, i nënshkruar nga administratori i Kolegjit Universitar “Bedër”,
+    prot. 220, datë 30.08.2021, i nënshkruar nga administratori i Kolegjit Universitar “WBU”,
     me zotёsi tё plotё juridike dhe pёr tё vepruar, i cili kёtu e mё poshtё do tё
     quhet Kolegji Universitar;</p> --}}
     <p> Kolegjit Universitar “Bedёr”, administruar nga Fondacioni “Hafiz Ali Korça”, me numër identifikimi të
         personit të tatueshëm L72003451N, e miratuar me VKM. nr. 286, datë 06.04.2011 (i ndryshuar), i përfaqësuar nga
-        znj. Ornela KOLA, administrator i Kolegjit Universitar “Bedër” ose personi i autorizuar prej tij, znj. Bismiljana
+        znj. Ornela KOLA, administrator i Kolegjit Universitar “WBU” ose personi i autorizuar prej tij, znj. Bismiljana
         Demaj (me nr. ID J65314101D), me shkresën nr. prot. 201, datë 28.08.2024, me zotёsi tё plotё juridike dhe pёr tё
         vepruar, i cili kёtu e mё poshtё do tё quhet Kolegji Universitar; </p>
 
@@ -226,7 +226,7 @@ strong {
 
     <h2>Neni 6 / Përcaktimi i nivelit të gjuhës së huaj</h2>
 
-    <p>Të gjithë studentët të cilët regjistrohen në Kolegjin Universitar Bedër duhet të kenë mbrojtur një prej 5 (pesë) gjuhëve ndërkombëtarisht të njohura; përkatësisht, Gjuhës Angleze, Gjuhës Frënge, Gjuhës Gjermane, Gjuhës Italiane dhe Gjuhës Spanjolle ndërmjet niveleve B1 dhe C1.</p>
+    <p>Të gjithë studentët të cilët regjistrohen në Kolegjin Universitar WBU duhet të kenë mbrojtur një prej 5 (pesë) gjuhëve ndërkombëtarisht të njohura; përkatësisht, Gjuhës Angleze, Gjuhës Frënge, Gjuhës Gjermane, Gjuhës Italiane dhe Gjuhës Spanjolle ndërmjet niveleve B1 dhe C1.</p>
 
     <h2>Neni 7 / Tarifa e studimeve</h2>
 
@@ -382,14 +382,14 @@ strong {
         
         <li>Mbështetjen e këshillit të studentëve dhe, sipas rastit, financimin e veprimtarisë së tij.</li>
         
-        <li>Kolegji Universitar “Bedër” siguron Studentin në një shoqëri sigurimi, për të gjithë
+        <li>Kolegji Universitar “WBU” siguron Studentin në një shoqëri sigurimi, për të gjithë
         kohëzgjatjen e parashikuar të studimeve, për risqe të ndërprerjes së veprimtarisë apo
         risqe të tjera, pas daljes së direktivave nga ministritë përgjegjëse.</li>
         
-        <li>Kolegji Universitar “Bedër” ka të drejtë të përdorë dhe të publikojë imazhe të
+        <li>Kolegji Universitar “WBU” ka të drejtë të përdorë dhe të publikojë imazhe të
         studentëve dhe ka detyrimin t’i përdorë vetëm brenda misionit të tij.</li>
         
-        <li>Kolegji Universitar “Bedër” ruan të dhënat personale të studentëve në bazë të
+        <li>Kolegji Universitar “WBU” ruan të dhënat personale të studentëve në bazë të
         legjislacionit në fuqi. Të gjitha proceset e ruajtjes dhe përpunimit të të dhënave
         personale të studentëve kryhen bazuar në parimin e konfidencialitetit dhe në përputhje
         me kërkesat e legjislacionit për mbrojtjen e të dhënave personale.</li>
@@ -499,7 +499,7 @@ strong {
     3).<br>
     <strong>11.6</strong>. Rregullorja e Kolegjit Universitar, rregullorja e programit të studimit përkatës, Kodi i
     Etikës, me të gjitha ndryshimet që mund t’iu bëhen, publikohen në faqen zyrtare të internetit
-    të Kolegjit Universitar “Bedër” dhe i njoftohen Studentit dhe janë pjesë integrale e kësaj
+    të Kolegjit Universitar “WBU” dhe i njoftohen Studentit dhe janë pjesë integrale e kësaj
     Kontrate.<br>
     <strong>11.7</strong> Ndryshimi i përcaktimeve të rregullores, i realizuar sipas procedurave të përcaktuara në
     Statut dhe në ligjin për arsimin e lartë dhe kërkimin shkencor në institucionet e arsimit të lartë
@@ -509,8 +509,8 @@ strong {
     <br/>
 
     <p text-align="justify">
-        <strong>Kolegji Universitar “Bedër”</strong> 
-        përfaqësuar nga Administratori i Kolegjit Universitar “Bedër” ose personi i autorizuar prej tij.
+        <strong>Kolegji Universitar “WBU”</strong> 
+        përfaqësuar nga Administratori i Kolegjit Universitar “WBU” ose personi i autorizuar prej tij.
     </p><br><br>
 
     <p>........................................................................................................... (Emër, Mbiemër, Firmë)</p><br><br>

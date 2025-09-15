@@ -1,7 +1,7 @@
 @component('mail::message')
 # Student Visit Request
 
-A student has expressed their desire to visit Bedër.
+A student has expressed their desire to visit WBU.
 
 - **Application ID:** {{ $application->id }}
 - **Applicant Name:** {{ $application->name }} {{ $application->surname }}

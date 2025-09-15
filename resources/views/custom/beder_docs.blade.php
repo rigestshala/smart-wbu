@@ -1,5 +1,5 @@
 <x-layout> 
-    <h2 class="mb-2 text-lg font-semibold text-gray-900">Bedër Documents</h2>
+    <h2 class="mb-2 text-lg font-semibold text-gray-900">WBU Documents</h2>
     <ul class="max-w-md space-y-1 text-gray-600 list-disc list-inside">
         <li>
             <a href="{{ asset('content/beder_docs/Statuti.pdf') }}" target="_blank" class="text-blue-500 hover:text-blue-600 hover:underline">Statuti</a>

@@ -37,7 +37,7 @@
 
 <h2>Licensing And Accreditation</h2>
 <p>
-  University College &quot;Bedër&quot; is licensed by the decision of the Council of
+  University College &quot;WBU&quot; is licensed by the decision of the Council of
    Ministers of Albania,Nr.286 dated 06.04.2011 and it is institutionally 
    accredited by order of the Minister of Education no. 223, dated 04.06.2013.
 </p>

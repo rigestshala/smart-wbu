@@ -44,14 +44,14 @@
 
 <h2>Licensing And Accreditation</h2>
 <p>
-  University College &quot;Bedër&quot; is licensed by the decision of the Council of
+  University College &quot;WBU&quot; is licensed by the decision of the Council of
    Ministers of Albania,Nr.286 dated 06.04.2011 and it is institutionally 
    accredited by order of the Minister of Education no. 223, dated 04.06.2013.
 
 </p>
 
 <h2>Academic Calendar</h2>
-<p>University College &quot;Bedër&quot; operates on a semester calendar. This record
+<p>University College &quot;WBU&quot; operates on a semester calendar. This record
   reflects coursework under the semester system divided into two terms: Fall 
   and Spring, each consisting of fourteen weeks of instruction, one week for the
    midterm exams and one week of final exams. The resit exams is offered 
@@ -102,12 +102,12 @@
 <p>The grading system consists of grades from 1 to 10.</p>
 
 <h2>Grade Point Average (GPA)</h2>
-<p>The GPA is determined by dividing the total University College &quot;Bedër&quot; grade points by the total credit
+<p>The GPA is determined by dividing the total University College &quot;WBU&quot; grade points by the total credit
   hours attempted in the specific semester. Hours attempted refers to the total credit hours for all courses in 
   the specific semester in which the student earns the grades from A to F, NA and I listed below.</p>
 
 <h2>Cumulative Grade Point Average (CGPA)</h2>
-<p>CGPA is determined by dividing the total University College &quot;Bedër&quot; grade points by the 
+<p>CGPA is determined by dividing the total University College &quot;WBU&quot; grade points by the 
   total credit hours attempted. Hours attempted refers to the total credit hours for all courses in 
   which the student earns the grades from A to F, NA and I listed below.<br>
 <strong>I - Incomplete:</strong> Calculated as (F). Student failed to complete the requirements of a course.<br>
@@ -206,7 +206,7 @@
 <h2>Official Transcript Security Validation</h2>
 <p>This official transcript is printed on colored paper and does not require a raised seal. 
   The blue inked signature of the head of registrar’s office is imposed over the
-  official University College &quot;Bedër&quot; seal. Facsimiles and photocopies are unofficial.
+  official University College &quot;WBU&quot; seal. Facsimiles and photocopies are unofficial.
   In order to validate the authenticity and the status of the transcript, please scan the QR code on the
   front page or visit the Transcript Validation Service web page at https://bis.beder.edu.al/validate. 
   If you need further assistance please call +355 4 24 19 200.</p>

@@ -145,9 +145,9 @@ strong {
     <p>Today, on this date, <strong>{{ $student->reg_date->format('d.m.Y') }}</strong>, this two-party study contract is concluded between:</p>
 
     <p>
-        Bedër University College, administered by the Hafiz Ali Korça Foundation, with a tax identification number L72003451N, 
+        WESTERN BALKANS University, administered by the Hafiz Ali Korça Foundation, with a tax identification number L72003451N, 
         approved by DCM no. 286, dated 06.04.2011 (amended), represented by Ms. Ornela KOLA, the administrator of 
-        Bedër University College or the authorized person, Ms. Bismiljana Demaj (with ID no. J65314101D), per letter with 
+        WESTERN BALKANS University or the authorized person, Ms. Bismiljana Demaj (with ID no. J65314101D), per letter with 
         prot. no. 201, dated 28.08.2024, having full legal capacity and authority to act, hereinafter referred to as the University College;
     </p>
   
@@ -173,7 +173,7 @@ strong {
         "On Higher Education and Scientific Research in Higher Education Institutions in the Republic of Albania," the license granted by 
         DCM no. 286, dated 06.04.2011 (amended), in the instruction no. 3 dated 14.7.2023 of the Ministry of Education and Sports, 
         amended in the legal and sub-legal provisions related to private higher education in the Republic of Albania, as well as 
-        in the statute approved by the Ministry of Education, Sports, and Youth (MESY) and the internal regulations of Bedër University College.
+        in the statute approved by the Ministry of Education, Sports, and Youth (MESY) and the internal regulations of WESTERN BALKANS University.
     </p>
 
     <h2>Article 2 / Object of the contract</h2>
@@ -186,7 +186,7 @@ strong {
     <h2>Article 3 / Registration documents</h2>
 
     <p>
-        The Student is required to submit all the required documents to Bedër University College during the study period.<br>
+        The Student is required to submit all the required documents to WESTERN BALKANS University during the study period.<br>
         The registration documents are specified in Annex 1, attached to this contract (List of Documents).
     </p>
 
@@ -201,7 +201,7 @@ strong {
     <p>
         This contract comes into force at the moment of signing by the parties and ends with the graduation of 
         the student or when one of the cases specified in Article 9 occurs. The payment methods and deadlines are 
-        based on the conditions specified by the Board of Administration of Bedër University College.
+        based on the conditions specified by the Board of Administration of WESTERN BALKANS University.
     </p>
 
 
@@ -226,7 +226,7 @@ strong {
     <p>
         <strong>5.4</strong> 
         The academic year is organized into one semester, consisting of 15 weeks. In necessary cases, the duration of the semester may 
-        be extended by the Academic Senate of Bedër University College.
+        be extended by the Academic Senate of WESTERN BALKANS University.
     </p>
 
     <br>
@@ -237,7 +237,7 @@ strong {
         <strong>6.1</strong> 
         The full annual tuition fee is in the amount of <strong>90,000 lek</strong><br>
         <strong>6.2</strong> 
-        Based on the Bedër University College "Tuition Fee Reduction" regulation and/or scholarship agreement, 
+        Based on the WESTERN BALKANS University "Tuition Fee Reduction" regulation and/or scholarship agreement, 
         the Student has received a reduction of the annual tuition fee at a rate of 
         <strong>{{ intval($student->scholarship_percent) }}%
             @if ($student->scholarship)
@@ -264,10 +264,10 @@ strong {
 
         @endphp --}}
         <strong>6.3</strong> 
-        At the time of registration at Bedër University College, the Student must pay the registration fee as specified in Annex 4, 
+        At the time of registration at WESTERN BALKANS University, the Student must pay the registration fee as specified in Annex 4, 
         which is paid only once during the entire study period.<br>
         <strong>6.4</strong> 
-        If the student has received a tuition fee reduction, in accordance with the Bedër University College "Tuition Fee Reduction" regulation, 
+        If the student has received a tuition fee reduction, in accordance with the WESTERN BALKANS University "Tuition Fee Reduction" regulation, 
         then their full fee will be determined after this reduction.<br>
         <strong>6.5</strong> The full annual fee for the first academic year of registration is paid in 2 (two) installments as follows: <br>
         <table class="info" align="center">
@@ -294,7 +294,7 @@ strong {
 
     <p>
         <strong>6.6</strong> 
-        Except for cases regulated by Article 7.2, in the event of the student's termination of relations with Bedër University College before graduation, 
+        Except for cases regulated by Article 7.2, in the event of the student's termination of relations with WESTERN BALKANS University before graduation, 
         the tuition fees paid up to that point for the services not yet received are refundable.<br> 
         <strong>6.7</strong> 
         The Student has the right to withdraw from the contract and be fully reimbursed for the payments made after 
@@ -311,20 +311,20 @@ strong {
         In all cases, course registration must be done no later than 10 (ten) days after the deadline specified in the academic calendar.
     </p>
 
-    <h3><strong>7.2</strong> Penalties for Bedër University College:</h3>
+    <h3><strong>7.2</strong> Penalties for WESTERN BALKANS University:</h3>
 
     <p>
-        If Bedër University College's license is suspended or the study program is closed due to failure to meet legal or 
-        quality assurance criteria, Bedër University College is obliged to take appropriate measures to reimburse the students and 
+        If WESTERN BALKANS University's license is suspended or the study program is closed due to failure to meet legal or 
+        quality assurance criteria, WESTERN BALKANS University is obliged to take appropriate measures to reimburse the students and 
         transfer them to other higher education institutions that offer the same study programs.
     </p>
 
 
     <h2>Article 8 / Rights and obligations of the parties</h2>
 
-    <h3>Bedër University College:</h3>
+    <h3>WESTERN BALKANS University:</h3>
 
-    <p><strong>8.1</strong> Bedër University College, as one of th e contracting parties, has the following rights and obligations by providing:<br/>
+    <p><strong>8.1</strong> WESTERN BALKANS University, as one of th e contracting parties, has the following rights and obligations by providing:<br/>
     <ol type="a">
         <li>Providing the highest quality of teaching at university levels, supported by contemporary methods and European standards.</li>
         
@@ -340,12 +340,12 @@ strong {
         
         <li>Support for the student council and, as needed, funding of its activities.</li>
         
-        <li>Bedër University College ensures the student in a secure environment for the entire planned duration of studies, against the risks of 
+        <li>WESTERN BALKANS University ensures the student in a secure environment for the entire planned duration of studies, against the risks of 
             activity interruption or other risks, following directives from the responsible ministries.</li>
         
-        <li>Bedër University College has the right to use and publish images of students and is obligated to use them only within its mission.</li>
+        <li>WESTERN BALKANS University has the right to use and publish images of students and is obligated to use them only within its mission.</li>
         
-        <li>Bedër University College stores students' personal data in accordance with current legislation. All processes of storing and 
+        <li>WESTERN BALKANS University stores students' personal data in accordance with current legislation. All processes of storing and 
             processing students' personal data are carried out based on the principle of confidentiality and in compliance with the 
             requirements of legislation for the protection of personal data.</li>
         
@@ -425,7 +425,7 @@ strong {
         elements and form of the contract, without compromising its essential elements.<br>
         <strong>10.5</strong> This contract is accompanied by the performance document of the University College (Annex 3)..<br>
         <strong>10.6</strong> The regulations of the University College, the regulations of the respective study program, the Code of Ethics, with 
-        all modifications that may occur, are published on the official website of Bedër University College and notified to the Student, forming an 
+        all modifications that may occur, are published on the official website of WESTERN BALKANS University and notified to the Student, forming an 
         integral part of this Contract.<br>
         <strong>10.7</strong> Changes in the regulations, carried out according to the procedures defined in the Statute and the law on higher education and 
         scientific research in institutions of higher education in the Republic of Albania, are not considered amendments to the contract terms.
@@ -434,8 +434,8 @@ strong {
     <br/>
 
     <p text-align="justify">
-        <strong>Bedër University College</strong> 
-        represented by the Administrator of Bedër University College or a person authorized by them.
+        <strong>WESTERN BALKANS University</strong> 
+        represented by the Administrator of WESTERN BALKANS University or a person authorized by them.
     </p><br><br>
 
     <p>..................................................................................................... (Name, Surname, Signature)</p><br><br>

@@ -6,7 +6,7 @@ return [
     'author'                => '',
     'subject'               => '',
     'keywords'              => '',
-    'creator'               => 'Bedër Information Services',
+    'creator'               => 'WBU Information Services',
     'display_mode'          => 'fullpage',
     'tempDir'               => storage_path('pdf'),
 

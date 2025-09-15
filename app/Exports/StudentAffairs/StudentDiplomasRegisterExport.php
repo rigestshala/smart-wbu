@@ -75,7 +75,7 @@ class StudentDiplomasRegisterExport implements FromCollection, WithHeadings, Wit
     public function headings(): array
     {
         return [
-            ['2. Emërtimi i IAL', 'Kolegji Universitar Bedër'],
+            ['2. Emërtimi i IAL', 'Universiteti WESTERN BALKANS'],
             ['3. Emërtimi i Njësisë Kryesore', $this->program->department->faculty->name],
             ['4. Emërtimi i Programit të Studimit', $this->program->name],
             ['5. Cikli i studimeve', $this->program->type === 'bachelor' ? 'Cikli I' : 'Cikli II'],

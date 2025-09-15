@@ -3,7 +3,7 @@
     <tr>
         <th style="font-weight: bold;">Nr</th>
         <th style="font-weight: bold;">Name</th>
-        <th style="font-weight: bold;">Bedër Email</th>
+        <th style="font-weight: bold;">WBU Email</th>
         <th style="font-weight: bold;">Personal Email</th>
         <th style="font-weight: bold;">Phone</th>
         <th style="font-weight: bold;">Gender</th>

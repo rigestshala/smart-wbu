@@ -189,7 +189,7 @@
         <div>
             <p>
                 Vërtetojmë që z/znj. <strong>{{ $student->fullname }}</strong> ka ndërprerë studimet me 
-                <strong>Kolegjin Universitar "Bedër"</strong> më datë <em>{{  $student->termination->date->format('d.m.Y') }}</em>, 
+                <strong>Kolegjin Universitar "WBU"</strong> më datë <em>{{  $student->termination->date->format('d.m.Y') }}</em>, 
                 nga 
                 @if (strpos($student->studyProgram->name, 'Integruar') == false)
                     programi 

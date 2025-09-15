@@ -121,7 +121,7 @@ return [
     |
     */
 
-    'superadmins' => explode(',', env('SUPERADMINS', 'emiraka@beder.edu.al,rshala@beder.edu.al')),
+    'superadmins' => explode(',', env('SUPERADMINS', 'emiraka@wbu.edu.al,rshala@wbu.edu.al')),
 
     /*
     |--------------------------------------------------------------------------

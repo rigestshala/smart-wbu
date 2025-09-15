@@ -630,7 +630,7 @@
                                 <li>
                                     <a href="{{ route('uniDocs.index') }}" class="text-gray-100 hover:text-white hover:bg-primary-dark group flex gap-x-3 rounded-md p-2 text-sm leading-6 font-semibold">
                                         <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border border-gray-700 bg-gray-800 text-[0.625rem] font-medium text-gray-100 group-hover:text-white">D</span>
-                                        <span class="truncate">Bedër Documents</span>
+                                        <span class="truncate">WBU Documents</span>
                                     </a>
                                 </li>
                             </ul>
@@ -1319,7 +1319,7 @@
                                 <li>
                                     <a href="{{ route('uniDocs.index') }}" class="text-gray-100 hover:text-white hover:bg-primary-dark group flex gap-x-3 rounded-md p-2 text-sm leading-6 font-semibold">
                                         <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border border-primary-dark bg-primary-darker text-[0.625rem] font-medium text-gray-100 group-hover:text-white">D</span>
-                                        <span class="truncate">Bedër Documents</span>
+                                        <span class="truncate">WBU Documents</span>
                                     </a>
                                 </li>
                             </ul>

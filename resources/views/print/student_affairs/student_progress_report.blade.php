@@ -137,7 +137,7 @@ td {
 </head>
 <body>
     <div class="container">
-       <h4 class="title">Bedër University College. Tirana. Albania</h4>
+       <h4 class="title">WESTERN BALKANS University. Tirana. Albania</h4>
        <h4 class="title">Student Progress Report</h4>
 
        <table class="sample" cellpadding="5" cellspacing="0" width="100%">

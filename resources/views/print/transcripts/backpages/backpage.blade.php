@@ -49,11 +49,11 @@
   <columns column-count="2" vAlign="justify" column-gap="4">
 
   <h2>Licensimi dhe Akreditimi</h2>
-  <p>Kolegji Universitar &quot;Bedër&quot; është liçensuar me vendim të Këshillit të
+  <p>Kolegji Universitar &quot;WBU&quot; është liçensuar me vendim të Këshillit të
     Ministrave të Shqipërisë, Nr.286 datë 06.04.2011 dhe është akredituar
     institucionalisht me urdhër të Ministrit të Arsimit nr. 223, datë 04.06.2013.</p>
   <h2>Kalendari Akademik</h2>
-  <p>Kolegji Universitar &quot;Bedër&quot; vepron mbi një kalendar të ndarë në 2 semestra, vjeshtë dhe pranverë. Secili i përbërë nga katërmbëdhjetë javë mësim, një javë për provimet gjysmë finale dhe një javë për provimet finale. Sesioni i provimeve vere: ofrohet kur çmohet e arsyeshme/nevojshme bazuar në kushtet e përcaktuara nga Senati akademik.</p>
+  <p>Kolegji Universitar &quot;WBU&quot; vepron mbi një kalendar të ndarë në 2 semestra, vjeshtë dhe pranverë. Secili i përbërë nga katërmbëdhjetë javë mësim, një javë për provimet gjysmë finale dhe një javë për provimet finale. Sesioni i provimeve vere: ofrohet kur çmohet e arsyeshme/nevojshme bazuar në kushtet e përcaktuara nga Senati akademik.</p>
   <h2>Kodi I Lëndëve</h2>
   <p>Kodi i lëndëve tregon nivelet e studentëve për të cilët kurset janë kryesisht të destinuara.<br>
   100-199 Lëndë kryesisht për Programet Bachelor – Viti i parë i studimeve<br>

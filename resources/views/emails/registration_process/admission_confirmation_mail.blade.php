@@ -29,7 +29,7 @@ Për të finalizuar aplikimin tuaj dhe rezervimin e bursës, jeni të ftuar të 
 - **Email:** [admissions@beder.edu.al](mailto:admissions@beder.edu.al)
 - **Cel:** [+355 67 34 27 001](tel:+355673427001) / [+355 67 74 09 463](tel:+355677409463)
 
-Zgjidh Kolegjin Universitar Bedër dhe jepi vetes shansin që meriton!
+Zgjidh Kolegjin Universitar WBU dhe jepi vetes shansin që meriton!
 
 @component('mail::table')
 |       |       |       |

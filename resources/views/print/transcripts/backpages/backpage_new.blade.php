@@ -41,7 +41,7 @@
     <columns column-count="2" vAlign="justify" column-gap="4" style="padding: 1cm">
 
         <h2>Licencimi dhe Akreditimi</h2>
-        <p>Kolegji Universitar &quot;Bedër&quot; është licencuar me vendimin nr.286, datë 6.04.2011 të Këshillit
+        <p>Kolegji Universitar &quot;WBU&quot; është licencuar me vendimin nr.286, datë 6.04.2011 të Këshillit
             të Ministrave të Republikës së Shqipërisë, dhe akredituar institucionalisht me urdhrin nr.223,
             datë 4.06.2013 të Ministrit të Arsimit dhe Shkencës.</p>
 

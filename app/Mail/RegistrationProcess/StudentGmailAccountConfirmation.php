@@ -34,7 +34,7 @@ class StudentGmailAccountConfirmation extends Mailable
     public function envelope()
     {
         return new Envelope(
-            subject: 'Krijimi i llogarisë email - Kolegji Universitar Bedër',
+            subject: 'Krijimi i llogarisë email - Universiteti WESTERN BALKANS',
         );
     }
 

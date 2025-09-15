@@ -13,5 +13,5 @@ Për çdo paqartësi ju lutemi të kontaktoni me zyrën e IT në adresën [it@be
 
 Gjithë të mirat dhe suksese,
 
-Kolegji Universitar Bedër
+Universiteti WESTERN BALKANS
 @endcomponent

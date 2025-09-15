@@ -5,7 +5,7 @@
     @svg('icons/gift', 'transition-colors transition-transform transform group-hover:-translate-y-1 group-hover:text-red-700 h-5 w-5')
     <div class="flex flex-col">
       <span class="text-xs font-light text-red-800 group-hover:text-gray-600">Special Opportunity</span>
-      <span class="font-medium text-primary group-hover:text-red-700">Bedër 10 Years!</span>
+      <span class="font-medium text-primary group-hover:text-red-700">WBU 10 Years!</span>
     </div>
   </div> --}}
 

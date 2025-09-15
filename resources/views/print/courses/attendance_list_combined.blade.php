@@ -27,7 +27,7 @@ table.sample td {
     margin-bottom: 7rem;
 }
 </style>
-<h3 style="text-align:center; padding-top:-100; margin-top:0;">KOLEGJI UNIVERSITAR BEDËR<br>
+<h3 style="text-align:center; padding-top:-100; margin-top:0;">Universiteti WESTERN BALKANS<br>
     {{ mb_strtoupper($facultyName, 'UTF-8') }}<br>
     {{ mb_strtoupper($departmentName, 'UTF-8') }}<br>
     {{ mb_strtoupper($academicYear, 'UTF-8') }} / {{ mb_strtoupper($semesterName, 'UTF-8') }} <br>
