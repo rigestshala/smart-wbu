@@ -201,11 +201,11 @@ strong {
         </tr>
         <tr>
           <td>Nr. i Diplomës së Maturës Shtetërore</td>
-          <td>{{ $student->highSchool->name }}</td>
+          <td>{{ $student->highSchool?->name ?? '-' }}</td>
         </tr>
         <tr>
           <td>Adresa</td>
-          <td>{{ $student->address_city }} - {{ $student->addressCountry->name_sh ? $student->addressCountry->name_sh : $student->addressCountry->name }}</td>
+          <td>{{ $student->address_city }} - {{ $student->addressCountry?->name_sh ?? $student->addressCountry?->name ??  '-' }}</td>
         </tr>
         <tr>
           <td>Nr. i telefonit personal</td>
