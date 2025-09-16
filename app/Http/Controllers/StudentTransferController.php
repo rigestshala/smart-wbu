@@ -8,7 +8,7 @@ use App\Models\StudentTransfer;
 use App\Models\StudyProgram;
 use App\Models\CourseDefinitionVersion;
 use Illuminate\Http\Request;
-use App\Services\Beder\EvaluationSystem;
+use App\Services\WBU\EvaluationSystem;
 
 class StudentTransferController extends Controller
 {

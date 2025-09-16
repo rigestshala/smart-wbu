@@ -541,7 +541,7 @@ class Student extends Model
             return 0;
         }
 
-        // $transcript = (new \App\Services\Beder\TranscriptManager)->getTranscript($student, 'detailed');
+        // $transcript = (new \App\Services\WBU\TranscriptManager)->getTranscript($student, 'detailed');
         // $transcriptTotals = $transcript->getTranscriptTotals();
         // $ectsCompleted = $transcriptTotals['overall_ects_comp'];
         // $class = (int) ceil($ectsCompleted / 30);

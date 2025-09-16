@@ -3,7 +3,7 @@
 namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
-use App\Services\Beder\AverageCalculator;
+use App\Services\WBU\AverageCalculator;
 
 class AverageCalculatorServiceProvider extends ServiceProvider
 {

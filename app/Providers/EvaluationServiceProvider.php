@@ -2,7 +2,7 @@
 
 namespace App\Providers;
 
-use App\Services\Beder\EvaluationSystem as BederEvaluationSystem;
+use App\Services\WBU\EvaluationSystem as WbuEvaluationSystem;
 use App\Contracts\EvaluationSystem;
 
 use Illuminate\Support\ServiceProvider;
@@ -14,7 +14,7 @@ class EvaluationServiceProvider extends ServiceProvider
     public function register()
     {
         $this->app->singleton('evaluation', function() {
-            return new BederEvaluationSystem();
+            return new WbuEvaluationSystem();
         });
     }
 

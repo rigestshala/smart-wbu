@@ -13,7 +13,7 @@ use App\Models\StudentFinalGrade;
 use App\Models\StudentTransferCourse;
 use App\Observers\StudentFinalGradeObserver;
 use App\Observers\StudentTransferCourseObserver;
-use App\Services\Beder\TranscriptManager;
+use App\Services\WBU\TranscriptManager;
 use Illuminate\Support\Facades\View;
 use Carbon\Carbon;
 

@@ -8,7 +8,7 @@ use App\Models\Semester;
 use Maatwebsite\Excel\Concerns\FromCollection;
 use Maatwebsite\Excel\Concerns\WithHeadings;
 use Maatwebsite\Excel\Concerns\WithMapping;
-use App\Services\Beder\TranscriptManager;
+use App\Services\WBU\TranscriptManager;
 
 class StudentsWithECTSExport implements FromCollection, WithHeadings, WithMapping
 {

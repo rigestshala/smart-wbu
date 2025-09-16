@@ -42,9 +42,15 @@ class Pdf {
 
 		$this->mpdf->shrink_tables_to_fit=1;
 
-		if (\Route::currentRouteName() === 'print.transcript.unofficial') {
-			$this->mpdf->SetWatermarkText("Unofficial");
-			$this->mpdf->showWatermarkText = true;
+		// if (\Route::currentRouteName() === 'print.transcript.unofficial') {
+		// 	$this->mpdf->SetWatermarkText("Unofficial");
+		// 	$this->mpdf->showWatermarkText = true;
+		// }
+
+		if( str_contains(\Route::currentRouteName(), 'transcript') ) {
+			$this->mpdf->SetWatermarkImage(resource_path("icons/watermark.png"), 0.1, 7, [10, 80]);
+			$this->mpdf->showWatermarkImage = true;
+
 		}
 
 		// If you want to change your document title,

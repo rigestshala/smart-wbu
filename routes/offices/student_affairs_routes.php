@@ -1,6 +1,6 @@
 <?php
 
-use App\Services\Beder\AverageCalculator;
+use App\Services\WBU\AverageCalculator;
 use App\Pipelines\FinalTranscriptPipeline;
 
 Route::get('/student/{student_no}/transcript_kalsdjfoiqwjfoiqjwfoskaflj/final/download/{lang}', 'StudentAffairs\TranscriptController@finalTranscript')

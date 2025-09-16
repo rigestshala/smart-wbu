@@ -32,5 +32,13 @@ return [
       'I' => 'CONSOLAI_3.TTF',
       'BI' => 'CONSOLAZ_3.TTF',
     ],
+    'helvetica' => [
+      'R' => 'HELVETICA.TTF',
+      'B' => 'Helvetica-Bold.TTF',
+      'I' => 'Helvetica-Oblique.TTF',
+      'BI' => 'Helvetica-BoldOblique.TTF',
+      'L' => 'Helvetica-Light.TTF',
+    ],
+
   ],
 ];

@@ -82,7 +82,7 @@ class ExportController extends Controller
 
             // If cache is empty or you want to force refresh, calculate the average and ECTS
             if ($averageCGPAFormatted === null || $ectsCompleted === null) {
-                $transcript = (new \App\Services\Beder\TranscriptManager)->getTranscript($student, 'detailed');
+                $transcript = (new \App\Services\WBU\TranscriptManager)->getTranscript($student, 'detailed');
                 
                 if ($transcript !== null) {
                     $totals = $transcript->getTranscriptTotals();
@@ -219,7 +219,7 @@ class ExportController extends Controller
 
         // If cache is empty or you want to force refresh, calculate the average and ECTS
         if ($averageCGPAFormatted === null || $ectsCompleted === null) {
-            $transcript = (new \App\Services\Beder\TranscriptManager)->getTranscript($student, 'detailed');
+            $transcript = (new \App\Services\WBU\TranscriptManager)->getTranscript($student, 'detailed');
             
             if ($transcript !== null) {
                 $totals = $transcript->getTranscriptTotals();
@@ -360,7 +360,7 @@ class ExportController extends Controller
         ->get()
         ->map(function ($student) use ($semesters, $academicYear){
 
-            $transcript = (new \App\Services\Beder\TranscriptManager)->getTranscript($student, 'detailed');
+            $transcript = (new \App\Services\WBU\TranscriptManager)->getTranscript($student, 'detailed');
             // dd($transcript->getTranscriptData());
             if ($transcript !== null) {
                 $totals = $transcript->getTranscriptTotals();

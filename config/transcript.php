@@ -4,14 +4,19 @@ $pdfTemplatePath = 'templates/pdf/transcripts';
 
 return [
   // Layout
-  'maximum_page_height' => 1000,
+  'maximum_page_height' => 290,
 
-  'header_height' => 30,
-  'transcript_totals_height' => 55,
+  'header_height' => 45,
 
-  'semester_title_height' => 9,
-  'semester_course_height' => 14,
-  'semester_totals_height' => 55,
+  'student_data_height' => 37,
+
+  'transcript_totals_height' => 0, //55,
+
+  'footer_height' => 16,
+
+  'semester_title_height' => 22,
+  'semester_course_height' => 4.6666,
+  'semester_totals_height' => 18 + 1, // + 1 for the padding-bottom (1mm) of the last course
 
   'semester_registration_check_date' => '1973-09-21 00:00:00', // TODO: why is it needed
 
@@ -20,7 +25,7 @@ return [
   // 'probation_bachelor_limit' => 1.00,
   // 'probation_bachelor_semester' => 5,
   // 'probation_master_science_limit' => 2.66,
-  'probation_master_professional_limit' => 2.33,
+  //'probation_master_professional_limit' => 2.33,
   'thesis_ects_limit_master_science' => 90,
   'thesis_ects_limit_master_professional' => 60,
 

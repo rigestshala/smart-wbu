@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Student;
 use App\Models\StudentTranscript;
-use App\Services\Beder\TranscriptManager;
+use App\Services\WBU\TranscriptManager;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 

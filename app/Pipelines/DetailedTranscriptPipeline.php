@@ -3,7 +3,7 @@
 namespace App\Pipelines;
 
 use App\Facades\EvaluationSystem;
-use App\Services\Beder\AverageCalculator;
+use App\Services\WBU\AverageCalculator;
 
 use App\Models\Student;
 use App\Models\Semester;
@@ -141,6 +141,14 @@ class DetailedTranscriptPipeline extends Pipeline
     // $allSemesters = $grades->union($groupedBySemesterGrades);
     $allSemesters = collect(['transfers' => $grades->get('transfers')]);
 
+    // $_fakeSemester = $groupedBySemesterGrades->first();
+    // $fakeSemester = [];
+
+    // for($i = 0; $i < 36; $i++){
+    //   $fakeSemester[] = $_fakeSemester->last();
+    // }
+
+    // $groupedBySemesterGrades = collect([ 1 => $fakeSemester]);
     
     $allSemesters = $allSemesters->union($groupedBySemesterGrades);
     // dd($groupedBySemesterGrades);

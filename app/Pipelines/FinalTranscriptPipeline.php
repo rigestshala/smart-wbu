@@ -3,7 +3,7 @@
 namespace App\Pipelines;
 
 use App\Facades\EvaluationSystem;
-use App\Services\Beder\AverageCalculator;
+use App\Services\WBU\AverageCalculator;
 
 use App\Models\Student;
 use App\Models\Semester;

@@ -8,7 +8,7 @@ use App\Models\Student;
 use Illuminate\Support\Str;
 use Illuminate\Http\Request;
 use GuzzleHttp\Client;
-use App\Services\Beder\TranscriptManager;
+use App\Services\WBU\TranscriptManager;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
 
@@ -263,7 +263,7 @@ class FinanceController extends Controller
             abort(403);
         }
 
-        $transcript = (new \App\Services\Beder\TranscriptManager)->getTranscript($student, 'detailed');
+        $transcript = (new \App\Services\WBU\TranscriptManager)->getTranscript($student, 'detailed');
 
         $transcriptData = $transcript->getTranscriptData();
         $transcriptTotals = $transcript->getTranscriptTotals();

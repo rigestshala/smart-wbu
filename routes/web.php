@@ -311,7 +311,7 @@ Route::get('unofficial-transcript/{student}/{lang}',[StudentTranscriptController
 //   App::setLocale($lang);
 
 //   $transcriptKey = app('oldBisHelper')->get_random_letters();
-//   return view('print.transcripts.current.main',[
+//   return view('print.transcripts.final.main',[
 //     'key' => $transcriptKey, 
 //     'pages' => [new App\TranscriptWork\Page],
 //     'student' => $student,

@@ -30,6 +30,7 @@ Route::post('admissions/application', [AdmissionApplicationController::class, 'c
 
 Route::middleware(['api.token', 'api.modify-admission-request-data'])->group(function () {
     Route::post('admissions', [\App\Http\Controllers\Api\AdmissionController::class, 'store']);
+    Route::get('admissions', [\App\Http\Controllers\Api\AdmissionController::class, 'store']);
 });
 
 

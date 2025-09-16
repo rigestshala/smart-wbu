@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Student;
 use App\Models\StudentDiploma;
 use Illuminate\Support\Facades\Storage;
-use App\Services\Beder\AverageCalculator;
+use App\Services\WBU\AverageCalculator;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Str;
 use PDF;

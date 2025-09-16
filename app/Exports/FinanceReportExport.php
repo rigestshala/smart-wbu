@@ -6,7 +6,7 @@ use App\Models\Student;
 use Maatwebsite\Excel\Concerns\FromCollection;
 use Maatwebsite\Excel\Concerns\WithHeadings;
 use App\Pipelines\DetailedTranscriptPipeline;
-use App\Services\Beder\TranscriptManager;
+use App\Services\WBU\TranscriptManager;
 use Illuminate\Support\Facades\Cache;
 
 class FinanceReportExport implements FromCollection, WithHeadings

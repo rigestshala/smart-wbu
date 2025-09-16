@@ -76,7 +76,7 @@ class StudentTransferCourseObserver
         Cache::forget('average_xzy' . $student->id);
         Cache::forget('ects_comp_xyz' . $student->id);
 
-        $transcript = (new \App\Services\Beder\TranscriptManager)->getTranscript($student, 'detailed');
+        $transcript = (new \App\Services\WBU\TranscriptManager)->getTranscript($student, 'detailed');
         $transcriptTotals = $transcript->getTranscriptTotals();
 
         $cgpa = $transcriptTotals['overall_overfour_average'];
