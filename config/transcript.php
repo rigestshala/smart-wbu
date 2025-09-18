@@ -38,6 +38,7 @@ return [
   'student_transcript_generation_file_sh' => realpath('./print/student_affairs/official_transcript_sh.php'),
   'student_transcript_unofficial_generation_file_en' => realpath('./print/student_affairs/unofficial_transcript_en.php'),
   'student_transcript_unofficial_generation_file_sh' => realpath('./print/student_affairs/unofficial_transcript_sh.php'),
+
   'student_transcript_back_page_template_bachelor_en' => resource_path("$pdfTemplatePath/bachelor_en.pdf"),
   'student_transcript_back_page_template_bachelor_sh' => resource_path("$pdfTemplatePath/bachelor_sh.pdf"),
   'student_transcript_back_page_template_master_sci_en' => resource_path("$pdfTemplatePath/master_sci_en.pdf"),

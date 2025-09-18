@@ -114,13 +114,18 @@ table td {
     ]) !!}
 
     <div class="sign">
-        <strong>Bismiljana DEMAJ</strong><br/>
+        <strong>Axhire Bulku</strong><br/>
         {{ Str::ucfirst( trans('course_descriptions.office_employer_role') ) }}
     </div>
     <setpagefooter name="firstPageFooter"/>
-    <pagebreak>
+
 
 @foreach ($semesterCourses as $key => $semester )
+
+    @if (!$loop->parent->last)
+        <pagebreak>
+    @endif
+
     @php $currentSemester = $loop->iteration; @endphp
     @foreach ($semester as $course)
 
@@ -386,10 +391,6 @@ table td {
 
         </tbody>
     </table>
-
-    @if (!$loop->parent->last)
-        <pagebreak>
-    @endif
 
     @endforeach
 @endforeach

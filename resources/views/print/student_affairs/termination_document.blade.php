@@ -189,7 +189,7 @@
         <div>
             <p>
                 Vërtetojmë që z/znj. <strong>{{ $student->fullname }}</strong> ka ndërprerë studimet me 
-                <strong>Kolegjin Universitar "WBU"</strong> më datë <em>{{  $student->termination->date->format('d.m.Y') }}</em>, 
+                <strong>Universitetin Western Balkans</strong> më datë <em>{{  $student->termination->date->format('d.m.Y') }}</em>, 
                 nga 
                 @if (strpos($student->studyProgram->name, 'Integruar') == false)
                     programi 
@@ -202,7 +202,7 @@
         </div>
        
         <div class="sign">
-            <strong>Bismiljana Demaj</strong><br/>
+            <strong>Axhire Bulku</strong><br/>
             {{ Str::ucfirst( trans('certificate.office_employer_role') ) }}
         </div>
     </div>

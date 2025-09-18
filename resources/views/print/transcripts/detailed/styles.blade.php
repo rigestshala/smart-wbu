@@ -2,6 +2,10 @@
   @page{
     margin: 0; 
     padding: 0;
+    header: page-header;
+    footer: page-footer;
+    margin-header: 0;
+    margin-footer: 5mm;
   }
   body {
       margin:0;
@@ -15,40 +19,15 @@
       border-collapse:collapse;
   }
   
-  td, th {
+  /* td, th {
       border:0;
       padding:0.2mm 0;
   }
-  
-  .leftmain {
-      /* width:73mm; */
-  /*    border:0.5mm solid lime; */
-      /* padding-top:40mm; */
-      padding-left:0mm;
-      /* float:left; */
-  }
-  
-  .info {
-      /* height:65.4mm; */
-  }
-  
+   */
   
   .qr {
       width:5mm;
       height:5mm;
-  /*    border:0.5mm solid red;*/
-      /* padding-top:113.9mm;
-      padding-left:7.1mm;
-      padding-right:2mm;
-      padding-bottom:0.5mm; */
-  }
-  
-  .qrkey {
-      font-size:8pt;
-      /* padding-left:5.1mm;
-      padding-right:2mm; */
-      font-family:consolas;
-  
   }
   
   .signature {
@@ -71,66 +50,14 @@
         color:#231f20;
     }
   
-  .rightmain {
-      /* float:left; */
-      /* width:187mm; */
-      /*margin-left:3.90mm;*/
-      /* height:289mm; */
-      /* padding:0mm 2mm; */
-  }
-  
-  .rightmain td {
-      padding:0.2mm 0;
-  }
-  
-  .sname {
-      margin:0;
-      font-size:8pt;
-      font-family:hcondensed;
-      font-weight:bold;
-      padding-bottom:1mm;
-  }
-  
   .tborder {
       border-bottom: 0.4mm solid black;
       padding-bottom:0.4mm;
-  }
-  
-  .tbordera {
-      border-top:0.1mm solid #999;
-      font-weight:bold;
   }
   
   .tborderb {
       border-bottom:0.1mm solid #999;
       padding-bottom:0.3mm;
   }
-  
-  .semtab {
-      margin-top:0;
-  }
-  
-  .semtab td {
-      padding-top:0.15mm;
-      /* font-size:8pt; */
-  }
-  
-  .taborder {
-      border-top:0.1mm solid #999;
-      font-size:9pt;
-  }
-  
-   .sta {
-      font-weight:normal;
-   }
-  
-   .stb {
-      font-weight:bold;
-   }
-  
-   .semtot td {
-      font-size:8pt;
-   }
-  
-  
+
   </style>

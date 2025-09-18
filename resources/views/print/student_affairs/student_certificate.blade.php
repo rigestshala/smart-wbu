@@ -1,7 +1,6 @@
 <html>
 <head>
 <style type="text/css">
-
     body {
         margin:0;
         padding:0;
@@ -195,7 +194,7 @@
         ]) !!}
        
         <div class="sign">
-            <strong>Bismiljana Demaj</strong><br/>
+            <strong>Axhire Bulku</strong><br/>
             {{ Str::ucfirst( trans('certificate.office_employer_role') ) }}
         </div>
     </div>

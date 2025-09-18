@@ -1,23 +1,23 @@
-<div style="padding-bottom:5mm; background: {{ ['white', 'yellow', 'green', 'red'][0 ?? random_int(0, 2)] }};">
+<div style="padding-bottom:5mm; background: {{ ['white', 'yellow', 'green', 'red'][0 ?? random_int(0, 2)] }}; font-family:hcondensed;">
     
     <table width="100%" cellspacing="0" cellpadding="0">
     <tr>
         <td align="left" style="padding: 2mm 0; font-weight:bold; font-size:10pt" class="tborder">
-            Fall 2021-2022
-            {{-- $semester['semester'] --}}
+            <!-- Fall 2021-2022 -->
+            {{ $semester['semester'] }}
         </td>
     </tr>
     <tr>
         <td style="font-size:12pt">
             <table style="font-size:10pt; width:100%;" cellspacing="0" cellpadding="0" >
                 <tr>
-                    <th align="center" style="width:19.4mm; padding: 1mm 0; vertical-align: bottom; line-height: 10pt;" class="tborder">{{ __('transcripts/pre-reorganisation.sections.course_code') }}</th>
-                    <th align="left" style="width:77.64mm; padding: 1mm 0; vertical-align: bottom; line-height: 10pt;" class="tborder">{{ __('transcripts/pre-reorganisation.sections.course_name') }}</th>
-                    <th align="center" style="width:15mm; padding: 1mm 0; vertical-align: bottom; line-height: 10pt;" class="tborder">{{ __('transcripts/pre-reorganisation.sections.status') }}</th>
-                    <th align="center" style="width:15mm; padding: 1mm 0; vertical-align: bottom; line-height: 10pt;" class="tborder">{{ __('transcripts/pre-reorganisation.sections.credit') }}</th>
-                    <th align="center" style="width:15mm; padding: 1mm 0; vertical-align: bottom; line-height: 10pt;" class="tborder">{{ __('transcripts/pre-reorganisation.sections.ects') }}</th>
-                    <th align="center" style="width:15mm; padding: 1mm 0; vertical-align: bottom; line-height: 10pt;" class="tborder">{{ __('transcripts/pre-reorganisation.sections.grade') }}</th>
-                    <th align="center" style="width:15mm; padding: 1mm 0; vertical-align: bottom; line-height: 10pt;" class="tborder">{{ __('transcripts/pre-reorganisation.sections.letter_grade') }}</th>
+                    <th align="center" style="width:19.4mm; padding: 1mm 0; vertical-align: bottom; line-height: 10pt;" class="tborder">{{ __('transcripts/detailed.sections.course_code') }}</th>
+                    <th align="left" style="width:77.64mm; padding: 1mm 0; vertical-align: bottom; line-height: 10pt;" class="tborder">{{ __('transcripts/detailed.sections.course_name') }}</th>
+                    <th align="center" style="width:15mm; padding: 1mm 0; vertical-align: bottom; line-height: 10pt;" class="tborder">{{ __('transcripts/detailed.sections.status') }}</th>
+                    <th align="center" style="width:15mm; padding: 1mm 0; vertical-align: bottom; line-height: 10pt;" class="tborder">{{ __('transcripts/detailed.sections.credit') }}</th>
+                    <th align="center" style="width:15mm; padding: 1mm 0; vertical-align: bottom; line-height: 10pt;" class="tborder">{{ __('transcripts/detailed.sections.ects') }}</th>
+                    <th align="center" style="width:15mm; padding: 1mm 0; vertical-align: bottom; line-height: 10pt;" class="tborder">{{ __('transcripts/detailed.sections.grade') }} @if(App::isLocale('sq'))<br/> <span style="font-size: 6pt;">(sipas sistemit shqiptar)</span>@endif</th>
+                    <th align="center" style="width:15mm; padding: 1mm 0; vertical-align: bottom; line-height: 10pt;" class="tborder">{{ __('transcripts/detailed.sections.letter_grade') }}</th>
                 </tr>
 
                 @foreach($semester['grades'] as $grade)
@@ -41,37 +41,37 @@
                 @endforeach
 
                 <tr>
-                    <td colspan="7" class="taborder tborder" style="padding: 0mm 2mm; font-size: 9pt; height: 12mm;">
-                        <table width="100%" cellspacing="0" cellpadding="0" class="semtab">
+                    <td colspan="7" class="tborder" style="padding: 0mm 1mm; height: 12mm;">
+                        <table width="100%" cellspacing="0" cellpadding="0" style="font-size: 9pt;">
                             <tr>
-                                <td class="sta" nowrap="nowrap" style="width:15mm; font-weight: bold;">Sem:</td>
-                                <td class="sta" nowrap="nowrap" style="text-align: left; width:10mm;">Cr. Att.:</td>
-                                <td class="stb" nowrap="nowrap" style="width:12mm;">{{ number_format($semester['total']['single']['attempted_credit'], 2) }}</td>
-                                <td class="sta" nowrap="nowrap" style="text-align: left; width:10mm;">Cr. Comp.:</td>
-                                <td class="stb" nowrap="nowrap" style="width:12mm;">{{ number_format($semester['total']['single']['completed_credit'], 2) }}</td>
-                                <td class="sta" nowrap="nowrap" style="text-align: left; width:10mm;">ECTS Att.:</td>
-                                <td class="stb" nowrap="nowrap" style="width:12mm;">{{ number_format($semester['total']['single']['attempted_ects'], 2) }}</td>
-                                <td class="sta" nowrap="nowrap" style="text-align: left; width:10mm;">ECTS Comp.:</td>
-                                <td class="stb" nowrap="nowrap" style="width:12mm;">{{ number_format($semester['total']['single']['completed_ects'], 2) }}</td>
-                                <td class="sta" nowrap="nowrap" style="text-align: left; width:10mm;">MES:</td>
-                                <td class="stb" nowrap="nowrap" style="width:12mm;">{{ number_format($semester['total']['single']['average_completed_overten'], 2) }}</td>
-                                <td class="sta" nowrap="nowrap" style="text-align: left; width:10mm;">GPA:</td>
-                                <td class="stb" nowrap="nowrap" style="width: 12mm; text-align: left; width:10mm;">{{ number_format($semester['total']['single']['average_completed_overfour'], 2) }}</td>
+                                <td nowrap="nowrap" style="width:12mm; font-weight: bold;">{{ __('transcripts/detailed.semester.single.label') }}:</td>
+                                <td nowrap="nowrap" style="text-align: left; width:10mm;">{{ __('transcripts/detailed.semester.single.attempted_credit') }}:</td>
+                                <td nowrap="nowrap" style="font-weight: bold; width:12mm;">{{ number_format($semester['total']['single']['attempted_credit'], 2) }}</td>
+                                <td nowrap="nowrap" style="text-align: left; width:10mm;">{{ __('transcripts/detailed.semester.single.completed_credit') }}:</td>
+                                <td nowrap="nowrap" style="font-weight: bold; width:12mm;">{{ number_format($semester['total']['single']['completed_credit'], 2) }}</td>
+                                <td nowrap="nowrap" style="text-align: left; width:10mm;">{{ __('transcripts/detailed.semester.single.attempted_ects') }}:</td>
+                                <td nowrap="nowrap" style="font-weight: bold; width:12mm;">{{ number_format($semester['total']['single']['attempted_ects'], 2) }}</td>
+                                <td nowrap="nowrap" style="text-align: left; width:10mm;">{{ __('transcripts/detailed.semester.single.completed_ects') }}:</td>
+                                <td nowrap="nowrap" style="font-weight: bold; width:12mm;">{{ number_format($semester['total']['single']['completed_ects'], 2) }}</td>
+                                <td nowrap="nowrap" style="text-align: left; width:10mm;">{{ __('transcripts/detailed.semester.single.average_completed_overten') }}:</td>
+                                <td nowrap="nowrap" style="font-weight: bold; width:12mm;">{{ number_format($semester['total']['single']['average_completed_overten'], 2) }}</td>
+                                <td nowrap="nowrap" style="text-align: left; width:10mm;">{{ __('transcripts/detailed.semester.single.average_completed_overfour') }}:</td>
+                                <td nowrap="nowrap" style="font-weight: bold; width: 12mm; text-align: left; width:10mm;">{{ number_format($semester['total']['single']['average_completed_overfour'], 2) }}</td>
                             </tr>
                             <tr>
-                                <td class="sta" nowrap="nowrap" style="width:15mm; font-weight: bold;">Cum.:</td>
-                                <td class="sta" nowrap="nowrap">Cr. Att.:&nbsp;</td>
-                                <td class="stb" nowrap="nowrap" style="font-weight: bold;">{{ number_format($semester['total']['cummulative']['attempted_credit'], 2) }} </td>
-                                <td class="sta" nowrap="nowrap">Cr. Comp.:&nbsp;</td>
-                                <td class="stb" nowrap="nowrap" style="font-weight: bold;">{{ number_format($semester['total']['cummulative']['completed_credit'], 2) }} </td>
-                                <td class="sta" nowrap="nowrap">ECTS Att.:&nbsp;</td>
-                                <td class="stb" nowrap="nowrap" style="font-weight: bold;">{{ number_format($semester['total']['cummulative']['attempted_ects'], 2) }} </td>
-                                <td class="sta" nowrap="nowrap">ECTS Comp.:&nbsp;</td>
-                                <td class="stb" nowrap="nowrap" style="font-weight: bold;">{{ number_format($semester['total']['cummulative']['completed_ects'], 2) }} </td>
-                                <td class="sta" nowrap="nowrap">MES Pr.:&nbsp;</td>
-                                <td class="stb" nowrap="nowrap" style="font-weight: bold;">{{ number_format($semester['total']['cummulative']['average_completed_overten'], 2) }} </td>
-                                <td class="sta" nowrap="nowrap">CGPA:&nbsp;</td>
-                                <td class="stb" nowrap="nowrap" style="font-weight: bold;">{{ number_format($semester['total']['cummulative']['average_completed_overfour'], 2) }} </td>
+                                <td nowrap="nowrap" style="width:12mm; font-weight: bold;">{{ __('transcripts/detailed.semester.cummulative.label') }}:</td>
+                                <td nowrap="nowrap">{{ __('transcripts/detailed.semester.cummulative.attempted_credit') }}:&nbsp;</td>
+                                <td nowrap="nowrap" style="font-weight: bold;">{{ number_format($semester['total']['cummulative']['attempted_credit'], 2) }} </td>
+                                <td nowrap="nowrap">{{ __('transcripts/detailed.semester.cummulative.completed_credit') }}:&nbsp;</td>
+                                <td nowrap="nowrap" style="font-weight: bold;">{{ number_format($semester['total']['cummulative']['completed_credit'], 2) }} </td>
+                                <td nowrap="nowrap">{{ __('transcripts/detailed.semester.cummulative.attempted_ects') }}:&nbsp;</td>
+                                <td nowrap="nowrap" style="font-weight: bold;">{{ number_format($semester['total']['cummulative']['attempted_ects'], 2) }} </td>
+                                <td nowrap="nowrap">{{ __('transcripts/detailed.semester.cummulative.completed_ects') }}:&nbsp;</td>
+                                <td nowrap="nowrap" style="font-weight: bold;">{{ number_format($semester['total']['cummulative']['completed_ects'], 2) }} </td>
+                                <td nowrap="nowrap">{{ __('transcripts/detailed.semester.cummulative.average_completed_overten') }}:&nbsp;</td>
+                                <td nowrap="nowrap" style="font-weight: bold;">{{ number_format($semester['total']['cummulative']['average_completed_overten'], 2) }} </td>
+                                <td nowrap="nowrap">{{ __('transcripts/detailed.semester.cummulative.average_completed_overfour') }}:&nbsp;</td>
+                                <td nowrap="nowrap" style="font-weight: bold;">{{ number_format($semester['total']['cummulative']['average_completed_overfour'], 2) }} </td>
                             </tr>
                         </table>
                     </td>

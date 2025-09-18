@@ -17,7 +17,7 @@ return [
     "semester" => "semester",
     "study_level" => "level of study",
     'text' => "<p>
-                    This is to certify that Mr. <strong>:student_name</strong> has been enrolled at <strong>University College \"Bedër\"</strong>
+                    This is to certify that Mr. <strong>:student_name</strong> has been enrolled at <strong>Western Balkans University</strong>
                     since <em>:student_reg_date</em>, in the :faculty, :department at the
                     <em> :study_program</em>. (:study_program_ects ECTS). 
                 </p>

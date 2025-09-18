@@ -19,7 +19,7 @@ return [
     "study_level" => "niveli i studimit",
     'text' => " <p>
                     Vërtetojmë që z/znj. <strong>:student_name</strong> është regjistruar në 
-                    <strong>Kolegjin Universitar \"Bedër\"</strong> më <em>:student_reg_date</em>, 
+                    <strong>Universitetin Western Balkans</strong> më <em>:student_reg_date</em>, 
                     pranë :faculty, :department, në programin <em> :study_program</em> (:study_program_ects ECTS),
                     me kohë të plotë.
                 </p>

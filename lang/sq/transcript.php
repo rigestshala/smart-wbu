@@ -23,8 +23,8 @@ return [
         'transferred_courses' => 'Lëndët e Transferuara',
 
         'conditional_courses' => 'Lëndët plotësuese',
-        'program_courses_in_beder' => 'Lëndët e programit të marra në Bedër',
-        'courses_in_beder' => 'Lëndët e marra në Bedër',
+        'program_courses_in_house' => 'Lëndët e programit të marra në Bedër',
+        'courses_in_house' => 'Lëndët e marra në Bedër',
         'program_courses' => 'Lëndët e programit',
         'course_code' => 'Kodi i Lëndës',
         'course_name' => 'Titulli',

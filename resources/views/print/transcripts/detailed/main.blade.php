@@ -1,46 +1,59 @@
 <html>
 @include('print.transcripts.detailed.styles')
 <body>
+    @include('print.transcripts.detailed.header')
+
     @foreach($pages as $page)
-        <div style="position: absolute; top: 0; width: 100%; background-color: #0eb1ad; height: 5.5mm;"></div>
-        <div style="padding-top: 9.4mm; padding-left: 10.5mm; padding-right: 10.5mm;">
-            <table style="font-size: 8pt;">
-                <tr>
-                    <td colspan="2" style="width: 150mm; padding-left: 1.5mm;">
-                            <img src="{{ resource_path('icons/logo-h.png') }}" alt="WBU Logo" style="width: 4cm;">
-                    </td>
-                    <td style="text-align: right; width: 40mm;">
-                        <span style="font-weight: bold;">The Registrar’s Office</span><br>
-                        info@wbu.edu.al<br>
-                        wbu.edu.al<br>
-                        Highway Tiranë-Durrës, KM 7,<br>
-                        Kashar, Tirana | Albania
-                    </td>
-                </tr>
-                <tr>
-                    <td style="width: 40mm;"></td>
-                    <td style="width: 110mm; text-align: center; vertical-align: top; padding-top: 4mm;">
-                        <h1 style="font-size:16pt; font-weight: bold; margin:auto;">OFFICIAL TRANSCRIPT</h1>
-                    </td>
-                    <td style="vertical-align: top; text-align: right; _padding-top: 2mm;">
-                        <div class="qr">{{ $qr }}</div>
-                        <!-- <div class="qrkey">{{ $key }}</div> -->
-                    </td>
-                </tr>
-            </table>
+        
+        <div style="height: 50mm;"></div>
 
-            @if($loop->first)
-                @include('print.transcripts.detailed.student-data')
-            @endif
+        @if($loop->first)
+            @include('print.transcripts.detailed.student-data')
+        @endif
 
-            @include('print.transcripts.detailed.right')
+        @include('print.transcripts.detailed.data')
 
-        </div>
 
         @if(!$loop->last)
             <pagebreak />
         @endif
-
+        
     @endforeach
+    
+
+    <div style="padding-left: 10.5mm; padding-right: 10.5mm;">
+        <table style="width: 100%; font-size: 10pt;  margin-top: 2cm;">
+            <tr>
+                <td colspan="2" style="padding-bottom: 2cm;">{{ __('transcripts/detailed.other.signature') }}:</td>
+            </tr>
+            <tr>
+                <td align="left">
+                    <table>
+                        <tr>
+                            <td>{{ __('transcripts/detailed.other.head_of_office') }}</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Axhire BULKU</strong></td>
+                        </tr>
+                    </table>
+                </td>
+                <td align="right" style="width: 60mm;">
+                    <table style="width: 100%;">
+                        <tr>
+                            <td>{{ __('transcripts/detailed.other.issue_date') }}:</td>
+                            <td align="right"><strong>{{ Str::ucfirst(\Carbon\Carbon::parse($date_issued)->locale(app()->getLocale())->isoFormat('MMM DD, Y')) }}</strong></td>
+                        </tr>
+                        <tr>
+                            <td>{{ __('transcripts/detailed.other.control_number') }}:</td>
+                            <td align="right"><strong>{{ $control_number }}</strong></td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    @include('print.transcripts.detailed.footer')
+
 </body>
 </html>

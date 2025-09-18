@@ -23,8 +23,6 @@ class Transcript
 
   public function __construct($student, $transcriptData, $transcriptTotals)
   {
-    // $this->key = (string) Str::uuid();
-    // $this->key = Uuid::uuid4()->toString();
     $this->key = app('oldBisHelper')->get_random_letters();
 
     $this->transcriptData = $transcriptData;
@@ -74,10 +72,7 @@ class Transcript
       'transcriptTotals' => $this->getTranscriptTotals(),
     ];
 
-    // dd($transcriptData['qr']);
-    
     try{
-      // return view('print.transcripts.detailed.main', $transcriptData);
       $pdf = PDF::loadView('print.transcripts.detailed.main', $transcriptData, [], $config);
       
       if (\Route::currentRouteName() !== 'print.transcript.unofficial') {
@@ -130,7 +125,6 @@ class Transcript
   {
     $transcriptSequenceStart = config('transcript.student_transcript_control_no_begin');
     $lastTranscript = StudentTranscript::orderByDesc('id')->limit(1)->first();
-    // $continueOldSequence = !Str::startsWith($lastTranscript->control_number, $transcriptSequenceStart);
     $continueOldSequence = \Str::startsWith($lastTranscript?->control_number, $transcriptSequenceStart);
 
     $controlNumber = config('transcript.student_transcript_control_no_begin');

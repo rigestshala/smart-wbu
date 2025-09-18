@@ -23,8 +23,8 @@ return [
         'transferred_courses' => 'Transferred Courses',
 
         'conditional_courses' => 'Conditional Coures',
-        'program_courses_in_beder' => 'Program Courses Studied at Bedër',
-        'courses_in_beder' => 'Courses Studied at Bedër',
+        'program_courses_in_house' => 'Program Courses Studied at Bedër',
+        'courses_in_house' => 'Courses Studied at Bedër',
         'program_courses' => 'Program Courses',
         'course_code' => 'Course',
         'course_name' => 'Title',
