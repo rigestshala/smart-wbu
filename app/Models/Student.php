@@ -499,7 +499,7 @@ class Student extends Model
      */
     public function getCurriculumCoursesAttribute()
     {
-        $studentCurriculum = $this->studyProgram->curriculums()
+        $studentCurriculum = $this->studyProgram?->curriculums()
             ->where('start_year', '<=', $this->reg_date->year)
             ->orderBy('start_year', 'desc')
             ->first(); 

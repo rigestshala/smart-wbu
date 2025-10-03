@@ -21,6 +21,7 @@
         "marcocesarato/sqlparser": "^0.2.106",
         "meilisearch/meilisearch-php": "^0.25.0",
         "mpdf/mpdf": "^8.0",
+        "phpoffice/phpspreadsheet": "^1.30",
         "psr/http-factory": "*",
         "react/promise": "^3.2",
         "rigestshala/laravel-pdf": "@dev",

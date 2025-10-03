@@ -1,5 +1,5 @@
 # Set the base image for subsequent instructions
-FROM php:8.1
+FROM php:8.2-fpm
 # Update packages
 RUN apt-get update
 
@@ -21,3 +21,10 @@ RUN curl --silent --show-error https://getcomposer.org/installer | php -- --inst
 
 # Install Laravel Envoy
 RUN composer global require "laravel/envoy=~2.0"
+
+# # Expose port 9000
+# EXPOSE 9000
+
+
+CMD ["php-fpm"]
+

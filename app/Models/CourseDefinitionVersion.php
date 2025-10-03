@@ -48,6 +48,6 @@ class CourseDefinitionVersion extends Model
 
     public function courseDefinition()
     {
-        return $this->hasOne(CourseDefinition::class, 'code', 'code');
+        return $this->hasOne(CourseDefinition::class, 'code', 'code')->where('language', $this->language);
     }
 }

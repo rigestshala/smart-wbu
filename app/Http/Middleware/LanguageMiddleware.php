@@ -18,12 +18,13 @@ class LanguageMiddleware
      */
     public function handle(Request $request, Closure $next)
     {
-        if (Auth::check()) {
-            $locale = Auth::user()->language ?? config('app.locale');
-        } else {
-            $locale = config('app.locale');
-        }
+        // if (Auth::check()) {
+        //     $locale = Auth::user()->language ?? config('app.locale');
+        // } else {
+        //     $locale = config('app.locale');
+        // }
 
+        $locale = 'en';
         App::setLocale($locale);
 
         return $next($request);

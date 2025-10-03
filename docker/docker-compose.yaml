@@ -1,0 +1,56 @@
+version: '3.8'
+
+services:
+    smart:
+        build:
+            context: .
+            dockerfile: Dockerfile
+        volumes:
+            - ../.:/code/smart.wbu.edu.al
+            
+        depends_on:
+            - db
+        networks:
+            - smart-network
+
+    nginx:
+        image: nginx:alpine
+        ports:
+            - "80:80"
+        volumes:
+            - ../.:/code/smart.wbu.edu.al
+            - ./nginx/smart.conf:/etc/nginx/conf.d/smart.conf
+            - ./nginx/template.conf:/etc/nginx/template.conf
+        depends_on:
+            - smart
+        networks:
+            - smart-network
+    db:
+        image: postgres:15
+        ports:
+            - "5432:5432"
+        environment:
+            - POSTGRES_ROOT_PASSWORD=initialpassword
+            - POSTGRES_DATABASE=university
+            - POSTGRES_USER=root
+            - POSTGRES_PASSWORD=pass
+        volumes:
+            - db_data:/var/lib/postgresql/data
+        networks:
+            - smart-network
+    meilisearch:
+        image: getmeili/meilisearch:v1.22.2
+        ports:
+            - "7700:7700"
+        networks:
+            - smart-network
+        volumes:
+            - meilisearch_data:/var/lib/meilisearch
+
+networks:
+    smart-network:
+        driver: bridge
+
+volumes:
+    db_data:
+    meilisearch_data:
