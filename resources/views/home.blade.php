@@ -36,6 +36,7 @@
                     <div class="sm:hidden mt-6 min-w-0 flex-1">
                       <h1 class="text-2xl font-bold text-gray-900 truncate">{{ ucfirst(__('home.hello')) }}, {{ Auth::user()->person?->first_name }}</h1>
                     </div>
+                    {{-- 
                     <div class="mt-6 flex flex-col justify-stretch space-y-3 sm:flex-row sm:space-y-0 sm:space-x-4">
                       <button type="button" class="inline-flex justify-center px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-pink-500">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="-ml-1 mr-2 h-5 w-5 text-gray-400">
@@ -51,6 +52,7 @@
                           <span>{{ ucfirst(__('home.password')) }}</span>
                       </button>
                     </div>
+                    --}}
                   </div>
                 </div>
                 <div class="hidden sm:block lg:hidden mt-6 min-w-0 flex-1">
@@ -71,7 +73,7 @@
         <dl class="-my-3 divide-y divide-gray-100 px-6 py-4 text-sm leading-6">
           <div class="flex justify-between gap-x-4 py-3">
             <dt class="text-gray-500">{{ ucfirst(__('home.identification_number')) }}</dt>
-            <dd class="text-gray-700">{{ Auth::user()->person?->id_personal_number }}</dd>
+            <dd class="text-gray-700">{{ Auth::user()->person?->id_personal_number || 'N/A' }}</dd>
           </div>
           <div class="flex justify-between gap-x-4 py-3">
             <dt class="text-gray-500">Email</dt>
@@ -79,20 +81,26 @@
               <div class="font-medium text-gray-900">{{ Auth::user()->person?->email }}</div>
             </dd>
           </div>
+          @if(Auth::user()->person?->birthdate)
           <div class="flex justify-between gap-x-4 py-3">
             <dt class="text-gray-500">{{ ucfirst(__('home.birthdate')) }}</dt>
             <dd class="text-gray-700">{{ \Carbon\Carbon::parse(Auth::user()->person?->birthdate)->format('d M Y') }}</dd>
           </div>
+          @endif
+          @if(Auth::user()->person?->country)
           <div class="flex justify-between gap-x-4 py-3">
             <dt class="text-gray-500">{{ ucfirst(__('home.birthplace')) }}</dt>
             <dd class="flex items-start gap-x-2">
               <div class="font-medium text-gray-900">{{ Auth::user()->person?->country->name }}</div>
             </dd>
           </div>
+          @endif
+          @if(Auth::user()->person?->internal_phone)
           <div class="flex justify-between gap-x-4 py-3">
             <dt class="text-gray-500">{{ ucfirst(__('home.phone_number')) }}</dt>
             <dd class="text-gray-700">{{ Auth::user()->person?->internal_phone }}</dd>
           </div>
+          @endif
           <div class="flex justify-between gap-x-4 py-3">
             <dt class="text-gray-500">{{ ucfirst(__('home.employment_type')) }}</dt>
             <dd class="flex items-start gap-x-2">
