@@ -14,7 +14,7 @@ RUN curl -s -L npmjs.org/install.sh | sh
 
 # Install needed extensions
 # Here you can install any other extension that you need during the test and deployment process
-RUN docker-php-ext-install bcmath pdo pdo_mysql pgsql gd zip ctype
+RUN docker-php-ext-install bcmath pdo pdo_mysql pgsql pdo_pgsql gd zip ctype
 
 # Install Composer
 RUN curl --silent --show-error https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
