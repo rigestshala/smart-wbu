@@ -13,6 +13,7 @@ class PersonnelContact extends Model
     protected $table = 'personnel_contact';
 
     public $fillable = [
+        'personnel_id',
         'personal_email',
         'address',
         'post_code',

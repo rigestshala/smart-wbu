@@ -1,4 +1,6 @@
 <x-layout>
+<script  src="https://cdn.jsdelivr.net/npm/@alpinejs/intersect@3.x.x/dist/cdn.min.js"></script>
+
 <div x-data="load()" x-cloak>
     <form action="{{ route('course.syllabus.store', $course->id) }}" method="POST" id="form">
         @csrf
@@ -69,9 +71,9 @@
         </div>
         <div class="flex flex-col lg:flex-row">
             <div class="flex flex-col-reverse lg:flex-row w-full gap-2">
-                <div class="table-container w-full lg:w-4/5">
+                <div class="table-container w-full lg:w-4/5 space-y-4">
                     @foreach(['general_info', 'materials', 'description', 'objectives', 'core_concepts', 'outline_albanian', 'outline_english', 'outcomes', 'additional_notes',] as $key)
-                        <div class="mx-auto" x-show="tab == '{{ $key }}'" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 transform scale-90" x-transition:enter-end="opacity-100 transform scale-100">
+                        <div class="mx-auto mt-16" id="{{$key}}" x-intersect="() => {console.log('a'); tab = '{{ $key }}';}"  x-show="true || tab == '{{ $key }}'" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 transform scale-90" x-transition:enter-end="opacity-100 transform scale-100">
                             @include("courses.syllabus.tabs.{$key}")
                         </div>
                     @endforeach

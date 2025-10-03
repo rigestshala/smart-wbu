@@ -93,8 +93,8 @@ class AdmissionPostRequest extends FormRequest
     public function rules()
     {
         $rules = [
-            'first_name' => 'required|min:2|max:100|regex:/^[a-zA-ZÀ-ÖØ-öø-ÿ\s]+$/u',
-            'last_name' => 'required|min:2|max:100|regex:/^[a-zA-ZÀ-ÖØ-öø-ÿ\s]+$/u',
+            'first_name' => 'required|min:2|max:100',
+            'last_name' => 'required|min:2|max:100',
             'father_name' => 'required|min:2|max:100',
             'gender' => ['required', Rule::in(array_keys(Admission::$gender))],
             'birthdate' => 'required|date|date_format:Y-m-d',
@@ -165,7 +165,7 @@ class AdmissionPostRequest extends FormRequest
             'discount_percent' => 'nullable',
             'scholarship_percent' => 'required_with:scholarship_id|numeric|min:0|max:100',
 
-            'study_program_id'  => 'required',
+            'study_program_id'  => 'required|exists:study_programs,id,deleted_at,NULL',
             'is_alumni' => 'required',
             'graduated_from_beder'  => 'required_if:is_alumni,null',
             'note'  => 'nullable|min:2|max:255',

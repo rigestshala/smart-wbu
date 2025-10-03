@@ -91,7 +91,7 @@
             @endcan --}}
 
 
-            <div class="relative">
+	    {{-- <div class="relative">
                 <button type="button" x-on:click="langDropdownOpen=!langDropdownOpen" class="py-1.5 text-gray-400 hover:text-gray-500">
                     <span class="sr-only">Change language</span>
                     @if (app()->getLocale() === 'sq')
@@ -123,6 +123,8 @@
             
             <!-- Separator -->
             <div class="hidden lg:block lg:h-6 lg:w-px lg:bg-gray-900/10" aria-hidden="true"></div>
+
+		--}}
             <!-- Profile dropdown -->
             <div class="relative">
                 <div>

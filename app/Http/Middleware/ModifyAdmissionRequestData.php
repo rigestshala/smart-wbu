@@ -41,14 +41,17 @@ class ModifyAdmissionRequestData
         }
         
         if(isset($data['marital_status']) && $data['marital_status'] == 'single') {
-            $data['marital_status'] = 1;
+            $data['marital_status'] = 0;
         } else if(isset($data['marital_status']) && $data['marital_status'] == 'married') {
-            $data['marital_status'] = 2;
+            $data['marital_status'] = 1;
         } else if(isset($data['marital_status']) && $data['marital_status'] == 'divorced') {
-            $data['marital_status'] = 3;
+            $data['marital_status'] = 2;
         } else if(isset($data['marital_status']) && $data['marital_status'] == 'widowed') {
+            $data['marital_status'] = 3;
+        } else if(isset($data['marital_status']) && $data['marital_status'] == 'other') {
             $data['marital_status'] = 4;
         }
+ 
         
         // Process language data to match the expected format
         if (isset($data['language']) && is_array($data['language'])) {

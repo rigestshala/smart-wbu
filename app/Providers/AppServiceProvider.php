@@ -77,12 +77,12 @@ class AppServiceProvider extends ServiceProvider
         // Register the latest semester singleton first
         $this->app->singleton('latestSemester', function () {
             // return Semester::where('type', 'normal')->latest('id')->first();
-            return Semester::find(81);
+            return Semester::find(15);
         });
 
         // Register the current semester singleton
         $this->app->singleton('currentSemester', function () {
-            $semester = Semester::find(11); // Default semester
+            $semester = Semester::find(15); // Default semester
             // if (auth()->check()) {
             //     $user = auth()->user();
 

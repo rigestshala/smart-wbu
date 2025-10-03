@@ -15,6 +15,7 @@
     },
     "dependencies": {
         "@alpinejs/collapse": "^3.11.1",
+        "@alpinejs/intersect": "^3.15.0",
         "@themesberg/tailwind-datepicker": "^1.1.0",
         "@vitejs/plugin-react": "^4.0.4",
         "alpinejs": "^3.9.6",

@@ -13,7 +13,7 @@ class Admission extends Model
 
     public static $gender = ['female', 'male'];
 
-    public static $marital_status = ['single', 'married'];
+    public static $marital_status = ['single', 'married', 'divorced', 'widowed', 'other'];
 
     public static $status = ['waiting', 'registered'];
 
