@@ -83,8 +83,8 @@ $medical_trivia = [
     <div class="flex flex-1 flex-col items-center justify-center px-4 pt-12 pb-4 sm:px-6 lg:flex-none lg:px-20 xl:px-24">
       <div class="grow mx-auto w-full max-w-sm lg:w-96 flex flex-col justify-center">
         <div>
-          @svg('icons/logo-h', 'h-20 w-auto text-primary')
-          <h2 class="mt-8 text-2xl font-bold leading-9 tracking-tight text-gray-900">WBU Information System</h2>
+          <img src="{{ asset('images/smart-logo.png') }}" alt="Smart Logo" class="h-12 w-auto text-gray-100">
+          {{-- <h2 class="mt-8 text-2xl font-bold leading-9 tracking-tight text-gray-900">WBU Information System</h2> --}}
         </div>
 
         <div class="mt-10 flex flex-col gap-4">
