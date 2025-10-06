@@ -10,6 +10,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Controllers\Controller;
 use App\Models\Student;
+use PDF;
 
 class CourseRegistrationController extends Controller
 {
@@ -162,6 +163,21 @@ class CourseRegistrationController extends Controller
     private function getStudentCourses($student)
     {
         return $student->courses()->with('lecturer')->where('courses.semester_id', app('latestSemester')->id)->where('grades_finalized', false)->get();
+    }
+
+    public function printCourseRegistration(Student $student)
+    {
+        $pdf = PDF::loadView('personnel.advisor.course_registrations.print', compact('student'), [], 
+         [
+            'margin_top' => 10,
+            'margin_bottom' => 10,
+            'margin_left' => 10,
+            'margin_right' => 10,
+            'mode' => 'utf-8',
+            'format' => [210, 297],
+            'orientation' => 'P',
+          ]);
+        return $pdf->download('course_registration_' . $student->number . '.pdf');
     }
 
     private function checkForPermission($student)

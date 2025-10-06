@@ -277,6 +277,8 @@ Route::middleware(['auth'])->group(function () {
   Route::post('advisor/course_add_drop/{student:number}/store', [App\Http\Controllers\Personnel\Advisor\CourseAddDropController::class, 'storeCourseRegistration']);
   Route::delete('advisor/course_add_drop/{student:number}/{course}',[App\Http\Controllers\Personnel\Advisor\CourseAddDropController::class, 'destroy'])->name('advisor.course.addDrop.delete');;
   
+  Route::get('advisor/course_registration/{student:number}/print', [App\Http\Controllers\Personnel\Advisor\CourseRegistrationController::class, 'printCourseRegistration'])->name('advisor.course.registration.print');
+
   Route::get('university/documents', [UniversityDocumentsController::class, 'index'])->name('uniDocs.index');
 
   Route::get('/applications/{application}/documents', [AdmissionApplicationController::class, 'showDocuments'])->name('applications.documents');
