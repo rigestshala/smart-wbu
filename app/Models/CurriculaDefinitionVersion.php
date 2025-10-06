@@ -29,7 +29,7 @@ class CurriculaDefinitionVersion extends Model
     public function courses()
     {
         return $this->belongsToMany(CourseDefinitionVersion::class, 'curricula_definition_version_courses')
-            ->withPivot('semester', 'type')
+            ->withPivot('semester', 'type', 'elective')
             ->orderByPivot('semester');
     }
 
