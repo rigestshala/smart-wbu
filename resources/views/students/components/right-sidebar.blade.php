@@ -127,7 +127,7 @@ $elements = [
         'fields' => [
             'matriculation_number',
             'reg_date',
-            'graduated_from_beder',
+            'is_alumni',
             'email',
         ]
     ],

@@ -124,7 +124,7 @@
                                 courses: {{ Js::from($courses) }},
                                 courseVersions: {{ Js::from($courseVersions) }},
                                 get items(){
-                                    return Object.values(this.courses).map(c => ({label: `${c?.code}`, id: c?.id}))
+                                    return Object.values(this.courses).map(c => ({label: `${c?.code} - ${c?.language}`, id: c?.id}))
                                 },
                             },
                             selectedCourseVersionId: null,

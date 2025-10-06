@@ -102,7 +102,7 @@ class EvaluationSystem implements EvaluationSystemContract
             'overfour' => $entry->get('overfour'),
             'overten' => $grade->grade_type === false ?  $overtenGrade : round(max($overtenGrade ?? 0, 4)), // no grades less than 4,
             'excellent' => $grade->grade_point > 97,
-            'letter' => $entry->get('letter'),
+            'letter' => $grade->grade_letter == 'NA' ? 'NA' : $entry->get('letter'),
             'countCredit' => $entry->get('count_credit'),
             'countPoint' => $entry->get('count_point'),
         ]);

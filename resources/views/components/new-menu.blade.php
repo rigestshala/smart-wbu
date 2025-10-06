@@ -1224,7 +1224,7 @@
                         </li>
                     </ul>
 
-                    @if (auth()->user()->person->status === 'ongoing')
+                    @if (auth()->user()->person->status === 'ongoing' && false)
                         <ul role="list" class="px-2 gap-y-7 pt-6">
                             <li>
                                 <div class="text-xs font-semibold leading-6 text-gray-100">Other</div>

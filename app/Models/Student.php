@@ -34,9 +34,9 @@ class Student extends Model
     public static $blood = ['A Rh+', 'A Rh-', 'B Rh+', 'B Rh-', 'AB Rh+', 'AB Rh-', '0 Rh+', '0 Rh-'];
 
     protected $fillable = [
+        'number',
         'first_name',
         'last_name',
-        'father_name',
         'email',
         'gender',
         'photo',
@@ -55,6 +55,7 @@ class Student extends Model
         'personal_email',
         'phone',
 
+        'father_name',
         'father_phone',
         'father_profession',
         'father_current_occupation',
@@ -82,7 +83,7 @@ class Student extends Model
         'matriculation_register_no',
         'reg_date',
         // 'reg_reason',
-        'graduated_from_beder',
+        'is_alumni',
 
         'discount_percent',
         'scholarship_id',
@@ -104,13 +105,10 @@ class Student extends Model
 
         static::created(function($student){
             // $student->createUser();
-            echo "Student created: " . $student->first_name . " " . $student->last_name . "\n";
-            if($student->first_name == 'Andraeva') dd($student->attributes);
-            
             if (app('env') == 'production') {
-                SendStudentGmailAccountConfirmation::dispatch($student);
-                AddGoogleUserJob::dispatch($student);
-                AddUserToOngoingGoogleGroupJob::dispatch($student);
+                // SendStudentGmailAccountConfirmation::dispatch($student);
+                // AddGoogleUserJob::dispatch($student);
+                // AddUserToOngoingGoogleGroupJob::dispatch($student);
             }
         });
     }
@@ -456,7 +454,7 @@ class Student extends Model
 
         // Check if the current semester payment status is available and if it's not paid
         $financeStatus = optional($this->latestSemesterPayment)->payment_status;
-        if (!$financeStatus) {
+        if (!$financeStatus && false) {
             $blocks[] = [
                 'message' => "Finance problem: Contact the finance office.",
                 'status' => "finance problem"
@@ -541,17 +539,34 @@ class Student extends Model
             return 0;
         }
 
-        // $transcript = (new \App\Services\WBU\TranscriptManager)->getTranscript($student, 'detailed');
-        // $transcriptTotals = $transcript->getTranscriptTotals();
-        // $ectsCompleted = $transcriptTotals['overall_ects_comp'];
-        // $class = (int) ceil($ectsCompleted / 30);
+        $transcript = (new \App\Services\WBU\TranscriptManager)->getTranscript($this);
 
-        $semesters = $this->semesterCount;
+        $transcriptTotals = $transcript->getTranscriptTotals();
+        $ectsCompleted = $transcriptTotals['overall_ects_comp'];
 
-        $class = (int) ceil($semesters / 2);
+        $class = (int) ceil($ectsCompleted / 30);
+
+        // print($class . "\n");
+        if(str_contains($this->studyProgram->name, "Integ")){
+            // TODO: fix this
+            $average = $transcriptTotals['total_overten_average'];
+            // print($average . "\n");
+            if($average < 6){
+                $class = $class - 1;
+            }
+        }
+        
+        // print_r($transcriptTotals);
+        
+
+        // $semesters = $this->semesterCount;
+
+        // $class = (int) ceil($semesters / 2);
 
         return $class;
     }
+
+
 
     public function getIsNewAttribute(){
         return $this->semester_count < 2;
@@ -1095,10 +1110,10 @@ class Student extends Model
         return
         array_merge(
             $this->only('first_name', 'last_name', 'study_program_id', 'status'),
-            ['program_type' => $this->studyProgram->type],
-            ['department_id' => $this->studyProgram->department_id],
+            ['program_type' => $this->studyProgram()->withTrashed()->first()->type],
+            ['department_id' => $this->studyProgram?->department_id],
             ['reg_year' => $this->reg_date->year],
-            ['current_class' => $this->current_class],
+            ['current_class' => $this->currentClass],
         );
     }
 }

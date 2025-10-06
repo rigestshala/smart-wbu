@@ -20,7 +20,7 @@ $elements = [
         'icon' => 'queue-list',
         'fields' => [
             'study_program_id',
-            'graduated_from_beder',
+            'is_alumni',
             'note',
         ]
     ],

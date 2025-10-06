@@ -12,8 +12,8 @@ class TranscriptManager
 {
 
     public static function getTranscript($student, $forceType = null) {
-        // $transcriptFormat = 'final';
-        $transcriptFormat = 'detailed';
+        $transcriptFormat = 'final';
+        // $transcriptFormat = 'detailed';
         $calculationMatrix = ['overfour' => 'ects', 'overten' => 'ects'];
         // $forceType = ['overfour' => 'credit', 'overten' => 'credit'];
 
@@ -39,32 +39,32 @@ class TranscriptManager
         // }
         
         // Check if the student ID is 4387 (Ornela Klosi)
-        if($student->id == 4387) {
-            $calculationMatrix = ['overfour' => 'ects', 'overten' => 'ects'];
-        }
-        if($student->id == 3201) {
-            $calculationMatrix = ['overfour' => 'ects', 'overten' => 'ects'];
-            $transcriptFormat = 'detailed';
-            // dd('here');
-        }
+        // if($student->id == 4387) {
+        //     $calculationMatrix = ['overfour' => 'ects', 'overten' => 'ects'];
+        // }
+        // if($student->id == 3201) {
+        //     $calculationMatrix = ['overfour' => 'ects', 'overten' => 'ects'];
+        //     $transcriptFormat = 'detailed';
+        //     // dd('here');
+        // }
     
         // BASED ON GRADUATIONS
-        if($student->status === 'graduated' && $student->graduation?->graduation_date < '2020-12-31'){
-            $calculationMatrix = ['overfour' => 'credit', 'overten' => 'credit'];
-            $transcriptFormat = 'detailed';
-            // dd('here');
-        }
-        elseif($student->status === 'graduated' && $student->graduation?->graduation_date < '2024-08-15')
-        {
-            $calculationMatrix = ['overfour' => 'ects', 'overten' => 'ects'];
-            // dd('here');
-        }
+        // if($student->status === 'graduated' && $student->graduation?->graduation_date < '2020-12-31'){
+        //     $calculationMatrix = ['overfour' => 'credit', 'overten' => 'credit'];
+        //     $transcriptFormat = 'detailed';
+        //     // dd('here');
+        // }
+        // elseif($student->status === 'graduated' && $student->graduation?->graduation_date < '2024-08-15')
+        // {
+        //     $calculationMatrix = ['overfour' => 'ects', 'overten' => 'ects'];
+        //     // dd('here');
+        // }
 
         // BASED ON TERMINATIONS
-        if($student->status === 'terminated' && $student->termination?->date < '2022-12-31'){
-            $calculationMatrix = ['overfour' => 'credit', 'overten' => 'credit'];
-            $transcriptFormat = 'detailed';
-        }
+        // if($student->status === 'terminated' && $student->termination?->date < '2022-12-31'){
+        //     $calculationMatrix = ['overfour' => 'credit', 'overten' => 'credit'];
+        //     $transcriptFormat = 'detailed';
+        // }
 
 
         if($forceType) $transcriptFormat = $forceType;
@@ -75,6 +75,7 @@ class TranscriptManager
             $transcriptData = (new \App\Pipelines\DetailedTranscriptPipeline)
                 ->setCalculationMatrix($calculationMatrix)
                 ->run($student);
+            // dd($transcriptData);
             $transferSemester = $transcriptData->get('transfers');
             // $lastSemester = $transcriptData->last();
             if ($transcriptData->count() === 1 && isset($transferSemester)) {

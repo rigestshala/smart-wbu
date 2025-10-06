@@ -112,7 +112,7 @@ $elements = [
         'label' => 'Admission Info',
         'icon' => 'information-circle',
         'fields' => [
-            'graduated_from_beder',
+            'is_alumni',
             'note',
         ]
     ],

@@ -10,6 +10,7 @@
         @endcan
         <p class="text-sm text-gray-700">A list of all student courses including their code, name, ects and grade.</p>
       </div>
+      @if(false)
       <div class="sm:mt-0 sm:ml-16 sm:flex-none">
         @can('student')
         @if ($student->status == 'ongoing')
@@ -17,6 +18,7 @@
         @endif
         @endcan
       </div>
+      @endif
     </div>
     
     @if (!$failedCourses->isEmpty())
@@ -72,14 +74,49 @@
       @dd($transcriptData)
     @endif --}}
 
+    @php
+      $canSeeTranscript = true;
+
+      if(in_array('student', Auth::user()->roles)){
+
+        if($student->studyProgram->id == 2 && $student->currentClass == 3){
+          $canSeeTranscript =false;
+        }
+
+        if(in_array($student->studyProgram->id, [19, 20]) && in_array($student->currentClass, [1, 2])){
+          $canSeeTranscript =false;
+        }
+
+        if(in_array($student->studyProgram->id, [17, 18]) && in_array($student->currentClass, [1,2])){
+          $canSeeTranscript =false;
+        }
+      }
+
+    @endphp
+
     @if(!$transcriptData)
     <div class="flex items-center p-4 my-4 text-sm text-yellow-800 border border-yellow-300 rounded-lg bg-yellow-50 _dark:bg-gray-800 _dark:text-yellow-300 _dark:border-yellow-800" role="alert">
       <svg class="flex-shrink-0 inline w-4 h-4 mr-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
         <path d="M10 .5a9.5 9.5 0 1 0 9.5 9.5A9.51 9.51 0 0 0 10 .5ZM9.5 4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM12 15H8a1 1 0 0 1 0-2h1v-3H8a1 1 0 0 1 0-2h2a1 1 0 0 1 1 1v4h1a1 1 0 0 1 0 2Z"/>
       </svg>
+      <span class="sr-only">Notice</span>
+      <div>
+        <span class="font-medium">No data found for this student.</span>
+      </div>
+    </div>
+    @elseif(!$canSeeTranscript)
+    <div class="flex items-center p-4 my-4 text-sm text-yellow-800 border border-yellow-300 rounded-lg bg-yellow-50 _dark:bg-gray-800 _dark:text-yellow-300 _dark:border-yellow-800" role="alert">
+      <svg class="flex-shrink-0 inline w-6 h-6 mr-3" style="margin-right: 2rem;" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
+        <path d="M10 .5a9.5 9.5 0 1 0 9.5 9.5A9.51 9.51 0 0 0 10 .5ZM9.5 4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM12 15H8a1 1 0 0 1 0-2h1v-3H8a1 1 0 0 1 0-2h2a1 1 0 0 1 1 1v4h1a1 1 0 0 1 0 2Z"/>
+      </svg>
       <span class="sr-only">Info</span>
       <div>
-        <span class="font-medium">No data found for this student.
+      <p class="font-medium">
+          Dear student, <br/>
+          Please note that your grades are being migrated from the previous system. <br/>
+          They will appear in your account within the next few days. <br/>
+          We appreciate your understanding.
+      </p>
       </div>
     </div>
     @else
@@ -93,11 +130,13 @@
                 {{-- @dd($data) --}}
                 <thead class="bg-gray-50">
                   <tr>
-                    {{-- <th colspan="10" class="border-b py-2 pl-5 bg-yellow-100 text-left text-gray-800 font-semibold">{{ $data['semester']->name }} {{ $data['semester']->academicYear?->name }}</th> --}}
-                    <th colspan="10" class="border-b py-2 pl-5 bg-primary-darker text-left text-gray-100 font-semibold">{{ $data['semester']->name }} {{ $data['semester']->academicYear?->name }}</th>
+                    {{-- <th colspan="10" class="border-b py-2 pl-5 bg-yellow-100 text-left text-gray-800 font-semibold">{{ $data['semester']->name }} {{-- $data['semester']->academicYear?->name --}}</th>
+                    <th colspan="10" class="border-b py-2 pl-5 bg-primary-darker text-left text-gray-100 font-semibold">{{ $data['semester']->name }} {{-- $data['semester']->academicYear?->name --}}</th>
                   </tr>
                   <tr>
+                    @cannot('student')
                     <th scope="col" class="py-2 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-6 w-[90px]">Code</th>
+                    @endcannot
                     <th scope="col" class="hidden px-3 py-2 text-left text-sm font-semibold text-gray-900 lg:table-cell w-auto">Name</th>
                     <th scope="col" class="hidden px-3 py-2 text-left text-sm font-semibold text-gray-900 lg:table-cell w-8">Status</th>
                     <th scope="col" class="hidden px-3 py-2 text-center text-sm font-semibold text-gray-900 sm:table-cell w-8">Credits</th>
@@ -116,6 +155,7 @@
                         $course = \App\Models\Course::find($grade->course_id)
                       @endphp
                       <tr>
+                        @cannot('student')
                         <td class="max-w-0 py-2 pl-4 pr-3 text-sm font-medium text-gray-900 sm:max-w-none sm:pl-6 w-[90px]">
                           {{ $course['code'] }}
                           <dl class="font-normal lg:hidden">
@@ -125,6 +165,7 @@
                             <dd class="mt-1 truncate text-gray-500 sm:hidden">ECTS: {{ $course->ects }}</dd>
                           </dl>
                         </td>
+                        @endcannot
                         <td class="hidden px-3 py-2 text-sm text-gray-500 lg:table-cell">{{ $course->name }}</td>
 
                         <td class="hidden px-3 py-2 text-sm text-center text-gray-500 sm:table-cell w-8">{{ $grade->repeat ? 'R' : '' }}</td>
@@ -142,6 +183,7 @@
                   {{-- @if (!empty($semester['courses']['non_credit']))
                     @foreach ($semester['courses']['non_credit'] as $course)
                     <tr>
+                      @cannot('student')
                       <td class="w-full max-w-0 py-2 pl-4 pr-3 text-sm font-medium text-gray-900 sm:w-auto sm:max-w-none sm:pl-6">
                         {{ $course['code'] }}
                         <dl class="font-normal lg:hidden">
@@ -151,6 +193,7 @@
                           <dd class="mt-1 truncate text-gray-500 sm:hidden">ECTS: {{ $course['ects'] }}</dd>
                         </dl>
                       </td>
+                      @endcannot
                       <td class="hidden px-3 py-2 text-sm text-gray-500 lg:table-cell">{{ $course['name'] }}</td>
                       <td class="hidden px-3 py-2 text-sm text-gray-500 sm:table-cell">{{ $course['ects'] }}</td>
                       <td class="px-3 py-2 text-sm text-gray-500">{{ $course['grade_point'] }}</td>
@@ -163,6 +206,7 @@
                   @endif
                   @foreach ($semester['courses']['include_average'] as $course)
                   <tr>
+                    @cannot('student')
                     <td class="w-full max-w-0 py-2 pl-4 pr-3 text-sm font-medium text-gray-900 sm:w-auto sm:max-w-none sm:pl-6 w-[90px]">
                       {{ $course['code'] }}
                       <dl class="font-normal lg:hidden">
@@ -172,6 +216,7 @@
                         <dd class="mt-1 truncate text-gray-500 sm:hidden">ECTS: {{ $course['ects'] }}</dd>
                       </dl>
                     </td>
+                    @endcannot
                     <td class="hidden px-3 py-2 text-sm text-gray-500 lg:table-cell">{{ $course['name'] }}</td>
                     <td class="hidden px-3 py-2 text-sm text-gray-500 sm:table-cell">{{ $course['ects'] }}</td>
                     <td class="px-3 py-2 text-sm text-gray-500">{{ $course['grade_point'] }}</td>
@@ -183,6 +228,8 @@
                 </tbody>
               </table>
             </div>
+            <div class="border-t-2 border-primary-darker bg-white p-2 text-sm px-6"></div>
+            {{--
             <div class="border-t-2 border-primary-darker bg-white p-2 text-sm px-6">
               <table width="100%" cellspacing="0" cellpadding="0" class="semtab">
                   <tr>
@@ -218,6 +265,8 @@
               </table>
             </div>
           </div>
+
+          --}}
           @endforeach 
 
         <div class="overflow-hidden shadow ring-1 ring-black ring-opacity-5 sm:-mx-6 md:mx-0 md:rounded-lg">

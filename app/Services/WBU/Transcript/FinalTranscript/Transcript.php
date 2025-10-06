@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Services\WBU\Transcript\TranscriptCurrent;
+namespace App\Services\WBU\Transcript\FinalTranscript;
 
 // use Str;
 use Ramsey\Uuid\Uuid;
