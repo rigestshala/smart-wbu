@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\Auth;
 use App\Http\Controllers\Controller;
 use App\Models\Student;
 use PDF;
+use App\Jobs\SendCourseApprovalEmail;
 
 class CourseRegistrationController extends Controller
 {
@@ -91,7 +92,18 @@ class CourseRegistrationController extends Controller
         }
 
         $newStatus = $request->input('newStatus');
+        
+        $advisorEmail = Auth::user()->person->email;
 
+        if($newStatus == 'approved'){
+            SendCourseApprovalEmail::dispatch($student->id, $advisorEmail);
+        }
+        // dd([
+        //     'student_id' => $student->id,
+        //     'semester_id' => $this->currentSemester->id,
+        //     'course_reg_status' => 'waiting',
+        //     'course_reg_updated_by' => 'student',
+        // ]);
         $courseRegistration = StudentCourseRegistration::where([
             'student_id' => $student->id,
             'semester_id' => $this->currentSemester->id,
@@ -100,7 +112,7 @@ class CourseRegistrationController extends Controller
         ])
         ->orderByDesc('id')
         ->first();
-        
+
         if($courseRegistration){
             $courseRegistration->update([
                 'course_reg_status' => $newStatus,
@@ -177,6 +189,7 @@ class CourseRegistrationController extends Controller
             'format' => [210, 297],
             'orientation' => 'P',
           ]);
+        return $pdf->stream();
         return $pdf->download('course_registration_' . $student->number . '.pdf');
     }
 

@@ -55,7 +55,15 @@
             <th style="width: 1cm; border: 1px solid black; padding: 5px;">Compulsory/Elective</th>
             <th style="width: 1cm; border: 1px solid black; padding: 5px;">ECTS</th>
         </tr>
-        @foreach ($student->courses as $course)
+
+        @php
+            $electiveCdvid = $student->curriculumCourses->groupBy('pivot.semester')->first()
+                ->filter(fn($c) => $c->pivot->elective)->pluck('pivot.course_definition_version_id');
+
+            $studentCourses = $student->courses()->with('lecturer')->where('courses.semester_id', app('latestSemester')->id)->where('grades_finalized', false)->get();
+        @endphp
+
+        @foreach ($studentCourses as $course)
             <tr>
                 <td style="width: 1cm; border: 1px solid black; padding: 5px;">{{ $loop->iteration }}</td>
                 <td style="width: 2cm; border: 1px solid black; padding: 5px;">
@@ -78,12 +86,12 @@
                         </span>
                     @endif
                 </td>
-                <td style="width: 1cm; border: 1px solid black; padding: 5px;">{{ $course->is_elective ? 'Elective' : 'Compulsory' }}</td>
+                <td style="width: 1cm; border: 1px solid black; padding: 5px;">{{ $electiveCdvid->contains($course->version_id) ? 'Elective' : 'Compulsory' }}</td>
                 <td style="width: 1cm; border: 1px solid black; padding: 5px;">{{ $course->ects }}</td>
             </tr>
         @endforeach
         <tr>
-            <td colspan="5" style="border: 1px solid black; padding: 5px; text-align: center; font-weight: bold;">Total ECTS: {{ $student->courses->sum('ects') }}</td>
+            <td colspan="5" style="border: 1px solid black; padding: 5px; text-align: center; font-weight: bold;">Total ECTS: {{ $studentCourses->sum('ects') }}</td>
         </tr>
     </tbody>
 </table>
