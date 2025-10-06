@@ -162,7 +162,7 @@ class ExtractExcelGrades extends Command
                     ->where('last_name', $studentData['last_name'])
                     ->first();
 
-                if($student?->id !== $testStudent?->id) $this->error("MISMATCH student {$student->number} and {$testStudent->number}");
+                if($student?->id !== $testStudent?->id) $this->error("MISMATCH student {$studentNumber} and {$testStudent?->number} [{$studentData['first_name']} {$studentData['last_name']}]");
 
                 if($student == null){
                     $this->error("Student not found: {$studentNumber}");
