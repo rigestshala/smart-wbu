@@ -1310,7 +1310,7 @@
                 @endcan
 
 
-
+                @if(false)
                 @can('personnel')
                     @if (auth()->user()->person->hasActiveAppointment)
                     <ul role="list" class="px-2 gap-y-7 pt-8">
@@ -1328,6 +1328,7 @@
                     </ul>
                     @endif
                 @endcan
+                @endif
             </nav>
         </div>
     </div>

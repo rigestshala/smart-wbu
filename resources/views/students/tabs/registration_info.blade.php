@@ -38,15 +38,15 @@
             <div class="w-1/4 font-semibold text-sm h-6 mx-2 my-2.5 text-gray-600">Is Alumni?</div>
             <div class="flex-1 flex flex-col space-x-5 md:flex-row w-3/4 ml-7">
                 <div class="flex items-center">
-                    <input type="radio" value="true" @if(Route::currentRouteName() == 'student.create' ? $admission->graduated_from_beder : $student->graduated_from_beder) checked @endif name="graduated_from_beder" class="w-4 h-4 text-red-800 bg-gray-100 border-gray-300 focus:ring-red-700 __dark:focus:ring-blue-600 __dark:ring-offset-gray-800 focus:ring-2 __dark:bg-gray-700 _dark:border-gray-600">
-                    <label for="graduated_from_beder" class="ml-2 text-sm font-medium text-gray-900 _dark:text-gray-300">Yes</label>
+                    <input type="radio" value="true" @if(Route::currentRouteName() == 'student.create' ? $admission->is_alumni : $student->is_alumni) checked @endif name="is_alumni" class="w-4 h-4 text-red-800 bg-gray-100 border-gray-300 focus:ring-red-700 __dark:focus:ring-blue-600 __dark:ring-offset-gray-800 focus:ring-2 __dark:bg-gray-700 _dark:border-gray-600">
+                    <label for="is_alumni" class="ml-2 text-sm font-medium text-gray-900 _dark:text-gray-300">Yes</label>
                 </div>
                 <div class="flex items-center">
-                    <input type="radio" value="false" @if(Route::currentRouteName() == 'student.create' ? !$admission->graduated_from_beder : !$student->graduated_from_beder) checked @endif name="graduated_from_beder" class="w-4 h-4 text-red-800 bg-gray-100 border-gray-300 focus:ring-red-700 __dark:focus:ring-blue-600 __dark:ring-offset-gray-800 focus:ring-2 __dark:bg-gray-700 _dark:border-gray-600">
-                    <label for="graduated_from_beder" class="ml-2 text-sm font-medium text-gray-900 _dark:text-gray-300">No</label>
+                    <input type="radio" value="false" @if(Route::currentRouteName() == 'student.create' ? !$admission->is_alumni : !$student->is_alumni) checked @endif name="is_alumni" class="w-4 h-4 text-red-800 bg-gray-100 border-gray-300 focus:ring-red-700 __dark:focus:ring-blue-600 __dark:ring-offset-gray-800 focus:ring-2 __dark:bg-gray-700 _dark:border-gray-600">
+                    <label for="is_alumni" class="ml-2 text-sm font-medium text-gray-900 _dark:text-gray-300">No</label>
                 </div>
                 <div class="flex items-center">
-                    @error('graduated_from_beder')
+                    @error('is_alumni')
                         <small class="block font-bold text-red-500">{{ $message }}</small>
                     @enderror
                 </div>

@@ -1,6 +1,26 @@
 <x-layout :title="'Course Registration for ' . $student->fullName ">
 <div x-data="main()">
     {{-- <span x-text="JSON.stringify(hasPermission)"></span> --}}
+
+    <div class="flex p-4 mb-1 text-sm text-green-800 border border-green-300 rounded-lg bg-green-50 _dark:bg-gray-800 _dark:text-green-400 _dark:border-green-800" role="alert">
+        <div>
+        
+    When assisting students who are repeating a course, please be aware of the following:<br/><br/>
+
+    <ul class="list-disc list-inside">
+        <li><strong>R</strong> (Repeat): The student is repeating the course with attendance required. They must attend all classes and complete all standard assessments (assignments, quizzes, exams, etc.).</li>
+        <li><strong>R-ex</strong> (Repeat – Exempt from Attendance): The student is repeating the course but is exempt from attending classes. They are only required to complete:
+            <ul class="pl-6 list-arrow list-inside">
+                <li>- Midterm Exam – 40%</li>
+                <li>- Final Exam – 60%</li>
+            </ul>
+        </li>
+    </ul>
+<br/>
+✅ Ensure the correct repeat type <strong>(R or R-ex)</strong> is selected based on the student’s eligibility and academic record.
+
+</div>
+    </div>
     <template x-if="courseRegistrationStatus == 'approved'">
         <div class="flex p-4 mb-1 text-sm text-green-800 border border-green-300 rounded-lg bg-green-50 _dark:bg-gray-800 _dark:text-green-400 _dark:border-green-800" role="alert">
             @svg('icons/check-solid-circle', 'h-5 w-5 text-green-400 mr-2')
@@ -87,6 +107,7 @@
               <th scope="col" class="hidden px-3 py-3.5 text-left text-sm font-semibold text-gray-900 sm:table-cell">Lecturer</th>
               <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Ects</th>
               <th scope="col" class="hidden px-3 py-3.5 text-left text-sm font-semibold text-gray-900 lg:table-cell">Credit</th>
+              <th scope="col" class="hidden px-3 py-3.5 text-left text-sm font-semibold text-gray-900 lg:table-cell">Repeat</th>
               <th scope="col" class="relative py-3.5 pl-3 pr-4 sm:pr-6">
                 <span class="sr-only">Edit</span>
               </th>
@@ -110,6 +131,14 @@
                     <td class="hidden px-3 py-4 text-sm text-gray-500 sm:table-cell" x-text="course.lecturer.first_name +' '+ course.lecturer.last_name +', ' + course.lecturer.title"></td>
                     <td class="px-3 py-4 text-sm text-gray-500" x-text="course.ects"></td>
                     <td class="hidden px-3 py-4 text-sm text-gray-500 lg:table-cell" x-text="course.credit"></td>
+                    <td>
+                        <select class="mt-1 xl:max-w-xl block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md"
+                            x-bind:value="studentCourseRegistrationInstances.find(instance => instance.course_id == course.id).repeat_type" x-on:change="updateCourseRepeatType(course, $event)">
+                            <option value="">-</option>
+                            <option value="repeat">R</option>
+                            <option value="repeat-exempt">R-ex</option>
+                        </select>
+                    </td>
                     <td class="py-2 pl-3 pr-4 text-right text-sm font-medium sm:pr-6">
                         <template x-if="courseRegistrationStatus != 'waiting'">
                             <button disabled class="text-gray-400 p-0.5">
@@ -133,6 +162,7 @@
 function main(){
     return{
        courses: {{ Js::from($courses) }},
+       studentCourseRegistrationInstances: {{ Js::from($studentCourseRegistrationInstances) }},
        studentCourses: {{ Js::from($studentCourses) }},
        hasPermission: {{ Js::from($hasPermission) }},
        courseRegistrationStatus: {{ Js::from($courseRegistrationStatus) }},
@@ -146,6 +176,28 @@ function main(){
         },
        get selectedCourse(){
             return this.courses.find(course => course.id == this.selectedCourseId);
+       },
+       updateCourseRepeatType(course, event) {
+            axios.post(`/advisor/course_registration/{{ $student->number }}/${course.id}/update_course_repeat_type`, {
+                repeat_type: event.target.value,
+            })
+            .then(response => {
+                this.studentCourses = response.data.studentCourses;
+                this.studentCourseRegistrationInstances = response.data.studentCourseRegistrationInstances;
+                this.updateTotalEcts();
+                Swal.fire({
+                    toast: true,
+                    position: 'top-end',
+                    timer: 2000,
+                    timerProgressBar: true,
+                    showConfirmButton: false,
+                    title: response.data.title,
+                    icon: response.data.type,
+                })
+            })
+            .catch(error => {
+                console.error(error);
+            });
        },
        addCourse() {
             if (this.studentCourses.find(course => course.version_id == this.selectedCourse.version_id)) {
@@ -173,10 +225,11 @@ function main(){
                     });
                 } else {
                     axios.post("/advisor/course_registration/{{ $student->number }}/store_course", {
-                        course_id: this.selectedCourseId
+                        course_id: this.selectedCourseId,
                     })
                     .then(response => {
                         this.studentCourses = response.data.studentCourses;
+                        this.studentCourseRegistrationInstances = response.data.studentCourseRegistrationInstances;
                         this.updateTotalEcts();
                         Swal.fire({
                             toast: true,
@@ -199,6 +252,7 @@ function main(){
             axios.delete(`/advisor/course_registration/{{ $student->number }}/${id}`)
             .then(response => {
                 this.studentCourses = response.data.studentCourses,
+                this.studentCourseRegistrationInstances = response.data.studentCourseRegistrationInstances,
                 this.updateTotalEcts();
                 Swal.fire({
                     toast: true,
@@ -234,6 +288,9 @@ function main(){
                     this.hasPermission = false,
                     this.courseRegistrationStatus = status;
                     this.studentMessage = null;
+                    this.studentCourses = response.data.studentCourses,
+                    this.studentCourseRegistrationInstances = response.data.studentCourseRegistrationInstances,
+                    this.updateTotalEcts();
                     Swal.fire({
                         position: 'center',
                         timer: 2000,

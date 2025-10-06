@@ -37,8 +37,22 @@ class CourseRegistrationController extends Controller
             return view('students.course_registrations.index', compact('alertMessages'));
         }
 
-        $courseVersionIds = $this->student->curriculumCourses->pluck('id');
+        
+        $courseVersionIds = $this->student->curriculumCourses->where('pivot.semester', '<', ($this->student->currentClass * 2) + 1)->pluck('id');
         $courses = app('currentSemester')->courses()->whereIn('version_id', $courseVersionIds)->get();
+              
+        // $currentClass = $this->student->currentClass;
+
+        // $courses = $this->currentSemester->courses()->whereIn('version_id', $courseVersionIds)->get();
+
+        // $semesterCourses = $this->student->curriculumCourses->sortBy('code')->where('semester', '<=', $currentClass * 2);
+        // dd($semesterCourses);
+
+        // $courses = $courses->filter(function ($course) use ($semesterCourses) {
+        //     return $course->class == $getStudentCurrentClass;
+        // });
+
+        // $studentCourses = $this->getStudentCourses($student);
 
         $studentCourses = $this->getStudentCourses();
 

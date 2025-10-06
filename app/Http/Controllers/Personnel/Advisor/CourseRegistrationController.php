@@ -29,7 +29,8 @@ class CourseRegistrationController extends Controller
 
     public function show(Student $student){
 
-        $courseVersionIds = $student->curriculumCourses->pluck('id');
+        // $courseVersionIds = $student->curriculumCourses->pluck('id');
+        $courseVersionIds = $student->curriculumCourses->where('pivot.semester', '<', ($student->currentClass * 2) + 1)->pluck('id');
         $courses = $this->currentSemester->courses()->whereIn('version_id', $courseVersionIds)->get();
 
         $studentCourses = $this->getStudentCourses($student);
@@ -52,7 +53,9 @@ class CourseRegistrationController extends Controller
         $studentMessage = $courseRegistration?->studentMessage;
         // dd($studentMessage);
 
-        return view('personnel.advisor.course_registrations.show', compact('courses', 'studentCourses', 'hasPermission', 'student', 'courseRegistrationStatus', 'studentMessage', 'totalEcts'));
+        $studentCourseRegistrationInstances = \DB::table('student_courses')->where('student_id', $student->id)->where('semester_id', $this->currentSemester->id)->get();
+
+        return view('personnel.advisor.course_registrations.show', compact('courses', 'studentCourses', 'hasPermission', 'student', 'courseRegistrationStatus', 'studentMessage', 'totalEcts', 'studentCourseRegistrationInstances'));
 
     }
 
@@ -114,10 +117,32 @@ class CourseRegistrationController extends Controller
             return response()->json(['type' => 'error', 'title' => 'Course registration not found!']);
         }
          
-        return response()->json(['type' => 'success', 'title' => 'Successfully submited!','studentCourses' => $this->getStudentCourses($student)]);
+        $studentCourseRegistrationInstances = \DB::table('student_courses')->where('student_id', $student->id)->where('semester_id', $this->currentSemester->id)->get();
+
+        return response()->json(['type' => 'success', 'title' => 'Successfully submited!','studentCourses' => $this->getStudentCourses($student), 'studentCourseRegistrationInstances' => $studentCourseRegistrationInstances]);
    }
 
+   public function updateCourseRepeatType(Request $request, Student $student, Course $course)
+   {
+        $hasPermission = $this->checkForPermission($student);
 
+        if(!$hasPermission){
+            return response()->json(['type' => 'error', 'title' => 'Action Denied!']);
+        }
+        
+
+        \DB::table('student_courses')
+            ->where('student_id', $student->id)
+            ->where('semester_id', $this->currentSemester->id)
+            ->where('course_id', $course->id)
+            ->update([
+                'repeat_type' => $request->input('repeat_type'),
+            ]);
+
+        $studentCourseRegistrationInstances = \DB::table('student_courses')->where('student_id', $student->id)->where('semester_id', $this->currentSemester->id)->get();
+
+        return response()->json(['type' => 'success', 'title' => 'Successfully updated!','studentCourses' => $this->getStudentCourses($student), 'studentCourseRegistrationInstances' => $studentCourseRegistrationInstances]);
+   }
 
    public function destroy(Student $student, Course $course)
    {
@@ -129,7 +154,9 @@ class CourseRegistrationController extends Controller
 
         StudentCourse::where('course_id', $course->id)->where('student_id', $student->id,)->delete();
 
-        return response()->json(['type' => 'success', 'title' => 'Successfully deleted!', 'studentCourses' => $this->getStudentCourses($student)]);
+        $studentCourseRegistrationInstances = \DB::table('student_courses')->where('student_id', $student->id)->where('semester_id', $this->currentSemester->id)->get();
+
+        return response()->json(['type' => 'success', 'title' => 'Successfully deleted!', 'studentCourses' => $this->getStudentCourses($student), 'studentCourseRegistrationInstances' => $studentCourseRegistrationInstances]);
    }
 
     private function getStudentCourses($student)
