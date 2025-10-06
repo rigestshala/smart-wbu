@@ -524,6 +524,7 @@ class Student extends Model
             return $courseDefinitionVersionSemesters[$courseId] ?? 0; // TODO: watch this carefully
         });
 
+
         return $allAttendedSemesters->max();
     }
 
@@ -539,12 +540,17 @@ class Student extends Model
             return 0;
         }
 
+        $semesters = $this->semesterCount;
+
+        $class = (int) ceil($semesters / 2);
+
+
         $transcript = (new \App\Services\WBU\TranscriptManager)->getTranscript($this);
 
         $transcriptTotals = $transcript->getTranscriptTotals();
         $ectsCompleted = $transcriptTotals['overall_ects_comp'];
 
-        $class = (int) ceil($ectsCompleted / 30);
+        // $class = (int) ceil($ectsCompleted / 60);
 
         // print($class . "\n");
         if(str_contains($this->studyProgram->name, "Integ")){
@@ -555,15 +561,13 @@ class Student extends Model
                 $class = $class - 1;
             }
         }
-        
+
+
+
         // print_r($transcriptTotals);
-        
 
-        // $semesters = $this->semesterCount;
 
-        // $class = (int) ceil($semesters / 2);
-
-        return $class;
+        return max($class, 1);
     }
 
 
