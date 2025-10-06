@@ -157,6 +157,13 @@ class ExtractExcelGrades extends Command
                 $studentNumber = $studentData['student_id'];
                 $student = \App\Models\Student::where('number', $studentNumber)->first();
 
+                $testStudent = \App\Models\Student::query()
+                    ->where('first_name', $studentData['first_name'])
+                    ->where('last_name', $studentData['last_name'])
+                    ->first();
+
+                if($student->id !== $testStudent->id) $this->error("MISMATCH student {$student->number} and {$testStudent->number}");
+
                 if($student == null){
                     $this->error("Student not found: {$studentNumber}");
 
@@ -166,6 +173,7 @@ class ExtractExcelGrades extends Command
                         ->where('first_name', $studentData['first_name'])
                         ->where('last_name', $studentData['last_name'])
                         ->first();
+
 
                     if($student) {
                         $student->number = $studentNumber;
