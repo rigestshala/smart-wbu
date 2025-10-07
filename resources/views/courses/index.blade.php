@@ -15,12 +15,17 @@
     <template x-for="(course, index) in courses">
       <li class="col-span-1 flex shadow rounded-md">
         <div x-bind:style="'background-color: '+colors[index]" class="flex-shrink-0 flex items-center justify-center w-24 text-white text-sm font-medium rounded-l-md" x-text="course.code + ' - ' + course.section_order"></div>
-        <div class="flex-1 flex items-center justify-between border-t border-r border-b border-gray-200 bg-white rounded-r-md overflow-visible">
-          <div class="flex-1 px-4 py-2 text-sm overflow-visible truncate">
-            <a :href="`/course/${course.id}/syllabus`" class="text-gray-900 font-medium hover:text-gray-600" x-text="course.name.length > 20 ? course.name.substr(0, 20) + '...' : course.translatedName"></a>
-            <p class="text-gray-500" x-text="(course.approvedStudents?.length || 0) +' {{ __('Students') }}'"></p>
+        <div class="p-2 flex-1 flex flex-col items-center justify-between border-t border-r border-b border-gray-200 bg-white rounded-r-md overflow-visible">
+          <div class="flex-1 px-2 py-2 text-sm overflow-visible truncate flex justify-between w-full">
+            <button :href="`/course/${course.id}/syllabus`" class="text-gray-900 text-lg font-medium hover:text-gray-600" x-text="course.name.length > 20 ? course.name.substr(0, 20) + '...' : course.translatedName"></button>
+            <p class="text-gray-500 self-start" x-text="(course.approvedStudents?.length || 0) +' {{ __('Students') }}'"></p>
           </div>
-          <div class="flex-shrink-0 pr-2">
+          <div class="flex w-full justify-between">
+            <a target="_blank" :href="`/course/${course.id}/attendance-list`" class="w-full text-center text-sm text-gray-900 font-medium hover:text-gray-600 px-2 py-1 border border-gray-200 rounded hover:cursor-pointer hover:bg-gray-100 bg-sky-50">{{ __('Print Attendance List') }}</a>
+          </div>
+          {{--
+            
+            <div class="flex-shrink-0 pr-2">
             <div class="relative inline-block text-left overflow-visible">
               <button @click="toggleDropdown(index)" type="button" class="z-10 w-8 h-8 bg-white inline-flex items-center justify-center text-gray-400 rounded-full bg-transparent hover:text-gray-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
                 <span class="sr-only">Open options</span>
@@ -47,6 +52,7 @@
                 </div>
               </div>
           </div>
+          --}}
         </div>
       </li>
     </template>

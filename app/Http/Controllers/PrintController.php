@@ -183,7 +183,7 @@ class PrintController extends Controller
 
     public function combinedCourseAttendanceList(Course $course)
     {
-        App::setLocale('sq');
+        // App::setLocale('sq');
 
         $department = $course->department;
 
@@ -241,6 +241,7 @@ class PrintController extends Controller
             ['format' => 'A4-P', 'margin_top' => 20, 'margin_bottom' => 20]
         );
 
+        return $mpdf->download($course->code . '_attendance_list.pdf');
         return $mpdf->stream();
     }
 
