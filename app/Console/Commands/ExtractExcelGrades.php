@@ -43,21 +43,21 @@ class ExtractExcelGrades extends Command
 
         foreach ($files as $file) {
 
-            if($file == '/Users/rshala/Desktop/NOTATv2/Notat 2022-2023/NOTAT_Ba_PIND_2022-2023.xlsx') {
-                continue;
-            }
-            if($file == '/Users/rshala/Desktop/NOTATv2/Notat 2022-2023/NOTAT_Master_2022-2023.xlsx'){
-                continue;
-            }
-            if($file == '/Users/rshala/Desktop/NOTATv2/Notat 2023-2024/NOTAT_Medicine_2023-2024.xlsx') {
-                continue;
-            }
-            if($file == '/Users/rshala/Desktop/NOTATv2/Notat 2023-2024/NOTAT_Master_2023-2024.xlsx') {
-                continue;
-            }
-            if($file == '/Users/rshala/Desktop/NOTATv2/Notat 2023-2024/NOTAT_Ba_PIND_2023-2024.xlsx') {
-                continue;
-            }
+            // if($file == '/Users/rshala/Desktop/NOTATv2/Notat 2022-2023/NOTAT_Ba_PIND_2022-2023.xlsx') {
+            //     continue;
+            // }
+            // if($file == '/Users/rshala/Desktop/NOTATv2/Notat 2022-2023/NOTAT_Master_2022-2023.xlsx'){
+            //     continue;
+            // }
+            // if($file == '/Users/rshala/Desktop/NOTATv2/Notat 2023-2024/NOTAT_Medicine_2023-2024.xlsx') {
+            //     continue;
+            // }
+            // if($file == '/Users/rshala/Desktop/NOTATv2/Notat 2023-2024/NOTAT_Master_2023-2024.xlsx') {
+            //     continue;
+            // }
+            // if($file == '/Users/rshala/Desktop/NOTATv2/Notat 2023-2024/NOTAT_Ba_PIND_2023-2024.xlsx') {
+            //     continue;
+            // }
 
 
             // if($file == '/Users/rshala/Desktop/NOTAT/Notat 2022-2023/NOTAT_Ba_PIND_2022-2023.xlsx') {
@@ -83,6 +83,8 @@ class ExtractExcelGrades extends Command
             $programs = [];
             $gradeMap = collect(config('evaluation.wbu.current.default.normal'));
 
+            $currentYear = null;
+
             foreach ($spreadsheet->getSheetNames() as $sheetName) {
 
                 $sheet = $spreadsheet->getSheetByName($sheetName);
@@ -101,6 +103,7 @@ class ExtractExcelGrades extends Command
                 $endRow = $highestRow;
         
                 $students = [];
+
         
                 for ($row = $startRow; $row <= $highestRow; $row++) {
                     $studentId = trim((string) $sheet->getCell("B$row")->getValue());
@@ -118,6 +121,8 @@ class ExtractExcelGrades extends Command
                 for ($colIndex = $startCol; $colIndex <= $endCol; $colIndex += 2) {
                     $col = Coordinate::stringFromColumnIndex($colIndex);
         
+                    $currentYear = $sheet->getCell($col . "1")->getValue() ?? $currentYear;
+
                     $courseCode = trim((string) $sheet->getCell($col . "3")->getValue());
                     $courseName = trim((string) $sheet->getCell($col . "4")->getValue());
                     $ects = (int) $sheet->getCell($col . "5")->getValue();
@@ -143,6 +148,7 @@ class ExtractExcelGrades extends Command
                             'ects' => $ects,
                             'grade' => $grade,
                             'lettergrade' => $letterGrade,
+                            'year' => $currentYear,
                         ];
                     }            
                 }
@@ -216,41 +222,61 @@ class ExtractExcelGrades extends Command
                     // $grade['grade'] = $g['overten'];
                     // $grade['gpa'] = $g['overfour'];
                     // $grade['lettergrade'] = $grade['letter'];
+                    $_year = $grade['year'];
+                    if(strpos($grade['year'], '2022-') !== false) {
+                        $_year = \App\Models\AcademicYear::firstWhere('name', '2022-2023');
+                    }
+                    if(strpos($grade['year'], '2023-') !== false) {
+                        $_year = \App\Models\AcademicYear::firstWhere('name', '2023-2024');
+                    }
+                    if(strpos($grade['year'], '2024-') !== false) {
+                        $_year = \App\Models\AcademicYear::firstWhere('name', '2024-2025');
+                    }   
+                    if(strpos($grade['year'], '2025-') !== false) {
+                        $_year = \App\Models\AcademicYear::firstWhere('name', '2025-2026');
+                    }
+
+
+                    $examSession = $_year->semesters()->first();
+
 
                     \App\Models\StudentFinalGrade::updateOrCreate(
                         [
                             'student_id' => $student->id,
                             'course_id' => $course->id,
-                            'exam_session_id' => 1,
                         ],
                         [
                         'student_id' => $student->id,
                         'course_id' => $course->id,
-                        'exam_session_id' => 1,
+                        'exam_session_id' => $examSession->id,
                         'course_type' => 'normal',
                         'grade_type' => true, // $g['grade_type'],
                         'grade_point' => ((float) $g['min_point']),
                         'grade_letter' => $g['letter'],
                         'grade_over_four' => $g['overfour'],
                         'grade_over_ten' => $g['overten'],
+                        'deleted_at' => now(),
                         'is_na' => false, // TODO: work on this
                     ]);
 
                     \App\Models\StudentCourse::updateOrCreate(
                         [
                             'student_id' => $student->id,
-                            'semester_id' => 1,
+                            'semester_id' => $examSession->id,
                             'course_id' => $course->id,
                         ],
                         [
                             'student_id' => $student->id,
-                            'semester_id' => 1,
+                            'semester_id' => $examSession->id,
                             'course_id' => $course->id,
                             'is_editable' => false,
                         ]
                     );
                 }
             });
+
+            $spreadsheet->disconnectWorksheets();
+            unset($spreadsheet);
         }
         
 
