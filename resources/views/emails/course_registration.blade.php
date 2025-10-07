@@ -76,7 +76,7 @@
             @foreach ($studentCourses as $course)
                 <tr>
                     <td style="border: 1px solid black; padding: 5px; text-align: center;">{{ $loop->iteration }}</td>
-                    <td style="border: 1px solid black; padding: 5px;">{{ $course->code }} - ver {{ $course->version_id }}</td>
+                    <td style="border: 1px solid black; padding: 5px;">{{ $course->code }}</td>
                     <td style="border: 1px solid black; padding: 5px;">
                         {{ $course->name_en }}
                         @php
