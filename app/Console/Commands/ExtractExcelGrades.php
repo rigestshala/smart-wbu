@@ -244,6 +244,7 @@ class ExtractExcelGrades extends Command
                         [
                             'student_id' => $student->id,
                             'course_id' => $course->id,
+                            'exam_session_id' => $examSession->id,
                         ],
                         [
                         'student_id' => $student->id,
