@@ -15,3 +15,5 @@ yarn-error.log
 /.vscode
 /storage/google/token.json
 /docker/_data/**/*
+docker/backups/*.sql
+public/smart.tar
