@@ -7,11 +7,11 @@
                 <h1 class="text-xl font-semibold leading-6 text-gray-900">{{ $course->code }}-{{ $course->section_order }} {{ $course->translated_name }} {{ __('Evaluation') }}</h1>
                 <template x-if="!courseIsLocked">
                     <div>
-                        <p class="mt-1 mb-2 text-sm text-gray-700">Pas finalizimit nuk do të mund ta ndryshoni pa ndërhyrjen e IT.</p>
+                        <p class="mt-1 mb-2 text-sm text-gray-700">After submitting, you cannot make any further changes.</p>
                     </div>
                 </template>
                 <template x-if="courseIsLocked">
-                    <p class="mb-1 text-sm text-gray-700">Ky seksion eshte finalizuar dhe nuk mund te kryen ndryshime.</p>
+                    <p class="mb-1 text-sm text-gray-700">This section has been submitted and you cannot make changes.</p>
                 </template>
             </div>
             <div class="mt-4 sm:ml-16 sm:mt-0 sm:flex-none">
@@ -52,6 +52,65 @@
     </form>
     @section('scripts')
         <script>
+            const evaluationComponents = {
+                        'participation': {
+                            label: 'Participation - Pjesëmarrja',
+                            maxQuantity: 1,
+                            percentage: 0,
+                        },
+                        'assignments': {
+                            label: 'Assignments - Detyrat',
+                            maxQuantity: 1,
+                            percentage: 0,
+                        },
+                        'seminars_grade': {
+                            label: 'Seminars Grade - Nota e Seminareve',
+                            maxQuantity: 1,
+                            percentage: 0,
+                        },
+                        'project': {
+                            label: 'Project - Projekt',
+                            maxQuantity: 20,
+                            percentage: 0,
+                        },
+                        'labs': {
+                            label: 'Labs - Laborator',
+                            maxQuantity: 1,
+                            percentage: 0,
+                        },
+                        'practical_assignment': {
+                            label: 'Practical Assignment - Detyrë Praktike',
+                            maxQuantity: 20,
+                            percentage: 0,
+                        },
+                        'presentation': {
+                            label: 'Presentation - Prezantim',
+                            maxQuantity: 20,
+                            percentage: 0,
+                        },
+                        'quiz': {
+                            label: 'Quiz - Kuiz',
+                            maxQuantity: 20,
+                            percentage: 0,
+                        },
+                        'midterm': {
+                            label: 'Mid Term - Provimi i Ndërmjetëm',
+                            maxQuantity: 1,
+                            percentage: 0,
+                        },
+                        'final_exam': {
+                            label: 'Final Exam - Provimi Përfundimtar',
+                            maxQuantity: 1,
+                            percentage: 0,
+                        },
+                        'other': {
+                            label: 'Other - Tjetër',
+                            maxQuantity: 20,
+                            percentage: 0,
+                        },
+                    };
+
+            /*
             class EvaluationItem
             {
                 constructor(quantity = 0, percentage = 0)
@@ -90,12 +149,17 @@
             {
                 constructor( course, courseIsThesis )
                 {
-                    this.midterm = new EvaluationItem(course.midterm_count, course.midterm_percent);
-                    this.quiz = new EvaluationItem(course.quiz_count, course.quiz_percent);
-                    this.project = new EvaluationItem(course.project_count, course.project_percent);
-                    this.term_project = new EvaluationItem(course.term_project_count, course.term_project_percent);
-                    this.lab = new EvaluationItem(course.lab_count, course.lab_percent);
-                    this.class_participation = new EvaluationItem(course.attendance_count, course.attendance_percent);
+
+                    // foreach(evaluationComponents as $key => $value){
+                    //     this[$key] = new EvaluationItem(course[$key.'_count'], course[$key.'_percent']);
+                    // }
+
+                    // this.midterm = new EvaluationItem(course.midterm_count, course.midterm_percent);
+                    // this.quiz = new EvaluationItem(course.quiz_count, course.quiz_percent);
+                    // this.project = new EvaluationItem(course.project_count, course.project_percent);
+                    // this.term_project = new EvaluationItem(course.term_project_count, course.term_project_percent);
+                    // this.lab = new EvaluationItem(course.lab_count, course.lab_percent);
+                    // this.class_participation = new EvaluationItem(course.attendance_count, course.attendance_percent);
                 }
 
                 get total()
@@ -145,6 +209,8 @@
                     return this.roundedTotalHours == {{ Js::from($course->ects) }}
                 }
             }
+
+            */
             function init(data){
                 // console.log(Number(3.00));
                 if(data.courseIsLocked){
@@ -158,8 +224,8 @@
                         });
                     })   
                 }
-                data.evaluation = new Evaluation( data.course )
-                data.workload = new Workload(data.course)
+                // data.evaluation = new Evaluation( data.course )
+                // data.workload = new Workload(data.course)
 
                 Alpine.effect(() => {
                     if(data.evaluation === null) return
@@ -202,6 +268,7 @@
                         }
                         })
                     },
+                    evaluationComponents,
                     @php
                         $evaluationDataColumns = [
                             'midterm_count',
@@ -240,7 +307,8 @@
                     workload: null,
                     hasErrors()
                     {
-                        return !(this.evaluation.isValid() && this.workload.isValid())
+                        return !this.evaluation.isValid()
+                        // return !(this.evaluation.isValid() && this.workload.isValid())
                     }
                 }
             }

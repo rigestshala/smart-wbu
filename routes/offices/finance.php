@@ -28,3 +28,4 @@ Route::post('finance/student/{student}/update-scholarship', [FinanceController::
 Route::post('finance/student/{student}/suspend', [FinanceController::class, 'suspendStudent'])->name('finance.student.suspend');
 Route::post('finance/students', [FinanceController::class, 'students'])->name('finance.search.students');
 Route::get('finance/student/{student}/transcript', [FinanceController::class, 'studentTranscript'])->name('finance.student.transcript');
+Route::get('finance/student/{student}/transcript/special', [FinanceController::class, 'studentSpecialTranscript'])->name('finance.student.transcript.special');

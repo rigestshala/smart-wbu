@@ -5,9 +5,6 @@
         <h1 class="text-xl font-semibold text-gray-900">Semester Courses</h1>
         <p class="text-sm text-gray-700">All semester courses in your department.</p>
       </div>
-      {{-- <div class="mt-4 sm:mt-0 sm:ml-16 sm:flex-none">
-        <a href="#" class="inline-flex items-center justify-center rounded-md border border-transparent bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 sm:w-auto">Grade Statistics</a>
-      </div> --}}
     </div>
     <div class="mt-2 overflow-hidden overflow-x-auto shadow ring-1 ring-black ring-opacity-5 sm:-mx-6 md:mx-0 md:rounded-lg">
       <table class="min-w-full divide-y divide-gray-300">
@@ -21,9 +18,6 @@
             <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Syllabus</th>
             <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Evaluation</th>
             <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Status</th>
-            {{-- <th scope="col" class="hidden relative py-3.5 pl-3 pr-4 sm:pr-6 sm:table-cell">
-              <span class="sr-only">Edit</span>
-            </th> --}}
           </tr>
         </thead>
         <tbody class="divide-y divide-gray-200 bg-white">

@@ -206,7 +206,9 @@ class CourseAddDropController extends Controller
 
     private function getStudentCourses()
     {
-        return $this->student->courses()->with('lecturer')->where('grades_finalized', false)->get();
+        return $this->student->courses()->with('lecturer')
+            ->where('courses.semester_id', app('currentSemester')->id)
+            ->where('grades_finalized', false)->get();
     }
 
     private function checkForPermission()

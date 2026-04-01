@@ -66,9 +66,91 @@ class PrintController extends Controller
 
         $fileName = $student->fullname . ' - Certificate.pdf';
 
-        $mpdf = Pdf::loadView('print.student_affairs.student_certificate', compact('student', 'fileName'));
+        $currentClass = $student->currentClass;
 
-        return $mpdf->download($fileName);
+        $studyCycle = $student->studyProgram->qualification_level;
+
+        if($locale === 'sq') {
+            switch($studyCycle) {
+                case 'First Cycle':
+                    $studyCycle = 'ciklit të parë';
+                    break;
+                case 'Second Cycle':
+                    $studyCycle = 'ciklit të dytë';
+                    break;
+                case 'Integrated Second Cycle':
+                    $studyCycle = 'e integruar të ciklit të dytë';
+                    break;
+            }
+            switch($currentClass) {
+                case '1':
+                    $currentClass = 'parë';
+                    break;
+                case '2':
+                    $currentClass = 'dytë';
+                    break;
+                case '3':
+                    $currentClass = 'tretë';
+                    break;
+                case '4':
+                    $currentClass = 'katërt';
+                    break;
+                case '5':
+                    $currentClass = 'pestë';
+                    break;
+                case '6':
+                    $currentClass = 'gjashtë';
+                    break;
+                case '7':
+                    $currentClass = 'VII';
+                    break;
+            }
+        }
+        else {
+            switch($studyCycle) {
+                case 'First Cycle':
+                    $studyCycle = 'first cycle';
+                    break;
+                case 'Second Cycle':
+                    $studyCycle = 'second cycle';
+                    break;
+            }
+            switch($currentClass) {
+                case '1':
+                    $currentClass = 'first';
+                    break;
+                case '2':
+                    $currentClass = 'second';
+                    break;
+                case '3':
+                    $currentClass = 'third';
+                    break;
+                case '4':
+                    $currentClass = 'fourth';
+                    break;
+                case '5':
+                    $currentClass = 'fifth';
+                    break;
+                case '6':
+                    $currentClass = 'sixth';
+                    break;
+                case '7':
+                    $currentClass = 'seventh';
+                    break;
+            }
+        }
+
+        $mpdf = Pdf::loadView('print.student_affairs.student_certificate', compact('student', 'fileName', 'currentClass', 'studyCycle'),  [
+            'format' => 'A4',
+            'margin_top' => 25, //distance in mm from top of page to start of text (ignoring any headers)
+            'margin_left' => 15,
+            'margin_right' => 15, 
+            'margin_header' => 5, //distance in mm from top of page to start of header
+            'margin_footer' => 5, //distance in mm from bottom of page to bottom of footer
+        ]);
+
+        return $mpdf->stream($fileName);
+        // return $mpdf->download($fileName);
     }
 
     public function studentCourseDesc(Student $student, $locale = 'en')
@@ -90,7 +172,7 @@ class PrintController extends Controller
 
     public function progressReport(Student $student)
     {
-        $url = 'https://bis.beder.edu.al/transcript-info-json?code=12jkdfioay8199epdjdsnufvdoiafu8wehugbncoi91r0913uyr09jIDAKJSHFlksdfjias892u31j9eo2idisklhfo819uedqincohd&student_no=' . $student->number;
+        $url = '' . $student->number;
 
         $client = new Client();
         $response = $client->get($url);
@@ -122,11 +204,11 @@ class PrintController extends Controller
         return $mpdf->stream($fileName);
     }
 
-    public function courseSyllabus($locale, ?StudyProgram $studyProgram, Course $course)
+    public function courseSyllabus(?StudyProgram $studyProgram, Course $course, $locale = 'en')
     {
         App::setLocale($locale);
     
-        if ($studyProgram) {
+        if ($studyProgram && false) {
             // Logic when studyProgram is provided
             $courseInCurricula = $studyProgram->curricula->courses
                 ->where('pivot.course_definition_version_id', $course->version_id)
@@ -137,11 +219,13 @@ class PrintController extends Controller
             // Logic when studyProgram is not provided
             $courseType = $course->type ?? 'N/A';
         }
-    
+
+        $studyPrograms = $course->version->curriculaVersions->map(fn($cv) => $cv->studyProgram)->filter();
+
         $fileName = strtolower($course->code . '_syllabus.pdf');
         $fileName = str_replace(' ', '_', $fileName);
     
-        $pdf = Pdf::loadView('print.courses.syllabus', compact('course', 'fileName', 'courseType'));
+        $pdf = Pdf::loadView('print.courses.syllabus', compact('course', 'fileName', 'courseType', 'studyPrograms'));
     
         return $pdf->stream($fileName);
     }
@@ -149,36 +233,94 @@ class PrintController extends Controller
 
     public function courseAttendanceList(Course $course, $docType)
     {
-        App::setLocale('sq');
+        App::setLocale('en');
 
-        $department = $course->department;
+        $curriculaDefinitionVersionCourses = \DB::table('curricula_definition_version_courses')
+            ->where('course_definition_version_id', $course->version_id)
+            ->pluck('curricula_definition_version_id');
+        
+        $studyPrograms = \DB::table('curricula_definition_versions')
+            ->whereIn('id', $curriculaDefinitionVersionCourses)
+            ->pluck('study_program_id')
+            ->sort();
 
-        $facultyName = $department->faculty->name;
+        $studyProgram = \App\Models\StudyProgram::find($studyPrograms->first());
+        $department = $studyProgram?->department;
+        $faculty = $department?->faculty;
+        // $semester = app('currentSemester');
+        $semester = $course->semester;
+        $academicYear = $semester->academicYear;
 
-        $departmentName = $department->name;
+        // $hourCount = ($docType === 'seminar') ? $course->seminar_hour_per_week : (($docType === 'lab') ? $course->lab_hour_per_week : $course->lecture_hour_per_week);
+        $hourCount = 0;
 
-        $semester = app('currentSemester');
-
-        $semesterName = $semester->name;
-
-        $academicYear = $semester->academicYear->name;
-
-        $hourCount = ($docType === 'seminar') ? $course->seminar_hour_per_week : (($docType === 'lab') ? $course->lab_hour_per_week : $course->lecture_hour_per_week);
+        if($docType === 'lecture') {
+            $hourCount = $course->lecture_hour_per_week;
+        } elseif($docType === 'seminar') {
+            $hourCount = $course->seminar_hour_per_week;
+        } elseif($docType === 'lab') {
+            $hourCount = $course->lab_hour_per_week;
+        } elseif($docType === 'practice') {
+            $hourCount = $course->practice_hour_per_week;
+        }
 
         $mpdf = Pdf::loadView(
             'print.courses.attendance_list',
             compact(
                 'course',
-                'facultyName',
-                'departmentName',
-                'semesterName',
+                'studyProgram',
+                'department',
+                'faculty',
+                'semester',
                 'academicYear',
                 'docType',
                 'hourCount'
-            )
+            ),
+            ['format' => 'A4-P', 'margin_top' => 20, 'margin_bottom' => 20, 'orientation' => 'landscape']
         );
 
-        return $mpdf->stream();
+        // return $mpdf->stream();
+        return $mpdf->download($course->code . '_attendance_list.pdf');
+    }
+
+    public function courseAttendanceSingle(Course $course)
+    {
+        App::setLocale('en');
+
+        $curriculaDefinitionVersionCourses = \DB::table('curricula_definition_version_courses')
+            ->where('course_definition_version_id', $course->version_id)
+            ->pluck('curricula_definition_version_id');
+        
+        $studyPrograms = \DB::table('curricula_definition_versions')
+            ->whereIn('id', $curriculaDefinitionVersionCourses)
+            ->pluck('study_program_id')
+            ->sort();
+
+        $studyProgram = \App\Models\StudyProgram::find($studyPrograms->first());
+        $department = $studyProgram?->department;
+        $faculty = $department?->faculty;
+        // $semester = app('currentSemester');
+        $semester = $course->semester;
+        $academicYear = $semester->academicYear;
+
+        $hourCount = 1;
+
+        $mpdf = Pdf::loadView(
+            'print.courses.attendance_list_single',
+            compact(
+                'course',
+                'studyProgram',
+                'department',
+                'faculty',
+                'semester',
+                'academicYear',
+                'hourCount'
+            ),
+            ['format' => 'A4-P', 'margin_top' => 20, 'margin_bottom' => 20, 'orientation' => 'landscape']
+        );
+
+        // return $mpdf->stream();
+        return $mpdf->download($course->code . '_attendance_single.pdf');
     }
 
     public function combinedCourseAttendanceList(Course $course)
@@ -191,7 +333,8 @@ class PrintController extends Controller
 
         $departmentName = $department->name;
 
-        $semester = app('currentSemester');
+        // $semester = app('currentSemester');
+        $semester = $course->semester;
 
         $semesterName = $semester->name;
 
@@ -224,6 +367,13 @@ class PrintController extends Controller
                 'hours' => ceil($course->lab_hour_per_week),
             ];
         }
+        if ($course->practice_hour_per_week > 0) {
+            $hourTypes[] = [
+                'name' => $course->practice_hour_per_week > 1 ? 'praktike' : 'praktike',
+                'name_en' => $course->practice_hour_per_week > 1 ? 'practices' : 'practice',
+                'hours' => ceil($course->practice_hour_per_week),
+            ];
+        }
     
         $hourCount = array_sum(array_column($hourTypes, 'hours'));
 
@@ -241,33 +391,50 @@ class PrintController extends Controller
             ['format' => 'A4-P', 'margin_top' => 20, 'margin_bottom' => 20]
         );
 
+        // return $mpdf->stream();
         return $mpdf->download($course->code . '_attendance_list.pdf');
-        return $mpdf->stream();
     }
 
-    public function examAttendanceList(Course $course, CourseExam $exam)
+    public function examAttendanceListWithCodes(Course $course, CourseExam $exam, $withExamCodes = false){
+        return $this->examAttendanceList($course, $exam, true);
+    }
+
+    public function examAttendanceList(Course $course, CourseExam $exam, $withExamCodes = false)
     {
+        $approvedStudents = $course->approved_students;
+
+        // hide students with attendance issues
+        if($exam->type === 'final') {
+            $approvedStudents = $approvedStudents->filter(fn($s) => $s->hasSufficientAttendance($course));
+        }
+
+        if($approvedStudents->count() == 0) {
+            return "There are no students with sufficient attendance to take the final exam in this course.";
+        }
         App::setLocale('sq');
 
-        $studyProgram = $course->version->curriculaVersions()->first()->studyProgram;
+        // $studyProgram = $course->version->curriculaVersions()->first()->studyProgram;
 
-        $facultyName = $studyProgram->department->faculty->name;
+        // $facultyName = $studyProgram->department->faculty->name;
 
-        $departmentName = $course->department->name;
+        // $departmentName = $course->department->name;
 
-        $semester = app('currentSemester');
+        // $semester = app('currentSemester');
+        $semester = $course->semester;
 
         $semesterName = $semester->name;
 
         $academicYear = $semester->academicYear->name;
 
+        $template = $withExamCodes ? 'print.courses.exam_attendance_list_exam_codes' : 'print.courses.exam_attendance_list';
         $mpdf = Pdf::loadView(
-            'print.courses.exam_attendance_list',
+            $template,
             compact(
+                'withExamCodes',
                 'course',
                 'exam',
-                'facultyName',
-                'departmentName',
+                // 'facultyName',
+                // 'departmentName',
                 'semesterName',
                 'academicYear'
             )
@@ -281,7 +448,7 @@ class PrintController extends Controller
     {
         App::setLocale('sq');
 
-        $studyProgram = $course->version->curriculaVersions()->first()->studyProgram;
+        $studyProgram = $course->version->curriculaVersions()->get()->map->studyProgram->filter()->first();
 
         $facultyName = $studyProgram->department->faculty->name;
 
@@ -289,33 +456,22 @@ class PrintController extends Controller
         $departmentName = $department->name;
         $departmentNameEn = $department->name_en;
 
-        $semester = app('currentSemester');
+        // $semester = app('currentSemester');
+        $semester = $course->semester;
 
-        $semesterName = $semester->name;
 
         $academicYear = $semester->academicYear->name;
 
-        $schoolUnits = [
-            59 => 'Department of Education and English Language',
-            61 => 'Department of Economy and Business',
-            56 => 'Department of Computer Sciences',
-            42 => 'Department of Islamic Sciences',
-            39 => 'Department of Communication Sciences',
-            43 => 'Department of Law',
-        ];
-    
-        $schoolUnitId = array_search(trim($departmentNameEn), $schoolUnits) ?? null;
+        // $secretaryRoleId = \DB::table('personnel_roles')->select('id')
+        //     ->where('bis_role_key', 'bis_department_coordinator')
+        //     ->first()?->id;
 
-        $secretaryRoleId = \DB::table('personnel_roles')->select('id')
-            ->where('bis_role_key', 'bis_department_coordinator')
-            ->first()?->id;
+        // $secretary = PersonnelAppointment::active()
+        //     ->where('personnel_role_id', $secretaryRoleId)
+        //     ->where('school_unit_id', $schoolUnitId)
+        //     ->first();
 
-        $secretary = PersonnelAppointment::active()
-            ->where('personnel_role_id', $secretaryRoleId)
-            ->where('school_unit_id', $schoolUnitId)
-            ->first();
-
-        $secretaryName = $secretary?->personnel->full_name_with_title;
+        // $secretaryName = $secretary?->personnel->full_name_with_title;
 
         $mpdf = Pdf::loadView(
             'print.courses.grades.grades_list_points',
@@ -324,9 +480,9 @@ class PrintController extends Controller
                 'exam',
                 'facultyName',
                 'departmentName',
-                'semesterName',
                 'academicYear',
-                'secretaryName'
+                'semester',
+                // 'secretaryName'
             )
         );
 
@@ -346,7 +502,8 @@ class PrintController extends Controller
         $departmentName = $department->name;
         $departmentNameEn = $department->name_en;
         
-        $semester = app('currentSemester');
+        // $semester = app('currentSemester');
+        $semester = $course->semester;
         
         $semesterName = $semester->name;
         
@@ -380,24 +537,64 @@ class PrintController extends Controller
         // $gradeCalculator = app('gradeCalculator');
         // $allStudentsWithGrades = $gradeCalculator->calculateOverallGrades($course->id);
         
-        $allStudentsWithGrades = json_decode($course->finalGradeData->data, true);
+        $allStudentsWithGrades = json_decode($course->finalGradeData?->data, true);
+
+        if(!$allStudentsWithGrades) {
+            $course->finalGradeData()->delete();
+                    
+            $gradeCalculator = app('gradeCalculator');
+            $allStudentsWithGrades = $gradeCalculator->calculateOverallGrades($course->id);
+            //$finalGradeData = $course->finalGradeData;
+        
+            // if ($finalGradeData) {
+            //     $course->finalGradeData()->update([
+            //         'course_id' => $course->id,
+            //         'data' => json_encode($allData)
+            //     ]);
+            // }else{
+            $course->finalGradeData()->create([
+                'course_id' => $course->id,
+                'data' => json_encode($allStudentsWithGrades)
+            ]);
+        }
+
+
             
-        $mpdf = Pdf::loadView(
-            'print.courses.final_evaluation_table.grades_final_evaluation_table',[],
+        // $mpdf = new \Mpdf\Mpdf([
+        //     'tempDir' => storage_path('app/mpdf/tmp'),
+        //     'fontDir' => [
+        //         resource_path() . '/fonts',
+        //     ],
+        //     'fontdata' => [
+        //         'times_new_roman' => [
+        //             'R' => '/times_new_roman/times_new_roman.ttf',
+        //         ],
+        //     ],
+        //     'default_font' => 'times_new_roman',
+        // ]);
+
+         $mpdf = Pdf::loadView(
+            'print.courses.final_evaluation_table.grades_final_evaluation_table_wbu',[],
             compact('course', 'secretaryName', 'studyProgram', 'fileName', 'facultyName', 
             'departmentName', 'semesterName', 'academicYear', 'allStudentsWithGrades'),
-            [
-                'format' => 'A4-L',
-                'margin_top' => 25, //distance in mm from top of page to start of text (ignoring any headers)
-                'margin_left' => 15,
-                'margin_right' => 15, 
-                'margin_header' => 5, //distance in mm from top of page to start of header
-                'margin_footer' => 5, //distance in mm from bottom of page to bottom of footer
-            ]
+            ['format' => 'A4-L', 'margin_top' => 20, 'margin_bottom' => 20]
         );
-      
 
         return $mpdf->stream();
+
+        // $content = view(
+            
+        // );
+
+        // $mpdf->WriteHTML($content);
+
+        // $pdfContent = $mpdf->Output('', 'S');
+
+        // return response($pdfContent, 200, [
+        //     'Content-Type' => 'application/pdf',
+        //     'Content-Disposition' => 'inline; filename="' . $fileName . '.pdf"',
+        // ]);
+
        
     }
 
@@ -467,6 +664,18 @@ class PrintController extends Controller
 
         return $mpdf->stream();//$mpdf->download($fileName);
     }
+
+    // public function courseSyllabus(Course $course, $locale = 'en')
+    // {
+    //     App::setLocale($locale);
+
+
+    //     $mpdf = Pdf::loadView('print.syllabus.syllabus', compact('course'));
+
+    //     $mpdf->shrink_tables_to_fit=0;
+
+    //     return $mpdf->stream();
+    // }
 
 
 }

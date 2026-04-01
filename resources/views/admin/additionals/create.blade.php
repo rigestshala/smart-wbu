@@ -56,7 +56,7 @@
         <div class="max-w-3xl mx-auto bg-gray-100 shadow-lg overflow-hidden sm:rounded-lg">
             <div class="flex items-center">
                 <div class="pl-6">
-                    <img x-bind:src="`https://bis.beder.edu.al/content/photos/students/orig/${selectedStudent.photo}`" class="h-16 mx-auto max-w-full rounded">
+                    <img x-bind:src="`https://smart.wbu.edu.al/content/photos/students/orig/${selectedStudent.photo}`" class="h-16 mx-auto max-w-full rounded">
                 </div>
                 <div class="px-4 py-5">
                     <h3 class="text-lg leading-6 font-medium text-gray-900" x-text="selectedStudent.first_name + ' ' + selectedStudent.last_name"></h3>

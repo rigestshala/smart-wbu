@@ -11,6 +11,7 @@ class StudentFinalGrade extends Model
     use HasFactory, SoftDeletes;
 
     public $fillable = [
+	'deleted_at',
         'student_id',
         'course_id',
         'exam_session_id',

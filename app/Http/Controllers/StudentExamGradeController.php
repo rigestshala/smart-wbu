@@ -4,6 +4,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Course;
+use App\Models\Student;
 use App\Models\CourseExam;
 use App\Models\StudentExamGrade;
 use Illuminate\Http\Request;
@@ -20,10 +21,22 @@ class StudentExamGradeController extends Controller
             $totalEvalPercent += $exam->percent;
         }
 
-        $examOrder = [1 => 'midterm', 2 => 'quiz', 3 => 'project', 4 => 'term_project', 5 => 'lab', 6 => 'final', 7 => 'attendance'];
+        $examOrder = [
+            'participation' => 1,
+            'assignment' => 2,
+            'seminars' => 3,
+            'project' => 4,
+            'lab' => 5,
+            'practical' => 6,
+            'presentation' => 7,
+            'quiz' => 8,
+            'other' => 9,
+            'midterm' => 10,
+            'final' => 11,
+        ];
 
         $exams = $course->exams->sortBy(function ($exam) use ($examOrder) {
-            return array_search($exam->type, $examOrder);
+            return $examOrder[$exam->type];
         });
         
         return view('courses.grade.index', compact('course', 'exams', 'totalEvalPercent'));
@@ -39,8 +52,12 @@ class StudentExamGradeController extends Controller
                 'title' => 'Course grades are finalized'
             ]);
         }
-        
+
         $courseRegistrations = $course->studentRegistrations()->with('student')->get()->sortBy('student.first_name');
+        if(in_array($exam->type, ['final', 'midterm']) && !\Gate::check('department_coordinator')){
+            $courseRegistrations = $courseRegistrations->shuffle();
+        }
+        
 
         return view('courses.grade.show', compact('course', 'courseRegistrations', 'exam'));
     }
@@ -86,11 +103,11 @@ class StudentExamGradeController extends Controller
 
             if ($course->lecturer_has_finished_grades) {
 
-                $course->finalGradeData()->delete();
+                $this->calculateOverallGrades($course);
+                // $course->finalGradeData()->delete();
                 
-                $gradeCalculator = app('gradeCalculator');
-                $allData = $gradeCalculator->calculateOverallGrades($course->id);
-
+                // $gradeCalculator = app('gradeCalculator');
+                // $allData = $gradeCalculator->calculateOverallGrades($course->id);
                 //$finalGradeData = $course->finalGradeData;
             
                 // if ($finalGradeData) {
@@ -99,12 +116,12 @@ class StudentExamGradeController extends Controller
                 //         'data' => json_encode($allData)
                 //     ]);
                 // }else{
-                $course->finalGradeData()->create([
-                    'course_id' => $course->id,
-                    'data' => json_encode($allData)
-                ]);
+                // $course->finalGradeData()->create([
+                //     'course_id' => $course->id,
+                //     'data' => json_encode($allData)
+                // ]);
 
-                return redirect()->route('course.grade.index', $course->id)
+                return redirect()->route('course.exam.index', $course->id)
                 ->with('status', [
                     'type' => 'success',
                     'title' => 'Successful action!'
@@ -138,7 +155,7 @@ class StudentExamGradeController extends Controller
                     'student_id' => $studentID,
                     'course_id' => $course->id,
                     'exam_id' => $exam->id,
-                    'semester_id' => app('currentSemester')->id
+                    'semester_id' => $course->semester_id, 
                 ],
                 [
                     'grade_point' => 0,
@@ -153,7 +170,7 @@ class StudentExamGradeController extends Controller
                     'student_id' => $studentID,
                     'course_id' => $course->id,
                     'exam_id' => $exam->id,
-                    'semester_id' => app('currentSemester')->id
+                    'semester_id' => $course->semester_id, 
                 ],
                 [
                     'grade_point' => 0,
@@ -171,7 +188,7 @@ class StudentExamGradeController extends Controller
                     'student_id' => $studentID,
                     'course_id' => $course->id,
                     'exam_id' => $exam->id,
-                    'semester_id' => app('currentSemester')->id
+                    'semester_id' => $course->semester_id, 
                 ],
                 [
                     'grade_point' => $grade,
@@ -193,13 +210,39 @@ class StudentExamGradeController extends Controller
             return redirect()->back();
         }
 
-        $allData = json_decode($course->finalGradeData->data, true);
+        $finalGradeData = $course->finalGradeData;
+
+        if(!$finalGradeData){
+            $this->calculateOverallGrades($course);
+            $finalGradeData = $course->refresh()->finalGradeData;
+        }
+
+        $allData = json_decode($finalGradeData->data, true);
 
         // return $allData;
-        return view('courses.grade.overall', compact('allData', 'course'));
+        $students = Student::whereIn('id', collect($allData)->values()->pluck('id'))->get();
+        return view('courses.grade.overall', compact('allData', 'course', 'students'));
+    }
+
+    private function calculateOverallGrades($course) {
+        $course->finalGradeData()->delete();
+                
+        $gradeCalculator = app('gradeCalculator');
+        $allData = $gradeCalculator->calculateOverallGrades($course->id);
+        //$finalGradeData = $course->finalGradeData;
+    
+        // if ($finalGradeData) {
+        //     $course->finalGradeData()->update([
+        //         'course_id' => $course->id,
+        //         'data' => json_encode($allData)
+        //     ]);
+        // }else{
+        $course->finalGradeData()->create([
+            'course_id' => $course->id,
+            'data' => json_encode($allData)
+        ]);
     }
 }
-
 
 
 

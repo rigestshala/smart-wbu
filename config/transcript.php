@@ -6,17 +6,19 @@ return [
   // Layout
   'maximum_page_height' => 290,
 
-  'header_height' => 45,
+  'header_height' => 50, // 45 height + 5 bottom padding
 
   'student_data_height' => 37,
 
-  'transcript_totals_height' => 0, //55,
+  'transcript_totals_height' => 55, //55,
 
-  'footer_height' => 16,
+  'footer_height' => 23, //16,
 
-  'semester_title_height' => 22,
-  'semester_course_height' => 4.6666,
-  'semester_totals_height' => 18 + 1, // + 1 for the padding-bottom (1mm) of the last course
+  // 'semester_title_height' => 22,
+  'semester_title_height' => 5.52778 + 15 - 25, // 5.52778mm for semester title + 15mm for table titles
+  'semester_course_height' => 3.5273809524, //4.6666,
+  'semester_totals_height' => 45, //17 + 1, //18 + 1, // + 1 for the padding-bottom (1mm) of the last course
+  'signature_height' => 19 + 1, //18 + 1, // + 1 for the padding-bottom (1mm) of the last course
 
   'semester_registration_check_date' => '1973-09-21 00:00:00', // TODO: why is it needed
 

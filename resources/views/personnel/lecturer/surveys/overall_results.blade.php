@@ -5,9 +5,9 @@
             <h1 class="text-xl font-semibold text-gray-900">Results ({{ $courses->count() }})</h1>
             <p class="mt-1 text-sm text-gray-700">{{ $semester->name_en }} / {{ $semester->academicYear->name }}</p>
         </div>
-        <div class="sm:mt-0 sm:ml-16 sm:flex-none">
+        <!-- <div class="sm:mt-0 sm:ml-16 sm:flex-none">
             <button type="button" class="inline-flex items-center justify-center rounded-md border border-transparent bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 sm:w-auto" onclick="window.print();">Print</button>
-        </div>
+        </div> -->
     </div>
     <div x-data="{ 
             selectedLecturer: '{{ $lecturerId }}', 
@@ -76,10 +76,11 @@
         </thead>
         <tbody class="divide-y divide-gray-200 bg-white">
             @forelse ($courses as $course)
+             @foreach($course->surveyPersonnel as $personnel)
                 <tr>
                     <td class="w-full max-w-0 py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:w-auto sm:max-w-none sm:pl-6">
-                        @if ($course->surveyOverallStatistics)
-                            <a href="{{ route('lecturer.survey.details', [$semester->id, $course->id]) }}" class="text-indigo-600 hover:text-indigo-900 hover:underline">{{ $course->code }} - {{ $course->section_order }}</a>
+                        @if ($course->personnelSurveyOveralStatistics($personnel))
+                            <a href="{{ route('lecturer.survey.details', [$semester->id, $course->id, $personnel->id]) }}" class="text-indigo-600 hover:text-indigo-900 hover:underline">{{ $course->code }} - {{ $course->section_order }}</a>
                         @else
                             <p class="text-sm font-medium text-gray-900">{{ $course->code }} - {{ $course->section_order }}</p>
                         @endif
@@ -88,23 +89,23 @@
                             <dd class="mt-1 truncate text-gray-700">{{ $course->truncated_name }}</dd>
                             <dt class="sr-only sm:hidden">Email</dt>
                             <dd class="mt-1 truncate text-gray-500 xl:hidden">
-                                {{ $course->lecturer->fullName }}
+                                {{ $course->lecturer?->fullName }}
                                 @if($course->assistant)
                                     / {{ $course->assistant->fullName }}
                                 @endif
                             </dd>
                             <dd class="mt-1 truncate text-gray-700 text-xs sm:hidden">
-                                voted: {{ $course->surveyOverallStatistics ?  $course->surveyOverallStatistics->completed_count : 0 }} / {{ $course->students->count() }} &nbsp;
-                                mean: {{ $course->surveyOverallStatistics?->mean }}
+                                voted: {{ $course->personnelSurveyOveralStatistics($personnel) ?  $course->personnelSurveyOveralStatistics($personnel)->completed_count : 0 }} / {{ $course->students->count() }} &nbsp;
+                                mean: {{ $course->personnelSurveyOveralStatistics($personnel)?->mean }}
                             </dd>
                             <dd class="mt-1 truncate text-gray-700 text-xs flex gap-2 sm:hidden">
-                                @if ($course->surveyOverallStatistics)
+                                @if ($course->personnelSurveyOveralStatistics($personnel))
                                     <div class="relative bg-red-600 w-full h-5">
-                                        <div class="absolute left-0 top-0 bg-lime-500 h-full" style="width:{{ $course->surveyOverallStatistics?->percentage }}%"></div>
+                                        <div class="absolute left-0 top-0 bg-lime-500 h-full" style="width:{{ $course->personnelSurveyOveralStatistics($personnel)?->percentage }}%"></div>
                                         <div class="absolute left-[100%] top-0 bg-red-500 h-full"></div>
                                     </div>
                                      <div>
-                                        {{ $course->surveyOverallStatistics?->percentage }} % 
+                                        {{ $course->personnelSurveyOveralStatistics($personnel)?->percentage }} % 
                                     </div>
                                 @else
                                     <span class="bg-yellow-100 text-yellow-800 text-xs font-medium me-2 px-2.5 py-0.5 rounded _dark:bg-gray-700 _dark:text-yellow-300 border border-yellow-300">Uncompleted</span>
@@ -114,20 +115,17 @@
                     </td>
                     <td class="hidden px-3 py-4 text-sm text-gray-500 xl:table-cell">{{ $course->truncated_name }}</td>
                     <td class="hidden px-3 py-4 text-sm text-gray-500 xl:table-cell">
-                        {{ $course->lecturer->fullName }}
-                        @if($course->assistant)
-                            / {{ $course->assistant->fullName }}
-                        @endif
+                        {{ $personnel?->fullName }}
                     </td>
                     <td class="hidden px-3 py-4 text-sm text-gray-500 sm:table-cell">
-                        {{ $course->surveyOverallStatistics ?  $course->surveyOverallStatistics->completed_count : 0 }} / {{ $course->students->count() }}
+                        {{ $course->personnelSurveyOveralStatistics($personnel) ?  $course->personnelSurveyOveralStatistics($personnel)->completed_count : 0 }} / {{ $course->students->count() }}
                     </td>
-                    <td class="hidden px-3 py-4 text-sm text-gray-500 sm:table-cell">{{ $course->surveyOverallStatistics?->mean }}</td>
+                    <td class="hidden px-3 py-4 text-sm text-gray-500 sm:table-cell">{{ $course->personnelSurveyOveralStatistics($personnel)?->mean }}</td>
                     <td class="hidden py-1 pl-3 pr-4 text-right text-gray-600 text-sm sm:table-cell">
-                        @if ($course->surveyOverallStatistics)
-                            {{ $course->surveyOverallStatistics?->percentage }} %
+                        @if ($course->personnelSurveyOveralStatistics($personnel))
+                            {{ $course->personnelSurveyOveralStatistics($personnel)?->percentage }} %
                             <div class="relative bg-red-600 w-full h-5">
-                                <div class="absolute left-0 top-0 bg-lime-500 h-full" style="width:{{ $course->surveyOverallStatistics?->percentage }}%"></div>
+                                <div class="absolute left-0 top-0 bg-lime-500 h-full" style="width:{{ $course->personnelSurveyOveralStatistics($personnel)?->percentage }}%"></div>
                                 <div class="absolute left-[100%] top-0 bg-red-500 h-full"></div>
                             </div>
                         @else
@@ -136,6 +134,7 @@
                         {{-- <a href="#" class="text-indigo-600 hover:text-indigo-900">Edit<span class="sr-only">, Lindsay Walton</span></a> --}}
                     </td>
                 </tr>
+            @endforeach
             @empty
                 <tr>
                     <td colspan="6" class="py-4 pl-4 pr-3 text-sm text-gray-500 text-center">

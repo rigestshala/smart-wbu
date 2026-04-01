@@ -1,11 +1,17 @@
 {
+  "_index-1d5a9f9b.js": {
+    "file": "assets/index-1d5a9f9b.js"
+  },
   "frontend/App.jsx": {
-    "file": "assets/App-5e98dd5e.js",
+    "file": "assets/App-6d29cf44.js",
+    "imports": [
+      "_index-1d5a9f9b.js"
+    ],
     "isEntry": true,
     "src": "frontend/App.jsx"
   },
   "resources/assets/css/app.css": {
-    "file": "assets/app-2b71fb05.css",
+    "file": "assets/app-51734133.css",
     "isEntry": true,
     "src": "resources/assets/css/app.css"
   },
@@ -13,5 +19,13 @@
     "file": "assets/app-c3828592.js",
     "isEntry": true,
     "src": "resources/assets/js/app.js"
+  },
+  "resources/frontend/App.jsx": {
+    "file": "assets/App-0b85d1e8.js",
+    "imports": [
+      "_index-1d5a9f9b.js"
+    ],
+    "isEntry": true,
+    "src": "resources/frontend/App.jsx"
   }
 }

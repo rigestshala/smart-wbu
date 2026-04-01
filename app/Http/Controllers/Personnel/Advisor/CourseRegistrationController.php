@@ -35,7 +35,18 @@ class CourseRegistrationController extends Controller
         $courseVersionIds = $student->curriculumCourses->where('pivot.semester', '<', ($student->currentClass * 2) + 1)->pluck('id');
         $courses = $this->currentSemester->courses()->whereIn('version_id', $courseVersionIds)->get();
 
+        if(isset($_GET['rigest'])){
+
+            dd($student->studyProgram?->curriculums()
+            ->where('start_year', '<=', $student->reg_date->year)
+            ->orderBy('start_year', 'desc')
+            ->first()->courses->pluck('code', 'id'));
+        }
         $studentCourses = $this->getStudentCourses($student);
+
+        $studentAttendancePercent = $studentCourses->mapWithKeys(function ($course) use ($student) {
+            return [$course->id => $student->getAttendancePercent($course)];
+        });
 
         $totalEcts = $studentCourses->sum('ects');
 
@@ -53,11 +64,16 @@ class CourseRegistrationController extends Controller
         ->first();
 
         $studentMessage = $courseRegistration?->studentMessage;
+        $systemMessages = $courseRegistration?->messages->where('message_from', 'system');
         // dd($studentMessage);
 
-        $studentCourseRegistrationInstances = \DB::table('student_courses')->where('student_id', $student->id)->where('semester_id', $this->currentSemester->id)->get();
+        $studentCourseRegistrationInstances = \DB::table('student_courses')
+            ->where('student_id', $student->id)
+            ->where('semester_id', $this->currentSemester->id)
+            ->where('deleted_at', null)
+            ->get();
 
-        return view('personnel.advisor.course_registrations.show', compact('courses', 'studentCourses', 'hasPermission', 'student', 'courseRegistrationStatus', 'studentMessage', 'totalEcts', 'studentCourseRegistrationInstances'));
+        return view('personnel.advisor.course_registrations.show', compact('courses', 'studentCourses', 'hasPermission', 'student', 'courseRegistrationStatus', 'studentMessage', 'systemMessages', 'totalEcts', 'studentCourseRegistrationInstances', 'studentAttendancePercent'));
 
     }
 
@@ -174,7 +190,11 @@ class CourseRegistrationController extends Controller
 
     private function getStudentCourses($student)
     {
-        return $student->courses()->with('lecturer')->where('courses.semester_id', app('latestSemester')->id)->where('grades_finalized', false)->get();
+        return $student->courses()
+            ->with('lecturer')
+            ->where('courses.semester_id', app('latestSemester')->id)
+            ->where('grades_finalized', false)
+            ->get();
     }
 
     public function printCourseRegistration(Student $student)

@@ -52,10 +52,22 @@ class StudentCourse extends Model
     public function getIsRepeatAttribute()
     {
         
+        if($this->repeat_type == 'repeat-exempt') {
+            return true;
+        }
+
+        if($this->repeat_type == 'repeat') {
+            return true;
+        }
+        
         if (count($this->previousCourseRegistrations) === 0) {
             return false;
         }
     
+        if ($this->created_at === null) {
+             return false;
+        }
+
         return $this->student->allCourseRegistrations()->where('created_at', '<', $this->created_at)->count() > 0;
     }
 
@@ -102,13 +114,8 @@ class StudentCourse extends Model
 
             // Optionally, you can apply additional attendance rules here for repeaters if needed.
         }
-        
 
-        if ($this->course->version->level === 'bachelor') {
-            return $this->attendancePercent >= config('app.attendance_required_percent_bachelor');
-        }
-        
-        return $this->attendancePercent >= config('app.attendance_required_percent_master');
+        return $this->student->hasSufficientAttendance($this->course);
     }
 
     public function getAttendancePercentAttribute()

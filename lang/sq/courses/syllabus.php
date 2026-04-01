@@ -17,6 +17,7 @@ return [
     'lecture_hours' => 'Orët e leksioneve',
     'seminar_hours' => 'Orët e seminareve',
     'lab_hours' => 'Orët e laboratorëve',
+    'practice_hours' => 'Orët e praktikeve',
     'credit' => 'Kreditet',
     'ects' => 'ECTS',
 ];

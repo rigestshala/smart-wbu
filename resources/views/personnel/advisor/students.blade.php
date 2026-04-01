@@ -26,7 +26,7 @@
                             <td class="whitespace-nowrap py-4 pl-1 pr-3 text-sm sm:pl-2">
                                 <div class="flex items-center">
                                     <div class="h-10 w-10 flex-shrink-0">
-                                        <img class="rounded" x-bind:src="`https://bis.beder.edu.al/content/photos/students/orig/${student.photo}`" alt="">
+                                        <img class="rounded" x-bind:src="`https://smart.wbu.edu.al/content/photos/students/orig/${student.photo}`" alt="">
                                     </div>
                                     <div class="ml-4">
                                         <div class="font-medium text-gray-900" x-text="student.fullname"></div>

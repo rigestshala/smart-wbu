@@ -1,30 +1,76 @@
-version: '3.8'
-
 services:
     smart:
         build:
             context: .
             dockerfile: Dockerfile
         volumes:
-            - ../.:/code/smart.wbu.edu.al
-            
+            - ../.:/code/smart.wbu.edu.al            
         depends_on:
             - db
         networks:
             - smart-network
 
-    nginx:
-        image: nginx:alpine
-        ports:
-            - "80:80"
+    establish-indices:
+        build:
+            context: .
+            dockerfile: Dockerfile
         volumes:
             - ../.:/code/smart.wbu.edu.al
-            - ./nginx/smart.conf:/etc/nginx/conf.d/smart.conf
-            - ./nginx/template.conf:/etc/nginx/template.conf
+        command: "php /code/smart.wbu.edu.al/artisan newbis:index-datas"
+        restart: "no"
+        depends_on:
+            - smart
+            - meilisearch
+            - db
+        networks:
+            - smart-network
+
+    queue:
+        build:
+            context: .
+            dockerfile: Dockerfile
+        volumes:
+            - ../.:/code/smart.wbu.edu.al
         depends_on:
             - smart
         networks:
             - smart-network
+        command: "php /code/smart.wbu.edu.al/artisan queue:work"
+
+    nginx:
+        image: nginx:alpine
+        ports:
+            - "443:443"
+        volumes:
+            - ../.:/code/smart.wbu.edu.al
+            - ./nginx/smart.conf:/etc/nginx/conf.d/smart.conf
+            - ./nginx/template.conf:/etc/nginx/template.conf
+            - ./nginx/certs:/etc/letsencrypt/live/smart.wbu.edu.al
+            # - certbot-etc:/etc/letsencrypt
+            # - certbot-var:/var/lib/letsencrypt
+            # - nginx-certs:/var/www/certbot
+
+        depends_on:
+            - smart
+        networks:
+            - smart-network
+    
+    # nginx80:
+    #     image: nginx:alpine
+    #     ports:
+    #         - "80:80"
+    #     volumes:
+    #         - ../.:/code/smart.wbu.edu.al
+    #         - ./nginx/smart80.conf:/etc/nginx/conf.d/smart80.conf
+    #         - ./nginx/template.conf:/etc/nginx/template.conf
+    #         - certbot-etc:/etc/letsencrypt
+    #         - certbot-var:/var/lib/letsencrypt
+    #         - nginx-certs:/var/www/certbot
+    #     depends_on:
+    #         - smart
+    #     networks:
+    #         - smart-network
+
     db:
         image: postgres:15
         ports:
@@ -38,6 +84,40 @@ services:
             - db_data:/var/lib/postgresql/data
         networks:
             - smart-network
+    db-backup:
+        image: postgres:15
+        volumes:
+            - ./backups:/backups
+        depends_on:
+            - db
+        networks:
+            - smart-network
+        entrypoint: >
+            sh -c "
+              echo 'Waiting for 2:00 AM to start backup cycle...';
+              while true; do
+                CURRENT_HOUR=$$(date +%H);
+                CURRENT_MIN=$$(date +%M);
+                TARGET=2;
+                NOW_SECS=$$(( CURRENT_HOUR * 3600 + CURRENT_MIN * 60 ));
+                TARGET_SECS=$$(( TARGET * 3600 ));
+                if [ $$NOW_SECS -lt $$TARGET_SECS ]; then
+                  WAIT=$$(( TARGET_SECS - NOW_SECS ));
+                else
+                  WAIT=$$(( 86400 - NOW_SECS + TARGET_SECS ));
+                fi;
+                echo \"[$$( date )] Sleeping $$WAIT seconds until 2:00 AM\";
+                sleep $$WAIT;
+                FILENAME=/backups/smart_$$(date +%Y%m%d_%H%M%S).sql;
+                echo \"[$$( date )] Backing up to $$FILENAME\";
+                pg_dump -h db -U root smart > $$FILENAME;
+                find /backups -name 'smart_*.sql' -mtime +30 -delete;
+                echo \"[$$( date )] Backup complete.\";
+              done"
+        environment:
+            - PGPASSWORD=pass
+        restart: unless-stopped
+
     meilisearch:
         image: getmeili/meilisearch:v1.22.2
         ports:
@@ -47,6 +127,16 @@ services:
         volumes:
             - meilisearch_data:/var/lib/meilisearch
 
+    # certbot:
+    #     image: certbot/certbot
+    #     volumes:
+    #         - ../.:/code/smart.wbu.edu.al
+    #         - certbot-etc:/etc/letsencrypt
+    #         - certbot-var:/var/lib/letsencrypt
+    #         - nginx-certs:/var/www/certbot
+    #     entrypoint: ""
+
+
 networks:
     smart-network:
         driver: bridge
@@ -54,3 +144,6 @@ networks:
 volumes:
     db_data:
     meilisearch_data:
+    certbot-etc:
+    certbot-var:
+    nginx-certs:

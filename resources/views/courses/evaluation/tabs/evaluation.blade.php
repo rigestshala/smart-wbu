@@ -32,6 +32,42 @@
                 <div class="w-2/12"><p class="text-gray-800 font-semibold text-xs sm:text-sm w-full">Percentage</p></div>
                 <div class="w-2/12"><p class="text-gray-800 font-semibold text-xs sm:text-sm w-full">Tot. Percent.</p></div>
             </div>
+
+            <template x-for="component in evaluationComponents">
+                <div class="flex flex-row justify-between items-center w-full border-b border-gray-100 py-3">
+                    <div class="w-4/12"><p class="text-gray-600 text-xs sm:text-sm w-full" x-text="component.label"></p></div>
+                    <div class="w-2/12 flex items-center">
+                        <select x-model="component.quantity" x-bind:disabled="courseIsThesis" :name="`${component.key}_count`" class="bg-gray-50 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5">
+                            <template x-for="i in component.maxQuantity+1">
+                                <option x-bind:value="i-1" x-bind:selected="i-1 == component.quantity" x-text="i-1"></option>
+                            </template>
+                        </select>
+                    </div>
+                    <div class="w-2/12">
+                        <select x-model="component.percentage" x-bind:disabled="courseIsThesis" x-bind:name="`${component.key}_percent`" class="bg-gray-50 border border-gray-300 text-gray-900 text-xs sm:text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full sm:w-1/2 p-0.5">
+                            <template x-for="i in 101">
+                                <option x-bind:value="i-1" x-bind:selected="i-1 == component.percentage" x-text="i-1 +'%'"></option>
+                            </template>
+                        </select>
+                    </div>
+                    <div class="w-2/12"><p class="text-gray-600 text-xs sm:text-sm w-full" x-text="component.tot_percent_text"></p></div>
+                </div>
+            </template>
+            <div class="flex flex-row justify-between items-center w-full mt-3">
+                <div class="w-4/12"><p class="text-gray-600 font-semibold text-xs sm:text-sm w-full">Total</p></div>
+                <div class="w-2/12"></div>
+                <div class="w-2/12"></div>
+                <div class="w-2/12">
+                    <template x-if="!evaluation.isValid()">
+                        <p class="text-red-600 font-bold text-xs sm:text-sm w-full">!ERROR!</p>
+                    </template>
+                    <template x-if="evaluation.isValid()">
+                        <p class="text-gray-600 font-bold text-xs sm:text-sm w-full">100%</p>
+                    </template>
+                </div>
+            </div>
+
+            {{-- 
             <div class="flex flex-row justify-between items-center w-full border-b border-gray-100 py-3">
                 <div class="w-4/12"><p class="text-gray-600 text-xs sm:text-sm w-full">Midterms</p></div>
                 <div class="w-2/12 flex items-center">
@@ -50,7 +86,6 @@
                 </div>
                 <div class="w-2/12"><p class="text-gray-600 text-xs sm:text-sm w-full" x-text="evaluation.midterm.tot_percent_text"></p></div>
             </div>
-
             <div class="flex flex-row justify-between items-center w-full border-b border-gray-100 py-3">
                 <div class="w-4/12">
                     <p class="text-gray-600 text-xs sm:text-sm w-full">Quizzes</p>
@@ -181,6 +216,7 @@
                     </template>
                 </div>
             </div>
+            --}}
         </div>
     </template>
 </x-card>

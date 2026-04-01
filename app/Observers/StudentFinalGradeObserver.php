@@ -66,7 +66,6 @@ class StudentFinalGradeObserver
     protected function updateCache(StudentFinalGrade $grade)
     {
         $student = $grade->student;
-        
         Cache::forget('average_xzy' . $student->id);
         Cache::forget('ects_comp_xyz' . $student->id);
 

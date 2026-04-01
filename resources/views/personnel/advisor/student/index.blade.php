@@ -21,7 +21,7 @@
             <div class="flex-initial sm:w-22 ...">
                 <select id="year" name="year" x-model="year" class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md">
                     <option value="">Filter by year (All)</option>
-                    @foreach($yearOptions as $year)
+                    @foreach(collect($yearOptions)->sortDesc() as $year)
                         <option value="{{ $year }}">{{ $year }}</option>
                     @endforeach
                 </select>
@@ -43,8 +43,8 @@
             <table class="min-w-full divide-y divide-gray-300">
               <thead class="bg-gray-50">
                 <tr>
-                    <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">No</th>
-                    <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Number</th>
+                    <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">No.</th>
+                    <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Student ID</th>
                     <th scope="col" class="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-6">Name</th>
                     <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Program</th>
                     {{-- <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Status</th> --}}

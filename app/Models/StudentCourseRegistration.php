@@ -22,6 +22,12 @@ class StudentCourseRegistration extends Model
         'created_at',
     ];
 
+    protected $casts = [
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
+        'deleted_at' => 'datetime',
+    ];
+
     public function semester(): \Illuminate\Database\Eloquent\Relations\BelongsTo
     {
         return $this->belongsTo(Semester::class);

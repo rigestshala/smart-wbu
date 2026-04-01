@@ -9,21 +9,19 @@ return [
     "surname" => "mbiemër",
     "fathers_name" => "atësia",
     "student_id" => "ID e Studentit",
-    "matriculation_number" => "nr. i Matrikullimit",
+    "matriculation_number" => "nr. Matrikullimi",
     "birthdate" => "datëlindja ",
     "birthplace" => "vendlindja",
-    "passport_number" => "nr. personal",
+    "passport_number" => "Nr. Personal ID",
     "citizenship" => "shtetësia",
     "study_language" => "gjuha e Mësimdhënies",
     "semester" => "semestri",
     "study_level" => "niveli i studimit",
+    "registration_date" => "data e Regjistrimit",
     'text' => " <p>
-                    Vërtetojmë që z/znj. <strong>:student_name</strong> është regjistruar në 
-                    <strong>Universitetin Western Balkans</strong> më <em>:student_reg_date</em>, 
-                    pranë :faculty, :department, në programin <em> :study_program</em> (:study_program_ects ECTS),
-                    me kohë të plotë.
+                    Vërtetojmë se, :student_name vazhdon vitin e :current_class në programin e studimit
+                    :study_program, me kohë të plotë, gjatë vitit akademik :academic_year, në :faculty, pranë Universitetit Western Balkans.
                 </p>
-                <p>Studenti është në vazhdim të studimeve në vitin akademik :academic_year.</p>
-                <p>Lëshohet ky vërtetim me kërkesën e personit të interesuar.</p>",
+                <p><strong>I lëshohet ky vërtetim për efekt dokumenti.</strong></p>",
     "office_employer_role" => "Përgjegjëse e Zyrës së Sekretarisë Mësimore"
 ];

@@ -37,5 +37,9 @@ return [
         'redirect' => env('GOOGLE_REDIRECT_URL'),
     ],
 
+    'openai' => [
+        'api_key' => env('OPENAI_API_KEY'),
+    ],
+
     'api_token' => env('API_TOKEN', 'your-secure-token-here'),
 ];

@@ -13,8 +13,8 @@
                                     <th scope="col" class="whitespace-nowrap px-2 py-3.5 text-left text-sm font-semibold text-gray-900">Title</th>
                                     <th scope="col" class="whitespace-nowrap px-2 py-3.5 text-left text-sm font-semibold text-gray-900">Credit</th>
                                     <th scope="col" class="whitespace-nowrap px-2 py-3.5 text-left text-sm font-semibold text-gray-900">ECTS</th>
+                                    <th scope="col" class="whitespace-nowrap px-2 py-3.5 text-left text-sm font-semibold text-gray-900">Letter</th>
                                     <th scope="col" class="whitespace-nowrap px-2 py-3.5 text-left text-sm font-semibold text-gray-900">Grade</th>
-                                    <th scope="col" class="whitespace-nowrap px-2 py-3.5 text-left text-sm font-semibold text-gray-900">Points</th>
                                     <th scope="col" class="relative whitespace-nowrap py-3.5 pl-3 pr-4 sm:pr-6">
                                         <span class="sr-only">Delete</span>
                                     </th>
@@ -30,11 +30,11 @@
                                             </td>
                                             <td class="whitespace-nowrap py-2 pl-4 pr-3 text-sm text-gray-500 sm:pl-6" x-text="index+1"></td>
                                             <td class="whitespace-nowrap px-2 py-2 text-sm font-medium text-gray-900" x-text="transferredCourse.course.code"></td>
-                                            <td class="whitespace-nowrap px-2 py-2 text-sm text-gray-900" x-text="transferredCourse.course.name"></td>
+                                            <td class="whitespace-nowrap px-2 py-2 text-sm text-gray-900" x-text="transferredCourse.course.name_en"></td>
                                             <td class="whitespace-nowrap px-2 py-2 text-sm text-gray-500" x-text="transferredCourse.course.credit"></td>
                                             <td class="whitespace-nowrap px-2 py-2 text-sm text-gray-500" x-text="transferredCourse.course.ects"></td>
                                             <td class="whitespace-nowrap px-1 py-1 text-sm text-gray-500" x-text="transferredCourse.grade_letter"></td>
-                                            <td class="whitespace-nowrap px-2 py-2 text-sm text-gray-500" x-text="transferredCourse.grade_point == 0.00 ? '-' : transferredCourse.grade_point"></td>
+                                            <td class="whitespace-nowrap px-2 py-2 text-sm text-gray-500" x-text="transferredCourse.grade_over_ten == 0 ? '-' : Math.round(transferredCourse.grade_over_ten)"></td>
                                             <td class="relative whitespace-nowrap py-2 pl-3 pr-4 text-right text-sm font-medium sm:pr-6">
                                                 <a href="#" class="text-red-500 hover:text-red-600" x-on:click.prevent="removeExistingTransferredCourse(transferredCourse.course.id)">Delete</a>
                                             </td>
@@ -48,7 +48,7 @@
                                         </td>
                                         <td class="whitespace-nowrap py-2 pl-4 pr-3 text-sm text-gray-500 sm:pl-6" x-text="index + existingTransferredCoursesLength + 1"></td>
                                         <td class="whitespace-nowrap px-2 py-2 text-sm font-medium text-gray-900" x-text="course.code"></td>
-                                        <td class="whitespace-nowrap px-2 py-2 text-sm text-gray-900" x-text="course.name"></td>
+                                        <td class="whitespace-nowrap px-2 py-2 text-sm text-gray-900" x-text="course.name_en"></td>
                                         <td class="whitespace-nowrap px-2 py-2 text-sm text-gray-500" x-text="course.credit"></td>
                                         <td class="whitespace-nowrap px-2 py-2 text-sm text-gray-500" x-text="course.ects"></td>
                                         <td class="whitespace-nowrap px-1 py-1 text-sm text-gray-500">

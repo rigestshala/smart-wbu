@@ -45,6 +45,9 @@ class AuthServiceProvider extends ServiceProvider
         Gate::define('vice_rector', fn(User $user) => $user->is_vice_rector);
         Gate::define('head_of_curriculum', fn(User $user) => $user->is_head_of_curriculum);
         Gate::define('it_office', fn(User $user) => $user->is_it_office);
+        Gate::define('scholarship_office', fn(User $user) => $user->is_scholarship_office);
+        Gate::define('syllabus_committee', fn(User $user) => $user->is_syllabus_committee);
+        Gate::define('teaching_assistant', fn(User $user) => $user->is_teaching_assistant);
 
         Gate::define('access-course-registration', function ($user) {
             return ($user->is_finance || $user->is_chancellor || $user->is_vice_rector || $user->is_student_affairs);

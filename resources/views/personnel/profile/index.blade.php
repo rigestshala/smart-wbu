@@ -8,7 +8,7 @@
             <div class="flex rounded-t-lg bg-primary sm:px-2 w-full">
                 <div class="h-40 w-40 overflow-hidden sm:shadow-md sm:shadow-black/30 sm:ring-2 sm:ring-white sm:rounded-full sm:relative sm:p-0 top-10 left-5 p-3">
                     @if ($personnel->photo)
-                        <img src="https://bis.beder.edu.al/content/photos/personnel/orig/{{ $personnel->photo }}" alt="photo"/>
+                        <img src="https://smart.wbu.edu.al/content/photos/personnel/orig/{{ $personnel->photo }}" alt="photo"/>
                     @else
                         @svg('icons/avatar', 'h-48 mx-auto max-w-full rounded-full text-blue-500 bg-blue-50 shadow-lg border border-white')
                     @endif
@@ -261,7 +261,7 @@
             <div class="flex rounded-t-lg bg-primary sm:px-2 w-full">
                 <div class="h-40 w-40 overflow-hidden sm:shadow-md sm:shadow-black/30 sm:ring-2 sm:ring-white sm:rounded-full sm:relative sm:p-0 top-10 left-5 p-3">
                     @if ($personnel->photo)
-                        <img src="https://bis.beder.edu.al/content/photos/personnel/orig/{{ $personnel->photo }}" alt="photo"/>
+                        <img src="https://smart.wbu.edu.al/content/photos/personnel/orig/{{ $personnel->photo }}" alt="photo"/>
                     @else
                         @svg('icons/avatar', 'h-48 mx-auto max-w-full rounded-full text-blue-500 bg-blue-50 shadow-lg border border-white')
                     @endif

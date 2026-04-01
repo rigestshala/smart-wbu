@@ -163,10 +163,10 @@ return [
     */
 
     'survey' => [
-        'bachelor_start_date' => '2025-05-26',
-        'bachelor_end_date' => '2025-06-06',
-        'master_start_date' => '2025-06-02',
-        'master_end_date' => '2025-06-13',
+        'bachelor_start_date' => '2026-01-26',
+        'bachelor_end_date' => '2026-02-22',
+        'master_start_date' => '2026-01-26',
+        'master_end_date' => '2026-02-22',
     ],
 
     /*

@@ -13,6 +13,7 @@ class StudentSurvey extends Model
     protected $fillable = [
         'student_id',
         'course_id',
+        'personnel_id',
         'semester_id',
         'status',
     ];

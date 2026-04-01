@@ -6,26 +6,25 @@
             </svg>
             <span class="sr-only">Info</span>
             <div>
-              <span class="font-medium">Hapësira ku pedagogu parashtron mendime, rekomandime, 
-                vërejtje, kufizime, rezerva që lidhen me zhvillimin e lëndës në fjalë gjatë vitit akademik, 
-                nëse ka, si edhe elementët e Kodit të Etikës</span>
+              <span class="font-medium">The space in which the lecturer can provide recommendations, 
+                suggestions, warnings, restrictions, reserves that are linked to the development of the course in words 
+                during the academic year, if any, as well as elements of the Code of Ethics</span>
             </div>
         </div>
 
         <div class="flex p-4 my-4 mx-2 text-xs sm:text-sm text-gray-600 bg-yellow-50 rounded-lg" role="alert">
             <div class="font-medium">
-                    Studenti ështe i detyruar të respektojë rregullat e etikës të përfshira në rregulloret e brendshme
-                    si Rregullorja e Disiplinës së Studentëve, Rregullat mbi Organizimin e Provimeve etj.
-                    Studenti mban përgjegjësi të plotë në cdo rast shkeljeje të rregullave lidhur me organizimin e provimeve,
-                    plagjiaturën, falsifikimin. Gjithashtu, mban përgjegjësi në rast të shkeljeve të të gjitha normave të tjera
-                    që rregullojnë marrëdhëniet mes studentëve me njëri-tjetrin dhe me personelin akademik dhe atë mbështetës.
-                    <span class="italic font-bold">← Ky tekst do të shtohet automatikisht.</span>
+            The student is required to comply with the rules of ethics included in internal regulations such as the Student Discipline Regulation, the Examination Organization Rules, etc.
+The student bears full responsibility in any case of violation of the rules related to the organization of exams, plagiarism, or falsification.
+Furthermore, the student is also held accountable for violations of all other norms that regulate relationships between students and between students and academic or support staff.
+
+                    <span class="italic font-bold">← This text will be added automatically.</span>
                 </span>
             </div>
         </div>
 
         <div class="col-span-full px-2">
-            <label for="additionalNotesAlb" class="block text-sm font-medium leading-6 text-gray-900">Albanian note *(opsional)</label>
+            <label for="additionalNotesAlb" class="block text-sm font-medium leading-6 text-gray-900">Albanian note *(optional)</label>
             <div class="mt-1">
                 <textarea id="additionalNotesAlb" name="additionalNotesAlb[lecturer_notes]" rows="5" class="block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6">{{ old('additionalNotesAlb.lecturer_notes', $course->syllabusAlb ? $course->syllabusAlb->lecturer_notes: '') }}</textarea>
                 @error('additionalNotesAlb.lecturer_notes')
@@ -35,7 +34,7 @@
         </div>
 
         <div class="col-span-full px-2 mt-6">
-            <label for="additionalNotesEn" class="block text-sm font-medium leading-6 text-gray-900">English note *(opsional)</label>
+            <label for="additionalNotesEn" class="block text-sm font-medium leading-6 text-gray-900">English note *(optional)</label>
             <div class="mt-1">
                 <textarea id="additionalNotesEn" name="additionalNotesEn[lecturer_notes]" rows="5" class="block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6">{{ old('additionalNotesEn.lecturer_notes', $course->syllabusEn ? $course->syllabusEn->lecturer_notes: '' ) }}</textarea>
                 @error('additionalNotesEn.lecturer_notes')

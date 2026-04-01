@@ -20,4 +20,5 @@ return [
     'advisors' => 'Advisors',
     'teaching_load' => 'Teaching load',
     'course_registrations' => 'Course registrations',
+    'courses' => 'Courses',
 ];

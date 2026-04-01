@@ -63,47 +63,52 @@ class CalculateSurveyStatistics extends Command
 
             $mean = 0.00;
             $percentage = 0.00;
-            
-            foreach ($questions as $question) {
-                $stats = $this->surveyService->getSurveyAnswerStats($course, $semester, $question);
-                $questionStats[$question->id] = $stats;
-            
-                $percentage += $stats['percentage'];
-                $mean += $stats['mean'];
-            }
-            
-            if (count($questions) > 0) {
-                $percentage = number_format(($percentage / count($questions)), 2);
-                $mean = number_format(($mean / count($questions)), 2);
-            }
 
-            $count = 0;
-            foreach ($course->students as $student) {
-                if ($student->hasCompletedSurvey($course->id, $course->semester_id)) {
-                    $count++;
+            foreach($course->surveyPersonnel as $personnel)
+            {
+                foreach ($questions as $question) {
+                    $stats = $this->surveyService->getSurveyAnswerStats($course, $personnel, $semester, $question);
+                    $questionStats[$question->id] = $stats;
+                
+                    $percentage += $stats['percentage'];
+                    $mean += $stats['mean'];
                 }
-            }
+                
+                if (count($questions) > 0) {
+                    $percentage = number_format(($percentage / count($questions)), 2);
+                    $mean = number_format(($mean / count($questions)), 2);
+                }
 
-            // Check if the statistics already exist
-            $existingStats = CourseSurveyStatistics::where('course_id', $course->id)->first();
+                $count = 0;
+                foreach ($course->students as $student) {
+                    if ($student->hasCompletedSurvey($course->id, $course->semester_id)) {
+                        $count++;
+                    }
+                }
 
-            if ($existingStats) {
-                // Update the existing record
-                $existingStats->update([
-                    'mean' => $mean,
-                    'percentage' => $percentage,
-                    'completed_count' => $count,
-                ]);
-                $this->info("Updated statistics for course: {$course->code}");
-            } else {
-                // Create a new record
-                CourseSurveyStatistics::create([
-                    'course_id' => $course->id,
-                    'mean' => $mean,
-                    'percentage' => $percentage,
-                    'completed_count' => $count,
-                ]);
-                $this->info("Created statistics for course: {$course->code}");
+                // Check if the statistics already exist
+                $existingStats = CourseSurveyStatistics::where('course_id', $course->id)->first();
+
+                if ($existingStats) {
+                    // Update the existing record
+                    $existingStats->update([
+                        'mean' => $mean,
+                        'percentage' => $percentage,
+                        'completed_count' => $count,
+                        'personnel_id' => $personnel->id,
+                    ]);
+                    $this->info("Updated statistics for course: {$course->code}");
+                } else {
+                    // Create a new record
+                    CourseSurveyStatistics::create([
+                        'course_id' => $course->id,
+                        'mean' => $mean,
+                        'percentage' => $percentage,
+                        'completed_count' => $count,
+                        'personnel_id' => $personnel->id,
+                    ]);
+                    $this->info("Created statistics for course: {$course->code}");
+                }
             }
         }
 

@@ -3,7 +3,7 @@
         <div class="sm:flex sm:items-center mx-2 pt-5 space-y-3">
             <div class="sm:flex-auto">
               <h1 class="text-base font-semibold leading-6 text-gray-900">Textbooks </h1>
-              <p class="text-sm text-gray-700">Literatura e detyrueshme</p>
+              <p class="text-sm text-gray-700">Required literature</p>
             </div>
             <div class="mt-4 sm:ml-16 sm:mt-0 sm:flex-none">
                 <div id="addTextBookButton"></div>
@@ -73,7 +73,7 @@
                     </div>
                 </div>
             
-            <template x-if="!syllabusLocked">
+            <template x-if="true || (syllabusContentState != 'not-submitted' && !isDepartmentHead)">
                 <template x-teleport="#addTextBookButton">
                     <button type="button" @click="addTextbook()" class="text-white bg-gradient-to-r from-green-400 via-green-500 to-green-600 hover:bg-gradient-to-br focus:ring-4 focus:outline-none focus:ring-green-300 _dark:focus:ring-green-800 font-medium rounded-lg text-xs px-3 py-1.5 text-center">Add New Textbook</button>
                 </template>
@@ -83,10 +83,10 @@
                 <div class="sm:flex sm:items-center">
                     <div class="sm:flex-auto">
                       <h1 class="text-base font-semibold leading-6 text-gray-900">References </h1>
-                      <p class="text-sm text-gray-700">Literatura e rekomanduar</p>
+                      <p class="text-sm text-gray-700">Recommended literature</p>
                     </div>
                 </div>
-                <template x-if="!syllabusLocked">
+                <template x-if="true || (syllabusContentState != 'not-submitted' && !isDepartmentHead)">
                     <button type="button" @click="addReference()" class="text-white bg-gradient-to-r from-green-400 via-green-500 to-green-600 hover:bg-gradient-to-br focus:ring-4 focus:outline-none focus:ring-green-300 _dark:focus:ring-green-800 font-medium rounded-lg text-xs px-3 py-1.5 text-center">Add New Reference</button>
                 </template>
             </div>

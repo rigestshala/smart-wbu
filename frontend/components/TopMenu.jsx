@@ -60,7 +60,7 @@ export default function TopMenu(){
                                 <button type="button" onClick={() => updateLogOutIsOpen(!logOutIsOpen)} className="-m-1.5 flex items-center p-1.5" id="user-menu-button" aria-expanded="false" aria-haspopup="true">
                                     <span className="sr-only">Open user menu</span>
                                     { user.person.photo 
-                                        ? <img className="h-8 w-8 rounded-full bg-gray-50" src={`https://bis.beder.edu.al/content/photos/${ user.person_type === 'App\\Models\\Personnel' ? 'personnel' : 'students' }/orig/${user.person.photo}`} alt="photo" />
+                                        ? <img className="h-8 w-8 rounded-full bg-gray-50" src={`https://smart.wbu.edu.al/content/photos/${ user.person_type === 'App\\Models\\Personnel' ? 'personnel' : 'students' }/orig/${user.person.photo}`} alt="photo" />
                                         :  <AvatarIcon className= 'h-8 w-8 rounded-full text-gray-100 bg-blue-300' />
                                     } 
                                     <span className="hidden lg:flex lg:items-center">

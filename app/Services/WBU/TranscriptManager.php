@@ -12,8 +12,8 @@ class TranscriptManager
 {
 
     public static function getTranscript($student, $forceType = null) {
-        $transcriptFormat = 'final';
-        // $transcriptFormat = 'detailed';
+        // $transcriptFormat = 'final';
+        $transcriptFormat = 'detailed';
         $calculationMatrix = ['overfour' => 'ects', 'overten' => 'ects'];
         // $forceType = ['overfour' => 'credit', 'overten' => 'credit'];
 
@@ -85,6 +85,7 @@ class TranscriptManager
             }
             $transcriptTotals = \App\Services\WBU\AverageCalculator::getTotals($lastSemester, $transferSemester, $calculationMatrix);
                 
+            // dd($transcriptData);
             $transcript = new DetailedTranscript($student, $transcriptData, $transcriptTotals);
             return $transcript;
         }

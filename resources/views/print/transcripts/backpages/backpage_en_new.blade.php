@@ -261,5 +261,5 @@
 <p>The transcript is official, when it is submitted in the format of colored paper and with the stamp of the institution.
   The transcript contains the signature in blue by the head of the Registrar's office, on which there is the official seal
   of the institution. To validate the authenticity of the transcript, please scan the QR code on the front page or visit
-  https://bis.beder.edu.al/validate. For further information, you can call at no. +355 4 2419 200.</p>
+  https://smart.wbu.edu.al/validate. For further information, you can call at no. +355 4 2419 200.</p>
   

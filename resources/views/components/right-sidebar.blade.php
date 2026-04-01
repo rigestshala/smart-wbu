@@ -1,5 +1,6 @@
 @props([
     'elements' => [],
+    'withscroll' => false,
 ])
 
 <div class="_rounded-lg overflow-hidden _shadow pb-5">
@@ -11,7 +12,12 @@
             
             <div class="_border-b _border-gray-200 p-2 rounded-lg cursor-pointer select-none flex justify-between items-center hover:text-red-800"
                 :class="{'text-red-800 bg-gradient-to-r from-yellow-100 via-yellow-200 to-yellow-300 font-medium shadow': tab === '{{ $key }}' }"
-                @click.prevent="tab = '{{ $key }}'; window.location.hash = '{{ $key }}'">
+                @if($withscroll)
+                @click.prevent="tab = '{{ $key }}'; window.location.hash = '{{ $key }}'; scrollToElementWithOffset('#{{ $key }}', 250);"
+                @else
+                @click.prevent="tab = '{{ $key }}'; window.location.hash = '{{ $key }}'"
+                @endif
+                >
                 <div class="flex items-center">
                     @php $name = 'icons/' . $tab['icon']; @endphp
                     @svg($name, 'h-5 w-5')

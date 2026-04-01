@@ -73,7 +73,7 @@
             </div>
             
             <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-4 px-4">
-                <label for="thesis_defence_date" class="block text-sm font-medium leading-6 text-gray-900 sm:pt-1.5">Thesis Defence Date <span class="text-red-500">*</span></label>
+                <label for="thesis_defence_date" class="block text-sm font-medium leading-6 text-gray-900 sm:pt-1.5">Thesis Defence Date </label>
                 <div class="sm:col-span-2">
                     <div class="relative">
                         <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
@@ -88,7 +88,7 @@
             </div>
     
             <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-4 px-4">
-                <label for="graduation_diploma_no" class="block text-sm font-medium leading-6 text-gray-900 sm:pt-1.5">Diploma Number <span class="text-red-500">*</span></label>
+                <label for="graduation_diploma_no" class="block text-sm font-medium leading-6 text-gray-900 sm:pt-1.5">Diploma Number </label>
                 <div class="sm:col-span-2">
                     <div class="flex items-center gap-2">
                         <input type="text" name="graduation_diploma_no" id="graduation_diploma_no" value="{{ old('graduation_diploma_no') ?? $student->graduation?->graduation_diploma_no }}" placeholder="diploma number" autocomplete="graduation_diploma_no" class="block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:max-w-xs sm:text-sm sm:leading-6">
@@ -101,7 +101,7 @@
             </div>
     
             <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-4 px-4">
-                <label for="graduation_issue_date" class="block text-sm font-medium leading-6 text-gray-900 sm:pt-1.5">Diploma Issue Date <span class="text-red-500">*</span></label>
+                <label for="graduation_issue_date" class="block text-sm font-medium leading-6 text-gray-900 sm:pt-1.5">Diploma Issue Date </label>
                 <div class="sm:col-span-2">
                     <div class="relative">
                         <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">

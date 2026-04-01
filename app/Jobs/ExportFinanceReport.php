@@ -42,6 +42,6 @@ class ExportFinanceReport implements ShouldQueue
         Excel::store($export, "public/{$fileName}");
 
         // Send the email with the file attached
-        Mail::mailer('bis')->to(['emiraka@beder.edu.al'])->send(new ExportFinanceReportEmail($filePath, $fileName));
+        Mail::mailer('bis')->to(['rigest.shala@wbu.edu.al'])->send(new ExportFinanceReportEmail($filePath, $fileName));
     }
 }

@@ -8,6 +8,7 @@ module.exports = {
     './resources/**/*.js',
     './frontend/**/*.jsx',
     "./node_modules/@themesberg/**/*.js",
+    './resources/frontend/**/*.jsx',
   ],
   content: ['./src/**/*.{html,js}'],
   darkMode: false, // or 'media' or 'class'

@@ -56,6 +56,43 @@ class Course extends Model
         'is_locked',
         'section_order',
         'comment',
+
+        'attendance_percent',
+        'attendance_count',
+        'assignment_count',
+        'assignment_percent',
+        'seminars_count',
+        'seminars_percent',
+        'project_count',
+        'project_percent',
+        'lab_count',
+        'lab_percent',
+        'practical_assignment_count',
+        'practical_assignment_percent',
+        'presentation_count',
+        'presentation_percent',
+        'quiz_count',
+        'quiz_percent',
+        'midterm_count',
+        'midterm_percent',
+        'final_count',
+        'final_percent',
+        'other_count',
+        'other_percent',
+
+        'assessment1_count',
+        'assessment1_percent',
+        'assessment2_count',
+        'assessment2_percent',
+        'assessment3_count',
+        'assessment3_percent',
+        'assessment4_count',
+        'assessment4_percent',
+        'assessment5_count',
+        'assessment5_percent',
+        'assessment6_count',
+        'assessment6_percent',
+ 
     ];
 
     protected function getTranslatedNameAttribute() : string
@@ -118,10 +155,17 @@ class Course extends Model
         return $this->hasMany(StudentFinalGrade::class);
     }
 
-    public function surveyOverallStatistics(): \Illuminate\Database\Eloquent\Relations\HasOne
+    public function surveyOverallStatistics(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
-        return $this->hasOne(CourseSurveyStatistics::class);
+        return $this->hasMany(CourseSurveyStatistics::class);
     }
+
+    public function personnelSurveyOveralStatistics(Personnel $personnel)
+    {
+        return $this->surveyOverallStatistics()
+            ->firstWhere('personnel_id', $personnel->id);
+    }
+
 
     /**
      * The personnel that belong to the course.
@@ -159,9 +203,44 @@ class Course extends Model
 
     }
 
+    public function assistants()
+    {
+        return $this->hasManyThrough(Personnel::class, PersonnelCourse::class, 'course_id', 'id', 'id', 'personnel_id')
+            ->where('role_type', 'assistant');
+
+    }
+    
+    public function surveyPersonnel()
+    {
+        return $this->hasManyThrough(Personnel::class, PersonnelCourse::class, 'course_id', 'id', 'id', 'personnel_id')
+            ->where('survey', true);
+    }
+
     public function exams(): \Illuminate\Database\Eloquent\Relations\hasMany
     {
-        return $this->hasMany(CourseExam::class);
+         return $this->hasMany(CourseExam::class)
+            ->orderByRaw("
+                CASE type
+                    WHEN 'participation' THEN 1
+                    WHEN 'assignments' THEN 2
+                    WHEN 'seminars_grade' THEN 3
+                    WHEN 'project' THEN 4
+                    WHEN 'labs' THEN 5
+                    WHEN 'practical_assignment' THEN 6
+                    WHEN 'presentation' THEN 7
+                    WHEN 'quiz' THEN 8
+                    WHEN 'midterm' THEN 9
+                    WHEN 'final_exam' THEN 10
+                    WHEN 'assessment1' THEN 11
+                    WHEN 'assessment2' THEN 12
+                    WHEN 'assessment3' THEN 13
+                    WHEN 'assessment4' THEN 14
+                    WHEN 'assessment5' THEN 15
+                    WHEN 'assessment6' THEN 16
+                    WHEN 'other' THEN 17
+                    ELSE 99
+                END
+            ");
     }
 
     public function getStartYearAttribute()
@@ -217,7 +296,26 @@ class Course extends Model
 
     public function getSyllabusLockedAttribute()
     {
-        return $this->syllabuses->every(fn($s) => $s->is_locked === true);
+        // return $this->syllabuses->every(fn($s) => $s->is_locked === true);
+        return $this->syllabuses->isNotEmpty() && $this->syllabuses->every(fn($s) => $s->is_locked === true);
+    }
+
+
+    public function getContentStatusAttribute(): string
+    {
+        $statuses = $this->syllabuses->pluck('status')->toArray();
+
+        if (in_array('rejected', $statuses)) {
+            return 'rejected';
+        }
+        if (in_array('waiting', $statuses)) {
+            return 'waiting';
+        }
+        if (in_array('approved', $statuses)) {
+            return 'approved';
+        }
+
+        return 'not-submitted';
     }
 
     public function getDescriptionAlbAttribute()
@@ -292,9 +390,7 @@ class Course extends Model
         $exams = $this->exams()->get();
 
         foreach ($exams as $exam) {
-            $statusPercent = $this->getExamGradeStatusPercent($exam->id);
-
-            if ($statusPercent < 100.00) {
+            if(!$exam->allStudentsGraded) {
                 return false;
             }
         }
@@ -367,19 +463,37 @@ class Course extends Model
      */
     public function students()
     {
-        return $this->hasManyThrough(Student::class, StudentCourse::class, 'course_id', 'id', 'id', 'student_id');
+        return $this->belongsToMany(Student::class, 'student_courses', 'course_id', 'student_id')
+            ->where('student_courses.deleted_at', null)
+            ->withPivot(['repeat_type']);
+
+        // return $this->hasManyThrough(Student::class, StudentCourse::class, 'course_id', 'id', 'id', 'student_id');
     }
 
     public function getApprovedStudentsAttribute() {
-        if ($this->semester_id == app('latestSemester')->id) {
-            return $this->students->filter(fn($s) => $s->has_register_latest_semester_courses )->unique();        
-        }
-        return $this->students->filter(fn($s) => $s->has_register_semester_courses )->unique();
+        // if ($this->semester_id == app('latestSemester')->id) {
+        //     return $this->students()->where('status', 'ongoing')->get()
+        //         ->filter(fn($s) => $s->hasRegisteredCoursesForSemester($this->semester_id) )->unique();        
+        // }
+        return $this->students()->where('status', 'ongoing')->get()
+            ->filter(fn($s) => $s->hasRegisteredCoursesForSemester($this->semester) )->unique();
+    }
+
+    public function getAllApprovedStudentsAttribute() {
+        // if ($this->semester_id == app('latestSemester')->id) {
+        //     return $this->students()->get()
+        //         ->filter(fn($s) => $s->hasRegisteredCoursesForSemester($this->semester_id) )->unique();        
+        // }
+        return $this->students()->get()
+            ->filter(fn($s) => $s->hasRegisteredCoursesForSemester($this->semester) )->unique();
     }
 
     public function studentRegistrations()
     {
-        return $this->hasMany(StudentCourse::class);
+        return $this->hasMany(StudentCourse::class)
+            ->join('students', 'students.id', 'student_courses.student_id')
+            ->where('students.status', 'ongoing')
+            ->where('student_courses.deleted_at', null);
     }
 
     /**
@@ -548,6 +662,33 @@ class Course extends Model
     {
         return 16 * $this->lecture_hour_per_week;
     }
+
+    public function getSyllabusCheckedAttribute()
+    {
+        $isChecked = \DB::table('syllabus_evaluations')
+            ->where('course_id', $this->id)
+            ->where('checked', true)
+            ->whereNull('deleted_at')
+            ->exists();
+        return $isChecked ? true : false;
+    }
+
+    public function getSyllabusCheckedByAttribute()
+    {
+        $checked = \DB::table('syllabus_evaluations')
+            ->where('course_id', $this->id)
+            ->where('checked', true)
+            ->whereNull('deleted_at')
+            ->get();
+
+        if($checked->isEmpty()) {
+            return '-';
+        }
+
+        $by = \App\Models\Personnel::find($checked->first()->checked_by);
+        return $by->title . ' ' . $by->fullName . ' at ' . $checked->first()->updated_at;
+    }
+
 
     public function toSearchableArray(): array
     {

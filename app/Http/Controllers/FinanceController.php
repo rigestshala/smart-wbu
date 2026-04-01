@@ -86,7 +86,6 @@ class FinanceController extends Controller
 
         $student = $student->fresh();
 
-        // $url = 'https://obis.beder.edu.al/finance?method=get_student_data&student_id='.$student->id.'&code=12jkdfioay8199epdjdsnufvdoiafu8wehugbncoi91r0913uyr09jIDAKJSHFlksdfjias892u31j9eo2idisklhfo819uedqincohd';
         // $client = new Client();
         // $response = $client->get($url);
         // $jsonData = $response->getBody();
@@ -203,7 +202,7 @@ class FinanceController extends Controller
 
     public function studentTranscriptt(Student $student)
     {
-        $url = 'https://obis.beder.edu.al/transcript-info-json?code=12jkdfioay8199epdjdsnufvdoiafu8wehugbncoi91r0913uyr09jIDAKJSHFlksdfjias892u31j9eo2idisklhfo819uedqincohd&student_no=' . $student->number;
+        $url = '' . $student->number;
 
         $client = new Client();
         $response = $client->get($url);
@@ -276,5 +275,53 @@ class FinanceController extends Controller
             ->filter(fn($grade) => !$grade['evaluation']['passed']);
 
         return view('finance.students.transcript_new', compact('student', 'transcriptData', 'transcriptTotals', 'failedCourses'));
+    }
+
+
+        public function studentSpecialTranscript(Student $student)
+    {
+        \DB::statement('SET search_path TO grade_history, public');
+
+        if (Auth::user()->is_student) {
+            if (Auth::user()->person_id !== $student->id) {
+                abort(403);
+            }
+        }
+
+        if (Auth::user()->is_advisor && !Auth::user()->is_department_head) {
+            $studentIds = Auth::user()->person->students->where('status', 'ongoing')->pluck('id');
+            if (!$studentIds->contains($student->id)) {
+                abort(403);
+            }
+        }
+
+        if (
+            Gate::denies('student') &&
+            Gate::denies('finance') &&
+            Gate::denies('chancellor') &&
+            Gate::denies('vice_rector') &&
+            Gate::denies('academic_advisor') &&
+            Gate::denies('student_affairs') &&
+            Gate::denies('department_head')
+        ) {
+            abort(403);
+        }
+
+        $transcript = (new \App\Services\WBU\TranscriptManager)->getTranscript($student, 'detailed');
+
+        $transcriptData = $transcript->getTranscriptData();
+        $transcriptTotals = $transcript->getTranscriptTotals();
+        // dd($transcriptData);
+        $failedCourses = $transcriptData
+            ->pluck('grades')
+            ->flatten(1)
+            ->groupBy('courseCode')
+            // ->get('HSM 105')
+            // ->pluck('evaluation')
+            // ->dd()
+            ->map(fn($grades) => $grades->sortByDesc('id')->first())
+            ->filter(fn($grade) => !$grade['evaluation']['passed']);
+
+        return view('finance.students.transcript_special', compact('student', 'transcriptData', 'transcriptTotals', 'failedCourses'));
     }
 }

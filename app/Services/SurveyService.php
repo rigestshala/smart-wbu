@@ -7,6 +7,7 @@ use App\Models\SurveyQuestion;
 use App\Models\Semester;
 use App\Models\Course;
 use App\Models\CourseSurveyStatistics;
+use App\Models\Personnel;
 use App\Models\Student;
 use Illuminate\Support\Facades\DB;
 
@@ -25,11 +26,12 @@ class SurveyService
     /**
      * Check if the student has completed the survey for a specific course in the current semester
      */
-    public function hasCompletedSurvey(Student $student, Course $course, Semester $semester)
+    public function hasCompletedSurvey(Student $student, Course $course, Personnel $personnel, Semester $semester)
     {
         return StudentSurvey::where('student_id', $student->id)
             ->where('course_id', $course->id)
             ->where('semester_id', $semester->id)
+            ->where('personnel_id', $personnel->id)
             ->exists();
     }
 
@@ -47,7 +49,7 @@ class SurveyService
     /**
      * Store the survey and its results
      */
-    public function storeSurvey(Student $student, Course $course, array $requestData, Semester $semester)
+    public function storeSurvey(Student $student, Course $course, Personnel $personnel, array $requestData, Semester $semester)
     {
         
         $questions = SurveyQuestion::where('semester_id', $semester->id)
@@ -72,6 +74,7 @@ class SurveyService
                 'student_id' => $student->id,
                 'course_id' => $course->id,
                 'semester_id' => $semester->id,
+                'personnel_id' => $personnel->id,
                 'status' => 1,
             ]);
 
@@ -87,7 +90,7 @@ class SurveyService
             $percentage = 0.00;
             
             foreach ($questions as $question) {
-                $stats = $this->getSurveyAnswerStats($course, $semester, $question);
+                $stats = $this->getSurveyAnswerStats($course, $personnel, $semester, $question);
                 $questionStats[$question->id] = $stats;
             
                 $percentage += $stats['percentage'];
@@ -101,13 +104,16 @@ class SurveyService
 
             $count = 0;
             foreach ($course->students as $student) {
-                if ($student->hasCompletedSurvey($course->id, $course->semester_id)) {
+                if ($student->hasCompletedSurvey($course->id, $personnel->id, $course->semester_id)) {
                     $count++;
                 }
             }
 
             // Check if the statistics already exist
-            $existingStats = CourseSurveyStatistics::where('course_id', $course->id)->first();
+            $existingStats = CourseSurveyStatistics::query()
+                ->where('course_id', $course->id)
+                ->where('personnel_id', $personnel->id)
+                ->first();
 
             if ($existingStats) {
                 $existingStats->update([
@@ -118,6 +124,7 @@ class SurveyService
             } else {
                 CourseSurveyStatistics::create([
                     'course_id' => $course->id,
+                    'personnel_id' => $personnel->id,
                     'mean' => $mean,
                     'percentage' => $percentage,
                     'completed_count' => $count,
@@ -136,7 +143,7 @@ class SurveyService
      */
     public function getLecturerCoursesWithStudents($lecturer, Semester $semester)
     {
-        return $lecturer->courses()
+        return $lecturer->surveyCourses()
             ->where('semester_id', $semester->id)
             ->whereHas('students')
             ->get();
@@ -145,7 +152,7 @@ class SurveyService
     /**
      * Get the percentage of students who selected each answer (1 to 5) for a specific course and semester
      */
-    public function getDetailedSurveyAnswerPercentages(Course $course, Semester $semester)
+    public function getDetailedSurveyAnswerPercentages(Course $course, Personnel $personnel, Semester $semester)
     {
         // Initialize an array with keys 1 to 5, and values set to 0
         $answerCounts = [
@@ -158,6 +165,7 @@ class SurveyService
 
         // Get all the survey results for the given course and semester
         $surveyResults = StudentSurvey::where('course_id', $course->id)
+            ->where('personnel_id', $personnel->id)
             ->where('semester_id', $semester->id)
             ->with('results')  // Eager load the survey results
             ->get();
@@ -193,17 +201,22 @@ class SurveyService
             ];
         }
 
+        // if($surveyResults->count() > 0 )
+        // {
+        //     dd($answerPercentages);
+        // }
         // Return the array with percentages for each answer option (1 to 5)
         return $answerPercentages;
     }
 
-    public function getSurveyAnswerStats(Course $course, Semester $semester, SurveyQuestion $question)
+    public function getSurveyAnswerStats(Course $course, Personnel $personnel, Semester $semester, SurveyQuestion $question)
     {
         // Get all the answers for the given course and semester for the question
         $answers = DB::table('student_surveys')
             ->join('student_survey_results', 'student_surveys.id', '=', 'student_survey_results.survey_id')
             ->join('survey_questions', 'survey_questions.id', '=', 'student_survey_results.question_id')
             ->where('student_surveys.course_id', $course->id)
+            ->where('student_surveys.personnel_id', $personnel->id)
             ->where('student_surveys.semester_id', $semester->id)
             // ->where('survey_questions.id', $question->id)
             ->get();

@@ -30,15 +30,17 @@ class SurveyController extends Controller
 
         // Use the SurveyService to get the student's courses and check if all surveys are completed
         $studentSemesterCourses = $this->surveyService->getStudentSemesterCourses($student, $currentSemester);
+        $studentSurveyPersonnel = $studentSemesterCourses->map->surveyPersonnel?->flatten();
+        $studentSurveyPersonnelCount = $studentSemesterCourses->map->surveyPersonnel->count();
         $studentSemesterCoursesCount = $studentSemesterCourses->count();
         $studentSurveyCount = $student->surveys()->where('semester_id', $currentSemester->id)->count();
 
-        $allCoursesSurveyCompleted = $studentSemesterCoursesCount === $studentSurveyCount;
+        $allCoursesSurveyCompleted = $studentSurveyPersonnelCount === $studentSurveyCount;
 
-        return view('courses.survey.index', compact('studentSemesterCourses', 'allCoursesSurveyCompleted'));
+        return view('courses.survey.index', compact('studentSemesterCourses', 'allCoursesSurveyCompleted', 'studentSurveyPersonnel'));
     }
 
-    public function questions(Course $course, Request $request)
+    public function questions(Course $course, Personnel $personnel, Request $request)
     {
         // App::setLocale($locale);
         $lang = $request->get('lang', 'sq');
@@ -47,7 +49,7 @@ class SurveyController extends Controller
         $currentSemester =  App('currentSemester');//Semester::find(75); //
 
         // Check if the student has already completed the survey for this course
-        if ($this->surveyService->hasCompletedSurvey($student, $course, $currentSemester)) {
+        if ($this->surveyService->hasCompletedSurvey($student, $course, $personnel, $currentSemester)) {
             return redirect()->back()->with('status', ['type' => 'warning', 'title' => 'Survey has already been completed!']);
         }
 
@@ -55,10 +57,10 @@ class SurveyController extends Controller
         $langId = $lang === 'sq' ? 1 : 2; // Assuming lang_id 1 is for Albanian and 2 for another language
         $surveyQuestions = $this->surveyService->getSurveyQuestions($currentSemester, $langId);
 
-        return view('courses.survey.questions', compact('course', 'surveyQuestions', 'lang'));
+        return view('courses.survey.questions', compact('course', 'personnel', 'surveyQuestions', 'lang'));
     }
 
-    public function store(Request $request, Course $course)
+    public function store(Request $request, Course $course, Personnel $personnel)
     {
         $requestData = $request->except('_token'); // Exclude _token from the data
         $currentSemester = app('currentSemester');//Semester::find(75); // 
@@ -66,7 +68,7 @@ class SurveyController extends Controller
         // dd($currentSemester);
         try {
             $student = Auth::user()->person;
-            $this->surveyService->storeSurvey($student, $course, $requestData, $currentSemester);
+            $this->surveyService->storeSurvey($student, $course, $personnel, $requestData, $currentSemester);
 
             return redirect()->route('survey.index')->with('status', ['type' => 'success', 'title' => 'Saved successfully!']);
         } catch (\Exception $e) {
@@ -94,7 +96,7 @@ class SurveyController extends Controller
         $surveyAnswerPercentages = [];
     
         foreach ($courses as $course) {
-            $surveyAnswerPercentages[$course->id] = $this->surveyService->getDetailedSurveyAnswerPercentages($course, $semester);
+            $surveyAnswerPercentages[$course->id] = $this->surveyService->getDetailedSurveyAnswerPercentages($course, $lecturer, $semester);
         }
 
         $semesterIds = $lecturer->courses()->pluck('semester_id')->unique();
@@ -106,7 +108,7 @@ class SurveyController extends Controller
         return view('personnel.lecturer.surveys.results', compact('courses', 'semesters', 'semester', 'surveyAnswerPercentages'));
     }
 
-    public function lecturerSurveyDetails(Semester $semester, Course $course, Request $request)
+    public function lecturerSurveyDetails(Semester $semester, Course $course, Personnel $personnel, Request $request)
     {
         $lang = $request->get('lang', 'sq'); // Default to 'sq' if no lang is provided
 
@@ -119,7 +121,7 @@ class SurveyController extends Controller
         $overallPercentage = 0;
         
         foreach ($questions as $question) {
-            $stats = $this->surveyService->getSurveyAnswerStats($course, $semester, $question);
+            $stats = $this->surveyService->getSurveyAnswerStats($course, $personnel, $semester, $question);
             $questionStats[$question->id] = $stats;
         
             $overallPercentage += $stats['percentage'];
@@ -144,7 +146,8 @@ class SurveyController extends Controller
             'overallMean', 
             'studentsWithSufficientAttendanceCount', 
             'totalAttendancePercentage',
-            'lang'
+            'lang',
+            'personnel'
         ));
     }
 

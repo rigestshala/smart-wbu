@@ -28,7 +28,7 @@ class PersonnelCourseController extends Controller
             ->get()
             ->map(fn($v) => $v->lastVersion);
             
-        $courseVersions = CourseDefinitionVersion::select('id', 'code', 'start_year', 'name_en', 'name')->get();
+        $courseVersions = CourseDefinitionVersion::select('id', 'code', 'start_year', 'language', 'name_en', 'name')->get();
         
         $courseAppointments = $this->getCourseAppointments(); 
         
@@ -49,7 +49,7 @@ class PersonnelCourseController extends Controller
             ->where('start_date', '<', now())
             ->where('end_date', '>', now())
             ->orderBy('personnel.first_name')
-            ->select('personnel.*') 
+            ->select('personnel.first_name', 'personnel.last_name', 'personnel.id', 'personnel.email', 'personnel.title') 
             ->get();
 
         // dd($lecturers);

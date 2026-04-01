@@ -6,7 +6,7 @@
             </svg>
             <span class="sr-only">Info</span>
             <div>
-              <span class="font-medium">Objektivat e lëndës janë synimet që lënda tenton të arrijë në përfundimi të saj.</span>
+              <span class="font-medium">The objectives of the course are the goals that the course aims to achieve at the end of it.</span>
             </div>
         </div>
 

@@ -20,8 +20,18 @@ class Index extends Controller
 
         $courses = collect();
 
-        if ($student->has_register_semester_courses) {
-            $courses = $student->courses()->with('lecturer')->where('courses.semester_id', $currentSemester->id)->get();
+        if ($student->has_register_semester_courses || true) {
+            $courses = $student->courses()->with('lecturer')
+                ->where('is_sealed', false)
+                ->get()
+                // ->makeVisible('contentStatus')
+                // ->where('courses.semester_id', $currentSemester->id)->get()
+                ->each(function ($course) use ($student) {
+                    $attendancePercent = $student->getAttendancePercent($course); 
+                    // Ensure accessor appears in toArray()/JSON by appending
+                    $course->append('content_status');
+                    $course->attendance_percent = $attendancePercent;
+                });
         }
 
         return view('student.courses.index', compact('courses'));

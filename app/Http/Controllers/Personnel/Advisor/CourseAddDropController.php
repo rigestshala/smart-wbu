@@ -10,6 +10,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Controllers\Controller;
 use App\Models\Student;
+use App\Jobs\SendCourseApprovalEmail;
 
 class CourseAddDropController extends Controller
 {
@@ -29,7 +30,10 @@ class CourseAddDropController extends Controller
 
     public function show(Student $student){
 
-        $courseVersionIds = $student->curriculumCourses->pluck('id');
+        // $courseVersionIds = $student->curriculumCourses->pluck('id');
+        // $courses = $this->currentSemester->courses()->whereIn('version_id', $courseVersionIds)->get();
+
+        $courseVersionIds = $student->curriculumCourses->where('pivot.semester', '<', ($student->currentClass * 2) + 1)->pluck('id');
         $courses = $this->currentSemester->courses()->whereIn('version_id', $courseVersionIds)->get();
 
         $studentCourses = $this->getStudentCourses($student);
@@ -48,6 +52,12 @@ class CourseAddDropController extends Controller
         ])
         ->orderByDesc('id')
         ->first();
+
+        $studentCourseRegistrationInstances = \DB::table('student_courses')
+            ->where('student_id', $student->id)
+            ->where('semester_id', $this->currentSemester->id)
+            ->where('deleted_at', null)
+            ->get();
 
         $studentMessage = null;
         $isAddDropSession = null;
@@ -75,7 +85,8 @@ class CourseAddDropController extends Controller
             'addDropStatus', 
             'studentMessage', 
             'totalEcts', 
-            'isAddDropSession'
+            'isAddDropSession',
+            'studentCourseRegistrationInstances'
         ));
     }
 
@@ -110,6 +121,12 @@ class CourseAddDropController extends Controller
         }
 
         $newStatus = $request->input('newStatus');
+
+        $advisorEmail = Auth::user()->person->email;
+        
+        if($newStatus == 'approved'){
+            SendCourseApprovalEmail::dispatch($student->id, $advisorEmail);
+        }
 
         $courseRegistration = StudentCourseRegistration::where([
             'student_id' => $student->id,
@@ -156,7 +173,9 @@ class CourseAddDropController extends Controller
 
     private function getStudentCourses($student)
     {
-        return $student->courses()->with('lecturer')->where('grades_finalized', 0)->get();
+        return $student->courses()->with('lecturer')
+            ->where('courses.semester_id', app('currentSemester')->id)
+            ->where('grades_finalized', false)->get();
     }
 
     private function checkForPermission($student)

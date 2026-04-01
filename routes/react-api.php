@@ -102,3 +102,223 @@ Route::get('/study-program', function(){
         return $c->sortBy(fn($x) => $x[0]->code)->values();
      });
 })->name('api.student.course-registration');
+
+
+Route::middleware(['auth'])->group(function () {
+    Route::post('syllabus/{course}/checked', function(\App\Models\Course $course) {
+        request()->validate([
+            'course_id' => 'exists:courses,id',
+            'checked' => 'boolean',
+        ]);
+
+        $checked = request()->input('checked');
+
+            \DB::table('syllabus_evaluations')
+                ->where('course_id', $course->id)
+                ->whereNULL('deleted_at')
+                ->update([
+                    'deleted_at' => now()
+                ]);
+
+        \DB::table('syllabus_evaluations')->insert([
+            'course_id' => $course->id,
+            'checked' => $checked,
+            'checked_by' => auth()->user()?->person->id,
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+
+        return response()->json([
+            'checked' => $checked,
+            'checked_by' => $course->syllabusCheckedBy,
+        ]);
+    });
+});
+
+Route::get('/semesters', function() {
+    return \App\Models\Semester::all();
+});
+
+Route::get('/curricula/study-programs', function() {
+    App::setLocale('sq');
+    $studyPrograms = \App\Models\StudyProgram::query()
+        ->with('department', 'curriculums')
+        ->get()
+        ->makeHidden([
+            'created_at', 'updated_at', 'deleted_at', 'old_id']);
+    return $studyPrograms;
+})->name('api.curricula.study-programs');
+
+Route::get('/curricula/assignments', function() {
+    // $semester = \App\Models\Semester::find(15); //app('latestSemester');
+    $semester = \App\Models\Semester::find(16); //app('latestSemester');
+
+    $assignedCourses = \DB::table('courses')
+        ->where('courses.semester_id', $semester->id)
+        ->leftJoin('personnel_courses', function ($join) {
+            $join->on('courses.id', '=', 'personnel_courses.course_id')
+                ->whereNull('personnel_courses.deleted_at');
+        })
+        ->leftJoin('personnel', 'personnel_courses.personnel_id', '=', 'personnel.id')
+        ->select(
+            'courses.*', 'personnel.email', 'personnel.first_name', 'personnel.last_name', 'personnel_courses.role_type', 
+            'personnel_courses.*',
+            'personnel_courses.id as assignment_id',
+            'courses.id as course_id'
+        )
+        ->whereNull('courses.deleted_at')
+        ->get()
+        ->groupBy('version_id');
+
+    $lecturers = \DB::table('personnel')
+        ->join('personnel_appointments', 'personnel.id', '=', 'personnel_appointments.personnel_id')
+        ->whereIn('personnel_role_id', [19, 20])
+        ->where('start_date', '<', now())
+        ->where('end_date', '>', now())
+        ->orderBy('personnel.first_name')
+        ->select('personnel.*') 
+        ->get();
+
+    $studentCounts = \DB::table('courses')
+        ->where('courses.semester_id', $semester->id)
+        ->join('student_courses', 'courses.id', '=', 'student_courses.course_id')
+        ->select('courses.id', 'courses.version_id', \DB::raw('count(student_courses.student_id) as student_count'))
+        ->whereNull('courses.deleted_at')
+        ->whereNull('student_courses.deleted_at')
+        ->groupBy('courses.id', 'courses.version_id')
+        ->get()
+        ->groupBy('version_id')
+        ->map->keyBy('id');
+ 
+    
+    return [
+        'lecturers' => $lecturers,
+        'assignedCourses' => $assignedCourses,
+        'studentCounts' => $studentCounts,
+    ];
+})->name('api.curricula.assignments');
+
+
+Route::post('/curricula/surveyable', function () {
+    $request = request();
+    $request->validate([
+        'assignment_id' => 'required|integer',
+        'surveyable' => 'required|boolean',
+    ]);
+
+    $assignmentId = $request->input('assignment_id');
+    $surveyable = $request->input('surveyable');
+
+    $updated = DB::table('personnel_courses')
+        ->where('id', $assignmentId)
+        ->update([
+            'survey' => $surveyable,
+        ]);
+
+    if ($updated) {
+        return response()->json([
+            'success' => true,
+            'message' => 'Survey status updated successfully',
+        ]);
+    }
+
+    return response()->json([
+        'success' => false,
+        'message' => 'Assignment not found or no changes made',
+    ], 404);
+});
+
+Route::get('/curricula/{version}', function($curriculum) {
+    App::setLocale('sq');
+    $curriculum = \App\Models\CurriculaDefinitionVersion::find($curriculum)
+        ->load('studyProgram')
+        ->load('courses');
+
+    $studentsPerEachCurricula = \Cache::remember('students_per_curricula', 60*60*24, function() {
+        return App\Models\Student::all()->groupBy('curriculum.id', 'curriculum');
+    });
+
+    $totalCount = $studentsPerEachCurricula->get($curriculum->id, collect())->count();
+    $groupedCounts = $studentsPerEachCurricula->get($curriculum->id, collect())->groupBy('status')->map->count();
+
+    $curriculum->setAttribute('all_students', $totalCount);
+    $curriculum->setAttribute('students_by_status', $groupedCounts);
+ 
+    $curriculum->courses->makeHidden(['evaluation', 'syllabus']);
+
+    return $curriculum;
+})->where('version', '[0-9]+')->name('api.curricula.show');
+
+Route::post('/curricula/assignments', function() {
+    request()->validate([
+        'course_id' => 'required|exists:courses,id',
+        'personnel_email' => 'required|exists:personnel,email',
+        'role_type' => 'required|in:lecturer,assistant'
+    ]);
+    
+    $course = \App\Models\Course::findOrFail(request()->input('course_id'));
+    $personnel = \App\Models\Personnel::firstWhere('email', request()->input('personnel_email'));
+
+    if (!$personnel) {
+        return response()->json(['error' => 'Personnel not found'], 404);
+    }
+
+    $assignment = \DB::table('personnel_courses')->insert([
+        'course_id' => $course->id,
+        'personnel_id' => $personnel->id,
+        'role_type' => request()->input('role_type'),
+        'created_at' => now(),
+        'updated_at' => now(),
+        'updated_by' => auth()->user()?->person->id,
+    ]);
+
+    return response()->json([
+        'success' => true,
+        'message' => 'Assigned course added successfully',
+        'data' => [
+            'assignment_id' => $assignment,
+            'course_id' => $course->id,
+            'personnel_id' => request()->input('lecturer_id'),
+            'role_type' => request()->input('role_type'),
+            'section_order' => request()->input('section_order'),
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]
+    ]);
+});
+
+Route::delete('/curricula/assignments', function() {
+    request()->validate([
+        'asssignment_id' => 'exists:personnel_courses,id'
+    ]);
+
+    $assignmentId = request()->input('assignment_id');
+
+    \DB::table('personnel_courses')->where('id', $assignmentId)->update([
+        'deleted_at' => now(),
+        'updated_by' => auth()->user()?->person->id,
+    ]);
+
+    return response()->json([
+        'success' => true,
+        'message' => 'Assigned course deleted successfully'
+    ]);
+});
+
+Route::delete('/curricula/course', function() {
+    request()->validate([
+        'course_id' => 'exists:courses,id',
+    ]);
+
+    $courseId = request()->input('course_id');
+
+    $course = \App\Models\Course::find($courseId);
+
+    if($course->approved_students->count() > 0) {
+        return response()->json(['error' => 'Course has students'], 403);
+    }
+
+    $course->delete();
+
+    return response()->json(['success' => 'Course removed!']);
+});

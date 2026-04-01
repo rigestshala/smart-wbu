@@ -6,7 +6,7 @@
             </svg>
             <span class="sr-only">Info</span>
             <div>
-              <span class="font-medium">Përshkrimi është një abstrakt që jep idenë e përgjithshme të kursi lëndës.</span>
+              <span class="font-medium">The description is an abstract that gives the general identity of the course.</span>
             </div>
         </div>
 

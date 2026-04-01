@@ -1,4 +1,4 @@
-<div class="sticky top-0 z-10 flex-shrink-0 flex h-16 bg-white shadow">
+<div class="sticky _top-0 z-10 flex-shrink-0 flex h-16 bg-white shadow" _style="top: 56px">
     <button type="button" x-on:click="mobileMenuOpen=true" class="px-4 border-r border-gray-200 text-gray-500 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-500 md:hidden">
         <span class="sr-only">Open sidebar</span>
         <!-- Heroicon name: outline/menu-alt-2 -->
@@ -161,14 +161,14 @@
                         <span class="sr-only">Open user menu</span>
                         @can('personnel') 
                             @if (Auth::user()->person->photo)
-                                <img src="https://bis.beder.edu.al/content/photos/personnel/orig/{{ Auth::user()->person->photo }}" class="h-8 w-8 rounded-full" alt="photo">
+                                <img src="https://smart.wbu.edu.al/content/photos/personnel/orig/{{ Auth::user()->person->photo }}" class="h-8 w-8 rounded-full" alt="photo">
                             @else
                                 @svg('icons/avatar', 'h-8 w-8 rounded-full text-gray-100 bg-blue-300')
                             @endif
                         @endcan
                         @can('student')
                             @if (Auth::user()->person->photo)
-                                <img src="https://bis.beder.edu.al/content/photos/students/orig/{{ Auth::user()->person->photo }}" class="h-8 w-8 rounded-full" alt="photo">
+                                <img src="https://smart.wbu.edu.al/content/photos/students/orig/{{ Auth::user()->person->photo }}" class="h-8 w-8 rounded-full" alt="photo">
                             @else
                                 @svg('icons/avatar', 'h-8 w-8 rounded-full text-gray-100 bg-blue-300')
                             @endif

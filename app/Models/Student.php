@@ -52,6 +52,8 @@ class Student extends Model
         'blood',
         'citizenship',
         'second_citizenship',
+        'citizenship_str',
+        'citizenship_str_en',
         'personal_email',
         'phone',
 
@@ -168,6 +170,13 @@ class Student extends Model
         return $this->hasManyThrough(Course::class, StudentCourse::class, 'student_id', 'id', 'id', 'course_id');
     }
 
+    public function coursesWithPivot()
+    {
+        return $this->belongsToMany(Course::class, 'student_courses')
+            ->whereNull('student_courses.deleted_at')
+            ->withPivot('repeat_type');
+    }
+
     /**
      * The courses that the student is enrolled in.
      */
@@ -184,8 +193,9 @@ class Student extends Model
      */
     public function getAttendancePercent(Course $course)
     {
-        $key = 'attendance_percent_abc' . $course->id . '_' . $this->id;
+        $key = 'attendance_percent_' . $course->id . '_' . $this->id;
 
+        return $this->generateAttendancePercent($course);
         return Cache::rememberForever($key, function () use ($course) {
             return $this->generateAttendancePercent($course);
         });         
@@ -213,6 +223,11 @@ class Student extends Model
     public function allCourseRegistrationPayments()
     {
         return $this->hasMany(StudentRegistrationPayment::class);
+    }
+
+    public function semesterPayment($semesterId)
+    {
+        return $this->hasOne(StudentRegistrationPayment::class)->where('semester_id', $semesterId);
     }
 
     /**
@@ -250,9 +265,13 @@ class Student extends Model
     /**
      * Check if the student has completed the survey for a specific course and semester.
      */
-    public function hasCompletedSurvey($courseId, $semesterId)
+    public function hasCompletedSurvey($courseId, $personnelId, $semesterId)
     {
-        return $this->surveys()->where('course_id', $courseId)->where('semester_id', $semesterId)->whereHas('results')->exists();
+        return $this->surveys()
+            ->where('course_id', $courseId)
+            ->where('personnel_id', $personnelId)
+            ->where('semester_id', $semesterId)
+            ->whereHas('results')->exists();
     }
 
     /**
@@ -454,7 +473,7 @@ class Student extends Model
 
         // Check if the current semester payment status is available and if it's not paid
         $financeStatus = optional($this->latestSemesterPayment)->payment_status;
-        if (!$financeStatus && false) {
+        if (!$financeStatus) {
             $blocks[] = [
                 'message' => "Finance problem: Contact the finance office.",
                 'status' => "finance problem"
@@ -540,9 +559,116 @@ class Student extends Model
             return 0;
         }
 
-        $semesters = $this->semesterCount;
+        $classMap = [
+            'e.pashaj25@wbu.edu.al' => 1,
+            'f.agalliu25@wbu.edu.al' => 3,
+            'a.lisaj25@wbu.edu.al' => 2,
+            'b.bayar25@wbu.edu.al' => 3,
+            'e.bejleri25@wbu.edu.al' => 2,
+            'g.kaba25@wbu.edu.al' => 2,
+            'a.mlloja25@wbu.edu.al' => 2,
+            'a.hasanaj25@wbu.edu.al' => 1,
+            'd.kaceli25@wbu.edu.al' => 3,
+            'j.osmani25@wbu.edu.al' => 3,
+            'f.idrizi25@wbu.edu.al' => 3,
+            'g.ndregjoni25@wbu.edu.al' => 3,
+            'k.cota25@wbu.edu.al' => 2,
+            'j.lisha25@wbu.edu.al' => 2,
+            'g.duzha25@wbu.edu.al' => 3,
+            'a.cekani25@wbu.edu.al' => 3,
+            'a.gjona25@wbu.edu.al' => 3,
+            'a.shehi25@wbu.edu.al' => 3,
+            'k.cekrezi25@wbu.edu.al' => 3,
+            'b.dulla25@wbu.edu.al' => 3,
+            'g.neli25@wbu.edu.al' => 2,
+            'a.doci25@wbu.edu.al' => 3,
+            'e.todori25@wbu.edu.al' => 3,
+            'i.mema25@wbu.edu.al' => 3,
+            'i.shema25@wbu.edu.al' => 1,
+            'k.fype25@wbu.edu.al' => 3,
+            'e.lilo25@wbu.edu.al' => 3,
+            'm.mbjeshova25@wbu.edu.al' => 3,
+            'a.qefalia25@wbu.edu.al' => 2,
+            's.veliu24@wbu.edu.al' => 1,
 
-        $class = (int) ceil($semesters / 2);
+            'k.bajraktari23@wbu.edu.al' => 2,
+            'm.bulku23@wbu.edu.al' => 2,
+            'f.hoxha24@wbu.edu.al' => 3,
+            'h.picari22@wbu.edu.al' => 3,
+
+
+            // updated on 21 Dec 2025
+
+            "a.dauti24@wbu.edu.al" => 1,
+            "a.bele24@wbu.edu.al" => 1,
+            "k.doci24@wbu.edu.al" => 1,
+            "k.durbaku24@wbu.edu.al" => 1,
+            "l.kermezi24@wbu.edu.al" => 1,
+            "s.zela23@wbu.edu.al" => 2,
+            "b.karakaya23@wbu.edu.al" => 2,
+            "b.bani24@wbu.edu.al" => 1,
+            "s.lami24@wbu.edu.al" => 1,
+            "n.andrea22@wbu.edu.al" => 3,
+            "p.cela24@wbu.edu.al" => 1,
+            "e.tota24@wbu.edu.al" => 1,
+            "q.braushi24@wbu.edu.al" => 1,
+            "m.inci23@wbu.edu.al" => 1,
+            "s.avarachan24@wbu.edu.al" => 1,
+            "a.peeter24@wbu.edu.al" => 1,
+            "j.santy24@wbu.edu.al" => 1,
+            "m.bulku23@wbu.edu.al" => 2,
+            "k.bajraktari23@wbu.edu.al" => 2,
+            "e.duka22@wbu.edu.al" => 3,
+            "e.shabani24@wbu.edu.al" => 1,
+            "xh.konomi24@wbu.edu.al" => 1,
+            "j.vataj24@wbu.edu.al" => 1,
+            "b.zisi24@wbu.edu.al" => 1,
+            "r.bucpapaj24@wbu.edu.al" => 1,
+            "k.rreceku24@wbu.edu.al" => 1,
+            "u.luzo22@wbu.edu.al" => 3,
+            "d.kajo22@wbu.edu.al" => 3,
+            "n.manakkodan24@wbu.edu.al" => 1,
+            "sh.qylafku24@wbu.edu.al" => 1,
+            "l.kapedani24@wbu.edu.al" => 1,
+            "k.papa22@wbu.edu.al" => 2,
+            "s.stroka22@wbu.edu.al" => 2,
+            "l.shehu22@wbu.edu.al" => 2,
+            "g.greva22@wbu.edu.al" => 1,
+            "e.shehu23@wbu.edu.al" => 2,
+            "e.hoxhaj23@wbu.edu.al" => 2,
+            "xh.asllanaj23@wbu.edu.al" => 2,
+            "i.hysaj23@wbu.edu.al" => 2,
+            "e.bica23@wbu.edu.al" => 2,
+            "j.cujaj22@wbu.edu.al" => 2,
+            "b.sherri23@wbu.edu.al" => 2,
+
+            // Updated on Feb 25 2026
+
+            'a.tusha24@wbu.edu.al' => 3,
+
+        ];
+
+        if(isset($classMap[$this->email])){
+            return $classMap[$this->email];
+        }
+
+        //$semesters = $this->semesterCount;
+        $semesters = 0;
+
+        if(strpos($this->email, '22') !== false){
+                $semesters = 6;
+        }
+        elseif(strpos($this->email, '23') !== false){
+                $semesters = 4;
+        }
+        elseif(strpos($this->email, '24') !== false || $this->email == 'g.xhabafti@wbu.edu.al'){
+                $semesters = 2;
+        }
+        elseif(strpos($this->email, '25') !== false){
+                $semesters = 0;
+        }
+
+        $class = (int) ceil($semesters / 2) + 1;
 
 
         $transcript = (new \App\Services\WBU\TranscriptManager)->getTranscript($this);
@@ -557,15 +683,10 @@ class Student extends Model
             // TODO: fix this
             $average = $transcriptTotals['total_overten_average'];
             // print($average . "\n");
-            if($average < 6){
+            if($average < 6 && $semesters > 0){
                 $class = $class - 1;
             }
         }
-
-
-
-        // print_r($transcriptTotals);
-
 
         return max($class, 1);
     }
@@ -797,6 +918,40 @@ class Student extends Model
         return $isCourseRegistrationApproved || $isAddDropApproved;
     }
 
+    public function hasRegisteredCoursesForSemester(Semester $semester)
+    {
+        $semesterCourseRegistration = $this->courseRegistrations()->where('semester_id', $semester->id)
+            ->orderBY('created_at', 'desc')
+            ->orderBy('updated_at', 'desc')
+            ->first();
+
+        
+        // if($this->id == 826){
+        // if($this->id == 324){
+        //     $semesterCourseRegistration = $this->courseRegistrations()->where('semester_id', $semester->id)
+        //         ->orderBY('created_at', 'desc')
+        //         ->orderBy('updated_at', 'desc')
+        //         ->get();
+        //     dd($semesterCourseRegistration);
+        // }
+    
+        if (!$semesterCourseRegistration) {
+            return false;
+        }
+    
+        $isCourseRegistrationApproved = $semesterCourseRegistration->course_reg_status === 'approved' 
+                                        && $semesterCourseRegistration->course_reg_updated_by === 'advisor';
+    
+        $isAddDropApproved = $semesterCourseRegistration->add_drop_status === 'approved' 
+                             && $semesterCourseRegistration->add_drop_updated_by === 'advisor';
+    
+        // if($this->id == 324){
+        //     dd(  $isCourseRegistrationApproved || $isAddDropApproved);
+        // }
+
+        return $isCourseRegistrationApproved || $isAddDropApproved;
+    }
+
     public function getIsWaitingForAdvisorApprovalAttribute()
     {
         $semesterCourseRegistration = $this->latestSemesterCourseRegistration;
@@ -923,11 +1078,20 @@ class Student extends Model
     {
         $semester = $course->semester;
 
+        // if(!\Gate::check('student')) {
+        return $this->getWbuAttendancePercent($course, 'lecture_and_seminar');
+            // dd($this->semesterCourses->where('id', $course->id)->first()->laravel_through_key);
+            // dd(\App\Models\StudentCourse::find($this->semesterCourses->where('id', $course->id)->first()->id)->laravel_through_key);
+        // }
+        // if(->where('course.id', $course->id)->first() !== null) {
+        //     dd($course);
+        // }
+        
         $courseRegDate = $this->courseRegistrationForSemester($semester)->first()->created_at;
 
-        $weekCount = $semester->weeks()->where('type', $course->version->level)->where('start_date', '>', $courseRegDate)->count();
+        $weekCount = $semester->weeks()->where('type', $course->version->level)->where('end_date', '>=', $courseRegDate)->count();
 
-        $maxPossibleAttendance = ($course->lecture_hour_per_week + $course->seminar_hour_per_week + $course->lab_hour_per_week) * $weekCount;
+        $maxPossibleAttendance = ($course->lecture_hour_per_week + $course->seminar_hour_per_week + $course->lab_hour_per_week + $course->practice_hour_per_week) * $weekCount;
 
         if ($maxPossibleAttendance == 0) {
             return number_format(100.00, 2);
@@ -947,10 +1111,20 @@ class Student extends Model
 
     public function hasSufficientAttendance($course)
     {
-        if ($course->version->level === 'bachelor') {
-            return $this->getAttendancePercent($course) >= config('app.attendance_required_percent_bachelor');
+        $attendance = $this->getAttendancePercent($course);
+        $attendance = (float) str_replace('[R-ex] ', '', $attendance);
+
+        if($this->studyProgram->qualificationLevel === 'Integrated Second Cycle' || $this->studyProgram->type === 'master') {
+            return $attendance >= 80;
         }
-        return $this->getAttendancePercent($course) >= config('app.attendance_required_percent_master');
+        else { // bachelor
+            return $attendance >= 75;
+        }
+
+        // if ($course->version->level === 'bachelor') {
+        //     return $this->getAttendancePercent($course) >= config('app.attendance_required_percent_bachelor');
+        // }
+        // return $this->getAttendancePercent($course) >= config('app.attendance_required_percent_master');
     }
 
     public function getFinalGrades($course) {
@@ -965,6 +1139,152 @@ class Student extends Model
             ->sortByDesc('course_id');
     }
 
+    public function getWbuAttendancePercent($course, $type) {
+
+        $semester = $course->semester;
+
+        if($this->courseRegistrationForSemester($semester)->first() === null) {
+            return 0;
+            throw new \Exception("Course registration not found for semester " . $semester->id . " student ". $this->id . " course " . $course->id);
+        }
+        $courseRegDate = $this->courseRegistrationForSemester($semester)->first()->created_at;
+        $weekIds = CourseAttendance::where('course_id', $course->id)->get()->pluck('week_id')->unique();
+
+        // dd($weekIds);
+        $courseRegistration = \DB::table('student_courses')
+            ->where('student_id', $this->id)
+            ->where('course_id', $course->id)
+            ->where('semester_id', $semester->id)
+            ->whereNull('deleted_at')
+            ->first();
+
+        if($courseRegistration?->repeat_type === 'repeat-exempt') return '[R-ex] ' . 100 ;
+
+        $currentStudentAttendance = 0;
+
+        // filter only weeks with at least one attendance record
+       $positiveWeekAttendances = \DB::table('course_attendances')
+            ->select(
+                'week_id',
+                \DB::raw('SUM(lecture_hours) as lecture_hours'),
+                \DB::raw('SUM(seminar_hours) as seminar_hours'),
+                \DB::raw('SUM(lab_hours) as lab_hours'),
+                \DB::raw('SUM(practice_hours) as practice_hours')
+            )
+            ->where('course_id', $course->id)
+            ->whereIn('week_id', $weekIds)
+            ->where(function($query){
+                $query->where('lecture_hours', '>', 0)
+                    ->orWhere('seminar_hours', '>', 0)
+                    ->orWhere('lab_hours', '>', 0)
+                    ->orWhere('practice_hours', '>', 0);
+            })
+            ->whereNull('deleted_at')
+            ->groupBy('week_id')
+            ->get();
+
+        $attendances = \DB::table('course_attendances')
+            ->where('student_id', $this->id)
+            ->where('course_id', $course->id)
+            ->whereIn('week_id', $weekIds)
+            ->whereNull('deleted_at')->get();
+
+        $weekCount = $semester->weeks()->where('type', $course->version->level)
+            ->where('end_date', '>', $courseRegDate)
+            ->whereIn('id', $weekIds)
+            ->count();
+
+        $totalWeekCount = $semester->weeks()->where('type', $course->version->level)
+            ->count();
+
+        $maxCourseAttendance = ($course->lecture_hour_per_week + $course->seminar_hour_per_week + $course->lab_hour_per_week + $course->practice_hour_per_week) * $totalWeekCount;
+        // $maxCourseAttendance = ceil($maxCourseAttendance);
+        
+        $maxPossibleAttendance = ($course->lecture_hour_per_week + $course->seminar_hour_per_week + $course->lab_hour_per_week + $course->practice_hour_per_week) * $weekCount;
+        // $maxPossibleAttendance = floor($maxPossibleAttendance);
+
+        
+
+        // if(isset($_GET['rigest']) && $this->email == 'a.aliaj24@wbu.edu.al') {
+        //     dd([
+        //         'maxCourseAttendance' => $maxCourseAttendance,
+        //         'maxPossibleAttendance' => $maxPossibleAttendance,
+        //         'level' => $course->version->level,
+        //         'weekCount' => $weekCount,
+        //         'weekIds' => $weekIds,
+        //         // 'courseRegDate' => $courseRegDate,
+        //     ]);
+        // }
+
+
+        if ($maxPossibleAttendance == 0 || $maxCourseAttendance == 0) {
+            return number_format(100.00, 2);
+        }
+
+        foreach ($attendances as $attendance) {
+            $currentStudentAttendance += $attendance->lecture_hours + $attendance->seminar_hours + $attendance->lab_hours + $attendance->practice_hours;
+        }
+
+        $absencesSoFar = $maxPossibleAttendance - $currentStudentAttendance;
+        if($absencesSoFar < 0) $absencesSoFar = 0;
+
+        if(isset($_GET['rigest']) && $this->email === 'a.aliaj24@wbu.edu.al') {
+            dd([
+                'studentId' => $this->id,
+                'regDate' => $courseRegistration,
+                'attendances' => $attendances,
+                'level' => $course->version->level, 
+                'weekCount' => $weekCount, 
+                'totalWeekCount' => $totalWeekCount, 
+                'maxCourseAttendance' => $maxCourseAttendance, 
+                'maxPossibleAttendance' => $maxPossibleAttendance,
+                'currentStudentAttendance' => $currentStudentAttendance,
+                'absencesSoFar' => $absencesSoFar,
+            ]);
+        }
+        
+        // if($this->email == 'k.mesiti25@wbu.edu.al'){
+        //     dd([
+        //         'studentId' => $this->id,
+        //         'maxPossibleAttendance' => $maxPossibleAttendance,
+        //         'maxCourseAttendance' => $maxCourseAttendance,
+        //         'weekCount' => $weekCount,
+        //         'totalWeekCount' => $totalWeekCount,
+        //         // 'attendances' => $attendances,
+        //         'currentStudentAttendance' => $currentStudentAttendance,
+        //         'absencesSoFar' => $absencesSoFar,
+        //     ]);
+        // }
+
+
+        // return number_format(100 - (($absencesSoFar / ($maxPossibleAttendance + 8)) * 100), 2);
+        return number_format(100 - (($absencesSoFar / $maxCourseAttendance) * 100), 2);
+        
+        // if($type === 'lecture_and_seminar') {
+        //     $maxPossibleAttendance = ($course->lecture_hour_per_week + $course->seminar_hour_per_week) * $weekCount;
+
+        //     foreach ($attendances as $attendance) {
+        //         $currentStudentAttendance += $attendance->lecture_hours + $attendance->seminar_hours;
+        //     }
+        // }
+        // else if($type === 'lab_and_practice') {
+        //     $maxPossibleAttendance = ($course->lab_hour_per_week + $course->practice_hour_per_week) * $weekCount;
+
+        //     foreach ($attendances as $attendance) {
+        //         $currentStudentAttendance += $attendance->lab_hours + $attendance->practice_hours;
+        //     }
+        // }
+        // else {
+        //     return 'Invalid attendance type';
+        // }
+
+
+        
+        $attendancePercent = number_format(($currentStudentAttendance / $maxPossibleAttendance) * 100, 2);
+
+        return $attendancePercent;
+
+    }
 
     public function generate_email($year_orig, $count = 1)
     {
@@ -1005,6 +1325,20 @@ class Student extends Model
         }
 
         return $email;
+    }
+
+    public function getAverage()
+    {
+        $average = \DB::table('scholarship_averages')
+            ->whereNull('deleted_at')
+            ->where('student_id', $this->id)
+            ->first();
+
+        if ($average) {
+            return $average->average;
+        }
+
+        return null;
     }
 
     public function generate_number($count = 1)
@@ -1055,6 +1389,13 @@ class Student extends Model
         $service->users->insert($user);
     }
 
+    public function examCode()
+    {
+        $currentSemesterId = app('currentSemester')->id;
+        $currentSemesterId = 15;
+        return $this->hasOne(StudentExamCode::class)->where('semester_id', $currentSemesterId);
+    }
+    
     public function addUserToOngoingGoogleGroup()
     {
         $service = new \Google\Service\Directory((new GoogleService)->client);
@@ -1066,9 +1407,9 @@ class Student extends Model
         ]);
 
         if ($this->studyProgram->type == 'bachelor') {
-            $service->members->insert('ongoing-bachelor@beder.edu.al', $member);
+            $service->members->insert('ongoing-bachelor@wbu.edu.al', $member);
         } else if ($this->studyProgram->type == 'master') {
-            $service->members->insert('ongoing-master@beder.edu.al', $member);
+            $service->members->insert('ongoing-master@wbu.edu.al', $member);
         }
     }
 
@@ -1078,9 +1419,9 @@ class Student extends Model
 
         try {
             if ($this->studyProgram->type == 'bachelor') {
-                $service->members->delete('ongoing-bachelor@beder.edu.al', $this->email);
+                $service->members->delete('ongoing-bachelor@wbu.edu.al', $this->email);
             } else if ($this->studyProgram->type == 'master') {
-                $service->members->delete('ongoing-master@beder.edu.al', $this->email);
+                $service->members->delete('ongoing-master@wbu.edu.al', $this->email);
             }
             return true;
         } catch (\Google\Service\Exception $e) {
@@ -1113,7 +1454,7 @@ class Student extends Model
     {
         return
         array_merge(
-            $this->only('first_name', 'last_name', 'study_program_id', 'status'),
+            $this->only('first_name', 'last_name', 'study_program_id', 'status', 'number'),
             ['program_type' => $this->studyProgram()->withTrashed()->first()->type],
             ['department_id' => $this->studyProgram?->department_id],
             ['reg_year' => $this->reg_date->year],

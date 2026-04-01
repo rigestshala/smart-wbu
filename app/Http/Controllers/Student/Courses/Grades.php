@@ -21,8 +21,6 @@ class Grades extends Controller
         $student = Auth::user()->person;
         $course = Course::find($courseId);
 
-        // dd($student);
-
         if (!$course) {
             abort(404);
         }
@@ -34,6 +32,7 @@ class Grades extends Controller
 
         $allData = [];
         $overall = [];
+
         if ($course->finalGradeData && !empty($course->finalGradeData->data)) {
             $allData = json_decode($course->finalGradeData->data, true);
 
@@ -52,7 +51,27 @@ class Grades extends Controller
 
             $overall = $studentData['overall'];
         }
+        $studentCourses = $course->studentRegistrations()->where('student_id', $student->id)->get();
+
+        $isRepeatExempt = $studentCourses->where('repeat_type', 'repeat-exempt')->count() > 0;
+
+        $courseExams = $course->exams;
+
+        if($isRepeatExempt) {
+            $courseExams = $courseExams->whereIn('type', ['final', 'midterm']);
+            $finalExam = $courseExams->where('type', 'final')->first();
+            $midtermExam = $courseExams->where('type', 'midterm')->first();
     
-        return view('student.courses.grades', compact('student', 'course', 'overall'));
+            $finalExam->percent = 60;
+            $midtermExam->percent = 40;
+
+            $courseExams = collect([$finalExam, $midtermExam]);
+        }
+
+        // percent for final is 60% and percent for midterm is 40% 
+        
+
+
+        return view('student.courses.grades', compact('student', 'course', 'overall', 'isRepeatExempt', 'courseExams'));
     }
 }

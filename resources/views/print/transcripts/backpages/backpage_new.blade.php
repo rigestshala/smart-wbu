@@ -266,7 +266,7 @@
             institucionit. Transkripti përmban nënshkrimin me ngjyrë blu nga përgjegjësi i zyrës së
             sekretarisë mësimore, mbi të cilin gjendet vula zyrtare e institucionit. <br>
             Për të vërtetuar origjinalitetin e transkriptit, ju lutemi skanoni
-            kodin QR në faqen e parë ose vizitoni <u>https://bis.beder.edu.al/validate</u>. Për informacion të
+            kodin QR në faqen e parë ose vizitoni <u>https://smart.wbu.edu.al/validate</u>. Për informacion të
             mëtejshëm, mund të telefononi në nr. +355 4 2419 200.
         </p>
     </columns>

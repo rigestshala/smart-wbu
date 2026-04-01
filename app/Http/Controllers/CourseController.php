@@ -19,8 +19,9 @@ class CourseController extends Controller
         //         ->with('students')
         //         ->get();
         // } else {
-        $courses = $authUser->courses()->with('students')->get();
+        $courses = $authUser->courses()->with('students', 'version')->get();
         // }
+        // dd($courses);
     
     return view('courses.index', compact('courses'));
     
@@ -33,6 +34,7 @@ class CourseController extends Controller
         $students = $course->students()->orderBy('study_program_id')->orderBy('first_name')->get();
         $approvedStudents = $course->approvedStudents;
         $students = $approvedStudents;
+
 
         $uniqueStudyProgramIds = $students->pluck('study_program_id')->unique()->values();
         $uniqueStudyPrograms = StudyProgram::whereIn('id', $uniqueStudyProgramIds)->get();

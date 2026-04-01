@@ -31,13 +31,13 @@ class Graduation extends Controller
             'graduation_date' => 'required|date|date_format:Y-m-d',
             'graduation_decision_date' => 'required|date|date_format:Y-m-d',
             'graduation_decision_number' => 'required|string',
-            // 'thesis_defence_date' => 'required|date|date_format:Y-m-d',
+            'thesis_defence_date' => 'nullable|date|date_format:Y-m-d',
             'graduation_diploma_no' => [
                 'nullable',
                 'string',
                 Rule::unique('student_graduations', 'graduation_diploma_no')->ignore($student->graduation?->id), 
             ],
-            // 'graduation_issue_date' => 'required|date|date_format:Y-m-d',
+            'graduation_issue_date' => 'nullable|date|date_format:Y-m-d',
         ]);
 
         try {

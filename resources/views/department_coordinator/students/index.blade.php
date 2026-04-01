@@ -85,6 +85,7 @@
                     return this.sort.reg_year = this.sort.reg_year == 'asc' ? 'desc' : 'asc';
                 },
                 init() {
+			console.log(this.filters)
                     this.$watch('query', val => this.search())
                     this.$watch('filters', val => this.search()) 
                     this.$watch('sort', val => this.search()) 

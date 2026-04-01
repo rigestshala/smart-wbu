@@ -1,4 +1,15 @@
 <x-layout>
+
+    <div class="px-2 sm:px-0">
+        <div class="sm:flex sm:items-center mb-5">
+            <div class="sm:flex-auto">
+                <h1 class="text-xl font-semibold text-gray-900">Syllabus for {{ $course->name }}</h1>
+            </div>
+            <div class="mt-4 sm:mt-0 sm:flex-none flex items-center gap-1">
+                @svg('icons/arrow-left', 'h-4, w-4')
+                <a href="{{ route('student.courses') }}" class="text-blue-500 font-medium hover:underline hover:text-blue-600">Go Back</a>
+            </div>
+        </div>
 <div x-data="{ selected: 'personalInfo' }" x-cloak>
     <div class="sm:hidden mb-5">
       <label for="tabs" class="sr-only">Select a tab</label>
@@ -8,7 +19,7 @@
         <option value="courseOutline">Course Outline</option>
         <option value="courseMaterials">Course Materials</option>
         <option value="courseOutcome">Course Outcome</option>
-        <option value="evaluationMethods">Evaluation Methods</option>
+        <option value="courseComponents">Evaluation Methods</option>
       </select>
     </div>
     <div class="hidden sm:block mb-5">
@@ -33,9 +44,9 @@
           <span>Course Outcome</span>
           <span aria-hidden="true" :class="{ 'bg-indigo-500 absolute inset-x-0 bottom-0 h-0.5': selected === 'courseOutcome', 'bg-transparent absolute inset-x-0 bottom-0 h-0.5': selected !== 'courseOutcome' }"></span>
         </a>
-        <a href="#" x-on:click.prevent="selected = 'evaluationMethods'" :class="{ 'text-gray-900 rounded-r-lg': selected === 'evaluationMethods', 'rounded-r-lg text-gray-500 hover:text-gray-700': selected !== 'evaluationMethods' }" class="group relative min-w-0 flex-1 overflow-hidden bg-white py-4 px-4 text-center text-sm font-medium hover:bg-gray-50 focus:z-10">
-          <span>Evaluation Methods</span>
-          <span aria-hidden="true" :class="{ 'bg-indigo-500 absolute inset-x-0 bottom-0 h-0.5': selected === 'evaluationMethods', 'bg-transparent absolute inset-x-0 bottom-0 h-0.5': selected !== 'evaluationMethods' }"></span>
+        <a href="#" x-on:click.prevent="selected = 'courseComponents'" :class="{ 'text-gray-900 rounded-r-lg': selected === 'courseComponents', 'rounded-r-lg text-gray-500 hover:text-gray-700': selected !== 'courseComponents' }" class="group relative min-w-0 flex-1 overflow-hidden bg-white py-4 px-4 text-center text-sm font-medium hover:bg-gray-50 focus:z-10">
+          <span>Course Components</span>
+          <span aria-hidden="true" :class="{ 'bg-indigo-500 absolute inset-x-0 bottom-0 h-0.5': selected === 'courseComponents', 'bg-transparent absolute inset-x-0 bottom-0 h-0.5': selected !== 'courseComponents' }"></span>
         </a>
       </nav>
     </div>
@@ -65,6 +76,8 @@
                             <dt class="text-sm font-medium leading-6 text-gray-900">Office Phone No.</dt>
                             <dd class="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0">{{ $course->lecturer->office_number }}</dd>
                         </div>
+                        {{--
+                        
                         <div class="px-4 py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0">
                             <dt class="text-sm font-medium leading-6 text-gray-900">Website</dt>
                             <dd class="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0">TODO</dd>
@@ -81,11 +94,12 @@
                             <dt class="text-sm font-medium leading-6 text-gray-900">Short Bio</dt>
                             <dd class="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0">TODO</dd>
                         </div>
+                        --}}
                     </dl>
                     </div>
                     <div class="pl-4 sm:pl-10">
                         @if ($course->lecturer->photo)
-                            <img src="https://bis.beder.edu.al/content/photos/personnel/orig/{{ $course->lecturer->photo }}" class="rounded-lg" alt="photo">
+                            <img src="https://smart.wbu.edu.al/content/photos/personnel/orig/{{ $course->lecturer->photo }}" class="rounded-lg" alt="photo">
                         @else
                             @svg('icons/avatar', 'h-64 text-gray-200 bg-slate-300 rounded-lg')
                         @endif
@@ -110,9 +124,12 @@
                     <div class="mt-6 border-t border-gray-100">
                         <dl class="divide-y divide-gray-100">
                             <div class="px-4 py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0">
-                                <dt class="text-sm font-medium leading-6 text-gray-900">Course Level</dt>
-                                <dd class="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0">{{ ucfirst($course->version->level) }}</dd>
+                                <dt class="text-sm font-medium leading-6 text-gray-900">Course Name</dt>
+                                <dd class="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0">
+                                    {{ $course->name }}
+                                </dd>
                             </div>
+
                             <div class="px-4 py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0">
                                 <dt class="text-sm font-medium leading-6 text-gray-900">Course Type</dt>
                                 <dd class="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0">
@@ -127,22 +144,6 @@
                                 </dd>
                             </div>
                             <div class="px-4 py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0">
-                                <dt class="text-sm font-medium leading-6 text-gray-900">Lecture Hours</dt>
-                                <dd class="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0">{{ $course->lecture_hour_per_week }} hour(s) / week</dd>
-                            </div>
-                            <div class="px-4 py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0">
-                                <dt class="text-sm font-medium leading-6 text-gray-900">Seminar Hours</dt>
-                                <dd class="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0">{{ $course->seminar_hour_per_week }} hour(s) / week</dd>
-                            </div>
-                            <div class="px-4 py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0">
-                                <dt class="text-sm font-medium leading-6 text-gray-900">Lab. Hours</dt>
-                                <dd class="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0">{{ $course->lab_hour_per_week }} hour(s) / week</dd>
-                            </div>
-                        </dl>
-                    </div>
-                    <div class="mt-6 border-t border-gray-100">
-                        <dl class="divide-y divide-gray-100">
-                            <div class="px-4 py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0">
                                 <dt class="text-sm font-medium leading-6 text-gray-900">Credit</dt>
                                 <dd class="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0">{{ $course->credit }}</dd>
                             </div>
@@ -150,6 +151,7 @@
                                 <dt class="text-sm font-medium leading-6 text-gray-900">ECTS</dt>
                                 <dd class="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0">{{ $course->ects }}</dd>
                             </div>
+                            {{--
                             <div class="px-4 py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0">
                                 <dt class="text-sm font-medium leading-6 text-gray-900">Course Languages</dt>
                                 <dd class="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0">{{ $course->languages_alb }}</dd>
@@ -159,8 +161,36 @@
                                 <dd class="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0">{{ $course->semester_order }}</dd>
                             </div>
                             <div class="px-4 py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0">
-                                <dt class="text-sm font-medium leading-6 text-gray-900">Prerequisites</dt>
-                                <dd class="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0">Studenti duhet të frekuentojë lëndën në masën minimale prej 75%.</dd>
+                                    <dt class="text-sm font-medium leading-6 text-gray-900">Prerequisites</dt>
+                                    <dd class="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0">Studenti duhet të frekuentojë lëndën në masën minimale prej 75%.</dd>
+                                </div>
+                            --}}
+                        </dl>
+                    </div>
+                    <div class="mt-6 border-t border-gray-100">
+                        <dl class="divide-y divide-gray-100">
+                            {{--
+                            <div class="px-4 py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0">
+                                <dt class="text-sm font-medium leading-6 text-gray-900">Course Level</dt>
+                                <dd class="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0">{{ ucfirst($course->version->level) }}</dd>
+                            </div>
+                            --}}
+
+                            <div class="px-4 py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0">
+                                <dt class="text-sm font-medium leading-6 text-gray-900">Lecture Hours</dt>
+                                <dd class="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0">{{ $course->lecture_hour_per_week * 15 }} hour(s) / semester</dd>
+                            </div>
+                            <div class="px-4 py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0">
+                                <dt class="text-sm font-medium leading-6 text-gray-900">Seminar Hours</dt>
+                                <dd class="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0">{{ $course->seminar_hour_per_week * 15 }} hour(s) / semester</dd>
+                            </div>
+                            <div class="px-4 py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0">
+                                <dt class="text-sm font-medium leading-6 text-gray-900">Laboratory Hours</dt>
+                                <dd class="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0">{{ $course->lab_hour_per_week * 15 }} hour(s) / semester</dd>
+                            </div>
+                            <div class="px-4 py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0">
+                                <dt class="text-sm font-medium leading-6 text-gray-900">Practice Hours</dt>
+                                <dd class="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0">{{ $course->practice_hour_per_week * 15 }} hour(s) / semester</dd>
                             </div>
                         </dl>
                     </div>
@@ -168,11 +198,11 @@
                 <div class="sm:border-t sm:border-gray-300">
                     <div class="px-4 py-6 sm:px-0">
                         <dt class="text-sm font-medium leading-6 text-gray-900">Course Description</dt>
-                        <dd class="mt-1 text-sm leading-6 text-gray-700 sm:mt-0">{{ $course->description_alb }}</dd>
+                        <dd class="mt-1 text-sm leading-6 text-gray-700 sm:mt-0">{{ $course->description_en }}</dd>
                     </div>
                     <div class="px-4 py-6 sm:gap-4 sm:px-0">
                         <dt class="text-sm font-medium leading-6 text-gray-900">Course Objectives</dt>
-                        <dd class="mt-1 text-sm leading-6 text-gray-700 sm:mt-0">{{ $course->objective_alb }}</dd>
+                        <dd class="mt-1 text-sm leading-6 text-gray-700 sm:mt-0">{{ $course->objective_en }}</dd>
                     </div>
                 </div>
             </div>
@@ -190,8 +220,8 @@
                     <h3 class="text-base font-semibold leading-7 text-gray-900">Course Outlines</h3>
                     <p class="max-w-2xl text-sm leading-6 text-gray-500">Overview of course content.</p>
                 </div>
-                @if ($course->syllabusAlb)
-                    @foreach ($course->syllabusAlb->outlines as $outline)
+                @if ($course->syllabusEn)
+                    @foreach ($course->syllabusEn->outlines as $outline)
                         @php
                             $suffix = '';
                             if ($outline->order === 1 ) {
@@ -261,8 +291,8 @@
                  <h3 class="text-base font-semibold leading-7 text-gray-900">Course Outlines</h3>
                  <p class="max-w-2xl text-sm leading-6 text-gray-500">Overview of course content.</p>
              </div>
-            @if ($course->syllabusAlb)
-                @foreach ($course->syllabusAlb->outcomes->sortBy('order') as $outcome)
+            @if ($course->syllabusEn)
+                @foreach ($course->syllabusEn->outcomes->sortBy('order') as $outcome)
                     <div class="p-4 sm:grid sm:grid-cols-5 sm:gap-4 sm:px-0">
                         <dt class="text-sm font-medium text-gray-900 bg-slate-200 p-2 rounded-lg shadow">{{ $outcome->order }}</dt>
                         <dd class="mt-1 text-sm leading-6 text-gray-700 bg-blue-100 p-2 rounded-lg shadow sm:col-span-4 sm:mt-0">{{ $outcome->text }}</dd>
@@ -272,6 +302,136 @@
          </div>
      </div>  
  </div>
+        
+     <div x-show="selected === 'courseComponents'" x-data="{
+            evaluationComponents: {
+                'participation': window.Alpine.reactive({
+                    label: 'Participation',
+                    maxQuantity: 10,
+                    quantity: Number({{ Js::from($course->attendance_count ?? 0) }}),
+                    percentage: Number({{ Js::from($course->attendance_percent ?? 0) }}),
+                }),
+                'seminars_grade': window.Alpine.reactive({
+                    label: 'Seminars Grade',
+                    maxQuantity: 10,
+                    quantity: Number({{ Js::from($course->seminars_count ?? 0) }}),
+                    percentage: Number({{ Js::from($course->seminars_percent ?? 0) }}),
+                }),
+                'project': window.Alpine.reactive({
+                    label: 'Project',
+                    maxQuantity: 10,
+                    quantity: Number({{ Js::from($course->project_count ?? 0) }}),
+                    percentage: Number({{ Js::from($course->project_percent ?? 0) }}),
+                }),
+                'labs': window.Alpine.reactive({
+                    label: 'Labs',
+                    maxQuantity: 10,
+                    quantity: Number({{ Js::from($course->lab_count ?? 0) }}),
+                    percentage: Number({{ Js::from($course->lab_percent ?? 0) }}),
+                }),
+                'practical_assignment': window.Alpine.reactive({
+                    label: 'Practical Assignment',
+                    maxQuantity: 10,
+                    quantity: Number({{ Js::from($course->practical_assignment_count ?? 0) }}),
+                    percentage: Number({{ Js::from($course->practical_assignment_percent ?? 0) }}),
+                }),
+                'presentation': window.Alpine.reactive({
+                    label: 'Presentation',
+                    maxQuantity: 10,
+                    quantity: Number({{ Js::from($course->presentation_count ?? 0) }}),
+                    percentage: Number({{ Js::from($course->presentation_percent ?? 0) }}),
+                }),
+                'quiz': window.Alpine.reactive({
+                    label: 'Quiz',
+                    maxQuantity: 10,
+                    quantity: Number({{ Js::from($course->quiz_count ?? 0) }}),
+                    percentage: Number({{ Js::from($course->quiz_percent ?? 0) }}),
+                }),
+                'midterm': window.Alpine.reactive({
+                    label: 'Mid Term',
+                    maxQuantity: 10,
+                    quantity: Number({{ Js::from($course->midterm_count ?? 0) }}),
+                    percentage: Number({{ Js::from($course->midterm_percent ?? 0) }}),
+                }),
+                'final_exam': window.Alpine.reactive({
+                    label: 'Final Exam',
+                    maxQuantity: 10,
+                    quantity: Number({{ Js::from($course->final_count ?? 0) }}),
+                    percentage: Number({{ Js::from($course->final_percent ?? 0) }}),
+                }),
+                'assignments': window.Alpine.reactive({
+                    label: 'Assignments',
+                    maxQuantity: 10,
+                    quantity: Number({{ Js::from($course->assignment_count ?? 0) }}),
+                    percentage: Number({{ Js::from($course->assignment_percent ?? 0) }}),
+                }),
+                'assessment1': window.Alpine.reactive({
+                    label: 'Assessment 1',
+                    maxQuantity: 10,
+                    quantity: Number({{ Js::from($course->assessment1_count ?? 0) }}),
+                    percentage: Number({{ Js::from($course->assessment1_percent ?? 0) }}),
+                }),
+                'assessment2': window.Alpine.reactive({
+                    label: 'Assessment 2',
+                    maxQuantity: 10,
+                    quantity: Number({{ Js::from($course->assessment2_count ?? 0) }}),
+                    percentage: Number({{ Js::from($course->assessment2_percent ?? 0) }}),
+                }),
+                'assessment3': window.Alpine.reactive({
+                    label: 'Assessment 3',
+                    maxQuantity: 10,
+                    quantity: Number({{ Js::from($course->assessment3_count ?? 0) }}),
+                    percentage: Number({{ Js::from($course->assessment3_percent ?? 0) }}),
+                }),
+                'assessment4': window.Alpine.reactive({
+                    label: 'Assessment 4',
+                    maxQuantity: 10,
+                    quantity: Number({{ Js::from($course->assessment4_count ?? 0) }}),
+                    percentage: Number({{ Js::from($course->assessment4_percent ?? 0) }}),
+                }),
+                'assessment5': window.Alpine.reactive({
+                    label: 'Assessment 5',
+                    maxQuantity: 10,
+                    quantity: Number({{ Js::from($course->assessment5_count ?? 0) }}),
+                    percentage: Number({{ Js::from($course->assessment5_percent ?? 0) }}),
+                }),
+                'assessment6': window.Alpine.reactive({
+                    label: 'Assessment 6',
+                    maxQuantity: 10,
+                    quantity: Number({{ Js::from($course->assessment6_count ?? 0) }}),
+                    percentage: Number({{ Js::from($course->assessment6_percent ?? 0) }}),
+                }),
+                'other': window.Alpine.reactive({
+                    label: 'Other',
+                    maxQuantity: 10,
+                    quantity: Number({{ Js::from($course->other_count ?? 0) }}),
+                    percentage: Number({{ Js::from($course->other_percent ?? 0) }}),
+                }),
+            }
+     }">
 
+         <div class="px-5 pt-8">
+           <div class="flex flex-row justify-between items-center border-b border-gray-300 w-full pb-2">
+                <div class="w-4/12"><p class="text-gray-800 font-semibold text-xs sm:text-sm w-full">In-term Studies</p></div>
+                <div class="w-2/12"><p class="text-gray-800 font-semibold text-xs sm:text-sm w-full">Quantity</p></div>
+                <div class="w-2/12"><p class="text-gray-800 font-semibold text-xs sm:text-sm w-full">Percentage</p></div>
+                <div class="w-2/12"><p class="text-gray-800 font-semibold text-xs sm:text-sm w-full">Tot. Percent.</p></div>
+            </div>
+
+            <template x-for="(component, componentKey) in evaluationComponents">
+                <div class="flex flex-row justify-between items-center w-full border-b border-gray-100 py-3">
+                    <div class="w-4/12"><p class="text-gray-600 text-xs sm:text-sm w-full" x-text="component.label"></p></div>
+                    <div class="w-2/12 flex items-center">
+                        <span x-text="component.quantity"></span>
+                    </div>
+                    <div class="w-2/12">
+                        <span x-text="component.percentage"></span>
+                    </div>
+                    <div class="w-2/12"><p class="text-gray-600 text-xs sm:text-sm w-full" x-text="`${component.quantity * component.percentage || 0}%`"></p></div>
+                </div>
+            </template>
+        </div>
+
+            </div>
 </div>
 </x-layout>

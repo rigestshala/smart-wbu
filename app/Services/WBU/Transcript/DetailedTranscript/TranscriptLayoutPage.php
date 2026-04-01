@@ -8,6 +8,8 @@ class TranscriptLayoutPage
     private $headerHeight;
 
     private $pageHeight = 0;
+    private $firstPage;
+    private $lastPage;
 
     public $semesters = [];
 
@@ -16,12 +18,22 @@ class TranscriptLayoutPage
         $this->maximumPageHeight = config('transcript.maximum_page_height');
         $this->headerHeight = config('transcript.header_height');
 
+        $this->firstPage = $firstPage;
+        $this->lastPage = false;
+
         $this->addPageHeader($firstPage);
         $this->addPageFooter();
+       
     }
 
-    public function addSemester($semester)
+    public function addSemester($semester, $isLast = false)
     {
+        if($isLast) {
+            $this->lastPage = true;
+            $this->pageHeight += config('transcript.transcript_totals_height');
+            $this->pageHeight += config('transcript.signature_height');
+        }
+
         $semesterHeight = $semester['height'];
         // ['height' => $semesterHeight] = $semester;
 
@@ -55,4 +67,6 @@ class TranscriptLayoutPage
     {
         $this->pageHeight += config('transcript.footer_height');
     }
+
+
 }

@@ -22,6 +22,9 @@ class ImportRegistrationsFromExcel extends Command
      */
     protected $description = 'Import registrations from Excel files';
 
+
+
+
     protected $studyProgramMap = [
         "Stomatologji" => 2,
         "Bachelor ne Tenik Dentar (Anglisht)" => 14,
@@ -29,8 +32,16 @@ class ImportRegistrationsFromExcel extends Command
         "Farmaci (anglisht)" => 3,
         "Mjekësi (anglisht)" => 1,
         "" => 0,
+
+        'Infermieri me profil "Infermieristikë në Kirurgji" në gjuhën shqipe' => 33,
+        "Nanoteknologji" => 36,
+        "Shkenca Kompjuterike" => 38,
+        "Menaxhim Spitalor" => 35,
+
         "Fizioterapi  ( Anglisht)" => 18,
+        'Fizioterapi (anglisht)' => 18,
         "Infermieri (Anglisht)" => 20,
+        'Infermieri (anglisht)' => 20,
         "Teknik Imazherie  (Anglisht)" => 22,
         "Teknik Laboratori (Anglisht)" => 24,
         "Infermieri  (Shqip)" => 19,
@@ -57,6 +68,24 @@ class ImportRegistrationsFromExcel extends Command
         "Infermieri -Shqip " => 19,
         "Teknik Imazherie-Anglisht " => 22,
         "Teknik Laboratori-Anglisht  " => 24,
+
+        'Bioteknologji' => 11,
+        'Biznes dhe Teknologji' => 8,
+        'Fizioterapi  ( Anglisht)' => 17,
+        'Infermieri me profil "Infermieristikë në Kirurgji" në gjuhën shqipe' => 33,
+        'Inxhinieri Software' => 6,
+        'Master i Shkencave në Menaxhim Spitalor' => 35,
+        'Master i Shkencave në Nanoteknologji' => 36,
+        'Master i Shkencave në Shkenca Kompjuterike me profil "Inteligjencë Artificiale dhe Analizë të Dhënash"' => 38,
+        'Mjekësi' => 1,
+        'Shkenca Kompjuterike dhe IA' => 5,
+        'Stomatologji' => 2,
+        'Teknik Dentar (shqip)' => 13,
+        'Teknik Imazherie (anglisht)' => 22,
+        'Teknik Laboratori (anglisht)' => 24,
+        'Ekonomiks dhe Shkencë të Dhënash' => 10,
+        'Inxhinieri Biomjekësore' => 12,
+
     ];
     
     /**
@@ -93,6 +122,7 @@ class ImportRegistrationsFromExcel extends Command
                 $valueMap = [
                     'Programi' => 'study_program',
                     'Emër' => 'first_name',
+                    'Emri' => 'first_name',
                     'Atësia' => 'father_name',
                     'Atësi' => 'father_name',
                     'Mbiemër' => 'last_name',
@@ -100,13 +130,16 @@ class ImportRegistrationsFromExcel extends Command
                     'Gjinia' => 'gender',
                     'Gjendja civile' => 'marital_status',
                     'Vendlindja Qyteti/ fshati, bashkia/komuna, rrethi' => 'birthplace_city',
+                    // 'Vendlindja' => 'birthplace_city',
                     'Shtetësia' => 'citizenship',
                     'Data dhe numri i Çertifikatës së mbrojtjes së gjuhës shqipe (për studentët e huaj)' => 'personal_id',
                     'Adresa e vendbanimit në RSH' => 'address',
+                    'Adresa' => 'address',
                     'Telefon' => 'phone',
                     'E-mail' => 'email',
                     'Gjuha e huaj e mbrojtur (testimi, niveli i gjuhës së huaj të mbrojtur për studentët që ndjekin studime në një program studimi të miratuar në gjuhë të huaj' => 'foreign_language',
                     'Emri i shkollës së mesme ku ka kryer studimet parauniversitare (për te gjithë studentët)' => 'high_school',
+                    'Emri i shkollës së mesme ' => 'high_school',
                     'ID e matures shteterore/ Nr. I regjistrit të veçantë' => 'high_school_matricula',
                     'Lloji I dokumentit të Identifikimit' => 'id_document_type',
                     'Numri personal' => 'id_personal_number',
@@ -125,6 +158,7 @@ class ImportRegistrationsFromExcel extends Command
                     'profesioni I mamit' => 'mother_profession',
                     'nr.tel mamit' => 'mother_phone',
                     'WBU ID' => 'number',
+                    "Student ID" => "number",
                     'Kodi I Finances' => 'ext_erp_id',
                 ];
 
@@ -148,10 +182,7 @@ class ImportRegistrationsFromExcel extends Command
                     }
                     $studentData[] = $_studentData;
                 }
-                
-                
             }
-            
         }
         
 
@@ -167,24 +198,36 @@ class ImportRegistrationsFromExcel extends Command
 
             $birthplaceCountry = 3;
 
-            if(strlen($studentData['birthplace_city']) == 3){
+            if(isset($studentData['birthplace_city']) && strlen($studentData['birthplace_city']) == 3){
                 $birthplaceCountry = \App\Models\Country::where('iso_code', $studentData['birthplace_city'][0] . $studentData['birthplace_city'][1])->first()->id;
             }
 
-            $studyProgramId = $this->studyProgramMap[$studentData['study_program']];
+            // $studyProgramId = $this->studyProgramMap[$studentData['study_program']];
 
-            $studyProgram = \App\Models\StudyProgram::find($studyProgramId);
+            // $studyProgram = \App\Models\StudyProgram::find($studyProgramId);
 
-            $programFee = $studentData['program_fee'] ?? null;
+            // $programFee = $studentData['program_fee'] ?? null;
             
 
-            if($programFee === '' || $programFee === null){
-                $programFee = $studyProgram->fee->fee;
+            // if($programFee === '' || $programFee === null){
+            //     $programFee = $studyProgram->fee->fee;
+            // }
+
+            // $_scholarshipPercent = $studentData['scholarship_percent'] ?? 0;
+            // $scholarshipPercent = ((float)str_replace("%", "", $_scholarshipPercent)) * 100;
+
+            $studentExists = \App\Models\Student::firstWhere('number', $studentData['number']);
+
+            if($studentExists){
+                $studentMail = $studentExists->email ?? $studentData['email'];
+            }
+            else{
+                $studentMail = $studentData['email'];
             }
 
-            $_scholarshipPercent = $studentData['scholarship_percent'] ?? 0;
-            $scholarshipPercent = ((float)str_replace("%", "", $_scholarshipPercent)) * 100;
-
+            if(!isset($studentData['first_name']) || !isset($studentData['last_name'])){
+                return;
+            }
             $newStudentData = [
                 'number' => $studentData['number'],
                 'first_name' => $studentData['first_name'],
@@ -192,13 +235,13 @@ class ImportRegistrationsFromExcel extends Command
                 'birthdate' => \Carbon\Carbon::parse($studentData['birth_date'])->format('Y-m-d'),
                 'gender' => $studentData['gender'] == 'F' ? 0 : 1,
                 'marital_status' => $studentData['marital_status'],
-                'birthplace_city' => $studentData['birthplace_city'],
+                // 'birthplace_city' => $studentData['birthplace_city'] ?? null,
                 'citizenship' => $studentData['citizenship'] === 'Kosovare' ? 129 : 3,
                 'birthplace_country_id' => $birthplaceCountry,
                 'personal_id' => $studentData['personal_id'],
                 'address' => $studentData['address'],
                 'phone' => $studentData['phone'],
-                'email' => $studentData['email'],
+                'email' => $studentMail,
                 'marital_status' => false, //$studentData['marital_status'],
                 // 'foreign_language' => $studentData['foreign_language'],
                 // 'high_school' => $studentData['high_school'],
@@ -209,54 +252,66 @@ class ImportRegistrationsFromExcel extends Command
                 // 'reg_type' => $studentData['reg_type'],
                 // 'high_school_average' => $studentData['high_school_average'],
                 // 'high_school_year' => $studentData['high_school_year'],
-                'scholarship_percent' => $scholarshipPercent ,
-                'scholarship_type' => strpos($studentData['scholarship_type'], 'ekse') !== false ? 1 : (strpos($studentData['scholarship_type'], 'inst') !== false ? 2 : null),
-                'program_fee' => $programFee,
+                // 'scholarship_percent' => $scholarshipPercent ,
+                // 'scholarship_type' => strpos($studentData['scholarship_type'], 'ekse') !== false ? 1 : (strpos($studentData['scholarship_type'], 'inst') !== false ? 2 : null),
+                // 'program_fee' => $programFee,
                 // 'currency' => $studentData['currency'],
-                'student_fee' => $studentData['student_fee'],
-                'father_profession' => $studentData['father_profession'],
-                'father_phone' => $studentData['father_phone'],
+                // 'student_fee' => $studentData['student_fee'],
+                // 'father_profession' => $studentData['father_profession'],
+                // 'father_phone' => $studentData['father_phone'],
                 'father_name' => $studentData['father_name'],
                 // 'mother_name' => $studentData['mother_name'],
-                'mother_profession' => $studentData['mother_profession'],
-                'mother_phone' => $studentData['mother_phone'],
-                'discount_percent' => 0,
-                'ext_erp_id' => $studentData['ext_erp_id'] ?? null,
-                'scholarship_amount' => (float)$studentData['program_fee'] * (1 - ($scholarshipPercent / 100)),
-                'study_program_id' => $studyProgram->id,
-                'is_alumni' => false,
-                'status' => 'ongoing',
+                // 'mother_profession' => $studentData['mother_profession'],
+                // 'mother_phone' => $studentData['mother_phone'],
+                // 'discount_percent' => 0,
+                // 'ext_erp_id' => $studentData['ext_erp_id'] ?? null,
+                // 'scholarship_amount' => (float)$studentData['program_fee'] * (1 - ($scholarshipPercent / 100)),
+                // 'study_program_id' => $studyProgram->id,
+                // 'is_alumni' => false,
+                // 'status' => 'ongoing',
             ];
             // if($programFee === null) {
                 // dd($newStudentData);
             // }
 
             $this->info("Processing student " . $studentData['number']);
+
             $student = \App\Models\Student::updateOrCreate([
-                'first_name' => $studentData['first_name'],
-                'last_name' => $studentData['last_name'],
+                'number' => $studentData['number'],
+                // 'first_name' => $studentData['first_name'],
+                // 'last_name' => $studentData['last_name'],
             ], $newStudentData);
 
-            if($studentData['foreign_language']){
-                $student->languageInfo()->create([
-                    'level' => explode(' ', $studentData['foreign_language'])[1],
-                    'language_id' => 2,
-                    'exam_type' => explode(' ', $studentData['foreign_language'])[0],
-                ]);
-            }
+            // if($studentData['foreign_language']){
+            //     $student->languageInfo()->create([
+            //         'level' => explode(' ', $studentData['foreign_language'])[1],
+            //         'language_id' => 2,
+            //         'exam_type' => explode(' ', $studentData['foreign_language'])[0],
+            //     ]);
+            // }
 
             if($studentData['high_school']){
                 $student->highSchool()->create([
                     'education_type' => 'high school',
                     'school_type' => 'public',
                     'school_name' => $studentData['high_school'],
-                    'average' => $studentData['high_school_average'],
-                    'average_vkm' => $studentData['high_school_average'],
+                    'average' => $studentData['high_school_average'] == '' ? null : $studentData['high_school_average'],
+                    'average_vkm' => $studentData['high_school_average'] == '' ? null : $studentData['high_school_average'],
                     'graduation_date' => "{$studentData['high_school_year']}-08-01",
                     'matricula' => $studentData['high_school_matricula'] ?? null,
                     'school_country_id' => 3,
                 ]);
             }
+
+            // $randpass = \Hash::make(\Str::random(12));
+            // $student->user()->create([
+            //     'email' => $student->email,
+            //     'password' => $randpass,
+            //     'person_id' => $student->id,
+            //     'person_type' => 'App\Models\Student',
+            //     'last_login' => \Carbon\Carbon::now(),
+            //     'notified_email' => true,
+            // ]);
         });
 
         return Command::SUCCESS;

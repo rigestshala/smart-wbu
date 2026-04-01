@@ -1,8 +1,21 @@
 <x-layout>
   <div class="overflow-hidden bg-white shadow sm:rounded-lg pb-6">
-    <div class="px-4 py-6 sm:px-6">
-      <h3 class="text-base font-semibold leading-7 text-gray-900">General Information</h3>
-      <p class="max-w-2xl text-sm leading-6 text-gray-500">{{ $course->name }} - {{ $course->lecturer->fullName }}</p>
+    <div class="px-4 py-6 sm:px-6 flex w-full">
+      <div>
+            <h3 class="text-base font-semibold leading-7 text-gray-900">General Information</h3>
+            <p class="max-w-2xl text-sm leading-6 text-gray-500">{{ $course->name }} - {{ $course->lecturer->fullName }}</p>
+      </div>
+      <div class="flex justify-end w-full items-center gap-4">
+        <div>
+          <a href="{{ route('print.courseSyllabus', ['course' => $course]) }}" target="_blank" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md text-sm whitespace-nowrap">
+              Print Syllabus (EN)
+          </a>
+        </div>
+        
+          <a href="{{ route('print.courseSyllabus', ['course' => $course, 'lang' => 'sq']) }}" target="_blank" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md text-sm whitespace-nowrap">
+              Print Syllabus (SQ)
+          </a>
+      </div>
     </div>
     <div class="border-t border-gray-100">
       <dl class="divide-y divide-gray-100">

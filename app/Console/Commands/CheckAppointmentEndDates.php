@@ -34,7 +34,7 @@ class CheckAppointmentEndDates extends Command
         ->whereDate('end_date', '>', now())
         ->get();
 
-        $emailsToNotify = ['hr@beder.edu.al', 'emiraka@beder.edu.al'];
+        $emailsToNotify = ['rigest.shala@wbu.edu.al'];
         
         foreach ($appointments as $appointment) {
             Mail::mailer('bis')->to($emailsToNotify)->send(new AppointmentEndingSoonMarkdown($appointment, $appointment->personnel));

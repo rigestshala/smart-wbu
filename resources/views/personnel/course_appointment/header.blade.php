@@ -105,10 +105,10 @@
                             init(){
                                 this.$watch('selectedCourseDefinition', (courseDefinition) => {
                                     filteredCourseVersions = this.options.courseVersions.filter(c => {
-                                        return c.code == courseDefinition?.code
+                                        return c.code == courseDefinition?.code && c?.language == courseDefinition?.language
                                     }).reverse();
 
-                                    this.selectedCourseVersionId = filteredCourseVersions.find(cv => cv.start_year === courseDefinition.start_year)?.id
+                                    this.selectedCourseVersionId = filteredCourseVersions.find(cv => cv.start_year === courseDefinition.start_year && cv.language && courseDefinition.language)?.id
                                     this.filteredCourseVersions = filteredCourseVersions;
                                     this.$store.selectedCourseVersionId = this.selectedCourseVersionId;
                                 })

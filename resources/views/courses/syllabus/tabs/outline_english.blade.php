@@ -6,13 +6,13 @@
             </svg>
             <span class="sr-only">Info</span>
             <div>
-              <span class="font-medium">Ju lutemi të jepni shpjegim rreth një paragraf të çdo teme të leksionit sipas javëve, shoqëruar me literaturën përkatëse të detajuar me faqe.</span>
+              <span class="font-medium">Please provide a description of each paragraph of the lesson topic per week, enriched with detailed literature per page.</span>
             </div>
         </div>
         {{-- @php
             $outlines = [];
             if ($course->syllabusEn){
-                if ($course->syllabusEn->outlines) {
+                if ($course->syllabusEn?->outlines) {
                     foreach ($course->syllabusEn->outlines as $key => $outline){
                         $outlines[] = $outline->text;
                     }
@@ -34,9 +34,9 @@
             <input type="hidden" value="{{ $index+1 }}" name="outlinesEn[{{$index}}][order]">
         @endfor --}}
 
-        @foreach ($course->syllabusEn->outlines as $key => $outline)
+        @foreach ($course->syllabusEn?->outlines ?? [] as $key => $outline)
             <input type="hidden" value="{{ $outline->id }}" name="outlinesEn[{{ $key }}][id]">
-            @if ($key != 15)
+            @if ($key != 15 || true)
                 <div class="col-span-full mt-3">
                     <label class="block text-sm font-medium leading-6 text-gray-900 mt-1 mr-1">Week {{ $key + 1 }} <span class="text-red-500 font-bold">*</span></label>
                     <div class="w-full">

@@ -5,10 +5,7 @@
       <div class="sm:flex-auto">
         <h1 class="text-xl font-semibold text-gray-900">{{ $course->code }} - {{ $course->section_order }} / {{ $course->name_en }}</h1>
         <p class="text-sm text-gray-700">
-          <span class="font-semibold"> Lecturer:</span> {{ $course->lecturer?->fullNameWithTitle }} -
-          @if ($course->assistant)
-            <span class="font-semibold"> Assistant: </span> {{ $course->assistant?->fullNameWithTitle }} - 
-          @endif
+          <span class="font-semibold"> For:</span> {{ $personnel->fullNameWithTitle }} -
           {{ $semester->name_en }} / {{ $semester->academicYear->name }}
         </p>
       </div>
@@ -16,7 +13,7 @@
         <button @click="open = true" class="inline-flex items-center justify-center rounded-md border border-transparent bg-slate-600 px-2.5 py-1.5 text-xs font-medium text-white shadow-sm hover:bg-primary-darker focus:outline-none focus:ring-2 focus:ring-slate-500 focus:ring-offset-2 sm:w-auto">
           See Calculation Method
         </button>
-        <button type="button" class="inline-flex items-center justify-center rounded-md border border-transparent bg-indigo-600 px-2.5 py-1.5 text-xs font-medium text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 sm:w-auto" onclick="window.print();">Print</button>
+        <!-- <button type="button" class="inline-flex items-center justify-center rounded-md border border-transparent bg-indigo-600 px-2.5 py-1.5 text-xs font-medium text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 sm:w-auto" onclick="window.print();">Print</button> -->
       </div>
     </div>
     <dl class="mt-2 sm:mt-1 grid grid-cols-1 gap-5 sm:grid-cols-3">

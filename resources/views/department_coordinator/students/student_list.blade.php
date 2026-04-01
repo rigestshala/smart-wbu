@@ -14,9 +14,9 @@
                 </th>
                 <th scope="col" class="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-6">Name</th>
                 <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Program</th>
-                <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Curricula</th>
+                <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">{{-- Curricula --}}</th>
                 <th scope="col" class="px-3 py-3.5 text-center text-sm font-semibold text-gray-900">Status</th>
-                <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Desc</th>
+                <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">{{-- Desc --}}</th>
                 <th scope="col" class="pl-3 py-3.5 text-right text-sm font-semibold text-gray-900">
                   <div @click="sortWays()" class="flex items-baseline rounded hover:cursor-pointer">
                     <span>Year</span>  
@@ -54,6 +54,7 @@
                               @endif
                             </div>
                             <div class="text-gray-500">{{ $student->email }}</div>
+                            <div class="text-gray-500">Phone: <a href="tel:{{ $student->phone }}">{{$student->phone}}</a></div>
                           </div>
                         </div>
                       </td>
@@ -62,12 +63,12 @@
                         <div class="text-gray-500">{{ $student->studyProgram->department->name }}</div>
                       </td>
                       <td class="whitespace-nowrap px-3 text-center py-4 text-sm text-gray-500">
-                        <a href="{{ route('dep_head.curriculums', [$student->studyProgram->id, $student->curriculum->start_year]) }}" class="flex items-center gap-1 text-blue-500 hover:underline hover:text-blue-600"> 
+                        {{--<a href="{{ route('dep_head.curriculums', [$student->studyProgram->id, $student->curriculum->start_year]) }}" class="flex items-center gap-1 text-blue-500 hover:underline hover:text-blue-600"> 
                           {{ $student->curriculum->start_year }}
                           <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-4 h-4">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
                           </svg>                                                 
-                        </a>
+                        </a> --}}
                       </td>
                       <td class="whitespace-nowrap px-3 py-4 text-sm text-center text-gray-500">
                           <span class="
@@ -81,9 +82,11 @@
                           </span>
                       </td>
                       <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
+			{{--
                           <a href="{{ route('print.courseDesc', ['student' => $student, 'lang' => 'sq']) }}" target="blank" class="hover:cursor-pointer">
                               @svg('icons/pdf', 'h-6 w-6')
                           </a>
+			--}}
                       </td>
                       <td class="whitespace-nowrap px-3 text-center py-4 text-sm text-gray-500">{{ $student->reg_date->year }}</td>
                       {{-- <td class="relative whitespace-nowrap py-4 pl-3 pr-4 text-right text-sm font-medium sm:pr-6">

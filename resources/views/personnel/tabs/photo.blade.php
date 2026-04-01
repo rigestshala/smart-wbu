@@ -1,70 +1,193 @@
 <x-card title="Photo">
-    <div class="p-4" x-data="imageViewer()">
-        <div class="flex justify-center items-center w-full">
-            <label for="dropzone-file" class="flex flex-col justify-center items-center w-full h-80 bg-gray-50 rounded-lg border-2 border-gray-300 border-dashed cursor-pointer __dark:hover:bg-bray-800 __dark:bg-gray-700 hover:bg-gray-100 __dark:border-gray-600 __dark:hover:border-gray-500 _dark:hover:bg-gray-600">
-                <div class="flex flex-col justify-center items-center pt-5 pb-6">
-                    <!-- Display the selected or existing image -->
-                    <template x-if="imageUrl">
-                        <img :src="imageUrl"
-                             class="object-cover rounded border border-gray-200"
-                             style="width: 150px; height: 150px;">
-                    </template>
+    <div class="p-4" x-data="imageViewer()" x-init="init()" @dragover.prevent @drop.prevent="onDrop($event)">
+        <div class="flex flex-col items-center space-y-4">
 
-                    <!-- Default placeholder SVG when no image is available -->
-                    <template x-if="!imageUrl">
-                        <svg class="mx-auto h-20 w-20 text-gray-400" stroke="currentColor" fill="none" viewBox="0 0 48 48" aria-hidden="true">
+            <!-- Drop / Crop area -->
+            <div class="w-60 h-60 bg-gray-100 border border-dashed border-gray-300 flex items-center justify-center overflow-hidden rounded relative">
+                <template x-if="!imageUrl">
+                    <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                        <svg class="mx-auto h-20 w-20 text-gray-400" stroke="currentColor" fill="none" viewBox="0 0 48 48">
                             <path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                         </svg>
-                    </template>
+                    </div>
+                </template>
+
+                <template x-if="imageUrl">
+                    <img :src="imageUrl" id="cropper-image" class="max-w-full h-auto" />
+                </template>
+
+            </div>
+
+            <!-- Crop controls (only when image is loaded) -->
+            <template x-if="imageUrl">
+                <div class="flex space-x-2">
+                    <button type="button" @click="zoom(0.1)" class="bg-gray-200 px-3 py-1 rounded hover:bg-gray-300">Zoom In</button>
+                    <button type="button" @click="zoom(-0.1)" class="bg-gray-200 px-3 py-1 rounded hover:bg-gray-300">Zoom Out</button>
+                    <button type="button" @click="rotate(90)" class="bg-gray-200 px-3 py-1 rounded hover:bg-gray-300">Rotate</button>
+                    <button type="button" @click="resetCropper" class="bg-gray-200 px-3 py-1 rounded hover:bg-gray-300">Reset</button>
                 </div>
+            </template>
 
-                <!-- File input for uploading new photo -->
-                <input class="block w-1/2 text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 cursor-pointer __dark:text-gray-400 focus:outline-none __dark:bg-gray-700 __dark:border-gray-600 __dark:placeholder-gray-400" aria-describedby="file_input_help" id="dropzone-file" type="file" name="photo" accept="image/*" @change="fileChosen">
-                <p class="mt-1 text-sm text-gray-500 __dark:text-gray-300" id="file_input_help">SVG, PNG, JPG or GIF (MAX. 800x400px).</p>
+            <!-- Upload / Replace button -->
+            <div>
+                <input type="file" name="photo" id="photo-input" accept="image/*" class="hidden" @change="fileChosen">
+                <button type="button" @click="triggerFileInput"
+                        class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded">
+                    <span x-text="imageUrl ? 'Replace Photo' : 'Upload Photo'"></span>
+                </button>
+            </div>
 
-                <!-- Error message for the photo input -->
-                @error('photo')
-                <small class="font-bold text-red-500">
-                    {{ $message }}
-                </small>
-                @enderror
-            </label>
+            <!-- Hidden input for form submission -->
+            <input type="hidden" name="photo" :value="croppedImage">
+
+            @error('photo')
+            <small class="font-bold text-red-500">{{ $message }}</small>
+            @enderror
         </div>
     </div>
 
-    <!-- Alpine.js Script for Image Preview -->
     <script>
         function imageViewer() {
             return {
                 imageUrl: '',
+                croppedImage: '',
+                cropper: null,
+                cropperScriptLoaded: false,
 
-                init() {
-                    // Load the previously uploaded photo if no new one is selected
+                async init() {
+                    // Load Cropper CSS/JS if needed
+                    if (typeof Cropper === 'undefined') {
+                        await this.loadCropperJS();
+                    }
+                    this.cropperScriptLoaded = true;
+
+                    // If there is an existing photo, initialize it
                     @if ($errors->any())
-                        // Validation failed, keep the uploaded photo (new one)
-                        this.imageUrl = '';  // Alpine will handle setting this after choosing a file
+                        this.imageUrl = '';
                     @elseif ($personnel->photo)
-                        // Show existing photo if no validation errors and no new photo selected
                         this.imageUrl = "/content/photos/personnel/orig/{{ $personnel->photo }}";
+                        // Wait a tick so the image is in DOM, then init cropper
+                        this.$nextTick(() => {
+                            this.initializeCropper();
+                        });
                     @endif
                 },
 
-                // Triggered when a new file is chosen
-                fileChosen(event) {
-                    this.fileToDataUrl(event, src => this.imageUrl = src);
+                async loadCropperJS() {
+                    // Load CSS
+                    if (!document.querySelector('link[href*="cropper.min.css"]')) {
+                        const style = document.createElement('link');
+                        style.rel = 'stylesheet';
+                        style.href = 'https://unpkg.com/cropperjs/dist/cropper.min.css';
+                        document.head.appendChild(style);
+                    }
+                    // Load JS
+                    return new Promise((resolve, reject) => {
+                        const script = document.createElement('script');
+                        script.src = 'https://unpkg.com/cropperjs/dist/cropper.min.js';
+                        script.onload = () => resolve();
+                        script.onerror = () => reject(new Error('Failed to load CropperJS'));
+                        document.head.appendChild(script);
+                    });
                 },
 
-                // Convert the chosen file to a data URL for preview
-                fileToDataUrl(event, callback) {
-                    if (!event.target.files.length) return;
+                triggerFileInput() {
+                    this.$refs.photoInput?.click();
+                    // Fallback
+                    document.getElementById('photo-input').click();
+                },
 
-                    let file = event.target.files[0],
-                        reader = new FileReader();
+                fileChosen(event) {
+                    const file = event.target.files[0];
+                    if (!file) return;
 
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        this.imageUrl = e.target.result;
+                        // Wait until DOM updated
+                        this.$nextTick(() => {
+                            this.initializeCropper();
+                        });
+                    };
                     reader.readAsDataURL(file);
-                    reader.onload = e => callback(e.target.result);
+                },
+
+                onDrop(event) {
+                    const dt = event.dataTransfer;
+                    const files = dt.files;
+                    if (files && files.length) {
+                        const file = files[0];
+                        if (file.type.startsWith('image/')) {
+                            const reader = new FileReader();
+                            reader.onload = (e) => {
+                                this.imageUrl = e.target.result;
+                                this.$nextTick(() => {
+                                    this.initializeCropper();
+                                });
+                            };
+                            reader.readAsDataURL(file);
+                        }
+                    }
+                },
+
+                initializeCropper() {
+                    const image = document.getElementById('cropper-image');
+                    if (!image) {
+                        console.error('Cropper: cropper-image element not found');
+                        return;
+                    }
+                    if (!this.cropperScriptLoaded) {
+                        console.error('Cropper script is not loaded yet');
+                        return;
+                    }
+
+                    // Destroy previous instance if any
+                    if (this.cropper) {
+                        try {
+                            this.cropper.destroy();
+                        } catch (error) {
+                            console.warn('Error destroying previous cropper:', error);
+                        }
+                        this.cropper = null;
+                    }
+
+                    // Create new Cropper
+                    try {
+                        this.cropper = new Cropper(image, {
+                            aspectRatio: 1,
+                            viewMode: 1,
+                            autoCropArea: 1,
+                            crop: () => {
+                                const canvas = this.cropper.getCroppedCanvas({
+                                    width: 300,
+                                    height: 300,
+                                });
+                                this.croppedImage = canvas.toDataURL('image/jpeg');
+                            }
+                        });
+                    } catch (error) {
+                        console.error('Error initializing Cropper:', error, Cropper);
+                    }
+                },
+
+                zoom(amount) {
+                    if (this.cropper) {
+                        this.cropper.zoom(amount);
+                    }
+                },
+
+                rotate(deg) {
+                    if (this.cropper) {
+                        this.cropper.rotate(deg);
+                    }
+                },
+
+                resetCropper() {
+                    if (this.cropper) {
+                        this.cropper.reset();
+                    }
                 }
-            }
+            };
         }
     </script>
 </x-card>

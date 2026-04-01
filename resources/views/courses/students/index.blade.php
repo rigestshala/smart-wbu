@@ -8,6 +8,7 @@
                 <strong>{{ $course->translatedName }}</strong>.
             </p>
         </div>
+
         <div class="flex items-center gap-2">
             @if ($uniqueStudyPrograms->count() > 1)
             <div class="sm:flex items-center gap-2">
@@ -31,7 +32,12 @@
                 </div>
             </div>
             @endif
+            
+            
+            
             <div x-data="{ isOpen: false }" class="text-right mb-2 sm:mb-0">
+                
+                {{--
                 <div class="relative inline-block">
                   <div>
                     <button @click="isOpen = !isOpen" type="button" class="inline-flex w-full justify-center gap-x-1.5 rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50" id="menu-button" aria-expanded="true" aria-haspopup="true">
@@ -56,10 +62,21 @@
                     </div>
                   </div>
                 </div>
+                --}}
             </div>
         </div>
     </div>
     <div class="flex flex-col">
+
+              <div class="flex items-center p-4 mb-4 text-sm text-blue-800 border border-blue-300 rounded-lg bg-blue-50 _dark:bg-gray-800 _dark:text-blue-400 _dark:border-blue-800" role="alert">
+                <svg class="flex-shrink-0 inline w-4 h-4 me-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M10 .5a9.5 9.5 0 1 0 9.5 9.5A9.51 9.51 0 0 0 10 .5ZM9.5 4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM12 15H8a1 1 0 0 1 0-2h1v-3H8a1 1 0 0 1 0-2h2a1 1 0 0 1 1 1v4h1a1 1 0 0 1 0 2Z"/>
+                </svg>
+                <span class="sr-only">Info</span>
+                <div>
+                <span class="font-medium">Info!</span> Each student's displayed attendance represents the <u>highest possible</u> attendance they can currently have based on the records in the system.
+                </div>
+            </div>
         <div class="-my-2 -mx-4 overflow-x-auto sm:-mx-6 lg:-mx-8">
             <div class="inline-block min-w-full py-2 align-middle md:px-6 lg:px-8">
                 <div class="overflow-hidden shadow ring-1 ring-black ring-opacity-5 md:rounded-lg">
@@ -78,10 +95,7 @@
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-gray-200 bg-white">
-                            @foreach($students as $key => $student)
-                                @if (!$student->has_register_semester_courses)
-                                    @continue
-                                @endif
+                            @foreach($students->sortBy(['first_name', 'last_name']) as $key => $student)
                                 <tr>
                                     <td class="whitespace-nowrap pl-3 py-4 text-sm text-gray-500">
                                         <span class="inline-flex text-xs font-semibold leading-5 text-gray-800">{{ $loop->iteration }}</span>
@@ -89,7 +103,13 @@
                                     <td class="whitespace-nowrap py-4 pl-1 pr-3 text-sm sm:pl-2">
                                         <div class="flex items-center">
                                             <div class="h-10 w-10 flex-shrink-0">
-                                                <img class="rounded user-image hover:cursor-pointer" src="https://bis.beder.edu.al/content/photos/students/mid/{{ $student->photo }}" alt="">
+                                                @if ($student->photo)
+                                                    <img class="rounded user-image hover:cursor-pointer" src="https://smart.wbu.edu.al/content/photos/students/mid/{{ $student->photo }}" alt="">
+                                                @else
+                                                    <svg fill="currentColor" viewBox="0 0 24 24" class="h-12 w-10 rounded text-gray-50 bg-blue-200">
+                                                        <path d="M24 20.993V24H0v-2.996A14.977 14.977 0 0112.004 15c4.904 0 9.26 2.354 11.996 5.993zM16.002 8.999a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                                                    </svg>
+                                                @endif
                                             </div>
                                             <div class="ml-4">
                                                 <div class="font-medium text-gray-900"> {{ $student->first_name }} {{ $student->last_name }}</div>
@@ -115,10 +135,12 @@
                                     <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $student->reg_date->year }}</td>
                                     <td class="relative whitespace-nowrap py-4 pl-3 pr-4 text-right text-sm font-medium sm:pr-6">
                                         <button type="button" 
-                                            @click="showModal=true; 
-                                            student = @json($student); 
-                                            studentAdvisor= @json($student->advisor?->personnel); 
-                                            studentCitizenship= @json($student->nationality?->name)"
+                                            @click='() => {
+                                                showModal=true; 
+                                                student = @json($student); 
+                                                studentAdvisor= @json($student->advisor?->personnel); 
+                                                studentCitizenship= @json($student->nationality?->name)
+                                            }'
                                             class="text-indigo-600 font-medium hover:text-indigo-900">
                                             Details
                                         </button>
@@ -158,7 +180,14 @@
                 class="relative inline-block align-bottom bg-white rounded-lg px-4 pt-5 pb-4 text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full sm:p-6">
                 <div class="bg-white overflow-hidden">
                     <div class="flex justify-center bg-red-800 py-4 rounded-lg">
-                        <img class="max-w-sm rounded-lg border border-2 border-white" :src="`https://bis.beder.edu.al/content/photos/students/mid/${student.photo}`" alt="student photo">
+                        <template x-if="student?.data?.photo">
+                            <img class="rounded" x-bind:src="`https://smart.wbu.edu.al/content/photos/students/mid/${student.data.photo}`" alt="">
+                        </template>
+                        <template x-if="!student?.data?.photo">
+                            <svg fill="currentColor" viewBox="0 0 24 24" class="h-12 w-10 rounded text-gray-50 bg-blue-200">
+                                <path d="M24 20.993V24H0v-2.996A14.977 14.977 0 0112.004 15c4.904 0 9.26 2.354 11.996 5.993zM16.002 8.999a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                            </svg>
+                        </template> 
                     </div>
                     <div class="px-2 py-3 sm:py-5">
                     <h3 class="text-lg leading-6 font-medium text-gray-900" x-text="student.first_name +' '+ student.last_name"></h3>

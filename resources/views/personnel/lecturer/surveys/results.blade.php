@@ -1,4 +1,5 @@
 <x-layout>
+    @if(false)
     <div class="flex items-center justify-between mb-2">
         <div>
             <h1 class="text-xl font-semibold text-gray-900">Results</h1>
@@ -80,19 +81,19 @@
                 }
             }" x-cloak>
                 <!-- Show Chart only if there are completed surveys -->
-                <div x-show="@json($course->surveyOverallStatistics?->completed_count) > 0">
+                <div x-show="@json($course->personnelSurveyOveralStatistics(auth()->user()->person)?->completed_count) > 0">
                     <canvas x-ref="chart" class="my-4"></canvas>
                 </div>
                 <!-- Show Alert if no surveys have been completed -->
-                @if ($course->surveyOverallStatistics?->completed_count == 0)
+                @if ($course->personnelSurveyOveralStatistics(auth()->user()->person)?->completed_count == 0)
                     <div class="bg-yellow-100 border-l-4 border-yellow-500 text-yellow-700 px-4 py-4 sm:py-36 mb-4">
                         <span class="font-semibold">Notice:</span> No students have completed the survey yet.
                     </div>
                 @endif
             </div>
-            @if ($course->surveyOverallStatistics?->completed_count != 0)
-                <a href="{{ route('lecturer.survey.details', ['semester' => $semester, 'course' => $course]) }}" class="text-blue-600 hover:text-blue-500 hover:underline text-sm font-medium">{{ $course->code }} - {{ $course->section_order }}</a>
-                <a href="{{ route('lecturer.survey.details', ['semester' => $semester, 'course' => $course]) }}" class="text-blue-600 hover:text-blue-500 hover:underline text-sm font-medium">{{ $course->truncated_name }}</a>
+            @if ($course->personnelSurveyOveralStatistics(auth()->user()->person)?->completed_count != 0)
+                <a href="{{ route('lecturer.survey.details', ['semester' => $semester, 'course' => $course, auth()->user()->person->id]) }}" class="text-blue-600 hover:text-blue-500 hover:underline text-sm font-medium">{{ $course->code }} - {{ $course->section_order }}</a>
+                <a href="{{ route('lecturer.survey.details', ['semester' => $semester, 'course' => $course, auth()->user()->person->id]) }}" class="text-blue-600 hover:text-blue-500 hover:underline text-sm font-medium">{{ $course->truncated_name }}</a>
             @else
                 <p class="text-gray-700 text-sm font-medium">{{ $course->code }} - {{ $course->section_order }}</p>
                 <p class="text-gray-700 text-sm font-medium">{{ $course->truncated_name }}</p>
@@ -102,8 +103,8 @@
                 <dt class="sr-only">Survey Completion</dt>
                 <dd class="text-gray-500 text-sm">
                     @if ($course->students->count() > 0)
-                        @if ($course->surveyOverallStatistics)
-                            {{ $course->surveyOverallStatistics->completed_count }} from {{ $course->students->count() }} students voted
+                        @if ($course->personnelSurveyOveralStatistics(auth()->user()->person))
+                            {{ $course->personnelSurveyOveralStatistics(auth()->user()->person)->completed_count }} from {{ $course->students->count() }} students voted
                         @else
                             0 students voted
                         @endif
@@ -126,4 +127,5 @@
         </div>
         @endforelse
     </ul> 
+    @endif
 </x-layout>

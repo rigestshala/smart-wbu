@@ -9,7 +9,12 @@
           <p class="mb-1.5 mt-0.5 text-sm text-gray-700">Here you can update student info. Make sure you click <strong>save</strong> button after making changes.</p>
         </div>
         <div class="mb-2 sm:mt-0 sm:ml-16 sm:flex-none pr-7">
-          <x-primary-button type="submit">@svg('icons/bookmark', 'h4 w-4') Save Changes</x-primary-button>
+            @can('update', $student)
+              <x-primary-button type="submit">@svg('icons/bookmark', 'h4 w-4') Save Changes</x-primary-button>
+            @else
+              <x-primary-button class="cursor-not-allowed !opacity-50"
+               disabled>@svg('icons/bookmark', 'h4 w-4') Save Changes</x-primary-button>
+            @endcan
         </div>
     </div>
     <div class="flex flex-col lg:flex-row">

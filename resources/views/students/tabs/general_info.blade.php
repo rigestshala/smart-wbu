@@ -136,6 +136,7 @@
 
     <div class="flex flex-col md:flex-row border-b border-gray-200 py-1 my-1 px-2">
         <div class="w-1/4 font-semibold text-sm mx-2 mt-3 text-gray-600">Citizenship</div>
+        @if(false)
         <div class="flex-1 flex flex-col md:flex-row w-3/4">
             <div class="flex-1 ml-2 mr-1">
                 <div class="p-1 flex bg-white">
@@ -163,32 +164,34 @@
                 @endif
             </div>
         </div>
+        @endif
+
+        <div class="flex-1 flex flex-col md:flex-row w-3/4">
+            <div class="flex-1 ml-2 mr-1">
+                <div class="p-1 flex bg-white">
+                    <span class="text-red-500 font-bold mr-2">*</span>
+                    <input type="text" class="bg-gradient-to-t from-cyan-50 to-blue-50 focus:ring-indigo-500 focus:border-indigo-500 flex-1 block p-1.5 w-full rounded-md sm:text-sm border-gray-300" name="citizenship_str" placeholder="Citizenship" value="{{ $student->citizenship_str }}">
+                </div>
+                @if($errors->has('citizenship_str'))
+                    <small class="font-bold text-xs text-red-500 ml-5">
+                        {{$errors->first('citizenship_str')}}
+                    </small>
+                @endif
+            </div>
+        </div>
     </div>
+
     <div class="flex flex-col md:flex-row border-b border-gray-200 py-1 my-1 px-2">
-        <div class="w-1/4 font-semibold text-sm mx-2 mt-3 text-gray-600">Secondary Citizenship</div>
+        <div class="w-1/4 font-semibold text-sm mx-2 mt-3 text-gray-600">Citizenship (EN)</div>
         <div class="flex-1 flex flex-col md:flex-row w-3/4">
             <div class="flex-1 ml-2 mr-1">
                 <div class="p-1 bg-white flex">
                     <span class="text-red-500 font-bold mr-2">&nbsp;</span>
-                    <select id="second_citizenship" name="second_citizenship"
-                            class="@error('second_citizenship') border-red-500 @enderror bg-cyan-50 focus:ring-indigo-500 focus:border-indigo-500 flex-1 block p-1.5 rounded-md sm:text-sm border-gray-300">
-                        <option disabled selected value>Select second citizenship</option>
-                        @foreach ($countries as $country )
-                            <option value="{{ old('second_citizenship') ?: $country->id }}"
-                                    @if ($student->second_citizenship == $country->id) selected="selected" @endif
-                                    {{ old('second_citizenship') == $country->id ? 'selected' : '' }}>
-                                @if ($country->nationality == NULL)
-                                    {{ $country->name }}
-                                @else
-                                    {{ $country->nationality }}
-                                @endif
-                            </option>
-                        @endforeach
-                    </select>
+                    <input type="text" class="bg-gradient-to-t from-cyan-50 to-blue-50 focus:ring-indigo-500 focus:border-indigo-500 flex-1 block p-1.5 w-full rounded-md sm:text-sm border-gray-300" name="citizenship_str_en" placeholder="Citizenship (EN)" value="{{ $student->citizenship_str_en }}">
                 </div>
-                @if($errors->has('second_citizenship'))
+                @if($errors->has('citizenship_str_en'))
                     <small class="font-bold text-xs text-red-500 ml-5">
-                        {{$errors->first('second_citizenship')}}
+                        {{$errors->first('citizenship_str_en')}}
                     </small>
                 @endif
             </div>

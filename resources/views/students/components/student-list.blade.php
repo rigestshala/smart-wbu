@@ -6,12 +6,24 @@
             <table class="min-w-full divide-y divide-gray-300">
               <thead class="bg-gray-50">
                 <tr>
+                  
                   <th scope="col" class="pl-2 pr-3 py-2 text-left text-sm font-semibold text-gray-900">
+                    <div @click="sortNumber()" class="flex items-baseline rounded hover:cursor-pointer gap-2">
+                      <span>Student ID</span>  
+                      <span class="bg-gray-200 rounded ml-1">
+                        <svg fill="currentColor" viewBox="0 0 20 20" :class="{'rotate-180': sort.number === 'asc', 'rotate-0': sort.number === 'desc'}" class="inline w-5 h-5 transition-transform rounded duration-200 transform"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
+                      </span>
+                    </div>
+                  </th>
+
+                  {{-- 
+                  <th scope="col" class="pl-3 py-3.5 text-right text-sm font-semibold text-gray-900">
                     <div class="inline-flex items-center rounded-md bg-gray-50 px-2 py-1 text-xs font-medium text-gray-900 ring-1 ring-inset ring-gray-500/10">
                       <span>Total:&nbsp;</span> 
                       {{ $students->total() }}
-                    </div>
+                    </div> 
                   </th>
+                  --}}
                   <th scope="col" class="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-6">Name</th>
                   <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Program</th>
                   <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Status</th>
@@ -39,7 +51,7 @@
                             <div class="flex items-center">
                             <div class="h-10 w-10 flex-shrink-0">
                               @if ($student->photo)
-                                <img class="rounded user-image hover:cursor-pointer" src="https://bis.beder.edu.al/content/photos/students/mid/{{ $student->photo }}" alt="photo">
+                                <img class="rounded user-image hover:cursor-pointer" src="https://smart.wbu.edu.al/content/photos/students/mid/{{ $student->photo }}" alt="photo">
                               @else
                                 @svg('icons/avatar', 'h-12 w-10 rounded text-gray-50 bg-blue-200')
                               @endif

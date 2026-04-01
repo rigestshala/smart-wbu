@@ -55,7 +55,9 @@ class LoginController extends Controller
             session()->put('superadmin', true);
             return redirect()->route('impersonate');
         }
-        return Socialite::driver('google')->redirect();
+        return Socialite::driver('google')
+            ->with(['prompt' => 'select_account'])
+            ->redirect();
     }
 
 
@@ -95,6 +97,7 @@ class LoginController extends Controller
             return redirect()->route('impersonate');
         }
 
+	    \Log::info('Logged in '. $googleUser->email);
 
         $user = User::firstWhere('email', $googleUser->email);
         if($user)

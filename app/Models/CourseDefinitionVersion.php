@@ -11,6 +11,8 @@ class CourseDefinitionVersion extends Model
 {
     use HasFactory, SoftDeletes;
 
+    protected $makeHidden = ['syllabus', 'evaluation'];
+    
     protected $fillable = [
         'code',
         'name',

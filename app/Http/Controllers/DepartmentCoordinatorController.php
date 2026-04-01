@@ -86,6 +86,41 @@ class DepartmentCoordinatorController extends Controller
         return view('department_coordinator.students.index', compact('students', 'query', 'filters', 'studyPrograms'));
     }
 
+    public function departmentCourses()
+    {
+        if (Gate::denies('department_coordinator')) {
+            abort(403);
+        }
+
+        $authPerson = Auth::user()->person;
+        $depHeadRoleId = \DB::table('personnel_roles')->select('id')
+            ->where('bis_role_key', 'bis_department_coordinator')
+            ->first()?->id;
+
+        $appointment = \App\Models\PersonnelAppointment::active()
+            ->where('personnel_id', $authPerson->id)
+            ->where('personnel_role_id', $depHeadRoleId)
+            ->firstOrFail();
+
+        $departmentId = $appointment->schoolUnit->department?->id;
+
+        $studyPrograms = \App\Models\StudyProgram::where('department_id', $departmentId)->get();
+
+        $courseVersions = \App\Models\StudyProgram::where('department_id', $departmentId)->get()
+            ->map(fn($sp) => $sp->curriculums->map->courses->flatten(1)->pluck('id'))
+            ->flatten();
+        
+        $courses = \App\Models\Course::whereIn('version_id', $courseVersions)
+            // ->where('semester_id', app('currentSemester')->id)
+            ->where('deleted_at', null)
+            ->where('is_sealed', false)
+            ->get()
+            // ->only('id', 'code', 'name', 'version_id', 'syllabuses', 'section_order')
+            ->append(['translatedName', 'approvedStudents', 'contentStatus']);
+
+        return view('courses.index', compact('courses', 'studyPrograms'));
+    }
+
     public function studentCurriculum(Student $student)
     {
 

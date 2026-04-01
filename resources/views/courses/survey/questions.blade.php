@@ -3,10 +3,7 @@
         <div class="sm:flex-auto">
           <h1 class="text-lg font-semibold leading-6 text-gray-900">Survey for @if ($lang == 'sq') {{ $course->name }} @else {{ $course->name_en }}  @endif</h1>
           <p class="text-sm text-gray-700">
-            Lecturer: <span class="font-semibold">{{ $course->lecturer->fullname }}</span> 
-            @if ($course->assistant)
-                Assistant: <span class="font-semibold">{{ $course->assistant->fullname }}</span> 
-            @endif
+            For: <span class="font-semibold">{{ $personnel->fullname }}</span> 
         </p>
         </div>
         <div class="my-4 sm:ml-16 sm:mt-0 sm:flex-none">
@@ -22,7 +19,7 @@
             </div>
         </div>
     </div>
-    <form action="{{ route('survey.store', $course->id) }}" method="POST">
+    <form action="{{ route('survey.store', ['course' => $course->id, 'personnel' => $personnel->id]) }}" method="POST">
         @csrf
         @foreach ($surveyQuestions as $question)
         <div class="bg-white rounded-lg shadow mb-4">
@@ -33,19 +30,19 @@
                     <div class="col-span-1 flex rounded-md shadow-sm flex items-center pl-4 border border-gray-200 rounded dark:border-gray-700">
                         <input id="question_{{ $question->id }}_1" required type="radio" value="1" name="{{ $question->id }}" class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 hover:cursor-pointer focus:ring-blue-500 _dark:focus:ring-blue-600 _dark:ring-offset-gray-800 focus:ring-2 _dark:bg-gray-700 dark:border-gray-600">
                         <label for="question_{{ $question->id }}_1" class="w-full py-3 ml-2 text-sm font-medium text-gray-900 _dark:text-gray-300 hover:cursor-pointer">
-                            @if ($lang == 'sq') Aspak dakord @else Never agree  @endif
+                            @if ($lang == 'sq') Aspak dakord @else Completely disagree  @endif
                         </label>
                     </div>
                     <div class="col-span-1 flex rounded-md shadow-sm flex items-center pl-4 border border-gray-200 rounded dark:border-gray-700">
                         <input id="question_{{ $question->id }}_2" required type="radio" value="2" name="{{ $question->id }}" class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 hover:cursor-pointer focus:ring-blue-500 _dark:focus:ring-blue-600 _dark:ring-offset-gray-800 focus:ring-2 _dark:bg-gray-700 dark:border-gray-600">
                         <label for="question_{{ $question->id }}_2" class="w-full py-3 ml-2 text-sm font-medium text-gray-900 _dark:text-gray-300 hover:cursor-pointer">
-                            @if ($lang == 'sq') Nuk jam dakord @else Not agree  @endif
+                            @if ($lang == 'sq') Nuk jam dakord @else Disagree  @endif
                         </label>
                     </div>
                     <div class="col-span-1 flex rounded-md shadow-sm flex items-center pl-4 border border-gray-200 rounded dark:border-gray-700">
                         <input id="question_{{ $question->id }}_3" required type="radio" value="3" name="{{ $question->id }}" class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 hover:cursor-pointer focus:ring-blue-500 _dark:focus:ring-blue-600 _dark:ring-offset-gray-800 focus:ring-2 _dark:bg-gray-700 dark:border-gray-600">
                         <label for="question_{{ $question->id }}_3" class="w-full py-3 ml-2 text-sm font-medium text-gray-900 _dark:text-gray-300 hover:cursor-pointer">
-                            @if ($lang == 'sq') I/E pavendosur @else Indecisive  @endif
+                            @if ($lang == 'sq') I/E pavendosur @else Not sure  @endif
                         </label>
                     </div>
                     <div class="col-span-1 flex rounded-md shadow-sm flex items-center pl-4 border border-gray-200 rounded dark:border-gray-700">

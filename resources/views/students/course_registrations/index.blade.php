@@ -26,7 +26,7 @@
             </svg>
             <span class="sr-only">Info</span>
             <div>
-              <span class="font-medium">Info alert!</span> You have sent your course list to advisor. Wait for your advisor response.
+              <span class="font-medium">Info alert!</span> Please, visit your advisor to finalize your course selection.
             </div>
         </div>
     </template>
@@ -44,7 +44,7 @@
             <svg aria-hidden="true" class="flex-shrink-0 inline w-5 h-5 mr-3" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
             <span class="sr-only">Info</span>
             <div>
-              <span class="font-medium">Danger alert!</span> Your advisor has rejected your course list. Change a few things up and try submitting again.
+              <span class="font-medium">Info alert!</span> Your advisor has rejected your course list. Change a few things up and try submitting again.
             </div>
         </div>
     </template>
@@ -115,14 +115,14 @@
                         <span x-text="course.code + '-' + course.section_order"></span>
                         <dl class="font-normal lg:hidden">
                             <dt class="sr-only">Name</dt>
-                            <dd class="mt-1 truncate text-gray-700" x-text="course.name"></dd>
+                            <dd class="mt-1 truncate text-gray-700" x-text="course.name_en"></dd>
                             <dt class="sr-only sm:hidden">Lecturer</dt>
                             <dd class="mt-1 truncate text-gray-500 sm:hidden"
                                 x-text="course.lecturer ? (course.lecturer.first_name + ' ' + course.lecturer.last_name + ', ' + course.lecturer.title) : 'No lecturer information'">
                             </dd>
                         </dl>
                     </td>
-                    <td class="hidden px-3 py-4 text-sm text-gray-500 lg:table-cell" x-text="course.name"></td>
+                    <td class="hidden px-3 py-4 text-sm text-gray-500 lg:table-cell" x-text="course.name_en"></td>
                     <td class="hidden px-3 py-4 text-sm text-gray-500 sm:table-cell" x-text="course.lecturer.first_name +' '+ course.lecturer.last_name +', ' + course.lecturer.title"></td>
                     <td class="px-3 py-4 text-sm text-gray-500" x-text="course.ects"></td>
                     <td class="hidden px-3 py-4 text-sm text-gray-500 lg:table-cell" x-text="course.credit"></td>
@@ -149,7 +149,15 @@
 <script>
 function main(){
     return{
-        courses: @json($courses),
+        courses: @json($courses).sort((a, b) => {
+  const [lettersA, numberA] = a.code.split(' ');
+  const [lettersB, numberB] = b.code.split(' ');
+
+  const numDiff = parseInt(numberA, 10) - parseInt(numberB, 10);
+  if (numDiff !== 0) return numDiff; // sort by number first
+
+  return lettersA.localeCompare(lettersB); // then by letters
+}),
         studentCourses: @json($studentCourses),
         hasPermission: @json($hasPermission),
         courseRegistrationStatus: @json($courseRegistrationStatus),

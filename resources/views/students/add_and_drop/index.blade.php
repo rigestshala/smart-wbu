@@ -1,5 +1,5 @@
 <x-layout title="Add and Drop">
-<div x-data="main()">
+<div x-data="main()" x-init="console.log(main())">
     {{-- <span x-text="JSON.stringify(hasFinishedCourseReg)"></span> --}}
     <template x-if="!hasFinishedCourseReg">
         <div class="flex items-center p-4 mb-4 text-sm text-red-800 border border-red-300 rounded-lg bg-red-100 _dark:bg-gray-800 _dark:text-red-400 _dark:border-red-800" role="alert">
@@ -8,7 +8,7 @@
             </svg>
             <span class="sr-only">Info</span>
             <div>
-              <span class="font-medium">Danger alert!</span> You have problems with course registrations. You cannot make any further action. Please contact to your advisor! Your advisor email: <span class="font-medium">{{ Auth::user()->person->advisor?->personnel?->email }} </span>
+              <span class="font-medium">Info alert!</span> Your course registration is not valid. You cannot proceed to add and drop. Please contact to your advisor! Your advisor email: <span class="font-medium">{{ Auth::user()->person->advisor?->personnel?->email }} </span>
             </div>
         </div>
     </template>
@@ -46,7 +46,7 @@
                     <svg aria-hidden="true" class="flex-shrink-0 inline w-5 h-5 mr-3" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
                     <span class="sr-only">Info</span>
                     <div>
-                    <span class="font-medium">Danger alert!</span> Your advisor has rejected your course list. Change a few things up and try submitting again.
+                    <span class="font-medium">Info alert!</span> Your advisor has rejected your course list. Change a few things up and try submitting again.
                     </div>
                 </div>
             </template>
@@ -113,15 +113,15 @@
                                 <span x-text="course.code + '-' + course.section_order"></span>
                                 <dl class="font-normal lg:hidden">
                                     <dt class="sr-only">Name</dt>
-                                    <dd class="mt-1 truncate text-gray-700" x-text="course.name"></dd>
+                                    <dd class="mt-1 truncate text-gray-700" x-text="course.name_en"></dd>
                                     <dt class="sr-only sm:hidden">Lecturer</dt>
                                     <dd class="mt-1 truncate text-gray-500 sm:hidden"
-                                        x-text="course.lecturer ? (course.lecturer.first_name + ' ' + course.lecturer.last_name + ', ' + course.lecturer.title) : 'No lecturer information'">
+                                        x-text="course.lecturer ? (course.lecturer?.first_name + ' ' + course.lecturer?.last_name + ', ' + course.lecturer?.title) : 'No lecturer information'">
                                     </dd>
                                 </dl>
                             </td>
-                            <td class="hidden px-3 py-4 text-sm text-gray-500 lg:table-cell" x-text="course.name"></td>
-                            <td class="hidden px-3 py-4 text-sm text-gray-500 sm:table-cell" x-text="course.lecturer.first_name +' '+ course.lecturer.last_name +', ' + course.lecturer.title"></td>
+                            <td class="hidden px-3 py-4 text-sm text-gray-500 lg:table-cell" x-text="course.name_en"></td>
+                            <td class="hidden px-3 py-4 text-sm text-gray-500 sm:table-cell" x-text="course.lecturer?.first_name +' '+ course.lecturer?.last_name +', ' + course.lecturer?.title"></td>
                             <td class="px-3 py-4 text-sm text-gray-500" x-text="course.ects"></td>
                             <td class="hidden px-3 py-4 text-sm text-gray-500 lg:table-cell" x-text="course.credit"></td>
                             <td class="py-2 pl-3 pr-4 text-right text-sm font-medium sm:pr-6">

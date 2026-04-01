@@ -77,31 +77,36 @@ class AppServiceProvider extends ServiceProvider
         // Register the latest semester singleton first
         $this->app->singleton('latestSemester', function () {
             // return Semester::where('type', 'normal')->latest('id')->first();
-            return Semester::find(15);
+            return Semester::find(16);
         });
 
         // Register the current semester singleton
         $this->app->singleton('currentSemester', function () {
-            $semester = Semester::find(15); // Default semester
+            $semester = Semester::find(16); // Default semester
             // if (auth()->check()) {
-            //     $user = auth()->user();
+                $user = auth()->user();
 
             //     // if (in_array($user->id, [1802, 1807, 3197])) {
             //     //     $semester = Semester::find(79); // Set semester to 79
             //     // }
         
+            // For the API
+            if($user === null) {
+                return app('latestSemester'); 
+            }
+
             //     // Check if the user is a student
-            //     // if ($user->isStudent) {
-            //     //     // Check if the student's study program type is 'bachelor'
-            //     //     if ($user->person->studyProgram?->type === 'bachelor') {
-            //     //         $semester = app('latestSemester'); // Apply latest semester
-            //     //     }
-            //     // }
+                if ($user && $user->isStudent) {
+                    // Check if the student's study program type is 'bachelor'
+                    if ($user->person->studyProgram?->type === 'bachelor') {
+                        $semester = app('latestSemester'); // Apply latest semester
+                    }
+                }
         
-            //     // // Apply latest semester for HR users
-            //     // if ($user->is_human_resources || $user->is_finance) {
-            //     //     $semester = app('latestSemester');
-            //     // }
+                // Apply latest semester for HR users
+                if ($user && ($user->is_human_resources || $user->is_finance)) {
+                    $semester = app('latestSemester');
+                }
             // }
             return $semester;
         });

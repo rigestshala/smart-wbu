@@ -79,7 +79,7 @@
 
       if(in_array('student', Auth::user()->roles)){
 
-        if($student->studyProgram->id == 2 && $student->currentClass == 3){
+        /*if($student->studyProgram->id == 2 && $student->currentClass > 2){
           $canSeeTranscript =false;
         }
 
@@ -89,7 +89,7 @@
 
         if(in_array($student->studyProgram->id, [17, 18]) && in_array($student->currentClass, [1,2])){
           $canSeeTranscript =false;
-        }
+        }*/
       }
 
     @endphp
@@ -121,7 +121,25 @@
     </div>
     @else
       <div class="-mx-4 mt-2 _overflow-hidden _shadow _ring-1 _ring-black _ring-opacity-5 sm:-mx-6 md:mx-0 md:rounded-lg space-y-4">
+        @php
+          if(!request()->has('detailed')){
+            $transcriptData = [
+              [
+                'semester' => \App\Models\Semester::find(1),
+                'grades' => $transcriptData->pluck('grades')->flatten(1),
+                'totals' => $transcriptData->last()['totals'],
+              ]
+            ];
+          }
+        @endphp
+        
         @foreach ($transcriptData as $data)
+	  @php
+            $inUnitTotalECTS = 0;
+            $inUnitTotalGrade = 0;
+            $inUnitTotalWeightedGrade = 0;
+          @endphp
+
           <div class="overflow-hidden shadow ring-1 ring-black ring-opacity-5 sm:-mx-6 md:mx-0 md:rounded-lg">
             <div>
               <table class="min-w-full divide-y divide-gray-300">
@@ -137,9 +155,9 @@
                     @cannot('student')
                     <th scope="col" class="py-2 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-6 w-[90px]">Code</th>
                     @endcannot
-                    <th scope="col" class="hidden px-3 py-2 text-left text-sm font-semibold text-gray-900 lg:table-cell w-auto">Name</th>
+                    <th scope="col" class="px-3 py-2 text-left text-sm font-semibold text-gray-900 lg:table-cell w-auto">Name</th>
                     <th scope="col" class="hidden px-3 py-2 text-left text-sm font-semibold text-gray-900 lg:table-cell w-8">Status</th>
-                    <th scope="col" class="hidden px-3 py-2 text-center text-sm font-semibold text-gray-900 sm:table-cell w-8">Credits</th>
+                    {{-- <th scope="col" class="hidden px-3 py-2 text-center text-sm font-semibold text-gray-900 sm:table-cell w-8">Credits</th> --}}
                     <th scope="col" class="hidden px-3 py-2 text-center text-sm font-semibold text-gray-900 sm:table-cell w-8">ECTS</th>
                     {{-- <th scope="col" class="px-3 py-2 text-center text-sm font-semibold text-gray-900">Points</th> --}}
                     <th scope="col" class="px-3 py-2 text-center text-sm font-semibold text-gray-900">Grade</th>
@@ -154,6 +172,12 @@
                       @php
                         $course = \App\Models\Course::find($grade->course_id)
                       @endphp
+
+                      @php
+                        $inUnitTotalECTS += $course->ects;
+                        $inUnitTotalGrade += $grade['evaluation']['overten'];
+                        $inUnitTotalWeightedGrade += $grade['evaluation']['overten'] * $course->ects;
+                      @endphp
                       <tr>
                         @cannot('student')
                         <td class="max-w-0 py-2 pl-4 pr-3 text-sm font-medium text-gray-900 sm:max-w-none sm:pl-6 w-[90px]">
@@ -166,12 +190,12 @@
                           </dl>
                         </td>
                         @endcannot
-                        <td class="hidden px-3 py-2 text-sm text-gray-500 lg:table-cell">{{ $course->name }}</td>
+                        <td class="px-3 py-2 text-sm text-gray-500 lg:table-cell">{{ $course->name }}</td>
 
                         <td class="hidden px-3 py-2 text-sm text-center text-gray-500 sm:table-cell w-8">{{ $grade->repeat ? 'R' : '' }}</td>
-                        <td class="hidden px-3 py-2 text-sm text-center text-gray-500 sm:table-cell w-8">{{ $course->credit }}</td>
+                        {{-- <td class="hidden px-3 py-2 text-sm text-center text-gray-500 sm:table-cell w-8">{{ $course->credit }}</td> --}}
                         <td class="hidden px-3 py-2 text-sm text-center text-gray-500 sm:table-cell w-8">{{ $course->ects }}</td>
-                        <td class="px-3 py-2 text-sm text-center text-gray-500">{{ $grade->grade_point }}</td> 
+                        {{-- <td class="px-3 py-2 text-sm text-center text-gray-500">{{ $grade->grade_point }}</td>  --}}
                         <td class="px-3 py-2 text-sm text-center font-medium w-8">{{ $grade['evaluation']['overten'] }}</td>
                         {{-- <td class="px-3 py-2 text-sm text-center text-gray-500 w-8">{{ number_format($grade['evaluation']['overfour'], 2) ?? '-'}}</td> --}}
                         <td class="py-2 px-6 sm:px-3 text-center bg-slate-200 text-sm border-b border-gray-100 font-medium w-8">
@@ -229,6 +253,22 @@
               </table>
             </div>
             <div class="border-t-2 border-primary-darker bg-white p-2 text-sm px-6"></div>
+
+	
+          @if(request()->has('detailed'))
+            @can('student_affairs')
+               <div class="border-t-2 border-primary-darker bg-white p-2 text-sm px-6 font-semibold flex justify-end gap-4">
+                <span>In-year Average:</span>
+                <span>
+                @if ($inUnitTotalECTS > 0)
+                 {{ number_format($inUnitTotalWeightedGrade / $inUnitTotalECTS, 2  ) }}
+                @else
+                 0
+                @endif
+                </span>
+               </div>
+            @endcan
+	  @endif
             {{--
             <div class="border-t-2 border-primary-darker bg-white p-2 text-sm px-6">
               <table width="100%" cellspacing="0" cellpadding="0" class="semtab">

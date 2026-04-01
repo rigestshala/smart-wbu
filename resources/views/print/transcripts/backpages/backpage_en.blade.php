@@ -208,6 +208,6 @@
   The blue inked signature of the head of registrar’s office is imposed over the
   official University College &quot;WBU&quot; seal. Facsimiles and photocopies are unofficial.
   In order to validate the authenticity and the status of the transcript, please scan the QR code on the
-  front page or visit the Transcript Validation Service web page at https://bis.beder.edu.al/validate. 
+  front page or visit the Transcript Validation Service web page at https://smart.wbu.edu.al/validate. 
   If you need further assistance please call +355 4 24 19 200.</p>
   

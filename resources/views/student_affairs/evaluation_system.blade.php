@@ -1,5 +1,5 @@
 @php
-  $evaluationSystem = config('evaluation.beder.current.bachelor.proposal2.normal')
+  $evaluationSystem = config('evaluation.wbu.current.default.normal');
 @endphp
 
 <table style="border-collapse: collapse; font-size: 9px; float: none; margin: 0 auto; width: 100%;">

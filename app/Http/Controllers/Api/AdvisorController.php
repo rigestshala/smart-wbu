@@ -22,15 +22,44 @@ class AdvisorController extends Controller
 
     public function getProgramLecturers(StudyProgram $program)
     {
-        return $program
-            ->department
-            ->academicSchoolUnit
-            ->appointments()
-            ->lecturers()
-            ->active()
+        // return \App\Models\SchoolUnit::whereHas('appointments')->where('type', 'academic')
+        //     ->whereHas('appointments', function ($query) use ($program) {
+        //         $query->lecturers()->active();
+        //     })
+        //     ->with(['appointments.lecturers' => function ($q) {
+        //         $q->active()->select('id', 'fullname', 'photo');
+        //     }])
+        //     ->get()
+        //     ->flatMap(fn ($unit) => $unit->appointments->flatMap(fn ($a) => $a->lecturers))
+        //     ->unique('id')
+        //     ->values();
+
+            // ->with('appointments', function ($query) {
+            //     return $query->lecturers()->active();
+            // })
+            // ->get()
+            // // ->filter(fn ($a) => $a?->appointments && $a->appointments->lecturers)
+            // ->map(fn ($a) => $a?->appointments()->get()->load('lecturers')->lecturers?->only(['id', 'fullname', 'photo']))
+            // ->unique('id')
+            // ->values();
+
+            // ->lecturers()
+            // ->active()
+            // ->get()
+            // ->map(fn ($a) => $a->academicSchoolUnit->appointments->lecturers->only(['id', 'fullname', 'photo']))
+            // ->unique('id')
+            // ->values();
+        // return $program
+        //     ->department
+        //     ->academicSchoolUnit
+        //     ->appointments()
+        //     ->lecturers()
+        //     ->active()
+        //     ->get()
+        return
+            \App\Models\Personnel::whereHas('appointments')
             ->get()
-            ->map(fn ($a) => $a->personnel?->only(['id', 'fullname', 'photo']))
-            ->filter()
+            ->map(fn ($p) => $p->only(['id', 'fullname', 'photo']))
             ->unique('id')
             ->values();
     }

@@ -56,7 +56,9 @@ class PhotoSaverService
 
         // Retrieve image dimensions from config
         $photoDimensions = config('image.dimensions');
+
         foreach ($photoDimensions as $key => $dimensions) {
+            // print('key: ' . $key . ' dimensions: ' . json_encode($dimensions) . "\n");
             $width = $dimensions['width'] ?? null;
             $height = $dimensions['height'] ?? null;
             $type = $dimensions['type'] ?? 'jpg';
@@ -69,6 +71,7 @@ class PhotoSaverService
                 $img->encode($type, 75);
             } else {
                 // Resize logic for other dimensions
+
                 if ($width && $height) {
                     $img->resize($width, $height, function ($constraint) {
                         $constraint->aspectRatio(); // Maintain aspect ratio

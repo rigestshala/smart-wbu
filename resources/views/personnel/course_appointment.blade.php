@@ -106,7 +106,7 @@
                                                     id="listbox-option-0" role="option">
                                                     <div class="flex items-center">
                                                         <template x-if="lecturer.photo">
-                                                            <img x-bind:src="`https://bis.beder.edu.al/storage/photos/personnel/orig/${lecturer.photo}`" alt="" class="flex-shrink-0 h-6 w-6 rounded-full">
+                                                            <img x-bind:src="`https://smart.wbu.edu.al/storage/photos/personnel/orig/${lecturer.photo}`" alt="" class="flex-shrink-0 h-6 w-6 rounded-full">
                                                         </template>
                                                         <template x-if="!lecturer.photo">
                                                             @svg('icons/avatar', 'bg-gray-200 text-gray-400 flex-shrink-0 h-6 w-6 rounded-full')
@@ -154,7 +154,7 @@
                                                     id="listbox-option-0" role="option">
                                                     <div class="flex items-center">
                                                         <template x-if="assistant.photo">
-                                                            <img x-bind:src="`https://bis.beder.edu.al/storage/photos/personnel/orig/${assistant.photo}`" alt="" class="flex-shrink-0 h-6 w-6 rounded-full">
+                                                            <img x-bind:src="`https://smart.wbu.edu.al/storage/photos/personnel/orig/${assistant.photo}`" alt="" class="flex-shrink-0 h-6 w-6 rounded-full">
                                                         </template>
                                                         <template x-if="!assistant.photo">
                                                             @svg('icons/avatar', 'bg-gray-200 text-gray-400 flex-shrink-0 h-6 w-6 rounded-full')
@@ -236,7 +236,7 @@
                                         <div class="flex items-center">
                                         <div class="h-10 w-10 flex-shrink-0">
                                             @if ($course->lecturer?->photo)
-                                                <img src="https://bis.beder.edu.al/content/photos/personnel/orig/{{ $course->lecturer->photo }}" class="h-10 w-8 rounded" alt="">    
+                                                <img src="https://smart.wbu.edu.al/content/photos/personnel/orig/{{ $course->lecturer->photo }}" class="h-10 w-8 rounded" alt="">    
                                             @else
                                                 @svg('icons/avatar', 'h-10 w-8 rounded bg-gray-200 text-gray-400')
                                             @endif
@@ -251,7 +251,7 @@
                                         <div class="flex items-center">
                                         <div class="h-10 w-10 flex-shrink-0">
                                             @if ($course->assistant?->photo)
-                                                <img src="https://bis.beder.edu.al/content/photos/personnel/orig/{{ $course->assistant->photo }}" class="h-10 w-8 rounded" alt="">    
+                                                <img src="https://smart.wbu.edu.al/content/photos/personnel/orig/{{ $course->assistant->photo }}" class="h-10 w-8 rounded" alt="">    
                                             @else
                                                 @svg('icons/avatar', 'h-10 w-8 rounded bg-gray-200 text-gray-400')
                                             @endif  

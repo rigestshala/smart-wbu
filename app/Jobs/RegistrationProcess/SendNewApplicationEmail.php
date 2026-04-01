@@ -37,14 +37,13 @@ class SendNewApplicationEmail implements ShouldQueue
         // $newApplicationEmails = config('notify.new_application_received');
         // //check for "Continuing Psycho-Pedagogical Formation" program with id 45.
         // if ($this->application->studyPrograms->pluck('id')->contains(45)) {
-        // $newApplicationEmails[] = 'fvpp@beder.edu.al';
         // }
 
         // Add primary recipient based on nationality
         if ($this->application->is_albanian) {
-            $primaryRecipient = 'admissions@beder.edu.al';
+            $primaryRecipient = 'rigest.shala@wbu.edu.al';
         } else {
-            $primaryRecipient = 'international@beder.edu.al';
+            $primaryRecipient = 'rigest.shala@wbu.edu.al';
         }
 
         // Send the email

@@ -15,7 +15,7 @@ deploy_production:
     - ~/.composer/vendor/bin/envoy run deploy --branch=production --message="$(git log -1 --pretty=%B)" --commit="$CI_COMMIT_SHA"
   environment:
     name: production
-    url: https://microbis.beder.edu.al
+    url: https://microsmart.wbu.edu.al
   only:
     - production
 
@@ -31,6 +31,6 @@ deploy_production:
 #     - ~/.composer/vendor/bin/envoy run deploy --branch=staging --message="$(git log -1 --pretty=%B)" --commit="$CI_COMMIT_SHA"
 #   environment:
 #     name: staging
-#     url: https://microbis.beder.edu.al
+#     url: https://microsmart.wbu.edu.al
 #   only:
 #     - staging

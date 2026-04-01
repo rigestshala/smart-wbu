@@ -158,6 +158,13 @@ class Personnel extends Model
         return $this->hasManyThrough(Course::class, PersonnelCourse::class, 'personnel_id', 'id', 'id', 'course_id');//->where('is_sealed', false);
     }
 
+    public function surveyCourses()
+    {
+        return $this->hasManyThrough(Course::class, PersonnelCourse::class, 'personnel_id', 'id', 'id', 'course_id')
+            ->where('survey', true);//->where('is_sealed', false);
+    }
+
+
     /**
      * Define a relationship to retrieve the non-sealed courses associated with the personnel.
      *

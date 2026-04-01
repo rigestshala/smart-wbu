@@ -20,4 +20,5 @@ return [
     'advisors' => 'Këshilltarët',
     'teaching_load' => 'Ngarkesa mësimore',
     'course_registrations' => 'Regjistrimi lëndëve',
+    'courses' => 'Lëndët',
 ];

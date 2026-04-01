@@ -47,11 +47,11 @@ class Pdf {
 		// 	$this->mpdf->showWatermarkText = true;
 		// }
 
-		if( str_contains(\Route::currentRouteName(), 'transcript') ) {
-			$this->mpdf->SetWatermarkImage(resource_path("icons/watermark.png"), 0.1, 7, [10, 80]);
-			$this->mpdf->showWatermarkImage = true;
+		// if( str_contains(\Route::currentRouteName(), 'transcript') ) {
+		// 	$this->mpdf->SetWatermarkImage(resource_path("icons/watermark.png"), 0.1, 7, [10, 80]);
+		// 	$this->mpdf->showWatermarkImage = true;
 
-		}
+		// }
 
 		// If you want to change your document title,
 		// please use the <title> tag.

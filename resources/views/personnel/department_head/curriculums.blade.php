@@ -78,7 +78,7 @@
                                             <td class="whitespace-nowrap py-2 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-6">{{ $count++ }}. {{ $course->code }}</td>
                                             <td class="whitespace-nowrap px-3 py-2 text-sm text-gray-500">{{ $course->name }}</td>
                                             <td class="whitespace-nowrap px-3 py-2 text-sm text-gray-500">{{ $course->start_year }}</td>
-                                            <td class="whitespace-nowrap px-3 py-2 text-sm text-gray-500">{{ $program->languages->first()->name_sh }}</td>
+                                            <td class="whitespace-nowrap px-3 py-2 text-sm text-gray-500">{{ $program->languages->first()?->name_sh ?? '-' }}</td>
                                             <td class="whitespace-nowrap px-3 py-2 text-sm text-gray-500">{{ $course->pivot->type }}</td>
                                             <td class="whitespace-nowrap px-3 py-2 text-sm text-gray-500">{{ 15 * $course->lecture_hour_per_week }}</td>
                                             <td class="whitespace-nowrap px-3 py-2 text-sm text-gray-500">{{ 15 * $course->seminar_hour_per_week }}</td>

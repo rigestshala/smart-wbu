@@ -61,21 +61,22 @@ class Transcript
 
     $transcriptData = [
       'key'     => $this->key,
-      'qr'      => TranscriptManager::getTranscriptQr($this->key),
+      'qr'      => TranscriptManager::getTranscriptQr($controlNumber),
       'data'    => $this->transcriptData,
       'pages'   => $pageLayout,
       'student' => $student,
       'control_number' => $controlNumber,
-      'date_issued' => \Carbon\Carbon::now(),
+      'date_issued' => \Carbon\Carbon::parse('2025-11-26'), //\Carbon\Carbon::now(),
       'has_overten' => true,
       'backpage' => $backpage,
       'transcriptTotals' => $this->getTranscriptTotals(),
     ];
 
     try{
-      $pdf = PDF::loadView('print.transcripts.detailed.main', $transcriptData, [], $config);
+    $pdf = PDF::loadView('print.transcripts.detailed.main', $transcriptData, [], $config);
       
       if (\Route::currentRouteName() !== 'print.transcript.unofficial') {
+        \DB::statement('SET search_path TO grade_history');
         \DB::table('student_transcripts')
           ->insert([
             'transcript_key' => $transcriptData['key'],
@@ -123,14 +124,25 @@ class Transcript
 
   private function getTranscriptControlNumber()
   {
-    $transcriptSequenceStart = config('transcript.student_transcript_control_no_begin');
-    $lastTranscript = StudentTranscript::orderByDesc('id')->limit(1)->first();
-    $continueOldSequence = \Str::startsWith($lastTranscript?->control_number, $transcriptSequenceStart);
 
-    $controlNumber = config('transcript.student_transcript_control_no_begin');
+    // $controlNumber = random_int(100, 999) . \Carbon\Carbon::now()->format('ymd') . random_int(100, 999);
+    $controlNumber =  substr(str_shuffle('0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ'), 0, 8);
 
-    if($continueOldSequence) $order = $lastTranscript->control_no_order + 1;
-    else $order = 1;
+    // make sure it doesn't exist
+    $exists = StudentTranscript::where('control_number', $controlNumber)->exists();
+    if($exists) {
+      $controlNumber = $this->getTranscriptControlNumber();
+    } 
+
+    // $transcriptSequenceStart = config('transcript.student_transcript_control_no_begin');
+    // $lastTranscript = StudentTranscript::orderByDesc('id')->limit(1)->first();
+    // $continueOldSequence = \Str::startsWith($lastTranscript?->control_number, $transcriptSequenceStart);
+
+    // $controlNumber = config('transcript.student_transcript_control_no_begin');
+
+    // if($continueOldSequence) $order = $lastTranscript->control_no_order + 1;
+    // else $order = 1;
+    $order = 0;
     
     return ['order' => $order, 'text' => $controlNumber . $order];
   }
@@ -154,7 +166,7 @@ class Transcript
       $semesters = $this->transcriptData; //['transcript']['semesters'];
       $transcriptLayout = new TranscriptLayout($semesters);
       $pages = $transcriptLayout->paginateSemesters();
-
+      // dd($pages);
       return $pages;
   }
 }

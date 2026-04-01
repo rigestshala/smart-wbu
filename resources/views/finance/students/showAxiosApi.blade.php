@@ -61,11 +61,13 @@
                             <div>@svg('icons/mail', 'h-4 w-4 text-gray-900')</div>
                             <div class="text-gray-600 font-normal text-sm">{{ $student->email }}</div>
                         </div>
+                        {{--
                         <p class="text-gray-500 text-sm">Personal email</p>
                         <div class="flex items-center space-x-2 mb-2.5">
                             <div>@svg('icons/mail', 'h-4 w-4 text-gray-900')</div>
                             <div class="text-gray-600 font-normal text-sm">{{ $student->personal_email }}</div>
                         </div>
+                        --}}
                         </div>
                     </div>
                     <div class="rounded-lg overflow-hidden shadow-lg bg-white">

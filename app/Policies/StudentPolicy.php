@@ -53,7 +53,17 @@ class StudentPolicy
      */
     public function update(User $user, Student $student)
     {
-        //
+        // is head of registrar's office
+
+        if(session()->get('superadmin') === true) {
+            return false;
+        }
+
+        $appointments = $user->person->appointments;
+        if($appointments->filter(fn($appointment) => $appointment->personnel_role_id == 13 && $appointment->school_unit_id == 10)->isNotEmpty()) {
+            return true;
+        }
+        return false;
     }
 
     /**

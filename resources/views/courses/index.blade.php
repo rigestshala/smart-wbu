@@ -1,7 +1,19 @@
 <x-layout title="{{ __('Courses') }}">
+  <script>
+      console.log({{ Js::from($courses) }})
+    
+  </script>
 <div x-data="{
   colors: {{ Js::from(config('courseColors')) }},
-  courses: {{ Js::from($courses) }},
+  courses: {{ Js::from($courses) }}.sort((a, b) => {
+  const [lettersA, numberA] = a.code.split(' ');
+  const [lettersB, numberB] = b.code.split(' ');
+
+  const numDiff = parseInt(numberA, 10) - parseInt(numberB, 10);
+  if (numDiff !== 0) return numDiff; // sort by number first
+
+  return lettersA.localeCompare(lettersB); // then by letters
+}),
   dropdownIndex: null,
   toggleDropdown(index) {
     if (this.dropdownIndex === index) {
@@ -11,17 +23,51 @@
     }
   }
 }">
-  <ul role="list" class="grid grid-cols-1 gap-5 sm:gap-6 lg:grid-cols-2 xl:grid-cols-3">
+  <ul role="list" class="flex flex-col _grid _grid-cols-1 gap-5 sm:gap-6 _lg:grid-cols-2 _xl:grid-cols-3">
     <template x-for="(course, index) in courses">
       <li class="col-span-1 flex shadow rounded-md">
-        <div x-bind:style="'background-color: '+colors[index]" class="flex-shrink-0 flex items-center justify-center w-24 text-white text-sm font-medium rounded-l-md" x-text="course.code + ' - ' + course.section_order"></div>
+        <div x-bind:style="'background-color: '+colors[index]" class="pt-4 flex-col flex-shrink-0 flex items-center justify-center w-24 text-white text-sm font-medium rounded-l-md">
+          <span x-text="course.code + ' - ' + course.section_order"></span>
+          <span class="text-xs capitalize font-light text-gray-50" x-text="`${course.version.language}`"></span>
+        </div>
         <div class="p-2 flex-1 flex flex-col items-center justify-between border-t border-r border-b border-gray-200 bg-white rounded-r-md overflow-visible">
-          <div class="flex-1 px-2 py-2 text-sm overflow-visible truncate flex justify-between w-full">
-            <button :href="`/course/${course.id}/syllabus`" class="text-gray-900 text-lg font-medium hover:text-gray-600" x-text="course.name.length > 20 ? course.name.substr(0, 20) + '...' : course.translatedName"></button>
-            <p class="text-gray-500 self-start" x-text="(course.approvedStudents?.length || 0) +' {{ __('Students') }}'"></p>
+          <div class="flex-1 px-2 py-2 text-sm flex justify-between w-full gap-2">
+            <button :href="`/course/${course.id}/syllabus`" class="text-left text-gray-900 text-lg font-medium hover:text-gray-600 whitespace-wrap" x-text="course.name_en"></button>
+            <p class="text-gray-500 self-start text-right whitespace-nowrap" x-text="(course.approvedStudents?.length || 0) +' {{ __('Students') }}'"></p>
           </div>
-          <div class="flex w-full justify-between">
-            <a target="_blank" :href="`/course/${course.id}/attendance-list`" class="w-full text-center text-sm text-gray-900 font-medium hover:text-gray-600 px-2 py-1 border border-gray-200 rounded hover:cursor-pointer hover:bg-gray-100 bg-sky-50">{{ __('Print Attendance List') }}</a>
+          <div class="flex w-full justify-between flex-col md:flex-row gap-2">
+            <a :href="`/course/${course.id}/syllabus`" class="w-full text-center text-sm text-gray-900 font-medium hover:text-gray-600 px-2 py-1 md:py-2 border border-gray-200 rounded hover:cursor-pointer hover:bg-gray-100 bg-sky-50 md:bg-sky-100">{{ __('Syllabus') }}</a>
+            <a :href="`/course/${course.id}/attendance`" class="w-full text-center text-sm text-gray-900 font-medium hover:text-gray-600 px-2 py-1 md:py-2 border border-gray-200 rounded hover:cursor-pointer hover:bg-gray-100 bg-sky-50 md:bg-sky-100">{{ __('Attendance') }}</a>
+            <a :href="`/course/${course.id}/students`" class="w-full text-center text-sm text-gray-900 font-medium hover:text-gray-600 px-2 py-1 md:py-2 border border-gray-200 rounded hover:cursor-pointer hover:bg-gray-100 bg-sky-50 md:bg-sky-100">{{ __('Students') }}</a>
+            <template x-if="course.contentStatus !== 'approved'">
+              <div class="cursor-not-allowed w-full text-center text-sm text-gray-400 font-medium px-2 py-1 border border-gray-200 rounded bg-gray-100">
+                {{ __('Evaluation') }}
+                  <template x-if="course.contentStatus == 'waiting'">
+                    <span> (awaiting approval)</span>
+                  </template>
+                  <template x-if="course.contentStatus !== 'waiting' && course.contentStatus !== 'approved'">
+                    <span> (awaiting submission)</span>
+                  </template>
+              </div>
+            </template>
+            <template x-if="course.contentStatus === 'approved'">
+              <a :href="`/course/${course.id}/evaluation`"
+                class="w-full text-center text-sm text-gray-900 font-medium hover:text-gray-600 px-2 py-1 md:py-2 border border-gray-200 rounded hover:cursor-pointer hover:bg-gray-100 bg-sky-50 md:bg-sky-100">
+                {{ __('Evaluation') }}
+              </a>
+            </template>
+ 
+            {{--
+              <a target="_blank" :href="`/course/${course.id}/attendance-list`" class="w-full text-center text-sm text-gray-900 font-medium hover:text-gray-600 px-2 py-1 border border-gray-200 rounded hover:cursor-pointer hover:bg-gray-100 bg-sky-50">{{ __('Print Lecture Attendance List') }}</a>
+
+              <a target="_blank" :href="`/course/${course.id}/lecture/attendance-list`" class="w-full text-center text-sm text-gray-900 font-medium hover:text-gray-600 px-2 py-1 border border-gray-200 rounded hover:cursor-pointer hover:bg-gray-100 bg-sky-50">{{ __('Print Lecture Attendance List') }}</a>
+              <a target="_blank" :href="`/course/${course.id}/seminar/attendance-list`" class="w-full text-center text-sm text-gray-900 font-medium hover:text-gray-600 px-2 py-1 border border-gray-200 rounded hover:cursor-pointer hover:bg-gray-100 bg-sky-50"
+              x-show="course.seminar_hour_per_week > 0">{{ __('Print Seminar Attendance List') }}</a>
+              <a target="_blank" :href="`/course/${course.id}/lab/attendance-list`" class="w-full text-center text-sm text-gray-900 font-medium hover:text-gray-600 px-2 py-1 border border-gray-200 rounded hover:cursor-pointer hover:bg-gray-100 bg-sky-50"
+              x-show="course.lab_hour_per_week > 0">{{ __('Print Lab Attendance List') }}</a>
+              <a target="_blank" :href="`/course/${course.id}/practice/attendance-list`" class="w-full text-center text-sm text-gray-900 font-medium hover:text-gray-600 px-2 py-1 border border-gray-200 rounded hover:cursor-pointer hover:bg-gray-100 bg-sky-50"
+              x-show="course.practice_hour_per_week > 0">{{ __('Print Practice Attendance List') }}</a>
+              --}}
           </div>
           {{--
             

@@ -14,6 +14,7 @@ class Syllabus extends Model
     protected $table = 'syllabuses';
 
     public $fillable = [
+        'id',
         'semester_id',
         'course_id',
         'section_order',
@@ -24,6 +25,8 @@ class Syllabus extends Model
         'basic_concepts',
         'lecturer_notes',
         'lang_id',
+        'status',
+        'updated_by',
     ];
 
     public function course(): \Illuminate\Database\Eloquent\Relations\BelongsTo

@@ -16,10 +16,11 @@
                     <div class="ml-4">
                         <div class="font-medium text-gray-900">{{ $student->full_name }}</div>
                         <div class="text-gray-500 student-email">
-                            <a href="mailto:{{ $student->email }}?subject=Hello%20{{ urlencode($student->first_name) }}&body=Pershendetje%20{{ urlencode($student->first_name) }}," class="text-blue-500 hover:underline">
-                                {{ $student->email }}
+                            <a data-cfemail href="mailto:{{ $student->email }}?subject=Hello%20{{ urlencode($student->first_name) }}&body=Pershendetje%20{{ urlencode($student->first_name) }}," class="text-blue-500 hover:underline">
+                                <!--email_off-->{{ $student->email }}<!--/email_off-->
                             </a>
                         </div>
+                        <p class="text-gray-500">{{ $student->phone }}</p>
                     </div>
                 </div>
             </td>
@@ -41,7 +42,9 @@
                     @if ($student->has_register_latest_semester_courses)
                         <a href="{{ route('advisor.course.registration.show', $student->number) }}" class="bg-green-100 hover:bg-green-200 text-green-800 text-xs font-semibold me-2 px-2.5 py-0.5 rounded border border-green-400 inline-flex items-center justify-center">Approved</a>
                     @elseif ($student->is_waiting_for_advisor_approval)
-                        @if ($student->studyProgram->type === 'bachelor' && auth()->user()->person->has_bachelor_course_registration_period)
+			            @if(!$student->can_register)
+                        <a href="{{ route('advisor.course.registration.show', $student->number) }}" class="bg-red-100 hover:bg-red-200 text-red-800 text-xs font-semibold me-2 px-2.5 py-0.5 rounded border border-red-400 inline-flex items-center justify-center">Waiting / {{ ucfirst($student->registrationBlocks[0]['status']) }}<a>
+                        @elseif ($student->studyProgram->type === 'bachelor' && auth()->user()->person->has_bachelor_course_registration_period)
                             <a href="{{ route('advisor.course.registration.show', $student->number) }}" class="bg-yellow-100 hover:bg-yellow-200 text-yellow-800 text-xs font-semibold me-2 px-2.5 py-0.5 rounded border border-yellow-400 inline-flex items-center justify-center">Waiting</a>
                         @elseif ($student->studyProgram->type === 'master' && auth()->user()->person->has_master_course_registration_period)
                             <a href="{{ route('advisor.course.registration.show', $student->number) }}" class="bg-yellow-100 hover:bg-yellow-200 text-yellow-800 text-xs font-semibold me-2 px-2.5 py-0.5 rounded border border-yellow-400 inline-flex items-center justify-center">Waiting</a>

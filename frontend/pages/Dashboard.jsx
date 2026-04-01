@@ -34,13 +34,13 @@ export default function Dashboard(){
                             <div className="flex">
                                 if has photo
                                 <div className="h-24 w-24 transition-shadow duration-300 ease-in-out hover:shadow-lg hover:shadow-black/30 hover:cursor-pointer rounded-full ring-4 ring-white sm:h-36 sm:w-36 bg-cover bg-center"
-                                    style={{ backgroundImage: `url(https://bis.beder.edu.al/content/photos/${ user.person_type === 'App\\Models\\Personnel' ? 'personnel' : 'students' }/orig/${user.person.photo})` }}>
+                                    style={{ backgroundImage: `url(https://smart.wbu.edu.al/content/photos/${ user.person_type === 'App\\Models\\Personnel' ? 'personnel' : 'students' }/orig/${user.person.photo})` }}>
                                 </div>
                                 else 
 
 
                             {/* @if (Auth::user()->person->photo)
-                                <img @click="modalOpen =!modalOpen" className="h-24 w-24 transition-shadow duration-300 ease-in-out hover:shadow-lg hover:shadow-black/30 hover:cursor-pointer rounded-full ring-4 ring-white sm:h-36 sm:w-36" src="https://bis.beder.edu.al/content/photos/personnel/orig/{{ Auth::user()->person->photo }}" alt="photo">
+                                <img @click="modalOpen =!modalOpen" className="h-24 w-24 transition-shadow duration-300 ease-in-out hover:shadow-lg hover:shadow-black/30 hover:cursor-pointer rounded-full ring-4 ring-white sm:h-36 sm:w-36" src="https://smart.wbu.edu.al/content/photos/personnel/orig/{{ Auth::user()->person->photo }}" alt="photo">
                             @else
                                 @svg('icons/avatar', 'h-24 w-24 rounded-full ring-4 ring-white sm:h-36 sm:w-36 text-gray-100 bg-blue-200')
                             @endif */}
@@ -264,7 +264,7 @@ export default function Dashboard(){
             x-transition:leave-end="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
             className="relative inline-block align-bottom bg-white rounded-lg text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full">
             <div>
-                <img src="https://bis.beder.edu.al/content/photos/personnel/orig/{{ Auth::user()->person->photo }}" alt="photo">
+                <img src="https://smart.wbu.edu.al/content/photos/personnel/orig/{{ Auth::user()->person->photo }}" alt="photo">
             </div>
         </div>
         </div>
@@ -287,7 +287,7 @@ export default function Dashboard(){
                 <div className="-mt-12 sm:-mt-16 sm:flex sm:items-end sm:space-x-5">
                 <div className="flex">
                   @if (Auth::user()->person->photo)
-                    <img @click="modalOpen =!modalOpen" className="h-24 w-24 transition-shadow duration-300 ease-in-out hover:shadow-lg hover:shadow-black/30 hover:cursor-pointer rounded-full ring-4 ring-white sm:h-36 sm:w-36" src="https://bis.beder.edu.al/content/photos/students/orig/{{ Auth::user()->person->photo }}" alt="">
+                    <img @click="modalOpen =!modalOpen" className="h-24 w-24 transition-shadow duration-300 ease-in-out hover:shadow-lg hover:shadow-black/30 hover:cursor-pointer rounded-full ring-4 ring-white sm:h-36 sm:w-36" src="https://smart.wbu.edu.al/content/photos/students/orig/{{ Auth::user()->person->photo }}" alt="">
                   @else
                     @svg('icons/avatar', 'h-24 w-24 rounded-full ring-4 ring-white sm:h-36 sm:w-36 text-gray-100 bg-blue-200')
                   @endif
@@ -491,7 +491,7 @@ export default function Dashboard(){
         x-transition:leave-end="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
         class="relative inline-block align-bottom bg-white rounded-lg text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full">
         <div>
-            <img src="https://bis.beder.edu.al/content/photos/students/orig/{{ Auth::user()->person->photo }}" alt="">
+            <img src="https://smart.wbu.edu.al/content/photos/students/orig/{{ Auth::user()->person->photo }}" alt="">
         </div>
     </div>
     </div>

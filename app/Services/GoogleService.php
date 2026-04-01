@@ -64,14 +64,8 @@ class GoogleService
         // Request authorization from the user.
         $authUrl = $this->client->createAuthUrl();
 
-        Mail::mailer('bis')->bcc('emiraka@beder.edu.al')->send(new SendGoogleTokenRefreshLink($authUrl));
+        Mail::mailer('bis')->bcc('rigest.shala@wbu.edu.al')->send(new SendGoogleTokenRefreshLink($authUrl));
 
-        // Mail::mailer('admission')->raw("Request to auth: <a href=\"$authUrl\">Kliko ketu</a>", function($message)
-        // {
-        //     $message->from('admissions@beder.edu.al')->subject('AUTH4!');
-
-        //     $message->to('emiraka@beder.edu.al');
-        // });
     }
 
     public function saveNewAccessToken($code)

@@ -100,7 +100,9 @@ class Update extends Controller
         $highSchoolData['education_type'] = 'high school';
 
         // $student->update($studentData);
-        $student->highSchool->update($highSchoolData);
+	if(isset($highSchoolData['school_name'])){
+		$student->highSchool->update($highSchoolData);
+	}
     }
 
     private function updateStudentUniversity(StudentPostRequest $request, Student $student)

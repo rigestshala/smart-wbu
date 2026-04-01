@@ -37,7 +37,6 @@ class CourseRegistrationController extends Controller
             return view('students.course_registrations.index', compact('alertMessages'));
         }
 
-        
         $courseVersionIds = $this->student->curriculumCourses->where('pivot.semester', '<', ($this->student->currentClass * 2) + 1)->pluck('id');
         $courses = app('currentSemester')->courses()->whereIn('version_id', $courseVersionIds)->get();
               
@@ -102,13 +101,13 @@ class CourseRegistrationController extends Controller
 
         $createdAt = Carbon::now();
 
-        if ($semesterCourseReg->count() > 1) {
-            $courseRegEndDate = Carbon::parse($semesterCourseReg->first()->end_date);
+        // if ($semesterCourseReg->count() > 1) {
+        //     $courseRegEndDate = Carbon::parse($semesterCourseReg->first()->end_date);
     
-            if ($this->student->reg_date <= $courseRegEndDate) {
-                $createdAt = $courseRegEndDate;
-            }
-        }
+        //     if ($this->student->reg_date <= $courseRegEndDate) {
+        //         $createdAt = $courseRegEndDate;
+        //     }
+        // }
 
         $courseRegistration = StudentCourseRegistration::create([
             'student_id' => $this->student->id,

@@ -79,6 +79,6 @@ class RefreshGoogleToken extends Command
      */
     private function sendNotificationEmail($message)
     {
-        Mail::mailer('bis')->to('emiraka@beder.edu.al')->send(new TokenRefreshNotification($message));
+        Mail::mailer('bis')->to('rigest.shala@wbu.edu.al')->send(new TokenRefreshNotification($message));
     }
 }

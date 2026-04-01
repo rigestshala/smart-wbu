@@ -8,7 +8,7 @@ A new application has been received by the system. Please check the related page
 - **School:** {{ $application->school }}
 - **Average:** {{ $application->average }}
 
-@component('mail::button', ['url' => 'https://bis.beder.edu.al/admission/applications'])
+@component('mail::button', ['url' => 'https://smart.wbu.edu.al/admission/applications'])
     View application
 @endcomponent
 

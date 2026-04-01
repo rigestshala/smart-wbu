@@ -40,27 +40,33 @@ class StudentController extends Controller
 
     public function cardApplicationForm($student_no)
     {
-        $studyPrograms = \App\Models\StudyProgram::select('id', 'name', 'name_en')->get();
 
         $student = Student::firstWhere('number', $student_no);
 
         if (!$student) {
             abort(404);
         }
-
+        
         if ($student->id != Auth::user()->person_id) {
             abort(403);
         }
+
+        $studyPrograms = \App\Models\StudyProgram::select('id', 'name', 'name_en')->get();
 
         $hasApplied = StudentCardApplication::where('student_id', $student->id)->exists();
 
         $hasPermission = !$hasApplied;
 
+        $currentApplications = StudentCardApplication::query()
+            ->where('created_at', '>', app('currentAcademicYear')->start_date)->get();
+
+        $studentCardApplication = StudentCardApplication::where('student_id', $student->id)->first();
+
         if ($hasApplied) {
             session()->put('warning', 'You have already applied for a student card.');
         }
 
-        return view('students.card_application_form', compact('studyPrograms', 'student', 'hasPermission'));
+        return view('students.card_application_form', compact('studyPrograms', 'student', 'hasPermission', 'currentApplications', 'hasApplied', 'studentCardApplication'));
     }
 
 
@@ -80,24 +86,28 @@ class StudentController extends Controller
         $studentCardApplication->setDatesInFile($startDate, $endDate);
 
         // Return a success message or redirect back with a success notification
-        return redirect()->back()->with('status', ['type' => 'success', 'title' => 'Successfull action!']);
+        return redirect()->back()->with('status', ['type' => 'success', 'title' => 'Successful action!']);
     }
 
     public function cardStore(Request $request, $student_no)
     {
-        $validatedData = $request->validate([
-            'first_name'        => 'required|min:1|max:100',
-            'last_name'         => 'required|min:1|max:100',
-            'study_program'     => 'required',
-            'city'              => 'required|min:1|max:255',
-            'municipality_unit' => 'required|min:1|max:255',
-            'street'            => 'required|min:1|max:255',
-        ]);
+        // $validatedData = $request->validate([
+        //     'first_name'        => 'required|min:1|max:100',
+        //     'last_name'         => 'required|min:1|max:100',
+        //     'study_program'     => 'required',
+        //     'city'              => 'required|min:1|max:255',
+        //     'municipality_unit' => 'required|min:1|max:255',
+        //     'street'            => 'required|min:1|max:255',
+        // ]);
 
         $student = Student::firstWhere('number', $student_no);
 
         if (!$student) {
             abort(404, 'Student not found.');
+        }
+
+        if ($student->id != Auth::user()->person_id) {
+            abort(403);
         }
 
         $hasApplied = StudentCardApplication::where('student_id', $student->id)->exists();
@@ -109,9 +119,6 @@ class StudentController extends Controller
 
         StudentCardApplication::create([
             'student_id'        => $student->id,
-            'city'              => $validatedData['city'],
-            'municipality_unit' => $validatedData['municipality_unit'],
-            'street'            => $validatedData['street'],
         ]);
 
         session()->flash('success', 'Your student card application has been submitted successfully.');

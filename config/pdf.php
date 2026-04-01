@@ -20,6 +20,12 @@ return [
 
   'font_path' => resource_path('fonts/transcripts'),
   'font_data' => [
+    'times_new_roman' => [
+      'R' => 'Times New Roman.ttf',
+      'B' => 'Times New Roman Bold.ttf',
+      'I' => 'Times New Roman Italic.ttf',
+      'BI' => 'Times New Roman Bold Italic.ttf',
+    ],
     'hcondensed' => [
       'R' => 'HENDCON.TTF',
       'B' => 'HENDCONB.TTF',

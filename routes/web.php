@@ -45,6 +45,7 @@ use App\Http\Controllers\Personnel\StudentAffairs\Student\Edit as StudentEdit;
 use App\Http\Controllers\Personnel\StudentAffairs\Student\Show as StudentShow;
 use App\Http\Controllers\Personnel\StudentAffairs\Student\Update as StudentUpdate;
 use App\Http\Controllers\Personnel\StudentAffairs\Student\Graduation as StudentGraduation;
+use App\Http\Controllers\Personnel\StudentAffairs\Student\ShowNumber as StudentShowNumber;
 use App\Http\Controllers\Personnel\StudentAffairs\GradesFinalization as GradesFinalization;
 use App\Http\Controllers\Personnel\StudentAffairs\GradesFinalizationAction as GradesFinalizationAction;
 use App\Http\Controllers\Personnel\StudentAffairs\CourseUnblock as CourseUnblock;
@@ -65,6 +66,9 @@ use Illuminate\Support\Facades\Auth;
 use Intervention\Image\Facades\Image;
 use App\Services\GoogleService;
 use App\Http\Controllers\CourseSyllabusRecoverController;
+use App\Http\Controllers\ScholarshipOfficeController;
+use App\Http\Controllers\Personnel\StudentAffairs\UnsealGrades;
+use App\Http\Controllers\Personnel\StudentAffairs\UnsealGradesAction;
 
 Route::get('/debug-sentry', function () {
   throw new Exception('My first Sentry error!');
@@ -98,6 +102,7 @@ Route::middleware(['auth'])->group(function () {
     Route::post('student', StudentIndex::class)->name('search.students');
     Route::get('student/{id}/edit', StudentEdit::class)->name('student.edit');
     Route::patch('student/{id}/update', StudentUpdate::class)->name('student.update');
+    Route::get('student/{studentNumber}', StudentShowNumber::class)->name('student.show.number')->where('studentNumber', 'WBU[a-zA-Z0-9]+');
     Route::get('student/{student}', StudentShow::class)->name('student.show');
     Route::get('student_affairs/semester/{id}/grades', GradesFinalization::class)->name('grades.finalization');
     Route::post('student_affairs/course/{course}/unblock', CourseUnblock::class)->name('course.unblock');
@@ -115,6 +120,9 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/student/{id}/program-courses', [StudentController::class, 'programCourses'])->name('student.program.courses');
     Route::get('/student/{student}/diploma/download', [DiplomaController::class, 'download'])->name('student.diploma.download');
     Route::get('student/{student_no}/supplement/download/{lang}', [DiplomaController::class, 'printSupplement'])->where('lang', 'en|sq')->name('student.supplement.download');
+
+    Route::get('student_affairs/semester/{id}/unseal', UnsealGrades::class)->name('grades.unseal');
+    Route::post('student_affairs/exam/{exam}/unseal', UnsealGradesAction::class)->name('exam.unseal');
 
     include( base_path('./routes/offices/human_resources.php') );
     include( base_path('./routes/personnel/department_head.php') );
@@ -140,7 +148,7 @@ Route::middleware(['auth'])->group(function () {
 
  
     Route::prefix('course')->name('course.')->group(function () {
-      Route::get('/{course}/evaluation', [EvaluationController::class, 'show'])->name('evaluation.show');
+      // Route::get('/{course}/evaluation', [EvaluationController::class, 'show'])->name('evaluation.show');
       Route::post('/evaluation/update/{course}', [EvaluationController::class, 'update'])->name('evaluation.update');
       Route::post('/evaluation/finalize/{course}', [EvaluationController::class, 'finalize'])->name('evaluation.finalize');
 
@@ -153,7 +161,7 @@ Route::middleware(['auth'])->group(function () {
       // Route::post('/attendance/store', [AttendanceController::class, 'store'])->name('attendance.store');
       Route::post('/{course}/week/{week}/attendance/store', [AttendanceController::class, 'store'])->name('attendance.store');
 
-      Route::get('/{course}/exams', [CourseExamController::class, 'index'])->name('exam.index');
+      Route::get('/{course}/evaluation', [CourseExamController::class, 'index'])->name('exam.index');
       Route::patch('/{course}/exams/update', [CourseExamController::class, 'update'])->name('exam.update');
 
       Route::get('/{course}/grades', [StudentExamGradeController::class, 'index'])->name('grade.index');
@@ -192,7 +200,7 @@ Route::middleware(['auth'])->group(function () {
   Route::post('semesters', [SemesterController::class, 'store'])->name('semester.store');
 
 
-  Route::get('/photo/{accountType}/{image}.{dim}', function ($accountType, $image, $dim) {
+  Route::get('/photo/{accountType}/{image}/{dim}', function ($accountType, $image, $dim) {
     $imageFile = storage_path("app/photos/{$accountType}/{$dim}/{$image}.jpg");
 
     if (file_exists($imageFile)) return Image::make($imageFile)->response();
@@ -242,14 +250,14 @@ Route::middleware(['auth'])->group(function () {
     //surveys routes
     // Route::prefix('{lang}/')->group(function(){
       Route::get('surveys', [SurveyController::class, 'index'])->name('survey.index');
-      Route::get('/survey/questions/{course}', [SurveyController::class, 'questions'])->name('survey.questions');
-      Route::post('course/{course}/survey/store', [SurveyController::class, 'store'])->name('survey.store');
+      Route::get('/survey/questions/{course}/{personnel}', [SurveyController::class, 'questions'])->name('survey.questions');
+      Route::post('course/{course}/{personnel}/survey/store', [SurveyController::class, 'store'])->name('survey.store');
     // })->where('lang', 'en|sq');
   
   });
 
   Route::get('survey/results/{semesterId?}', [SurveyController::class, 'lecturerSurveyResults'])->name('lecturer.survey.results');
-  Route::get('survey/details/{semester}/course/{course}', [SurveyController::class, 'lecturerSurveyDetails'])->name('lecturer.survey.details');
+  Route::get('survey/details/{semester}/course/{course}/{personnel}', [SurveyController::class, 'lecturerSurveyDetails'])->name('lecturer.survey.details');
   Route::get('student/surveys/results', [SurveyController::class, 'results'])->name('surveys.results');
 
 
@@ -279,7 +287,7 @@ Route::middleware(['auth'])->group(function () {
   
   Route::get('advisor/course_registration/{student:number}/print', [App\Http\Controllers\Personnel\Advisor\CourseRegistrationController::class, 'printCourseRegistration'])->name('advisor.course.registration.print');
 
-  Route::get('university/documents', [UniversityDocumentsController::class, 'index'])->name('uniDocs.index');
+  Route::get('university/academic-calendar', [UniversityDocumentsController::class, 'index'])->name('university.academic-calendar');
 
   Route::get('/applications/{application}/documents', [AdmissionApplicationController::class, 'showDocuments'])->name('applications.documents');
   
@@ -309,6 +317,7 @@ Route::get('google', function (GoogleService $googleService) {
 include( base_path('./routes/print.php') );
 
 Route::get('transcript/{student}/{lang}',[StudentTranscriptController::class, 'index'])->where('lang', 'sq|en')->name('print.transcript');
+Route::get('transcript/special/{student}/{lang}',[StudentTranscriptController::class, 'indexSpecial'])->where('lang', 'sq|en')->name('print.transcript.special');
 Route::get('unofficial-transcript/{student}/{lang}',[StudentTranscriptController::class, 'unofficial'])->where('lang', 'sq|en')->name('print.transcript.unofficial');
 // Route::get('transcript/{student}/{lang}', function(App\Models\Student $student, $lang){
 //   App::setLocale($lang);
@@ -340,7 +349,7 @@ Route::prefix('{lang}/curriculums')->group(function(){
     Route::get('/{studyProgram}',[StudyProgramController::class, 'showCourses'])->name("program.courses");
     Route::get('/{curriculaDefinitionVersion}/course/{courseVersion}/versions',[StudyProgramController::class, 'showCourseHistory'])->name("course.versions");
     Route::get('/{studyProgram}/course/{course}/version/show',[StudyProgramController::class, 'showCourse'])->name("course.version.show");
-    Route::get('{studyProgram?}/course/{course}/syllabus', [PrintController::class, 'courseSyllabus'])->name('print.courseSyllabus')->where('studyProgram', '.*');;
+    // Route::get('{studyProgram?}/course/{course}/syllabus', [PrintController::class, 'courseSyllabus'])->name('print.courseSyllabus')->where('studyProgram', '.*');;
   })->where('lang', 'en|sq');
 
 Route::get('/forgot-password', function () {
@@ -386,4 +395,23 @@ Route::put('/course-syllabus-recover/course/{course}', [CourseSyllabusRecoverCon
 
 Route::get('personnel/{personnel}/profile', [PersonnelProfileController::class, 'external'])->name('personnel.profile.external');
 
-Route::get('/authors', function() {print("Proudly built by: <ul><li>Elsid Miraka <strong>(Project Manager/Lead Developer)</strong></li><li>Rigest Shala <strong>(Junior Developer)</strong></li><li>Filan Fisteku <strong>(Junior Developer)</strong></li>");});
+Route::prefix('scholarship-office')->group(function () {
+  Route::get('students', [ScholarshipOfficeController::class, 'students'])->name('scholarship_office.students');
+  Route::post('students', [ScholarshipOfficeController::class, 'students'])->name('scholarship_office.searchStudents');
+
+});
+
+Route::get('/authors', function() {print("Proudly built by: <ul><li>Rigest Shala <strong>(Project Manager/Lead Developer)</strong></li><li>Elsid Miraka <strong>(Junior Developer)</strong></li>");});
+
+Route::view('/curr_dev/{slug?}', 'curricula.index')
+  ->where('slug', '.*');
+
+Route::any('/old-curricula/{any?}', function ($any = null) {
+    $path = public_path('old-curricula/' . $any);
+
+    if ($any && file_exists($path) && !is_dir($path)) {
+        return response()->file($path);
+    }
+
+    return file_get_contents(public_path('old-curricula/index.html'));
+})->where('any', '.*');

@@ -14,9 +14,9 @@ class ScholarshipOfficeController extends Controller
 {
     public function students()
     {
-        // if (Gate::denies('scholarship_office')) {
-        //     abort(403);
-        // }
+        if (Gate::denies('scholarship_office') && Gate::denies('student_affairs')) {
+             abort(403);
+        }
 
         $query = request()->input('query');
 
@@ -28,6 +28,14 @@ class ScholarshipOfficeController extends Controller
                 ->map(fn($v) => str_replace(':', '=', trim($v))) // Trim spaces to avoid weird issues
                 ->filter(); // Remove empty values
             // dd($filters);
+        }
+
+	$depIds = \App\Models\Department::pluck('id');
+	if (!empty($depIds)) {
+            $departmentFilter = "department_id IN [". collect($depIds)->join(',') ."]";//collect($depIds)->map(fn($id) => "department_id={$id}")->implode(' OR ');
+            $filters->push("({$departmentFilter})");
+
+           //dd( $filters);
         }
 
         $sort = request()->get('sort');

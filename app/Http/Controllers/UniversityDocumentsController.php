@@ -8,6 +8,7 @@ class UniversityDocumentsController extends Controller
 {
     public function index(){
         
-        return view('custom.beder_docs');
+        return view('custom.academic_calendars');
+        
     }
 }

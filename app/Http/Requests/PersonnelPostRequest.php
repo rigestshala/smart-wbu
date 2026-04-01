@@ -128,7 +128,7 @@ class PersonnelPostRequest extends FormRequest
             'appointment.*.school_unit_id' => 'required',
             'appointment.*.appointment_type' => 'required',
             'appointment.*.start_date' => 'required|date_format:Y-m-d|before:appointment.*.end_date',
-            'appointment.*.end_date' => 'required|date_format:Y-m-d|after:appointment.*.start_date|after_or_equal:today',
+            'appointment.*.end_date' => 'required|date_format:Y-m-d|after:appointment.*.start_date',
             'appointment.*.is_main' => 'required',
 
             'publication.*.pub_type_id' => 'required',

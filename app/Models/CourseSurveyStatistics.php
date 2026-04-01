@@ -12,6 +12,7 @@ class CourseSurveyStatistics extends Model
 
     public $fillable = [
         'course_id',
+        'personnel_id',
         'mean',
         'percentage',
         'completed_count',

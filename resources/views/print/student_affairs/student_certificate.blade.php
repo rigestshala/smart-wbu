@@ -1,14 +1,25 @@
 <html>
 <head>
 <style type="text/css">
+    @page{
+        /* margin-left: 3cm; */
+        /* margin-right: 3cm; */
+        /* margin-top: 3cm; */
+        /* margin-bottom: 2cm; */
+
+        margin-top: 4.1cm;
+        margin-bottom: 2cm;
+        margin-right: 2.6cm;
+        margin-left: 2.6cm;
+    }
     body {
         margin:0;
         padding:0;
-        font-family:arial;
-        font-size:12px;
+        font-family: 'times_new_roman';
+        font-size: 12pt;
         color:#000;
-        padding-top:10pt;
-        line-height:25px;
+        padding-top: 12pt;
+        line-height: 24pt;
     }
     
     p {
@@ -16,20 +27,20 @@
     }
     
     h1 {
-        font-size:15px;
+        font-size: 12pt;
         margin-bottom:2pt;
         padding-bottom:10px;
     }
     
     h2 {
-        font-size:14px;
-        margin-bottom:2pt;
-        padding-bottom:10px;
+        font-size: 12pt;
+        margin-bottom: 2pt;
+        padding-bottom: 10px;
         text-align:center;
     }
     
     div.head {
-        margin-bottom:35pt;
+        margin-bottom: 0.5cm;
     }
     
     div.head .left {
@@ -38,7 +49,7 @@
     }
     
     div.head .right {
-        width:48%;
+        width: 48%;
         float:right;
         text-align:right;
     }
@@ -57,12 +68,12 @@
     }
     table th {
         border-width: 0px;
-        padding: 5px;
+        padding: 1mm;
         border-style: solid;
     }
     table td {
         border-width: 0px;
-        padding: 5px;
+        padding: 1mm;
         border-style: solid;
     }
     
@@ -72,29 +83,29 @@
         margin:0 0;
         color:#000;
         margin-bottom:2em;
-        font-size:12px;
+        font-size:12pt;
     }
     
     table.info td {
         border:1px solid #999;
-        padding:5px;
+        padding-top:1mm;
     }
     
     table.info th{
         border:1px solid #999;
         text-align:left;
-        padding:5px;
+        padding:1mm;
     }
     
     
     div.sign {
-        font-size:12px;
-        margin-top:60px;
+        font-size:  12pt;
+        margin-top: 2cm;
     }
     
     div.sign strong {
-        font-size:13px;
-        margin-bottom:20px;
+        font-size: 12pt;
+        margin-bottom: 1cm;
     }
     
 </style>
@@ -102,105 +113,155 @@
 <body>
     <div class="container">
 
-        <h1>{{  Str::upper( trans('certificate.office') ) }}</h1>
-        <h2>{{  Str::upper( trans('certificate.title') ) }}</h2>
-    
+        <h1 style="margin-bottom: 1cm;">{{  Str::upper( trans('certificate.office') ) }}</h1>
+
         <div class="head">
-            <div class="left">{{  Str::ucfirst( trans('certificate.prot_no') ) }} : ________</div>
-            <div class="right">{{  Str::ucfirst( trans('certificate.city') ) }} ____ . ____ . _______</div>
+            <div class="left">Nr. ________ Prot.</div>
+            <div class="right">{{  Str::ucfirst( trans('certificate.city') ) }} ____ . ____ . {{ Carbon\Carbon::now()->format('Y') }}</div>
         </div>
     
-        <table class="info">
+        <h2 style="margin-bottom: 0.5cm;">{{  Str::upper( trans('certificate.title') ) }}</h2>
+    
+        <table class="info" style="width: 100%">
             <tr>
-                <th width="45%">{{  Str::ucfirst( trans('certificate.name') ) }} - {{  Str::ucfirst( trans('certificate.surname') ) }}</th>
-                <td width="55%">: {{ $student->fullname }}</td>
+                <td width="30%">{{  Str::ucfirst( trans('certificate.name') ) }} {{  Str::ucfirst( trans('certificate.surname') ) }}</td>
+                <td width="70%">{{ $student->fullname }}</td>
             </tr>
             <tr>
-                <th>{{  Str::ucfirst( trans('certificate.fathers_name') ) }}</th>
-                <td>: {{ $student->father_name }}</td>
+                <td>{{  Str::ucfirst( trans('certificate.fathers_name') ) }}</td>
+                <td>{{ $student->father_name }}</td>
             </tr>
             <tr>
-                <th>{{  Str::ucfirst( trans('certificate.student_id') ) }}</th>
-                <td>: {{ $student->number }}</td>
+                <td>{{  Str::ucfirst( trans('certificate.passport_number') ) }}</td>
+                <td>{{ $student->id_personal_number }}</td>
             </tr>
             <tr>
-                <th>{{  Str::ucfirst( trans('certificate.matriculation_number') ) }}</th>
-                <td>: {{ $student->matriculation_number }}</td>
+                <td>{{  Str::ucfirst( trans('certificate.birthdate') ) }}</td>
+                <td>{{ $student->birthdate->format('d.m.Y') }}</td>
             </tr>
             <tr>
-                <th>{{  Str::ucfirst( trans('certificate.birthdate') ) }} {{  Str::ucfirst( trans('certificate.birthplace') ) }}</th>
-                <td>: {{ $student->birthdate->format('d.m.Y') }} - {{ $student->birthplace_city }} / {{ \App::isLocale('sq') ? $student->birthplaceCountry->name_sh : $student->birthplaceCountry->name }}</td>
+                <td>{{ Str::ucfirst(trans('certificate.birthplace')) }}</td>
+                <td>{{ $student->birthplace_city }} 
+                    @if(false)    
+                        / {{ \App::isLocale('sq') ? $student->birthplaceCountry->name_sh : $student->birthplaceCountry->name }}
+                    @endif
+                </td>
             </tr>
-            <tr>
-                <th>{{  Str::ucfirst( trans('certificate.passport_number') ) }}</th>
-                <td>: {{ $student->id_personal_number }}</td>
-            </tr>
-            <tr>
-                <th>{{  Str::ucfirst( trans('certificate.citizenship') ) }}</th>
+             <tr>
+                <td>{{  Str::ucfirst( trans('certificate.citizenship') ) }}</td>
                 <td>
                     @if (\App::isLocale('sq'))
-                        : {{ $student->nationality->nationality_sh }}
+                        {{ $student->citizenship_str }}
+                        {{-- $student->nationality->nationality_sh --}}
                     @else
-                        : {{ $student->nationality->nationality }}
+                        {{ $student->citizenship_str_en }}
+                        {{-- $student->nationality->nationality --}}
                     @endif
                 </td>
             </tr>
             <tr>
-                <th>{{  Str::ucfirst( trans('certificate.study_language') ) }}</th>
-                <td>: {{ $student->program_langs->map(fn($l) => App::isLocale('sq') ? $l->name_sh : $l->name)->join(', ') }}</td>
+                <td>{{  Str::ucfirst( trans('certificate.matriculation_number') ) }}</td>
+                <td>{{ $student->matriculation_number ?? '-' }}</td>
             </tr>
-            @if (strpos($student->studyProgram->name_en, 'Psycho-Pedagogical') == false)   
             <tr>
-                <th>{{  Str::ucfirst( trans('certificate.semester') ) }}</th>
-                <td>: {{ $student->semesters->isEmpty() ? 1 : $student->semester_count }}</td>
-            </tr>
-            @endif
-            <tr>
-                <th>{{  Str::ucfirst( trans('certificate.study_level') ) }}</th>
-                <td>
-                    @if (\App::isLocale('sq')) 
-                        @if ($student->studyProgram->type === 'bachelor')
-                            : Cikli i parë / Bachelor
-                        @elseif (strpos($student->studyProgram->name_en, 'Psycho-Pedagogical') !== false)
-                            : Niveli 7 / Formim i vazhduar
-                        @else
-                            : Cikli i dytë / Master
-                        @endif
-                    @else
-                        @if ($student->studyProgram->type === 'bachelor')
-                            : First Cycle / Bachelor
-                        @elseif (strpos($student->studyProgram->name_en, 'Psycho-Pedagogical') !== false)
-                            : Level 7 / Continuing formation
-                        @else
-                            : Second Cycle / Master
-                        @endif
-                    @endif
-                </td>
+                <td>{{  Str::ucfirst( trans('certificate.registration_date') ) }}</td>
+                <td>{{ $student->reg_date->format('d.m.Y') }}</td>
             </tr>
         </table>
         @php
-            $faculty_name = str_replace('Fakulteti', 'Fakultetit', str_replace(array(' e ', ' i '), ' të ', $student->studyProgram->department->faculty->name));
-            $faculty_name_en = str_replace('Fakulteti', 'Fakultetit', str_replace(array(' e ', ' i '), ' të ', $student->studyProgram->department->faculty->name_en));
+            $faculty_name = str_replace('Fakulteti', 'Fakultetin', str_replace(array(' e ', ' i '), ' e ', $student->studyProgram->department->faculty->name));
+
+            $faculty_name_en = str_replace('Fakulteti', 'Fakultetin', str_replace(array(' e ', ' i '), ' të ', $student->studyProgram->department->faculty->name_en));
+
+            $studyProgram_name = str_replace(' (Shqip)', '', str_replace(' (Anglisht)', '', $student->studyProgram->name));
+            $studyProgram_name_en = str_replace('(Albanian)', '', str_replace('(English)', '', $student->studyProgram->name_en));
+ 
+            if($student->studyProgram->qualification_level === 'First Cycle') {
+                $studyProgram_name = 'të ciklit të parë ' . $student->studyProgram->name;
+                $studyProgram_name_en = 'of the first cycle ' . $student->studyProgram->name_en;
+            }
+
+            else if($student->studyProgram->qualification_level === 'Second Cycle') {
+                $studyProgram_name = 'të ciklit të dytë ' . $student->studyProgram->name;
+                $studyProgram_name_en = 'of the second cycle ' . $student->studyProgram->name_en;
+            }
+
+            $studyLanguage = (\App::isLocale('en')) ? $student->studyProgram->language_en : $student->studyProgram->language;
+
+            switch($studyLanguage) {
+                case 'albanian':
+                    $studyLanguage = 'shqipe';
+                    break;
+                case 'english':
+                    $studyLanguage = 'angleze';
+                    break;
+            }
+
+
+            if(!str_contains($studyProgram_name, 'gjuhën')) {
+                $studyProgram_name .= " në gjuhën $studyLanguage";
+            }
+
         @endphp
+
+        @if($student->studyProgram->id === 1)
+            @if(\App::getLocale() == 'sq')
+                <p>
+                    Vërtetojmë se, {{ $student->fullname }} vazhdon vitin e {{ $currentClass }} në programin e integruar të ciklit të dytë, Master i Shkencave në Mjekësi në gjuhën angleze, me kohë të plotë, gjatë vitit akademik {{ app('currentAcademicYear')->name }}, në {{ $faculty_name }}, pranë Universitetit Western Balkans.
+                </p>
+                <p><strong>I lëshohet ky vërtetim për efekt dokumenti.</strong></p>
+            @elseif(\App::getLocale() == 'en')
+                <p>
+                    This is to certify that Mr/Mrs. <strong>{{ $student->fullname }}</strong> has been enrolled at <strong>Western Balkans University</strong>
+                    since <em>{{ $student->reg_date->format('d.m.Y') }}</em>, in the {{ $faculty_name }}, {{ $student->studyProgram->department->name_en }} at the
+                    <em> {{ $studyProgram_name }}</em>. ({{ $student->studyProgram->ects_total }} ECTS). 
+                </p>
+                <p>The student is attending full time studies on {{ app('currentAcademicYear')->name }} academic year. </p>
+                <p>This statement is issued upon the student's request to be used wherever deemed necessary. </p>
+            @endif
+
+       @elseif($student->studyProgram->id === 2)
+            @if(\App::getLocale() == 'sq')
+                <p>
+                    Vërtetojmë se, {{ $student->fullname }} vazhdon vitin e {{ $currentClass }} në programin e integruar të ciklit të dytë, Master i Shkencave në Stomatologji në gjuhën angleze, me kohë të plotë, gjatë vitit akademik {{ app('currentAcademicYear')->name }}, në {{ $faculty_name }}, pranë Universitetit Western Balkans.
+                </p>
+                <p><strong>I lëshohet ky vërtetim për efekt dokumenti.</strong></p>
+            @elseif(\App::getLocale() == 'en')
+                <p>
+                    This is to certify that Mr/Mrs. <strong>{{ $student->fullname }}</strong> has been enrolled at <strong>Western Balkans University</strong>
+                    since <em>{{ $student->reg_date->format('d.m.Y') }}</em>, in the {{ $faculty_name }}, {{ $student->studyProgram->department->name_en }} at the
+                    <em> {{ $studyProgram_name }}</em>. ({{ $student->studyProgram->ects_total }} ECTS). 
+                </p>
+                <p>The student is attending full time studies on {{ app('currentAcademicYear')->name }} academic year. </p>
+                <p>This statement is issued upon the student's request to be used wherever deemed necessary. </p>
+            @endif
+        @else
+            {!! trans('certificate.text', [
+                'student_name' => $student->fullname,
+                'student_reg_date' => $student->reg_date->format('d.m.Y'),
+                'faculty' => \App::isLocale('en') ? $faculty_name_en : $faculty_name,
+                'department' =>\App::isLocale('en') ? $student->studyProgram->department->name_en : $student->studyProgram->department->name ,
+                'study_program' => \App::isLocale('en') ? $studyProgram_name_en : $studyProgram_name,
+                'study_program_ects' => $student->studyProgram->ects_total,
+                'academic_year' => app('currentAcademicYear')->name,
+                'current_class' => $currentClass,
+                'study_cycle' => $studyCycle,
+                'study_language' => $studyLanguage,
+            ]) !!}
+        @endif
+
+
+
     
-        {!! trans('certificate.text', [
-            'student_name' => $student->fullname,
-            'student_reg_date' => $student->reg_date->format('d.m.Y'),
-            'faculty' => \App::isLocale('en') ? $faculty_name_en : $faculty_name,
-            'department' =>\App::isLocale('en') ? $student->studyProgram->department->name_en : $student->studyProgram->department->name ,
-            'study_program' => \App::isLocale('en') ? $student->studyProgram->name_en : $student->studyProgram->name,
-            'study_program_ects' => $student->studyProgram->ects_total,
-            'academic_year' => app('currentAcademicYear')->name,
-        ]) !!}
        
         <div class="sign">
-            <strong>Axhire Bulku</strong><br/>
+            <strong>Axhire BULKU</strong><br/>
             {{ Str::ucfirst( trans('certificate.office_employer_role') ) }}
         </div>
     </div>
 
     <htmlpagefooter name="footer">
-        <div style="color:#555; margin-bottom:2em; font-size:10px;">BU-FRM-010-008-AL  Pub. Date: 01/10/2012 Upd: 01</div>
+        <!-- <div style="color:#555; margin-bottom:2em; font-size:10px;">BU-FRM-010-008-AL  Pub. Date: 01/10/2012 Upd: 01</div> -->
     </htmlpagefooter>
 
     <setpagefooter name="footer"/>

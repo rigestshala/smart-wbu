@@ -42,6 +42,7 @@ class IndexStudents extends Command
                     'current_class',
                 ],
                 'sortableAttributes' => [
+                    'number',
                     'first_name',
                     'last_name',
                     'reg_year',
@@ -52,6 +53,7 @@ class IndexStudents extends Command
                     "first_name:asc",
                     "last_name:asc",
                     "study_program_id:asc",
+                    "number:asc",
                     "status:asc",
                     "reg_year:asc"
                 ],

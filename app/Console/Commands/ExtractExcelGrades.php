@@ -192,14 +192,6 @@ class ExtractExcelGrades extends Command
                 }
 
                 foreach($studentData['grades'] as $courseCode => $grade){
-                    $course = \App\Models\Course::updateOrCreate([
-                        'code' => $courseCode,
-                    ], [
-                        'department_id' => 1,
-                        'name' => $grade['course_name'],
-                        'ects' => $grade['ects'],
-                        'semester_id' => 1,
-                    ]);
 
                     $_grade =$grade['grade']  === 'NA' ? 4 : $grade['grade'];
 
@@ -240,39 +232,109 @@ class ExtractExcelGrades extends Command
                     $examSession = $_year->semesters()->first();
 
 
-                    \App\Models\StudentFinalGrade::updateOrCreate(
-                        [
+                    $course = \App\Models\Course::where([
+                        'code' => $courseCode,
+                        'semester_id' => 1,
+                    ])->first();
+
+                    if($course === null) {
+                        if ($this->confirm("Course {$courseCode} (semester: {$examSession->id}) for {$student->number} not found. Create?")) {
+                            $course = \App\Models\Course::create([
+                                'code' => $courseCode,
+                                'semester_id' => 1,
+                                'department_id' => 1,
+                                'name' => $grade['course_name'],
+                                'ects' => $grade['ects'],
+                            ]);
+                        }
+                        else {
+                            $this->error("Course {$courseCode} for {$student->number} not found. Skipping.");
+                            continue;
+                        }
+                    }
+                    
+                    
+                    $studentFinalGrade = \App\Models\StudentFinalGrade::where([
                             'student_id' => $student->id,
                             'course_id' => $course->id,
                             'exam_session_id' => $examSession->id,
-                        ],
-                        [
-                        'student_id' => $student->id,
-                        'course_id' => $course->id,
-                        'exam_session_id' => $examSession->id,
-                        'course_type' => 'normal',
-                        'grade_type' => true, // $g['grade_type'],
-                        'grade_point' => ((float) $g['min_point']),
-                        'grade_letter' => $g['letter'],
-                        'grade_over_four' => $g['overfour'],
-                        'grade_over_ten' => $g['overten'],
-                        'deleted_at' => now(),
-                        'is_na' => false, // TODO: work on this
-                    ]);
+                    ])->first();
 
-                    \App\Models\StudentCourse::updateOrCreate(
-                        [
+                    if($studentFinalGrade !== null && $studentFinalGrade->grade_over_ten != $g['overten']) {
+
+                        $this->warn("Student final grade for {$student->number} and {$course->code} already exists. Updating.");
+                        $studentFinalGrade = \App\Models\StudentFinalGrade::updateOrCreate([
+                            'student_id' => $student->id,
+                            'course_id' => $course->id,
+                            'exam_session_id' => $examSession->id,
+                            'course_type' => 'normal',
+                            'grade_type' => true, // $g['grade_type'],
+                            'grade_point' => ((float) $g['min_point']),
+                            'grade_letter' => $g['letter'],
+                            'grade_over_four' => $g['overfour'],
+                            'grade_over_ten' => $g['overten'],
+                            //'deleted_at' => now(),
+                            'is_na' => false, // TODO: work on this
+                        ]);
+                    }
+ 
+                    if($studentFinalGrade === null) {
+                        if ($this->confirm("Student final grade for {$student->number} and {$course->code} not found. Create?")) {
+                            $studentFinalGrade = \App\Models\StudentFinalGrade::create([
+                                'student_id' => $student->id,
+                                'course_id' => $course->id,
+                                'exam_session_id' => $examSession->id,
+                                'course_type' => 'normal',
+                                'grade_type' => true, // $g['grade_type'],
+                                'grade_point' => ((float) $g['min_point']),
+                                'grade_letter' => $g['letter'],
+                                'grade_over_four' => $g['overfour'],
+                                'grade_over_ten' => $g['overten'],
+                                //'deleted_at' => now(),
+                                'is_na' => false, // TODO: work on this
+                            ]); 
+                        }
+                        else {
+                            $this->error("Student final grade for {$student->number} and {$course->code} not found. Skipping.");
+                            continue;
+                        }
+                    }
+
+                    $studentCourse = \App\Models\StudentCourse::where([
+                        'student_id' => $student->id,
+                        'semester_id' => $examSession->id,
+                        'course_id' => $course->id,
+                    ])->first();
+                    
+                    if($studentCourse === null) {
+                        if ($this->confirm("Student course for {$student->number} and {$course->code} not found. Create?")) {
+                            $studentCourse = \App\Models\StudentCourse::create([
+                                'student_id' => $student->id,
+                                'semester_id' => $examSession->id,
+                                'course_id' => $course->id,
+                                'is_editable' => false,
+                            ]); 
+                        }
+                        else {
+                            $this->error("Student course for {$student->number} and {$course->code} not found. Skipping.");
+                            continue;
+                        }
+                    }
+                    
+                    $studentCourse = \App\Models\StudentCourse::where([
                             'student_id' => $student->id,
                             'semester_id' => $examSession->id,
                             'course_id' => $course->id,
-                        ],
-                        [
+                        ])->first();
+                    
+                    if($studentCourse === null) {
+                        $studentCourse = \App\Models\StudentCourse::create([
                             'student_id' => $student->id,
                             'semester_id' => $examSession->id,
                             'course_id' => $course->id,
                             'is_editable' => false,
-                        ]
-                    );
+                        ]); 
+                    }
                 }
             });
 

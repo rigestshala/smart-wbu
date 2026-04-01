@@ -9,4 +9,6 @@ return [
     */
 
     'success_title' => 'Successful action!',
+    'approved_title' => 'Approved!',
+    'rejected_title' => 'Rejected!',
 ];

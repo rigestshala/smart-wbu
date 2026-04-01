@@ -20,13 +20,33 @@ class StudentTranscriptController extends Controller
         return TranscriptManager::getTranscriptPdf($student);
     }
 
+    public function indexSpecial(Student $student, $lang){
+        if (Gate::denies('student_affairs')) {
+            abort(403);
+        }
+        \DB::statement('SET search_path TO grade_history');
+        app()->setLocale($lang);
+        return TranscriptManager::getTranscriptPdf($student);
+    }
+
     public function verifyTranscript($transcriptKey)
     {
+
+        \DB::statement('SET search_path TO grade_history');
         // Here you can perform validation and look up the transcript using the transcriptKey
-        $transcript = StudentTranscript::where('transcript_key', $transcriptKey)->first();
+        $transcript = StudentTranscript::where('control_number', $transcriptKey)->first();
+
+        \DB::statement('SET search_path TO public');
+        $student = Student::find($transcript->student_id);
+
+        \DB::statement('SET search_path TO grade_history');
 
         if ($transcript) {
-            return view('transcripts.verify', ['transcript' => $transcript]);
+             $transcriptObj = TranscriptManager::getTranscript($student, 'detailed');
+             $transcriptTotals = $transcriptObj->getTranscriptTotals();
+ 
+             return view('transcripts.verify', compact('transcript', 'transcriptTotals'));
+            // return view('transcripts.verify', ['transcript' => $transcript]);
         } else {
             echo 'Invalid transcript key. Please check the key and try again.';
             return;

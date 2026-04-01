@@ -163,7 +163,19 @@ class User extends Authenticatable
     public function getIsItOfficeAttribute(){
         return $this->person?->is_it_office;
     }
+    public function getIsScholarshipOfficeAttribute(){
+        return $this->hasRoles(['bis_scholarship']);
+    }
 
+    public function getIsSyllabusCommitteeAttribute(){
+        return $this->hasRoles(['syllabus_committee']);
+    }
+
+    public function getIsTeachingAssistantAttribute(){
+        return $this->hasRoles(['teaching_assistant']);
+    }
+ 
+ 
     /**
      * Get the messages for the user suspended.
      */

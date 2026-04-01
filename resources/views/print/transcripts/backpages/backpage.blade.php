@@ -186,7 +186,7 @@
   <p>Transkripti është zyrtar atëherë kur paraqitet në formatin e letrës me ngjyrë dhe me vulë të institucionit.
     Transkripti përmban nënshkrimin me ngjyrë blu nga përgjegjësi i zyrës së sekretarisë mësimore, i cili gjendet mbi vulën zyrtare të institucionit.
     Dublikatet dhe fotokopjet nuk janë zyrtare.
-    Për të vërtetuar origjinalitetin e transkriptit, ju lutem skanoni kodin QR në faqen e parë ose vizitoni <u>https://bis.beder.edu.al/validate</u>.
+    Për të vërtetuar origjinalitetin e transkriptit, ju lutem skanoni kodin QR në faqen e parë ose vizitoni <u>https://smart.wbu.edu.al/validate</u>.
     Për informacion të mëtejshëm ju lutem telefononi +355 4 2419 200.</p>
   </columns>
 </div>

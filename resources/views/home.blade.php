@@ -21,7 +21,7 @@
                 <div class="-mt-12 sm:-mt-16 sm:flex sm:items-end sm:space-x-5">
                   <div class="flex">
                     @if (Auth::user()->person?->photo)
-                      <img @click="modalOpen =!modalOpen" class="h-24 w-24 z-10 object-cover object-top transition-shadow duration-300 ease-in-out hover:shadow-lg hover:shadow-black/30 hover:cursor-pointer rounded-full ring-4 ring-white sm:h-36 sm:w-36" src="https://bis.beder.edu.al/content/photos/personnel/orig/{{ Auth::user()->person?->photo }}" alt="photo">
+                      <img @click="modalOpen =!modalOpen" class="h-24 w-24 z-10 object-cover object-top transition-shadow duration-300 ease-in-out hover:shadow-lg hover:shadow-black/30 hover:cursor-pointer rounded-full ring-4 ring-white sm:h-36 sm:w-36" src="https://smart.wbu.edu.al/content/photos/personnel/orig/{{ Auth::user()->person?->photo }}" alt="photo">
                     @else
                       @svg('icons/avatar', 'h-24 w-24 rounded-full ring-4 ring-white sm:h-36 sm:w-36 text-gray-100 bg-blue-200')
                     @endif
@@ -29,12 +29,12 @@
                   <div class="mt-6 sm:flex-1 sm:min-w-0 sm:flex sm:items-center sm:justify-end sm:space-x-6 sm:pb-1">
                     <div class="hidden lg:block mt-6 min-w-0 flex-1">
                       <h1 class="text-2xl font-bold text-gray-900 truncate">
-                        <span class="hidden xl:inline">{{ ucfirst(__('home.hello')) }}, </span>
+                        <span class="hidden xl:inline">{{ ucfirst(__('home.hello')) }} </span>
                         {{ Auth::user()->person?->fullname }}
                       </h1>
                     </div>
                     <div class="sm:hidden mt-6 min-w-0 flex-1">
-                      <h1 class="text-2xl font-bold text-gray-900 truncate">{{ ucfirst(__('home.hello')) }}, {{ Auth::user()->person?->first_name }}</h1>
+                      <h1 class="text-2xl font-bold text-gray-900 truncate">{{ ucfirst(__('home.hello')) }} {{ Auth::user()->person?->fullname }}</h1>
                     </div>
                     {{-- 
                     <div class="mt-6 flex flex-col justify-stretch space-y-3 sm:flex-row sm:space-y-0 sm:space-x-4">
@@ -81,13 +81,13 @@
               <div class="font-medium text-gray-900">{{ Auth::user()->person?->email }}</div>
             </dd>
           </div>
-          @if(Auth::user()->person?->birthdate)
+          @if(Auth::user()->person?->birthdate && false)
           <div class="flex justify-between gap-x-4 py-3">
             <dt class="text-gray-500">{{ ucfirst(__('home.birthdate')) }}</dt>
             <dd class="text-gray-700">{{ \Carbon\Carbon::parse(Auth::user()->person?->birthdate)->format('d M Y') }}</dd>
           </div>
           @endif
-          @if(Auth::user()->person?->country)
+          @if(Auth::user()->person?->country && false)
           <div class="flex justify-between gap-x-4 py-3">
             <dt class="text-gray-500">{{ ucfirst(__('home.birthplace')) }}</dt>
             <dd class="flex items-start gap-x-2">
@@ -122,7 +122,7 @@
               <table class="min-w-full divide-y divide-gray-300">
                 <thead class="bg-transparent">
                   <tr>
-                    <th scope="col" class="p-3 text-left text-sm font-semibold text-gray-900 sm:pl-6">{{ ucfirst(__('home.role')) }}</th>
+                    <th scope="col" class="hidden p-3 text-left text-sm font-semibold text-gray-900 sm:pl-6 lg:table-cell">{{ ucfirst(__('home.role')) }}</th>
                     <th scope="col" class="hidden p-3 text-left text-sm font-semibold text-gray-900 lg:table-cell">{{ ucfirst(__('home.position')) }}</th>
                     <th scope="col" class="hidden p-3 text-left text-sm font-semibold text-gray-900 sm:table-cell">{{ ucfirst(__('home.unit')) }}</th>
                     <th scope="col" class="hidden pl-3 py-3.5 text-left text-sm font-semibold text-gray-900 sm:table-cell">{{ ucfirst(__('home.period')) }}</th>
@@ -131,20 +131,20 @@
                 <tbody class="divide-y divide-gray-200 bg-transparent">
                   @foreach (Auth::user()->person?->appointments()->active()->orderByDesc('id')->get() as $appointment)
                   <tr>
-                    <td class="w-full max-w-0 py-4 pl-4 pr-3 text-sm text-gray-500 sm:w-auto sm:max-w-none sm:pl-6">
-                      {{ ucfirst($appointment->roleType) }}
+                    <td class="w-full max-w-0 py-4 pl-4 pr-3 text-sm text-gray-700 sm:w-auto sm:max-w-none sm:pl-6">
+                      <span class="sm:hidden"><strong>{{ ucfirst(__('home.role')) }}:</strong></span> {{ ucfirst($appointment->roleType) }}
                       <dl class="font-normal lg:hidden">
-                        <dt class="sr-only">Position</dt>
-                        <dd class="mt-1 truncate text-gray-700">{{ ucfirst($appointment->role->name) }}</dd>
+                        <dt class="sr-only sm:hidden">Position</dt>
+                        <dd class="mt-1 truncate text-gray-700"><strong>{{ ucfirst(__('home.position')) }}:</strong> {{ ucfirst($appointment->role->name) }}</dd>
                         <dt class="sr-only sm:hidden">Unit</dt>
-                        <dd class="mt-1 truncate text-gray-500 sm:hidden">{{ ucfirst($appointment->schoolUnit->name) }}</dd>
+                        <dd class="mt-1 truncate text-gray-700 sm:hidden"><strong>{{ ucfirst(__('home.unit')) }}:</strong> {{ ucfirst($appointment->schoolUnit->name) }}</dd>
                         <dt class="sr-only sm:hidden">Unit</dt>
-                        <dd class="mt-1 truncate text-gray-500 sm:hidden">{{ ucfirst($appointment->start_date->format('d M Y')) }} - {{ ucfirst($appointment->end_date->format('d M Y')) }}</dd>
+                        <dd class="mt-1 truncate text-gray-700 sm:hidden"><strong>{{ ucfirst(__('home.period')) }}:</strong> {{ ucfirst($appointment->start_date->format('d M Y')) }} - {{ ucfirst($appointment->end_date->format('d M Y')) }}</dd>
                       </dl>
                     </td>
-                    <td class="hidden px-3 py-4 text-sm font-medium text-gray-900 lg:table-cell">{{ ucfirst($appointment->role->name) }}</td>
-                    <td class="hidden px-3 py-4 text-sm text-gray-500 sm:table-cell">{{ ucfirst($appointment->schoolUnit->name) }}</td>
-                    <td class="hidden pl-3 py-4 text-sm font-medium text-gray-900 sm:table-cell">{{ ucfirst($appointment->start_date->format('d M Y')) }} - {{ ucfirst($appointment->end_date->format('d M Y')) }}</td>
+                    <td class="hidden px-3 py-4 text-sm font-medium text-gray-700 lg:table-cell">{{ ucfirst($appointment->role->name) }}</td>
+                    <td class="hidden px-3 py-4 text-sm text-gray-700 sm:table-cell">{{ ucfirst($appointment->schoolUnit->name) }}</td>
+                    <td class="hidden pl-3 py-4 text-sm font-medium text-gray-700 sm:table-cell">{{ ucfirst($appointment->start_date->format('d M Y')) }} - {{ ucfirst($appointment->end_date->format('d M Y')) }}</td>
                   </tr>
                   @endforeach
                 </tbody>
@@ -177,7 +177,7 @@
           x-transition:leave-end="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
           class="relative inline-block align-bottom bg-white rounded-lg text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full">
           <div>
-            <img src="https://bis.beder.edu.al/content/photos/personnel/orig/{{ Auth::user()->person?->photo }}" alt="photo">
+            <img src="https://smart.wbu.edu.al/content/photos/personnel/orig/{{ Auth::user()->person?->photo }}" alt="photo">
           </div>
       </div>
     </div>
@@ -210,7 +210,7 @@
                 <div class="-mt-12 sm:-mt-16 sm:flex sm:items-end sm:space-x-5">
                   <div class="flex">
                     @if (Auth::user()->person?->photo)
-                      <img @click="modalOpen =!modalOpen" class="h-24 w-24 z-10 object-cover object-top transition-shadow duration-300 ease-in-out hover:shadow-lg hover:shadow-black/30 hover:cursor-pointer rounded-full ring-4 ring-white sm:h-36 sm:w-36" src="https://bis.beder.edu.al/content/photos/students/orig/{{ Auth::user()->person?->photo }}" alt="">
+                      <img @click="modalOpen =!modalOpen" class="h-24 w-24 z-10 object-cover object-top transition-shadow duration-300 ease-in-out hover:shadow-lg hover:shadow-black/30 hover:cursor-pointer rounded-full ring-4 ring-white sm:h-36 sm:w-36" src="https://smart.wbu.edu.al/content/photos/students/orig/{{ Auth::user()->person?->photo }}" alt="">
                     @else
                       @svg('icons/avatar', 'h-24 w-24 rounded-full ring-4 ring-white sm:h-36 sm:w-36 text-gray-100 bg-blue-200')
                     @endif
@@ -289,45 +289,55 @@
         @svg('icons/user', 'h-12 w-12 flex-none rounded-lg bg-white object-cover p-2 ring-1 text-indigo-700 ring-gray-900/10')
         <div class="text-sm font-medium leading-6 text-gray-900">{{ ucfirst(__('home.personal')) }}</div>
       </div>
-      <dl class="-my-3 divide-y divide-gray-100 px-6 py-4 text-sm leading-6">
-        <div class="flex justify-between gap-x-4 py-3">
+      <dl class="-my-3 divide-y divide-gray-100 py-4 text-sm leading-6">
+        <div class="flex justify-between gap-x-4 py-3 px-6">
           <dt class="text-gray-500">{{ ucfirst(trans('home.full_name')) }}</dt>
           <dd class="flex items-start gap-x-2">
             <div class="font-medium text-gray-900">{{ Auth::user()->person?->full_name }}</div>
           </dd>
         </div>
-        <div class="flex justify-between gap-x-4 py-3">
+        <div class="flex justify-between gap-x-4 py-3 px-6">
           <dt class="text-gray-500">Email</dt>
           <dd class="flex items-start gap-x-2">
             <div class="font-medium text-gray-900">{{ Auth::user()->person?->email }}</div>
           </dd>
         </div>
-        <div class="flex justify-between gap-x-4 py-3">
+        <div class="flex justify-between gap-x-4 py-3 px-6">
           <dt class="text-gray-500">{{ ucfirst(trans('home.student_id')) }}</dt>
           <dd class="text-gray-700">{{ Auth::user()->person?->number }}</dd>
         </div>
+
+        @can('student')
+        <div class="flex justify-between gap-x-4 py-3 px-6 bg-gray-200">
+          <dt class="font-medium text-gray-900">{{ __('Student Exam Code') }}</dt>
+          <dd class="font-medium text-gray-900">{{ Auth::user()->person?->examCode->code }}</dd>
+        </div>
+        @endcan
+
         @if (!is_null(Auth::user()->person?->matriculation_number))
-          <div class="flex justify-between gap-x-4 py-3">
+          <div class="flex justify-between gap-x-4 py-3 px-6">
             <dt class="text-gray-500">{{ ucfirst(trans('home.matriculation_number')) }}</dt>
             <dd class="text-gray-700">{{ Auth::user()->person?->matriculation_number }}</dd>
           </div>
         @else
-          <div class="flex justify-between gap-x-4 py-3">
+          <div class="flex justify-between gap-x-4 py-3 px-6">
             <dt class="text-gray-500">{{ ucfirst(trans('home.gender')) }}</dt>
             <dd class="text-gray-700">{{ ucfirst(Auth::user()->person?->translated_gender) }}</dd>
           </div>
         @endif
-        <div class="flex justify-between gap-x-4 py-3">
+	@if(false)
+        <div class="flex justify-between gap-x-4 py-3 px-6">
           <dt class="text-gray-500">{{ ucfirst(__('home.birthdate')) }}</dt>
           <dd class="text-gray-700">{{ \Carbon\Carbon::parse(Auth::user()->person?->birthdate)->format('d M Y') }}</dd>
         </div>
-        <div class="flex justify-between gap-x-4 py-3">
+	@endif
+        <div class="flex justify-between gap-x-4 py-3 px-6">
           <dt class="text-gray-500">{{ ucfirst(__('home.birthplace')) }}</dt>
           <dd class="flex items-start gap-x-2">
             <div class="text-gray-700">{{ Auth::user()->person?->birthplaceCountry->name }}</div>
           </dd>
         </div>
-        <div class="flex justify-between gap-x-4 py-3">
+        <div class="flex justify-between gap-x-4 py-3 px-6">
           <dt class="text-gray-500">{{ ucfirst(__('home.identification_number')) }}</dt>
           <dd class="text-gray-700">{{ Auth::user()->person?->id_personal_number }}</dd>
         </div>
@@ -405,7 +415,7 @@
           x-transition:leave-end="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
           class="relative inline-block align-bottom bg-white rounded-lg text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full">
           <div>
-            <img src="https://bis.beder.edu.al/content/photos/students/orig/{{ Auth::user()->person?->photo }}" alt="">
+            <img src="https://smart.wbu.edu.al/content/photos/students/orig/{{ Auth::user()->person?->photo }}" alt="">
           </div>
       </div>
       </div>

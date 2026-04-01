@@ -6,7 +6,13 @@
             <h1 class="text-lg font-semibold leading-6 text-gray-900">Grades Finalization</h1>
             <p class="mt-1 text-sm text-gray-700">{{ $semester->name }} ({{ $semester->academicYear->name }})</p>
           </div>
-          <div class="mt-4 sm:ml-16 sm:mt-0 sm:flex-none">
+          <div class="mt-4 sm:ml-16 sm:mt-0 sm:flex-none flex gap-4">
+            <select x-model="code" x-on:change="handleCodeChange" name="code" class="mt-2 block w-full rounded-md border-0 py-1.5 pl-3 pr-10 text-gray-900 ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-indigo-600 sm:text-sm sm:leading-6">
+              <option value="">All Codes</option>
+              @foreach($codes as $code)
+                <option value="{{ $code }}">{{ $code }}</option>
+              @endforeach
+            </select>
             <select x-model="semester" x-on:change="handleSemesterChange" name="semester" class="mt-2 block w-full rounded-md border-0 py-1.5 pl-3 pr-10 text-gray-900 ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-indigo-600 sm:text-sm sm:leading-6">
               @foreach ($threeLastSemesters as $semester)
                 <option value="{{ $semester->id }}"> {{ $semester->name }} ({{ $semester->academicYear->name }})</option>
@@ -22,33 +28,37 @@
                   <thead class="bg-gray-50">
                     <tr>
                       <th scope="col" class="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-6">Course Code</th>
-                      <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Course Name</th>
+                      <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900" style="max-width: 20%;">Course Name</th>
                       <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Lecturer / Assistant</th>
                       <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">No. Students</th>
                       <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Printed List</th>
-                      <th scope="col" class="relative py-3.5 pl-3 pr-4 sm:pr-6">
-                        <span class="sr-only">Edit</span>
-                      </th>
+                      <th scope="col" class="px-3 py-3.5 text-right text-sm font-semibold text-gray-900">Status</th>
                     </tr>
                   </thead>
                   <tbody class="divide-y divide-gray-200 bg-white">
                     @foreach ($allSemesterCourses as $course)
+                      @php
+                        $ready = $course->lecturerHasFinishedGrades && $course->grades_finalized; //$courseData['isReady'];
+                        // $course = $courseData['course'];
+                      @endphp
                     <tr>
                         <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-6">
-                          {{-- @if (!$course->lecturerHasFinishedGrades || !$course->lecturerHasStartedGrades || !$course->grades_finalized)
+                          @if (!$ready)
                             <span class="text-gray-800">{{ $course->code }}-{{ $course->section_order }}</span>
-                          @else --}}
+                          @else
                             <a href="{{ route('course.grade.overall', $course->id) }}" class="text-indigo-600 hover:text-indigo-700 hover:underline">{{ $course->code }}-{{ $course->section_order }}</a>
-                          {{-- @endif --}}
+                          @endif
                         </td>
-                        <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $course->name }}</td>
+                        <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500" style="max-width: 20%;">{{ $course->name }}</td>
                         <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
-                          {{ $course->lecturer->fullname }} 
+                          {{ $course->lecturer?->fullname }} 
                           @if ($course->assistant)
                             / {{ $course->assistant->fullname }}
                           @endif 
                         </td>
-                        <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $course->students->count() }}</td>
+                        <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
+                          {{ $course->students->count() }}
+                        </td>
                         <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
                           @if ($course->grades_finalized && !$course->is_sealed)
                               {{-- <a href="{{ route('course.unblock', $course->id) }}" class="rounded-full bg-primary-darker px-2.5 py-1 text-xs font-semibold text-white shadow-sm hover:bg-slate-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-600">Unblock</a> --}}
@@ -100,13 +110,23 @@
             </div>
           </div>
         </div>
-    </div>
+      </div>
+
+      <div class="mt-10">
+        {{ $allSemesterCourses->links() }}
+      </div>
+
     <script>
       function main() {
         return {
           semester: {{ Js::from($semesterId) }},
+          code: {{ Js::from(request()->input('code')) }},
           handleSemesterChange() {
             const newUrl = `/student_affairs/semester/${this.semester}/grades`;
+            window.location.href = newUrl;
+          },
+          handleCodeChange() {
+            const newUrl = `/student_affairs/semester/${this.semester}/grades?code=${this.code}`;
             window.location.href = newUrl;
           },
           unblockCourse(courseId) {

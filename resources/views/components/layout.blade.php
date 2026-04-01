@@ -19,14 +19,51 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Text:ital@0;1&family=Source+Sans+3:ital,wght@0,200..900;1,200..900&display=swap" rel="stylesheet">
+
+    <style>
+        /* @media (min-width: 768px) {
+            .body{
+                padding-top: 56px;
+            }
+            .notice {
+                background-color: rgb(252 211 77);
+                z-index: 100;
+                position: fixed;
+                width: 100%;
+                top: 0;
+            }
+        }
+        @media (max-width: 768px) {
+            .body{
+                padding-top: 0;
+            }
+            .notice {
+                background-color: rgb(252 211 77);
+                z-index: 100;
+                width: 100%;
+                position: sticky;
+                top: 0;
+            }
+        } */
+    </style>
 </head>
-<body class="h-full sans" x-data="{}" x-cloak>
+<body class="h-full sans body" x-data="{}" x-cloak>
+
+    @if(false)
+    <div class="bg-amber-300 p-4 flex justify-between notice">
+        <div class="flex gap-4 items-center">
+            <span class="font-bold">Notice!</span>
+            <span>The course Add &amp; Drop period for Bachelor and Integrated Programs (Medicine, Dentistry, and Pharmacy) will take place between <strong>23-24 October</strong>.</span>
+        </div>
+    </div>
+    @endif
+
     @if( true || Auth::user() )
-        <div x-data="{mobileMenuOpen: false, profileDropdownOpen: false , langDropdownOpen: false}">
+        <div x-data="{mobileMenuOpen: false, profileDropdownOpen: false , langDropdownOpen: false}" style="padding-bottom: 80px">
             @if(!$hideMenu)
                 <x-new-menu></x-new-menu>
             @endif
-            <div class="@if(!$hideMenu) md:pl-64 @endif flex flex-col min-h-full">
+            <div class="@if(!$hideMenu) md:pl-64 @endif flex flex-col min-h-full" _style="padding-bottom: 80px">
                 @if(!$hideMenu)
                     <x-new-top></x-new-top>
                 @endif
@@ -70,45 +107,70 @@
         Make sure you add some bottom padding to pages that include a sticky banner like this to prevent
         your content from being obscured when the user scrolls to the bottom of the page.
         -->
-        @canany(['academic_advisor', 'student'])
-            {{-- @if (auth()->user()->is_student && !auth()->user()->person->has_register_semester_courses) --}}
-            @if (false)
-            <div class="fixed bottom-0 inset-x-0 pb-2 sm:pb-4">
-                <div class="max-w-xl ml-auto px-2 sm:px-6">
-                <div class="p-2 rounded-lg bg-indigo-600 shadow-lg sm:p-3">
-                    <div class="flex items-center justify-between flex-wrap">
-                        <div class="w-0 flex-1 flex items-center">
-                            <span class="flex p-2 rounded-lg bg-indigo-800">
-                            <!-- Heroicon name: outline/speakerphone -->
-                            <svg class="h-6 w-6 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z" />
-                            </svg>
-                            </span>
-                            <p class="ml-3 font-medium text-white truncate">
-                            <span class="md:hidden"> 
-                                Course reg. period ends in 
-                                <span class="md:hidden bg-blue-100 text-blue-800 text-xs font-medium inline-flex items-center px-2.5 py-0.5 rounded _dark:bg-gray-700 _dark:text-blue-400 border border-blue-400">
-                                    <svg class="w-2.5 h-2.5 me-1.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
-                                    <path d="M10 0a10 10 0 1 0 10 10A10.011 10.011 0 0 0 10 0Zm3.982 13.982a1 1 0 0 1-1.414 0l-3.274-3.274A1.012 1.012 0 0 1 9 10V6a1 1 0 0 1 2 0v3.586l2.982 2.982a1 1 0 0 1 0 1.414Z"/>
+        @can('student')
+            @if(auth()->user()->person?->has_course_registration_period && !auth()->user()->person?->has_register_semester_courses)
+            <div x-data="{
+                registrationModalOpen: false,
+                storageKey: 'registration_modal_dismissed_{{ app('latestSemester')->id }}',
+                init() {
+                    this.registrationModalOpen = !localStorage.getItem(this.storageKey);
+                },
+                dismiss() {
+                    localStorage.setItem(this.storageKey, '1');
+                    this.registrationModalOpen = false;
+                }
+            }">
+                <div x-show="registrationModalOpen" class="fixed z-50 inset-0 overflow-y-auto" aria-labelledby="registration-modal-title" role="dialog" aria-modal="true">
+                    <div class="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+                        <div x-cloak x-show="registrationModalOpen"
+                            x-transition:enter="transition ease-out duration-300"
+                            x-transition:enter-start="opacity-0"
+                            x-transition:enter-end="opacity-100"
+                            x-transition:leave="transition ease-in duration-200"
+                            x-transition:leave-start="opacity-100"
+                            x-transition:leave-end="opacity-0"
+                            class="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity" aria-hidden="true">
+                        </div>
+                        <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+                        <div x-cloak x-show="registrationModalOpen"
+                            x-transition:enter="transition ease-out duration-300"
+                            x-transition:enter-start="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
+                            x-transition:enter-end="opacity-100 translate-y-0 sm:scale-100"
+                            x-transition:leave="transition ease-in duration-200"
+                            x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100"
+                            x-transition:leave-end="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
+                            class="relative inline-block align-bottom bg-white rounded-lg px-4 pt-5 pb-4 text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full sm:p-6">
+                            <div>
+                                <div class="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-yellow-100">
+                                    <svg class="h-6 w-6 text-yellow-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z" />
                                     </svg>
-                                    16-11-2024 11:59:59
-                                </span>
-                            </span>
-                            <span class="hidden md:inline">Info! Course registration period ends in</span>
-                            <span class="hidden md:inline-flex bg-blue-100 text-blue-800 text-xs font-medium items-center px-2.5 py-0.5 rounded _dark:bg-gray-700 _dark:text-blue-400 border border-blue-400">
-                                <svg class="w-2.5 h-2.5 me-1.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
-                                <path d="M10 0a10 10 0 1 0 10 10A10.011 10.011 0 0 0 10 0Zm3.982 13.982a1 1 0 0 1-1.414 0l-3.274-3.274A1.012 1.012 0 0 1 9 10V6a1 1 0 0 1 2 0v3.586l2.982 2.982a1 1 0 0 1 0 1.414Z"/>
-                                </svg>
-                                16-11-2024 11:59:59
-                            </span>
-                            </p>
+                                </div>
+                                <div class="mt-3 text-center sm:mt-5">
+                                    <h3 class="text-lg leading-6 font-medium text-gray-900" id="registration-modal-title">
+                                        {{ __('Course Registration') }}
+                                    </h3>
+                                    <div class="mt-2">
+                                        <p class="text-sm text-gray-500">
+                                            {{ __('The course registration period is currently open. Please register your semester courses as soon as possible.') }}
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-5 sm:mt-6 sm:grid sm:grid-cols-2 sm:gap-3 sm:grid-flow-row-dense">
+                                <a @click="dismiss()" href="{{ route('course.registration.index') }}" class="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-indigo-600 text-base font-medium text-white hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 sm:col-start-2 sm:text-sm">
+                                    {{ __('Register Now') }}
+                                </a>
+                                <button @click="dismiss()" type="button" class="mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 sm:mt-0 sm:col-start-1 sm:text-sm">
+                                    {{ __('Later') }}
+                                </button>
+                            </div>
                         </div>
                     </div>
                 </div>
-                </div>
             </div>
             @endif
-        @endcanany
+        @endcan
     @else
         @yield('login')
     @endif
@@ -117,6 +179,16 @@
     @stack('scripts')
     <script src="{{ asset('js/app.js') }}"></script>
     @stack('bottom')
+
+    @cannot(['student_affairs'])
+	<script>
+		window.fwSettings={
+		'widget_id':205000000436
+		};
+		!function(){if("function"!=typeof window.FreshworksWidget){var n=function(){n.q.push(arguments)};n.q=[],window.FreshworksWidget=n}}()
+	</script>
+	<script type='text/javascript' src='https://euc-widget.freshworks.com/widgets/205000000436.js' async defer></script>
+    @endcannot
 
     <script>
         window.onload = function() {

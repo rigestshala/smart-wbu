@@ -9,25 +9,43 @@ class GradeCalculatorService
     public function calculateOverallGrades($courseId)
     {
         $course = Course::with('version')->findOrFail($courseId);
-
-        $students = $course->students->sortBy('first_name');
-
+        $studentRegistrations = $course->studentRegistrations;
+        $studentCourses = StudentCourse::where('course_id', $course->id)->get();
+        $students = $course->students->where('status', 'ongoing')->sortBy('first_name');
         $allStudentWithGrades = [];
 
+
         foreach ($students as $s) {
-            $studentCourse = StudentCourse::firstWhere(['student_id' => $s->id, 'course_id' => $course->id]);
-            $attendance = $course->version->is_thesis ? 100 : $s->getAttendancePercent($course);
+            $studentCourse = $studentCourses->firstWhere('student_id', $s->id);
+            $studentRegistration = $studentRegistrations->firstWhere('student_id', $s->id);
+            
+            $attendance = $s->getAttendancePercent($course); //$course->version->is_thesis ? 100 : $s->getAttendancePercent($course);
+            $attendance = (float) str_replace('[R-ex] ', '', $attendance);
+
             $hasRepeatedCourse = $studentCourse->isRepeat;
-            $hasAttendedCourse = $course->version->is_thesis ? true : $studentCourse->isAttended;
+            $hasAttendedCourse = $studentCourse->isAttended;
+
+            $isExempt = false;
+
             // $exams = $student->examGrades()->with('exam')->where('course_id', $course->id)->get();
             $exams = $course->exams()->with(['grades' => function ($query) use ($s) {
                 $query->where('student_id', $s->id);
             }])->get();
 
+            if($studentRegistration->repeat_type == 'repeat-exempt'){
+                $hasRepeatedCourse = true;
+                $hasAttendedCourse = true;
+                $isExempt = true;
+            }
+            elseif($studentRegistration->repeat_type == 'repeat'){
+                $hasRepeatedCourse = true;
+            }
+
             $overall = [
                 'points' => null,
                 'grade_letter' => null,
                 'grade_over_four' => null,
+                'grade_over_ten' => null,
                 'grade_type' => true,
                 'all_na' => true,
             ];
@@ -39,10 +57,35 @@ class GradeCalculatorService
             $student['exams'] = $exams;
             $student['overall'] = $overall;
 
+            if($hasAttendedCourse && $hasRepeatedCourse){
+                // There should be at least one final and one midterm exam
+                $finalExam = $student['exams']->where('type', 'final')->count();
+                $midtermExam = $student['exams']->where('type', 'midterm')->count();
+
+                if($finalExam === 0 || $midtermExam === 0){
+                    throw new \Exception('Final or midterm exam is missing!');
+                }
+
+
+                if($finalExam > 1 || $midtermExam > 1){
+                    throw new \Exception('Multiple final or midterm exams found!');
+                }
+            }
+
             //Loop over exams for each student
             foreach ($student['exams'] as $exam) {
 
+                if($hasAttendedCourse && $hasRepeatedCourse){
+                    if( !in_array($exam->type, ['final', 'midterm']) ){
+                        continue;
+                    }
+                }
+
                 $examGrade = $exam->grades->first();
+                if($examGrade === null) {
+                    continue;
+                    // dd($student['exams']);
+                }
 
                 /**
                  * Check if it is a final exam, the student has not attended the course,
@@ -58,6 +101,7 @@ class GradeCalculatorService
                     $examGrade->grade_type = false;
                     break;
                 } else {
+
                     // Check if student did not attend the exam but has a grade point.
                     if (!$examGrade->student_attended && $examGrade->grade_point !== null) {
                         $examGrade->grade_point = 0;
@@ -85,11 +129,13 @@ class GradeCalculatorService
                 if ( !$student['has_repeated_course'] || ( $student['has_repeated_course'] && !$student['has_attended_course'])) {
                     $student['overall']['points'] = 0;
                     $student['overall']['grade_letter'] = 'NA';
+                    $student['overall']['grade_over_ten'] = EvaluationSystem::overten(0, $s); 
                     $student['overall']['grade_type'] = false;
                 } else {
                     $student['overall']['points'] = 0;
                     $student['overall']['grade_letter'] = 'F';
                     $student['overall']['grade_type'] = true;
+                    $student['overall']['grade_over_ten'] = EvaluationSystem::overten(0, $s); 
                 }
             }
 
@@ -98,23 +144,54 @@ class GradeCalculatorService
                 $hasGrade = false;
                 foreach ($student['exams'] as $exam) {
                     $examGrade = $exam->grades->first();
+
+                    $examPercent = $exam->percent;
+
+                    if($isExempt){
+                        if($exam->type === 'final'){
+                           $examPercent = 60;
+                        }
+                        elseif($exam->type === 'midterm'){
+                            $examPercent = 40;
+                        }
+                        else {
+                            $examPercent = 0;
+                            if($isExempt){
+                                $hasGrade = true;
+                            }
+                        }
+                    }
                    
                     if ($examGrade !== null) {
-                        $pointEffect = ($examGrade->grade_point / $exam->over_point) * $exam->percent;
+                        $pointEffect = ($examGrade->grade_point / $exam->over_point) * $examPercent;
                         $totalPoints += $pointEffect;
                         $hasGrade = true;
                     }
                 }
+
+                $totalPoints = round($totalPoints, 0 , PHP_ROUND_HALF_UP);
                 // dd($hasGrade);
+
+                // if($isExempt) {
+                //     dd([$student, $hasGrade, $totalPoints]);
+                // }
                 if ($hasGrade && is_null($student['overall']['grade_letter'])) {
-                    $student['overall']['points'] = number_format($totalPoints, 2, '.', '');
+                    $student['overall']['points'] = number_format($totalPoints, 0, '.', '');
                     $student['overall']['grade_letter'] = EvaluationSystem::pointsToLetter($totalPoints, $s);
+                    $student['overall']['grade_over_ten'] = EvaluationSystem::overten($totalPoints, $s); 
+ 
                     //TODO: $student['overall']['grade_over_four'] = EvaluationSystem::overfour($totalPoints, $s); 
                 }
 
             }
 
+            $student['is_exempt'] = $isExempt;
             $allStudentWithGrades[] = $student;
+
+
+            // if($student['number'] === 'WBU202402090001') {
+            //     dd($student);
+            // }
         }
         return $allStudentWithGrades;
     }

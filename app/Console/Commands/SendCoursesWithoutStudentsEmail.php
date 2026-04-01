@@ -35,7 +35,7 @@ class SendCoursesWithoutStudentsEmail extends Command
                         ->whereDoesntHave('students')
                         ->get();
         
-        $emailsToNotify = ['emiraka@beder.edu.al', 'hr@beder.edu.al', 'okola@beder.edu.al'];
+        $emailsToNotify = ['rigest.shala@wbu.edu.al'];
 
         if ($courses->isNotEmpty()) {
             Mail::mailer('bis')->to($emailsToNotify)->send(new CoursesWithoutStudentsMarkdown($courses));

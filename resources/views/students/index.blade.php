@@ -32,6 +32,7 @@
         </div>
     </div>
 </div>
+
 <div x-data="setupSearch()" x-cloak>
     <form class="flex items-center mb-3">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 w-full">
@@ -48,6 +49,7 @@
                 </div>
                 <input type="text" x-model.debounce.500ms="query" x-bind:value="query" autocomplete="off" id="simple-search" name="index" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full pl-10 p-1.5 _dark:bg-gray-700 _dark:border-gray-600 _dark:placeholder-gray-400 _dark:text-white _dark:focus:ring-blue-500 _dark:focus:border-blue-500" placeholder="Search" required>
             </div>
+            @if(false)
             <div>
                 <select id="program" name="program" x-model="filters.study_program_id" class="bg-gray-50 block w-full pl-3 pr-10 py-1.5 text-xs border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md">
                     <option value="all">Filter by study program ( All )</option>
@@ -56,6 +58,41 @@
                     </template>
                 </select>
             </div>
+            @else 
+            <div class="relative" x-data="programTypeahead()" @click.away="open = false">
+                <input 
+                    type="text"
+                    class="bg-gray-50 block w-full pl-3 pr-10 py-1.5 text-xs border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md"
+                    placeholder="Filter by study program"
+                    x-model="search"
+                    @input="filterOptions"
+                    @focus="() => {open = true; search = ''; filtered = filterOptions()}"
+                />
+
+                <!-- Dropdown -->
+                <ul 
+                    x-show="open && filterOptions().length > 0" 
+                    class="absolute z-10 w-full bg-white border border-gray-300 mt-1 max-h-60 overflow-auto rounded-md shadow-lg text-sm"
+                >
+                    <!-- "All" option -->
+                    <li 
+                        class="cursor-pointer px-3 py-2 hover:bg-indigo-100" 
+                        @click="selectProgram('all', 'All')"
+                    >
+                        All
+                    </li>
+
+                    <!-- Filtered study programs -->
+                    <template x-for="program in filterOptions()" :key="program.id">
+                        <li 
+                            class="cursor-pointer px-3 py-2 hover:bg-indigo-100" 
+                            @click="selectProgram(program.id, program.name)"
+                            x-text="program.name"
+                        ></li>
+                    </template>
+                </ul>
+            </div>
+            @endif
         </div>
     </form>
 
@@ -104,13 +141,41 @@
 
 @push('scripts')
 <script>
+    function programTypeahead() {
+        return {
+            search: '',
+            open: false,
+            // filtered: [],
+            studyPrograms: {{ Js::from($studyPrograms) }},
+            filterOptions() {
+                const term = this.search.toLowerCase();
+                return this.studyPrograms.filter(p =>
+                    p.name.toLowerCase().includes(term)
+                );
+            },
+            selectProgram(id, name) {
+                this.search = name === 'All' ? '' : name;
+                this.filters.study_program_id = id === 'all' ? null : id;
+                this.open = false;
+            },
+            init() {
+                const selectedId = this.filters.study_program_id;
+                const selected = this.studyPrograms.find(p => p.id == selectedId);
+                this.search = selected ? selected.name : '';
+            }
+        }
+    }
+
     function setupSearch(){
         return {
             studyPrograms: {{ Js::from($studyPrograms) }},
             query: {{ Js::from($query) }} ?? "",
             filters: {{ Js::from($filters) }} ?? {'study_program_id': null, 'program_type': null, 'status': null, 'current_class': null, 'reg_year': null},
-            sort: {first_name: null, last_name: null, reg_year: null},
+            sort: {first_name: null, last_name: null, reg_year: null, number: null},
             loading: false,
+            sortNumber(){
+                return this.sort.number = this.sort.number == 'asc' ? 'desc' : 'asc';
+            },
             sortWays(){
                 return this.sort.reg_year = this.sort.reg_year == 'asc' ? 'desc' : 'asc';
             },
@@ -138,7 +203,7 @@
                     document.getElementById('students').innerHTML = response.data;
                 })
                 .catch((error) => console.error(error.data.response.status));
-            }
+            },
         }
     }
 </script>

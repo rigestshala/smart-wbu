@@ -6,6 +6,7 @@ use App\Models\Classroom;
 use App\Models\Course;
 use App\Models\Personnel;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 
 class CourseExamController extends Controller
 {
@@ -32,13 +33,32 @@ class CourseExamController extends Controller
             ->where('end_date', '>=', now());
         })->orderBy('first_name')->get();
 
-        $examOrder = [1 => 'midterm', 2 => 'quiz', 3 => 'project', 4 => 'term_project', 5 => 'lab', 6 => 'final', 7 => 'attendance'];
+        $examOrder = [
+            'attendance' => 1,
+            'assignment' => 2,
+            'seminars' => 3,
+            'project' => 4,
+            'lab' => 5,
+            'practical' => 6,
+            'presentation' => 7,
+            'quiz' => 8,
+            'other' => 9,
+            'midterm' => 10,
+            'final' => 11,
+
+        ];
+
+        $courseRegistrations = $course->studentRegistrations;
 
         $exams = $course->exams->sortBy(function ($exam) use ($examOrder) {
-            return array_search($exam->type, $examOrder);
+            return [
+                $examOrder[$exam->type] ?? PHP_INT_MAX,  // primary sort: type order
+                $exam->order,                            // secondary sort: order column
+            ];
         });
 
-        return view('courses.exams.index', compact('course', 'exams', 'examTimes', 'classrooms', 'activePersonnel'));
+
+        return view('courses.exams.index', compact('course', 'exams', 'examTimes', 'classrooms', 'activePersonnel', 'courseRegistrations'));
     }
 
 
@@ -50,15 +70,20 @@ class CourseExamController extends Controller
         foreach ($request->input('data') as $examId => $data) {
     
             // If any field is not null and the exam type is not attendance, make all fields required
-            if (collect($data)->filter(function($value) {
-                return !is_null($value);
-            })->isNotEmpty() && $course->exams->where('id', $examId)->first()->type !== 'attendance') {
-                $rules["data.$examId.date"] = 'required';
-                $rules["data.$examId.time"] = 'required';
-                $rules["data.$examId.classroom_id"] = 'required';
-                // $rules["data.$examId.observer_id"] = 'required';
-                $rules["data.$examId.over_point"] = 'required|min:0|max:100';
+            if(Gate::check('department_coordinator')){
+                if (collect($data)->filter(function($value) {
+                    return !is_null($value);
+                })->isNotEmpty() && $course->exams->where('id', $examId)->first()->type !== 'attendance') {
+                    // $rules["data.$examId.date"] = 'required';
+                    // $rules["data.$examId.time"] = 'required';
+                    // $rules["data.$examId.classroom_id"] = 'required';
+                    // $rules["data.$examId.observer_id"] = 'required';
+                    // $rules["data.$examId.over_point"] = 'required|min:0|max:100';
+                }
             }
+
+            $rules["data.$examId.name"] = 'required|min:2|max:255';
+
         }
     
         // Validate the request data

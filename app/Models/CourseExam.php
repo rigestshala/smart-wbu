@@ -16,6 +16,7 @@ class CourseExam extends Model
     protected $dates = ['date'];
 
     public $fillable = [
+        'name',
         'course_id',
         'semester_id',
         'classroom_id',
@@ -75,6 +76,10 @@ class CourseExam extends Model
      */
     public function getPoints($course, $student)
     {
+        $hasAnyPoints = $this->grades()->where('course_id', $course->id)->exists();
+
+        if(!$hasAnyPoints) return null;
+        
         $points = $this->grades()
                     ->where('course_id', $course->id)
                     ->where('student_id', $student->id)
@@ -85,13 +90,26 @@ class CourseExam extends Model
                     ->where('student_id', $student->id)
                     ->value('student_attended');
 
-        if ($this->type === 'final' && !$student->hasSufficientAttendance($course) || !$studentAttended || $points === 0 && !$student->hasSufficientAttendance($course)) {
+        if ($this->type === 'final' && !$student->hasSufficientAttendance($course)) {
             return 'NA';
         }
 
         return $points;
     }
 
+    public function getAllStudentsGradedAttribute()
+    {
+        
+        $students = $this->course->students->where('status', 'ongoing');
+
+        if(!in_array($this->type, ['final', 'midterm'])) {
+            $students = $students->filter(fn($registration) => $registration->pivot?->repeat_type !== 'repeat-exempt');
+            // dd([$students->pluck('id')->diff($this->grades()->pluck('student_id'))]);
+        }
+        // dd([$this->grades->count(), $students->count()]);
+
+        return  $this->grades()->count() >= $students->count();
+    }
 
     /**
      * Get the effect of the result over the exam's over_points.

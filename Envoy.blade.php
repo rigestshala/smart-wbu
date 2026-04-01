@@ -4,9 +4,9 @@
     $ssh_server = 'deployer@hosting.beder.edu.al';
     $ssh_port = '22000';
     $repository = 'git@gitlab.com:elsidmiraka/microbis.git';
-    $app_dir = '/srv/microbis.beder.edu.al';
+    $app_dir = '/srv/microsmart.wbu.edu.al';
     $release = date('YmdHis');
-    $releases_dir = '/srv/microbis.beder.edu.al/releases';
+    $releases_dir = '/srv/microsmart.wbu.edu.al/releases';
     
     $new_release_dir = $releases_dir .'/'. $release;
 @endsetup

@@ -7,12 +7,13 @@
         
         <div style="height: 50mm;"></div>
 
-        @if($loop->first)
+        @if($loop->first || false)
             @include('print.transcripts.detailed.student-data')
         @endif
+        <!-- <div style="width: 100%; background-color: #faf; height: 37mm;"></div> -->
+
 
         @include('print.transcripts.detailed.data')
-
 
         @if(!$loop->last)
             <pagebreak />
@@ -21,7 +22,7 @@
     @endforeach
     
 
-    <div style="padding-left: 10.5mm; padding-right: 10.5mm;">
+    <div style="padding-left: 10.5mm; padding-right: 10.5mm; height: {{ config('transcript.signature_height') }}mm; _background-color:blue;">
         <table style="width: 100%; font-size: 10pt;  margin-top: 2cm;">
             <tr>
                 <td colspan="2" style="padding-bottom: 2cm;">{{ __('transcripts/detailed.other.signature') }}:</td>

@@ -123,7 +123,7 @@
                                             <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm sm:pl-6">
                                                 <div class="flex items-center">
                                                     <div class="h-10 w-10 flex-shrink-0">
-                                                        <img class="h-10 rounded" x-bind:src="`https://bis.beder.edu.al/content/photos/students/mid/${student.photo}`" alt="">
+                                                        <img class="h-10 rounded" x-bind:src="`https://smart.wbu.edu.al/content/photos/students/mid/${student.photo}`" alt="">
                                                     </div>
                                                     <div class="ml-2">
                                                         <div class="font-medium text-gray-900" x-text="student?.fullname"></div>

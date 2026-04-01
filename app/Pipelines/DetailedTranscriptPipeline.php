@@ -44,6 +44,17 @@ class DetailedTranscriptPipeline extends Pipeline
   public function getFinalGrades( Student $student )
   {
     // $this->student = $student;
+    $grades =  $student->finalGrades;
+
+    if(count($grades) > 0 && false) {
+      $grades[] = $grades[0];
+      $grades[] = $grades[0];
+      $grades[] = $grades[0];
+      $grades[] = $grades[0];
+      $grades[] = $grades[0];
+      $grades[] = $grades[0];
+    }
+    return $grades;
     return $student->finalGrades;
   }
   
@@ -71,7 +82,7 @@ class DetailedTranscriptPipeline extends Pipeline
 
     return $grades->map( function($grade) use ($codeChanges, $grades) {
       // $code = $grade->course->code;
-      $code = \App\Models\Course::find($grade->course_id)->code;
+      $code = \App\Models\Course::find($grade->course_id)?->code;
 
 
       if($codeChanges->has($code))
@@ -106,7 +117,7 @@ class DetailedTranscriptPipeline extends Pipeline
       return $grades;
     });
 
-    // dd($groupedByCourseCode);
+    // dd($groupedByCourseCode['HSM 105']);
 
     return $groupedByCourseCode->flatten();
   }
@@ -165,7 +176,7 @@ class DetailedTranscriptPipeline extends Pipeline
 
   public function addSemesterInfo( $grades )
   {
-    return $grades->map( function($grades, $semester) {
+    $ret = $grades->map( function($grades, $semester) {
       if($semester == 'transfers' )
       {
         $semesterInfo = new Semester();
@@ -180,5 +191,8 @@ class DetailedTranscriptPipeline extends Pipeline
       $grades['semester'] = $semesterInfo;
       return $grades;
     });
+    // dd($ret);
+    return $ret;
   }
+
 }

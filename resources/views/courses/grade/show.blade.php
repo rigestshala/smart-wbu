@@ -4,10 +4,28 @@
     @method('PATCH')
     <div x-data="{ loading: false }" x-cloak class="sm:flex sm:items-center">
       <div class="sm:flex-auto">
-        <h1 class="text-xl font-semibold text-gray-900">{{ $course->name }} - {{ $exam->order }}. {{ ucfirst($exam->type) }}</h1>
+        <h1 class="text-xl font-semibold text-gray-900">{{ $course->name }} - {{ ucfirst($exam->name) }}</h1>
         <p class="text-sm hidden sm:block text-gray-700">Here you can add and update student grade points.</p>
       </div>
       <div class="mt-2 sm:mt-0 sm:ml-16 sm:flex-none flex items-center gap-3">
+
+        <a href="{{ route('course.exam.index', [$course->id, $exam->id]) }}" class="text-white bg-blue-700 hover:bg-blue-800 font-semibold rounded-lg text-sm p-2.5 text-center inline-flex items-center">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18" />
+          </svg>          
+          <span class="sr-only">Back button</span>
+        </a>
+
+        @if($exam->grades->count() == $courseRegistrations->count() && $exam->grades->count() > 0)
+        <a href="{{ route('print.gradesListPoints', [$course->id, $exam->id]) }}" target="blank" class="text-white bg-sky-700 hover:bg-sky-800 font-semibold rounded-lg text-sm p-2.5 text-center inline-flex items-center gap-3">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m.75 12 3 3m0 0 3-3m-3 3v-6m-1.5-9H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
+          </svg>
+          List of Points         
+        </a>
+        @endif
+
+        @if(false)
         <a href="{{ route('course.grade.index', $course) }}" class="text-white bg-blue-700 hover:bg-blue-800 font-semibold rounded-lg text-sm p-2.5 text-center inline-flex items-center">
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
             <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18" />
@@ -18,6 +36,7 @@
           @svg('icons/pdf', 'h-4 sm:h-5 w-4 sm:w-5 mr-1')
           List of Points
         </a>
+        @endif
         <template x-if="loading">
           <div class="flex items-center rounded-md border border-transparent bg-yellow-500 px-4 py-2 text-sm font-medium text-white shadow-sm sm:w-auto">
             <svg aria-hidden="true" class="inline w-4 h-4 mr-2 text-gray-200 animate-spin _dark:text-gray-600 fill-blue-600" viewBox="0 0 100 101" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -39,10 +58,19 @@
                   <thead class="bg-gray-50">
                       <tr>
                         <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">No</th>
+                        @if( !in_array($exam->type, ['final', 'midterm']) || Gate::check('department_coordinator'))
                         <th scope="col" class="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-6">Name & Email</th>
+                        @endif
+
+                        @if( in_array($exam->type, ['final', 'midterm']))
+                        <th scope="col" class="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-6">Exam Code</th>
+                        @endif
+                        
+                        @if( !in_array($exam->type, ['final', 'midterm']) || Gate::check('department_coordinator'))
                         <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Student No.</th>
                         <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Program</th>
                         <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Course Status</th>
+                        @endif
                         <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Grade Point / {{ $exam->over_point }}</th>
                       </tr>
                   </thead>
@@ -58,31 +86,46 @@
                           <td class="whitespace-nowrap pl-3 py-4 text-sm text-gray-500">
                               <span class="inline-flex text-xs font-semibold leading-5 text-gray-800">{{ $loop->iteration }}</span>
                           </td>
+
+                          @if(!in_array($exam->type, ['final', 'midterm']) || Gate::check('department_coordinator'))
+                            <td class="whitespace-nowrap py-4 pl-1 pr-3 text-sm sm:pl-6">
+                                <div class="flex items-center">
+                                <div class="h-10 w-10 flex-shrink-0">
+                                    <img class="rounded user-image hover:cursor-pointer" src="https://smart.wbu.edu.al/content/photos/students/mid/{{ $student->photo }}" alt="">
+                                </div>
+                                <div class="ml-4">
+                                    <div class="font-medium text-gray-900"> {{ $student->fullname }}</div>
+                                    <div class="text-gray-500">{{ $student->email }}</div>
+                                </div>
+                                </div>
+                            </td>
+                          @endif
+
+                          @if(in_array($exam->type, ['final', 'midterm']))
                           <td class="whitespace-nowrap py-4 pl-1 pr-3 text-sm sm:pl-6">
-                              <div class="flex items-center">
-                              <div class="h-10 w-10 flex-shrink-0">
-                                  <img class="rounded user-image hover:cursor-pointer" src="https://bis.beder.edu.al/content/photos/students/mid/{{ $student->photo }}" alt="">
-                              </div>
-                              <div class="ml-4">
-                                  <div class="font-medium text-gray-900"> {{ $student->fullname }}</div>
-                                  <div class="text-gray-500">{{ $student->email }}</div>
-                              </div>
-                              </div>
+                            <div class="font-medium text-gray-900"> {{ $student->examCode->code }}</div>
                           </td>
+                          @endif
+
+                          @if(!in_array($exam->type, ['final', 'midterm']) || Gate::check('department_coordinator'))
                           <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $student->number }}</td>
                           <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
                               <div class="text-gray-900">{{ $student->studyProgram->truncated_name }}</div>
                               <div class="text-gray-500">{{ $student->studyProgram->department->name }}</div>
                           </td>
                           <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
-                            @if ($courseRegistration->isRepeat && $studentCourseGradeLetter !== 'NA')
-                              <span class="inline-flex items-center rounded-md bg-yellow-100 px-2 py-1 text-xs font-medium text-yellow-800">Repeat</span>
-                            @elseif ($courseRegistration->isRepeat && $studentCourseGradeLetter === 'NA')
-                              <span class="inline-flex items-center rounded-md bg-yellow-100 px-2 py-1 text-xs font-medium text-yellow-800">Repeat (NA)</span>
+                            @if ($courseRegistration->repeat_type === 'repeat')
+                              <span class="inline-flex items-center rounded-md bg-yellow-100 px-2 py-1 text-xs font-medium text-yellow-800">R</span>
+                            @elseif ($courseRegistration->repeat_type === 'repeat-exempt')
+                              <span class="inline-flex items-center rounded-md bg-yellow-100 px-2 py-1 text-xs font-medium text-yellow-800">R-ex</span>
                             @else
                               <span class="inline-flex items-center rounded-md bg-green-100 px-2 py-1 text-xs font-medium text-green-700">Normal</span>
                             @endif  
                           </td>
+
+                          @endif
+
+
                           <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
                             @if ($exam->type === 'final' && !$studentHasSufficientAttendance && !$courseRegistration->isRepeat && !$course->version->is_thesis)
                               <!-- Display NA with attendance percentage if the exam type is 'final', attendance is insufficient, it's not a repeat course, and not a thesis -->
@@ -91,7 +134,7 @@
                                 <svg class="h-1.5 w-1.5 fill-red-500" viewBox="0 0 6 6" aria-hidden="true">
                                   <circle cx="3" cy="3" r="3" />
                                 </svg>
-                                NA (Attendance: {{ $studentAttendancePercent }}%)
+                                NA (Attendance)
                               </span>
                             @elseif ($exam->type === 'final' && !$studentHasSufficientAttendance && $courseRegistration->isRepeat && $studentCourseGradeLetter === 'NA' && !$course->version->is_thesis)
                               <!-- Display NA with attendance percentage and previous grade if the exam type is 'final', attendance is insufficient, it's not a repeat course, and previous grade was NA -->
@@ -100,9 +143,9 @@
                                 <svg class="h-1.5 w-1.5 fill-red-500" viewBox="0 0 6 6" aria-hidden="true">
                                   <circle cx="3" cy="3" r="3" />
                                 </svg>
-                                NA (Attendance: {{ $studentAttendancePercent }}%)<br/>Previous grade was NA
+                                NA (Attendance)<br/>Previous grade was NA
                               </span>
-                            @elseif ($exam->type === 'final' && (!$student->currentSemesterPayment?->payment_status)) {{-- || (\Carbon\Carbon::parse($student->currentSemesterPayment?->updated_at) > \Carbon\Carbon::parse($exam->date))) ) --}}
+                            @elseif ($exam->type === 'final' && (!$student->semesterPayment($course->semester->id)?->first()?->payment_status))
                               @if ($course->version->is_thesis)
                                 <!-- Display P (payment problem) for thesis courses with payment problem -->
                                 <span class="inline-flex items-center gap-x-1.5 rounded-md bg-red-100 px-1.5 py-0.5 text-xs font-medium text-red-700">
@@ -127,22 +170,42 @@
                                 @php
                                   $existingStudentExam = $student->examGrades->where('exam_id', $exam->id)->where('course_id', $course->id)->first();
                                 @endphp
-                                <select name="data[{{ $student->id }}]" class="mt-1 mr-1 block pr-8 py-1 text-sm border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 rounded-md">
-                                  <option value="-2">select</option>
-                                  <option value="-1" @if ($existingStudentExam?->student_attended === false) selected @endif>NA</option>
-                                  @if ($course->version->is_thesis)
-                                    <option value="I" @if ($existingStudentExam?->grade_type === false && $existingStudentExam?->grade_letter === 'I') selected @endif>I</option>
-                                    <option value="P" @if ($existingStudentExam?->grade_type === false && $existingStudentExam?->grade_letter === 'P') selected @endif>P</option>
+                                @can('department_coordinator')
+                                  @if($existingStudentExam?->grade_point !== null)
+                                  {{ $existingStudentExam?->grade_point }} / {{ $exam->over_point }} @if($existingStudentExam->student_attended === false) (NA) @endif
+                                  @else
+                                    No grade yet.
                                   @endif
-                                  @for ($points = $exam->over_point; $points > -1; $points--) 
-                                    <option value="{{ $points }}" @if ($existingStudentExam?->grade_point == $points && $existingStudentExam?->grade_type === true && $existingStudentExam?->student_attended) selected @endif>
-                                      {{ $points }}
-                                    </option>
-                                  @endfor
-                                </select>
-                                <div>
-                                  /{{ $exam->over_point }}
-                                </div>
+                                  
+                                @else
+
+                                  @if($courseRegistration->repeat_type == 'repeat-exempt' && !in_array($exam->type, ['final', 'midterm']))
+                                    <span class="inline-flex items-center gap-x-1.5 rounded-md bg-sky-100 px-1.5 py-0.5 text-xs font-medium text-sky-700">
+                                      <svg class="h-1.5 w-1.5 fill-sky-500" viewBox="0 0 6 6" aria-hidden="true">
+                                        <circle cx="3" cy="3" r="3" />
+                                      </svg>
+                                      Not required
+                                    </span>
+                                  @else
+                                  <select name="data[{{ $student->id }}]" class="mt-1 mr-1 block pr-8 py-1 text-sm border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 rounded-md">
+                                    <option value="-2">select</option>
+                                    <option value="-1" @if ($existingStudentExam?->student_attended === false) selected @endif>NA</option>
+                                    @if ($course->version->is_thesis)
+                                      <option value="I" @if ($existingStudentExam?->grade_type === false && $existingStudentExam?->grade_letter === 'I') selected @endif>I</option>
+                                      <option value="P" @if ($existingStudentExam?->grade_type === false && $existingStudentExam?->grade_letter === 'P') selected @endif>P</option>
+                                    @endif
+                                    @for ($points = $exam->over_point; $points > -1; $points--) 
+                                      <option value="{{ $points }}" @if ($existingStudentExam?->grade_point == $points && $existingStudentExam?->grade_type === true && $existingStudentExam?->student_attended) selected @endif>
+                                        {{ $points }}
+                                      </option>
+                                    @endfor
+                                  </select>
+                                  <div>
+                                    /{{ $exam->over_point }}
+                                  </div>
+                                  @endif
+
+                                @endcan
                               </div>
                             @endif
                           </td>

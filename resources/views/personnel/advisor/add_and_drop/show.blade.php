@@ -1,6 +1,29 @@
 <x-layout :title="'Add and Drop for ' . $student->fullName ">
 <div x-data="main()">
     {{-- <span x-text="JSON.stringify(hasPermission)"></span> --}}
+
+    @if($student->canRegister)
+    <div class="flex p-4 mb-1 text-sm text-green-800 border border-green-300 rounded-lg bg-green-50 _dark:bg-gray-800 _dark:text-green-400 _dark:border-green-800" role="alert">
+        <div>
+                
+            When assisting students who are repeating a course, please be aware of the following:<br/><br/>
+
+            <ul class="list-disc list-inside">
+                <li><strong>R</strong> (Repeat): The student is repeating the course with attendance required. They must attend all classes and complete all standard assessments (assignments, quizzes, exams, etc.).</li>
+                <li><strong>R-ex</strong> (Repeat – Exempt from Attendance): The student is repeating the course but is exempt from attending classes. They are only required to complete:
+                    <ul class="pl-6 list-arrow list-inside">
+                        <li>- Midterm Exam – 40%</li>
+                        <li>- Final Exam – 60%</li>
+                    </ul>
+                </li>
+            </ul>
+        <br/>
+        ✅ Ensure the correct repeat type <strong>(R or R-ex)</strong> is selected based on the student’s eligibility and academic record.
+
+        </div>
+    </div>
+    @endif
+
     <template x-if="addDropStatus == 'approved'">
         <div class="flex p-4 mb-1 text-sm text-green-800 border border-green-300 rounded-lg bg-green-50 _dark:bg-gray-800 _dark:text-green-400 _dark:border-green-800" role="alert">
             @svg('icons/check-solid-circle', 'h-5 w-5 text-green-400 mr-2')
@@ -39,7 +62,7 @@
                     <option selected disabled>Select Course</option>
                 </template>
                 <template x-for="course in courses">
-                    <option x-bind:value="course.id" x-text="course.code+'-'+course.section_order+' / '+course.name"></option>
+                    <option x-bind:value="course.id" x-text="course.code+'-'+course.section_order+' / '+course.name_en"></option>
                 </template>
             </select>
         </template>
@@ -71,6 +94,7 @@
             <th scope="col" class="text-left text-sm font-semibold text-gray-900 lg:table-cell">Lecturer</th>
             <th scope="col" class="hidden px-3 py-3.5 text-left text-sm font-semibold text-gray-900 lg:table-cell">Ects</th>
             <th scope="col" class="hidden px-3 py-3.5 text-left text-sm font-semibold text-gray-900 lg:table-cell">Credit</th>
+            <th scope="col" class="hidden px-3 py-3.5 text-left text-sm font-semibold text-gray-900 lg:table-cell">Repeat</th>
             <th scope="col" class="relative py-3.5 pl-3 pr-4 sm:pr-6">
               <span class="sr-only">Edit</span>
             </th>
@@ -83,17 +107,25 @@
                         <span x-text="course.code + '-' + course.section_order"></span>
                         <dl class="font-normal lg:hidden">
                             <dt class="sr-only">Name</dt>
-                            <dd class="mt-1 truncate text-gray-700" x-text="course.name"></dd>
+                            <dd class="mt-1 truncate text-gray-700" x-text="course.name_en"></dd>
                             <dt class="sr-only sm:hidden">Lecturer</dt>
                             <dd class="mt-1 truncate text-gray-500 sm:hidden"
                                 x-text="course.lecturer ? (course.lecturer.first_name + ' ' + course.lecturer.last_name + ', ' + course.lecturer.title) : 'No lecturer information'">
                             </dd>
                         </dl>
                     </td>
-                    <td class="hidden px-3 py-4 text-sm text-gray-500 lg:table-cell" x-text="course.name"></td>
+                    <td class="hidden px-3 py-4 text-sm text-gray-500 lg:table-cell" x-text="course.name_en"></td>
                     <td class="hidden px-3 py-4 text-sm text-gray-500 sm:table-cell" x-text="course.lecturer.first_name +' '+ course.lecturer.last_name +', ' + course.lecturer.title"></td>
                     <td class="px-3 py-4 text-sm text-gray-500" x-text="course.ects"></td>
                     <td class="hidden px-3 py-4 text-sm text-gray-500 lg:table-cell" x-text="course.credit"></td>
+                    <td>
+                        <select class="mt-1 xl:max-w-xl block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md"
+                            :disabled="courseRegistrationStatus != 'waiting'" x-bind:value="studentCourseRegistrationInstances.find(instance => instance.course_id == course.id).repeat_type" x-on:change="updateCourseRepeatType(course, $event)">
+                            <option value="">-</option>
+                            <option value="repeat">R</option>
+                            <option value="repeat-exempt">R-ex</option>
+                        </select>
+                    </td>
                     <td class="py-2 pl-3 pr-4 text-right text-sm font-medium sm:pr-6">
                         <template x-if="!hasPermission">
                             <button disabled class="text-gray-400 p-0.5">
@@ -116,7 +148,16 @@
 <script>
 function main(){
     return{
-        courses: @json($courses),
+        courses: {{ Js::from($courses) }}.sort((a, b) => {
+            const [lettersA, numberA] = a.code.split(' ');
+            const [lettersB, numberB] = b.code.split(' ');
+
+            const numDiff = parseInt(numberA, 10) - parseInt(numberB, 10);
+            if (numDiff !== 0) return numDiff; // sort by number first
+
+            return lettersA.localeCompare(lettersB); // then by letters
+        }),
+        studentCourseRegistrationInstances: {{ Js::from($studentCourseRegistrationInstances) }},
         studentCourses: @json($studentCourses),
         hasPermission: @json($hasPermission),
         addDropStatus: @json($addDropStatus),
@@ -204,10 +245,11 @@ function main(){
             const { value: text } = await Swal.fire({
                 icon: `${status === 'approved' ? 'warning' : 'error'}`,
                 title: `${status === 'approved' ? 'Are you sure to approve?' : 'Are you sure to REJECT?'}`,
-                html: `${status === 'approved' ? "<small>After your approval, you and student won't be able to change courses and attendance period of the student will start by your approval. If you want to approve click <strong>'OK'</strong>, to cancel approval click <strong>'CANCEL'</strong>.</small>" : "<small>After you reject, your student must change the list of courses and send it again.</small>"}`,
+                html: `${status === 'approved' ? "<small>After your approval, you and student won't be able to change courses and attendance period of the student will start by your approval. If you want to approve click <strong>'Approve'</strong>, to cancel approval click <strong>'Cancel'</strong>.</small>" : "<small>After you reject, your student must change the list of courses and send it again.</small>"}`,
                 input: 'textarea',
                 inputPlaceholder: 'Type your message to student here...',
                 showCancelButton: true,
+                confirmButtonText: `${status === 'approved' ? 'Approve' : 'Reject'}`,
                 inputValidator: (value) => {
                     if (value === '') {
                         return null;
@@ -238,6 +280,28 @@ function main(){
                 });
             }
         },
+        updateCourseRepeatType(course, event) {
+            axios.post(`/advisor/course_registration/{{ $student->number }}/${course.id}/update_course_repeat_type`, {
+                repeat_type: event.target.value,
+            })
+            .then(response => {
+                this.studentCourses = response.data.studentCourses;
+                this.studentCourseRegistrationInstances = response.data.studentCourseRegistrationInstances;
+                this.updateTotalEcts();
+                Swal.fire({
+                    toast: true,
+                    position: 'top-end',
+                    timer: 2000,
+                    timerProgressBar: true,
+                    showConfirmButton: false,
+                    title: response.data.title,
+                    icon: response.data.type,
+                })
+            })
+            .catch(error => {
+                console.error(error);
+            });
+       },
         updateTotalEcts() {
             this.totalEcts = this.studentCourses.reduce((total, course) => total + parseFloat(course.ects) || 0, 0);
         }

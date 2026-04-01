@@ -17,6 +17,7 @@ return [
     'lecture_hours' => 'Lecture hours',
     'seminar_hours' => 'Seminar hours',
     'lab_hours' => 'Lab hours',
+    'practice_hours' => 'Practice hours',
     'credit' => 'Credit',
     'ects' => 'ECTS',
 ];

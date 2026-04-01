@@ -45,4 +45,14 @@ class Department extends Model
     {
         return $this->hasOne(SchoolUnit::class)->where('type', 'administrative');
     }
+
+    public function getHeadAttribute()
+    {
+        return $this->administrativeSchoolUnit
+            ?->appointments()
+            ->active()
+            ->where('personnel_role_id', 5)
+            ->first()
+            ?->personnel;
+    }
 }

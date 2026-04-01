@@ -19,23 +19,30 @@
 --}}
 
 <htmlpageheader name="page-header">
-    <div style="width: 100%; background-color: #0eb1ad; height: 5.5mm;"></div>
+    @if(false || true)
+    <div style="width: 100%; @if(false)background-color: #0eb1ad;@else background-color: #fff;@endif height: 5.5mm;"></div>
     <div style="padding-top: 3.4mm; padding-left: 10.5mm; padding-right: 10.5mm;">
         <table style="font-size: 8pt;">
             <tr>
                 <td colspan="2" style="width: 120mm; padding-left: 1.5mm;">
+                    @if(false)
                         <img src="{{ resource_path('icons/logo-h.png') }}" alt="WBU Logo" style="width: 4cm;">
+                    @else
+                        <span></span>
+                    @endif
                 </td>
-                <td style="text-align: right; width: 70mm;">
+                <td style="text-align: right; width: 70mm; height: 18mm;">
+                    @if(false)
                     <span style="font-weight: bold;">{{ __('transcripts/detailed.top.registrar_office') }}</span><br>
                     info@wbu.edu.al<br>
                     wbu.edu.al<br>
                     {!! __('transcripts/detailed.top.contact_info') !!}
+                    @endif
                 </td>
             </tr>
             <tr>
                 <td style="width: 70mm;"></td>
-                <td style="width: 50mm; text-align: center; vertical-align: top; padding-top: 4mm;">
+                <td style="width: 65mm; text-align: center; vertical-align: top; padding-top: 4mm;">
                     <h1 style="font-size:16pt; font-weight: bold; margin:auto;">{{ __('transcripts/detailed.top.title') }}</h1>
                 </td>
                 <td style="vertical-align: top; text-align: right; _padding-top: 2mm;">
@@ -44,4 +51,8 @@
             </tr>
         </table>
     </div>
+    @endif
+    @if(false)
+    <div style="width: 100%; background-color: #0eb1ad; height: 45mm;"></div>
+    @endif
 </htmlpageheader>

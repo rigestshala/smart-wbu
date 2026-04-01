@@ -280,7 +280,7 @@ class PersonnelController extends Controller
             $this->updateRelationship($personnel, $data, 'publications');
 
             $contactData = $request->input('contact');
-            PersonnelContact::where('personnel_id', $personnel->id)->where('type', 'residence')->first()->update($contactData); // for inverter
+            PersonnelContact::where('personnel_id', $personnel->id)->where('type', 'residence')->first()?->update($contactData); // for inverter
             // $personnel->contact()->update($contactData);
 
             DB::commit();

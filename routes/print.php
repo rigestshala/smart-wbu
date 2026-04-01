@@ -15,10 +15,15 @@ Route::get('course/{course}/{docType}/attendance-list', [PrintController::class,
 
 Route::get('course/{course}/attendance-list', [PrintController::class, 'combinedCourseAttendanceList'])->name('print.courseAttendanceListCombined');
 
+Route::get('course/{course}/attendance-list-single', [PrintController::class, 'courseAttendanceSingle'])->name('print.courseAttendanceListSingle');
+
 Route::get('course/{course}/exam/{exam}/attendance-list', [PrintController::class, 'examAttendanceList'])->name('print.examAttendanceList');
+Route::get('course/{course}/exam/{exam}/attendance-list-with-codes', [PrintController::class, 'examAttendanceListWithCodes'])->name('print.examAttendanceListWithCodes');
 
 Route::get('course/{course}/exam/{exam}/points-list', [PrintController::class, 'gradesListPoints'])->name('print.gradesListPoints');
 
 Route::get('course/{course}/grades-final-evaluation', [PrintController::class, 'gradesFinalEvaluation'])->name('print.gradesFinalEvaluation');
 
 Route::get('student/{student}/registration-form/{lang}', [PrintController::class, 'registrationForm'])->name('print.registrationForm');
+
+Route::get('course/{course}/syllabus/print/{lang?}', [PrintController::class, 'courseSyllabus'])->name('print.courseSyllabus');

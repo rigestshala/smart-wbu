@@ -8,7 +8,7 @@
             <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
               <div class="-mt-12 sm:-mt-16 sm:flex sm:items-end sm:space-x-5">
                 <div class="flex">
-                  <img class="h-24 w-24 rounded-full ring-4 ring-white sm:h-32 sm:w-32 user-image hover:cursor-pointer" src="https://bis.beder.edu.al/content/photos/students/mid/{{ $student->photo }}" alt="">
+                  <img class="h-24 w-24 rounded-full ring-4 ring-white sm:h-32 sm:w-32 user-image hover:cursor-pointer" src="https://smart.wbu.edu.al/content/photos/students/mid/{{ $student->photo }}" alt="">
                 </div>
                 <div class="mt-6 sm:flex-1 sm:min-w-0 sm:flex sm:items-center sm:justify-end sm:space-x-6 sm:pb-1">
                   <div class="sm:hidden 2xl:block mt-6 min-w-0 flex-1">
@@ -382,7 +382,7 @@
               @foreach ($randomStudents as $student)
                 <div class="relative rounded-lg border border-gray-300 bg-white px-6 py-5 shadow-sm flex items-center space-x-3 hover:border-gray-400 focus-within:ring-2 focus-within:ring-offset-2 focus-within:ring-pink-500">
                   <div class="flex-shrink-0">
-                    <img class="h-10 w-10 rounded-full" src="https://bis.beder.edu.al/content/photos/students/orig/{{ $student->photo }}" alt="">
+                    <img class="h-10 w-10 rounded-full" src="https://smart.wbu.edu.al/content/photos/students/orig/{{ $student->photo }}" alt="">
                   </div>
                   <div class="flex-1 min-w-0">
                     <a href="{{ route('advisor.student.details', $student->id) }}" class="focus:outline-none">
